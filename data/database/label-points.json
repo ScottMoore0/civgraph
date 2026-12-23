@@ -2859,6 +2859,17 @@
    "sourceBytes": 29251080,
    "sourceSha256": "1dfeb0a581d78636f20cf8b636893fc2a021638f204771840f681f471798324b"
   },
+  "local-authorities-2024-vector": {
+   "level": "county",
+   "features": 31,
+   "bytes": 7112,
+   "gzipBytes": 1452,
+   "sha256": "2aab2b73d8bd8189c5baf01fe6550e16c7be5c6bc09318b09bd529331adfece2",
+   "version": "2026-12-23",
+   "source": "render/source-cache/vector-intake/local-authorities-2024-2026-12-23.fgb",
+   "sourceBytes": 32877808,
+   "sourceSha256": "edcd84591b91592314b62506c91fd85fd4a975f27b728163584c76614470ad18"
+  },
   "londonderry-townlands-vector": {
    "level": "townland",
    "features": 1240,
@@ -4039,13 +4050,14 @@
   },
   "wards-1993-50k-vector": {
    "level": "ward",
-   "features": 624,
-   "bytes": 102523,
-   "gzipBytes": 16430,
-   "sha256": "f494519756da5f5e2db8ef515c7858cbe67395ecbab1d3874b30d751db3404dd",
-   "source": "data/maps/local-government/Wards_1993.fgb",
-   "sourceBytes": 13390928,
-   "sourceSha256": "16ab8bf7ba9dc330deaab725f56947bc3cd7124d6c71ab2fcb064fe4b5f03012"
+   "features": 582,
+   "bytes": 95686,
+   "gzipBytes": 15504,
+   "sha256": "d32613d7baf40e0e0db55cee9fd91bf67b787d52aaae5b0e34fb13d473d5bacd",
+   "version": "2026-12-23",
+   "source": "render/source-cache/vector-intake/wards-1993-50k-2026-12-23.fgb",
+   "sourceBytes": 2385144,
+   "sourceSha256": "eb92b82a153a37aec8b2e98e0739f1c16c7cdd5409b8457184aff9ba3797543c"
   },
   "wards-1993-largescale-vector": {
    "level": "ward",

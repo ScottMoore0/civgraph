@@ -1,7 +1,6 @@
 {
-  "_note": "Tiled layers whose tiles and download disagree, as scripts/publish/verify-tiles-match-downloads.mjs found them on 23 Dec 2026 (the check the noise maps' fault called for). The list only shrinks: a layer comes off when it is fixed, and the check fails on any layer not listed. 'By design' and 'Small' rows are known; 'Open' rows need a fix.",
+  "_note": "Tiled layers whose tiles and download disagree, as scripts/publish/verify-tiles-match-downloads.mjs found them on 23 Dec 2026 (the check the noise maps' fault called for). The list only shrinks: a layer comes off when it is fixed, and the check fails on any layer not listed. 'By design' rows are meant; 'Small' rows are known faults of a few areas, with their cause; 'Open, for a decision' rows wait on the owner. The five open faults of 23 Dec (Councils 2024, wards 1993 at 1:50,000, mineral resources, Cork zoning, Dublin cycle parking) were fixed the same day and are off the list.",
   "layers": {
-    "dcc-dcc-public-cycle-parking-stands-vector": "Open: the tiles hold 192 points with only Latitude and Longitude; the download holds 688 features from a KML, some with coordinates that are not longitude and latitude (its extent reaches 739,762 north). One side or both was built from another file.",
     "dfi-pedestrian-crossings-vector": "Small: the download keeps 2 features placed at 10.863 W 51.219 N (off Kerry), which the tiles drop. A fault in the download.",
     "dfi-surface-defects-2008-vector": "Small: the download keeps about 1,000 defects placed at 10.863 W 51.219 N, which the tiles drop. A fault in the download.",
     "dfi-surface-defects-2010-vector": "As 2008.",
@@ -12,18 +11,14 @@
     "dfi-surface-defects-2015-vector": "As 2008.",
     "dfi-surface-defects-2016-vector": "As 2008.",
     "dfi-surface-defects-2017-vector": "As 2008.",
-    "eds-leinster-1911-vector": "Small: 2 of 1,018 areas not in the tiles.",
-    "eds-munster-1986-vector": "Small: 21 of 1,200 areas not in the tiles.",
+    "eds-leinster-1911-vector": "By design: the tiles draw Wicklow Urban as one division (owner, 17 Dec 2026; commit ab03daea8d); the download keeps its three ward pieces, so 1,018 rows against 1,016 areas.",
+    "eds-munster-1986-vector": "Open, for a decision: the download has one row per piece (1,200); the tiles join pieces by English name and county (1,179), which also joins three pairs of different divisions with one English name (Cullen and Bealanageary in Cork, Clonea in Waterford). Joined by English name, Irish name and county there are 1,182.",
     "eds-munster-1994-vector": "As eds-munster-1986.",
     "eds-munster-1997-vector": "As eds-munster-1986.",
-    "eds-roi-1921-leinster-vector": "Small: 2 of 1,019 areas not in the tiles.",
-    "gsni-mineral-resources-vector": "Open: the tiles hold 89 areas and cover only the east (7.0 W to 5.6 W); the download holds 15,120 across Northern Ireland.",
+    "eds-roi-1921-leinster-vector": "By design: as eds-leinster-1911 (1,019 rows against 1,017 areas).",
     "habitat-deciduous-woodland-vector": "By design: the tiles are drawn from the merged lod1 file (553 areas), the download is the full 83,665.",
     "habitat-wetland-grouped-vector": "By design: the tiles are drawn from the merged lod1 file (32,885 areas), the download is the full 136,078.",
-    "local-authorities-2024-vector": "Open: the tiles hold 9,161 areas with Tailte Eireann's capture fields (GUID, GMS_JOB_ID ...); the download holds the 31 councils with their names. The tiles were built from another file.",
-    "ni-townlands-vector": "Small: 1 of 9,521 areas not in the tiles.",
-    "oda-map-01068-cork-city-zoning-development-plan-2022-2028-vector": "Open: the download is the file of 20 Dec 2026 (1,091 areas); the tiles are older (1,061).",
-    "roi-townlands-vector": "Small: 144 of 50,724 areas not in the tiles.",
-    "wards-1993-50k-vector": "Open: the tiles are drawn from Wards_1993.fgb (624 wards, with heights), not the map's download Wards_1993_50k.fgb (582 wards, OSNI 1:50,000)."
+    "ni-townlands-vector": "Small: 1 of 9,521 areas, a sliver under a pixel at the highest zoom, dropped by the tile build; the tiles are drawn from the download itself.",
+    "roi-townlands-vector": "Small: 144 of 50,724 areas, slivers (the smallest about 3 square metres) dropped by the tile build; the tiles are drawn from the download itself."
   }
 }

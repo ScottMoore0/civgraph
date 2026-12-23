@@ -852,13 +852,9 @@ function unique(values) {
 
 /** @param {string} sourceMapId */
 function getSourceQueryOptions(sourceMapId) {
-  const id = String(sourceMapId || '').toLowerCase();
-  if (id === 'dcc-dcc-public-cycle-parking-stands') {
-    return [
-      '-dialect', 'SQLite',
-      '-sql', 'SELECT id, Name, description, Latitude, Longitude, MakePoint(Latitude, Longitude) AS geometry FROM Map_Coordinates WHERE Latitude BETWEEN -11 AND -4 AND Longitude BETWEEN 51 AND 56'
-    ];
-  }
+  // No layer needs a query now. dcc-dcc-public-cycle-parking-stands had one, which kept only the 192
+  // stands published with longitude and latitude swapped; its download of 23 Dec 2026 places them all.
+  void sourceMapId;
   return [];
 }
 

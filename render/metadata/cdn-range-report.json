@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T10:51:46.422Z",
+  "generatedAt": "2026-12-23T11:35:58.951Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,9 +10,13 @@
   },
   "scopedRun": {
     "ids": [
-      "translink-bus-stops-2026-vector"
+      "local-authorities-2024-vector",
+      "wards-1993-50k-vector",
+      "gsni-mineral-resources-vector",
+      "oda-map-01068-cork-city-zoning-development-plan-2022-2028-vector",
+      "dcc-dcc-public-cycle-parking-stands-vector"
     ],
-    "checked": 1
+    "checked": 5
   },
   "results": [
     {
@@ -1018,16 +1022,17 @@
     },
     {
       "layerId": "dcc-dcc-public-cycle-parking-stands-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dcc-dcc-public-cycle-parking-stands-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dcc-dcc-public-cycle-parking-stands-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/62766",
+      "contentRange": "bytes 0-15/399906",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T11:35:57.605Z"
     },
     {
       "layerId": "dcc-development-plan-dcc-2022-2028-vector",
@@ -4684,16 +4689,17 @@
     },
     {
       "layerId": "gsni-mineral-resources-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/gsni-mineral-resources-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/gsni-mineral-resources-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/72009",
+      "contentRange": "bytes 0-15/9049670",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T11:35:57.969Z"
     },
     {
       "layerId": "gsni-superficial-by-deposit-vector",
@@ -7572,16 +7578,17 @@
     },
     {
       "layerId": "oda-map-01068-cork-city-zoning-development-plan-2022-2028-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-01068-cork-city-zoning-development-plan-2022-2028-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-01068-cork-city-zoning-development-plan-2022-2028-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1168493",
+      "contentRange": "bytes 0-15/879153",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T11:35:58.281Z"
     },
     {
       "layerId": "offaly-townlands-vector",
@@ -8864,16 +8871,17 @@
     },
     {
       "layerId": "local-authorities-2024-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-2024-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-2024-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/8744991",
+      "contentRange": "bytes 0-15/4851310",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T11:35:58.717Z"
     },
     {
       "layerId": "roi-municipal-districts-2019-vector",
@@ -10209,16 +10217,17 @@
     },
     {
       "layerId": "wards-1993-50k-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wards-1993-50k-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wards-1993-50k-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3281983",
+      "contentRange": "bytes 0-15/2088022",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T11:35:58.518Z"
     },
     {
       "layerId": "wards-1993-largescale-vector",
