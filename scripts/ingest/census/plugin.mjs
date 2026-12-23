@@ -33,6 +33,7 @@ export default definePlugin({
     'sas-1991-dz': { title: 'The full 1991 small-area statistics on the data-zone frame (give the crosswalk folder after --)', argv: ['python', 'scripts/ingest/census/build_1991_sas_dz_frame.py'], outputs: [DERIVED], needs: ['data/census/1991/sas/sas91ni_wards_full.csv.gz'] },
     'ward1972-layer': { title: 'A unique join key for the 1972 wards and their 1981 populations', argv: ['python', 'scripts/ingest/census/build_ward1972_pop_layer.py'], outputs: [DERIVED, 'data/maps/local-government/staged-w72id/'] },
     'ward1972-crosswalk': { title: 'W72_ID to civ_fid crosswalk (data/database/census-join-crosswalks/wards-1972.json)', argv: ['python', 'scripts/ingest/census/build_ward1972_civfid_crosswalk.py'], needs: ['data/census/derived/ward1972-pop-1981.csv'] },
+    'ni-electors-1971': { title: 'Electors on the 1971 register by the wards and districts of 1972, from the Boundaries Commissioner\'s report (ni-electors-1971.txt holds the figures as printed)', argv: ['python', 'scripts/ingest/census/build_ni_electors_1971.py'], outputs: [DERIVED], needs: ['scripts/ingest/census/ni-electors-1971.txt'] },
     // Cleaned builds and the explorer.
     'cleaned-2001': { title: 'The cleaned 2001 tables (build-2001-cleaned/)', argv: ['python', 'scripts/ingest/census/build-2001-cleaned/run2001.py'], network: true },
     'cleaned-2011': { title: 'The cleaned 2011 tables (build-2011-cleaned/)', argv: ['python', 'scripts/ingest/census/build-2011-cleaned/run.py'], network: true },
