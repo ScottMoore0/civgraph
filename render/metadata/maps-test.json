@@ -220798,6 +220798,133 @@
       }
     },
     {
+      "id": "translink-bus-stops-2026-vector",
+      "sourceMapId": "translink-bus-stops-2026",
+      "name": "Translink Bus Stops (April 2026)",
+      "category": "Transport",
+      "group": "Built Environment",
+      "date": "2026-04-03",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Translink"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "point",
+      "tiles": "/render/tiles/generated/translink-bus-stops-2026/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/translink-bus-stops-2026/metadata.json",
+      "sourceLayer": "translink_bus_stops_2026",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          53.3497878,
+          -8.2738578
+        ],
+        [
+          55.2398729,
+          -5.4381117
+        ]
+      ],
+      "style": {
+        "color": "#E65100",
+        "fillColor": "#E65100",
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Translink Bus Stop List",
+          "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list",
+          "note": "OpenDataNI resource bus-stop-list-16042026.zip (16 April 2026), holding the spreadsheet \"Bus Stop Export 030426\" (exported 3 April 2026, 17,628 stops), the file this map was built from."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/translink-bus-stops-2026-04-03.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Translink"
+      ],
+      "keywords": [
+        "translink",
+        "public transport",
+        "transit",
+        "bus stops",
+        "northern ireland",
+        "Transport",
+        "Built Environment",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "CommonName",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#E65100",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/translink-bus-stops-2026-04-03.fgb",
+      "sourceDatasetLayer": "translink-bus-stops-2026",
+      "popupProperties": [
+        "CommonName",
+        "AtcoCode",
+        "LocalityName",
+        "Latitude",
+        "Longitude",
+        "Easting",
+        "Northing"
+      ],
+      "numericProperties": [
+        "Latitude",
+        "Longitude",
+        "Easting",
+        "Northing"
+      ],
+      "categoricalProperties": [
+        "CommonName",
+        "LocalityName"
+      ],
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/translink-bus-stops-2026-04-03.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/translink-bus-stops-2026-04-03.fgb",
+        "bytes": 23199211,
+        "files": 703,
+        "pbfFiles": 702,
+        "maxTileBytes": 1741745
+      },
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+        "url": "/render/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+        "bytes": 10910468,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-23T01:04:27.000Z",
+        "fallback": "/render/tiles/generated/translink-bus-stops-2026/{z}/{x}/{y}.pbf",
+        "sourceSha256": "0bb3b752a798061c007a7d78c01db91a942214632c5b9347bd6533165716e8ee",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+        "localUrl": "/render/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles"
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles"
+    },
+    {
       "id": "translink-metro-glider-routes-vector",
       "sourceMapId": "translink-metro-glider-routes",
       "name": "Belfast Metro & Glider Bus Routes",
@@ -300786,5 +300913,5 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/nuts-3-1981-1992-vector.labels.geojson"
     }
   ],
-  "publicMapCount": 941
+  "publicMapCount": 942
 }

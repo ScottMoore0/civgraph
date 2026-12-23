@@ -57876,6 +57876,60 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "translink-bus-stops-2026",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Translink Bus Stops (April 2026)",
+      "category": "Transport",
+      "categoryId": "transport",
+      "group": "Built Environment",
+      "date": "2026-04-03",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Translink"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Translink"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "translink-bus-stops-2026-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          53.3497878,
+          -8.2738578
+        ],
+        [
+          55.2398729,
+          -5.4381117
+        ]
+      ],
+      "style": {
+        "color": "#E65100",
+        "fillColor": null,
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/transport-translink/translink-bus-stops-2026-04-03.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Translink Bus Stop List",
+          "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "translink-rail-stations",
       "cloneOf": null,
       "parentId": null,

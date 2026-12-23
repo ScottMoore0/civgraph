@@ -37005,6 +37005,39 @@
       "date": "2018-01"
     },
     {
+      "id": "translink-bus-stops-2026",
+      "name": "Translink Bus Stops (April 2026)",
+      "slug": "translink-bus-stops-2026",
+      "category": "transport",
+      "provider": [
+        "Translink"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/transport-translink/translink-bus-stops-2026-04-03.fgb"
+      },
+      "style": {
+        "color": "#E65100",
+        "weight": 1,
+        "fillOpacity": 0.4
+      },
+      "keywords": [
+        "translink",
+        "public transport",
+        "transit",
+        "bus stops",
+        "northern ireland"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Translink Bus Stop List",
+          "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list",
+          "note": "OpenDataNI resource bus-stop-list-16042026.zip (16 April 2026), holding the spreadsheet \"Bus Stop Export 030426\" (exported 3 April 2026, 17,628 stops), the file this map was built from."
+        }
+      ],
+      "labelProperty": "CommonName",
+      "date": "2026-04-03"
+    },
+    {
       "id": "translink-rail-stations",
       "name": "NI Railways Stations",
       "slug": "translink-rail-stations",

@@ -5458,16 +5458,24 @@
    "arrangement": "set",
    "members": [
     "translink-bus-stops-2024",
+    "translink-bus-stops-2026",
     "translink-metro-glider-routes",
     "translink-ulsterbus-goldliner-routes"
    ],
    "labels": {
     "translink-bus-stops-2024": "Bus Stops (Northern Ireland)",
     "translink-metro-glider-routes": "Bus Routes (Belfast)",
-    "translink-ulsterbus-goldliner-routes": "Bus Routes (Northern Ireland)"
+    "translink-ulsterbus-goldliner-routes": "Bus Routes (Northern Ireland)",
+    "translink-bus-stops-2026": "April 2026"
    },
    "kind": "Places",
-   "unitFromLabel": true
+   "unitFromLabel": true,
+   "variantOf": {
+    "translink-bus-stops-2026": "translink-bus-stops-2024"
+   },
+   "versionLabels": {
+    "translink-bus-stops-2024": "January 2018"
+   }
   },
   {
    "id": "civil-parishes-civil-parishes",
@@ -8070,6 +8078,11 @@
    "id": "glpr-2021-12",
    "by": "Scott Moore (in chat 22 Dec 2026, on A4: \"don't leave it out, it should go on the website\")",
    "date": "2026-12-22"
+  },
+  {
+   "id": "translink-bus-stops-2026",
+   "by": "Scott Moore (approved in chat 23 Dec 2026, item 11: \"Do this\"; not viewed)",
+   "date": "2026-12-23"
   }
  ],
  "electionsHidden": [
