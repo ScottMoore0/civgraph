@@ -1000,7 +1000,10 @@ const placesDoc = { schemaVersion: 1, maps: placeMaps, places };
 // one list of sources with ours that add something (scripts/lib/map-sources.mjs), and what their details
 // list settles (map-details.mjs). A map goes in only when it is in the pane.
 const verdicts = read('data/catalogue/reference-verdicts.json').verdicts;
-const listed = mapSources({ rows: /** @type {any[]} */ (seriesOut.filter((s) => !s.topics)), descriptions, references: (id) => /** @type {any} */ (mapById.get(id))?.references || [], verdicts });
+/** @typedef {import('../../lib/map-sources.mjs').Description} Described */
+/** @typedef {import('../../lib/map-sources.mjs').DetailList} DetailList */
+const texts = /** @type {{ rows: Record<string, Described>, maps: Record<string, Described> }} */ ({ rows: descriptions.rows || {}, maps: descriptions.maps || {} });
+const listed = mapSources({ rows: seriesOut.filter((s) => !s.topics), descriptions: texts, references: (id) => /** @type {{ references?: import('../../lib/map-sources.mjs').Reference[] } | undefined} */ (mapById.get(id))?.references || [], verdicts });
 /** Where their details lists and our records differ, for the owner (--details-report <file>). @type {import('./map-details.mjs').Difference[]} */
 const detailDifferences = [];
 if (existsSync(rel('site/assets/i18n/place-name-fields.json'))) setIrishNameFields(read('site/assets/i18n/place-name-fields.json'));
@@ -1011,20 +1014,20 @@ for (const b of read('data/intake/phelim-description-heading-matches.json').bodi
 const providerKey = (/** @type {string} */ name) => providerIds.get(name) || name.toLowerCase();
 for (const s of seriesOut) {
   if (s.topics) continue;
-  const row = descriptions.rows?.[s.id];
+  const row = texts.rows[s.id];
   const members = [...s.members, ...(s.local || [])];
   // A row whose one list covers several maps keeps it whole, for the row itself.
   if (row?.sources && members.length > 1) { aboutDoc.rows[s.id] = row.sources; s.wholeSources = true; }
   const trail = [sectionLabelOfKind(s.kind), source.shelves.find((x) => x.id === s.shelf)?.name || '', s.fullName || s.name].join(' › ');
   for (const list of row?.details || []) {
-    if (list.fields.dates) detailDifferences.push(...settleCategory(list, { id: s.id, slug: s.slug, years: s.years, present: Boolean(s.present), scope: s.scope, by: /** @type {any} */ (describedBy(row)).by, links: (row.links || []).map((/** @type {{ url: string }} */ l) => l.url) }));
+    if (list.fields['dates']) detailDifferences.push(...settleCategory(list, { id: s.id, slug: s.slug, years: s.years, present: Boolean(s.present), scope: s.scope, by: /** @type {Described} */ (describedBy(row)).by || '', links: (row?.links || []).map((l) => l.url) }));
   }
   members.forEach((m, i) => {
-    const heading = descriptions.maps?.[m.id];
+    const heading = texts.maps[m.id];
     const base = listed.maps.get(m.id)?.base;
-    const own = heading || (base ? descriptions.maps?.[base] : undefined);
-    const lists = [...(heading?.details || []).filter((/** @type {any} */ d) => (d.map || m.id) === m.id), ...(base ? descriptions.maps[base].details || [] : []).filter((/** @type {any} */ d) => d.map === m.id),
-      ...(row?.details || []).filter((/** @type {any} */ d) => !d.fields.dates && (d.map ? d.map === m.id : i === 0))];
+    const own = heading || (base ? texts.maps[base] : undefined);
+    const lists = [...(heading?.details || []).filter((d) => (d.map || m.id) === m.id), ...(base ? texts.maps[base]?.details || [] : []).filter((d) => d.map === m.id),
+      ...(row?.details || []).filter((d) => !d.fields['dates'] && (d.map ? d.map === m.id : i === 0))];
     const { sources = [], further = [], downloads = [] } = listed.maps.get(m.id) || {};
     /** @type {import('./map-details.mjs').DetailsOut | undefined} */
     let details;
@@ -1039,11 +1042,11 @@ for (const s of seriesOut) {
         provider: rec.provider || [],
         section: trail,
         extent: s.scope,
-        labels: labelFieldsForDetails(/** @type {any} */ (layerBySource.get(m.id) || record)),
+        labels: labelFieldsForDetails(/** @type {Parameters<typeof labelFieldsForDetails>[0]} */ (/** @type {unknown} */ (layerBySource.get(m.id) || record))),
         features: rec.noCount ? null : rec.features || null,
         unit: rec.unit || s.name,
         licences: rights.licence ? [{ name: rights.licence.name, ...(rights.licence.url ? { url: rights.licence.url } : {}) }] : rights.licences.map((l) => ({ name: l.name, ...(l.url ? { url: l.url } : {}), credit: l.credit })),
-        links: (row?.links || []).map((/** @type {{ url: string }} */ l) => l.url),
+        links: (row?.links || []).map((l) => l.url),
       }, { providerKey, months: MONTH_NAMES });
       details = settled.details;
       detailDifferences.push(...settled.differences);

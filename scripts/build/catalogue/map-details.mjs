@@ -10,7 +10,7 @@
  */
 
 /** @typedef {string | { text: string, url?: string }[]} Words */
-/** One of their lists. @typedef {{ label?: string, map?: string, fields: Record<string, Words> }} DetailList */
+/** @typedef {import('../../lib/map-sources.mjs').DetailList} DetailList */
 /** A licence, with whom it covers where there is more than one. @typedef {{ name: string, url?: string, credit?: string[] }} LicenceOut */
 /**
  * @typedef {{ id: string, name: string, date: string, provider: string[], section: string, extent: string,
@@ -127,7 +127,7 @@ export function settleDetails(list, own, { providerKey, months }) {
 /**
  * A category's own list against its row: only compared, as the row shows its years, place and links already.
  * @param {DetailList} list
- * @param {{ id: string, slug: string, years?: number[], present: boolean, scope: string, by: string, links: string[] }} own
+ * @param {{ id: string, slug: string, years?: number[] | undefined, present: boolean, scope: string, by: string, links: string[] }} own
  * @returns {Difference[]}
  */
 export function settleCategory(list, own) {

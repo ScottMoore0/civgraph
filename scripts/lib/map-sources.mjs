@@ -25,7 +25,8 @@
 /** What becomes of one reference, and why. `of`: the number of the source of theirs it repeats. @typedef {{ map: string, url?: string, label?: string, verdict: VerdictKind, of?: string, reason: string }} Verdict */
 /** @typedef {{ id: string, label: string, of?: string }} Member */
 /** @typedef {{ id: string, members: Member[], local?: Member[] }} Row */
-/** @typedef {{ text?: unknown[], refs?: unknown, by?: string, sources?: SourceGroup[], details?: { label?: string, map?: string, fields: Record<string, string | Segment[]> }[] }} Description */
+/** One of their details lists (scripts/build/catalogue/map-details.mjs). @typedef {{ label?: string, map?: string, fields: Record<string, string | Segment[]> }} DetailList */
+/** @typedef {{ text?: unknown[], refs?: unknown, by?: string, links?: { label: string, url: string }[], sources?: SourceGroup[], details?: DetailList[] }} Description */
 /** @typedef {{ sources: SourceGroup[], further: Reference[], downloads: Reference[], base?: string }} MapSources */
 
 /** The key a reference is known by: its address, else its words. @param {Reference} r */
