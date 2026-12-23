@@ -192,31 +192,44 @@ test('no interpreted party label in the results has an occupation, a misspelt pa
 });
 
 test('the printed label is kept verbatim beside the interpreted one', () => {
-  // Ballymoney Town 1989, returned unopposed: the notice printed the occupation beside the party.
+  // Ballymoney Town 1989, returned unopposed: the result sheet prints the occupation beside the party (read from the
+  // page image, 1989 results PDF p. 18, 23 Dec 2026; ARK's typed copy had a comma, and "Businssman").
   const ballymoney = candidates.filter((c) => c.file === 'local-government-local-government-districts__1989-05-17.json');
   const row = (name) => ballymoney.find((c) => c.name === name && c.constituency === 'Ballymoney Town');
-  assert.deepEqual([row('James Johnston McKeown')?.party, row('James Johnston McKeown')?.printed], ['UUP', 'Shopkeeper, Ulster Unionist']);
-  assert.deepEqual([row('James Simpson')?.party, row('James Simpson')?.printed], ['UUP', 'Businssman Ulster Unionist']);
+  assert.deepEqual([row('James Johnston McKeown')?.party, row('James Johnston McKeown')?.printed], ['UUP', 'Shopkeeper - Ulster Unionist']);
+  assert.deepEqual([row('James Simpson')?.party, row('James Simpson')?.printed], ['UUP', 'Businessman Ulster Unionist']);
   assert.deepEqual([row('Samuel McConaghie')?.party, row('Samuel McConaghie')?.printed], ['DUP', 'DUP Civil Servant (Retired)']);
   assert.deepEqual([row('Robert McComb')?.party, row('Robert McComb')?.printed], ['Independent', 'Pensioner']);
 
-  // Every printed label a source-checked fix records reaches the results unchanged.
+  // Every printed label a source-checked fix records reaches the results unchanged; for the council
+  // elections of 1973 to 1997 the result sheet's own wording takes its place (owner, 23 Dec 2026), and all
+  // of those reach the results too.
+  const sheets = read('data/elections/ni-local/declaration-sheet-wording.json').contests;
   const fixes = read('data/elections/corrections/source-checked-fixes.json').records || [];
   const printedByDate = new Set(candidates.flatMap((c) => [c.printed, c.ballot].filter(Boolean)
     .map((text) => `${c.date}|${surname(c.name)}|${text}`)));
   let checked = 0;
   const lost = [];
+  for (const [file, contest] of Object.entries(sheets)) {
+    const date = file.split('/').at(-2);
+    for (const [key, text] of Object.entries(contest.candidates)) {
+      const name = key.split(' #')[0];
+      checked += 1;
+      if (!printedByDate.has(`${date}|${surname(name)}|${text}`)) lost.push(`${file}: ${name} "${text}"`);
+    }
+  }
+  assert.ok(checked > 7000, `checked the result sheets' wordings (${checked})`);
   for (const record of fixes) {
     const date = String(record.sourceFile || '').split('/').find((part) => /^\d{4}-\d{2}-\d{2}$/.test(part));
     if (!date) continue;
     for (const op of record.operations || []) {
       const printed = op.set?.Party_As_Printed;
-      if (op.op !== 'candidate' || typeof printed !== 'string' || !printed.trim()) continue;
+      if (op.op !== 'candidate' || typeof printed !== 'string' || !printed.trim() || sheets[record.sourceFile]) continue;
       checked += 1;
       if (!printedByDate.has(`${date}|${surname(op.name)}|${printed}`)) lost.push(`${record.sourceFile}: ${op.name} "${printed}"`);
     }
   }
-  assert.ok(checked > 100, `checked the fixes' printed labels (${checked})`);
+  assert.ok(checked > 7100, `checked the fixes' printed labels too (${checked})`);
   assert.deepEqual(lost, [], 'no printed label is lost or changed');
 
   // The interpretation rules never touch the printed label, in any source contest.

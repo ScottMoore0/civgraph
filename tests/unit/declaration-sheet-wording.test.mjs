@@ -12,7 +12,7 @@ import { printedLabelBeside, printedPartyWording } from '@civgraph/core/party-na
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (/** @type {string} */ f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
-/** @type {{ sources: Record<string, { url: string }>, noSheet: Record<string, string>, contests: Record<string, { sheet: string, page: number, candidates: Record<string, string>, nothingPrinted?: Record<string, string> }> }} */
+/** @type {{ sources: Record<string, { url: string }>, noWording: Record<string, string>, contests: Record<string, { sheet: string, page: number, candidates: Record<string, string>, nothingPrinted?: Record<string, string> }> }} */
 const FILE = read('data/elections/ni-local/declaration-sheet-wording.json');
 const nameOf = (/** @type {any} */ r) => String(r.candidateName || r.name || `${r.Firstname || ''} ${r.Surname || ''}`).trim();
 /** A contest as the build reads it, with and without the sheets' wording. @param {string} file */
@@ -39,7 +39,8 @@ test('every candidate of the seven council elections of 1973 to 1997 has the wor
     candidates += Object.keys(c.candidates).length;
     reasons += Object.keys(c.nothingPrinted || {}).length;
   }
-  assert.deepEqual([Object.keys(FILE.contests).length, candidates, reasons, Object.keys(FILE.noSheet).length], [692, 7022, 5, 2]);
+  for (const file of Object.keys(FILE.noWording)) assert.ok(read(file).source, `${file} is a contest on file`);
+  assert.deepEqual([Object.keys(FILE.contests).length, candidates, reasons, Object.keys(FILE.noWording).length], [692, 7022, 5, 8]);
 });
 
 test("the sheet's wording is not a ballot description, and two men of one name keep their own", () => {

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The description printed or written beside each candidate on the Electoral Office for Northern Ireland's declaration of result sheets, council elections of 1973 to 1997: the wording of the RESULTS sheet, which officials often shortened (\"O. Un.\", \"Indp. Un.\"). It is not necessarily what the ballot paper said; a ballot paper's or nomination statement's own wording goes in Ballot_Description (data/elections/ballot-descriptions.json and the source-checked fixes). The sheets of 1997 head the column \"Full Description (as given on the nomination paper)\". Spelling is kept as printed, slips included (\"Independant\", \"Progessive\"); capitals set for a whole word are not kept, ditto marks are written out, and the stops of the handwritten sheets (1973 and 1977) are given in one form. Read from the page images, with ARK's typed copies of the same sheets as a check. Keyed by the contest's file, then by the candidate's name as the contest reads after source-checked fixes (\"Name #candidate id\" where two share a name). nothingPrinted gives the reason a candidate has no wording; noSheet, the contests with no declaration sheet to read.",
+ "description": "The description printed or written beside each candidate on the Electoral Office for Northern Ireland's declaration of result sheets, council elections of 1973 to 1997: the wording of the RESULTS sheet, which officials often shortened (\"O. Un.\", \"Indp. Un.\"). It is not necessarily what the ballot paper said; a ballot paper's or nomination statement's own wording goes in Ballot_Description (data/elections/ballot-descriptions.json and the source-checked fixes). The sheets of 1997 head the column \"Full Description (as given on the nomination paper)\". Spelling is kept as printed, slips included (\"Independant\", \"Progessive\"); capitals set for a whole word are not kept, ditto marks are written out, and the stops of the handwritten sheets (1973 and 1977) are given in one form. Read from the page images, with ARK's typed copies of the same sheets as a check. Keyed by the contest's file, then by the candidate's name as the contest reads after source-checked fixes (\"Name #candidate id\" where two share a name). nothingPrinted gives the reason a candidate has no wording; noWording gives it for by-elections: no sheet is held, or the sheet's description column is blank for the candidates it covers. Every other by-election keeps the wording of the source it cites.",
  "sources": {
   "eoni-lg-1973": {
    "title": "Local Government Election Results 1973 (declaration of result sheets)",
@@ -45,9 +45,15 @@
    "original": "http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997"
   }
  },
- "noSheet": {
-  "data/elections-source/data/elections/local-government/1981-12-09/belfast-area-e.json": "By-election: no declaration sheet is held; the newspapers' words for the candidates are in the contest's own source note.",
-  "data/elections-source/data/elections/local-government/1983-06-29/belfast-area-d.json": "By-election: no declaration sheet is held; the newspapers' words for the candidates are in the contest's own source note."
+ "noWording": {
+  "data/elections-source/data/elections/local-government/1981-12-09/belfast-area-e.json": "No declaration sheet is held for this by-election; the newspapers' words for the candidates are in the contest's own source note.",
+  "data/elections-source/data/elections/local-government/1983-06-29/belfast-area-d.json": "No declaration sheet is held for this by-election; the reports cited give no wording for Jimmy Brown.",
+  "data/elections-source/data/elections/local-government/1987-03-19/castlereagh-east.json": "The Electoral Office's notice of result gives a description only for the member elected, not for Timothy William Morrow.",
+  "data/elections-source/data/elections/local-government/1987-09-17/doagh-road.json": "The Electoral Office's declaration of result has no description column.",
+  "data/elections-source/data/elections/local-government/1987-12-03/shore-road.json": "The Electoral Office's result sheet gives a description only for the member elected (Jean Boyd).",
+  "data/elections-source/data/elections/local-government/1988-04-21/antrim-line.json": "The Electoral Office's result sheet gives a description only for the member elected (John Blair).",
+  "data/elections-source/data/elections/local-government/1990-03-29/ballinderry.json": "The Electoral Office's result sheet for this by-election leaves the description column blank.",
+  "data/elections-source/data/elections/local-government/1990-05-09/enniskillen.json": "The Electoral Office's result sheet for this by-election leaves the description column blank."
  },
  "contests": {
   "data/elections-source/data/elections/local-government/1973-05-30/antrim-area-a.json": {

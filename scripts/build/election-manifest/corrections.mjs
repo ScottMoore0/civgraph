@@ -640,7 +640,7 @@ export function applyDeclarationSheetWording(resultPath, rawResult) {
   if (!wording) return rawResult;
   const of = (/** @type {string} */ name, /** @type {unknown} */ id) => wording.get(`${name} #${id ?? ''}`) ?? wording.get(name);
   for (const row of rawResult.Constituency?.countGroup || []) {
-    const text = of(fixCandidateName(row), row.Candidate_Id);
+    const text = of(fixCandidateName(row), row['Candidate_Id']);
     if (text) row['Party_As_Printed'] = text;
   }
   for (const candidate of rawResult.candidates || []) {
