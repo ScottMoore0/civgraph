@@ -102,6 +102,24 @@ export function datedList(s, rec) {
 export const isComplete = (r) => Boolean(r) && r?.status !== 'incomplete' && r?.status !== 'placeholder';
 
 /**
+ * Whether a row has no map to show: every map of it is still to be added (none is listed, or each is
+ * a placeholder), and it has no council maps. The list leaves such a row out until the reader asks
+ * for them (owner, 23 Dec 2026); the row's own maps decide, so a row that gains its first map shows,
+ * and one that loses its last goes.
+ * @param {CatalogueRow} s
+ * @param {RecordOf} rec
+ */
+export const hasNoMaps = (s, rec) => !s.local?.length && s.members.every((m) => rec(m.id)?.status === 'placeholder');
+
+/**
+ * Whether the list shows a row, as far as its having no maps goes: a row with a map always; one with
+ * none when the reader asks for them, when a search finds it, or when a link opened it.
+ * @param {boolean} noMaps
+ * @param {{ asked: boolean, searching: boolean, linked: boolean }} why
+ */
+export const listsRow = (noMaps, { asked, searching, linked }) => !noMaps || asked || searching || linked;
+
+/**
  * The edition a row of editions takes its count from: the latest, or the latest complete one when
  * the latest is incomplete; null when none is complete.
  * @param {CatalogueRow} s

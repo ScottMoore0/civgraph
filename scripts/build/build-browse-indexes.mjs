@@ -89,7 +89,7 @@ function main() {
   // all 80 dropped out and /browse/maps/data-2021-religion-catholic-ward said "Map not found".
   const rawEntriesById = new Map(normalizeArray(dataEntriesData.dataEntries).map((entry) => [entry.id, entry]));
   const statisticGeographies = statisticGeographyIds(rawMaps.filter((map) => publicIds.has(map.id)));
-  const maps = buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, thumbnailIds)
+  const maps = buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, thumbnailIds, readJson('data/catalogue/map-about.json', { maps: {} }).maps)
     .filter((entry) => (entry.type === 'data-entry'
       ? isPublicStatistic(rawEntriesById.get(entry.id), (id) => statisticGeographies.has(id))
       : publicIds.has(/** @type {string} */ (entry.id))));   // buildMaps keeps only records with an id

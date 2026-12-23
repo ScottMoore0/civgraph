@@ -10,7 +10,7 @@ Pages that are not the map application and not `/browse/`.
 | `api.html` | yes | `/pages/api`: the Civgraph API (version 1), linked from About, the footer, `llms.txt` and the agent guide |
 | `census-explorer.html` | yes | The Census Explorer, which fetches `data/census/explorer-bundle.json` at runtime |
 | `status.html` | yes | `/status`: progress figures, body stamped by `scripts/build/build-status.mjs` |
-| `licence.html`, `cite.html` | yes | `/pages/licence`, `/pages/cite`: public since 24 Nov 2026 (owner), linked from the footer and About and in the sitemap. `licence.html`'s per-source list is stamped from `data/database/source-ledger.json` by `scripts/build/build-licence-page.mjs` (`npm run check:licence-page`). Styles: `assets/pages/css/info.css` |
+| (retired) `licence.html`, `cite.html` | no | `/pages/licence` and `/pages/cite` redirect to About's Licensing and Citation sections (Phelim Birch's texts; owner, 18 and 23 Dec 2026). The per-source licence lists folded under Licensing are stamped from `data/database/source-ledger.json` by `scripts/build/build-licence-page.mjs` (`npm run check:licence-page`). |
 | `privacy.html`, `downloads.html` | yes | DRAFTS (11 Nov 2026), noindex and unlinked until the owner approves them. Each information page has a `live` flag in `packages/ui/src/templates/info-pages.js` that decides its noindex line and draft banner (the `site:draft-head` and `site:draft-banner` regions, stamped by `build-site-partials.mjs`), its footer link and its sitemap entry; no public page may link a draft (the `info-pages.test.mjs` unit test). |
 | `*-mock.html` | **no** — `.gitignore` excludes `pages/*-mock.html` | Nothing. Local design mocks. |
 

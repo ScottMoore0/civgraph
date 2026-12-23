@@ -31,7 +31,7 @@ import { catalogueLoadFailureText } from '../app/load-failure-text.mjs';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_ICONS, categoryShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
-import { esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
+import { plural, esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
 import { compactRowCreditLine, creditLine, derivedFromLines, rowCreditLine } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
@@ -49,7 +49,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
-import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
+import { catalogueTrail, comparable, detailHolders, hasNoMaps, listsRow, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -119,7 +119,7 @@ const BLANK_EFILTERS = { body: '', ekind: 'general', escope: '', from: null, to:
 
 const app = () => (typeof window !== 'undefined' ? /** @type {CatalogueApp | undefined} */ (window.__civgraphTest2?.['app']) : null);
 // JSON.parse(null), nothing stored, is null, so the empty record.
-/** @returns {{ v?: number, filters?: Partial<MapFilters>, efilters?: Partial<ElectionFilters>, opened?: string[], providerOrder?: unknown }} */
+/** @returns {{ v?: number, filters?: Partial<MapFilters>, efilters?: Partial<ElectionFilters>, opened?: string[], providerOrder?: unknown, withoutMaps?: unknown }} */
 const readStore = () => { try { return JSON.parse(/** @type {string} */ (sessionStorage.getItem(STORE))) || {}; } catch { return {}; } };
 // The map sections, each the maps of one kind.
 // [section, kind, label, icon]: the catalogue-kinds registry's kinds (data/registries/catalogue-kinds.json), in order.
@@ -159,7 +159,7 @@ export class CatalogueNext {
     // dispose() takes them away.
     this.lifecycle = new AbortController();
     // Two-state fields as flags, and placesReady as a latch (MA-L): reads and writes unchanged.
-    defineFlagFields(this, ['drawn', 'picking', 'electionsFirst', 'langNotice', 'filtersOpen', 'providerListOpen']);
+    defineFlagFields(this, ['drawn', 'picking', 'electionsFirst', 'langNotice', 'filtersOpen', 'providerListOpen', 'showWithoutMaps']);
     defineFlagFields(this, ['placesReady', 'contestsReady'], { latch: true });
     this.ui = ui;
     // Made by load() and mount(); what reads them before then tests for them first.
@@ -222,6 +222,12 @@ export class CatalogueNext {
     this.providerListOpen = false;
     /** @type {ProviderOrder} */
     this.providerOrder = providerOrderOf(saved.providerOrder);
+    // Categories with no maps are left out until asked for (owner, 23 Dec 2026); the choice is kept
+    // with the others. It says what the list holds rather than narrowing it, so it is not counted
+    // among the filters set, and clearing the filters leaves it. A link to one shows that one.
+    this.showWithoutMaps = saved.withoutMaps === true;
+    /** @type {Set<string>} */
+    this.linkedWithoutMaps = new Set();
     /** @type {ResizeObserver | null} follows the filter box's height (measureFilterBox) */
     this.filterBoxObserver = null;
     /** @type {HTMLElement | null} */
@@ -573,7 +579,10 @@ export class CatalogueNext {
     updateSlider(bar.querySelector('[data-cn-slider]'), bins, i, j, this.yearState(key));
     const undated = /** @type {HTMLElement | null} */ (bar.querySelector('[data-cn-undated-wrap]'));
     if (undated) setHidden(undated, !narrowed);
-    if (key === 'maps') MapsView.updateProviderFilter(bar, this.providerChoices());
+    if (key === 'maps') {
+      MapsView.updateProviderFilter(bar, this.providerChoices());
+      MapsView.updateWithoutMaps(bar, this);
+    }
   }
 
   /** The toolbar of the open tab (the filter box), if it has one. @returns {HTMLElement | null} */
@@ -699,8 +708,11 @@ export class CatalogueNext {
     if (!this.query) return '';
     const n = this.tabCounts();
     const others = /** @type {Array<[string, string, number]>} */ ([.../** @type {Array<[string, string, string]>} */ (SECTIONS).map(([id, , label]) => [id, label.toLowerCase(), n[id]]), ['elections', 'elections', n['elections']]]).filter(([id, , k]) => id !== this.openSection && k);
-    if (!others.length) return '';
-    return ` ${others.map(([id, label, k]) => `<button type="button" class="cn-link" data-cn-tab="${id}">${siteNumber(k)} in ${label}</button>`).join(', ')} match it.`;
+    const link = (/** @type {string} */ id, /** @type {string} */ text) => `<button type="button" class="cn-link" data-cn-tab="${id}">${text}</button>`;
+    const found = others.length ? ` ${others.map(([id, label, k]) => link(id, `${siteNumber(k)} in ${label}`)).join(', ')} match it.` : '';
+    // A category with no maps counts for no maps on its tab, so it is named apart (owner, 23 Dec 2026).
+    const bare = /** @type {Array<[string, string, string]>} */ (SECTIONS).map(([id, kind, label]) => /** @type {[string, string, number]} */ ([id, label.toLowerCase(), this.data.series.filter((s) => s.kind === kind && this.searchHits?.has(s.id) && this.withoutMaps(s)).length])).filter(([id, , k]) => id !== this.openSection && k);
+    return `${found}${bare.length ? ` ${bare.map(([id, label, k]) => link(id, `${plural(k, 'category', 'categories')} in ${label}`)).join(', ')} found with no maps yet.` : ''}`;
   }
 
   /* ================================================================ data helpers (used by the views) */
@@ -885,9 +897,36 @@ export class CatalogueNext {
     const m = s?.members.find((x) => x.id === mapId);
     const of = (s && m && topicOf(s, m)) || s;
     if (!of?.about) return '';
-    // The row's source lists come with the maps' descriptions (ensureMapAbout), on Details only.
-    const sources = this.mapAbout?.rows[of.id];
+    // A topic's own source list is its maps'; a row's are each map's own (mapSourcesHtml).
+    const sources = of !== s ? this.mapAbout?.rows[of.id] : undefined;
     return MapsView.aboutHtml(sources ? { ...of.about, sources } : of.about, { heading: of.name, sources: true });
+  }
+
+  /** A map's one list of sources for its Details page. @param {string} mapId @param {import('./catalogue-types.d.ts').CatalogueReference[]} references its own references */
+  mapSourcesHtml(mapId, references) { return MapsView.mapSourcesHtml(this.mapAbout?.maps[mapId], references); }
+
+  /** The facts a map's details list adds to its Details page. @param {string} mapId */
+  detailRowsHtml(mapId) {
+    const details = this.mapDetails(mapId);
+    return details ? MapsView.detailRowsHtml(details, mapId) : '';
+  }
+
+  /** What Phelim Birch's details list settles for a map, once the descriptions have come. @param {string} mapId */
+  mapDetails(mapId) { return this.mapAbout?.maps[mapId]?.details || null; }
+
+  /**
+   * The whole source list of an opened row whose one list covers several of its maps (Townlands), each
+   * part under the version it is for; '' for any other row. It comes with the maps' descriptions.
+   * @param {CatalogueRow} s
+   */
+  rowSourcesHtml(s) {
+    if (!s.wholeSources) return '';
+    if (this.mapAbout) return `<details class="cn-row-sources"><summary>Sources</summary>${MapsView.sourcesHtml(this.mapAbout.rows[s.id])}</details>`;
+    void this.ensureMapAbout().then(() => {
+      const box = this.root?.querySelector(`[data-cn-row-sources="${CSS.escape(s.id)}"]`);
+      if (box && this.mapAbout) box.outerHTML = this.rowSourcesHtml(s);
+    });
+    return `<div data-cn-row-sources="${s.id}"></div>`;
   }
 
   /** Whether the maps' descriptions have come (or a Details page need not wait for them). */
@@ -988,11 +1027,28 @@ export class CatalogueNext {
     });
   }
 
+  /** Whether every map of a row is still to be added (row-model.mjs). @param {CatalogueRow} s */
+  withoutMaps(s) { return hasNoMaps(s, (id) => this.rec(id)); }
+
+  /** How many of the open section's rows have no maps, whether or not the list shows them. */
+  withoutMapsCount() {
+    return this.data.series.filter((s) => s.kind === KIND_OF_SECTION[this.section] && this.withoutMaps(s)).length;
+  }
+
+  /** Show the categories with no maps, or leave them out again. @param {boolean} on */
+  setShowWithoutMaps(on) {
+    this.showWithoutMaps = on;
+    if (!on) this.linkedWithoutMaps.clear();
+    this.saveStore();
+    this.refreshResults();
+  }
+
   /**
    * Whether a row shows. ignoreFilters leaves out every filter of the box (Where, Provider, Years,
    * On the map), so the section's own count can stand beside the filtered one; a search still counts.
    * @param {CatalogueRow} s @param {{ ignoreYears?: boolean, ignoreSection?: boolean, ignoreProviders?: boolean, ignoreFilters?: boolean }} [options] */
   seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false, ignoreFilters = false } = {}) {
+    if (!listsRow(this.withoutMaps(s), { asked: this.showWithoutMaps, searching: this.searching, linked: this.linkedWithoutMaps.has(s.id) })) return false;
     if (ignoreFilters) return (ignoreSection || s.kind === KIND_OF_SECTION[this.section]) && (!this.searching || Boolean(this.searchHits?.has(s.id)));
     const f = this.filters;
     if (f.scope && !(s.scopes || [s.scope]).includes(f.scope)) return false;
@@ -1121,7 +1177,7 @@ export class CatalogueNext {
 
   saveStore() {
     try {
-      sessionStorage.setItem(STORE, JSON.stringify({ v: 3, filters: this.filters, efilters: this.efilters, opened: [...this.opened], providerOrder: this.providerOrder }));
+      sessionStorage.setItem(STORE, JSON.stringify({ v: 3, filters: this.filters, efilters: this.efilters, opened: [...this.opened], providerOrder: this.providerOrder, withoutMaps: this.showWithoutMaps }));
     } catch { /* private mode */ }
   }
 
@@ -1539,6 +1595,8 @@ export class CatalogueNext {
   revealSeries(s) {
     if (!s) return;
     this.opened.add(this.shelfIn(s));
+    // A category with no maps is shown for its link, with the maps to come, whatever the switch says.
+    if (this.withoutMaps(s)) { this.linkedWithoutMaps.add(s.id); this.showTodo.add(s.id); }
     if (!this.query && !this.seriesShown(s)) {
       this.filters = { ...BLANK_FILTERS };
       this.saveStore();
@@ -1805,6 +1863,10 @@ export class CatalogueNext {
       this.refreshResults();
       return;
     }
+    if (/** @type {Element} */ (e.target).matches?.('[data-cn-without-maps]')) {
+      this.setShowWithoutMaps(/** @type {HTMLInputElement} */ (e.target).checked);
+      return;
+    }
     const box = /** @type {HTMLInputElement | null} */ (/** @type {Element} */ (e.target).closest?.('[data-cn-year]'));
     if (!box) return;
     const key = /** @type {FilterKey} */ (box.dataset['key']);
@@ -1853,7 +1915,7 @@ export class CatalogueNext {
       // The dialog opens in the catalogue element it was asked from (a row, or the Details page's
       // actions, outside the list), so it is shown and takes the catalogue's tokens.
       case 'edit': this.suggestEdit(id, /** @type {HTMLElement | null} */ (el.closest('.cn')) || undefined); break;
-      case 'downloads': dataService.ensureStatistics(id).then(() => openMenu(el, this.downloadsFor(id), { label: 'Download' })); break;
+      case 'downloads': Promise.all([dataService.ensureStatistics(id), this.ensureMapAbout()]).then(() => openMenu(el, this.downloadsFor(id), { label: 'Download' })); break;
       case 'copy-link': this.copyLink(id, el); break;
       case 'cite': this.cite(id, this.seriesById.get(/** @type {string} */ (el.dataset['series'])), el); break;
       case 'row-link': this.copyRowLink(el.dataset['series'], el); break;
@@ -2270,6 +2332,8 @@ export class CatalogueNext {
     }
     if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: /** @type {{ geojson: string }} */ (full.files).geojson, download: true });
     for (const d of this.ui.getSourceDownloads?.(full) || []) if (d?.file) out.push({ label: d.label || 'Source file', icon: 'download', href: d.file, download: true });
+    // The publisher's own files of the data (reference-verdicts.json `download`): links, not sources.
+    for (const d of this.mapAbout?.maps[id]?.downloads || []) if (d.url) out.push({ label: d.label || d.url, icon: 'link', href: d.url, external: true });
     // The statistics CSVs are on the data bucket (data/census/ is not in the Pages build).
     if (full.isDataEntry) for (const file of statisticCsvs(/** @type {{ csv?: string, parts?: { csv?: string }[] }} */ (full))) out.push({ label: 'Statistics (CSV)', icon: 'download', href: cdnUrl(file), download: true });
     // The map drawn as a Wikipedia-style locator map of the current view (packages/map/app/map-image-export.js):
@@ -2335,7 +2399,7 @@ export class CatalogueNext {
       if (el.dataset['cnToggle']) { await this.toggleMap(el.dataset['cnToggle'], el); sync(); return; }
       const id = /** @type {string} */ (el.dataset['map']);
       switch (el.dataset['cnAct']) {
-        case 'downloads-data': openMenu(el, this.downloadsFor(id, { images: false }), { label: 'Download' }); break;
+        case 'downloads-data': void this.ensureMapAbout().then(() => openMenu(el, this.downloadsFor(id, { images: false }), { label: 'Download' })); break;
         case 'map-image': openMenu(el, this.mapImagesFor(id), { label: 'Map image' }); break;
         default: this.act(/** @type {string} */ (el.dataset['cnAct']), el);
       }

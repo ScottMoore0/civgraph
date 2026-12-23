@@ -46,7 +46,7 @@ test('every Licence page section a map can point at exists on the page', () => {
     assert.ok(rights in RIGHTS, `${rights} is a ledger rights value`);
     assert.match(page, new RegExp(`id="rights-${rights.toLowerCase().replace(/\./g, '\\.')}"`), `${rights}: no section on the Licence page`);
   }
-  assert.match(page, /<section id="sources">/);
+  assert.match(page, /<details class="licence-lists" id="sources">/);
   assert.equal(LICENCE_PAGE, '/pages/about#licence');
 });
 

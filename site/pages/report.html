@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=6c8012aad491">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=ee9f4b29d612">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=63cfdd7954cb">
@@ -103,25 +103,26 @@
 <p>Below is a form for reporting a mistake. Alternatively, you can directly reach out to the site owner at <a href="mailto:scott@civgraph.net">scott@civgraph.net</a>.</p>
 </div>
 <form class="mailto-form" method="post" data-mailto-form data-mailto-to="scott@civgraph.net" data-mailto-subject="Civgraph correction" aria-labelledby="report-title">
+<p class="mailto-form__key">*Required</p>
 <div class="mailto-field">
-<label for="report-contact">Contact (required)</label>
+<label for="report-contact">Contact*</label>
 <input type="text" id="report-contact" name="report-contact" required>
 </div>
 <div class="mailto-field">
-<label for="report-type">Mistake type (required)</label>
+<label for="report-type">Mistake type*</label>
 <select id="report-type" name="report-type" required><option value=""></option><option>Map</option><option>Demographic data</option><option>Election data</option><option>Other</option></select>
 </div>
 <div class="mailto-field">
-<label for="report-details">Details (required)</label>
+<label for="report-details">Details*</label>
 <p class="mailto-field__hint" id="report-details-hint">Describe the mistake, in as much or as little detail as you need</p>
 <textarea id="report-details" name="report-details" rows="6" required aria-describedby="report-details-hint"></textarea>
 </div>
 <div class="mailto-field">
-<label for="report-sources">Sources (optional)</label>
+<label for="report-sources">Sources</label>
 <input type="text" id="report-sources" name="report-sources">
 </div>
 <div class="mailto-field">
-<label for="report-file">Corrected file link (optional)</label>
+<label for="report-file">Corrected file link</label>
 <input type="text" id="report-file" name="report-file">
 </div>
 <a class="cg-button cg-button--primary mailto-form__send" href="mailto:scott@civgraph.net?subject=Civgraph%20correction" data-mailto-send>Report a correction</a>
@@ -141,7 +142,7 @@
 <a href="/pages/about">About</a>
 <a href="/pages/api">API</a>
 <a href="/pages/contact">Contact</a>
-<a href="/pages/cite">How to cite</a>
+<a href="/pages/report">Report a mistake</a>
 <a href="/pages/submit">Submit a map</a>
 </nav>
 </div>

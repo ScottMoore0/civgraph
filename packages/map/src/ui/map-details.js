@@ -134,10 +134,11 @@ export class MapDetailsMethods {
         // A map's own description where the catalogue shows one (a census statistic's says what it
         // measures and over which areas: catalogue/row-model.mjs ownDescription), the same text its
         // row shows when opened.
-        // Then the map's own description and numbered sources from Phelim Birch's document
-        // (descriptions.json `maps`, owner 10 Dec 2026), credited, under its row's, with the row's
-        // source lists. Those are not in the first load: the first Details page asks for them
-        // (?view=map-about) and shows "Loading..." until they come, or nothing if they don't.
+        // Then the map's own description from Phelim Birch's document (descriptions.json `maps`,
+        // owner 10 Dec 2026), credited, under its row's. It, the map's one list of sources and what
+        // their details list adds to the facts are not in the first load: the first Details page asks
+        // for them (?view=map-about) and shows "Loading..." until they come, or our own references
+        // alone if they don't (fillAbout below).
         const ownText = ownDescription(map);
         const catalogue = nextCatalogue && !ownText ? this._catalogueNext : null;
         const awaitingAbout = Boolean(catalogue?.ensureMapAbout && !catalogue.mapAboutLoaded);
@@ -149,7 +150,8 @@ export class MapDetailsMethods {
             ? (catalogueAbout || aboutLoading ? `<div class="catalogue-detail__description" data-catalogue-about>${catalogueAbout}${aboutLoading}</div>` : '')
             : (map.description ? `<div class="catalogue-detail__description">${this.escapeHtml(map.description)}</div>` : '');
 
-        // Build references HTML (Wikipedia-style numbered list)
+        // Build references HTML (Wikipedia-style numbered list), the classic pane's. The catalogue at
+        // /maps has one list, "Sources" (catalogue/view-maps.js mapSourcesHtml; owner, 23 Dec 2026).
         const referencesHtml = (map.references || []).map((ref, i) => {
             const num = i + 1;
             const label = ref.label ? this.escapeHtml(ref.label) : ref.url;
@@ -230,6 +232,45 @@ export class MapDetailsMethods {
         let labelProperty = englishField;
         if (irishField) labelProperty = englishField ? `${englishField} (English), ${irishField} (Irish)` : `${irishField} (Irish)`;
 
+        /** The map's facts, with what Phelim Birch's details list settles once it has come. */
+        const metaHtml = () => {
+            const details = catalogue?.mapDetails?.(map.id) || null;
+            const named = [['English', details?.labels?.english], ['Irish', details?.labels?.irish], ['Ulster-Scots', details?.labels?.ulsterScots]].filter(([, field]) => field);
+            const property = named.length ? (named.length === 1 && details?.labels?.english ? this.escapeHtml(details.labels.english) : named.map(([language, field]) => `${this.escapeHtml(field)} (${language})`).join(', ')) : labelProperty;
+            const credit = map.provider ? this.escapeHtml(creditLine(map.provider, derivedFromLines(map.sourceCredits))) : 'Unknown';
+            return `
+                <div class="catalogue-detail__meta-row">
+                    <span class="catalogue-detail__meta-label">${details ? 'Creator' : 'Provider'}</span>
+                    <span class="catalogue-detail__meta-value">${details?.creator ? this.escapeHtml(details.creator) : credit}</span>
+                </div>
+                ${names?.trail.length ? `
+                <div class="catalogue-detail__meta-row">
+                    <span class="catalogue-detail__meta-label">Section</span>
+                    <span class="catalogue-detail__meta-value catalogue-detail__trail">${names.trail.map((t) => this.escapeHtml(t)).join(' › ')}</span>
+                </div>` : !nextCatalogue ? `
+                <div class="catalogue-detail__meta-row">
+                    <span class="catalogue-detail__meta-label">Category</span>
+                    <span class="catalogue-detail__meta-value">${this.escapeHtml(categoryName)}</span>
+                </div>` : ''}
+                ${statisticHtml}
+                ${map.slug && !nextCatalogue ? `
+                <div class="catalogue-detail__meta-row">
+                    <span class="catalogue-detail__meta-label">Slug</span>
+                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${this.escapeHtml(map.slug)}</span>
+                </div>` : ''}
+                ${property ? `
+                <div class="catalogue-detail__meta-row">
+                    <span class="catalogue-detail__meta-label">Label Property</span>
+                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${property}</span>
+                </div>` : ''}${details ? catalogue?.detailRowsHtml?.(map.id) || '' : ''}`;
+        };
+        /** The map's one list of sources; the classic pane keeps its References. */
+        const sourcesHtml = () => (nextCatalogue
+            ? (awaitingAbout && !catalogue?.mapAboutLoaded && !aboutFailed ? '<p class="cn-about__loading" role="status">Loading...</p>' : this._catalogueNext?.mapSourcesHtml?.(map.id, map.references || []) || '')
+            : (referencesHtml ? `<div class="catalogue-detail__section-title">References</div>
+                <div class="catalogue-detail__references">${referencesHtml}</div>` : ''));
+        let aboutFailed = false;
+
         detailView.innerHTML = `
             <button class="catalogue-detail__back" id="catalogueBackLink">Back to Catalogue</button>
 
@@ -250,38 +291,9 @@ export class MapDetailsMethods {
             wrapperClass: 'map-card__actions catalogue-detail__actions'
         })}
 
-            <div class="catalogue-detail__meta">
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Provider</span>
-                    <span class="catalogue-detail__meta-value">${map.provider ? this.escapeHtml(creditLine(map.provider, derivedFromLines(map.sourceCredits))) : 'Unknown'}</span>
-                </div>
-                ${names?.trail.length ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Section</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__trail">${names.trail.map((t) => this.escapeHtml(t)).join(' › ')}</span>
-                </div>` : !nextCatalogue ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Category</span>
-                    <span class="catalogue-detail__meta-value">${this.escapeHtml(categoryName)}</span>
-                </div>` : ''}
-                ${statisticHtml}
-                ${map.slug && !nextCatalogue ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Slug</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${this.escapeHtml(map.slug)}</span>
-                </div>` : ''}
-                ${labelFields.english || labelFields.irish ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Label Property</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${labelProperty}</span>
-                </div>` : ''}
-            </div>
+            <div class="catalogue-detail__meta" data-map-meta>${metaHtml()}</div>
 
-            ${referencesHtml ? `
-            <div class="catalogue-detail__section">
-                <div class="catalogue-detail__section-title">References</div>
-                <div class="catalogue-detail__references">${referencesHtml}</div>
-            </div>` : ''}
+            <div class="catalogue-detail__section" data-map-sources>${sourcesHtml()}</div>
 
             ${statistic && canRank(statistic) ? statisticRanksBoxHtml() : ''}
             ${variantsHtml}
@@ -318,7 +330,10 @@ export class MapDetailsMethods {
         // So does a source that is another Civgraph map (catalogue/view-maps.js sourcesHtml), also
         // once the descriptions have come and been drawn in.
         const aboutBox = /** @type {HTMLElement | null} */ (detailView.querySelector('[data-catalogue-about]'));
-        aboutBox?.addEventListener('click', (event) => {
+        const metaBox = /** @type {HTMLElement} */ (detailView.querySelector('[data-map-meta]'));
+        const sourcesBox = /** @type {HTMLElement} */ (detailView.querySelector('[data-map-sources]'));
+        if (!sourcesBox.innerHTML) sourcesBox.remove();
+        const follow = (/** @type {Event} */ event) => {
             // Words that name another row of the catalogue (view-maps.js wordsHtml) open that row in the list.
             const row = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-cn-goto]'));
             if (row) {
@@ -332,13 +347,18 @@ export class MapDetailsMethods {
             if (!a) return;
             event.preventDefault();
             this.showCatalogueDetailView(String(a.dataset['detailMap']));
-        });
-        if (aboutBox && catalogue && awaitingAbout) {
+        };
+        aboutBox?.addEventListener('click', follow);
+        sourcesBox.addEventListener('click', follow);
+        if (catalogue && awaitingAbout) {
             void catalogue.ensureMapAbout().then(() => {
-                if (!aboutBox.isConnected) return;
+                if (!metaBox.isConnected) return;
+                aboutFailed = !catalogue.mapAboutLoaded;
                 const html = `${catalogue.rowAboutHtml?.(map.id) || ''}${catalogue.mapAboutHtml?.(map.id) || ''}`;
-                if (html) aboutBox.innerHTML = html;
-                else aboutBox.remove();
+                if (aboutBox) { if (html) aboutBox.innerHTML = html; else aboutBox.remove(); }
+                metaBox.innerHTML = metaHtml();
+                sourcesBox.innerHTML = sourcesHtml();
+                if (!sourcesBox.innerHTML) sourcesBox.remove();
             });
         }
 

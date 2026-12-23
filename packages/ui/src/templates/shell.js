@@ -190,6 +190,8 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
 // The footer's Submit a map opens Phelim Birch's Submission form (owner approval, 18 Dec 2026); until then it
 // was a mailto with a written message.
 const SUBMIT_MAP_HREF = '/pages/submit';
+// Phelim Birch's form, in place of How to cite (owner, 23 Dec 2026).
+const REPORT_HREF = '/pages/report';
 
 export function footer() {
   return raw([
@@ -209,6 +211,7 @@ export function footer() {
     '<a href="/pages/contact">Contact</a>',
     // The information pages the owner has made public (each page's `live` flag, info-pages.js).
     ...footerLinks(),
+    `<a href="${REPORT_HREF}">Report a mistake</a>`,
     `<a href="${SUBMIT_MAP_HREF}">Submit a map</a>`,
     '</nav>',
     '</div>',

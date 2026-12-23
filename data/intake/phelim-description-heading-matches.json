@@ -52,6 +52,16 @@
    "row": "Methods of Travel to Work",
    "id": "census-statistics-travel-method",
    "how": "the topic he names for every heading of the row in sheet 5 (21 Dec 2026)"
+  },
+  {
+   "row": "Administrative Counties (Northern Ireland)",
+   "id": "counties-counties--ni",
+   "how": "the row \"Administrative Counties\" of Northern Ireland, whose place their heading puts after its name (23 Dec 2026)"
+  },
+  {
+   "row": "Rural and Urban Districts (Northern Ireland)",
+   "id": "local-government-administrative-areas",
+   "how": "the row \"Rural and Urban Districts\" of Northern Ireland, whose place their heading puts after its name (23 Dec 2026)"
   }
  ],
  "matches": [
@@ -2078,6 +2088,224 @@
    "heading": "",
    "id": "ni-listed-buildings",
    "how": "on the site already: the sources under his row, whose one map this is; the map has since joined Heritage Sites & Landmarks (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Education and Library Boards",
+   "heading": "1984",
+   "id": "elb-1984",
+   "how": "the row has two maps and their document two headings; the other is 1993. The site dates and labels this one 1985 (23 Dec 2026)"
+  },
+  {
+   "row": "Gaeltacht Areas",
+   "heading": "Language Planning Areas",
+   "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "how": "the row's Language Planning Areas map, whose label it is"
+  }
+ ],
+ "groups": [
+  {
+   "in": "townlands-townlands",
+   "label": "Ungeneralised",
+   "map": "all-ireland-townlands",
+   "how": "the all-island map, made from the two datasets it lists"
+  },
+  {
+   "in": "townlands-townlands",
+   "label": "1:50000",
+   "map": "osni-open-data-50k-boundaries-townlands",
+   "how": "the version of that name"
+  },
+  {
+   "in": "townlands-townlands",
+   "label": "Dún Laoghaire-Rathdown",
+   "map": "dlr-townland-boundaries",
+   "how": "the version of that name"
+  },
+  {
+   "in": "townlands-townlands",
+   "label": "Fingal",
+   "map": "townlands-in-fcc3",
+   "how": "the version of that name"
+  },
+  {
+   "in": "townlands-townlands",
+   "label": "Mid Ulster",
+   "map": "mid-ulster-council-townlands2",
+   "how": "the version of that name"
+  },
+  {
+   "in": "townlands-townlands",
+   "label": "South Dublin",
+   "map": "townlands-2015-sdcc1",
+   "how": "the version of that name"
+  },
+  {
+   "in": "local-government-municipal-districts",
+   "label": "",
+   "map": "roi-municipal-districts-2019",
+   "how": "the national map: its first source is the national dataset"
+  },
+  {
+   "in": "local-government-municipal-districts",
+   "label": "Westmeath",
+   "map": "oda-map-00639-municipal-district",
+   "how": "the version of that name"
+  },
+  {
+   "in": "provinces-1955",
+   "label": "Ungeneralised",
+   "map": "provinces-1955",
+   "how": "the map under the heading; its other version is the generalised one"
+  },
+  {
+   "in": "provinces-1955",
+   "label": "Generalised 20m (Republic of Ireland)",
+   "map": "tailte-province-boundaries-generalised-20m",
+   "how": "the version of that name"
+  },
+  {
+   "in": "provinces-1955",
+   "label": "Republic of Ireland (Generalised 20m)",
+   "map": "tailte-province-boundaries-generalised-20m",
+   "how": "the version of that name"
+  },
+  {
+   "in": "ni-1921",
+   "label": "Ungeneralised",
+   "map": "ni-1921",
+   "how": "the map under the heading; its other version is the 1:50,000 one"
+  },
+  {
+   "in": "ni-1921",
+   "label": "1:50000",
+   "map": "osni-ni-outline",
+   "how": "the version of that name"
+  },
+  {
+   "in": "lgd-1993",
+   "label": "Largescale",
+   "map": "lgd-1993",
+   "how": "the map under the heading; its other version is the 1:50,000 one"
+  },
+  {
+   "in": "lgd-1993",
+   "label": "1:50000",
+   "map": "osni-open-data-50k-boundaries-local-government-districts-1993",
+   "how": "the version of that name"
+  },
+  {
+   "in": "tailte-gaeltacht-boundaries-ungeneralised",
+   "label": "Ungeneralised",
+   "map": "roi-gaeltacht-areas",
+   "how": "its one source is the CSO's Census 2011 file, which is this version, not Tailte Éireann's ungeneralised file added since"
+  },
+  {
+   "in": "tailte-gaeltacht-boundaries-ungeneralised",
+   "label": "Generalised 20m",
+   "map": "tailte-gaeltacht-boundaries-generalised-20m",
+   "how": "the version of that name"
+  },
+  {
+   "in": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "label": "",
+   "map": "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m",
+   "how": "its one source is Tailte Éireann's \"Generalised 20m\" dataset, which is this version"
+  },
+  {
+   "in": "eds-2019",
+   "label": "Dublin City",
+   "map": "dcc-electoral-divisions",
+   "how": "the version of that name"
+  },
+  {
+   "in": "eds-2019",
+   "label": "Dún Laoghaire-Rathdown",
+   "map": "ed-boundaries-dlr",
+   "how": "the version of that name"
+  },
+  {
+   "in": "eds-2019",
+   "label": "County Dublin",
+   "map": "electoral-divisions-fcc2",
+   "how": "the version of that name"
+  },
+  {
+   "in": "eds-2019",
+   "label": "Galway City",
+   "map": "oda-map-00343-galway-city-electoral-divisions",
+   "how": "the version of that name"
+  },
+  {
+   "in": "eds-2019",
+   "label": "Monaghan",
+   "map": "district-electoral-divisions-boundaries",
+   "how": "the version of that name"
+  },
+  {
+   "in": "roi-lea-2019",
+   "label": "Dún Laoghaire-Rathdown",
+   "map": "dlr-local-electoral-areas",
+   "how": "the version of that name"
+  },
+  {
+   "in": "roi-lea-2019",
+   "label": "Galway County",
+   "map": "oda-map-00153-local-election-areas",
+   "how": "the version of that name"
+  },
+  {
+   "in": "roi-lea-2014",
+   "label": "Roscommon",
+   "map": "oda-map-00140-electoral-areas-roscommon",
+   "how": "the version of that name"
+  },
+  {
+   "in": "dail-2013",
+   "label": "South Dublin",
+   "map": "oda-map-00101-dail-constituencies-2013-sdcc",
+   "how": "the version of that name"
+  },
+  {
+   "in": "bedrock-geology-11000000-ireland-roini-itm",
+   "label": "1:1,000,000",
+   "map": "bedrock-geology-11000000-ireland-roini-itm",
+   "how": "the map under the heading, at that scale"
+  },
+  {
+   "in": "bedrock-geology-11000000-ireland-roini-itm",
+   "label": "1:250,000 Northern Ireland",
+   "map": "gsni-bedrock-geology-polygons-250k",
+   "how": "the version of that name"
+  },
+  {
+   "in": "gsi-bedrock-boreholes-50k",
+   "label": "1:50,000",
+   "map": "gsi-bedrock-boreholes-50k",
+   "how": "the map under the heading: its data is the 1:50,000 dataset"
+  },
+  {
+   "in": "gsi-bedrock-boreholes-50k",
+   "label": "1:100,000",
+   "map": "bedrock-boreholes-150000-ireland-roi-itm-unverified",
+   "how": "the version of that name"
+  },
+  {
+   "in": "dcc-traffic-signals-and-scats-sites-locations",
+   "label": "Traffic signals only",
+   "map": "dcc-traffic-signal-sites-juctions",
+   "how": "the version of the signalled junctions only"
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Land & Property Services (Ordnance Survey of Northern Ireland)",
+   "provider": "osni",
+   "how": "their full name for the body our records call Land & Property Services (OSNI)"
+  },
+  {
+   "name": "Local Government Boundaries Commissioner for Northern Ireland",
+   "provider": "lgbc-ni",
+   "how": "the Commissioner whose office our records name as the Commission"
   }
  ]
 }

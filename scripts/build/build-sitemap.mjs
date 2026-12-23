@@ -128,7 +128,7 @@ export const TOP_LEVEL_PAGES = [
   // Phelim Birch's two forms (owner approval 18 Dec 2026).
   '/pages/report',
   '/pages/submit',
-  // The information pages the owner has made public (Licence and How to cite since 24 Nov 2026).
+  // The information pages the owner has made public (none now: Licence and How to cite are sections of About).
   ...livePages().map((p) => p.path),
 ];
 

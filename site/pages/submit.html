@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=6c8012aad491">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=ee9f4b29d612">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=63cfdd7954cb">
@@ -104,44 +104,45 @@
 <p>Below is a form for submitting data or a map to be added to the site. Alternatively, you can directly reach out to the site owner at <a href="mailto:scott@civgraph.net">scott@civgraph.net</a>.</p>
 </div>
 <form class="mailto-form" method="post" data-mailto-form data-mailto-to="scott@civgraph.net" data-mailto-subject="Civgraph map submission" aria-labelledby="submit-title-h">
+<p class="mailto-form__key">*Required</p>
 <div class="mailto-field">
-<label for="submit-contact">Contact (required)</label>
+<label for="submit-contact">Contact*</label>
 <input type="text" id="submit-contact" name="submit-contact" required>
 </div>
 <div class="mailto-field">
-<label for="submit-type">Submission type (required)</label>
+<label for="submit-type">Submission type*</label>
 <select id="submit-type" name="submit-type" required><option value=""></option><option>Map</option><option>Demographic data</option><option>Election data</option><option>Other</option></select>
 </div>
 <div class="mailto-field">
-<label for="submit-title">Title (required)</label>
+<label for="submit-title">Title*</label>
 <input type="text" id="submit-title" name="submit-title" required>
 </div>
 <div class="mailto-field">
-<label for="submit-description">Description (required)</label>
+<label for="submit-description">Description*</label>
 <textarea id="submit-description" name="submit-description" rows="6" required></textarea>
 </div>
 <div class="mailto-field">
-<label for="submit-sources">Sources (required)</label>
+<label for="submit-sources">Sources*</label>
 <textarea id="submit-sources" name="submit-sources" rows="6" required></textarea>
 </div>
 <div class="mailto-field">
-<label for="submit-licence">Licence (optional)</label>
+<label for="submit-licence">Licence</label>
 <input type="text" id="submit-licence" name="submit-licence">
 </div>
 <div class="mailto-field">
-<label for="submit-date">Date/month/year (required)</label>
+<label for="submit-date">Date/month/year*</label>
 <input type="text" id="submit-date" name="submit-date" required>
 </div>
 <div class="mailto-field">
-<label for="submit-creator">Creator (required)</label>
+<label for="submit-creator">Creator*</label>
 <input type="text" id="submit-creator" name="submit-creator" required>
 </div>
 <div class="mailto-field">
-<label for="submit-section">What section/category/series should your submission be in? (required)</label>
+<label for="submit-section">What section/category/series should your submission be in?*</label>
 <input type="text" id="submit-section" name="submit-section" required>
 </div>
 <div class="mailto-field">
-<label for="submit-place">Is your submission based in the Republic of Ireland, Northern Ireland or both? (required)</label>
+<label for="submit-place">Is your submission based in the Republic of Ireland, Northern Ireland or both?*</label>
 <select id="submit-place" name="submit-place" required><option value=""></option><option>Republic of Ireland</option><option>Northern Ireland</option><option>Both</option></select>
 </div>
 <div class="mailto-field" data-show-for="Map" data-show-of="submit-type">
@@ -149,7 +150,7 @@
 <input type="text" id="submit-label" name="submit-label">
 </div>
 <div class="mailto-field" data-show-for="Demographic data|Election data" data-show-of="submit-type">
-<label for="submit-maps">What map(s) should your submission use? (required)</label>
+<label for="submit-maps">What map(s) should your submission use?*</label>
 <input type="text" id="submit-maps" name="submit-maps" required>
 </div>
 <a class="cg-button cg-button--primary mailto-form__send" href="mailto:scott@civgraph.net?subject=Civgraph%20map%20submission" data-mailto-send>Submit a map</a>
@@ -169,7 +170,7 @@
 <a href="/pages/about">About</a>
 <a href="/pages/api">API</a>
 <a href="/pages/contact">Contact</a>
-<a href="/pages/cite">How to cite</a>
+<a href="/pages/report">Report a mistake</a>
 <a href="/pages/submit">Submit a map</a>
 </nav>
 </div>

@@ -133,10 +133,10 @@ function target(c, s, t) {
   return { id, name: `${statisticName(s, memberOf(s, id))}: on the map` };
 }
 
-/** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t @param {string} [label] @param {string} [state] */
-function chipHtml(c, s, t, label = t.name, state = '') {
+/** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t @param {string} [state] */
+function chipHtml(c, s, t, state = '') {
   const { id, name } = target(c, s, t);
-  return `<button type="button" class="cn-chip${state}" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" data-topic="${esc(t.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}" style="--c:${s.color};--on:${inkOn(String(s.color))}"><span class="cn-chip__dot" aria-hidden="true"></span>${icon('check', 'cn-icon cn-chip__check')}<span class="cn-chip__label">${esc(label)}</span></button>`;
+  return `<button type="button" class="cn-chip${state}" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" data-topic="${esc(t.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}" style="--c:${s.color};--on:${inkOn(String(s.color))}"><span class="cn-chip__dot" aria-hidden="true"></span>${icon('check', 'cn-icon cn-chip__check')}<span class="cn-chip__label">${esc(t.name)}</span></button>`;
 }
 
 /**
@@ -149,7 +149,7 @@ export function topicChipsHtml(c, s) {
   const some = topics.some((t) => !found(c, s, t));
   const list = topics.map((t) => ({ t, hit: some && found(c, s, t), out: !passes(c, s, t) }));
   return list.sort((a, b) => Number(b.hit) - Number(a.hit) || Number(a.out) - Number(b.out))
-    .map((x) => chipHtml(c, s, x.t, x.t.name, `${x.hit ? ' cn-chip--hit' : ''}${x.out ? ' cn-chip--out' : ''}`)).join('');
+    .map((x) => chipHtml(c, s, x.t, `${x.hit ? ' cn-chip--hit' : ''}${x.out ? ' cn-chip--out' : ''}`)).join('');
 }
 
 /** The statistic a search named by more than its topic ("catholic 1911"), said on the row; '' when it named none. @param {CatalogueNext} c @param {CatalogueRow} s */
@@ -202,14 +202,6 @@ export function syncCards(c) {
     button.dataset['cnToggle'] = id;
     button.setAttribute('aria-label', name);
   }
-}
-
-/** The topics most asked for, above the rows: one tap puts each on the map. @param {CatalogueNext} c */
-export function picksHtml(c) {
-  const order = c.data.subjects.flatMap((sub) => sub.series);
-  const rows = c.query ? [] : c.data.series.filter((s) => s.topics?.some((t) => t.pick)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-  if (!rows.length) return '';
-  return `<div class="cn-picks" role="group" aria-label="Quick picks">${rows.map((s) => (s.topics || []).filter((t) => t.pick).map((t) => chipHtml(c, s, t, t.pick)).join('')).join('')}</div>`;
 }
 
 /**

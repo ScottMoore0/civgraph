@@ -70,12 +70,15 @@ export function refMarks(numbers) {
 /**
  * The numbered references, each item id="ref-N" (N its number from cite()).
  * @param {Refs | readonly Citation[] | null | undefined} refs
- * @param {{ title?: Interpolation }} [options]
+ * @param {{ title?: Interpolation, then?: { from: number, title: Interpolation } }} [options]
+ *   then: a second heading before reference number `from` (a map's "Further sources"), the numbers running on
  */
-export function refList(refs, { title = 'References' } = {}) {
+export function refList(refs, { title = 'References', then } = {}) {
   const items = refs ? ('items' in refs && typeof refs.items === 'function' ? refs.items() : /** @type {readonly Citation[]} */ (refs)) : [];
   if (!items.length) return '';
-  return html`<section class="cg-reflist" aria-labelledby="references"><h2 id="references">${title}</h2><ol class="cg-citations">${items.map((item, i) => html`<li id="ref-${i + 1}">${citationLine(item)}</li>`)}</ol></section>`;
+  const list = (/** @type {readonly Citation[]} */ part, /** @type {number} */ start) => html`<ol class="cg-citations"${attrs({ start: start > 1 ? String(start) : null })}>${part.map((item, i) => html`<li id="ref-${start + i}">${citationLine(item)}</li>`)}</ol>`;
+  const at = then && then.from > 1 && then.from <= items.length ? then.from : 0;
+  return html`<section class="cg-reflist" aria-labelledby="references"><h2 id="references">${title}</h2>${at && then ? html`${list(items.slice(0, at - 1), 1)}<h3>${then.title}</h3>${list(items.slice(at - 1), at)}` : list(items, 1)}</section>`;
 }
 
 /**

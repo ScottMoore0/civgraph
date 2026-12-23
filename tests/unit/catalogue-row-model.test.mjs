@@ -9,7 +9,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { alternateDatesText, catalogueTrail, comparable, countEdition, datedList, detailHolders, isAlternateDate, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
+import { alternateDatesText, catalogueTrail, comparable, countEdition, datedList, detailHolders, hasNoMaps, isAlternateDate, listsRow, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
 import { otherSubject } from '../../scripts/build/catalogue/records.mjs';
 
 /** @type {Record<string, any>} */
@@ -211,6 +211,21 @@ test('stripItems: the editions in order; the chosen years first; a search\'s mat
   assert.deepEqual(ids(stripItems(ed, [{ id: 't' }])), ['a', 'b', 'c']);
   assert.deepEqual(ids(stripItems(ed, [{ id: 't' }], { showTodo: true, dateOf: (id) => dates[id], hits: new Set(['c']) })), ['a', 'todo:t', 'b', 'c']);
   assert.deepEqual(ids(stripItems(ed, [{ id: 't' }], { showTodo: true })), ['a', 'b', 'c', 'todo:t']);
+});
+
+test('hasNoMaps: only a row whose every map is still to be added; listsRow: such a row waits until asked for, searched for or linked to', () => {
+  const rec = (id) => ({ p: { status: 'placeholder' }, q: { status: 'placeholder' }, drawn: {}, part: { status: 'incomplete' } })[id];
+  const row = (members, local) => ({ id: 'r', members: members.map((id) => ({ id })), ...(local ? { local: local.map((id) => ({ id })) } : {}) });
+  assert.ok(hasNoMaps(row([]), rec));
+  assert.ok(hasNoMaps(row(['p', 'q']), rec));
+  // One map, even an incomplete one, or a council's, is a map.
+  assert.ok(!hasNoMaps(row(['p', 'drawn']), rec));
+  assert.ok(!hasNoMaps(row(['part']), rec));
+  assert.ok(!hasNoMaps(row([], ['drawn']), rec));
+  const no = { asked: false, searching: false, linked: false };
+  assert.ok(listsRow(false, no));
+  assert.ok(!listsRow(true, no));
+  for (const why of ['asked', 'searching', 'linked']) assert.ok(listsRow(true, { ...no, [why]: true }), why);
 });
 
 test('neighbours: the maps either side on the strip; none past either end or for a map not listed', () => {

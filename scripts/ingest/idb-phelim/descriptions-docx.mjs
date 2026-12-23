@@ -9,7 +9,9 @@
  * Nothing here rewords anything: the words are his, run for run; only the XML is taken away.
  *
  * His note at the head of the document: "Anything in red is AI-written and is to be rewritten
- * manually". A run's colour is kept, so that what is red can be left out (isRed).
+ * manually". A run's colour is kept, so that what is red can be left out (isRed). Red in a details
+ * list is another thing: a value they do not know and ask for ("Creator: ?"), so it does not make
+ * the text above it red.
  */
 
 /**
@@ -35,10 +37,16 @@
  * @typedef {{ label: string, items: SourceItem[], empty: string[] }} SourceGroup
  */
 /**
- * What the document says under a heading: its paragraphs, its source lists, the paragraphs after
- * the sources that are not sources (`trailing`, reported, never imported) and whether any of it is
- * red (`red`: the colours seen).
- * @typedef {{ paragraphs: Segment[][], sources: SourceGroup[], trailing: Segment[][], red: string[] }} Body
+ * A details list ("Creator: Phelim Birch", "Licence: CC BY 4.0" ...; Dec 2026): its fields in their
+ * order, each value as written with its links. `label` is that of the source list it stands under
+ * ("Fingal"), which names the version of the map it describes.
+ * @typedef {{ label: string, fields: { name: DetailField, segments: Segment[] }[] }} DetailList
+ */
+/**
+ * What the document says under a heading: its paragraphs, its source lists, its details lists, the
+ * paragraphs after the sources that are none of these (`trailing`, reported, never imported) and
+ * whether any of it is red (`red`: the colours seen).
+ * @typedef {{ paragraphs: Segment[][], sources: SourceGroup[], details: DetailList[], trailing: Segment[][], red: string[] }} Body
  */
 /** @typedef {Body & { heading: string, order: number }} DocMap */
 /** @typedef {Body & { heading: string, order: number, maps: DocMap[] }} DocRow */
@@ -177,8 +185,42 @@ function splitNumber(segments) {
   return { n: /** @type {string} */ (m[1]), segments: [...tail, ...segments.slice(1)] };
 }
 
+/**
+ * The fields of their details lists, by their names for them: a map's, then a category's.
+ * @typedef {'name' | 'date' | 'description' | 'creator' | 'section' | 'extent' | 'labelEnglish' | 'labelIrish' | 'labelUlsterScots' | 'featureCount' | 'id' | 'further' | 'licence' | 'dates' | 'countSource'} DetailField
+ */
+/** @type {ReadonlyMap<string, DetailField>} */
+export const DETAIL_FIELDS = new Map([
+  ['Layer list/details page/tab name', 'name'], ['Date/month/year', 'date'], ['Description', 'description'],
+  ['Creator', 'creator'], ['Section', 'section'], ['Geographical extent', 'extent'],
+  ['Label property (English)', 'labelEnglish'], ['Label property (Irish)', 'labelIrish'], ['Label property (Ulster-Scots)', 'labelUlsterScots'],
+  ['Feature count', 'featureCount'], ['ID', 'id'], ['Further information', 'further'], ['Licence', 'licence'],
+  ['Date/month/year range', 'dates'], ['Feature count source', 'countSource'],
+]);
+
+/**
+ * A line of a details list: its field and its value, the field's name and colon taken off.
+ * @param {Segment[]} segments
+ * @returns {{ name: DetailField, segments: Segment[] } | null}
+ */
+export function detailLine(segments) {
+  const text = plain(segments);
+  const colon = text.indexOf(':');
+  const name = colon > 0 ? DETAIL_FIELDS.get(text.slice(0, colon).trim()) : undefined;
+  if (!name) return null;
+  let skip = colon + 1 + (/^\s*/.exec(text.slice(colon + 1))?.[0].length || 0);
+  /** @type {Segment[]} */
+  const value = [];
+  for (const s of segments) {
+    const rest = s.text.slice(Math.min(skip, s.text.length));
+    skip = Math.max(0, skip - s.text.length);
+    if (rest) value.push({ ...s, text: rest });
+  }
+  return { name, segments: value };
+}
+
 /** @returns {Body} */
-const emptyBody = () => ({ paragraphs: [], sources: [], trailing: [], red: [] });
+const emptyBody = () => ({ paragraphs: [], sources: [], details: [], trailing: [], red: [] });
 
 /**
  * Adds one body paragraph to a heading's body: a "Sources" line opens a list, a numbered line
@@ -189,11 +231,20 @@ const emptyBody = () => ({ paragraphs: [], sources: [], trailing: [], red: [] })
 function addParagraph(body, p) {
   const text = plain(p.runs);
   if (!text.trim()) return;
-  for (const r of p.runs) if (r.text.trim() && isRed(r.color) && !body.red.includes(r.color.toLowerCase())) body.red.push(r.color.toLowerCase());
   const segments = segmentsOf(p.runs);
+  const detail = detailLine(segments);
+  if (!detail) for (const r of p.runs) if (r.text.trim() && isRed(r.color) && !body.red.includes(r.color.toLowerCase())) body.red.push(r.color.toLowerCase());
   const heading = SOURCES_HEADING.exec(text);
   if (heading) { body.sources.push({ label: (heading[1] || '').trim(), items: [], empty: [] }); return; }
   const open = body.sources[body.sources.length - 1];
+  if (detail) {
+    const label = open?.label || '';
+    const last = body.details[body.details.length - 1];
+    // A field said again, or a new source list before it, begins the next list.
+    if (last && last.label === label && !last.fields.some((f) => f.name === detail.name)) last.fields.push(detail);
+    else body.details.push({ label, fields: [detail] });
+    return;
+  }
   if (open && SOURCE_ITEM.test(text)) {
     const { n, segments: rest } = splitNumber(segments);
     if (plain(rest).trim()) open.items.push({ n, segments: rest });

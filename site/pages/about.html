@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=6c8012aad491">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=ee9f4b29d612">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=63cfdd7954cb">
@@ -105,7 +105,7 @@
 </section>
 <main id="main-content">
 <div class="wrap wrap--wide">
-<nav class="info-toc" aria-label="On this page"><a href="#custom-maps">Custom maps</a><a href="#place-names">Place names</a><a href="#contributing">Contributing</a><a href="#credits">Credits</a><a href="#licence">Licence</a></nav>
+<nav class="info-toc info-toc--titled" aria-labelledby="toc-title"><p class="info-toc__title" id="toc-title">Table of contents</p><a href="#about">About Civgraph</a><a href="#custom-maps">Custom maps</a><a href="#place-names">Place names</a><a href="#contributing">Contributing</a><a href="#credits">Credits</a><a href="#citation">Citation</a><a href="#licensing">Licensing</a></nav>
 <section id="about">
 <p>Civgraph is a hub for civic data concerning Ireland: digitised maps of boundaries, routes and places, scanned maps, demographic and census data, data on elections, candidates and government officials, parliamentary votes and discussions, surveys and opinion polls and civic or otherwise relevant documents. By bringing all of this together, we have built a “civic graph” of sorts through the links between them, hence the name. Much of our collection is freely available online on various portals and archives (particularly <a href="https://www.opendatani.gov.uk/" rel="noopener">OpenDataNI</a> and <a href="https://data.gov.ie/" rel="noopener">data.gov.ie</a>), but can be difficult to find, view and make use of. Bringing this data and information together is even more difficult, and this problem is only exacerbated by Ireland’s division into two polities. Civgraph exists as a solution to these issues, and is firmly a cross-border project.</p>
 <p>In addition to our collected data, our site’s volunteer team has also done a considerable amount of digitisation work ourselves (more information on how we do this below). Boundary maps in particular are crucial for demographic and election data, due to how often administrative and electoral boundaries are redrawn. In future, we hope to give our users more freedom to create whatever analyses they can think of using our vast collection of data and information. This is a long-term goal, and at present we are mostly occupied with adding to this collection. However, we have been doing some trial work involving an analysis of the geographical distribution of support for Irish unity since 1989. We hope to build a tool that will make meaningful contributions to the conversation around Irish constitutional change, among other things.</p>
@@ -128,12 +128,12 @@
 <section id="custom-maps">
 <h2>Custom maps</h2>
 <p>Over 100 digitised maps have been custom-made by our volunteer team for Civgraph, with more being actively worked on. All of our maps are made using <a href="https://qgis.org/" rel="noopener">QGIS</a>. Here is a step-by-step guide on how we do it, using our very first map (Northern Ireland’s 1984 wards) as our example:</p>
-<ul>
+<ol class="method-steps">
 <li>Use whatever’s already been digitised as your starting point. In our case, that would be the 1992 ward boundaries.</li>
 <li>Obtain the boundaries’ legal definitions. In our case, they can be found at <a href="https://www.legislation.gov.uk/nisr/1984/208/contents/made" rel="noopener">legislation.gov.uk</a> (the order refers to a series of maps, which Scott was able to obtain from the Ordnance Survey of Northern Ireland).</li>
 <li>If the boundaries are derived from other sets of boundaries (e.g. Dáil constituencies from electoral divisions, district electoral areas from wards), make use of those boundaries. In our case, a map of townlands was used, and some of the boundary lines aligned with historic constituency boundaries already digitised by <a href="https://parlconst.org" rel="noopener">parlconst.org</a>.</li>
 <li>If the boundaries need to be drawn from scratch (e.g. <a href="https://en.wikipedia.org/wiki/Metes_and_bounds" rel="noopener">metes and bounds</a> descriptions), make sure to use maps from the time period as a reference. University College Dublin Library has <a href="https://libguides.ucd.ie/findingmaps/intro" rel="noopener">an excellent directory of such maps</a> (and is also kind enough to include Civgraph on it. Thank you UCD!). In our case, the aforementioned Ordnance Survey maps were utilised.</li>
-</ul>
+</ol>
 <p>After much time (which may or may not include spending weeks tracking down the relevant sources) and effort (unless you’re lucky and had most of the boundaries already), you will have a complete custom-made Irish boundary map. Congratulations!</p>
 </section>
 <section id="place-names">
@@ -161,56 +161,31 @@
 <li>District Electoral Divisions (Northern Ireland)</li>
 </ul>
 </section>
-<section id="credits">
-<h2>Credits</h2>
-<ul class="credits">
-<li><a href="https://x.com/ScottMoore0" rel="noopener">Scott Moore</a> - project founder and manager, website development, data collection, digitised Northern Ireland maps, Northern Ireland map category descriptions</li>
-<li><a href="https://acoci.dev/" rel="noopener">Alessio Coci</a> - website development and design, icon design</li>
-<li><a href="https://x.com/PaddyMatthews" rel="noopener">Paddy Matthews</a> - digitised Republic of Ireland/pre-partition maps</li>
-<li><a href="https://bsky.app/profile/phelimbirch.bsky.social" rel="noopener">Phelim Birch</a> - digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)</li>
-</ul>
+<!-- Phelim Birch's Citation section (their page-text Doc, 21 Dec 2026), verbatim (owner approval, 23 Dec
+     2026): the useful parts of the How to cite page, whose address /pages/cite leads here
+     (site/_redirects). The year and the date are the day the page is read (assets/pages/js/about.js). -->
+<section id="citation">
+<h2>Citation</h2>
+<p>Each map and series of maps on our Maps page has a <svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="quote" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+<path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg> button that allows you to cite the map/series in various formats. For individual maps, this button can be found at their details page. Always make sure that the map’s original creator is credited in your citation.</p>
+<p>If you want to cite the site as a whole, use these details:</p>
+<p class="cite-block">Civgraph contributors (<span data-today="year">{current year}</span>). Civgraph: the civic record of Ireland. https://civgraph.net (accessed <span data-today="date">{current date}</span>).</p>
+<p>For individual pages, just replace the URL and page title.</p>
 </section>
-<!-- The Licence page's content, moved here whole (owner approval, 18 Dec 2026); /pages/about#licence
-     redirects to this section (site/_redirects). Its per-source list is still stamped and checked
-     by scripts/build/build-licence-page.mjs (npm run build:licence-page / check:licence-page). -->
-<section id="licence" class="about-licence">
-<h2>Licence</h2>
-<p>What you may do with Civgraph's records, maps and downloads, the licence of each source they come from, and how to credit both.</p>
-<nav class="info-toc" aria-label="On this page"><a href="#short">In short</a><a href="#own">Civgraph's own work</a><a href="#exceptions">Where a record says otherwise</a><a href="#sources">Other sources</a><a href="#basemaps">Background maps</a><a href="#software">The software</a><a href="#credit">How to credit</a><a href="#personal">Personal data</a><a href="#concerns">Rights concerns</a></nav>
-
-<section id="short">
-<h3>In short</h3>
-<ul>
-<li>Civgraph's own compiled data and original text are released under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">Creative Commons Attribution 4.0 licence (CC BY 4.0)</a>. You may reuse them for any purpose, including commercially, as long as you credit Civgraph.</li>
-<li>Much of what Civgraph shows comes from other bodies. That material keeps its own licence, listed below, and each asks for its own credit. Crediting Civgraph alone is not enough.</li>
-<li>Every record says where it came from, and a map or record that names a licence of its own is under that licence.</li>
-</ul>
-</section>
-
-<section id="own">
-<h3>Civgraph's own work: CC BY 4.0</h3>
-<p>Civgraph's own work is what it compiles and writes: the election results it has compiled and checked, the links it has made between people, places, offices and events, the counts it derives (such as Words in parliament), the catalogue descriptions and other original text on the site, and the downloads that package them. Unless a record says otherwise, this work is released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>.</p>
-<p>Some election results are taken from sources under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, such as Wikipedia and the Irish Department of Housing's open data. Those are released under that licence, in <a href="/elections/data/">download files of their own</a>.</p>
-<p>You may copy it, publish it, adapt it and use it commercially, as long as you:</p>
-<ul>
-<li>credit Civgraph, and link to the record or to civgraph.net;</li>
-<li>say if you changed it;</li>
-<li>also follow the licence of the original source, below.</li>
-</ul>
-</section>
-
-<section id="exceptions">
-<h3>Where a record says otherwise</h3>
-<p>A map or record that names its own licence is under that licence, whatever this page says in general.</p>
-<ul>
-<li><strong>Contributed digitisations.</strong> Maps digitised by volunteers are credited to them by name on each map. Some, such as Poor Law Unions, 1911, record that they are released under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, and that licence applies to them.</li>
-<li><strong>Maps and records from another body.</strong> A boundary drawn by Ordnance Survey of Northern Ireland, Tailte Éireann or a statistics office, or a record taken from a parliament or an archive, stays under that body's licence. The record names the body.</li>
-</ul>
-</section>
-
-<section id="sources">
-<h3>Material from other sources</h3>
-<p>Civgraph draws on many public bodies and open projects. Their material stays under their licence, and each record names its source. The sources Civgraph holds and may publish are listed below by licence, from Civgraph's public source ledger. Where a single map or record says something more specific, the record applies.</p>
+<!-- Phelim Birch's Licensing section (the same Doc), verbatim (owner approval, 23 Dec 2026), in place of
+     the Licence page's text that was moved here on 18 Dec 2026. /pages/licence, and the site's links to
+     #licence, lead here. The two lists under it are records, not prose: map pages link to their rows
+     (#standing-..., #rights-...), and they hold the credit each licence asks for. They are stamped and
+     checked by scripts/build/build-licence-page.mjs (npm run build:licence-page / check:licence-page). -->
+<section id="licensing" class="about-licence">
+<h2 id="licence">Licensing</h2>
+<p>Civgraph and its custom maps/data are released under the <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0) licence</a>, meaning you may use them so long as you give credit and note if you made any changes. Maps and data we have compiled from other sources have their own separate licences, which can be found at their details pages. Some of the collection has no licence specified and some is under the public domain or expired copyright, anything in these categories is marked as such. If you reuse any of our data concerning people (election candidates, government officials), note that our licence does not include data protection.</p>
+<p>The background map used on our Maps page is drawn by OpenFreeMap from OpenMapTiles and OpenStreetMap data (if this map cannot be reached, we use standard OpenStreetMap as a backup), and its copyright notice is permanently displayed at the bottom.</p>
+<p>Our website code is released under the MIT licence, which is publicly displayed via the LICENSE and NOTICE files on <a href="https://github.com/ScottMoore0/civgraph" rel="noopener">our GitHub page</a>.</p>
+<p>If you believe anything on the site has the wrong licence, is missing its licence, breaks the terms of its licence or is incorrectly credited, please contact us.</p>
+<details class="licence-lists" id="sources">
+<summary><h3>Material from other sources</h3></summary>
 <!-- licence:standing -->
 <h4 id="standing-licences">Standing licences by publisher</h4>
 <p>A map that records no licence of its own is under its publisher's standing licence below, where the map comes from that publisher's open data; a later edition of a map is under the licence of the map it was made from. A map made by publishers under different licences is under each of them, and its page names each licence with the publisher it covers. A map made from another's map, such as one assembled from Paddy Matthews' district electoral divisions, is under its maker's licence and names its source's licence beside the source. A map with a publisher not listed here, or not from that publisher's open data, names none until it is reviewed. As of 2026-12-03.</p>
@@ -324,47 +299,23 @@
 <li><strong><a href="https://irishelectionliterature.com/" rel="noopener noreferrer" target="_blank">Irish Election Literature</a></strong><span>Irish Election Literature</span></li>
 </ul>
 <h4 id="rights-own-work">Civgraph's own work and contributed work</h4>
-<p>CC BY 4.0, unless the map or record names another licence: see &quot;Civgraph's own work&quot; and &quot;Where a record says otherwise&quot; above. Credit: <em>Civgraph (civgraph.net) and its named contributors.</em></p>
+<p>CC BY 4.0, unless the map or record names another licence. Credit: <em>Civgraph (civgraph.net) and its named contributors.</em></p>
 <ul class="sources-list">
 <li><strong><a href="https://civgraph.net" rel="noopener noreferrer" target="_blank">Civgraph NI election results compilation (own work)</a></strong><span>Civgraph</span></li>
 <li><strong><a href="https://civgraph.net" rel="noopener noreferrer" target="_blank">Irish Digitised Boundaries (contributed digitisations: EDs, DEDs, wards, constituencies, townlands)</a></strong><span>Civgraph contributors</span></li>
 <li><strong><a href="https://civgraph.net/lawmakers/words" rel="noopener noreferrer" target="_blank">Words in parliament: word and phrase counts (Civgraph-derived)</a></strong><span>Civgraph (from the Oireachtas, NI Assembly and Parliament of Northern Ireland debates)</span></li>
 </ul>
 <!-- /licence:sources -->
-<h4>Scans of old works</h4>
-<p>Civgraph's scans of books, debates and Acts whose copyright has expired are offered without any new copyright claim. Use them as you would the originals.</p>
+</details>
 </section>
-
-<section id="basemaps">
-<h3>Background maps</h3>
-<p>The background map on <a href="/maps/">/maps/</a> is not Civgraph's. By default it is <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap</a>'s own map, served by the OpenStreetMap Foundation (© OpenStreetMap contributors, under the Open Database Licence). If it cannot be reached, the map of <a href="https://www.openstreetmap.de/" rel="noopener noreferrer" target="_blank">OpenStreetMap Germany</a> (FOSSGIS e.V.) is shown instead, and if that cannot be reached either, a map drawn by <a href="https://openfreemap.org/" rel="noopener noreferrer" target="_blank">OpenFreeMap</a> from <a href="https://openmaptiles.org/" rel="noopener noreferrer" target="_blank">OpenMapTiles</a> and OpenStreetMap data. Other background maps you can choose credit their own providers. The map always shows the credit for the background in use: keep it on any screenshot.</p>
-</section>
-
-<section id="software">
-<h3>The software</h3>
-<p>The code that runs Civgraph is released under the <a href="https://opensource.org/license/mit" rel="noopener noreferrer" target="_blank">MIT licence</a>. It is public, in the <a href="https://github.com/ScottMoore0/civgraph" rel="noopener noreferrer" target="_blank">Civgraph code repository</a> on GitHub: the licence is its <a href="https://github.com/ScottMoore0/civgraph/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">LICENSE</a> file, and its <a href="https://github.com/ScottMoore0/civgraph/blob/main/NOTICE" rel="noopener noreferrer" target="_blank">NOTICE</a> file explains the scope.</p>
-<p>The MIT licence covers the software only. It does not relicense any of the data: Civgraph's own compiled data and text are under CC BY 4.0, as above, and material from other sources keeps its own licence, including the data files kept in the repository. The browser code includes third-party open-source packages under their own licences, whose notices ship with it.</p>
-<p>Civgraph's own icons, for elections and the map shelves, are drawn by Alessio Coci and licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>, not MIT. Credit them as "Icons by Alessio Coci, CC BY-SA 4.0", and share anything you make from them under the same licence.</p>
-</section>
-
-<section id="credit">
-<h3>How to credit</h3>
-<p>Give both Civgraph and the original source. For example:</p>
-<p class="cite-block">Source: Civgraph (https://civgraph.net), CC BY 4.0, compiled from the Electoral Office for Northern Ireland's result sheets (Open Government Licence v3.0).</p>
-<p>For a map:</p>
-<p class="cite-block">Boundaries: [map title], digitised by [the contributors the map names] for Civgraph ([the licence the map names]). Background map: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.</p>
-<p>For academic citations, see <a href="/pages/cite">How to cite</a>.</p>
-</section>
-
-<section id="personal">
-<h3>Personal data</h3>
-<p>Civgraph's records name candidates and office-holders. A licence covers copyright and database rights, not data protection. If you reuse records about living people, data protection law applies to what you do with them.</p>
-</section>
-
-<section id="concerns">
-<h3>If you hold rights in something here</h3>
-<p>If you think something on Civgraph is published against its licence, or wrongly credited, email <a href="mailto:Scott@civgraph.net?subject=Civgraph%20rights%20question">Scott@civgraph.net</a> with a link to it. We will look into it promptly, and take it down while we check if that is needed.</p>
-</section>
+<section id="credits">
+<h2>Credits</h2>
+<ul class="credits">
+<li><a href="https://x.com/ScottMoore0" rel="noopener">Scott Moore</a> - project founder and manager, website development, data collection, digitised Northern Ireland maps, Northern Ireland map category descriptions</li>
+<li><a href="https://acoci.dev/" rel="noopener">Alessio Coci</a> - website development and design, icon design</li>
+<li><a href="https://x.com/PaddyMatthews" rel="noopener">Paddy Matthews</a> - digitised Republic of Ireland/pre-partition maps</li>
+<li><a href="https://bsky.app/profile/phelimbirch.bsky.social" rel="noopener">Phelim Birch</a> - digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)</li>
+</ul>
 </section>
 </div>
 </main>
@@ -382,7 +333,7 @@
 <a href="/pages/about">About</a>
 <a href="/pages/api">API</a>
 <a href="/pages/contact">Contact</a>
-<a href="/pages/cite">How to cite</a>
+<a href="/pages/report">Report a mistake</a>
 <a href="/pages/submit">Submit a map</a>
 </nav>
 </div>
@@ -443,5 +394,6 @@
 <script src="/assets/pages/js/07-fallback-stats.js"></script>
 <script src="/assets/pages/js/08-fallback-reveal.js"></script>
 <script src="/assets/pages/js/09-animations.js"></script>
+<script type="module" src="/assets/pages/js/about.js"></script>
 </body>
 </html>

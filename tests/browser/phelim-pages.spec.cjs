@@ -99,9 +99,10 @@ for (const size of SIZES) {
       await expect(page.locator('main h1')).toHaveText('Report a mistake');
       await expect(page.locator('main .plain__lead')).toHaveText('Below is a form for reporting a mistake. Alternatively, you can directly reach out to the site owner at scott@civgraph.net.');
       const form = page.locator('form[data-mailto-form]');
-      await expect(form.locator('label')).toHaveText(['Contact (required)', 'Mistake type (required)', 'Details (required)', 'Sources (optional)', 'Corrected file link (optional)']);
+      await expect(form.locator('label')).toHaveText(['Contact*', 'Mistake type*', 'Details*', 'Sources', 'Corrected file link']);
       await expect(form.locator('#report-type option')).toHaveText(['', 'Map', 'Demographic data', 'Election data', 'Other']);
       await expect(form.locator('.mailto-field__hint')).toHaveText('Describe the mistake, in as much or as little detail as you need');
+      await expect(form.locator('.mailto-form__key')).toHaveText('*Required');
       const send = form.getByRole('link', { name: 'Report a correction' });
       // Nothing filled in: the click opens nothing and the browser points at the first empty field.
       await send.click();
@@ -133,7 +134,7 @@ for (const size of SIZES) {
       await form.locator('#submit-type').selectOption('Election data');
       await expect(label).toBeHidden();
       await expect(maps).toBeVisible();
-      await expect(maps.locator('label')).toHaveText('What map(s) should your submission use? (required)');
+      await expect(maps.locator('label')).toHaveText('What map(s) should your submission use?*');
       await expect(form.locator('#submit-place option')).toHaveText(['', 'Republic of Ireland', 'Northern Ireland', 'Both']);
       const answers = { '#submit-contact': 'A reader', '#submit-title': 'Results', '#submit-description': 'Ward results', '#submit-sources': 'A newspaper', '#submit-date': '1973', '#submit-creator': 'A reader', '#submit-section': 'Elections', '#submit-maps': 'Wards 1973' };
       for (const [sel, value] of Object.entries(answers)) await form.locator(sel).fill(value);
@@ -148,6 +149,9 @@ for (const size of SIZES) {
     test('the footer and Contact lead to the two forms', async ({ page }) => {
       await page.goto('/pages/contact.html');
       await expect(page.locator('footer .ftr__nav').getByRole('link', { name: 'Submit a map' })).toHaveAttribute('href', '/pages/submit');
+      // In place of How to cite (owner, 23 Dec 2026).
+      await expect(page.locator('footer .ftr__nav').getByRole('link', { name: 'Report a mistake' })).toHaveAttribute('href', '/pages/report');
+      await expect(page.locator('footer')).not.toContainText('How to cite');
       await expect(page.locator('main').getByRole('link', { name: 'submitting data/a map to the site' })).toHaveAttribute('href', '/pages/submit');
       await expect(page.locator('main').getByRole('link', { name: 'reporting mistakes' })).toHaveAttribute('href', '/pages/report');
     });
@@ -189,20 +193,37 @@ for (const size of SIZES) {
       expect(await page.locator('.browse-group-link:visible').count()).toBe(0);
       await noSidewaysScroll(page);
     });
-    test('About: his text, the logo for a heading, his sections, and the Licence section', async ({ page }) => {
+    test('About: his text, the logo for a heading, his sections, the numbered steps, the citation of the day', async ({ page }) => {
       await page.goto('/pages/about.html');
       await expect(page.locator('h1')).toHaveText('About Civgraph');
       await expect(page.locator('h1 img')).toBeVisible();
-      await expect(page.locator('main h2')).toHaveText(['Custom maps', 'Place names', 'Contributing', 'Credits', 'Licence']);
+      await expect(page.locator('main h2')).toHaveText(['Custom maps', 'Place names', 'Contributing', 'Citation', 'Licensing', 'Credits']);
       await expect(page.locator('#about p').first()).toContainText('Civgraph is a hub for civic data concerning Ireland');
       await expect(page.locator('#about .cta-row a')).toHaveText(['View our maps/data', 'Browse our catalogue', 'Use our apps']);
       await expect(page.locator('#contributing a[href="/pages/submit"]')).toHaveText('here');
       await expect(page.locator('#contributing a[href="/pages/report"]')).toHaveText('here');
       await expect(page.locator('#credits li')).toHaveCount(4);
-      await expect(page.locator('#licence #own h3')).toHaveText("Civgraph's own work: CC BY 4.0");
+      await expect(page.locator('nav.info-toc a')).toHaveText(['About Civgraph', 'Custom maps', 'Place names', 'Contributing', 'Credits', 'Citation', 'Licensing']);
+      for (const id of await page.locator('nav.info-toc a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))) await expect(page.locator(id)).toHaveCount(1);
+      await expect(page.locator('#custom-maps ol.method-steps > li')).toHaveCount(4);
+      const now = new Date();
+      await expect(page.locator('#citation .cite-block')).toHaveText(new RegExp(`^Civgraph contributors \\(${now.getFullYear()}\\)\\. Civgraph: the civic record of Ireland\\. https://civgraph\\.net \\(accessed \\d{1,2} [A-Z][a-z]+ ${now.getFullYear()}\\)\\.$`));
+      await expect(page.locator('#licensing > p').first()).toContainText('meaning you may use them so long as you give credit and note if you made any changes.');
+      // The licence of each source is folded; a map page's link to one opens it.
+      await expect(page.locator('#sources')).not.toHaveAttribute('open', '');
+      await page.goto('/pages/privacy.html');
+      await page.goto('/pages/about.html#standing-osni');
+      await expect(page.locator('#standing-osni')).toBeInViewport();
       await expect(page.locator('a[href="/pages/status"]')).toHaveCount(0);
       await expect(page.locator('.stat-table, [data-stat]')).toHaveCount(0);
       await expect(page.locator('footer a[href="/pages/about#licence"]')).toHaveCount(1);
+      await noSidewaysScroll(page);
+    });
+    test('404: the text says what happened and leads to Maps, Browse, Home and Contact', async ({ page }) => {
+      await page.goto('/404.html');
+      await expect(page.locator('main h1')).toHaveText('Error 404: Page not found');
+      await expect(page.locator('main p')).toHaveText(['The current URL does not match any page on Civgraph. The page you’re looking for may have been moved or renamed, or you may have mistyped the URL. To find it, try using the search features on our Maps or Browse pages or return to our homepage.', 'If you reached this page from a link somewhere else on the site, please contact us to report the error.']);
+      expect(await page.locator('main a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['/maps/', '/browse/', '/', '/pages/contact']);
       await noSidewaysScroll(page);
     });
     test('Footer: the Licence link is as light as the footer’s other links, in both themes', async ({ page }) => {

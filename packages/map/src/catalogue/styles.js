@@ -155,8 +155,11 @@ export const CATALOGUE_CSS = `
 .cn .cn-row__thumb .catalogue-flat__toc-thumb, .cn .cn-erow__thumb .catalogue-flat__toc-thumb { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
 .cn .cn-row__thumb .catalogue-flat__toc-thumb--fallback, .cn .cn-erow__thumb .catalogue-flat__toc-thumb--fallback { display: block; width: 40px; height: 40px; border-radius: 7px; }
 .cn-thumb-none { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 7px;
-  color: var(--c, var(--cn-muted)); background: color-mix(in srgb, var(--c, #888) 14%, var(--cn-surface)); border: 1px solid var(--cn-line); }
+  /* Part of it the words' colour, so a row whose own colour is near the page's still shows, in both themes. */
+  color: color-mix(in srgb, var(--c, #888) 60%, var(--cn-text)); background: color-mix(in srgb, var(--c, #888) 14%, var(--cn-surface)); border: 1px solid var(--cn-line); }
 .cn-thumb-none .cn-icon { width: 20px; height: 20px; }
+/* A series of statistics has its subject's icon where other rows have a small map (Phelim Birch, Dec 2026). */
+.cn-thumb-none--subject .cn-icon { width: 28px; height: 28px; }
 .cn-row__title { grid-column: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; align-items: center; text-align: left;
   border: 0; background: none; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; min-height: 40px; }
 .cn-row__title:hover { background: var(--cn-hover); }
@@ -232,6 +235,14 @@ export const CATALOGUE_CSS = `
 .cn-about__list { list-style: none; margin: 0; padding: 0; }
 .cn-about__list li { margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; }
 .cn-about__num { color: var(--cn-muted, var(--color-text-muted)); }
+/* The Details page's one list of sources: theirs and ours in one size, the links in one colour. */
+[data-map-sources] h3.catalogue-detail__section-title { margin: 0 0 6px; }
+[data-map-sources] h3.catalogue-detail__section-title:not(:first-child) { margin-top: 14px; }
+[data-map-sources] .cn-about__sources { margin: 0; }
+[data-map-sources] .catalogue-detail__ref { font-size: 12.5px; }
+[data-map-sources] a { color: var(--link); overflow-wrap: anywhere; }
+.cn-row-sources { margin: 0 0 8px; font-size: 13px; }
+.cn-row-sources > summary { cursor: pointer; font-weight: 600; }
 .cn-about--map { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cn-line, var(--color-border)); }
 .cn-about__loading { margin: 8px 0 0; font-size: 12.5px; color: var(--cn-muted, var(--color-text-muted)); }
 /* A map's own description, at the head of its facts in the opened row (view-maps.js mapDescriptionHtml). */
@@ -282,16 +293,9 @@ export const CATALOGUE_CSS = `
 .cn-chip--todo-toggle[aria-pressed="true"] { background: var(--cn-amber-bg); color: var(--cn-amber-ink); border-color: transparent; }
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
-/* A series of statistics: its icon before its name, and the statistic a search found in it. */
-.cn-row__icon { width: 22px; height: 22px; margin: -6px 6px -4px 0; vertical-align: -3px; color: var(--cn-muted); }
+/* A series of statistics: the statistic a search found in it. */
 .cn-row__asked { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
 .cn-row__asked:empty { display: none; }
-.cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
-.cn .cn-picks .cn-chip { flex: none; min-height: 28px; padding: 3px 10px; }
-/* A finger's size, on a phone and on any touch screen. */
-@media (max-width: 768px), (pointer: coarse) {
-  .cn .cn-picks .cn-chip { min-height: 44px; height: 44px; }
-}
 /* One-click add for a single map */
 .cn-add { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px 3px 9px; border-radius: 999px; border: 1px solid var(--cn-line);
   background: var(--cn-surface); cursor: pointer; font-weight: 700; font-size: 13px; white-space: nowrap; }
@@ -381,7 +385,6 @@ export const CATALOGUE_CSS = `
 .cn-choices { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px 10px; margin-bottom: 10px; }
 .cn-choice:has([data-cn-choice="measure"]) { grid-column: 1 / -1; }
 .cn-choice { display: grid; gap: 2px; min-width: 0; justify-items: start; }
-.cn-picks .cn-chip__dot { display: none; }
 @media (max-width: 768px), (pointer: coarse) {
   .cn-statistic .cn-picker__select, .cn-statistic__choices .cn-add { min-height: 44px; font-size: 16px; }
 }

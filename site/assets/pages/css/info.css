@@ -1,4 +1,5 @@
-/* Information pages: Privacy, Licence, How to cite, Downloads (site/pages/{privacy,licence,cite,downloads}.html).
+/* Information pages: Privacy and Downloads (site/pages/{privacy,downloads}.html), and About's Citation and
+   Licensing sections.
    They sit on the About page's layout (shared.css + about.css); this adds only what they need
    beyond it: the draft banner, owner notes, citation blocks and the file table. */
 
@@ -57,3 +58,15 @@ main code { font-family: var(--font-mono); font-size: .88em; overflow-wrap: anyw
 .info-table td small { display: block; color: var(--color-gray-600); }
 .info-table .sha { font-family: var(--font-mono); font-size: .78rem; overflow-wrap: anywhere; }
 .manifest-status { font-size: .9rem; color: var(--color-gray-600); }
+
+/* About's contents list, under its own title (Phelim Birch's page text). */
+.info-toc--titled { align-items: baseline; }
+.info-toc__title { flex-basis: 100%; margin: 0; font-weight: 700; color: var(--color-primary-dark); }
+
+/* The licence of each source, folded under About's Licensing section. */
+.licence-lists { margin-top: 1.6rem; border-top: 1px solid var(--color-border); padding-top: .6rem; }
+.licence-lists > summary { cursor: pointer; }
+.licence-lists > summary > h3 { display: inline; margin: 0; }
+.licence-lists > summary:focus-visible { outline: 2px solid var(--color-primary-light); outline-offset: 2px; }
+/* A linked section starts below the site's fixed header. */
+main section[id], .licence-lists, .licence-lists [id], #licence { scroll-margin-top: 6rem; }

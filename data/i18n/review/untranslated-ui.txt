@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 99, code 107, part 0, later 0.
+# Counts: interface 0, data 222, prose 78, code 107, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -16,12 +16,9 @@ prose	pages	site/maps/index.html	- slim catalogue: every layer with a direct Fla
 code	words	site/apps/lawmakers/words.js	, ]/.test(v) ? '
 code	browse	site/browse/search.js	, detailDir: null, layer:
 data	app	packages/map/src/ui/search-box.js	, Northern Ireland, UK
-prose	pages	site/pages/about.html	, not MIT. Credit them as "Icons by Alessio Coci, CC BY-SA 4.0", and share anything you make from them under the same licence.
 prose	pages	site/index.html	, Scott was able to put together his own digitised map of the 1984 wards. After that came its corresponding District Electoral Area and Local Government District maps, equivalents for 1972 and, most importantly, a website to collect and easily view these maps. Civgraph would not be named until a year later in 2026, but it was here that the project was born.
-prose	pages	site/pages/about.html	, such as Wikipedia and the Irish Department of Housing's open data. Those are released under that licence, in
 code	words	site/apps/lawmakers/words.js	, text: row[1], translate:
 code	words	site/apps/lawmakers/words.js	: summary +
-prose	pages	site/pages/about.html	's own map, served by the OpenStreetMap Foundation (© OpenStreetMap contributors, under the Open Database Licence). If it cannot be reached, the map of
 prose	search	site/apps/qub-catalogue/views.js	“Within Civgraph scope” is Civgraph’s own label, made by rules and review: not QUB’s.
 data	app	packages/map/src/entity-detail-data.mjs	(aldermen)
 prose	pages	site/pages/about.html	(and is also kind enough to include Civgraph on it. Thank you UCD!). In our case, the aforementioned Ordnance Survey maps were utilised.
@@ -31,11 +28,9 @@ code	pages	scripts/build/build-status.mjs	{x} map shelves ({x} known editions)
 code	chrome,search	packages/ui/src/templates/shell.js,packages/api/src/handlers/proni/shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	@civgraph/config
 code	pages	site/assets/pages/js/07-fallback-stats.js	0 people
 code	browse	site/browse/party.js	0) ? renderPartyBarChart(series, colour,
-prose	pages	site/pages/about.html	A boundary drawn by Ordnance Survey of Northern Ireland, Tailte Éireann or a statistics office, or a record taken from a parliament or an archive, stays under that body's licence. The record names the body.
 prose	pages	site/apps/index.html	A fast way to search for items relating to Irish civic history held in Queen’s University Belfast Library.
 prose	words	site/apps/lawmakers/words-view.js	A gap means no sittings, or no members in scope, that year. A dotted stretch means fewer than 100,000 words were spoken that year in the chambers shown, so one speech can swing the rate. Older reports were scanned, so expect some misread words before the 1990s.
 prose	pages	site/index.html	A map of Northern Ireland’s 1984 electoral wards, one of over 100 maps our team has custom-made for this site. From here, you can view more information on the wards and how their boundaries were drawn, see changes made from earlier/later boundaries or overlay any other map from our collection.
-prose	pages	site/pages/about.html	A map or record that names its own licence is under that licence, whatever this page says in general.
 prose	words	site/apps/lawmakers/words-view.js	A rate is uses per million words spoken in the same chamber, year, party and language. When lines combine chambers or parties, the uses and the words are each added up first, so the rate is never an average of rates. Smoothing does the same over a window of years.
 data	app	packages/map/src/ui/catalogue-filters.js	ABC Council
 data	app	packages/map/src/ui/flat-view-render.js	Administrative Areas (Northern Ireland) (1920-1973)
@@ -45,7 +40,6 @@ prose	pages	site/pages/about.html	All of our maps include credit to their creato
 data	words	site/apps/lawmakers/words.js	all selected chambers
 data	app	packages/map/src/ui/flat-view-render.js	An Garda Síochána Areas
 data	app	packages/map/src/ui/flat-view-render.js	An Garda Síochána Areas (Republic of Ireland)
-prose	pages	site/pages/about.html	and OpenStreetMap data. Other background maps you can choose credit their own providers. The map always shows the credit for the background in use: keep it on any screenshot.
 prose	pages	site/pages/contact.html	Any queries regarding the site or collaboration offers may be sent to site owner Scott Moore at
 prose	pages	scripts/build/build-licence-page.mjs	Anything: the copyright has run out. Civgraph claims no copyright in its scans of these works.
 prose	words	site/apps/lawmakers/words-view.js	are as each source records them at the date of the speech, grouped under Civgraph's party records where one exists (so
@@ -69,7 +63,6 @@ code	app	packages/map/src/election/results-model.mjs	block vote
 data	words	site/apps/lawmakers/words.js	border, brexit
 code	app	packages/map/src/entity-detail-data.mjs	Borough
 prose	pages	site/pages/census-explorer.html	Boundaries move between censuses, so a figure for "the same place" in two years often needs re-basing. Northern Ireland as a whole needs none. The council and small-area comparisons below say which values are as published and which are
-prose	pages	site/pages/about.html	Boundaries: [map title], digitised by [the contributors the map names] for Civgraph ([the licence the map names]). Background map: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.
 data	app	packages/map/src/ui/flat-view-render.js	Britain and Ireland
 data	app	packages/map/src/ui/flat-view-render.js	Britain and Ireland Hills and Mountains
 code	app	packages/map/src/app/performance.js	Budgets
@@ -81,19 +74,12 @@ prose	pages	site/pages/census-explorer.html	can be read on this page from Civgra
 code	app	packages/map/src/election/party-tables-methods.js	Candidate_Id
 code	app	packages/map/src/election/results-model.mjs	Candidate_Name
 data	app	packages/map/src/ui/flat-view-render.js	Carriageway and Footway Surface Defects
-data	pages	site/pages/about.html	CC BY 4.0
-prose	pages	scripts/build/build-licence-page.mjs	CC BY 4.0, unless the map or record names another licence: see "Civgraph's own work" and "Where a record says otherwise" above.
-data	pages,app	site/pages/about.html,packages/map/src/views/election-renderer.mjs	CC BY-SA 4.0
+data	app	packages/map/src/views/election-renderer.mjs	CC BY-SA 4.0
 data	app	packages/map/src/ui/flat-view-render.js	Census Grid (2021) (Northern Ireland)
 data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
-prose	pages	site/pages/about.html	Civgraph draws on many public bodies and open projects. Their material stays under their licence, and each record names its source. The sources Civgraph holds and may publish are listed below by licence, from Civgraph's public source ledger. Where a single map or record says something more specific, the record applies.
 prose	pages	site/index.html	Civgraph showing the 1984 Northern Ireland ward boundaries: 552 named wards outlined in red across the province, with a date slider reading 1984, and a search panel listing related layers for 1972, 1993, 2012 and 2023.
 prose	search	site/apps/proni-search/index.html	Civgraph, and this app which it runs, are independent of, unassociated with, and not endorsed by the Public Record Office of Northern Ireland. This app is not an official PRONI service.
 prose	search	site/apps/library-search/index.html	Civgraph, and this app, are independent of the universities. Every record links back to its record in its library’s catalogue. “Within Civgraph scope” is Civgraph’s own label, made by rules and review.
-prose	pages	site/pages/about.html	Civgraph's own icons, for elections and the map shelves, are drawn by Alessio Coci and licensed under
-prose	pages	site/pages/about.html	Civgraph's own work is what it compiles and writes: the election results it has compiled and checked, the links it has made between people, places, offices and events, the counts it derives (such as Words in parliament), the catalogue descriptions and other original text on the site, and the downloads that package them. Unless a record says otherwise, this work is released under
-prose	pages	site/pages/about.html	Civgraph's records name candidates and office-holders. A licence covers copyright and database rights, not data protection. If you reuse records about living people, data protection law applies to what you do with them.
-prose	pages	site/pages/about.html	Civgraph's scans of books, debates and Acts whose copyright has expired are offered without any new copyright claim. Use them as you would the originals.
 data	search	site/apps/proni-search/index.html	Closed
 prose	pages	site/pages/about.html	Collecting maps and data that we don’t already have in our collection (we have a submission page
 prose	words	site/apps/lawmakers/words-view.js	Common words such as
@@ -180,7 +166,6 @@ code	app	packages/map/src/election/palette.mjs	european parliament
 data	app	packages/map/src/ui/flat-view-render.js	European Parliament Constituencies (1979-)
 code	app	packages/map/src/election/palette.mjs	european parliament ireland
 data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	Eurostat
-prose	pages	site/pages/about.html	Every record says where it came from, and a map or record that names a licence of its own is under that licence.
 prose	pages	site/pages/census-explorer.html	Every table in NISRA's 2001 and 2011 bulk releases and the 2021 ready-made tables, with the titles NISRA gave them. Tables marked
 code	app	packages/map/src/app/export-context-state.mjs	export context outline load
 code	app	packages/map/src/app/performance.js	Fallbacks
@@ -214,7 +199,6 @@ data	words	site/apps/lawmakers/words-view.js	House of Commons (1803–1918)
 data	words	site/apps/lawmakers/words-view.js	House of Commons, House of Lords (1919–2026)
 data	words	site/apps/lawmakers/words.js	housing, health
 prose	pages	site/pages/about.html	If the boundaries are derived from other sets of boundaries (e.g. Dáil constituencies from electoral divisions, district electoral areas from wards), make use of those boundaries. In our case, a map of townlands was used, and some of the boundary lines aligned with historic constituency boundaries already digitised by
-prose	pages	site/pages/about.html	If you think something on Civgraph is published against its licence, or wrongly credited, email
 prose	search	site/apps/proni-search/index.html	Independent PRONI Search is an app created independently by Civgraph, which contains all 1,538,177 records which exist on the official PRONI eCatalogue, while providing an easier user interface, powerful search features, exportable spreadsheets of record data, and easily-shareable records.
 prose	search	site/apps/qub-catalogue/index.html	Independent QUB Library Search is an app made by Civgraph. It holds the records of Queen’s University Belfast Library’s catalogue within Civgraph’s scope (law, parliaments, elections, local government, places and maps, population, political history and reference works), from a snapshot harvested in November 2026: what the catalogue recorded then, not live availability.
 prose	browse	site/browse/portal.js	Information on records held by the Public Record Office of Northern Ireland (PRONI). Alternatively, you can view this collection on our
@@ -238,11 +222,9 @@ data	app	packages/map/src/app/helpers.mjs	Local Government (Ireland)
 data	app	packages/map/src/ui/flat-view-render.js	Local Government Districts (Northern Ireland) (1973-)
 data	pages	scripts/build/build-status.mjs	M. Gallagher, Irish Elections 1922–44: Results and Analysis (PSAI Press, 1993)
 code	app	packages/map/src/election/results-model.mjs	made quota
-prose	pages	site/pages/about.html	Maps digitised by volunteers are credited to them by name on each map. Some, such as Poor Law Unions, 1911, record that they are released under
 data	app	packages/map/src/ui/books.js	Markdown
 data	search	packages/ui/search-app/catalogue-views.js	MMS ID
 code	app	packages/map/src/ui-controller.js	mobile catalogue expanded
-prose	pages	site/pages/about.html	Much of what Civgraph shows comes from other bodies. That material keeps its own licence, listed below, and each asks for its own credit. Crediting Civgraph alone is not enough.
 data	app	packages/map/src/ui/flat-view-render.js	Municipal Districts (Republic of Ireland)
 code	app	packages/map/src/app/url-sync.mjs	navigation push
 data	app	packages/map/src/ui/flat-view-render.js	Neighbourhood Renewal Areas (Northern Ireland)
@@ -361,7 +343,6 @@ data	app	packages/map/src/ui/flat-view-render.js	Small Census Units (Northern Ir
 data	app	packages/map/src/ui/flat-view-render.js	Small Census Units (Republic of Ireland)
 code	app	packages/map/app/maplibre-main-adapter.js	so unless you generated them locally every tile request will 404. Unset the flag to
 code	browse	site/browse/data.js	Source detail {x} was not found in {x}
-prose	pages	site/pages/about.html	Source: Civgraph (https://civgraph.net), CC BY 4.0, compiled from the Electoral Office for Northern Ireland's result sheets (Open Government Licence v3.0).
 data	app	packages/map/src/ui/flat-view-render.js	South Dublin County Council - Open Data
 data	pages	site/pages/about.html	Spatial NI
 data	browse	site/browse/votes.js	Staon
@@ -391,7 +372,6 @@ data	app	packages/map/src/ui/flat-view-render.js	Tellus Airborne Survey - Flight
 data	app	packages/map/src/ui/flat-view-render.js	Tellus Stream Sediments and Soils
 prose	pages	site/pages/census-explorer.html	The CSO publishes the census as statistical tables ("cubes") on PxStat. These are the census cubes only: each one is listed under the census years it holds, and search reads the questions each cube is broken down by, so
 prose	pages	site/maps/index.html	the full catalogue and geometries are static and machine-readable - you do not need this UI.
-prose	pages	site/pages/about.html	The MIT licence covers the software only. It does not relicense any of the data: Civgraph's own compiled data and text are under CC BY 4.0, as above, and material from other sources keeps its own licence, including the data files kept in the repository. The browser code includes third-party open-source packages under their own licences, whose notices ship with it.
 code	app	packages/map/src/election-trend-chart.mjs	the trend chart
 code	app	packages/map/src/election-trend-chart.mjs	the trend crosshair
 code	app	packages/map/src/election/table-controls-methods.js	thead th, tbody td:nth-child(-n+4)
@@ -427,12 +407,10 @@ prose	pages	site/index.html	We are constantly adding more data and features, and
 prose	pages	site/pages/about.html	We are currently working on the following sets of custom historic maps. Our team would be happy to guide anyone willing to help with these:
 data	catalogue	packages/map/src/catalogue/search.js	Westminster House of Commons UK parliament MP
 prose	pages	site/pages/submit.html	What attribute should be used for labeling? Please give answers for English, Irish and Ulster-Scots if applicable.
-prose	pages	site/pages/about.html	What you may do with Civgraph's records, maps and downloads, the licence of each source they come from, and how to credit both.
 prose	pages	site/pages/api.html	When using, please identify your client via User-Agent. Answers are cached for a few minutes, and data.civgraph.net should be used for whole datasets. All data should be credited to Civgraph and (if applicable) its original source using the specified licence.
 prose	search	site/apps/qub-catalogue/views.js	Where QUB Library’s catalogue placed this record in November 2026: not live availability. QUB Library’s own catalogue says where it is now.
 prose	words	site/apps/lawmakers/words-view.js	Who is included at Westminster.
 data	browse	site/browse/party.js	Wikipedia
-prose	pages	site/pages/about.html	with a link to it. We will look into it promptly, and take it down while we check if that is needed.
 prose	words	site/apps/lawmakers/words-view.js	Words.
 code	app	packages/map/src/app/search.js	Worker
 code	search	packages/api/src/handlers/libraries/page.js	X-Robots-Tag

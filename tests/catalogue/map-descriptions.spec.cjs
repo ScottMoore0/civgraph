@@ -1,5 +1,6 @@
 // Phelim Birch's per-map descriptions and numbered sources on a map's Details page, under its row's,
-// credited "Description: Phelim Birch" (owner, 10 Dec 2026). The texts are his, word for word, from
+// credited "Description: Phelim Birch" (owner, 10 Dec 2026), and the page's one list of sources and the facts of their
+// details lists (owner, 23 Dec 2026). The texts are his, word for word, from
 // data/catalogue/descriptions.json `maps`; a source that is another Civgraph map opens its page.
 // They are not in /maps/'s first load: the first Details page asks for them (?view=map-about).
 const { test, expect } = require('../browser/helpers/no-tile-network.cjs');
@@ -8,6 +9,9 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const descriptions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/descriptions.json'), 'utf8'));
+const about = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/map-about.json'), 'utf8')).maps;
+const records = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')).maps.map((m) => [m.id, m]));
+const references = (/** @type {string} */ id) => records.get(id).references || [];
 const words = (/** @type {string | { text: string }[]} */ p) => (typeof p === 'string' ? p : p.map((s) => s.text).join(''));
 const detail = (page) => page.evaluate(() => window.__civgraphTest2?.app?.currentDetailMapId);
 
@@ -33,7 +37,9 @@ test('M01 a map\'s own description, its numbered sources and its credit show und
   await expect(view.locator('.catalogue-detail__description .cn-about').first()).toContainText(descriptions.rows['counties-counties'].text[0]);
   await expect(about.locator('.cn-label')).toHaveText('1957');
   await expect(about.locator('p').first()).toHaveText(words(own.text[0]));
-  const items = about.locator('.cn-about__list li');
+  const sources = view.locator('[data-map-sources]');
+  await expect(sources.locator('.catalogue-detail__section-title').first()).toHaveText('Sources');
+  const items = sources.locator('.cn-about__list li');
   await expect(items).toHaveCount(own.sources[0].items.length);
   await expect(items.nth(0)).toHaveText(`[1] ${own.sources[0].items[0].text}`);
   // A source with a link opens it in a new tab; one that is a Civgraph map opens that map's page.
@@ -94,11 +100,66 @@ test("M04 when the descriptions cannot be had, the Details page shows its row's 
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.route(ABOUT, (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }));
-  await openDetails(page, 'nuts-1-1995');
+  await openDetails(page, 'lgd-1984');
   const view = page.locator('#catalogueDetailView');
   await expect(view.locator('[data-map-about-loading]')).toHaveCount(0);
   await expect(view.locator('[data-map-about]')).toHaveCount(0);
   await expect(view.locator('.catalogue-detail__description .cn-about')).toHaveCount(1);
   await expect(view.locator('.catalogue-detail__description')).not.toContainText(/error|failed/i);
+  // Our own references stand in for the list.
+  await expect(view.locator('[data-map-sources] .catalogue-detail__section-title')).toHaveText('Sources');
+  await expect(view.locator('[data-map-sources] .catalogue-detail__ref')).toHaveCount(references('lgd-1984').length);
   expect(errors).toEqual([]);
+});
+
+test('M05 one list of sources: theirs, then ours that add something; our own alone where there are none of theirs', async ({ page }) => {
+  const id = 'lgd-1984';
+  expect(about[id].further.length).toBeGreaterThan(0);
+  await openDetails(page, id);
+  const box = page.locator('#catalogueDetailView [data-map-sources]');
+  await expect(box.locator('.catalogue-detail__section-title')).toHaveText(['Sources', 'Further sources']);
+  await expect(box.locator('.cn-about__list li')).toHaveCount(about[id].sources[0].items.length);
+  await expect(box.locator('[data-further-sources] .catalogue-detail__ref')).toHaveCount(about[id].further.length);
+  // A reference of ours that repeats one of theirs is not shown twice.
+  await expect(box.locator('a[href*="thegazette.co.uk/Belfast/issue/4253"]')).toHaveCount(1);
+  await expect(page.locator('#catalogueDetailView')).not.toContainText('References');
+  const alone = 'pc-2008';
+  expect(about[alone]?.sources).toBeUndefined();
+  await page.evaluate((x) => window.uiController.showCatalogueDetailView(x), alone);
+  await expect(box.locator('.catalogue-detail__section-title')).toHaveText(['Sources']);
+  await expect(box.locator('.catalogue-detail__ref')).toHaveCount(references(alone).length);
+});
+
+test('M06 a version of a map shows only its own sources and details; the opened row has the whole list', async ({ page }) => {
+  await openDetails(page, 'townlands-in-fcc3');
+  const view = page.locator('#catalogueDetailView');
+  await expect(view.locator('[data-map-sources] .cn-about__list li')).toHaveCount(1);
+  await expect(view.locator('[data-map-sources]')).toContainText('Fingal County Council - data.gov.ie - Townlands in FCC');
+  await expect(view.locator('[data-map-sources]')).not.toContainText('Mid Ulster');
+  const fact = (/** @type {string} */ label) => view.locator('.catalogue-detail__meta-row', { has: page.locator('.catalogue-detail__meta-label', { hasText: new RegExp(`^${label}$`) }) }).locator('.catalogue-detail__meta-value');
+  await expect(fact('Creator')).toHaveText('Fingal County Council');
+  await expect(fact('Geographical extent')).toHaveText('Fingal');
+  await expect(fact('Feature count')).toHaveText('574 Townlands');
+  await expect(fact('ID')).toHaveText('townlands-in-fcc3');
+  await expect(fact('Licence').locator('a')).toHaveText('CC BY 4.0');
+  // A map with no details list keeps the facts it had.
+  await page.evaluate(() => window.uiController.showCatalogueDetailView('nuts-1-1995'));
+  await expect(fact('Provider')).toHaveCount(1);
+  await expect(fact('Feature count')).toHaveCount(0);
+  await page.goto('about:blank');
+  await page.goto('/maps/#cat=series/townlands-townlands');
+  const row = page.locator('#catalogueFlatView [data-cn-series="townlands-townlands"]');
+  await row.locator('.cn-row-sources > summary').click({ timeout: 45000 });
+  await expect(row.locator('.cn-row-sources .cn-about__sources-title')).toHaveText(descriptions.rows['townlands-townlands'].sources.map((g) => `Sources (${g.label})`));
+});
+
+test('M07 the links to a publisher\'s files are in the Download menu, not among the sources', async ({ page }) => {
+  const id = 'counties-ireland';
+  await openDetails(page, id);
+  const view = page.locator('#catalogueDetailView');
+  await expect(view.locator('[data-map-sources]')).not.toContainText('GeoJSON download');
+  await view.getByRole('button', { name: 'Download' }).click();
+  const links = page.locator('.cn-menu a[role="menuitem"][target="_blank"]');
+  await expect(links).toHaveText(about[id].downloads.map((d) => d.label));
+  await expect(links.first()).toHaveAttribute('rel', 'noopener');
 });

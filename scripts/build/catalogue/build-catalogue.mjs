@@ -17,8 +17,9 @@
  *   data/catalogue/catalogue.json          what the pane loads: arrangement + derived fields
  *   data/catalogue/places.json             place names -> maps, loaded when a search needs it
  *   data/catalogue/people.json             everyone who stood, for person search, loaded likewise
- *   data/catalogue/map-about.json          the maps' own descriptions and the rows' source lists
- *                                          (descriptions.json `maps`, rows' `sources`), loaded when a
+ *   data/catalogue/map-about.json          the maps' own descriptions, sources and details, and the
+ *                                          source lists of the rows whose list covers several maps
+ *                                          (descriptions.json, reference-verdicts.json), loaded when a
  *                                          Details page opens, so /maps/'s first load stays as it was
  *
  * Nothing the pane shows is typed twice. A series' years come from its maps' dates, its
@@ -42,6 +43,9 @@ import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
 import { currentLabel, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
+import { settleCategory, settleDetails } from './map-details.mjs';
+import { mapSources } from '../../lib/map-sources.mjs';
+import { MONTH_NAMES } from '@civgraph/core/format.js';
 import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
@@ -108,7 +112,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[], present?: boolean, fullName?: string, ownNames?: boolean,
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown, measures?: string[], formerly?: Record<string, number>, credit?: string,
+ *   description?: string, about?: unknown, wholeSources?: boolean, measures?: string[], formerly?: Record<string, number>, credit?: string,
  *   topics?: (Omit<import('./statistics.mjs').Topic, 'scope'> & { alt?: string[], about?: unknown, fullName?: string })[]
  * }} SeriesOut
  */
@@ -494,7 +498,7 @@ const slugsSeen = new Set();
 const topicOut = ({ scope: _scope, ...t }) => {
   const alt = altNames({ name: t.name, members: [] }, { irishNames: ALT.irishNames, mapIrish: () => undefined, oldIds: ALT.oldIds.get(t.id) || [], subjectIds: ALT.subjectIds });
   const about = descriptions.rows?.[t.id];
-  const { sources, ...shown } = /** @type {{ sources?: unknown }} */ (about || {});
+  const { sources, details: _lists, ...shown } = /** @type {{ sources?: unknown, details?: unknown }} */ (about || {});
   if (sources) aboutDoc.rows[t.id] = sources;
   return { ...t, ...(alt.length ? { alt } : {}), ...(about ? { about: describedBy(shown) } : {}) };
 };
@@ -675,9 +679,9 @@ for (const s of source.series) {
   // A row's source lists are not in the pane: they go with the maps' descriptions (map-about.json).
   const rowAbout = s.topics ? undefined : descriptions.rows?.[s.id];
   if (rowAbout) {
-    const { sources: rowSources, ...shown } = /** @type {{ sources?: unknown }} */ (rowAbout);
-    entry.about = describedBy(shown);
-    if (rowSources) aboutDoc.rows[s.id] = rowSources;
+    // Its sources and details are its maps' (aboutMaps below).
+    const { sources: _sources, details: _lists, ...shown } = /** @type {{ sources?: unknown, details?: unknown }} */ (rowAbout);
+    if (Object.keys(shown).length) entry.about = describedBy(shown);
   }
   seriesOut.push(entry);
 }
@@ -991,11 +995,82 @@ const catalogue = {
   seriesRedirects: source.seriesRedirects || {},
 };
 const placesDoc = { schemaVersion: 1, maps: placeMaps, places };
-// A map's description goes in only when the map is in the pane (its `row` and `heading` say where
-// in his document it stands and are not shown).
-for (const [id, own] of Object.entries(descriptions.maps || {})) {
-  if (out.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}), ...(own.sources ? { sources: own.sources } : {}) });
+// What a map's Details page shows of Phelim Birch's document: the description of its heading, the
+// one list of sources with ours that add something (scripts/lib/map-sources.mjs), and what their details
+// list settles (map-details.mjs). A map goes in only when it is in the pane.
+const verdicts = read('data/catalogue/reference-verdicts.json').verdicts;
+/** @typedef {import('../../lib/map-sources.mjs').Description} Described */
+/** @typedef {import('../../lib/map-sources.mjs').DetailList} DetailList */
+const texts = /** @type {{ rows: Record<string, Described>, maps: Record<string, Described> }} */ ({ rows: descriptions.rows || {}, maps: descriptions.maps || {} });
+const listed = mapSources({ rows: seriesOut.filter((s) => !s.topics), descriptions: texts, references: (id) => /** @type {{ references?: import('../../lib/map-sources.mjs').Reference[] } | undefined} */ (mapById.get(id))?.references || [], verdicts });
+/** Where their details lists and our records differ, for the owner (--details-report <file>). @type {import('./map-details.mjs').Difference[]} */
+const detailDifferences = [];
+/** The field of each layer that holds its Irish names (npm run i18n:build), which its labels' second line reads. @type {Record<string, string>} */
+const irishFields = existsSync(rel('site/assets/i18n/place-name-fields.json')) ? read('site/assets/i18n/place-name-fields.json').layers || {} : {};
+/** A provider by any name the registry has for it, the full one included. @type {Map<string, string>} */
+const providerIds = new Map(loadRegistry('providers').providers.flatMap((/** @type {{ id: string, name: string, full: string, aliases?: string[] }} */ p) => [p.name, p.full, ...(p.aliases || [])].map((n) => [n, p.id])));
+// The names Phelim Birch's document has for two of them.
+for (const b of read('data/intake/phelim-description-heading-matches.json').bodies) providerIds.set(b.name, b.provider);
+const providerKey = (/** @type {string} */ name) => providerIds.get(name) || name.toLowerCase();
+/** The fields a map is labelled by, from its layer. @param {string} id */
+const labelFieldsOf = (id) => {
+  const layer = /** @type {{ id?: string, labelProperty?: string } | undefined} */ (layerBySource.get(id));
+  const english = String(layer?.labelProperty || /** @type {{ labelProperty?: string } | undefined} */ (mapById.get(id))?.labelProperty || '');
+  const irish = (layer?.id && irishFields[layer.id]) || '';
+  return { english, irish: irish === english ? '' : irish };
+};
+for (const s of seriesOut) {
+  if (s.topics) continue;
+  const row = texts.rows[s.id];
+  const members = [...s.members, ...(s.local || [])];
+  // A row whose one list covers several maps keeps it whole, for the row itself.
+  if (row?.sources && members.length > 1) { aboutDoc.rows[s.id] = row.sources; s.wholeSources = true; }
+  const trail = [sectionLabelOfKind(s.kind), source.shelves.find((x) => x.id === s.shelf)?.name || '', s.fullName || s.name].join(' › ');
+  for (const list of row?.details || []) {
+    if (list.fields['dates']) detailDifferences.push(...settleCategory(list, { id: s.id, slug: s.slug, years: s.years, present: Boolean(s.present), scope: s.scope, by: /** @type {Described} */ (describedBy(row)).by || '', links: (row?.links || []).map((l) => l.url) }));
+  }
+  members.forEach((m, i) => {
+    const heading = texts.maps[m.id];
+    const base = listed.maps.get(m.id)?.base;
+    const own = heading || (base ? texts.maps[base] : undefined);
+    const lists = [...(heading?.details || []).filter((d) => (d.map || m.id) === m.id), ...(base ? texts.maps[base]?.details || [] : []).filter((d) => d.map === m.id),
+      ...(row?.details || []).filter((d) => !d.fields['dates'] && (d.map ? d.map === m.id : i === 0))];
+    const { sources = [], further = [], downloads = [] } = listed.maps.get(m.id) || {};
+    /** @type {import('./map-details.mjs').DetailsOut | undefined} */
+    let details;
+    if (lists[0]) {
+      const rec = /** @type {MapOut} */ (out.maps[m.id]);
+      const record = /** @type {MapRecord} */ (mapById.get(m.id));
+      const rights = mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (record), resolveLicence);
+      const settled = settleDetails(lists[0], {
+        id: m.id,
+        name: m.label === s.name ? s.fullName || s.name : `${s.fullName || s.name}, ${m.label}`,
+        date: rec.date,
+        provider: rec.provider || [],
+        section: trail,
+        extent: s.scope,
+        labels: labelFieldsOf(m.id),
+        features: rec.noCount ? null : rec.features || null,
+        unit: rec.unit || s.name,
+        licences: rights.licence ? [{ name: rights.licence.name, ...(rights.licence.url ? { url: rights.licence.url } : {}) }] : rights.licences.map((l) => ({ name: l.name, ...(l.url ? { url: l.url } : {}), credit: l.credit })),
+        links: (row?.links || []).map((l) => l.url),
+      }, { providerKey, months: MONTH_NAMES });
+      details = settled.details;
+      detailDifferences.push(...settled.differences);
+    }
+    if (!own && !sources.length && !details) return;
+    aboutDoc.maps[m.id] = {
+      ...(own ? /** @type {object} */ (describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}) })) : { text: [] }),
+      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(details ? { details } : {}),
+    };
+  });
 }
+// A map whose row the pane does not list, or a topic's, keeps its own description.
+for (const [id, own] of Object.entries(descriptions.maps || {})) {
+  if (out.maps[id] && !aboutDoc.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}), ...(own.sources ? { sources: own.sources } : {}) });
+}
+const detailsReport = process.argv.indexOf('--details-report');
+if (detailsReport > 0) writeFileSync(String(process.argv[detailsReport + 1]), `${JSON.stringify({ differences: detailDifferences, shared: listed.shared }, null, 1)}\n`);
 /** @type {[string, unknown][]} */
 const files = [['data/catalogue/catalogue.json', catalogue], ['data/catalogue/places.json', placesDoc], ['data/catalogue/map-about.json', aboutDoc]];
 if (peopleDoc) files.push(['data/catalogue/people.json', peopleDoc]);

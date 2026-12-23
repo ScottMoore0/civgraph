@@ -407,7 +407,6 @@
    "series": [
     "municipal-services-and-utilities-public-toilets",
     "municipal-services-and-utilities-wifi4eu-access-points",
-    "municipal-services-and-utilities-authorised-waste-sites",
     "municipal-services-and-utilities-street-lighting",
     "municipal-services-and-utilities-waste-and-recycling"
    ],
@@ -456,13 +455,9 @@
    "name": "Water Quality & Monitoring",
    "kind": "Dataset",
    "series": [
-    "water-quality-river-water-quality",
-    "water-quality-river-water-quality-south-dublin",
     "water-quality-water-bodies",
     "water-quality-water-monitoring-points",
     "water-quality-drinking-water-protected-areas",
-    "water-quality-wfd-status--boundaries",
-    "water-quality-pollution-risk--boundaries",
     "municipal-services-and-utilities-water-supply"
    ],
    "toBeAdded": []
@@ -484,8 +479,7 @@
    "kind": "Dataset",
    "series": [
     "flooding-and-coastal-risk-community-scale-coastal-flood-extents",
-    "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points",
-    "flooding-and-coastal-risk-extreme-sea-levels"
+    "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points"
    ],
    "toBeAdded": []
   },
@@ -572,7 +566,6 @@
    "name": "Geophysics & Geochemical Survey",
    "kind": "Dataset",
    "series": [
-    "geophysics-and-geochemical-survey-tellus-rural-soil",
     "geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines"
    ],
    "toBeAdded": []
@@ -669,7 +662,14 @@
     "census-statistics-median-age",
     "census-statistics-ns-sec-1-3-abc1-proxy",
     "census-statistics-population-change-1971-1981",
-    "roads-and-traffic-psni-road-traffic-collisions"
+    "roads-and-traffic-psni-road-traffic-collisions",
+    "water-quality-wfd-status--boundaries",
+    "water-quality-pollution-risk--boundaries",
+    "geophysics-and-geochemical-survey-tellus-rural-soil",
+    "municipal-services-and-utilities-authorised-waste-sites",
+    "water-quality-river-water-quality",
+    "water-quality-river-water-quality-south-dublin",
+    "flooding-and-coastal-risk-extreme-sea-levels"
    ],
    "toBeAdded": [],
    "themes": [
@@ -1306,6 +1306,96 @@
        ]
       }
      ]
+    },
+    {
+     "id": "other-water-framework-directive-status",
+     "category": "other",
+     "name": "Water Framework Directive Status",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Water Framework Directive Status",
+       "rows": [
+        "water-quality-wfd-status--boundaries"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-agricultural-critical-risk-areas",
+     "category": "other",
+     "name": "Agricultural Critical Risk Areas",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Agricultural Critical Risk Areas",
+       "rows": [
+        "water-quality-pollution-risk--boundaries"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-geochemistry",
+     "category": "other",
+     "name": "Geochemistry",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Geochemistry",
+       "rows": [
+        "geophysics-and-geochemical-survey-tellus-rural-soil"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-authorised-landfill-sites",
+     "category": "other",
+     "name": "Authorised Landfill Sites",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Authorised Landfill Sites",
+       "rows": [
+        "municipal-services-and-utilities-authorised-waste-sites"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-river-water-quality",
+     "category": "other",
+     "name": "River Water Quality Monitoring 1990 to 2018",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "River Water Quality Monitoring 1990 to 2018",
+       "rows": [
+        "water-quality-river-water-quality"
+       ]
+      },
+      {
+       "name": "Monthly River Quality (South Dublin)",
+       "rows": [
+        "water-quality-river-water-quality-south-dublin"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-extreme-sea-levels",
+     "category": "other",
+     "name": "Extreme Sea Levels",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Extreme Sea Levels",
+       "rows": [
+        "flooding-and-coastal-risk-extreme-sea-levels"
+       ]
+      }
+     ]
     }
    ],
    "cards": [
@@ -1322,8 +1412,7 @@
       "residents",
       "inhabitants",
       "how many people"
-     ],
-     "pick": "Population"
+     ]
     },
     {
      "topic": "enumerated-population",
@@ -1717,8 +1806,7 @@
       "roman catholic",
       "denomination",
       "church"
-     ],
-     "pick": "Religion"
+     ]
     },
     {
      "topic": "religion-presbyterian",
@@ -1785,8 +1873,7 @@
       "gaeilge",
       "speak irish",
       "some ability in irish"
-     ],
-     "pick": "Irish speakers"
+     ]
     },
     {
      "topic": "irish-speakers-by-county",
@@ -1977,8 +2064,7 @@
       "cars",
       "car ownership",
       "without a car"
-     ],
-     "pick": "No car"
+     ]
     },
     {
      "topic": "drive-to-work",
@@ -2857,7 +2943,7 @@
   {
    "id": "water-quality-river-water-quality",
    "name": "River Water Quality Monitoring 1990 to 2018",
-   "subject": "water-quality",
+   "subject": "census-statistics",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
@@ -2894,6 +2980,7 @@
     1990,
     2018
    ],
+   "kind": "Statistics",
    "unit": "Monitoring Points"
   },
   {
@@ -3465,7 +3552,7 @@
   {
    "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
    "name": "Geochemistry",
-   "subject": "geophysics-and-geochemical-survey",
+   "subject": "census-statistics",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
@@ -3491,7 +3578,8 @@
     "gsni-tellus-stream-sediments-au-pge": "Regional Sediments XRF Au and PGE",
     "gsni-tellus-stream-sediments-boron": "Regional Sediments Boron",
     "gsni-tellus-stream-waters-icp": "Stream Waters"
-   }
+   },
+   "kind": "Statistics"
   },
   {
    "id": "historic-and-printed-maps-osni-1-1m-thematic",
@@ -4303,7 +4391,7 @@
   {
    "id": "municipal-services-and-utilities-authorised-waste-sites",
    "name": "Authorised Landfill Sites",
-   "subject": "municipal-services-and-utilities",
+   "subject": "census-statistics",
    "scope": "Northern Ireland",
    "arrangement": "editions",
    "members": [
@@ -4319,7 +4407,8 @@
     "niea-landfill-sites-2015": "2015",
     "niea-landfill-sites-2016": "2016",
     "niea-landfill-sites-2017": "2017"
-   }
+   },
+   "kind": "Statistics"
   },
   {
    "id": "historic-and-printed-maps-osni-map-sheet-coverage-grid",
@@ -4764,14 +4853,14 @@
   {
    "id": "water-quality-wfd-status--boundaries",
    "name": "Water Framework Directive Status",
-   "subject": "water-quality",
+   "subject": "census-statistics",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
     "water-framework-directive-2nd-cycle-interim-status1",
     "wq-surface-water-bodies-2015"
    ],
-   "kind": "Boundary",
+   "kind": "Statistics",
    "labels": {
     "water-framework-directive-2nd-cycle-interim-status1": "2018 (Interim)",
     "wq-surface-water-bodies-2015": "2015"
@@ -4796,13 +4885,13 @@
   {
    "id": "water-quality-pollution-risk--boundaries",
    "name": "Agricultural Critical Risk Areas",
-   "subject": "water-quality",
+   "subject": "census-statistics",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
     "wq-agricultural-critical-risk"
    ],
-   "kind": "Boundary",
+   "kind": "Statistics",
    "labels": {
     "wq-agricultural-critical-risk": "Agricultural Critical Risk Areas"
    },
@@ -6483,9 +6572,10 @@
   {
    "id": "water-quality-river-water-quality-south-dublin",
    "name": "Monthly River Quality (South Dublin)",
-   "subject": "water-quality",
+   "subject": "census-statistics",
    "scope": "Republic of Ireland",
    "arrangement": "set",
+   "kind": "Statistics",
    "members": [
     "sdcc-monthly-river-quality-data-sdcc1"
    ],
@@ -6497,9 +6587,10 @@
   {
    "id": "flooding-and-coastal-risk-extreme-sea-levels",
    "name": "Extreme Sea Levels",
-   "subject": "flooding-and-coastal-risk",
+   "subject": "census-statistics",
    "scope": "Republic of Ireland",
    "arrangement": "set",
+   "kind": "Statistics",
    "members": [
     "rivers-coastal-flood-2018"
    ],

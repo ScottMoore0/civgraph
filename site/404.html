@@ -41,15 +41,6 @@
       line-height: 1.6;
     }
 
-    .nf-code {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--nf-muted);
-      margin: 0 0 0.75rem;
-    }
-
     .nf-main h1 {
       font-size: clamp(1.75rem, 4vw, 2.5rem);
       line-height: 1.2;
@@ -62,53 +53,11 @@
       margin: 0 0 2rem;
     }
 
-    .nf-main h2 {
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--nf-muted);
-      margin: 2.5rem 0 0.75rem;
-    }
-
-    .nf-links {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 0.75rem;
-    }
-
-    .nf-links a {
-      display: block;
-      padding: 0.875rem 1rem;
-      border: 1px solid var(--nf-border);
-      border-radius: 0.5rem;
-      text-decoration: none;
-      color: inherit;
-      background: var(--nf-card);
-    }
-
-    .nf-links a:hover,
-    .nf-links a:focus-visible {
-      border-color: var(--nf-accent);
-      background: var(--nf-card-hover);
-    }
-
-    .nf-links strong {
-      display: block;
-      color: var(--nf-accent);
-    }
-
-    .nf-links span,
-    .nf-note {
-      font-size: 0.9375rem;
-      color: var(--nf-muted);
-    }
-
     .nf-note {
       margin-top: 2.5rem;
     }
 
+    .nf-lede a,
     .nf-note a {
       color: var(--nf-accent);
     }
@@ -118,7 +67,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=6c8012aad491">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=ee9f4b29d612">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=63cfdd7954cb">
@@ -180,46 +129,10 @@
 <!-- /site:header -->
 
   <main id="main-content" class="nf-main">
-    <p class="nf-code">Error 404</p>
-    <h1>That page could not be found</h1>
-    <p class="nf-lede">
-      The address you followed does not match anything on Civgraph. It may have been moved,
-      renamed, or mistyped.
-    </p>
-
-    <h2>Try one of these</h2>
-    <ul class="nf-links">
-      <li>
-        <a href="/">
-          <strong>Maps</strong>
-          <span>Interactive maps of the administrative geography and history of Ireland and
-            Northern Ireland.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/browse/">
-          <strong>Browse the data directory</strong>
-          <span>Map entries, elections, features, people, parties and sources.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/apps/">
-          <strong>Apps</strong>
-          <span>Independent tools built on public data, including PRONI archive search.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/pages/about">
-          <strong>About Civgraph</strong>
-          <span>What this site is, who makes it, and how the data is licensed.</span>
-        </a>
-      </li>
-    </ul>
-
-    <p class="nf-note">
-      If you reached this page from a link on Civgraph, that link is broken - please
-      <a href="/pages/about">get in touch</a> so it can be fixed.
-    </p>
+    <!-- Phelim Birch's text (their page-text Doc, 21 Dec 2026), verbatim (owner approval, 23 Dec 2026). -->
+    <h1>Error 404: Page not found</h1>
+    <p class="nf-lede">The current URL does not match any page on Civgraph. The page you’re looking for may have been moved or renamed, or you may have mistyped the URL. To find it, try using the search features on our <a href="/maps/">Maps</a> or <a href="/browse/">Browse</a> pages or return to our <a href="/">homepage</a>.</p>
+    <p class="nf-note">If you reached this page from a link somewhere else on the site, please <a href="/pages/contact">contact us</a> to report the error.</p>
   </main>
 <!-- site:footer -->
 <footer class="ftr">
@@ -235,7 +148,7 @@
 <a href="/pages/about">About</a>
 <a href="/pages/api">API</a>
 <a href="/pages/contact">Contact</a>
-<a href="/pages/cite">How to cite</a>
+<a href="/pages/report">Report a mistake</a>
 <a href="/pages/submit">Submit a map</a>
 </nav>
 </div>

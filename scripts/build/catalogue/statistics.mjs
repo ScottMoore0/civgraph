@@ -27,12 +27,12 @@ export const STATISTICS_SUBJECT = 'census-statistics';
 
 /** @typedef {{ id: string, hidden?: boolean, table?: string, source?: { title?: string }, topic: string, topicLabel: string, theme: string, year?: number, period?: string, areaType: string, jurisdiction: string, estimate?: boolean }} Statistic */
 /** Where a statistic sits among its card's choices. @typedef {import('@civgraph/map/views/statistic-choices.mjs').StatisticAt} StatisticAt */
-/** @typedef {{ id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, members: string[], toBeAdded?: string[], labels?: Record<string, string>, moreYears?: Record<string, number[]>, aliases?: string[], at?: Record<string, StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[], formerly?: Record<string, number>, topics?: Topic[] }} Row */
-/** A topic of a series' row: its measures start at `from` in the row's. @typedef {{ id: string, name: string, from: number, scope: string, aliases?: string[], pick?: string }} Topic */
+/** @typedef {{ id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, members: string[], toBeAdded?: string[], labels?: Record<string, string>, moreYears?: Record<string, number[]>, aliases?: string[], at?: Record<string, StatisticAt>, measure?: Record<string, number>, measures?: string[], formerly?: Record<string, number>, topics?: Topic[] }} Row */
+/** A topic of a series' row: its measures start at `from` in the row's. @typedef {{ id: string, name: string, from: number, scope: string, aliases?: string[] }} Topic */
 /** One statistic of a series: the rows it holds, in order; an id of its own where it holds two or more. @typedef {{ id?: string, name: string, rows: string[] }} StatisticPlan */
 /** A heading (a series of a category): the themes (of the entries) whose unplaced rows fall under it, and its statistics in order. @typedef {{ id: string, name: string, category?: string, themes: string[], statistics?: StatisticPlan[] }} Theme */
 /** @typedef {{ id: string, name: string }} Category */
-/** @typedef {{ topic: string, name?: string, with?: string[], words?: string[], pick?: string }} Card */
+/** @typedef {{ topic: string, name?: string, with?: string[], words?: string[] }} Card */
 /** @typedef {{ type: string, name: string, official: string, size: number }} Area */
 /** @typedef {{ id: string, series?: string[], themes?: Theme[], categories?: (Category & { series?: string[] })[], cards?: Card[], areas?: Area[], tables?: number }} Subject */
 
@@ -164,7 +164,7 @@ function seriesRow(id, name, parts) {
   if (scopes.size > 1) row.scopes = [...SCOPES.values()].filter((s) => scopes.has(s));
   for (const part of parts) {
     const from = row.measures.length;
-    row.topics.push({ id: part.id, name: part.name, from, scope: part.scope || '', ...(part.aliases?.length ? { aliases: part.aliases } : {}), ...(part.pick ? { pick: part.pick } : {}) });
+    row.topics.push({ id: part.id, name: part.name, from, scope: part.scope || '', ...(part.aliases?.length ? { aliases: part.aliases } : {}) });
     row.measures.push(...(part.measures || [part.name]));
     for (const [old, i] of Object.entries(part.formerly || {})) row.formerly[old] = from + i;
     for (const m of part.members) {
@@ -244,7 +244,6 @@ export function withTopics(source, entries) {
     const main = labels.get(String(topicOf.get(row)));
     if (card?.name) row.name = card.name;
     if (card?.words) row.aliases = [...new Set([...(row.aliases || []), ...card.words])];
-    if (card?.pick) row.pick = card.pick;
     const countries = PLACES.filter((j) => own.some((e) => e.jurisdiction === j));
     row.scope = countries.length > 1 ? 'Ireland' : SCOPES.get(String(countries[0])) || row.scope || '';
     if (countries.length > 1) row.scopes = countries.map((j) => String(SCOPES.get(j)));
@@ -318,7 +317,6 @@ export function withTopics(source, entries) {
         }
         if (part.moreYears) row.moreYears = { ...row.moreYears, ...part.moreYears };
         if (part.toBeAdded?.length) row.toBeAdded = [...(row.toBeAdded || []), ...part.toBeAdded];
-        if (part.pick && !row.pick) row.pick = part.pick;
       });
       row.aliases = [...new Set(parts.flatMap((r) => [r.name, ...(r.aliases || [])]).concat(row.measures))].filter((a) => a !== row.name);
       if (!Object.keys(row.at).length) delete (/** @type {Partial<typeof row>} */ (row)).at;

@@ -14,7 +14,7 @@ import { publisherLinks, leadingYear } from './page-facts.js';
 
 /**
  * The map_cards.detail fields this page reads (every one may be absent).
- * @typedef {{ label?: string, url?: string, note?: string }} MapLink
+ * @typedef {{ label?: string, url?: string, note?: string, further?: boolean }} MapLink
  * @typedef {object} MapRecord
  * @property {string} [id]
  * @property {string} [slug]
@@ -118,7 +118,9 @@ export function mapYears(record) {
 export function mapBody(record, { canonical, links } = {}) {
   const title = record.title || record.slug || '';
   const refs = createRefs();
-  const refNumbers = (record.references || []).map((r) => refs.cite({ label: r.label, url: r.url, note: r.note }));
+  const refNumbers = (record.references || []).map((r) => refs.cite({ label: r.label, url: r.url, note: r.note, ...(r.further ? { further: true } : {}) }));
+  // Ours that add to Phelim Birch's sources come last, under their own heading (owner, 23 Dec 2026).
+  const further = refs.items().findIndex((r) => /** @type {MapLink} */ (r).further) + 1;
   const providers = publisherLinks(Array.isArray(record.provider) ? record.provider : [record.provider], linkedSlugs(links, 'publishers'));
   const files = mapFiles(record);
   const thumb = record.thumbnail?.kind === 'asset' && /^https?:\/\//.test(href(record.thumbnail.url)) ? record.thumbnail : null;
@@ -219,7 +221,7 @@ export function mapBody(record, { canonical, links } = {}) {
     header,
     infobox: box,
     main,
-    after: [backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
+    after: [backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs, { title: 'Sources', ...(further ? { then: { from: further, title: 'Further sources' } } : {}) })],
   })}`;
 
   const years = mapYears(record);

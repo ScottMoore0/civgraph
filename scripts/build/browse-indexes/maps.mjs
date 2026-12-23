@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { normalizeFiles, normalizeLinks } from '../../lib/browse-links.mjs';
 import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../../lib/map-licence.mjs';
+import { combinedReferences } from '../../lib/map-sources.mjs';
 import { statisticCsvs } from '@civgraph/map/public-map.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { ROOT } from './context.mjs';
@@ -31,8 +32,9 @@ const AGENCY_IA_MIRRORS = (() => {
  * @param {Map<string | undefined, RawCategory>} categoriesById
  * @param {Map<string | undefined, MapClassInfo>} mapClassInfoById
  * @param {Set<string>} thumbnailIds
+ * @param {Record<string, { sources?: import('../../lib/map-sources.mjs').SourceGroup[], further?: import('../../lib/map-sources.mjs').Reference[], downloads?: import('../../lib/map-sources.mjs').Reference[] }>} [mapAbout] map-about.json `maps`
  */
-export function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, thumbnailIds) {
+export function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, thumbnailIds, mapAbout = {}) {
   // A map with no licence of its own takes its source map's, or its providers' standing licence
   // (data/database/provider-licences.json; owner decision D1, 29 Nov 2026).
   const resolveLicence = catalogueLicenceResolver(mapsData.maps || []);
@@ -44,9 +46,13 @@ export function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInf
       if (!variant || typeof variant === 'string') return false;
       return Boolean(variant.files || variant.file || variant.sourceFile || variant.data || variant.url || variant.source);
     });
-    const references = normalizeReferences(map.references || map.sourceReferences || map.sources);
+    // The map's one list of sources, as its Details page has it: Phelim Birch's, then ours that add
+    // something, marked `further` (scripts/lib/map-sources.mjs; owner, 23 Dec 2026).
+    const about = mapAbout[map.id];
+    const own = normalizeReferences(map.references || map.sourceReferences || map.sources);
+    const references = combinedReferences(about, own, interactiveLayerUrl);
     const iaLinks = (AGENCY_IA_MIRRORS[map.id]?.files || []).map((f) => ({ label: `Internet Archive: ${f.name}`, url: f.iaUrl }));
-    const downloads = normalizeLinks([map.downloads || map.sourceDownload || map.sourceDownloads || map.download || files, ...iaLinks]);
+    const downloads = normalizeLinks([map.downloads || map.sourceDownload || map.sourceDownloads || map.download || files, ...iaLinks, ...(about?.downloads || [])]);
     const rawTitle = cleanText(map.name || map.title || map.id);
     const title = mapDisplayTitle(map, mapClassInfoById.get(map.id), rawTitle);
     // The licence, the attribution it asks for and the sources' credits, shown in the map
