@@ -31,6 +31,7 @@ import { LoadButtonMethods } from './ui/load-buttons.js';
 import { ActiveLayerMethods } from './ui/active-layers.js';
 import { TablesTabMethods } from './ui/tables-tab.js';
 import { SearchBoxMethods } from './ui/search-box.js';
+import { setupMapsIntro } from './ui/maps-intro.js';
 import { FeatureSearchMethods } from './ui/feature-search.js';
 import { ExploreTabMethods } from './ui/explore-tab.js';
 
@@ -300,6 +301,8 @@ class UIController {
         this.setupSplitToggle();
         this.setupTabSwitching();
         this.setupCatalogueReturnTop();
+        // Phelim Birch's introduction to the Maps page, closed for good by its button (owner, 23 Dec 2026).
+        setupMapsIntro(document, (() => { try { return window.localStorage; } catch { return null; } })(), this.lifecycle.signal);
         this.setupCatalogueNav();
         this.setupCatalogueViewToggle();
         this.setupMobileMenu();

@@ -1035,7 +1035,7 @@ for (const s of seriesOut) {
     const own = heading || (base ? texts.maps[base] : undefined);
     const lists = [...(heading?.details || []).filter((d) => (d.map || m.id) === m.id), ...(base ? texts.maps[base]?.details || [] : []).filter((d) => d.map === m.id),
       ...(row?.details || []).filter((d) => !d.fields['dates'] && (d.map ? d.map === m.id : i === 0))];
-    const { sources = [], further = [], downloads = [] } = listed.maps.get(m.id) || {};
+    const { sources = [], further = [], downloads = [], ours } = listed.maps.get(m.id) || {};
     /** @type {import('./map-details.mjs').DetailsOut | undefined} */
     let details;
     if (lists[0]) {
@@ -1044,7 +1044,7 @@ for (const s of seriesOut) {
       const rights = mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (record), resolveLicence);
       const settled = settleDetails(lists[0], {
         id: m.id,
-        name: m.label === s.name ? s.fullName || s.name : `${s.fullName || s.name}, ${m.label}`,
+        name: m.label === s.name ? m.rowName || s.fullName || s.name : `${m.rowName || s.fullName || s.name}, ${m.label}`,
         date: rec.date,
         provider: rec.provider || [],
         section: trail,
@@ -1058,10 +1058,10 @@ for (const s of seriesOut) {
       details = settled.details;
       detailDifferences.push(...settled.differences);
     }
-    if (!own && !sources.length && !details) return;
+    if (!own && !sources.length && !downloads.length && !details) return;
     aboutDoc.maps[m.id] = {
       ...(own ? /** @type {object} */ (describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}) })) : { text: [] }),
-      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(details ? { details } : {}),
+      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(ours ? { ours } : {}), ...(details ? { details } : {}),
     };
   });
 }

@@ -63,6 +63,23 @@ test("a map's title: the row's full name, the map's own row name, or its own nam
   assert.equal(mapTitle(row({ ownNames: true, members: [{ id: 'x', label: 'Garda Regions' }, { id: 'y', label: 'Garda Divisions' }] }), 'x'), 'Garda Regions');
 });
 
+test("the Republic's Administrative Counties go by the names Phelim Birch's lists give each period (owner, 23 Dec 2026, item 1h)", async () => {
+  const { readFileSync } = await import('node:fs');
+  const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const row = catalogue.series.find((/** @type {any} */ s) => s.id === 'local-government-local-authorities');
+  const title = (/** @type {string} */ id) => mapTitle(row, id);
+  assert.equal(title('local-authorities-1921'), 'Administrative Counties (Southern Ireland/Irish Free State), 1921');
+  assert.equal(title('local-authorities-1927'), 'Administrative Counties (Irish Free State), 1927');
+  assert.equal(title('local-authorities-1930'), 'Administrative Counties (Irish Free State), 1930');
+  assert.equal(title('local-authorities-1931'), 'Administrative Counties (Irish Free State/\u00c9ire), 1931');
+  assert.equal(title('local-authorities-1941'), 'Administrative Counties (\u00c9ire), 1941');
+  assert.equal(title('local-authorities-1942'), 'Administrative Counties (\u00c9ire), 1942');
+  assert.equal(title('local-authorities-1944'), 'Administrative Counties (\u00c9ire/Republic of Ireland), 1944');
+  assert.equal(title('local-authorities-1950'), 'Administrative Counties (Republic of Ireland), 1950', 'later maps keep the row name');
+  // The addresses stay: the maps keep their ids, and so their slugs.
+  assert.ok(['local-authorities-1921', 'local-authorities-1942'].every((id) => catalogue.maps[id]));
+});
+
 test('one feature is not counted, nor the features of a row that says so', () => {
   assert.equal(shownCount(1, {}), null);
   assert.equal(shownCount(32, {}), 32);
