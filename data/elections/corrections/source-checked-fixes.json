@@ -109,6 +109,7 @@
     "w59-papers-doubts-2026-12-18": "A doubt left open by w57/w58-papers settled by two independent sources: County Dublin's electorate at the general election of 1835 is 2,132 in both the return of 1836 (H.C. 1836 (227)) and Walker's volume, not the 2,478 shown (Stooks Smith's figure, carried by Wikipedia). Also corrects the Walker page cited for County Sligo 1835 (printed p. 60; p. 76 was the scan's page). Owner brief of 18 Dec 2026 (stream w59-papers).",
     "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
     "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers).",
+    "w64-facts-2026-12-23": "Enniskillen Borough, 20 May 1964: two votes, one candidate's initial, and each ward's electorate, total poll and spoiled papers, from the Fermanagh Herald and the Impartial Reporter (owner approval, 23 December 2026).",
     "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures)."
   },
   "records": [
@@ -463397,6 +463398,148 @@
           "op": "set",
           "path": "meta.valid_poll",
           "value": 5697
+        }
+      ]
+    },
+    {
+      "batch": "w64-facts-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/east-ward.json",
+      "source": {
+        "title": "Fermanagh Herald, 30 May 1964, p. 5: electorate, total poll, percentage and every candidate's votes, ward by ward",
+        "publisher": "Fermanagh Herald (via the Irish Newspaper Archives, search extract)",
+        "url": "https://irishnewsarchive.com/?a=d&d=FMH19640530.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Impartial Reporter and Farmers' Journal, 28 May 1964, p. 7 (\"Enniskillen Election\"): names, votes and turnout",
+          "publisher": "Impartial Reporter (read from the page image)",
+          "url": null,
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Irish News, 1 May 1964, p. 1: the East Ward Unionists selected F. W. Hart",
+          "publisher": "Irish News (via the Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=INW19640501.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "Hart had 690 votes and Crawford 685, as the Fermanagh Herald and the Impartial Reporter both print; the Belfast Telegraph's table has 691 and 686. The Telegraph's \"P. W. Hart\" is F. W. Hart in the Impartial Reporter and the Irish News, and Fred in the Herald. The electorate (1,061), total poll (859) and spoiled papers (4) are the Herald's: 81 per cent, which agrees with \"more than 80\" in the Impartial Reporter.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1061"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "859"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "4"
+        },
+        {
+          "op": "candidate",
+          "name": "P. W. Hart",
+          "set": {
+            "Firstname": "F. W.",
+            "candidateName": "F. W. Hart",
+            "Candidate_First_Pref_Votes": "690.00",
+            "Total_Votes": "690.00"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "George Crawford",
+          "set": {
+            "Candidate_First_Pref_Votes": "685.00",
+            "Total_Votes": "685.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w64-facts-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/north-ward.json",
+      "source": {
+        "title": "Fermanagh Herald, 30 May 1964, p. 5: electorate, total poll, percentage and every candidate's votes, ward by ward",
+        "publisher": "Fermanagh Herald (via the Irish Newspaper Archives, search extract)",
+        "url": "https://irishnewsarchive.com/?a=d&d=FMH19640530.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Impartial Reporter and Farmers' Journal, 28 May 1964, p. 7 (\"Enniskillen Election\"): names, votes and turnout",
+          "publisher": "Impartial Reporter (read from the page image)",
+          "url": null,
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate (1,197), total poll (659) and spoiled papers (7) are the Fermanagh Herald's. Its table gives 55 per cent and its text 54.89; the Impartial Reporter has \"just over 54\".",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1197"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "659"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "batch": "w64-facts-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/south-ward.json",
+      "source": {
+        "title": "Fermanagh Herald, 30 May 1964, p. 5: electorate, total poll, percentage and every candidate's votes, ward by ward",
+        "publisher": "Fermanagh Herald (via the Irish Newspaper Archives, search extract)",
+        "url": "https://irishnewsarchive.com/?a=d&d=FMH19640530.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Impartial Reporter and Farmers' Journal, 28 May 1964, p. 7 (\"Enniskillen Election\"): names, votes and turnout",
+          "publisher": "Impartial Reporter (read from the page image)",
+          "url": null,
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate (692), total poll (567) and spoiled papers (3) are the Fermanagh Herald's: 82 per cent, which agrees with \"over 81\" in the Impartial Reporter.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "692"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "567"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "3"
         }
       ]
     },
