@@ -5080,7 +5080,7 @@
                     },
                     {
                       "title": "list (the default)",
-                      "description": "A page of sources, searched, filtered and sorted",
+                      "description": "A page of sources, searched, filtered (provider, category, license, publicationStatus; section, a section of the catalogue as find?view=sections gives them; kind, books, tables or sources) and sorted",
                       "type": "object",
                       "properties": {
                         "sources": {
@@ -6563,7 +6563,7 @@
       "get": {
         "operationId": "find",
         "summary": "Browse search: every record type at once, by label and aliases, with counts by type",
-        "description": "The answer of /_api/find, which stays as an alias. Variants: suggest (view=suggest); results (the default).",
+        "description": "The answer of /_api/find, which stays as an alias. Variants: sections (view=sections); suggest (view=suggest); results (the default).",
         "parameters": [
           {
             "name": "q",
@@ -6613,6 +6613,91 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
+                    {
+                      "title": "sections (view=sections)",
+                      "description": "The sections of the catalogue with their headings, each with how many maps, elections and sources it holds; the kinds of source; and the section and kind each old category of the sources list went to",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "sections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "counts": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "headings": {
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "name",
+                              "counts",
+                              "headings"
+                            ]
+                          }
+                        },
+                        "kinds": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "count": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "count"
+                            ]
+                          }
+                        },
+                        "categories": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "section": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "section",
+                              "kind"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "sections",
+                        "kinds",
+                        "categories"
+                      ]
+                    },
                     {
                       "title": "suggest (view=suggest)",
                       "description": "Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type",
@@ -6691,7 +6776,7 @@
                     },
                     {
                       "title": "results (the default)",
-                      "description": "Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type",
+                      "description": "Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, of one section of the catalogue (section) or all, of one kind of source (type=sources with kind=books, tables or sources), with the count of each type",
                       "type": "object",
                       "properties": {
                         "q": {
@@ -6711,6 +6796,12 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "section": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string"
                         },
                         "limit": {
                           "type": "number"
