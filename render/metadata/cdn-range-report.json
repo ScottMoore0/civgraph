@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T00:21:46.627Z",
+  "generatedAt": "2026-12-23T00:37:06.749Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,8 +10,8 @@
   },
   "scopedRun": {
     "ids": [
-      "stormont-1920-vector",
-      "oda-map-00302-planning-register-vector"
+      "env-noise-agglomeration-lden-vector",
+      "env-noise-major-roads-lden-vector"
     ],
     "checked": 2
   },
@@ -4382,16 +4382,17 @@
     },
     {
       "layerId": "env-noise-agglomeration-lden-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/16938",
+      "contentRange": "bytes 0-15/4554731",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T00:37:06.317Z"
     },
     {
       "layerId": "env-noise-major-rail-lden-vector",
@@ -4408,16 +4409,17 @@
     },
     {
       "layerId": "env-noise-major-roads-lden-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/16852",
+      "contentRange": "bytes 0-15/10577248",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T00:37:06.573Z"
     },
     {
       "layerId": "eoni-polling-stations-vector",
