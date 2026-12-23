@@ -6956,7 +6956,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=112&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 6654, and 6 elected for 6 seats. The Clann na Poblachta member elected is Patrick Reilly of Kilnaleck, whom the Anglo-Celt names as the council's new Vice-Chairman, not Patrick O'Reilly, the former T.D. for Cavan. IrelandElection.com prints his name as Patrick O'Reilly.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 6654, and 6 elected for 6 seats. The member elected for Clann na Poblachta is Patrick Reilly of Kilnaleck, as the Department's results book and the Anglo-Celt name him, not Patrick O'Reilly, the former T.D. for Cavan. IrelandElection.com has Patrick O'Reilly.",
       "category": "gap-fill",
       "operations": [
         {
@@ -7113,8 +7113,7 @@
           "op": "candidate",
           "name": "Patrick O'Reilly",
           "set": {
-            "name": "Patrick Reilly",
-            "nameAsPrinted": "Patrick O'Reilly"
+            "name": "Patrick Reilly"
           }
         }
       ],
@@ -7122,6 +7121,13 @@
         "w62-reilly-2026-12-23"
       ],
       "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 7 (Ballyjamesduff: Patrick Reilly elected)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-23"
+        },
         {
           "title": "The Anglo-Celt, 5 July 1974, p. 11 (\"Mr. Patrick Reilly (C. na P.) was elected Vice-Chairman\")",
           "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
@@ -23833,7 +23839,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=112&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 6734, and 6 elected for 6 seats. The Independent candidate was an outgoing member for the area, the man elected in 1974: Patrick Reilly of Kilnaleck, not Patrick O'Reilly, the former T.D. for Cavan. IrelandElection.com and the Anglo-Celt print his name as O'Reilly.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 6734, and 6 elected for 6 seats. The Independent candidate is Patrick Reilly, as the Department's results book prints him: an outgoing member for the area, elected in 1974, not Patrick O'Reilly, the former T.D. for Cavan. IrelandElection.com and the Anglo-Celt have O'Reilly.",
       "category": "gap-fill",
       "operations": [
         {
@@ -23965,8 +23971,7 @@
           "op": "candidate",
           "name": "Patrick O'Reilly",
           "set": {
-            "name": "Patrick Reilly",
-            "nameAsPrinted": "Patrick O'Reilly"
+            "name": "Patrick Reilly"
           }
         }
       ],
@@ -23974,6 +23979,13 @@
         "w62-reilly-2026-12-23"
       ],
       "additionalSources": [
+        {
+          "title": "Local Elections, 1979, p. 7 (Ballyjamesduff: \"REILLY, Patrick\")",
+          "publisher": "Department of the Environment",
+          "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=15",
+          "kind": "official",
+          "accessed": "2026-12-23"
+        },
         {
           "title": "The Anglo-Celt, 8 June 1979, p. 6 (the outgoing members, \"Mr. P. O'Reilly (Ind.)\", and the candidates)",
           "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",

@@ -71,6 +71,8 @@ test("Patrick Reilly of Kilnaleck has the Ballyjamesduff rows of 1955 to 1979 th
     const held = (raw.candidates || []).filter((/** @type {any} */ c) => /^P(atrick|\.) (O')?Reilly$/.test(c.name) && c.first_pref !== 505);
     assert.deepEqual(held.map((/** @type {any} */ c) => `${c.name} ${c.first_pref}`).sort(), [...rows].sort(), date);
   }
+  const sheet = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/roi-local-counts/1979-06-07/ballyjamesduff.json'), 'utf8'));
+  assert.ok(sheet.candidates.some((/** @type {any} */ c) => c.name === 'Patrick Reilly' && c.printedName === 'REILLY, Patrick'), 'the count sheet of 1979 names him as it prints him');
   const lines = (/** @type {string} */ f) => readFileSync(path.join(ROOT, 'data/elections/persons', f), 'utf8').split(/\r?\n/);
   for (const d of ['1955-06-23', '1960-06-29', '1974-06-18', '1979-06-07']) assert.ok(lines('label-blanked-identity-keys.csv').some((l) => l.startsWith(`ireland-local__${d},Ballyjamesduff,Patrick Reilly,${key},`)), d);
   assert.ok(lines('person_id_kept_apart.csv').some((l) => l.startsWith(`ei:9046 ; ie:21341,${key},`)), 'the source id that holds both men');
