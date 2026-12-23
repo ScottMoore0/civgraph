@@ -48,5 +48,19 @@ test('the people settled on a second source: one man split, four joined, and the
   }
   const hunters = entities.filter((/** @type {any} */ e) => e.displayName === 'Andrew Hunter');
   assert.deepEqual(hunters.map((/** @type {any} */ e) => e.firstYear).sort(), [2001, 2003]);
-  for (const id of [102713, 103003, 10518, 103859]) assert.ok(by.has(id), `${id} waits for a source or the owner`);
+  for (const id of [102713, 103003]) assert.ok(by.has(id), `${id} waits for a source`);
+  // James Brown of Kilroot: one man, joined on w63-combined on the owner's word (23 Dec 2026).
+  assert.ok(by.has(10518) && !by.has(103859), '103859 answers with 10518');
+});
+
+/** The candidate as the build reads the contest. @param {string} file @param {string} name */
+const candidate = (file, name) => {
+  const raw = applySourceCheckedFixes(path.join(ROOT, S, file), JSON.parse(text(S + file)));
+  const rows = raw.Constituency.countGroup.filter((/** @type {any} */ r) => r.candidateName === name);
+  assert.ok(rows.length, `${file} ${name}`);
+  return new Set(rows.map((/** @type {any} */ r) => `${r.Party_Name} | ${r.Party_As_Printed}`));
+};
+
+test('Elizabeth Seawright stood in 1993 as the sheet prints (owner approval of 23 Dec 2026)', () => {
+  assert.deepEqual([...candidate('local-government/1993-05-19/court.json', 'Elizabeth Seawright')], ['Protestant Unionist | Protestant Unionist']);
 });

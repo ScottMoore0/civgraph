@@ -465074,9 +465074,23 @@
           "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 134: Elizabeth Seawright printed \"Protestant Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "News Letter, 27 April 1993, p. 42: nominations for Court, \"Elizabeth Seawright (Prot. Un.)\"",
+          "publisher": "Belfast News-Letter (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BNL19930427.1.42",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
         }
       ],
-      "reason": "Joseph Coggle stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "reason": "Joseph Coggle stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent. Elizabeth Seawright stood on 19 May 1993 as Protestant Unionist, as the Electoral Office's declaration sheet and the News Letter print; Civgraph had the Progressive Unionist Party, as ARK does.",
       "category": "party-labels",
       "operations": [
         {
@@ -465087,7 +465101,19 @@
             "Party_As_Printed": "Independent Unionist",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Elizabeth Seawright",
+          "set": {
+            "Party_Name": "Protestant Unionist",
+            "Party_As_Printed": "Protestant Unionist",
+            "Party_Colour": "#d46a4c"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w64-facts-2026-12-23"
       ]
     },
     {
