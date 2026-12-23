@@ -87,3 +87,16 @@ test('a division shown as printed (Thurles rural district), and a 1901 division 
   await expect(page.locator('#featureInfoContent')).toContainText('This division and Terenure, joined (probable)');
   await shot(page, '1901-electors-per-100-rathfarnham-probable-desktop-light.png');
 });
+
+test('a county electoral division whose 1901 area was not that of 1911 (Lucan) says what it held in 1901', async ({ page }) => {
+  test.setTimeout(240_000);
+  test.skip(!fs.existsSync(local), 'needs the 1901 tables in data/census/derived/');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openStatistic(page, 'ireland-1901-local-government-electors-ced');
+  await clickPlace(page, [-6.44, 53.355], 11); // Lucan, County Dublin
+  await expect(page.locator('#featureInfoContent')).toContainText('1901 area');
+  await expect(page.locator('#featureInfoContent')).toContainText('Not the same as this division: in 1901 it held Lucan, Clonsilla, Blanchardstown and Palmerstown');
+  await expect(page.locator('#featureInfoContent')).not.toContainText(/Area_1901|Divisions_in_1901|\bchanged\b/);
+  await shot(page, '1901-electors-ced-lucan-changed-desktop-light.png');
+});

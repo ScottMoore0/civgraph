@@ -2576,6 +2576,7 @@
    "logarithmic": false,
    "tableColumns": [
     "CED_1901",
+    "Area_1901",
     "County",
     "Electors",
     "Valuation_pounds",
@@ -2632,12 +2633,20 @@
    ],
    "columnLabels": {
     "CED_1901": "Division in 1901",
+    "Area_1901": "1901 area",
     "Valuation_pounds": "Valuation (£)",
     "Valuation_per_elector": "Valuation per elector (£)",
     "Electors_per_councillor": "Electors per councillor",
     "As_printed": "Printed figure"
    },
-   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table."
+   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+   "cellText": {
+    "Area_1901": {
+     "same": "Same as this division",
+     "changed": "Not the same as this division: in 1901 it held {Divisions_in_1901}",
+     "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
+    }
+   }
   },
   {
    "id": "ireland-1901-rateable-valuation-ced",
@@ -2651,6 +2660,7 @@
    "logarithmic": false,
    "tableColumns": [
     "CED_1901",
+    "Area_1901",
     "County",
     "Electors",
     "Valuation_pounds",
@@ -2707,12 +2717,20 @@
    ],
    "columnLabels": {
     "CED_1901": "Division in 1901",
+    "Area_1901": "1901 area",
     "Valuation_pounds": "Valuation (£)",
     "Valuation_per_elector": "Valuation per elector (£)",
     "Electors_per_councillor": "Electors per councillor",
     "As_printed": "Printed figure"
    },
-   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table."
+   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+   "cellText": {
+    "Area_1901": {
+     "same": "Same as this division",
+     "changed": "Not the same as this division: in 1901 it held {Divisions_in_1901}",
+     "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
+    }
+   }
   },
   {
    "id": "ireland-1901-valuation-per-elector-ced",
@@ -2726,6 +2744,7 @@
    "logarithmic": false,
    "tableColumns": [
     "CED_1901",
+    "Area_1901",
     "County",
     "Electors",
     "Valuation_pounds",
@@ -2782,12 +2801,20 @@
    ],
    "columnLabels": {
     "CED_1901": "Division in 1901",
+    "Area_1901": "1901 area",
     "Valuation_pounds": "Valuation (£)",
     "Valuation_per_elector": "Valuation per elector (£)",
     "Electors_per_councillor": "Electors per councillor",
     "As_printed": "Printed figure"
    },
-   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table."
+   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+   "cellText": {
+    "Area_1901": {
+     "same": "Same as this division",
+     "changed": "Not the same as this division: in 1901 it held {Divisions_in_1901}",
+     "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
+    }
+   }
   },
   {
    "id": "ireland-1901-county-councillors-ced",
@@ -2801,6 +2828,7 @@
    "logarithmic": false,
    "tableColumns": [
     "CED_1901",
+    "Area_1901",
     "County",
     "Electors",
     "Valuation_pounds",
@@ -2853,12 +2881,20 @@
    ],
    "columnLabels": {
     "CED_1901": "Division in 1901",
+    "Area_1901": "1901 area",
     "Valuation_pounds": "Valuation (£)",
     "Valuation_per_elector": "Valuation per elector (£)",
     "Electors_per_councillor": "Electors per councillor",
     "As_printed": "Printed figure"
    },
-   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table."
+   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+   "cellText": {
+    "Area_1901": {
+     "same": "Same as this division",
+     "changed": "Not the same as this division: in 1901 it held {Divisions_in_1901}",
+     "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
+    }
+   }
   },
   {
    "id": "ireland-1901-electors-per-county-councillor-ced",
@@ -2872,6 +2908,7 @@
    "logarithmic": false,
    "tableColumns": [
     "CED_1901",
+    "Area_1901",
     "County",
     "Electors",
     "Valuation_pounds",
@@ -2928,12 +2965,20 @@
    ],
    "columnLabels": {
     "CED_1901": "Division in 1901",
+    "Area_1901": "1901 area",
     "Valuation_pounds": "Valuation (£)",
     "Valuation_per_elector": "Valuation per elector (£)",
     "Electors_per_councillor": "Electors per councillor",
     "As_printed": "Printed figure"
    },
-   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table."
+   "legendNote": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+   "cellText": {
+    "Area_1901": {
+     "same": "Same as this division",
+     "changed": "Not the same as this division: in 1901 it held {Divisions_in_1901}",
+     "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
+    }
+   }
   }
  ]
 }
