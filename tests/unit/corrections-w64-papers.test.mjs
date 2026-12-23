@@ -44,9 +44,17 @@ test('the National League in 1927: Gallagher\'s candidates, votes and seats', ()
   }
 });
 
+test('Labour in 1977: the 186,410 votes the official return prints, without Noel Browne', () => {
+  const dir = path.join(ROOT, ELECTIONS, 'dail-eireann', '1977-06-16');
+  const labour = readdirSync(dir).filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+    .flatMap((f) => rowsOf(`dail-eireann/1977-06-16/${f.slice(0, -5)}`)).filter((r) => partyOf(r) === 'irish-labour');
+  assert.equal(labour.reduce((n, r) => n + (r.votes || 0), 0), 186410);
+  assert.ok(!labour.some((r) => /Browne/.test(r.name)));
+});
+
 test('Browne 1977, Herron 1982 and McGimpsey 2005 stand under the labels their official sheets support', () => {
   const find = (/** @type {string} */ file, /** @type {string} */ name) => rowsOf(file).find((/** @type {any} */ r) => r.name === name);
-  assert.equal(partyOf(find('dail-eireann/1977-06-16/dublin-artane', 'Noel C Browne')), 'independent');
+  assert.equal(partyOf(find('dail-eireann/1977-06-16/dublin-artane', 'Noel C Browne')), 'independent-labour');
   const herron = find('northern-ireland-assembly/1982-10-20/south-antrim', 'George Herron');
   assert.equal(partyOf(herron), 'independent-unionist');
   assert.equal(herron.printed, 'U.U.');
