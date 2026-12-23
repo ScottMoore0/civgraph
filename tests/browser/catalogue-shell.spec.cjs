@@ -31,9 +31,11 @@ test('no basemap option points at a source that needs a key or is gone', async (
   }
 });
 
-// The introduction box (heading, sentence and x) went on 21 Dec 2026: the owner's decision on
-// Phelim Birch's question C-O90. A heading and a line stay for screen readers, in his words.
-test('the page opens at its search row, its heading and line kept for screen readers only', async ({ page }) => {
+// The heading stays for screen readers only (owner, 21 Dec 2026: Phelim Birch's question C-O90).
+// Above the search row is his introduction, word for word, which its x closes for good (his Doc,
+// "Maps", a closeable header; owner, 23 Dec 2026, item 1h); closed, the page opens at its search row.
+const PHELIM_INTRO = 'This is our collection of maps organised by format and category. Use the search bar below to search the entire collection or browse/filter the categories below that. Each map has a description and details page to find more information, and series of chronological maps have a comparison tool to view changes made over time. The section on the right is for viewing maps, and you can view as many as you want simultaneously.';
+test('the page opens with his introduction above the search row; closed, at its search row, the heading for screen readers only', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/maps/');
   await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
@@ -45,18 +47,26 @@ test('the page opens at its search row, its heading and line kept for screen rea
   const size = await heading.boundingBox();
   expect(size.width).toBeLessThanOrEqual(1);
   expect(size.height).toBeLessThanOrEqual(1);
-  const line = page.locator('p.catalogue-heading');
-  await expect(line).toHaveText("Civgraph's collection of maps.");
-  const lineSize = await line.boundingBox();
-  expect(lineSize.width).toBeLessThanOrEqual(1);
-  expect(lineSize.height).toBeLessThanOrEqual(1);
+  await expect(page.locator('p.catalogue-heading')).toHaveCount(0);
 
+  const intro = page.locator('#mapsIntro');
+  await expect(intro).toBeVisible();
+  await expect(intro.locator('.maps-intro__text')).toHaveText(PHELIM_INTRO);
+  const above = await page.evaluate(() => document.querySelector('#mapsIntro').getBoundingClientRect().bottom <= document.querySelector('.search-input').getBoundingClientRect().top);
+  expect(above, 'the introduction is above the search bar').toBe(true);
+
+  await page.getByRole('button', { name: 'Hide this introduction' }).click();
+  await expect(intro).toBeHidden();
   const box = await page.evaluate(() => {
     const rect = (sel) => document.querySelector(sel).getBoundingClientRect().toJSON();
     return { shell: rect('.catalogue-sticky-shell'), search: rect('.search-input'), nav: rect('#catalogueNav') };
   });
-  // The search row is the first row of the shell; search and nav share it (a two-column grid,
-  // in which the heading, placed absolutely, takes no cell).
+  // The search row is the first row of the shell; search and nav share it (a two-column grid).
   expect(box.search.top - box.shell.top, 'the search row starts the shell').toBeLessThan(40);
   expect(Math.abs(box.search.top - box.nav.top)).toBeLessThan(40);
+
+  // Closed for good: not shown again on the next visit.
+  await page.reload();
+  await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
+  await expect(page.locator('#mapsIntro')).toBeHidden();
 });

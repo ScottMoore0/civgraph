@@ -250,12 +250,20 @@
 
       <!-- Catalogue Tab Content -->
       <div class="pane__content pane-tab-content" data-tab-content="catalogue">
+        <!-- T1-05: with JavaScript on, the page needs a heading of its own (the wordmark is
+             branding). Kept for screen readers only since the owner's decision of 21 Dec 2026
+             (Phelim Birch's question C-O90). -->
+        <h1 class="catalogue-heading">Maps</h1>
+        <!-- The introduction, Phelim Birch's words word for word (his Doc, "Maps", a closeable
+             header; owner, 23 Dec 2026, item 1h). It replaces the line for screen readers that was
+             here; a reader who closes it does not see it again (packages/map/src/ui/maps-intro.js). -->
+        <div class="maps-intro" id="mapsIntro">
+          <p class="maps-intro__text">This is our collection of maps organised by format and category. Use the search bar below to search the entire collection or browse/filter the categories below that. Each map has a description and details page to find more information, and series of chronological maps have a comparison tool to view changes made over time. The section on the right is for viewing maps, and you can view as many as you want simultaneously.</p>
+          <button type="button" class="maps-intro__close" id="mapsIntroClose" aria-label="Hide this introduction" title="Hide this introduction">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
         <div class="catalogue-sticky-shell">
-          <!-- T1-05: with JavaScript on, the page needs a heading of its own (the wordmark is
-               branding). Kept for screen readers only since the owner's decision of 21 Dec 2026
-               (Phelim Birch's question C-O90); the heading and its line are his words of the same day. -->
-          <h1 class="catalogue-heading">Maps</h1>
-          <p class="catalogue-heading">Civgraph's collection of maps.</p>
           <!-- Search -->
           <div class="search-input">
           <svg class="search-input__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
