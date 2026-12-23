@@ -120,7 +120,7 @@ print(json.dumps([al(10, r('e1|A'), r('e5|B')), al(20, r('e5|B'), r('e1|A')), al
 test('PJR-07 the list of joins from before the rule only shrinks, and every checked join has its evidence', () => {
   const lines = readFileSync(new URL('data/elections/persons/joins-before-the-rule.csv', REPO), 'utf8').trim().split('\n');
   assert.equal(lines[0], 'person_id,name,reason,facts,gap,a,b');
-  assert.ok(lines.length - 1 <= 11106, `${lines.length - 1} joins: the list of 23 Dec 2026 held 11,106 and takes no more`);
+  assert.ok(lines.length - 1 <= 3098, `${lines.length - 1} joins: the list held 3098 when the weakest 479 were settled on 23 Dec 2026, and takes no more`);
 });
 
 test('PJR-08 the persons step runs the rule before the published-ids gate, and the pattern merges and new name joins ask it', () => {

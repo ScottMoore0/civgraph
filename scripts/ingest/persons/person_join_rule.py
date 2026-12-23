@@ -14,8 +14,10 @@ link needed to tie the pieces into one person is a join the rule does not allow.
 rows come to share a person id: one source key, a name join, a join kept from the last registry, a merge class.
 
 A join that fails is allowed only when
-  - it was on the site when the rule came in (joins-before-the-rule.csv, one row a join: 23 Dec 2026). None of
-    those was changed; the owner decides them. The file only shrinks.
+  - it was on the site when the rule came in (joins-before-the-rule.csv, one row a join: 23 Dec 2026). The 479
+    weakest of those (a gap of more than 15 years with one fact or none; the party or the name alone with a council
+    of before 1973; and the two Mary Campbells the owner named) were split the same day, except the 60 a source shows to be one person (owner: "Split them,
+    except where a source shows one person. I approve"). The rest stand. The file only shrinks.
   - someone has checked it: person_joins_reviewed.csv (the two candidacies, the evidence, the date), or a pair of
     person_id_confirmed_merges.csv whose keys the two pieces hold.
 Anything else fails the persons step (gate(), run by audit_person_ids.py), which lists the joins in
