@@ -90,9 +90,7 @@ def place_name(name):
 
 def in_words(name):
     """A map's name in capitals as a reader writes it: DRUMNAMOE (DETACHED PORTION) is Drumnamoe (Detached Portion)."""
-    if name != name.upper():
-        return name
-    name = re.sub(r"[^\W\d_]+", lambda m: m[0].capitalize(), name)
+    name = re.sub(r"[^\W\d_]{2,}", lambda m: m[0].capitalize() if m[0].isupper() else m[0], name)
     name = re.sub(r"(?<=[A-Za-z]['’])S\b", 's', name)
     return re.sub(r'(?<=\S )(Of|Or|And|The|In|On|By|With)(?= )', lambda m: m[0].lower(), name)
 
@@ -104,12 +102,15 @@ def letters(name):
 def read_places(folder):
     """{county: {'t': {townland id: place}, 's': {(division, letters of the name): place}}}. A townland the archive files in parts is added up."""
     out = defaultdict(lambda: {'t': {}, 's': {}})
+    # The archive's names that need a hand: a 0 it has for "nil" (Mun0ly is Munnilly), a filing note, a house number.
+    right = {r['archive_name']: r['name'] for r in rows(folder / 'place-name-fixes.csv')}
     for year in YEARS:
         for r in rows(folder / f'ireland-{year}-returns-townland.csv.gz'):
-            unit, name, tid = r['unit'], place_name(r['townland']), re.sub(r'\.0$|^nan$', '', r['tid'] or '')
+            name = place_name(r['townland'])
+            unit, name, tid = r['unit'], right.get(name, name), re.sub(r'\.0$|^nan$', '', r['tid'] or '')
             group, new = out[county_file(r['county'])], {'name': '', 'divisions': set()}
             place = group['t'].setdefault(tid, new) if tid else group['s'].setdefault((unit, letters(name)), new)
-            place['name'] = place['name'] or in_words((r['printed_name'] if tid else '') or name)
+            place['name'] = place['name'] or (in_words(r['printed_name']) if tid else '') or name
             place['divisions'].add(unit)
             place[year] = add(place.get(year), figures(r, r['county'], year))
     for group in out.values():
