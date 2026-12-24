@@ -10,9 +10,9 @@
  *   data/census/explorer-bundle-<EDITION>.json  concepts, the NI table list (2001, 2011, 2021),
  *                                           the geography -> map-layer registry, NI totals and
  *                                           council comparisons, and pointers to the files below
- *   data/census/explorer-roi-<EDITION>.json  the ROI census cubes (CSO PxStat), with years, the
+ *   data/census/explorer-roi-<ROI_EDITION>.json  the ROI census cubes (CSO PxStat), with years, the
  *                                           dimension names that search reads, and map links
- *   data/census/explorer-dz-series.json     small-area series on the 2021 Data Zone frame
+ *   data/census/explorer-dz-series-<EDITION>.json  small-area series on the 2021 Data Zone frame
  *                                           (1971-2021, mostly ESTIMATED; each year says how)
  *   data/census/explorer/ftb/*.json         the NISRA 2021 flexible-table index (147,492 tables)
  *                                           split into per-dataset, per-geography, per-variable
@@ -36,13 +36,15 @@
  *                                              as the earlier edition). Each cube names its edition.
  *   --roi-only <bundle>                        rebuild only the ROI list: the rest of the bundle is
  *                                              taken from <bundle> (the published one), unchanged
+ *   --dz-only <bundle>                         rebuild only the small-area series and the link to the
+ *                                              1991 district table, the rest as in <bundle>
  *
  * Every outside request carries the User-Agent "civgraph-research (+https://civgraph.net)" and
  * goes only to data.civgraph.net (Civgraph's own bucket).
  *
  * Usage:
  *   node scripts/ingest/census/build-census-explorer-bundle.mjs [--cache <dir>] [--pxstat <dir>]
- *        [--pxstat-update <dir>] [--roi-only <bundle>]
+ *        [--pxstat-update <dir>] [--roi-only <bundle>] [--dz-only <bundle>]
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -73,6 +75,7 @@ const CACHE = argVal('--cache', existsSync('E:/') ? 'E:/civgraph-census-explorer
 const PXSTAT = argVal('--pxstat', 'E:/from-D/cso-pxstat');
 const PXSTAT_UPDATE = argVal('--pxstat-update', 'D:/cso-pxstat-2026-12-09');
 const ROI_ONLY = argVal('--roi-only', '');
+const DZ_ONLY = argVal('--dz-only', '');
 const R2 = `${SITE.dataOrigin}/`;
 const UA = SITE.userAgent;
 
@@ -81,10 +84,16 @@ const CLEANED = `${CENSUS}/cleaned`;
 const DERIVED = `${CENSUS}/derived`;
 const INPUTS = 'scripts/ingest/census/explorer';
 // The date in the names of the files this writes (see the header): new R2 keys, never overwritten.
-const EDITION = '2026-12-09';
+const EDITION = '2026-12-24';
+/** The ROI list's own date: it is as published on 9 Dec 2026. */
+const ROI_EDITION = '2026-12-09';
+/** The 1991 tables' date (build_1991_sas_dz_frame.py EDITION). */
+const SAS_1991_EDITION = '2026-12-24';
+const LGD_1991 = `census-1991-lgd-full-${SAS_1991_EDITION}.csv`;
+const SRC_1991 = { label: `1991 census district table (${LGD_1991})`, url: `${R2}${DERIVED}/${LGD_1991}` };
 const OUT_BUNDLE = `${CENSUS}/explorer-bundle-${EDITION}.json`;
-const OUT_ROI = `${CENSUS}/explorer-roi-${EDITION}.json`;
-const OUT_DZ = `${CENSUS}/explorer-dz-series.json`;
+const OUT_ROI = `${CENSUS}/explorer-roi-${ROI_EDITION}.json`;
+const OUT_DZ = `${CENSUS}/explorer-dz-series-${EDITION}.json`;
 const OUT_FTB = `${CENSUS}/explorer/ftb`;
 
 /** @param {string} p @returns {unknown} */
@@ -739,8 +748,8 @@ async function buildComparisons() {
   /** @type {Series} */ (ni['catholic']).points.push({ year: 1991, value: num(cbNi['raw_pct_1991']), src: srcCb });
   /** @type {Series} */ (ni['catholic_bg']).points.push({ year: 1971, value: num(cbNi['cain_pct_1971']), src: { label: 'CAIN retabulation of the 1971 census (religion-common-basis-ni.csv)', url: srcCb.url }, flag: 'est' });
   // 26-district codes: match names to the 2001 district codes (95AA..95ZZ) below.
-  const r91 = readCsv(`${DERIVED}/census-1991-lgd-full.csv`);
-  const src91 = { label: '1991 census district table (census-1991-lgd-full.csv)', url: `${R2}${DERIVED}/census-1991-lgd-full.csv` };
+  const r91 = readCsv(`${DERIVED}/${LGD_1991}`);
+  const src91 = SRC_1991;
 
   // 2001 and 2011 from Civgraph's cleaned tables (NI and the 26 districts natively).
   for (const ind of IND) {
@@ -873,7 +882,7 @@ async function buildDzSeries() {
   const pop21 = new Map(readCsv(`${DERIVED}/ms-a01-dz.csv`).map((r) => [/** @type {string} every row has a code */ (r['GeographyCode']), [r['Geography'], num(r['AllUsualResidents'])]]));
   const ts = new Map(readCsv(`${DERIVED}/dz21-catholic-timeseries.csv`).map((r) => [r['DZ2021_cd'], r]));
   const c01 = new Map(readCsv(`${DERIVED}/dz21-census-2001.csv`).map((r) => [r['DZ2021_cd'], r]));
-  const c91 = new Map(readCsv(`${DERIVED}/dz21-census-1991.csv`).map((r) => [r['DZ2021_cd'], r]));
+  const c91 = new Map(readCsv(`${DERIVED}/dz21-census-1991-${SAS_1991_EDITION}.csv`).map((r) => [r['DZ2021_cd'], r]));
   const comm = new Map(readCsv(`${DERIVED}/dz21-community-2021.csv`).map((r) => [r['DZ21'], r]));
   const dzDea = new Map(readCsv(`${DERIVED}/dz2021_to_deas.csv`).map((r) => [r['DZ2021_cd'], r['DEA2014_nm']]));
   // 1971/1981 population apportioned from the 1972 wards by area.
@@ -949,6 +958,21 @@ async function buildDzSeries() {
   writeFileSync(OUT_DZ, JSON.stringify(out));
   console.log(`  DZ series: ${Object.keys(rows).length} Data Zones, ${(JSON.stringify(out).length / 1e3).toFixed(0)} KB`);
   return { file: OUT_DZ, count: Object.keys(rows).length };
+}
+
+if (DZ_ONLY) {
+  // Only the small-area series and the 1991 district table's link change: the rest is the published bundle's.
+  const bundle = /** @type {{ generatedAt: string, compare: { niTotals: { points: { year: number, src: unknown, flag?: string }[] }[], dzSeries: unknown } }} */ (readJson(DZ_ONLY));
+  const dz = await buildDzSeries();
+  bundle.generatedAt = new Date().toISOString().slice(0, 10);
+  bundle.compare.dzSeries = { file: OUT_DZ, count: dz.count };
+  for (const s of bundle.compare.niTotals) for (const p of s.points) if (p.year === 1991 && p.flag === 'wtd') p.src = SRC_1991;
+  writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
+  for (const f of [OUT_BUNDLE, OUT_DZ]) {
+    if (LOCAL.test(readFileSync(f, 'utf8'))) throw new Error(`${f} leaked a local filesystem path`);
+  }
+  console.log(`Wrote ${OUT_BUNDLE} and ${OUT_DZ} (small areas only).`);
+  process.exit(0);
 }
 
 // ---------------------------------------------------------------------------------------

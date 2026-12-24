@@ -8,7 +8,7 @@ const path = require('path');
 // otherwise passed through to the bucket. Without the local bundle the suite is skipped:
 // it needs `node scripts/ingest/census/build-census-explorer-bundle.mjs` to have been run.
 const ROOT = path.join(__dirname, '..', '..');
-const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-09.json');
+const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-24.json');
 const PXSTAT = process.env.CSO_PXSTAT_DIR || 'E:/from-D/cso-pxstat';
 // The fetch of 9 Dec 2026: new/ holds R2 data/cso-pxstat/2026-12-09/, revisions/ data/cso-pxstat/revisions/2026-12-09/.
 const PXSTAT_UPDATE = process.env.CSO_PXSTAT_UPDATE_DIR || 'D:/cso-pxstat-2026-12-09';
@@ -137,6 +137,20 @@ test.describe('Census Explorer', () => {
     await expect(viewer.locator('table.data tbody tr').first()).toBeVisible({ timeout: 15000 });
     await expect(viewer).toContainText('Catholic');
     await expect(viewer.locator('.cite')).toContainText('Open Government Licence v3.0');
+  });
+
+  test("compare: a Data Zone's 1991 Irish speakers count those who also read or write it", async ({ page }) => {
+    // The first series counted only those who speak but neither read nor write Irish: a mean of 2.7.
+    const series = JSON.parse(fs.readFileSync(path.join(ROOT, JSON.parse(fs.readFileSync(BUNDLE, 'utf8')).compare.dzSeries.file), 'utf8'));
+    const at = series.series.findIndex((s) => s.id === 'irish');
+    const values = Object.values(series.rows).map((r) => r[3 + at][0]);
+    const mean = values.reduce((n, v) => n + v, 0) / values.length;
+    expect(mean).toBeGreaterThan(8);
+    expect(mean).toBeLessThan(9);
+    const [code, row] = Object.entries(series.rows)[0];
+    await page.goto(`${PAGE}#tab=compare&cmp=dz&cdz=${code}`);
+    const box = page.locator('.compare-grid > div', { has: page.getByRole('heading', { name: 'Speaks Irish (aged 3+)' }) });
+    await expect(box.locator('tbody tr', { hasText: '1991' }).locator('td').first()).toContainText(String(row[3 + at][0]));
   });
 
   test('compare: NI totals and the 26-district frame mark estimates', async ({ page }) => {
