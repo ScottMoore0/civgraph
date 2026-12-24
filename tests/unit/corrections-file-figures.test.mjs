@@ -53,16 +53,3 @@ test('every figure a source-checked fix sets on meta is the figure the page show
   assert.ok(checked > 3000, String(checked));
   assert.deepEqual(lost, []);
 });
-
-test("Nealon's Guides supply the polls of 1997 and of the European elections of 1999 and 2009", () => {
-  const { records } = JSON.parse(readFileSync('data/elections/corrections/nealon-polls.json', 'utf8'));
-  assert.equal(records.length, 49);
-  const ids = new Set(JSON.parse(readFileSync('data/elections/walker-volumes.json', 'utf8')).volumes.map((v) => v.id));
-  for (const r of records) {
-    const page = built(r.sourceFile.replace(SOURCE, ''));
-    assert.deepEqual([page.totalPoll, page.spoiled, page.validPoll], [r.totalPoll, r.spoilt, r.validPoll], r.sourceFile);
-    assert.ok(ids.has(r.volume), r.volume);
-  }
-  const of1997 = records.filter((r) => r.sourceFile.includes('/1997-06-06/'));
-  assert.deepEqual([of1997.length, ...['totalPoll', 'spoilt', 'validPoll', 'electorate'].map((k) => of1997.reduce((sum, r) => sum + r[k], 0))], [41, 1806932, 17947, 1788985, 2741262]);
-});

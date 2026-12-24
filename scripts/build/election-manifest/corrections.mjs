@@ -150,11 +150,6 @@ for (const [file, read] of /** @type {Array<[string, (doc: WalkerOverlayFile) =>
     addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, r.status !== 'replace');
     if (r.totalPoll != null && r.spoilt != null) addWalkerCorrection(r.sourceFile, 'poll', { totalPoll: r.totalPoll, spoilt: r.spoilt });
   })],
-  // The total poll and spoiled votes of 49 contests that had none (the general election of 1997, the
-  // European elections of 1999 and 2009), from Nealon's Guides (w65-nealon).
-  ['nealon-polls.json', (doc) => (doc.records || []).forEach((r) => {
-    if (r.totalPoll != null && r.spoilt != null) addWalkerCorrection(r.sourceFile, 'poll', { totalPoll: r.totalPoll, spoilt: r.spoilt });
-  })],
   // Electorates from Wikipedia's constituency election boxes, for contests whose files record none;
   // the article is named in the panel's Electorate note. A printed compilation read above (Walker,
   // Gallagher) wins: where one already gives the contest an electorate, the Wikipedia record is not
