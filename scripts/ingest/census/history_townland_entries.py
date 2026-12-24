@@ -95,7 +95,8 @@ PARISH_GROUPS = [*RELIGIONS, ('methodists-historic', 'Methodists (early censuses
 def parish_entries():
     out = []
     for year in (1891, 1901, 1911):
-        csv = f'data/census/derived/ireland-{year}-parish-religion.csv'
+        # 1911 has a second edition: the first gave Castletownkindalen's figures to Castletowndelvin
+        csv = f'data/census/derived/ireland-{year}-parish-religion{"-2" if year == 1911 else ""}.csv'
         for topic, label, column, breaks in PARISH_GROUPS:
             name = label.replace(' (early censuses)', '')
             out.append(entry(

@@ -34,6 +34,54 @@ class OwnLines(unittest.TestCase):
         place({'1851': [a, b], '1891': [c]}, {'1': ('Derryreel', 'Clondahorky')}, {'1': 1532.4})
         self.assertEqual(c.id, '')
 
+    def test_the_rest_of_a_townland_is_looked_for(self):
+        a = line('1851', '1', 'Drumart', 'Loughgall', (92, 3, 11), {'p1841': 147, 'p1851': 69}, 14)
+        b = line('1851', '', 'Drumart', 'Grange', (88, 2, 13), {'p1841': 13, 'p1851': 37}, 12)
+        place({'1851': [a, b]}, {'1': ('Drumart', 'Loughgall')}, {'1': 180})
+        self.assertEqual((a.id, b.id), ('1', '1'))
+
+    def test_a_townland_in_three_parishes(self):
+        a = line('1891', '1', 'Garrane', 'Aghnameadle', (293, 2, 38), {'p1891': 39, 'p1881': 55}, 38)
+        b = line('1891', '', 'Garrane', 'Latteragh', (171, 1, 19), {'p1891': 17, 'p1881': 18}, 42)
+        c = line('1891', '', 'Garrane', 'Templederry', (51, 1, 16), {'p1891': 9, 'p1881': 17}, 43)
+        place({'1891': [a, b, c]}, {'1': ('Garrane', 'Aghnameadle')}, {'1': 517.3})
+        self.assertEqual({a.id, b.id, c.id}, {'1'})
+
+    def test_a_misread_name_yields_to_the_people_of_another_book(self):
+        a = line('1891', '1', 'Avdree', '', (323, 3, 35), {'p1891': 138, 'p1881': 173}, 19)
+        b = line('1891', '1', 'Ardree', 'Tankardstown', (476, 1, 7), {'p1891': 64, 'p1881': 48}, 21)
+        c = line('1901', '1', 'Ardree', 'Ardree', (323, 3, 35), {'p1901': 122, 'p1891': 138, 'p1881': 173}, 13, ded='Skerries')
+        d = line('1901', '1', 'Ardree', 'Tankardstown', (476, 1, 7), {'p1901': 35, 'p1891': 64, 'p1881': 48}, 13, 300, ded='Skerries')
+        place({'1891': [a, b], '1901': [c, d]}, {'1': ('Ardree', 'Tankardstown')}, {'1': 798.6})
+        self.assertEqual([r.id for r in (a, b, c, d)], ['1'] * 4)
+
+    def test_an_empty_line_of_a_like_name_proves_nothing(self):
+        a = line('1851', '1', 'Carn', 'Conry', (733, 3, 27), {'p1841': 264, 'p1851': 118}, 6)
+        b = line('1851', '1', 'Cartron', 'Conry', (58, 0, 2), {'p1841': 3, 'p1851': 0}, 5)
+        c = line('1891', '1', 'Carn', 'Conry', (733, 3, 27), {'p1851': 118, 'p1861': 90}, 14)
+        place({'1851': [a, b], '1891': [c]}, {'1': ('Carn', 'Conry')}, {'1': 790})
+        self.assertEqual((a.id, b.id), ('1', ''))
+
+    def test_two_loose_lines_are_not_joined_where_one_will_do(self):
+        a = line('1851', '', 'Cam', 'Kilbixy', (733, 3, 27), {'p1841': 264, 'p1851': 118}, 26)
+        b = line('1851', '', 'Cartron', 'Conry', (58, 0, 2), {'p1841': 3, 'p1851': 0}, 5)
+        a.eye_name = 'Carn'
+        c = line('1891', '1', 'Carn', 'Conry', (734, 0, 23), {'p1851': 118, 'p1861': 92}, 39)
+        place({'1851': [a, b], '1891': [c]}, {'1': ('Carn', 'Conry')}, {'1': 732})
+        self.assertEqual((a.id, b.id), ('1', ''))
+
+    def test_an_urban_district_is_no_townland(self):
+        a = line('1911', '1', 'Portrush Urban District', 'Ballywillin', (231, 2, 35), {'p1911': 2107, 'p1901': 1941}, 62)
+        place({'1911': [a]}, {'1': ('Portrush', 'Ballywillin')}, {'1': 232})
+        self.assertEqual(a.id, '')
+
+    def test_the_same_part_in_two_books_confirms_nothing(self):
+        a = line('1891', '1', 'Farlistown', 'Templemichael', (708, 2, 31), {'p1881': 86, 'p1891': 80}, 80)
+        b = line('1891', '', 'Farlistown', 'Dunderrow', (35, 0, 9), {'p1881': 10, 'p1891': 13}, 90)
+        c = line('1911', '1', 'Farlistown', 'Templemichael', (743, 3, 0), {'p1891': 80, 'p1911': 35}, 60)
+        place({'1891': [a, b], '1911': [c]}, {'1': ('Farlistown', 'Templemichael')}, {'1': 743.8})
+        self.assertTrue(b.id == '1' or a.partial and c.partial)
+
     def test_a_neighbour_of_a_like_name_is_not_added(self):
         a = line('1911', '1', 'Crossdall', 'Tynan', (485, 2, 37), {'p1911': 108, 'p1901': 125, 'p1891': 137}, 24)
         b = line('1911', '1', 'Crosshane', 'Tynan', (466, 3, 39), {'p1911': 96, 'p1901': 108, 'p1891': 145}, 17)
@@ -79,6 +127,13 @@ class Figures(unittest.TestCase):
         self.assertTrue(r.settle('p1861')[1])
         r.reads = {'read': {'p1861': (318, False)}}
         self.assertFalse(r.settle('p1861')[1])
+
+    def test_eyes_do_not_outvote_a_total_or_a_broken_digit(self):
+        r = line('1891', '1', 'Dooneens', 'Aghabulloge', None, {'p1871': 98}, passed=True)
+        r.reads = {k: {'p1871': (93, False)} for k in ('readD', 'readD2', 'readM')}
+        self.assertFalse(r.settle('p1871')[1])
+        self.assertFalse(self.reads(78, readM=73, readM2=73)[1])
+        self.assertTrue(self.reads(76, readM=70, readM2=70)[1])
 
     def test_a_figure_for_several_lines_is_no_townlands(self):
         c = readings.cells('1901', '12 0 0', '14 } 9', '} 20 0 0')

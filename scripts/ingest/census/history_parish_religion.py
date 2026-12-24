@@ -104,10 +104,17 @@ def the_map(maps):
     return parishes, counties, baronies
 
 
+# A printed name that is one parish's only: all three books print Castletownkindalen, and the next parish on the map, Castletowndelvin,
+# has about its people.
+ONLY = {'CASTLETOWNKINDALEN': 'Castletownkindalen'}
+
+
 def likeness(row, choice, expected):
     """How well a printed row fits a parish of the map: its name, its barony where printed, and whether it has
     about the people the townland tables give that parish, or the parish had in the census ten years away."""
     want, have = fold(row['name']), fold(choice['name'])
+    if ONLY.get(want, choice['name']) != choice['name']:
+        return 0, False
     named = difflib.SequenceMatcher(None, want, have).ratio() if want else 0
     if want and len(want) >= 4 and (have.endswith(want) or have.startswith(want)):
         named = max(named, .8)      # a name whose first or last letters were lost

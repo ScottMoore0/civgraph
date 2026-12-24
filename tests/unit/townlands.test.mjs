@@ -37,24 +37,26 @@ test('a name is found from its first letters, then from any of them', () => {
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {
   const lines = censusLines(of(people, '5201'), of(houses, '5201'), of(about, '5201'));
-  assert.deepEqual(lines.map((l) => l.year), YEARS);
-  assert.deepEqual(lines.filter((l) => l.persons.unclear).map((l) => l.year), [1841]);
+  assert.deepEqual(lines.map((l) => l.year), YEARS.slice(1), 'the book of 1851 has only part of Ardree, so 1841 has no line');
+  assert.deepEqual(lines.filter((l) => l.houses.unclear).map((l) => l.year), [1851, 1861, 1871]);
+  const doubtful = censusLines({ ...of(people, '5201'), Unclear: '1861 1871' }, of(houses, '5201'), of(about, '5201'));
+  assert.deepEqual(doubtful.filter((l) => l.persons.unclear).map((l) => l.year), [1861, 1871]);
   assert.equal(lines.at(-1).persons.value, 173);
   assert.equal(lines.at(-1).males.value + lines.at(-1).females.value, 173);
-  assert.equal(lines[2].males.value, null, 'no sexes were printed by townland for 1861');
+  assert.equal(lines[1].males.value, null, 'no sexes were printed by townland for 1861');
   assert.equal(change(of(people, '5201'), 1841, 1851), null);
   assert.equal(change(of(people, '31345'), 1841, 1851), 5.6);
-  const area = landLines(of(land, '5201'));
-  assert.ok(area.find((l) => l.year === 1851).acres.unclear, 'the book of 1851 has 477 of its 800 acres');
+  const area = landLines({ ...of(land, '5201'), Acres_1851: '476.82', Unclear: 'area 1851' });
+  assert.ok(area.find((l) => l.year === 1851).acres.unclear, 'a book that has 477 of its 800 acres');
   assert.equal(area.find((l) => l.year === 1851).perAcre, null);
   assert.ok(!area.find((l) => l.year === 1901).acres.unclear);
 });
 
 test('every figure has the page of its book', () => {
   const county = { name: 'Kildare', map: 'kildare-townlands', books: { 1851: { title: 'Census of Ireland 1851, County Kildare', url: 'https://example.org/a.pdf' } } };
-  const pages = sourcePages(of(about, '5201'), county);
+  const pages = sourcePages(of(about, '31345'), county);
   assert.deepEqual(pages.map((p) => p.book), ['1851', '1891', '1901', '1911']);
-  assert.deepEqual(pages[0].pages, [{ page: '13', url: 'https://example.org/a.pdf#page=13' }]);
+  assert.deepEqual(pages[0].pages, [{ page: '11', url: 'https://example.org/a.pdf#page=11' }]);
   assert.equal(pages[2].pages[0].url, '', 'a book with no copy online has no link');
 });
 
