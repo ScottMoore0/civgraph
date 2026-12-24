@@ -5,9 +5,14 @@
  * The constrained path is GDAL's writable PMTiles driver. We deliberately keep
  * directory MVT as a fallback in metadata so a bad or oversized archive cannot
  * strand a layer.
+ *
+ * Two refusals (owner, 23 Dec 2026), each of which leaves the layer's present archive as it was and
+ * exits 1: a source that is not the map's download, unless config/tile-source-differences.json says
+ * why (../source-download.mjs); and an archive that does not cover the area recorded for the map
+ * (../tile-extents.mjs).
  */
 
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -18,6 +23,9 @@ import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { typesWithBehaviour } from '@civgraph/registries/layers.mjs';
 import { describeClashes, idClashes } from '../area-ids.mjs';
 import { readAreaRows } from './area-rows.mjs';
+import { SITE } from '@civgraph/config/node';
+import { fgbDownloads, sourceVerdict } from '../source-download.mjs';
+import { EXTENTS_FILE, boundsExtent, extentFault, localArchiveFacts, readExtents, writeExtents } from '../tile-extents.mjs';
 
 // The layers drawn from vector tiles (the layer-types registry's vectorTiles types: mvt, pmtiles).
 const VECTOR_TILE_TYPES = typesWithBehaviour(loadRegistry('layers'), 'vectorTiles');
@@ -58,7 +66,7 @@ const IDS = readIds();
  *   tiles?: unknown, tilesFallback?: unknown, warning?: string, minzoom?: number, maxzoom?: number, sourceLayer?: string,
  *   geometryType?: string, promoteId?: string, labelProperty?: string | null, labelProperties?: string[] | null,
  *   labelMinZoom?: number | null, style?: unknown, conditionalStyling?: unknown, classification?: unknown, legend?: unknown,
- *   paint?: unknown }} Layer
+ *   paint?: unknown, bounds?: unknown }} Layer
  */
 /** @typedef {ReturnType<typeof getTileProfile>} Profile */
 /** @typedef {{ status: number | null, stdout: string, stderr: string }} RunResult */
@@ -75,6 +83,13 @@ const tools = {
   ogrinfo: findCommand('ogrinfo'),
   sqlite3: findCommand('sqlite3')
 };
+const readDoc = (/** @type {string} */ path) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
+const downloads = fgbDownloads(readDoc('data/database/maps.json'), SITE.dataOrigin);
+/** @type {Record<string, import('../source-download.mjs').DownloadChecksum>} */
+const checksums = readDoc('data/database/download-checksums.json').downloads;
+/** @type {Record<string, import('../source-download.mjs').WrittenDifference>} */
+const differences = readDoc('config/tile-source-differences.json').layers;
+const extents = readExtents(resolve(ROOT, EXTENTS_FILE));
 const pmtilesDriver = tools.ogr2ogr ? hasGdalPmtilesDriver(tools.ogr2ogr) : false;
 /** @type {Array<ReturnType<typeof row>>} */
 const converted = [];
@@ -91,6 +106,15 @@ for (const layer of layers) {
   if (!existsSync(sourcePath)) {
     skipped.push(row(layer, 'missing-source', { sourceFile: layer.sourceFile }));
     continue;
+  }
+  if (FORCE || !existsSync(outputPath)) {
+    const { state, why } = checkSource(layer, sourcePath);
+    if (state === 'refused') {
+      skipped.push(row(layer, 'source-is-not-the-download', { sourceFile: layer.sourceFile, why }));
+      console.error(`  ${layer.id}: not built. ${why}`);
+      process.exitCode = 1;
+      continue;
+    }
   }
   if (!tools.ogr2ogr || !tools.ogrinfo || !pmtilesDriver) {
     skipped.push(row(layer, 'missing-gdal-pmtiles-driver', { sourceFile: layer.sourceFile }));
@@ -114,13 +138,16 @@ for (const layer of layers) {
     continue;
   }
 
-  rmSync(outputPath, { force: true });
+  const before = `${outputPath}.before`;
+  rmSync(before, { force: true });
+  if (existsSync(outputPath)) renameSync(outputPath, before);
   rmSync(`${outputPath}.tmp.mbtiles`, { force: true });
   rmSync(`${outputPath}.tmp.mbtiles.temp.db`, { force: true });
   const profile = getTileProfile(layer.sourceMapId || layer.id);
   const srsOptions = sourceSrsOptions(layer.sourceMapId || layer.id, () => readSourceExtent(sourcePath));
   const result = buildArchive(layer, sourcePath, outputPath, profile, srsOptions);
   if (result.status !== 0 || !existsSync(outputPath)) {
+    rmSync(before, { force: true });
     failed.push(row(layer, 'ogr2ogr-failed', {
       sourceFile: layer.sourceFile,
       output: relative(outputPath),
@@ -135,6 +162,7 @@ for (const layer of layers) {
     maxBuffer: 16 * 1024 * 1024
   });
   if (verify.status !== 0) {
+    rmSync(before, { force: true });
     failed.push(row(layer, 'ogrinfo-failed', {
       sourceFile: layer.sourceFile,
       output: relative(outputPath),
@@ -143,8 +171,22 @@ for (const layer of layers) {
     }));
     continue;
   }
+  const facts = await localArchiveFacts(outputPath);
+  const recorded = boundsExtent(layer.bounds);
+  const fault = recorded ? extentFault(facts.extent, recorded) : 'no area is recorded for the map (bounds)';
+  if (fault) {
+    rmSync(outputPath, { force: true });
+    if (existsSync(before)) renameSync(before, outputPath);
+    skipped.push(row(layer, 'not-the-recorded-area', { sourceFile: layer.sourceFile, why: fault }));
+    console.error(`  ${layer.id}: refused. ${fault}. If the map's area has changed, bring its bounds in render/metadata/maps-test.json up to date first.`);
+    process.exitCode = 1;
+    continue;
+  }
+  rmSync(before, { force: true });
+  extents.archives[`${layer.id}.pmtiles`] = facts;
   converted.push(row(layer, 'converted', { profile, ...describeArchive(outputPath) }));
 }
+if (!NO_METADATA && converted.some((item) => item.status === 'converted')) writeExtents(extents, resolve(ROOT, EXTENTS_FILE));
 
 const report = {
   schemaVersion: 2,
@@ -227,6 +269,19 @@ function sourceContentHash(sourceFile) {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * May this layer be built from this file (../source-download.mjs)?
+ * @param {Layer} layer @param {string} sourcePath
+ */
+function checkSource(layer, sourcePath) {
+  const bytes = readFileSync(sourcePath);
+  const download = downloads.get(layer.sourceMapId || layer.id);
+  return sourceVerdict({
+    layerId: layer.id, bytes, sha256: createHash('sha256').update(bytes).digest('hex'), download,
+    checksum: download ? checksums[download] : undefined, written: differences[layer.id]
+  });
 }
 
 /** @param {{ generatedAt: string, converted: Array<{ status: string, layerId: string }>, failed: Array<{ layerId: string }> }} report */

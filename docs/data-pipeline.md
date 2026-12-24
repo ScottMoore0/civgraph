@@ -8,6 +8,20 @@
 
 This document lists review inputs that were formerly read from ignored `tasks/` files and are now reproducible from tracked sanitized inputs. Raw review exports and source mirrors remain local/private; public generators must read from `data/review-inputs/` unless a script is deliberately regenerating those sanitized inputs. Two large upstream corpora (`content-blocker-review-2026-06-24.csv`, `already-on-site-source-review-2026-06-24.csv`) are **git-ignored** — kept locally for regeneration but never committed, since they are only producer inputs and their derived outputs are tracked.
 
+## The Holdings List And Second Copies
+
+Every source is a row in the private holdings list (`scripts/lib/holdings.mjs`; never committed or
+uploaded). `npm run holdings:check` says what is unlisted, gone, unchecked or held once only; a
+broken row is named and set aside, and the rest is still checked.
+
+- **Second copies are worked out, not typed** (`scripts/lib/second-copies.mjs`): a copy counts when it
+  is on another disk, or when a snapshot of the drive has it. Give a copy its `verified` date, the day
+  its checksums last matched, and `copyOf` when it holds only some of the row's places. Leave
+  `secondCopy` out of a new row.
+- **To make one:** `npm run holdings:copy` lists what lacks a copy and writes nothing. Add
+  `-- --ids <id> --yes --record` to copy, prove and record a source, and `-- --ids <id> --verify
+  --record` to check it again. It only adds files.
+
 ## Source Holdings To Back Up
 
 - Private address-layer quarantine archive: contains the raw D-drive review CSV exports and the withheld sensitive row. Keep this archive backed up, but do not commit it.

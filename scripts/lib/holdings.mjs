@@ -20,10 +20,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { validate } from '@civgraph/api/v1/json-schema.js';
-import { REPO_ROOT } from '@civgraph/config/node';
+import { REPO_ROOT, buildVar } from '@civgraph/config/node';
 import { mainCheckout } from '../dev/worktree/lib.mjs';
 
-/** @typedef {{ store: string, path: string, files: number | null, bytes: number | null, measured: string | null, role: string, note?: string }} Location */
+/**
+ * `verified`: the day this copy last matched what it is a copy of, by checksum. `copyOf`: the
+ * paths of this row it is a copy of, where it is not a copy of them all (second-copies.mjs).
+ * @typedef {{ store: string, path: string, files: number | null, bytes: number | null, measured: string | null, role: string, note?: string, verified?: string, copyOf?: string[] }} Location
+ */
+/** A whole drive or folder copied at one date, every file checked: what was in `of` then is also in `at`. @typedef {{ of: string, at: string, date: string, note?: string }} Snapshot */
 /**
  * The part of a public ledger entry that cannot be read off the row: words written for the public.
  * @typedef {{
@@ -38,7 +43,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
  * @typedef {{
  *   id: string, name: string, category: string, publisher: string, url: string | null,
  *   rights: { class: string, terms: string, licence?: string, decisions: { date: string, text: string }[] },
- *   locations: Location[], hosting: string, secondCopy: string, replaceable: string,
+ *   locations: Location[], hosting: string, secondCopy?: string, replaceable: string,
  *   completeness: { held: string, exists: string, gaps: string },
  *   stage: { reached: string, extracted: string, live: string, amounts: string, scripts: string[], feeds: string[] },
  *   upkeep: { lastChecked: string, how: string, nextStep: string },
@@ -49,21 +54,25 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ path: string, class: string, note: string, bytes?: number | null, files?: number | null }} Folder */
 /**
  * @typedef {{
- *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string,
+ *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string, copyRoot?: string,
  *   ledger?: { asOf: string, description: string, policy: string, liveStores: Record<string, unknown> },
- *   roots: Root[], folders: Folder[], sources: Source[]
+ *   roots: Root[], folders: Folder[], snapshots?: Snapshot[], sources: Source[]
  * }} Master
  */
 
 export const MASTER_FILE = 'sources.json';
 export const SCHEMA_FILE = path.join(REPO_ROOT, 'config', 'holdings.schema.json');
+/** The lettered drives of this machine: each is a disk of its own. */
+const DRIVES = ['C', 'D', 'E', 'F', 'H'];
 /** Stores whose paths are on a drive of this machine. */
-const DRIVE_STORES = ['C', 'D', 'E', 'F', 'google-drive'];
+export const DRIVE_STORES = [...DRIVES, 'google-drive'];
 /** How each store is named in the public ledger: a drive is only ever 'local'. @type {Record<string, string>} */
-const PUBLIC_WHERE = { C: 'local', D: 'local', E: 'local', F: 'local', 'google-drive': 'local', r2: 'r2', 'internet-archive': 'internet-archive', d1: 'd1' };
+const PUBLIC_WHERE = { ...Object.fromEntries(DRIVE_STORES.map((d) => [d, 'local'])), r2: 'r2', 'internet-archive': 'internet-archive', d1: 'd1' };
 
-/** The folder the master list is in on the owner's machine, or null outside a git checkout. */
+/** The folder the master list is in on the owner's machine (or CIVGRAPH_HOLDINGS_DIR, for a trial on a made-up list), or null outside a git checkout. */
 export function masterDir() {
+  const given = buildVar('CIVGRAPH_HOLDINGS_DIR');
+  if (given) return given;
   try { return path.join(mainCheckout(), '.claude', 'holdings'); } catch { return null; }
 }
 
@@ -79,30 +88,76 @@ export function readMaster(dir = masterDir()) {
 }
 
 /**
- * What is wrong with the list itself: its shape, and what a shape cannot say.
+ * The list without its broken entries, and what is wrong with them: a source, folder or root whose
+ * shape is wrong is reported by its id or path and set aside, so that it cannot switch off the
+ * checks of the rest. The paths a set-aside row names are kept in `paths`: they are still listed.
+ * @param {Master} master
+ * @returns {{ errors: string[], sound: Master, broken: { id: string, public: boolean }[], paths: string[] }}
+ */
+export function soundPart(master) {
+  const raw = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (master));
+  const found = validate(JSON.parse(readFileSync(SCHEMA_FILE, 'utf8')), master, { limit: Infinity });
+  /** @type {Record<string, Set<number>>} */
+  const bad = { sources: new Set(), folders: new Set(), roots: new Set(), snapshots: new Set() };
+  const listOf = (/** @type {string} */ key) => /** @type {unknown[]} */ (Array.isArray(raw[key]) ? raw[key] : []);
+  const nameOf = (/** @type {unknown} */ row) => {
+    const r = /** @type {{ id?: unknown, path?: unknown } | null} */ (row && typeof row === 'object' ? row : null);
+    return String(r?.id ?? r?.path ?? 'an unnamed entry');
+  };
+  const errors = found.map((e) => {
+    const at = /^\$\.(sources|folders|roots|snapshots)\[(\d+)\]\.?/.exec(e);
+    if (!at) return e;
+    const [whole, key, index] = /** @type {string[]} */ (/** @type {unknown} */ (at));
+    /** @type {Set<number>} */ (bad[/** @type {string} */ (key)]).add(Number(index));
+    return `${nameOf(listOf(/** @type {string} */ (key))[Number(index)])}: ${e.slice(/** @type {string} */ (whole).length)}`;
+  });
+  const keep = (/** @type {string} */ key) => listOf(key).filter((_, i) => !bad[key]?.has(i));
+  const brokenRows = [...(bad['sources'] ?? [])].map((i) => /** @type {Partial<Source> | null} */ (listOf('sources')[i]));
+  const sound = /** @type {Master} */ (/** @type {unknown} */ ({
+    ...raw, sources: keep('sources'), folders: keep('folders'), roots: keep('roots'), snapshots: keep('snapshots'),
+    staleAfterDays: typeof raw['staleAfterDays'] === 'number' ? raw['staleAfterDays'] : 120,
+  }));
+  return {
+    errors,
+    sound,
+    broken: brokenRows.map((r) => ({ id: nameOf(r), public: Boolean(r && typeof r === 'object' && r.public) })),
+    paths: brokenRows.flatMap((r) => (r && typeof r === 'object' && Array.isArray(r.locations) ? r.locations : []))
+      .filter((l) => l && typeof l.path === 'string' && isDrivePath(l.path)).map((l) => l.path),
+  };
+}
+
+/** Whether a location's path is on a drive of this machine. @param {string} p */
+const isDrivePath = (p) => /^[a-z]:[\\/]/i.test(p);
+
+/**
+ * What is wrong with the list itself: its shape, and what a shape cannot say. A row whose shape is
+ * wrong is reported and the others are still checked.
  * @param {Master} master
  * @returns {string[]}
  */
 export function masterErrors(master) {
-  const errors = validate(JSON.parse(readFileSync(SCHEMA_FILE, 'utf8')), master);
-  if (errors.length) return errors;
-  const ids = new Set();
-  for (const s of master.sources) {
+  const { errors, sound, broken } = soundPart(master);
+  const ids = new Set(broken.map((b) => b.id));
+  for (const s of sound.sources) {
     if (ids.has(s.id)) errors.push(`${s.id}: listed twice`);
     ids.add(s.id);
     if (s.public && s.rights.class !== 'public') errors.push(`${s.id}: has a public entry but its rights are ${s.rights.class}`);
     if (s.public && !s.rights.licence) errors.push(`${s.id}: has a public entry but no rights.licence`);
-    if (s.secondCopy === 'not-held' && s.locations.some((l) => l.role === 'original' || l.role === 'copy')) errors.push(`${s.id}: has a copy but secondCopy says not-held`);
+    for (const l of s.locations) {
+      if (DRIVES.includes(l.store) && !l.path.toUpperCase().startsWith(`${l.store}:`)) errors.push(`${s.id}: ${l.path} is listed as on drive ${l.store}`);
+      for (const p of l.copyOf ?? []) if (!s.locations.some((o) => o !== l && o.path === p)) errors.push(`${s.id}: ${l.path} is a copy of ${p}, which the row does not list`);
+    }
   }
-  for (const s of master.sources) {
-    const owner = s.coveredBy && master.sources.find((x) => x.id === s.coveredBy);
-    if (s.coveredBy && !(owner && owner.public)) errors.push(`${s.id}: coveredBy ${s.coveredBy} is not a row with a public entry`);
+  const publicBroken = new Set(broken.filter((b) => b.public).map((b) => b.id));
+  for (const s of sound.sources) {
+    const owner = s.coveredBy && sound.sources.find((x) => x.id === s.coveredBy);
+    if (s.coveredBy && !(owner && owner.public) && !publicBroken.has(s.coveredBy)) errors.push(`${s.id}: coveredBy ${s.coveredBy} is not a row with a public entry`);
   }
   return errors;
 }
 
 /** A path as compared: forward slashes, no trailing slash, lower case (Windows drives). @param {string} p */
-const norm = (p) => p.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+export const norm = (p) => p.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
 
 /** Whether one path is the other or inside it. @param {string} a @param {string} b */
 const related = (a, b) => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
@@ -112,6 +167,7 @@ function knownPaths(master) {
   return [
     ...master.sources.flatMap((s) => s.locations.filter((l) => DRIVE_STORES.includes(l.store)).map((l) => l.path)),
     ...master.folders.map((f) => f.path),
+    ...(master.snapshots ?? []).map((f) => f.at),
   ];
 }
 
@@ -120,10 +176,11 @@ function knownPaths(master) {
  * there (a drive unplugged) is reported in `skipped`, and nothing on its drive counts as gone.
  * @param {Master} master
  * @param {{ list: (dir: string) => { name: string, dir: boolean }[] | null, exists: (p: string) => boolean }} disk
+ * @param {string[]} [alsoListed] paths named by rows set aside as broken (soundPart)
  * @returns {{ unlisted: string[], gone: string[], skipped: string[] }}
  */
-export function driveProblems(master, disk) {
-  const known = knownPaths(master);
+export function driveProblems(master, disk, alsoListed = []) {
+  const known = [...knownPaths(master), ...alsoListed];
   const knownNorm = known.map(norm);
   /** @type {string[]} */
   const unlisted = [];

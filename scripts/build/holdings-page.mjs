@@ -11,6 +11,8 @@
 function pageScript() {
   /** @type {import('../lib/holdings.mjs').Master} */
   const master = JSON.parse(document.getElementById('data')?.textContent || '{}');
+  /** @type {Record<string, import('../lib/second-copies.mjs').SecondCopy>} */
+  const copies = JSON.parse(document.getElementById('copies')?.textContent || '{}');
   const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
   const field = (/** @type {string} */ id) => /** @type {HTMLInputElement} */ ($(id));
   /** @param {string} tag @param {string} [text] @param {string} [cls] */
@@ -27,12 +29,13 @@ function pageScript() {
     return b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.ceil(b / 1e3)} kB`;
   };
   /** @typedef {import('../lib/holdings.mjs').Source} Source */
-  const held = (/** @type {Source} */ s) => s.secondCopy !== 'not-held';
+  const second = (/** @type {Source} */ s) => copies[s.id]?.status ?? 'unknown';
+  const held = (/** @type {Source} */ s) => second(s) !== 'not-held';
   /** @type {Record<string, [string, (s: Source) => boolean]>} */
   const VIEWS = {
     all: ['All', () => true],
-    single: ['Only one copy', (s) => s.secondCopy === 'no'],
-    lost: ['Only one copy, and cannot be downloaded again', (s) => s.secondCopy === 'no' && s.replaceable === 'no'],
+    single: ['Only one copy', (s) => second(s) === 'no'],
+    lost: ['Only one copy, and cannot be downloaded again', (s) => second(s) === 'no' && s.replaceable === 'no'],
     raw: ['Held but not extracted', (s) => held(s) && s.stage.extracted === 'none'],
     waiting: ['Extracted but not live', (s) => ['part', 'all'].includes(s.stage.extracted) && s.stage.live === 'none'],
     part: ['Partly extracted or partly live', (s) => s.stage.extracted === 'part' || s.stage.live === 'part'],
@@ -84,16 +87,18 @@ function pageScript() {
   const row = (s) => {
     const box = el('details');
     const head = el('summary');
-    head.append(el('strong', s.name), el('span', [s.rights.class, s.stage.reached, stores(s).join(' + ') || 'not held', s.secondCopy === 'no' ? 'ONE COPY' : ''].filter(Boolean).join(' · '), 'tags'));
+    head.append(el('strong', s.name), el('span', [s.rights.class, s.stage.reached, stores(s).join(' + ') || 'not held', second(s) === 'no' ? 'ONE COPY' : ''].filter(Boolean).join(' · '), 'tags'));
     const list = el('dl');
     line(list, 'Id', s.id);
     line(list, 'Publisher', s.publisher);
     line(list, 'Address', s.url || '');
     line(list, 'Rights', s.rights.terms);
     line(list, 'Owner decisions', s.rights.decisions.map((d) => `${d.date}: ${d.text}`));
-    line(list, 'Copies', s.locations.map((l) => `${l.path} (${l.store}, ${l.role}; ${l.files === null ? 'files not counted' : `${number(l.files)} files`}, ${size(l.bytes)}${l.measured ? `, measured ${l.measured}` : ''})${l.note ? ` ${l.note}` : ''}`));
+    line(list, 'Copies', s.locations.map((l) => `${l.path} (${l.store}, ${l.role}; ${l.files === null ? 'files not counted' : `${number(l.files)} files`}, ${size(l.bytes)}${l.measured ? `, measured ${l.measured}` : ''}${l.verified ? `, checksums matched ${l.verified}` : ''})${l.note ? ` ${l.note}` : ''}`));
     line(list, 'On the site', { hosted: 'hosted by Civgraph', linked: 'linked to only', private: 'not public', unknown: 'unknown' }[s.hosting] || s.hosting);
-    line(list, 'Second copy', s.secondCopy);
+    line(list, 'Second copy', second(s));
+    line(list, 'Copies last matched', copies[s.id]?.lastMatched ?? (['yes', 'part'].includes(second(s)) ? 'not recorded' : ''));
+    line(list, 'With one copy only', copies[s.id]?.single ?? []);
     line(list, 'Can be downloaded again', s.replaceable);
     line(list, 'Held', s.completeness.held);
     line(list, 'Exists', s.completeness.exists);
@@ -137,11 +142,12 @@ dl{display:grid;grid-template-columns:10rem 1fr;gap:.2rem .8rem;margin:.5rem 0}d
 
 /**
  * @param {Master} master
+ * @param {Map<string, import('../lib/second-copies.mjs').SecondCopy>} copies each source's second copy, worked out
  * @returns {string} the whole page
  */
-export function renderPage(master) {
+export function renderPage(master, copies) {
   // `<` escaped so no text in the list can close the script element.
-  const data = JSON.stringify(master).replace(/</g, '\\u003c');
+  const json = (/** @type {unknown} */ value) => JSON.stringify(value).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
@@ -154,7 +160,8 @@ export function renderPage(master) {
 <select id="store" aria-label="Location"><option value="">Any location</option></select></div>
 <p id="shown" aria-live="polite"></p><div id="rows"></div>
 <details><summary><strong>Folders that are not sources</strong></summary><ul id="folders"></ul></details>
-<script type="application/json" id="data">${data}</script>
+<script type="application/json" id="data">${json(master)}</script>
+<script type="application/json" id="copies">${json(Object.fromEntries(copies))}</script>
 <script>(${pageScript.toString()})();</script></body></html>
 `;
 }

@@ -21,7 +21,10 @@
  *      none of them reproduces is stale (see compareFile). No object bytes are read: the bucket
  *      is only listed.
  */
-import { createHash } from 'node:crypto';
+import { ALL_PART_SIZES, PART_SIZES, candidatePartSizes, createDigester, parseEtag } from '@civgraph/maps-pipeline/etag.mjs';
+
+export { ALL_PART_SIZES, PART_SIZES, candidatePartSizes, createDigester, parseEtag };
+/** @typedef {import('@civgraph/maps-pipeline/etag.mjs').Digest} Digest */
 
 /** The mirrored prefix, the same key in the bucket and path in the working tree. */
 export const MIRROR_PREFIX = 'data/maps/';
@@ -30,11 +33,6 @@ export const LOCAL_ONLY_DIRS = Object.freeze(['data/maps/_archive/']);
 /** Geometry the builds read (timeline changes, the NI council rounds, the catalogue). */
 const BUILD_INPUT = /\.(fgb|geojson|gpkg)$/i;
 const MIB = 1024 * 1024;
-/** Part sizes tried for a multipart ETag, most likely first (8 MiB: scripts/publish/r2-put-file.mjs PART_SIZE). */
-export const PART_SIZES = Object.freeze([8, 5, 10, 16, 15, 20, 25, 32, 50, 64, 100, 128].map((n) => n * MIB));
-/** Then every other whole number of MiB from 5 to 128, tried only when none of those matches. */
-export const ALL_PART_SIZES = Object.freeze([...PART_SIZES, ...Array.from({ length: 124 }, (_, i) => (i + 5) * MIB).filter((p) => !PART_SIZES.includes(p))]);
-
 /**
  * @typedef {object} Reference
  * @property {boolean} build        a build reads it (geometry named by the catalogue or the layer metadata)
@@ -42,11 +40,6 @@ export const ALL_PART_SIZES = Object.freeze([...PART_SIZES, ...Array.from({ leng
  */
 /** @typedef {{ size: number, mtimeMs: number }} LocalFile */
 /** @typedef {{ size: number | null, etag: string | null, uploaded: string | null }} RemoteObject */
-/**
- * What is known of a local file's bytes: its MD5 (hex) and the multipart ETags it gives,
- * by part size. Only what was needed is computed.
- * @typedef {{ md5?: string, multipart?: Record<string, string> }} Digest
- */
 /**
  * @typedef {'match' | 'stale' | 'missing-local' | 'missing-remote' | 'unverified'} Verdict
  *   unverified: equal size, content not proven (multipart part size unknown, or not hashed)
@@ -134,28 +127,6 @@ export function collectReferences({ maps = [], layers = [], chunkIndexes = [] },
 }
 
 /**
- * An S3 ETag, unquoted: { md5 } for a single-part upload, { md5, parts } for a multipart one
- * (the md5 then being of the parts' digests, not of the file). Null when it is neither.
- * @param {string | null | undefined} etag
- * @returns {{ md5: string, parts: number | null } | null}
- */
-export function parseEtag(etag) {
-  const m = /^(?:W\/)?"?([0-9a-f]{32})(?:-(\d+))?"?$/i.exec(String(etag || '').trim());
-  if (!m) return null;
-  return { md5: /** @type {string} */ (m[1]).toLowerCase(), parts: m[2] ? Number(m[2]) : null };
-}
-
-/**
- * The part sizes that cut `size` bytes into exactly `parts` parts, in the order given.
- * @param {number} size
- * @param {number} parts
- * @param {readonly number[]} [sizes]
- */
-export function candidatePartSizes(size, parts, sizes = ALL_PART_SIZES) {
-  return sizes.filter((p) => Math.ceil(size / p) === parts);
-}
-
-/**
  * One file's verdict. `digest` is consulted only when the sizes agree; pass what was computed
  * (an absent digest of a file that needed one is "unverified: not hashed").
  *
@@ -208,46 +179,6 @@ export function digestNeeded(local, remote, digest = null) {
   const untried = (/** @type {readonly number[]} */ sizes) => candidatePartSizes(local.size, /** @type {number} */ (etag.parts), sizes).filter((p) => !tried[String(p)]);
   const likely = untried(PART_SIZES);
   return { md5: false, partSizes: likely.length ? likely : untried(ALL_PART_SIZES) };
-}
-
-/**
- * A digester fed a file's bytes in order (chunks of any size): its MD5 when `md5`, and the
- * multipart ETag ("<md5 of the parts' MD5s>-<parts>") for each part size in `partSizes`, all in
- * one pass. No I/O: the caller streams the file in.
- * @param {{ md5: boolean, partSizes: number[] }} need
- */
-export function createDigester({ md5, partSizes }) {
-  const whole = md5 ? createHash('md5') : null;
-  const cuts = partSizes.map((size) => ({ size, filled: 0, part: createHash('md5'), parts: /** @type {Buffer[]} */ ([]) }));
-  return {
-    /** @param {Uint8Array} chunk */
-    update(chunk) {
-      whole?.update(chunk);
-      for (const cut of cuts) {
-        for (let offset = 0; offset < chunk.length;) {
-          const take = Math.min(cut.size - cut.filled, chunk.length - offset);
-          cut.part.update(chunk.subarray(offset, offset + take));
-          cut.filled += take;
-          offset += take;
-          if (cut.filled === cut.size) { cut.parts.push(cut.part.digest()); cut.part = createHash('md5'); cut.filled = 0; }
-        }
-      }
-    },
-    /** @returns {Digest} */
-    result() {
-      /** @type {Digest} */
-      const out = {};
-      if (whole) out.md5 = whole.digest('hex');
-      if (cuts.length) {
-        out.multipart = {};
-        for (const cut of cuts) {
-          if (cut.filled > 0) cut.parts.push(cut.part.digest());
-          out.multipart[String(cut.size)] = `${createHash('md5').update(Buffer.concat(cut.parts)).digest('hex')}-${cut.parts.length}`;
-        }
-      }
-      return out;
-    },
-  };
 }
 
 /**

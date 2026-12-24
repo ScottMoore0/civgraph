@@ -14,6 +14,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { MASTER_FILE, masterErrors, readMaster, toPublicLedger } from '../lib/holdings.mjs';
+import { secondCopies } from '../lib/second-copies.mjs';
 import { renderPage } from './holdings-page.mjs';
 import { LEDGER, validateLedger } from '../check/rules/source-ledger.mjs';
 
@@ -32,7 +33,7 @@ if (errors.length || !ledger) {
   process.exit(1);
 }
 if (!process.argv.includes('--page-only')) writeFileSync(LEDGER, `${JSON.stringify(ledger, null, 1)}\n`);
-writeFileSync(path.join(dir, PAGE), renderPage(master));
+writeFileSync(path.join(dir, PAGE), renderPage(master, secondCopies(master, existsSync)));
 const copied = master.copyTo && existsSync(path.parse(master.copyTo).root);
 if (master.copyTo && copied) {
   mkdirSync(master.copyTo, { recursive: true });
