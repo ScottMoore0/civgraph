@@ -53,6 +53,6 @@ test('only the shapes with a reason changed, and by no more than a third of a sq
   }
 });
 
-test('Coalisland is not changed here: its new line waits for the owner\'s review', () => {
+test('Coalisland is not changed by these: its line is one of the 31 drawn after them', () => {
   assert.ok(!LIST.wards.changed.some((r) => r.name.startsWith('COALISLAND')));
 });

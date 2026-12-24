@@ -46,8 +46,8 @@
    "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
   },
   "deas-1972-vector": {
-   "source": "70ba72712ef5f444aa8e7227eac10f85015b37896ca728b1ad2ca50855059194",
-   "why": "The same areas as the download. Three names differ (Armagh Area D and Limavady Area C are blank, Dungannon C and D are both D); the map's label repairs put them right as it draws."
+   "source": "c936f51599c1f20b8425ac0e73c38092c3b414f52fc44c0b616f4df16ef3e574",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "ded-1921-05-03-vector": {
    "source": "43a19c337a70ca3f739e4eab3165f4718491f93f94d66b9fa09e57ad0675e908",
@@ -146,8 +146,8 @@
    "why": "By design: the merged, simplified file (lod1) made from the download, as config/tile-download-mismatches.json says."
   },
   "lgd-1972-vector": {
-   "source": "589f5ea4748781863c8797f56a2823467c5329111db2174a34275f9d86213e8b",
-   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+   "source": "3278b21afbc0854135d7a8882e531a2a75e41b0d895ab1b0c08a1db4456095f0",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "local-authorities-1994-vector": {
    "source": "733abded5d2f25331ced617b7cd54558f2bbc4a8c694e9f0f07adcb4dbb7ebd6",
@@ -220,6 +220,10 @@
   "translink-bus-stops-2024-vector": {
    "source": "191ab1e57ad5b8c9cc120cc591cb4af01dc6e5da1ffb33081df99ed01a336132",
    "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "wards-1972-vector": {
+   "source": "c772429d93d71b2f90be91d36694d02912e9b720f5b1213b002fa0c554960d8e",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "wq-rwq-alkalinity-vector": {
    "source": "74db9ad7c8d6582eefa10022dae225deb26eb50de945b543d8455487174c0953",

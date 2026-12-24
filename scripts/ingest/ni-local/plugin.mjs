@@ -18,7 +18,7 @@ export default definePlugin({
     townlands: { default: 'data/maps/townlands', description: 'folder of OSNI\'s townlands of the six counties (<County>Townlands.fgb)' },
     areas1972: { default: 'data/maps/local-government/DEAs_1972_2026-12-15.fgb', description: 'the published 1972 electoral areas before the corrections of 23 Dec 2026' },
   },
-  helpers: ['wards-1972-corrections.json'],
+  helpers: ['ward-lines-1972-review.geojson', 'wards-1972-corrections.json', 'ward-lines-1972-applied.json'],
   steps: {
     'round-status': {
       title: 'Snapshot the intake\'s round statuses into data/elections/ni-local/round-status.json',
@@ -36,6 +36,14 @@ export default definePlugin({
         '--wards-out', '{out:render/source-cache/vector-intake/wards-1972-2026-12-23.fgb}', '--areas-out', '{out:render/source-cache/vector-intake/deas-1972-2026-12-23.fgb}',
         '--districts-out', '{out:render/source-cache/vector-intake/lgd-1972-2026-12-23.fgb}', '--changes', '{out:scripts/ingest/ni-local/wards-1972-corrections.json}'],
       needs: ['render/source-cache/vector-intake', 'data/maps/townlands'],
+    },
+    'wards-1972-lines': {
+      title: 'Draw the 31 lines the owner accepted on 24 Dec 2026 on the corrected 1972 wards, areas and districts (ward-lines-1972-review.geojson); needs geopandas',
+      argv: ['python', 'scripts/ingest/ni-local/apply_ward_lines_1972.py', '--wards', '{input:cache}/wards-1972-2026-12-23.fgb',
+        '--areas', '{input:cache}/deas-1972-2026-12-23.fgb', '--districts', '{input:cache}/lgd-1972-2026-12-23.fgb',
+        '--wards-out', '{out:render/source-cache/vector-intake/wards-1972-2026-12-24.fgb}', '--areas-out', '{out:render/source-cache/vector-intake/deas-1972-2026-12-24.fgb}',
+        '--districts-out', '{out:render/source-cache/vector-intake/lgd-1972-2026-12-24.fgb}', '--changes', '{out:scripts/ingest/ni-local/ward-lines-1972-applied.json}'],
+      needs: ['render/source-cache/vector-intake'],
     },
     'forename-fills': {
       title: 'Fill the forenames of initial-only council candidates from the same person\'s other candidacies into data/elections/ni-local/forename-fills.json, with the review list (needs the stamped election bundles)',
