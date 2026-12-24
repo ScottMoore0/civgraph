@@ -18,6 +18,8 @@ export default definePlugin({
     { id: 'ni-yearbooks', title: 'Northern Ireland Yearbook 2003, 2004 and 2008 (Lagan Consulting / bmf Publishing, Moira)', publisher: 'bmf Publishing', rights: 'facts-with-citation', note: 'Read from scans of the Internet Archive\'s lending library, which the owner allows to be used (23 Dec 2026); names, posts, parties and dates only, each cited to its edition and page; no text is copied and no scan is published.' },
     { id: 'ulster-year-books', title: 'Ulster Year Book 1960-62 and 1973 (HMSO, Belfast)', publisher: 'HMSO', rights: 'OGL', note: 'Crown copyright; the owner reads them under the Open Government Licence (23 Dec 2026).' },
     { id: 'irish-almanacs', title: 'Irish Almanac and Yearbook of Facts 1997, 1998 and 1999 (Artcam)', publisher: 'Artcam Ireland', rights: 'facts-with-citation', note: 'The owner approved taking facts and data (23 Dec 2026); no text is copied and no scan is published.' },
+    { id: 'ireland-a-directory-1981', title: 'Ireland: A Directory 1981 (Institute of Public Administration, Dublin)', publisher: 'Institute of Public Administration', rights: 'facts-with-citation', note: 'Read from the Internet Archive\'s lending library, which the owner allows to be used (23 Dec 2026); names, posts, parties and dates only, each cited to its page; no text is copied and no scan is published.' },
+    { id: 'whos-who-ireland-1973', title: 'Who\'s Who, What\'s What and Where in Ireland (Geoffrey Chapman, in association with The Irish Times, 1973)', publisher: 'Geoffrey Chapman', rights: 'facts-with-citation', note: 'As above (23 Dec 2026); no address, family detail of people who may be living, or text is taken.' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -50,6 +52,7 @@ export default definePlugin({
     academicProtectorate: { env: 'CIVGRAPH_ACADEMIC_PROTECTORATE', description: 'the Irish members of the Protectorate Parliaments as w60-data prepared them (protectorate-import.csv: rank 19 of the w58-academic ledger with the 12 seats the page images put right)' },
     niYearbooks: { env: 'CIVGRAPH_NI_YEARBOOKS', description: 'the rows of the Northern Ireland Yearbooks as w64-yearbooks prepared them (yearbooks-import.csv: one a printed fact, its person matched by council, party and seat)' },
     booksOffices: { env: 'CIVGRAPH_BOOKS_OFFICES', description: 'the office holders of the Northern Ireland Yearbooks (all but the councils), the Ulster Year Books and the Irish Almanacs as w64-yearbooks prepared them (books-offices-import.json: institutions, offices, persons, tenures)' },
+    directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them (w65-offices-import.json: institutions, offices, persons, tenures)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -164,6 +167,11 @@ export default definePlugin({
     'books-offices': {
       title: 'Load the office holders of six reference books (data/offices/tenures/books-office-holders.json, offices.json, persons from 910001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--rows', '{input:booksOffices}', '--write'],
+    },
+    // The same importer, its second set of books. After books-offices, whose offices it uses and whose registered people it keeps.
+    'directory-whoswho-offices': {
+      title: 'Load the office holders of Ireland: A Directory 1981 and Who\'s Who ... in Ireland 1973 (data/offices/tenures/directory-1981-whos-who-1973.json, offices.json, persons from 916001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'directories', '--rows', '{input:directoryWhosWho}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
