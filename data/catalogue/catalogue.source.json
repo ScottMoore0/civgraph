@@ -688,7 +688,8 @@
        "name": "Usual Resident Population",
        "rows": [
         "census-statistics-usual-resident-population",
-        "census-statistics-population-density"
+        "census-statistics-population-density",
+        "census-statistics-town-population-historic"
        ]
       },
       {
@@ -752,7 +753,8 @@
        "name": "Household Size",
        "rows": [
         "census-statistics-average-household-size",
-        "census-statistics-one-person-households"
+        "census-statistics-one-person-households",
+        "census-statistics-people-per-house-historic"
        ]
       },
       {
@@ -869,7 +871,9 @@
         "census-statistics-born-in-roi",
         "census-statistics-born-in-gb",
         "census-statistics-roi-born-in-uk",
-        "census-statistics-born-outside-ireland-uk"
+        "census-statistics-born-outside-ireland-uk",
+        "census-statistics-born-outside-county-historic",
+        "census-statistics-born-outside-ireland-historic"
        ]
       },
       {
@@ -912,7 +916,8 @@
         "census-statistics-religion-catholic",
         "census-statistics-religion-presbyterian",
         "census-statistics-religion-church-of-ireland",
-        "census-statistics-no-religion"
+        "census-statistics-no-religion",
+        "census-statistics-methodists-historic"
        ]
       },
       {
@@ -1501,7 +1506,8 @@
      "topic": "age-0-14",
      "name": "Children under 15",
      "with": [
-      "roi-age-0-14"
+      "roi-age-0-14",
+      "under-15-historic"
      ],
      "words": [
       "kids",
@@ -1526,7 +1532,8 @@
      "topic": "age-65-plus",
      "name": "Aged 65 and over",
      "with": [
-      "roi-age-65-plus"
+      "roi-age-65-plus",
+      "aged-65-historic"
      ],
      "words": [
       "elderly",
@@ -1577,6 +1584,9 @@
     },
     {
      "topic": "household-size",
+     "with": [
+      "people-per-home-historic"
+     ],
      "words": [
       "people per home",
       "family size"
@@ -2078,7 +2088,8 @@
      "topic": "farming",
      "name": "Work in farming, forestry or fishing",
      "with": [
-      "roi-farming"
+      "roi-farming",
+      "farming-historic"
      ],
      "words": [
       "farmers",

@@ -28,12 +28,12 @@ UNCLEAR = 'Townlands whose figures we could not confirm have no colour.'
 
 
 UNCLEAR_LABEL = {'Unclear': 'Figures not confirmed'}
-# The figures are the printed census's, published 1843 to 1913 under a Crown copyright long run out; the CSO's scans of the
-# books, from which only the figures are taken, are its CC BY 4.0. So the census is the provider and the figures public domain,
+# The figures are the printed census's, published 1843 to 1913 under a Crown copyright long run out; only the figures are
+# taken from the scans of the books (the CSO's, CC BY 4.0, and two of the University of Southampton's, ELSEWHERE). So the census is the provider and the figures public domain,
 # as the towns' figures (history_town_populations.py) and the Local Government Board's return of 1901 (w64-combined, 24 Dec 2026).
 # Draft wording of the licence's name: data/owner-wording.json (townland-licence).
 PROVIDER = 'Census of Ireland'
-LICENCE = {'name': 'Public domain (the printed census); facts only from the Central Statistics Office’s scans, which are CC BY 4.0', 'short': 'Public domain',
+LICENCE = {'name': 'Public domain (the printed census); facts only from the scans', 'short': 'Public domain',
            'url': 'https://creativecommons.org/publicdomain/mark/1.0/'}
 
 
