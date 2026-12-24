@@ -38,6 +38,13 @@ COUNTIES = {"King_s": 'Offaly', "Queen_s": 'Laois'}
 NI = {'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 # Limerick 1901 was read from page images 1 to 73 of a book whose copy online has them at 803 to 875.
 PAGE_SHIFT = {('Limerick', '1901'): 802}
+
+
+def written(name):
+    """A name of the gazetteer, or '' where the map leaves it blank (which reads as nan)."""
+    return '' if name is None or str(name).strip().lower() == 'nan' else titled(name)
+
+
 SQ_KM_PER_ACRE = 0.0040468564
 
 
@@ -243,8 +250,8 @@ def county(slug, series, land_dir, sizes):
             usual = others[len(others) // 2] if len(others) > 1 else None
             ground[b] = a is None or any(t and abs(a - t) <= max(4, .15 * t) for t in (size, usual))
             tally[f'ground differs {b}'] += not ground[b]
-        base = {'Id': i, 'Geography': titled(g['name']), 'Parish': titled(g['parish']), 'County': COUNTIES.get(slug, slug)}
-        about = {'Id': i, 'Barony': titled(g['barony'])}
+        base = {'Id': i, 'Geography': written(g['name']), 'Parish': written(g['parish']), 'County': COUNTIES.get(slug, slug)}
+        about = {'Id': i, 'Barony': written(g['barony'])}
         p, un = dict(base), []
         for y in YEARS:
             v, ok = figure(mine, y, 'p', ground)

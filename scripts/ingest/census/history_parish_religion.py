@@ -22,6 +22,10 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
+# Limerick 1901 was read from page images: its two pages of religion are 860 pages further on in the archive's PDF.
+PAGE_SHIFT = {('LIMERICK', '1901'): 860}
+# Counties whose book has a second table, of the parishes of their city.
+CITIES = {'CORK', 'LIMERICK', 'WATERFORD', 'DUBLIN', 'LONDONDERRY', 'KILKENNY', 'GALWAY', 'ANTRIM'}
 GROUPS = [('Catholic', 'catholic'), ('ChurchOfIreland', 'protestant_episcopalian'), ('Presbyterian', 'presbyterian'),
           ('Methodist', 'methodist'), ('OtherReligion', 'all_others')]
 YEARS = ('1891', '1901', '1911')
@@ -48,31 +52,46 @@ def printed_name(row):
 
 
 def sure(r):
-    """A row whose sums hold. A very small parish has too few figures for its sums to settle a cell read twice."""
-    return r['ok'] and not (r['changed'] and r['v']['persons'] < 25)
+    """A row whose sums hold as first read. Where a cell was read a second time to make them hold, the sums cannot say
+    which of two groups a person belongs to: one such row in 21 checked by eye had it wrong (24 Dec 2026)."""
+    return r['ok'] and not r['changed']
 
 
-def county_rows(d):
-    """The parishes of one county book, its printed total, and whether they add to it."""
+TOTAL = re.compile(r'(?i)t[o0]ta?l|\bof (the )?(g?c?ounty|ci[tl]y|borough)|^\W*(county|city) (and|of)')
+
+
+def tables(d):
+    """The tables of a county book in order, each (its parishes, its total): the county's, and in some books the
+    city's after it. The total is printed first in 1901 and 1911, last in 1891. What follows them there (parliamentary
+    divisions, towns) has no parishes, and place() finds few of its rows on the map."""
     # a line of the column heads read as figures: no name, and no sum that holds
     rows = [r for r in d['rows'] if r['v'].get('persons', 0) > 0 and not re.match(r'(?i)\W*parishes', r['name']) and (r['ok'] or re.search('[A-Za-z]{4}', r['name']))]
-    named = [r for r in rows if re.search(r'(?i)t[o0]ta?l|of g?c?ount', r['name']) and r['ok']]
-    whole = max(named, key=lambda r: r['v']['persons'], default=None)
-    if whole is None and rows:
-        top = max(rows, key=lambda r: r['v']['persons'])
-        if top['ok'] and top['v']['persons'] >= .35 * sum(r['v']['persons'] for r in rows):
-            whole = top
-    at = lambda r: (r['page'], r['y'])
-    if whole is not None:
-        rows = [r for r in rows if r is not whole and ((at(r) < at(whole)) if d['year'] == '1891' else (at(r) > at(whole)))]
-        run = 0
-        for i, r in enumerate(rows):
-            run += r['v']['persons']
-            if run == whole['v']['persons']:
-                rows = rows[:i + 1]
-                break
-    adds = whole is not None and all(sum(r['v'].get(k, 0) for r in rows) == v for k, v in whole['v'].items() if k != 'families')
-    return rows, whole, adds
+    rows.sort(key=lambda r: (r['page'], r['y']))
+    unique = []
+    for r in rows:      # a line of a page framed twice
+        if not any(o['page'] == r['page'] and abs(o['y'] - r['y']) <= 6 for o in unique[-4:]):
+            unique.append(r)
+    out, part = [], []
+    is_total = lambda i, r: (TOTAL.search(r['name']) and r['ok']) or (r['ok'] and r['v']['persons'] > 20000 and r['v']['persons'] >= .8 * max(x['v']['persons'] for x in unique if x['ok']))
+    first = d['year'] != '1891'
+    whole = None
+    for i, r in enumerate(unique):
+        if not is_total(i, r):
+            part.append(r)
+            continue
+        if first:
+            if part or whole:
+                out.append((part, whole))
+            part, whole = [], r
+        else:
+            out.append((part, r))
+            part = []
+    if part:
+        out.append((part, whole if first else None))
+    # a line or two before the first total: the end of the page's heads
+    while out and out[0][1] is None and len(out[0][0]) < 4 and len(out) > 1:
+        out.pop(0)
+    return [(p, w) for p, w in out if p]
 
 
 def the_map(maps):
@@ -86,25 +105,28 @@ def the_map(maps):
 
 
 def likeness(row, choice, expected):
-    """How well a printed row fits a parish of the map: its name, its barony where printed, and whether it has the
-    people the townland tables give that parish."""
+    """How well a printed row fits a parish of the map: its name, its barony where printed, and whether it has
+    about the people the townland tables give that parish, or the parish had in the census ten years away."""
     want, have = fold(row['name']), fold(choice['name'])
     named = difflib.SequenceMatcher(None, want, have).ratio() if want else 0
     if want and len(want) >= 4 and (have.endswith(want) or have.startswith(want)):
         named = max(named, .8)      # a name whose first or last letters were lost
-    people = expected.get(choice['id'])
+    people, then = expected.get(choice['id']) or (None, None)
     peopled = bool(people) and not row['part'] and abs(people - row['persons']) <= max(6, .08 * people)
+    peopled = peopled or (bool(then) and abs(then - row['persons']) <= max(6, .15 * then))
     if row['barony'] and named >= .85:
         named += .1 if difflib.SequenceMatcher(None, fold(row['barony']), fold(choice['barony'])).ratio() > .7 else -.2
     return named, peopled
 
 
-def place(rows, choices, expected):
+def place(rows, choices, expected, by_name=False):
     """The parish of each printed row, or None. Both lists run in alphabetical order, so the best joint placing that
     keeps the order is taken, and a row is then kept only where its name is near enough, or its people settle it."""
     choices = sorted(choices, key=lambda c: (fold(c['name']), c['id']))
     n, m = len(rows), len(choices)
     fit = [[likeness(r, c, expected) for c in choices] for r in rows]
+    if by_name:
+        fit = [[(f[0], False) for f in row] for row in fit]
     worth = lambda f: (f[0] if f[0] >= .45 else 0) + (.55 if f[1] else 0)
     best = [[0.0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
@@ -119,8 +141,8 @@ def place(rows, choices, expected):
         else:
             named, peopled = fit[i - 1][j - 1]
             if named >= .86 or (named >= .5 and peopled) or (named >= .72 and named > .1 + max((f[0] for k, f in enumerate(fit[i - 1]) if k != j - 1), default=0)) \
-                    or (peopled and sum(f[1] for f in fit[i - 1][max(0, j - 4):j + 3]) == 1):
-                out[i - 1] = choices[j - 1]
+                    or (peopled and (named >= .4 or len(fold(rows[i - 1]['name'])) < 4) and sum(f[1] for f in fit[i - 1][max(0, j - 4):j + 3]) == 1):
+                out[i - 1] = {**choices[j - 1], 'named': named}
             i, j = i - 1, j - 1
     return out
 
@@ -140,10 +162,11 @@ def features(maps):
     middle = parishes[['n', 'geometry']].copy()
     middle['geometry'] = middle.geometry.representative_point()
     inside = gpd.sjoin(middle, baronies[['Name', 'geometry']], how='left', predicate='within').drop_duplicates('n').set_index('n')['Name']
+    written = lambda x: x if isinstance(x, str) else ''      # a blank of the map reads as nan
     out = []
     for r in parishes.itertuples():
         whole = sum(shares[r.n].values()) or 1
-        out.append({'id': r.id, 'name': r.name_en or '', 'province': r.province, 'barony': inside.get(r.n) or '',
+        out.append({'id': r.id, 'name': written(r.name_en), 'province': r.province, 'barony': written(inside.get(r.n)),
                     'counties': {c: a / whole for c, a in shares[r.n].items() if a / whole >= .03 or a > 400000}})
     return out
 
@@ -162,11 +185,13 @@ def expected_people(folder, parishes):
             key[(c, fold(p['name']))].append(p)
     out = collections.Counter()
     for f in sorted(folder.glob('*-people.csv')):
+        with open(f.with_name(f.name.replace('-people', '-about')), encoding='utf-8') as h:
+            barony = {r['Id']: r['Barony'] for r in csv.DictReader(h)}
         with open(f, encoding='utf-8') as h:
             for r in csv.DictReader(h):
                 same = key.get((county_key(r['County']), fold(r['Parish'])), [])
                 if len(same) > 1:
-                    same = [p for p in same if fold(p['barony']) == fold(r['Barony'])] or same
+                    same = [p for p in same if fold(p['barony']) == fold(barony[r['Id']])] or same
                 if len(same) == 1:
                     for y in YEARS:
                         out[(same[0]['id'], county_key(r['County']), y)] += int(r[f'Population_{y}'] or 0)
@@ -186,26 +211,48 @@ def main(readings, maps, townlands, out, say=print):
             d = json.loads(line)
             books[d['year']].append(d)
     report = []
-    for year in YEARS:
+    # Three times over: a parish placed in one census helps to place it in the next, and the last round, which is the
+    # one written, judges each year against years placed in full.
+    counted, parts, catholic = {}, {}, {}
+    rounds = ['1901', '1911', '1891'] * 2 + list(YEARS)
+    for turn, year in enumerate(rounds):
+        last = turn >= len(rounds) - len(YEARS)
+        if turn == len(rounds) - len(YEARS):
+            report = []
         got = collections.defaultdict(lambda: collections.defaultdict(list))     # parish id -> county -> rows
         lost = []
         for d in books[year]:
-            rows, whole, adds = county_rows(d)
             county = county_key(d['county'])
-            hit = 0
-            printed = []
-            for r in rows:
-                name, barony, part = printed_name(r)
-                printed.append({'name': name, 'barony': barony, 'part': part, 'persons': r['v']['persons'], 'row': r})
-            spots = place(printed, by_county[county], {p['id']: people.get((p['id'], county, year)) for p in by_county[county]})
-            for x, p in zip(printed, spots):
-                if p is None:
-                    lost.append((d['county'], x['name'], x['persons']))
+            taken = set()
+            for n, (rows, whole) in enumerate(tables(d)):
+                # a city's parishes are placed by name alone: some are not on the map
+                city = n > 0 or (county == 'DUBLIN' and d['year'] != '1891' and d['part'] == 1)
+                printed = []
+                for r in rows:
+                    name, barony, part = printed_name(r)
+                    printed.append({'name': name, 'barony': barony, 'part': part, 'persons': r['v']['persons'], 'row': r})
+                choices = [p for p in by_county[county] if (n == 0) or p['id'] not in taken or len(p['counties']) == 1]
+                beside = {'1891': ('1901',), '1901': ('1911', '1891'), '1911': ('1901',)}[year]
+                spots = place(printed, choices, {p['id']: (people.get((p['id'], county, year)), next((counted[k] for k in ((p['id'], county, y) for y in beside) if k in counted), None)) for p in choices}, by_name=city)
+                hit = sum(p is not None for p in spots)
+                adds = whole is not None and all(sum(r['v'].get(k, 0) for r in rows) == v for k, v in whole['v'].items() if k != 'families')
+                used = hit >= .6 * len(rows) and (len(rows) >= 10 if n == 0 else adds and county in CITIES)
+                report.append({'county': d['county'], 'year': year, 'part': d['part'], 'table': n + 1, 'parishes': len(rows), 'add up': sum(r['ok'] for r in rows),
+                               'county total': whole['v']['persons'] if whole else '', 'sum': sum(r['v']['persons'] for r in rows), 'adds': adds, 'on the map': hit, 'used': used})
+                if not used:
                     continue
-                hit += 1
-                got[p['id']][county].append((x['row'], adds, x['name']))
-            report.append({'county': d['county'], 'year': year, 'part': d['part'], 'parishes': len(rows), 'add up': sum(r['ok'] for r in rows),
-                           'county total': whole['v']['persons'] if whole else '', 'sum': sum(r['v']['persons'] for r in rows), 'adds': adds, 'on the map': hit})
+                for x, p in zip(printed, spots):
+                    if p is None:
+                        lost.append((d['county'], x['name'], x['persons']))
+                        continue
+                    taken.add(p['id'])
+                    got[p['id']][county].append((x['row'], adds, p['named'], x['part']))
+                    counted[(p['id'], county, year)] = sum(r['v']['persons'] for r, *_ in got[p['id']][county])
+        for i, m in got.items():
+            parts[(i, year)] = sum(len(x) for x in m.values())
+            catholic[(i, year)] = sum(r['v'].get('catholic', 0) for x in m.values() for r, *_ in x)
+        if not last:
+            continue
         table = []
         for p in parishes:
             mine = got.get(p['id'])
@@ -216,7 +263,25 @@ def main(readings, maps, townlands, out, say=print):
             for r, *_ in rows:
                 v.update({k: r['v'].get(k, 0) for k in r['v']})
             missing = [c for c, a in p['counties'].items() if a >= .05 and c not in mine]
-            why = [*(['row does not add up'] if not all(sure(r) for r, *_ in rows) else []), *(['part of the parish not read'] if missing else [])]
+            # printed as a part of a parish, and no other part read
+            missing = missing or (len(rows) == 1 and rows[0][3])
+            # printed in more parts in another census than were read in this one, unless the whole parish is plainly here
+            # (Dublin took in parts of parishes in 1900)
+            for y in YEARS:
+                n = sum(counted.get((p['id'], c, y), 0) for c in mine)
+                if parts.get((p['id'], y), 0) > len(rows) and (any(x[3] for x in rows) or not n or not .62 <= v['persons'] / n <= 1.6):
+                    missing = True
+            # a very different parish ten years away: one of the two rows is not this parish's
+            doubtful = False
+            for y in YEARS:
+                n = sum(counted.get((p['id'], c, y), 0) for c in mine)
+                if abs(int(y) - int(year)) != 10 or not n or max(n, v['persons']) <= 80 or parts.get((p['id'], y), 0) != len(rows):
+                    continue
+                ratio = v['persons'] / n
+                sure_name = min(x[2] for x in rows) >= .86
+                shares = abs(100 * v['catholic'] / max(1, v['persons']) - 100 * catholic.get((p['id'], y), 0) / n)
+                doubtful = doubtful or not (.5 if sure_name else .62) <= ratio <= (2 if sure_name else 1.6) or shares > 25
+            why = [*(['row does not add up'] if not all(sure(r) for r, *_ in rows) else []), *(['part of the parish not read'] if missing else []), *(['very different in the next census'] if doubtful else [])]
             e = {'id': p['id'], 'Geography': p['name'], 'Barony': p['barony'], 'County': ', '.join(sorted(c.title() for c in mine)), 'Province': p['province'],
                  'Persons': v['persons'], 'Males': v['males'], 'Females': v['females']}
             for column, key in GROUPS:
@@ -224,7 +289,7 @@ def main(readings, maps, townlands, out, say=print):
             for column, key in GROUPS:
                 e[f'{column}_pct'] = round(100 * v[key] / v['persons'], 2) if v['persons'] and not why else ''
             e['Unclear'] = '; '.join(why)
-            e['Pages'] = ' '.join(f"{c.title()}:{'+'.join(sorted({str(r['page']) for r, *_ in x}, key=int))}" for c, x in mine.items())
+            e['Pages'] = ' '.join(f"{c.title()}:{'+'.join(sorted({str(r['page'] + PAGE_SHIFT.get((c, year), 0)) for r, *_ in x}, key=int))}" for c, x in mine.items())
             table.append(e)
         table.sort(key=lambda e: (e['County'], e['Geography'], e['id']))
         if table:
@@ -240,5 +305,4 @@ if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     result = main(os.environ['PARISH_READINGS'], Path(os.environ['CIVGRAPH_MAPS_DIR']) / 'baronies-parishes', Path(sys.argv[1]), Path(sys.argv[2]))
     for line in result:
-        if not line['adds'] or line['on the map'] < line['parishes']:
-            print(line)
+        print(line)
