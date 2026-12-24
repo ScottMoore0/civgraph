@@ -11,7 +11,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
 import { sourceTextHtml } from '../../lib/source-text-html.mjs';
 
@@ -81,7 +83,15 @@ if (process.argv.includes('--list')) {
   for (const item of wordingList(register, textAt)) console.log(`${item.status.padEnd(8)} ${item.id}\n         ${item.text}\n         at ${item.at.join(', ')}\n`);
   process.exit(0);
 }
-const refusals = wordingRefusals(register, textAt);
+// The patterns' words as the site uses them, and the census table of the statistic at a place (for notes made from patterns).
+/** @param {string} id */
+const patternWords = (id) => keyed.get(patternKey(id)) ?? null;
+/** @param {string} place */
+const tableAt = (place) => {
+  const [kind, id] = place.split(':');
+  return kind === 'data-entry' ? tableOfEntry(ROOT, entries.get(String(id))) : null;
+};
+const refusals = wordingRefusals(register, textAt, { patternWords, tableAt });
 if (refusals.length) {
   console.error(`owner-wording: ${refusals.length} item(s) of ${REGISTER} stop the publish:`);
   for (const line of refusals) console.error(`  - ${line}`);

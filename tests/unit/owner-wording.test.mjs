@@ -59,3 +59,49 @@ test('the w63-figures sentences are approved as the owner approved them (23 Dec 
     assert.match(item.approved.words, /item 1b/);
   }
 });
+
+// Notes from the owner's patterns (24 Dec 2026): only exactly an approved pattern, filled from the recorded facts, passes.
+const patternRegister = (/** @type {Record<string, unknown>} */ more = {}) => ({
+  schemaVersion: 1,
+  patterns: [
+    { id: 'A', status: 'approved', approved: { on: '2026-12-24', text: 'Both figures are from the {year} census.', words: 'I approve the patterns and tables.' } },
+    { id: 'C', status: 'approved', approved: { on: '2026-12-24', text: 'Some towns grew.', words: 'I approve the patterns and tables.' } },
+  ],
+  items: [{ id: 'note', status: 'generated', at: ['data-entry:x:legendNote'], parts: [{ pattern: 'A', facts: { year: 1936 } }, { pattern: 'C' }] }],
+  ...more,
+});
+const keyedWords = new Map([['A', 'Both figures are from the {year} census.'], ['C', 'Some towns grew.']]);
+const noteAt = (/** @type {string} */ text) => (/** @type {string} */ place) => (place === 'data-entry:x:legendNote' ? text : null);
+const GOOD = 'Both figures are from the 1936 census. Some towns grew.';
+
+test('a note from approved patterns and its facts passes', () => {
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt(GOOD), { patternWords: (id) => keyedWords.get(id) ?? null }), []);
+});
+
+test('a changed pattern is refused, and the notes it writes with it', () => {
+  const changed = new Map([...keyedWords, ['C', 'Some towns had grown.']]);
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1936 census. Some towns had grown.'), { patternWords: (id) => changed.get(id) ?? null }), [
+    'pattern C: changed since the owner approved it',
+    'note: pattern C is not an approved pattern',
+  ]);
+});
+
+test('an unknown pattern, and a pattern that is only a draft, are refused', () => {
+  const register = patternRegister({ items: [{ id: 'note', status: 'generated', at: ['data-entry:x:legendNote'], parts: [{ pattern: 'Z' }] }] });
+  assert.deepEqual(wordingRefusals(register, noteAt('Anything.'), { patternWords: (id) => keyedWords.get(id) ?? null }), ['note: pattern Z is not an approved pattern']);
+  const drafted = patternRegister();
+  drafted.patterns[1] = { id: 'C', status: 'draft' };
+  assert.deepEqual(wordingRefusals(drafted, noteAt(GOOD), { patternWords: (id) => keyedWords.get(id) ?? null }), [
+    'pattern C: a draft the owner has not approved: "Some towns grew."',
+    'note: pattern C is not an approved pattern',
+  ]);
+});
+
+test('a hand-edited note, or one filled with other facts, is refused', () => {
+  const sources = { patternWords: (/** @type {string} */ id) => keyedWords.get(id) ?? null };
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1936 census. Some towns grew a lot.'), sources),
+    ['note: the note at data-entry:x:legendNote is not its approved patterns filled from its facts']);
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1946 census. Some towns grew.'), sources),
+    ['note: the note at data-entry:x:legendNote is not its approved patterns filled from its facts']);
+  assert.deepEqual(wordingRefusals(patternRegister(), () => null, sources), ['note: no text at data-entry:x:legendNote']);
+});

@@ -23,17 +23,19 @@ BOOKS = (1851, 1891, 1901, 1911)
 ELSEWHERE = {('dublin', 1851): 'op1247341-1001', ('limerick', 1901): 'op1254512-1001'}
 ARCHIVE = 'https://archive.org/details/civgraph-cso-historical-reports'
 # Draft wording: data/owner-wording.json.
-TOWNS = 'A town or village counted on a line of its own is not in its townland’s figure.'
-UNCLEAR = 'Townlands whose figures we could not confirm have no colour.'
+# The notes under these maps (legendNote, noFigureNote) are written from the owner's approved patterns:
+# data/owner-wording.json, scripts/build/owner-notes.mjs (run it after this script).
 
 
 UNCLEAR_LABEL = {'Unclear': 'Figures not confirmed'}
+# The valuation maps' label, as the owner approved it (24 Dec 2026; data/owner-wording.json townland-valuation-label).
+VALUATION_LABEL = 'Rateable value, £ per acre a year'
 # The figures are the printed census's, published 1843 to 1913 under a Crown copyright long run out; only the figures are
 # taken from the scans of the books (the CSO's, CC BY 4.0, and the two Southampton copies in ELSEWHERE). So the census is
 # the provider and the figures public domain, as the towns' figures (history_town_populations.py) and the Local Government Board's return of 1901 (w64-combined, 24 Dec 2026).
-# Draft wording of the licence's name: data/owner-wording.json (townland-licence).
+# The licence's name as the owner approved it (24 Dec 2026, number 139): data/owner-wording.json (townland-licence).
 PROVIDER = 'Census of Ireland'
-LICENCE = {'name': 'Public domain (the printed census); facts only from the scans', 'short': 'Public domain',
+LICENCE = {'name': 'Public domain', 'short': 'Public domain',
            'url': 'https://creativecommons.org/publicdomain/mark/1.0/'}
 
 
@@ -63,28 +65,25 @@ def townland_entries():
             columns=['Parish', 'County', *counted, 'Unclear', f'People_per_km2_{year}'], keywords=['population', 'population density', 'townland', 'all-island', str(year)],
             source=source('population of each townland', [book(year)]), **people, year=year, topic='population-density-historic',
             topicLabel='Population density per km² (early censuses)', theme='population', table=f'{book(year)} townland table', unit='density', ramp='viridis',
-            domain=[0.5, 5000], breaks=[5, 10, 20, 40, 80, 160, 500], legendNote=f'By the area the census gives, or the map’s where we could not read it. {TOWNS}', noFigureNote=UNCLEAR))
+            domain=[0.5, 5000], breaks=[5, 10, 20, 40, 80, 160, 500]))
     for a, b, books, extra in ((1841, 1851, [1851], ['famine']), (1841, 1911, [1851, 1911], [])):
         out.append(entry(
             f'ireland-{a}-{b}-population-change-townland', f'Population change {a} to {b} (by townland)', value=f'Change_{a}_{b}_pct', label=f'Change {a} to {b} (%)',
             columns=['Parish', 'County', *counted, 'Unclear', f'Change_{a}_{b}_pct'], keywords=['population change', 'townland', 'all-island', str(a), str(b), *extra],
             source=source('population of each townland', books), **people, period=f'{a}–{b}', **{**POPULATION, 'domain': [-100, 200], 'breaks': [-75, -50, -25, -10, 0, 10, 50]},
-            table='Townland tables', legendNote=('Both figures are from the 1851 census, for the same boundaries. ' if b == 1851 else
-                                               'Only townlands whose boundaries were much the same at both dates. ') + TOWNS,
-            noFigureNote=UNCLEAR + ' Nor have those with fewer than ten people in 1841.'))
+            table='Townland tables'))
     for year in (1841, 1851, 1891, 1901, 1911):
         out.append(entry(
             f'ireland-{year}-people-per-house-townland', f'People per inhabited house {year} (by townland)', value=f'People_per_house_{year}', label='People per inhabited house',
             columns=['Parish', 'County', f'Houses_{year}', f'Inhabited_{year}', 'Unclear', f'People_per_house_{year}'], keywords=['houses', 'housing', 'townland', 'all-island', str(year)],
             source=source('houses of each townland', [book(year)]), **houses, year=year, topic='people-per-house-historic', topicLabel='People per inhabited house (early censuses)',
-            theme='housing', table=f'{book(year)} townland table', unit='ratio', ramp='viridis', domain=[1, 12], breaks=[3, 4, 5, 6, 7, 8], legendNote=TOWNS, noFigureNote=UNCLEAR))
+            theme='housing', table=f'{book(year)} townland table', unit='ratio', ramp='viridis', domain=[1, 12], breaks=[3, 4, 5, 6, 7, 8]))
     for year in BOOKS:
         out.append(entry(
-            f'ireland-{year}-valuation-per-acre-townland', f'Valuation per acre {year} (by townland)', value=f'Pounds_per_acre_{year}', label='£ per acre',
+            f'ireland-{year}-valuation-per-acre-townland', f'Valuation per acre {year} (by townland)', value=f'Pounds_per_acre_{year}', label=VALUATION_LABEL,
             columns=['Parish', 'County', f'Acres_{year}', f'Valuation_{year}', 'Unclear', f'Pounds_per_acre_{year}'], keywords=['valuation', 'land', 'townland', 'all-island', str(year)],
             source=source('area and valuation of each townland', [year]), **land, year=year, topic='land-valuation-historic', topicLabel='Valuation per acre (early censuses)',
-            theme='housing', table=f'{year} townland table', unit='pounds', ramp='viridis', domain=[0.01, 20], breaks=[0.1, 0.25, 0.5, 0.75, 1, 1.5, 3],
-            legendNote='The yearly value for rates of the land and buildings, divided by the acres.', noFigureNote=UNCLEAR))
+            theme='housing', table=f'{year} townland table', unit='pounds', ramp='viridis', domain=[0.01, 20], breaks=[0.1, 0.25, 0.5, 0.75, 1, 1.5, 3]))
     return out
 
 
@@ -105,8 +104,7 @@ def parish_entries():
                 geography='civil-parishes-by-province', csv=csv, joinKey='id', areaType='Civil parish', jurisdiction='ireland', provider=PROVIDER, columnLabels=UNCLEAR_LABEL,
                 parts=[{'geography': f'civil-parishes-{p}'} for p in ('connacht', 'leinster', 'munster', 'ulster')],
                 year=year, topic=topic, topicLabel=label, theme='religion', table='Table XXVIII' if year == 1891 else 'Table XXIX', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
-                numeratorColumn=column, denominator={'column': 'Persons', 'label': 'people'},
-                legendNote='A parish that lies in two counties is the sum of its parts.', noFigureNote='Parishes whose figures we could not confirm have no colour.'))
+                numeratorColumn=column, denominator={'column': 'Persons', 'label': 'people'}))
     return out
 
 

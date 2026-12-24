@@ -28,24 +28,11 @@ CENSUSES = {
     1971: ('eds-1971', (1957, 1971, 1971, 1963), (1966,), 'census1971results/volume1/C_1971_V1_T11.pdf'),
     1981: ('eds-1980', (1957, 1979, 1980, 1963), (1971, 1979), 'census1981results/volume1/C_1981_V1_T12.pdf'),
 }
-# What a map of the year cannot show division by division. Draft wording: data/owner-wording.json.
-WATERFORD = 'Waterford No 3 Urban is shown with the areas added to it'
-EXTENDED = 'Some towns had been extended: the census counts the added ground with the town, while the map draws its older line.'
-NOTES = {
-    1946: WATERFORD + '.',
-    1951: WATERFORD + '.',
-    1956: WATERFORD + '.',
-    1961: WATERFORD + '. The areas added to Dundalk and Wexford are in the table but not on the map.',
-    1966: 'Bray, Dundalk, Limerick City and Waterford City each have one figure for all their divisions. The area added to Wexford is in the table but not on the map.',
-    1971: 'Bray and Dundalk each have one figure for all their divisions. The area added to Wexford is in the table but not on the map.',
-    1981: 'Bray, Drogheda, Dundalk and Wexford each have one figure for all their divisions, and so do the areas added to Waterford City.',
-}
-NO_AREA = {1956: " Limerick City's divisions have none, so theirs is measured from the map.", 1971: " Dublin City's divisions have none, so theirs is measured from the map."}
+# The years whose census gives some divisions no area (their Area_from column says which are measured from the map).
+AREA_FROM_MAP = (1956, 1971)
+# The notes under these maps (legendNote) are written from the owner's approved patterns, with facts read from the tables
+# written here: data/owner-wording.json, scripts/build/owner-notes.mjs (run it after this script).
 REPORTS = 'https://www.cso.ie/en/media/csoie/census/'
-
-
-def on_the_map(year):
-    return [EXTENDED, NOTES[year]] if year in NOTES else []
 
 
 def source(year, report):
@@ -65,10 +52,9 @@ def entries():
         drawn, printed = where(year, geography, files), source(year, report)
         out.append(entry(
             f'roi-{year}-population-density-ded', f'Population density {year} (by District Electoral Division)', value='People_per_km2', label='People per km²',
-            columns=['District', 'County', f'Population_{year}', f'Males_{year}', f'Females_{year}', 'Page', *(['Area_from'] if year in NO_AREA else []), 'People_per_km2'], keywords=['population', 'population density', 'ded', str(year)],
+            columns=['District', 'County', f'Population_{year}', f'Males_{year}', f'Females_{year}', 'Page', *(['Area_from'] if year in AREA_FROM_MAP else []), 'People_per_km2'], keywords=['population', 'population density', 'ded', str(year)],
             source=printed, **drawn, year=year, topic='population-density-historic', topicLabel='Population density per km² (early censuses)', theme='population',
-            unit='density', ramp='viridis', domain=[0.5, 50000], breaks=[15, 25, 35, 50, 100, 1000, 10000],
-            legendNote=' '.join(['By the area the census gives.' + NO_AREA.get(year, ''), *on_the_map(year)])))
+            unit='density', ramp='viridis', domain=[0.5, 50000], breaks=[15, 25, 35, 50, 100, 1000, 10000]))
         pairs = [(before, year) for before in earlier] + ([(1971, 1979)] if year == 1981 else [])
         out += [change(before, after, year, drawn, printed) for before, after in pairs]
     return out
@@ -79,8 +65,7 @@ def change(before, after, year, drawn, printed):
     return entry(
         f'roi-{before}-{after}-population-change-ded', f'Population change {before} to {after} (by District Electoral Division)', value=value, label=f'Change {before} to {after} (%)',
         columns=['District', 'County', f'Population_{before}', f'Population_{after}', 'Page', value], keywords=['population change', 'ded', str(before), str(after)],
-        source=printed, **drawn, period=f'{before}–{after}', **POPULATION,
-        legendNote=' '.join([f'Both figures are those the {year} census gives for each division within its {year} boundaries.', *on_the_map(year)]))
+        source=printed, **drawn, period=f'{before}–{after}', **POPULATION)
 
 
 if __name__ == '__main__':

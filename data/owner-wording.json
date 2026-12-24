@@ -1,6 +1,208 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field> or map-reference:<map id>:<start of the reference's label>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in D:\\civgraph-intake\\wave61-2026-12-22\\reports\\w62-1901-cork-wording.md.",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field> or map-reference:<map id>:<start of the reference's label>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in D:\\civgraph-intake\\wave61-2026-12-22\\reports\\w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
+ "patterns": [
+  {
+   "id": "A",
+   "status": "approved",
+   "fills": "the census year",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Both figures are from the {year} census, for the same boundaries.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "B",
+   "status": "approved",
+   "fills": "the town, from the column that says where each area came from",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "The census gives no areas for {town}’s divisions, so those are measured from the map.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "C",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Some towns’ figures include areas added after the boundary shown here.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "D",
+   "status": "approved",
+   "fills": "the towns whose divisions share a row in the table",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "{towns} have one figure each.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "D.tail",
+   "status": "approved",
+   "fills": "D, ending “, and so do the areas added to {town}”",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "{towns} have one figure each, and so do the areas added to {tail}.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "E",
+   "status": "approved",
+   "fills": "the towns with a row that no map draws",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "The areas added to {towns} are in the table only.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "E.one",
+   "status": "approved",
+   "fills": "E, its form for one area",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "The area added to {towns} is in the table only.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "F",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Towns and villages counted separately are left out.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "G",
+   "status": "approved",
+   "fills": "townlands or parishes",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Blank {places} have no confirmed figure.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "G.few",
+   "status": "approved",
+   "fills": "G, ending “, or had fewer than ten people in 1841”",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Blank {places} have no confirmed figure, or had fewer than ten people in 1841.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "H",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Only townlands with much the same boundaries in both years are shown.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "I",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Areas we could not read in the census are measured from the map.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "J",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Parishes in two counties have one combined figure.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "K",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Divisions are blank where the returns do not match the printed population, and some share one figure.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "L",
+   "status": "approved",
+   "fills": "the year of the map, when it differs from the census",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "The boundaries are those of {year}.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "M",
+   "status": "approved",
+   "fills": "what a blank answer means: “no Irish” or “no children”",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "No answer counts as {meaning}.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "N",
+   "status": "approved",
+   "fills": "yes or no",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Belfast counts with County Antrim.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "O",
+   "status": "approved",
+   "fills": "the jobs counted",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Includes {jobs}.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "P",
+   "status": "approved",
+   "fills": "the number",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Returns with more than {n} people, such as barracks and workhouses, are left out.",
+    "words": "I approve the patterns and tables."
+   }
+  },
+  {
+   "id": "Q",
+   "status": "approved",
+   "fills": "council pages or lists; the date",
+   "approved": {
+    "on": "2026-12-24",
+    "text": "The book’s {pages} are undated. We take them as {date}.",
+    "words": "I approve the patterns and tables."
+   }
+  }
+ ],
  "items": [
   {
    "id": "cork-party-totals-notice",
@@ -333,150 +535,456 @@
    }
   },
   {
-   "id": "note-roi-1936-population-density-ded",
-   "status": "draft",
-   "at": [
-    "data-entry:roi-1936-population-density-ded:legendNote"
-   ]
-  },
-  {
    "id": "note-roi-1926-1936-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1926-1936-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1946-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1946-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1936-1946-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1936-1946-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1951-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1951-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1946-1951-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1946-1951-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1956-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1956-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1951-1956-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1951-1956-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1961-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1961-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1956-1961-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1956-1961-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1966-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1966-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1961-1966-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1961-1966-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1971-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1971-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1966-1971-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1966-1971-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1981-population-density-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1981-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1971-1981-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1971-1981-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1979-1981-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1979-1981-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "note-roi-1971-1979-population-change-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1971-1979-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
    ]
   },
   {
    "id": "w64-yearbooks-source-note-2003",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:ni-yearbooks-wording:source_note_2003"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "council pages",
+      "date": "late 2002 (council year 2002–03)"
+     }
+    }
    ]
   },
   {
    "id": "w64-yearbooks-source-note-2004",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:ni-yearbooks-wording:source_note_2004"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "council pages",
+      "date": "the council year 2003–04"
+     }
+    }
    ]
   },
   {
    "id": "w64-yearbooks-source-note-2008",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:ni-yearbooks-wording:source_note_2008"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "council pages",
+      "date": "late 2007 (council year 2007–08)"
+     }
+    }
    ]
   },
   {
@@ -488,51 +996,114 @@
   },
   {
    "id": "w64-books-source-niy2003",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_niy2003"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "late 2002"
+     }
+    }
    ]
   },
   {
    "id": "w64-books-source-niy2004",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_niy2004"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "2003–04"
+     }
+    }
    ]
   },
   {
    "id": "w64-books-source-niy2008",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_niy2008"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "late 2007"
+     }
+    }
    ]
   },
   {
    "id": "w64-books-source-ia1998",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_ia1998"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "July to October 1997"
+     }
+    }
    ]
   },
   {
    "id": "w64-books-source-ia1999",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_ia1999"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "August to October 1998"
+     }
+    }
    ]
   },
   {
    "id": "w64-books-source-uyb1962",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_uyb1962"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "April to August 1962"
+     }
+    }
    ]
   },
   {
    "id": "w64-books-source-uyb1973",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "facts-text:books-offices-wording:source_uyb1973"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "July to November 1973"
+     }
+    }
    ]
   },
   {
@@ -775,17 +1346,6 @@
    ]
   },
   {
-   "id": "note-ulster-town-populations",
-   "status": "draft",
-   "at": [
-    "data-entry:ulster-1851-population-town:legendNote",
-    "data-entry:ulster-1861-population-town:legendNote",
-    "data-entry:ulster-1871-population-town:legendNote",
-    "data-entry:ulster-1881-population-town:legendNote",
-    "data-entry:ulster-1891-population-town:legendNote"
-   ]
-  },
-  {
    "id": "papers-articles-heading",
    "status": "draft",
    "at": [
@@ -794,7 +1354,7 @@
   },
   {
    "id": "townland-density-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1841-population-density-townland:legendNote",
     "data-entry:ireland-1851-population-density-townland:legendNote",
@@ -804,11 +1364,19 @@
     "data-entry:ireland-1891-population-density-townland:legendNote",
     "data-entry:ireland-1901-population-density-townland:legendNote",
     "data-entry:ireland-1911-population-density-townland:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "I"
+    },
+    {
+     "pattern": "F"
+    }
    ]
   },
   {
    "id": "townland-unclear-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1841-population-density-townland:noFigureNote",
     "data-entry:ireland-1851-population-density-townland:noFigureNote",
@@ -827,54 +1395,99 @@
     "data-entry:ireland-1891-valuation-per-acre-townland:noFigureNote",
     "data-entry:ireland-1901-valuation-per-acre-townland:noFigureNote",
     "data-entry:ireland-1911-valuation-per-acre-townland:noFigureNote"
+   ],
+   "parts": [
+    {
+     "pattern": "G",
+     "facts": {
+      "places": "townlands"
+     }
+    }
    ]
   },
   {
    "id": "townland-change-1841-1851-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1841-1851-population-change-townland:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "facts": {
+      "year": 1851
+     }
+    },
+    {
+     "pattern": "F"
+    }
    ]
   },
   {
    "id": "townland-change-unclear-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1841-1851-population-change-townland:noFigureNote",
     "data-entry:ireland-1841-1911-population-change-townland:noFigureNote"
+   ],
+   "parts": [
+    {
+     "pattern": "G.few",
+     "facts": {
+      "places": "townlands"
+     }
+    }
    ]
   },
   {
    "id": "townland-change-1841-1911-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1841-1911-population-change-townland:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "H"
+    },
+    {
+     "pattern": "F"
+    }
    ]
   },
   {
    "id": "townland-house-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1841-people-per-house-townland:legendNote",
     "data-entry:ireland-1851-people-per-house-townland:legendNote",
     "data-entry:ireland-1891-people-per-house-townland:legendNote",
     "data-entry:ireland-1901-people-per-house-townland:legendNote",
     "data-entry:ireland-1911-people-per-house-townland:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "F"
+    }
    ]
   },
   {
-   "id": "townland-valuation-note",
-   "status": "draft",
+   "id": "townland-valuation-label",
+   "status": "approved",
    "at": [
-    "data-entry:ireland-1851-valuation-per-acre-townland:legendNote",
-    "data-entry:ireland-1891-valuation-per-acre-townland:legendNote",
-    "data-entry:ireland-1901-valuation-per-acre-townland:legendNote",
-    "data-entry:ireland-1911-valuation-per-acre-townland:legendNote"
-   ]
+    "data-entry:ireland-1851-valuation-per-acre-townland:valueLabel",
+    "data-entry:ireland-1891-valuation-per-acre-townland:valueLabel",
+    "data-entry:ireland-1901-valuation-per-acre-townland:valueLabel",
+    "data-entry:ireland-1911-valuation-per-acre-townland:valueLabel"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Rateable value, £ per acre a year",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "townland-parish-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1891-catholic-parish:legendNote",
     "data-entry:ireland-1891-churchofireland-parish:legendNote",
@@ -888,11 +1501,16 @@
     "data-entry:ireland-1911-churchofireland-parish:legendNote",
     "data-entry:ireland-1911-presbyterian-parish:legendNote",
     "data-entry:ireland-1911-methodist-parish:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "J"
+    }
    ]
   },
   {
    "id": "townland-parish-unclear-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1891-catholic-parish:noFigureNote",
     "data-entry:ireland-1891-churchofireland-parish:noFigureNote",
@@ -906,11 +1524,19 @@
     "data-entry:ireland-1911-churchofireland-parish:noFigureNote",
     "data-entry:ireland-1911-presbyterian-parish:noFigureNote",
     "data-entry:ireland-1911-methodist-parish:noFigureNote"
+   ],
+   "parts": [
+    {
+     "pattern": "G",
+     "facts": {
+      "places": "parishes"
+     }
+    }
    ]
   },
   {
    "id": "townland-licence",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1841-population-density-townland:source.licence.name",
     "data-entry:ireland-1851-population-density-townland:source.licence.name",
@@ -943,154 +1569,420 @@
     "data-entry:ireland-1911-churchofireland-parish:source.licence.name",
     "data-entry:ireland-1911-presbyterian-parish:source.licence.name",
     "data-entry:ireland-1911-methodist-parish:source.licence.name"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Public domain",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "note-ireland-1901-irish-speakers-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-irish-speakers-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "M",
+     "facts": {
+      "meaning": "no Irish"
+     }
+    },
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1911-irish-speakers-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-irish-speakers-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "M",
+     "facts": {
+      "meaning": "no Irish"
+     }
+    },
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1901-1911-irish-speakers-change-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-1911-irish-speakers-change-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-cannot-read-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-cannot-read-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-roman-catholics-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-roman-catholics-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-church-of-ireland-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-church-of-ireland-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
+   "id": "returns-church-of-ireland-label",
+   "status": "approved",
+   "at": [
+    "data-entry:ireland-1901-church-of-ireland-returns-ded:valueLabel"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Church of Ireland (census: Protestant Episcopalian)",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
    "id": "note-ireland-1901-presbyterians-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-presbyterians-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-born-outside-county-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-born-outside-county-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "N"
+    },
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-born-outside-ireland-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-born-outside-ireland-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-farming-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-farming-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "O",
+     "facts": {
+      "jobs": "farm labourers, gardeners and people working with animals"
+     }
+    },
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-under-15-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-under-15-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-aged-65-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-aged-65-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1901-people-per-home-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1901-people-per-home-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "P",
+     "facts": {
+      "n": 20
+     }
+    },
+    {
+     "pattern": "K"
+    },
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1911
+     }
+    }
    ]
   },
   {
    "id": "note-ireland-1911-born-outside-county-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-born-outside-county-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "N"
+    },
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1911-born-outside-ireland-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-born-outside-ireland-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1911-farming-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-farming-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "O",
+     "facts": {
+      "jobs": "farm labourers, gardeners and people working with animals"
+     }
+    },
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1911-under-15-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-under-15-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1911-aged-65-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-aged-65-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1911-people-per-home-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-people-per-home-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "P",
+     "facts": {
+      "n": 20
+     }
+    },
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
    "id": "note-ireland-1911-children-per-married-woman-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-children-per-married-woman-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "M",
+     "facts": {
+      "meaning": "no children"
+     }
+    },
+    {
+     "pattern": "K"
+    }
    ]
   },
   {
+   "id": "returns-wives-counted-label",
+   "status": "approved",
+   "at": [
+    "data-entry:ireland-1911-children-per-married-woman-returns-ded:columnLabels.Married_women_1911"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Counted: married women who gave years of marriage",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
    "id": "note-ireland-1911-children-still-living-returns-ded",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:ireland-1911-children-still-living-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    }
    ]
+  },
+  {
+   "id": "returns-children-born-label",
+   "status": "approved",
+   "at": [
+    "data-entry:ireland-1911-children-still-living-returns-ded:valueLabel"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "% of children born",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "census-returns-printed-1911",

@@ -233,49 +233,51 @@ def write_divisions(divisions):
 # ---- The statistics -------------------------------------------------------------------------------------------
 
 WHERE = {**{k: v for k, v in DED_1911.items() if k not in ('csv', 'provider')}, 'csv': 'data/census/derived/ireland-1901-1911-returns-ded.csv', 'provider': 'The National Archives, Ireland'}
-# Draft wording: data/owner-wording.json.
-COUNTED = 'Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.'
-ON_1911 = 'On the boundaries of 1911.'
+# The notes under these maps (legendNote) are written from the owner's approved patterns: data/owner-wording.json,
+# scripts/build/owner-notes.mjs (run it after this script). The labels he approved (24 Dec 2026) are below.
+CHURCH_OF_IRELAND = 'Church of Ireland (census: Protestant Episcopalian)'
+CHILDREN_BORN = '% of children born'
+WIVES_COUNTED = 'Counted: married women who gave years of marriage'
 
 
-def statistic(slug, name, value, label, year, columns, words, topic, theme, unit, domain, breaks, note='', of=None, **rest):
+def statistic(slug, name, value, label, year, columns, words, topic, theme, unit, domain, breaks, of=None, **rest):
     """One statistic. topic is (id, label); of is (count column, total column, what the total counts); year is a census, or None for the change between the two."""
     when, tag = ({'year': year}, str(year)) if year else ({'period': '1901–1911'}, '1901-1911')
-    note = ' '.join(x for x in (note, COUNTED, '' if year == 1911 else ON_1911) if x)
     shown = [f'Shown_with_{y}' for y in YEARS if year in (None, y)]
     return entry(
         f'ireland-{tag}-{slug}-returns-ded', f'{name} (by District Electoral Division)', value=value, label=label, columns=['District', 'County', *columns, *shown, value],
         keywords=[*words, 'ded', 'all-island', 'national archives', *([str(year)] if year else map(str, YEARS))], source=SOURCE, **WHERE, **when, topic=topic[0], topicLabel=topic[1], theme=theme, unit=unit,
-        ramp='change' if unit == 'change' else 'viridis', domain=domain, breaks=breaks, legendNote=note,
+        ramp='change' if unit == 'change' else 'viridis', domain=domain, breaks=breaks,
         **({'numeratorColumn': of[0], 'denominator': {'column': of[1], 'label': of[2]}} if of else {}), **rest)
 
 
-def percent(slug, name, column, total, label, year, words, topic, theme, breaks, counted, note=''):
+def percent(slug, name, column, total, label, year, words, topic, theme, breaks, counted):
     """A share of people: its count, total and percentage columns follow from the count's name."""
     count, whole_ = f'{column}_{year}', f'{total}_{year}'
-    return statistic(slug, f'{name} {year}', f'{column}_pct_{year}', label, year, [count, whole_], words, topic, theme, 'percent', [0, 100], breaks, note, (count, whole_, counted))
+    return statistic(slug, f'{name} {year}', f'{column}_pct_{year}', label, year, [count, whole_], words, topic, theme, 'percent', [0, 100], breaks, (count, whole_, counted))
 
 
 def statistics():
     irish = ['irish language', 'gaeltacht']
     # Topics of their own where the printed censuses' rows already hold the topic: the batch sign-off of 8 Dec 2026
     # covers those topics' maps by their fingerprint, and the returns are a second source (w64-combined, 24 Dec 2026).
-    out = [percent('irish-speakers', 'Irish speakers', 'Irish_speakers', 'People', f'Irish speakers {y} (%)', y, irish, ('irish-speakers-returns', 'Irish speakers (census returns)'), 'language', [2, 5, 10, 25, 50, 75], 'people', 'No answer means that no Irish was claimed.') for y in YEARS]
+    out = [percent('irish-speakers', 'Irish speakers', 'Irish_speakers', 'People', f'Irish speakers {y} (%)', y, irish, ('irish-speakers-returns', 'Irish speakers (census returns)'), 'language', [2, 5, 10, 25, 50, 75], 'people') for y in YEARS]
     out.append(statistic('irish-speakers-change', 'Change in Irish speakers 1901 to 1911', 'Irish_speakers_change_points', 'Change 1901 to 1911 (percentage points)', None, [f'Irish_speakers_pct_{y}' for y in YEARS], irish,
                          ('irish-speakers-returns-change', 'Change in Irish speakers (census returns)'), 'language', 'change', [-100, 100], [-20, -10, -5, 0, 5, 10]))
     out.append(percent('cannot-read', 'People who could not read', 'Cannot_read', 'Aged_9_and_over', 'Cannot read (%)', 1901, ['illiteracy', 'literacy', 'education'], ('cannot-read-or-write-returns', 'People who cannot read or write (census returns)'), 'education', [4, 6, 8, 10, 15, 25], 'people aged 9 and over'))
-    for (column, _), slug, name, breaks, note in zip(FAITHS, ('roman-catholics', 'church-of-ireland', 'presbyterians'), ('Roman Catholics', 'Church of Ireland', 'Presbyterians'), ([10, 25, 50, 75, 90, 95, 99], [1, 5, 10, 20, 30, 50], [1, 5, 10, 25, 50, 75]), ('', 'The census calls them Protestant Episcopalians.', '')):
-        out.append(percent(slug, name, column, 'Religion_answered', f'{name} (%)', 1901, ['religion', name.lower()], (f'{slug}-returns', f'{name} (census returns)'), 'religion', breaks, 'people whose religion is known', note))
+    for (column, _), slug, name, breaks in zip(FAITHS, ('roman-catholics', 'church-of-ireland', 'presbyterians'), ('Roman Catholics', 'Church of Ireland', 'Presbyterians'), ([10, 25, 50, 75, 90, 95, 99], [1, 5, 10, 20, 30, 50], [1, 5, 10, 25, 50, 75])):
+        out.append(percent(slug, name, column, 'Religion_answered', CHURCH_OF_IRELAND if slug == 'church-of-ireland' else f'{name} (%)', 1901, ['religion', name.lower()], (f'{slug}-returns', f'{name} (census returns)'), 'religion', breaks, 'people whose religion is known'))
     for y in YEARS:
         out += [
-            percent('born-outside-county', 'People born outside their county', 'Born_outside_county', 'Birthplace_answered', 'Born outside the county (%)', y, ['birthplace', 'migration'], ('born-outside-county-historic', 'People born outside their county (early censuses)'), 'birthplace', [5, 10, 15, 20, 30, 50], 'people whose birthplace is known', 'Belfast counts with County Antrim.'),
+            percent('born-outside-county', 'People born outside their county', 'Born_outside_county', 'Birthplace_answered', 'Born outside the county (%)', y, ['birthplace', 'migration'], ('born-outside-county-historic', 'People born outside their county (early censuses)'), 'birthplace', [5, 10, 15, 20, 30, 50], 'people whose birthplace is known'),
             percent('born-outside-ireland', 'People born outside Ireland', 'Born_outside_Ireland', 'Birthplace_answered', 'Born outside Ireland (%)', y, ['birthplace', 'migration'], ('born-outside-ireland-historic', 'People born outside Ireland (early censuses)'), 'birthplace', [0.5, 1, 2, 4, 8, 15], 'people whose birthplace is known'),
-            percent('farming', 'People working in farming', 'Farming', 'With_occupation', 'In farming (%)', y, ['occupation', 'agriculture', 'farmers'], ('farming-historic', 'People working in farming (early censuses)'), 'work', [10, 25, 50, 65, 75, 85], 'people with an occupation', 'The census includes farm labourers, gardeners and people working with animals.'),
+            percent('farming', 'People working in farming', 'Farming', 'With_occupation', 'In farming (%)', y, ['occupation', 'agriculture', 'farmers'], ('farming-historic', 'People working in farming (early censuses)'), 'work', [10, 25, 50, 65, 75, 85], 'people with an occupation'),
             percent('under-15', 'People aged under 15', 'Under_15', 'Age_answered', 'Aged under 15 (%)', y, ['age', 'children'], ('under-15-historic', 'People aged under 15 (early censuses)'), 'age', [23, 26, 28, 30, 32, 35], 'people whose age is known'),
             percent('aged-65', 'People aged 65 and over', 'Aged_65_and_over', 'Age_answered', 'Aged 65 and over (%)', y, ['age', 'older people'], ('aged-65-historic', 'People aged 65 and over (early censuses)'), 'age', [4, 6, 8, 10, 12, 15], 'people whose age is known'),
-            statistic('people-per-home', f'People per home {y}', f'People_per_home_{y}', 'People per home', y, [f'Homes_{y}'], ['households', 'household size'], ('people-per-home-historic', 'People per home (early censuses)'), 'households', 'rate', [1, 12], [4, 4.3, 4.6, 4.9, 5.2, 5.6], 'Returns with more than 20 people, such as barracks and workhouses, are left out.')]
-    out.append(statistic('children-per-married-woman', 'Children born to each married woman 1911', 'Children_per_married_woman_1911', 'Children per married woman', 1911, ['Children_born_1911', 'Married_women_1911'], ['children', 'family size'], ('children-per-married-woman', 'Children born to each married woman'), 'births-deaths', 'rate', [0, 12], [3.8, 4.2, 4.5, 4.8, 5.1, 5.5], 'All married women who gave their years of marriage. No answer counts as no children.'))
-    out.append(statistic('children-still-living', 'Children still living 1911', 'Children_living_pct_1911', 'Still living (%)', 1911, ['Children_living_1911', 'Children_born_1911'], ['children', 'child mortality'], ('children-still-living', 'Children still living'), 'births-deaths', 'percent', [0, 100], [78, 81, 83, 85, 87, 90], 'Of the children born to married women.', ('Children_living_1911', 'Children_born_1911', 'children born')))
+            statistic('people-per-home', f'People per home {y}', f'People_per_home_{y}', 'People per home', y, [f'Homes_{y}'], ['households', 'household size'], ('people-per-home-historic', 'People per home (early censuses)'), 'households', 'rate', [1, 12], [4, 4.3, 4.6, 4.9, 5.2, 5.6])]
+    out.append(statistic('children-per-married-woman', 'Children born to each married woman 1911', 'Children_per_married_woman_1911', 'Children per married woman', 1911, ['Children_born_1911', 'Married_women_1911'], ['children', 'family size'], ('children-per-married-woman', 'Children born to each married woman'), 'births-deaths', 'rate', [0, 12], [3.8, 4.2, 4.5, 4.8, 5.1, 5.5],
+                         columnLabels={'Married_women_1911': WIVES_COUNTED}))
+    out.append(statistic('children-still-living', 'Children still living 1911', 'Children_living_pct_1911', CHILDREN_BORN, 1911, ['Children_living_1911', 'Children_born_1911'], ['children', 'child mortality'], ('children-still-living', 'Children still living'), 'births-deaths', 'percent', [0, 100], [78, 81, 83, 85, 87, 90], ('Children_living_1911', 'Children_born_1911', 'children born')))
     return out
 
 

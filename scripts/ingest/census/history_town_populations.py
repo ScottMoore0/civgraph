@@ -15,9 +15,7 @@ from history_lib import REPO
 OUT = REPO / 'data/database/data-entries/history-towns.json'
 CENSUSES = (1851, 1861, 1871, 1881, 1891)
 PRONI = 'https://www.nidirect.gov.uk/services/search-street-directories'
-# Draft wording: data/owner-wording.json.
-NOTE = ('The census figure as the street directories repeat it, sometimes rounded: not a new count. A town is drawn within its 2015 boundary. '
-        'Figures on which the directories disagree are left out.')
+# No note under these maps: the owner removed it (24 Dec 2026, the structured-labels table, number 42).
 
 
 def entries():
@@ -29,7 +27,7 @@ def entries():
         geography='settlements-2015', csv='data/census/derived/ulster-town-population-1831-1891.csv', joinKey='Code', csvKeyColumn='Settlement',
         parts=[{'geography': 'settlements-2015'}, {'geography': 'roi-settlements-ungeneralised', 'joinKey': 'GUID'}], areaNameColumn='Town', areaType='Settlement', jurisdiction='ireland',
         provider='Census of Ireland', table='Ulster street directories', year=year, topic='town-population-historic', topicLabel='Population of towns in Ulster (1851 to 1891)',
-        theme='population', unit='count', ramp='viridis', domain=[100, 35000], breaks=[500, 1000, 2000, 5000, 10000], legendNote=NOTE) for year in CENSUSES]
+        theme='population', unit='count', ramp='viridis', domain=[100, 35000], breaks=[500, 1000, 2000, 5000, 10000]) for year in CENSUSES]
 
 
 if __name__ == '__main__':

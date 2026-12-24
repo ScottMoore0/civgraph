@@ -389,3 +389,27 @@ overall results ¦ ¦
 the Republic of Ireland ¦ ¦
 Source ({name}) ¦ Foinse ({name}) ¦
 Townlands and streets ({n}) ¦ ¦
+
+# Notes under maps and on books' sources, written from the owner's approved patterns (24 Dec 2026, "I approve the patterns
+# and tables."; data/owner-wording.json patterns, packages/core/src/owner-notes.mjs). {year} four digits; {town}, {towns} and {tail}
+# a list of towns; {places} townlands or parishes; the others a recorded fact. A changed line stops the publish until he approves it.
+@notes.pattern.a Both figures are from the {year} census, for the same boundaries. ¦ ¦
+@notes.pattern.b The census gives no areas for {town}’s divisions, so those are measured from the map. ¦ ¦
+@notes.pattern.c Some towns’ figures include areas added after the boundary shown here. ¦ ¦
+@notes.pattern.d {towns} have one figure each. ¦ ¦
+@notes.pattern.d_tail {towns} have one figure each, and so do the areas added to {tail}. ¦ ¦
+@notes.pattern.e The areas added to {towns} are in the table only. ¦ ¦
+@notes.pattern.e_one The area added to {towns} is in the table only. ¦ ¦
+@notes.pattern.f Towns and villages counted separately are left out. ¦ ¦
+@notes.pattern.g Blank {places} have no confirmed figure. ¦ ¦
+@notes.pattern.g_few Blank {places} have no confirmed figure, or had fewer than ten people in 1841. ¦ ¦
+@notes.pattern.h Only townlands with much the same boundaries in both years are shown. ¦ ¦
+@notes.pattern.i Areas we could not read in the census are measured from the map. ¦ ¦
+@notes.pattern.j Parishes in two counties have one combined figure. ¦ ¦
+@notes.pattern.k Divisions are blank where the returns do not match the printed population, and some share one figure. ¦ ¦
+@notes.pattern.l The boundaries are those of {year}. ¦ ¦
+@notes.pattern.m No answer counts as {meaning}. ¦ ¦
+@notes.pattern.n Belfast counts with County Antrim. ¦ ¦
+@notes.pattern.o Includes {jobs}. ¦ ¦
+@notes.pattern.p Returns with more than {n} people, such as barracks and workhouses, are left out. ¦ ¦
+@notes.pattern.q The book’s {pages} are undated. We take them as {date}. ¦ ¦

@@ -61,6 +61,7 @@
     "check:public-prefixes": "node scripts/build/public-prefixes.mjs --check",
     "check:provider-names": "node scripts/check/rules/provider-names.mjs",
     "build:data-entries": "node scripts/build/data-entries.mjs",
+    "build:owner-notes": "node scripts/build/owner-notes.mjs",
     "check:data-entries": "node scripts/build/data-entries.mjs --check",
     "check:database-schemas": "node packages/registries/src/check-database.mjs",
     "check:candidate-name-party": "node scripts/check/rules/candidate-name-party.mjs",

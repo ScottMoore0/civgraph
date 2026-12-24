@@ -80,12 +80,12 @@
     50,
     75
    ],
-   "legendNote": "No answer means that no Irish was claimed. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Irish_speakers_1901",
    "denominator": {
     "column": "People_1901",
     "label": "people"
-   }
+   },
+   "legendNote": "No answer counts as no Irish. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1911-irish-speakers-returns-ded",
@@ -167,12 +167,12 @@
     50,
     75
    ],
-   "legendNote": "No answer means that no Irish was claimed. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Irish_speakers_1911",
    "denominator": {
     "column": "People_1911",
     "label": "people"
-   }
+   },
+   "legendNote": "No answer counts as no Irish. Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1901-1911-irish-speakers-change-returns-ded",
@@ -256,7 +256,7 @@
     5,
     10
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911."
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-cannot-read-returns-ded",
@@ -339,12 +339,12 @@
     15,
     25
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Cannot_read_1901",
    "denominator": {
     "column": "Aged_9_and_over_1901",
     "label": "people aged 9 and over"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-roman-catholics-returns-ded",
@@ -427,12 +427,12 @@
     95,
     99
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Catholic_1901",
    "denominator": {
     "column": "Religion_answered_1901",
     "label": "people whose religion is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-church-of-ireland-returns-ded",
@@ -442,7 +442,7 @@
    "category": "data-population",
    "description": "",
    "valueColumn": "ChurchOfIreland_pct_1901",
-   "valueLabel": "Church of Ireland (%)",
+   "valueLabel": "Church of Ireland (census: Protestant Episcopalian)",
    "logarithmic": false,
    "tableColumns": [
     "District",
@@ -514,12 +514,12 @@
     30,
     50
    ],
-   "legendNote": "The census calls them Protestant Episcopalians. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "ChurchOfIreland_1901",
    "denominator": {
     "column": "Religion_answered_1901",
     "label": "people whose religion is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-presbyterians-returns-ded",
@@ -601,12 +601,12 @@
     50,
     75
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Presbyterian_1901",
    "denominator": {
     "column": "Religion_answered_1901",
     "label": "people whose religion is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-born-outside-county-returns-ded",
@@ -688,12 +688,12 @@
     30,
     50
    ],
-   "legendNote": "Belfast counts with County Antrim. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Born_outside_county_1901",
    "denominator": {
     "column": "Birthplace_answered_1901",
     "label": "people whose birthplace is known"
-   }
+   },
+   "legendNote": "Belfast counts with County Antrim. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-born-outside-ireland-returns-ded",
@@ -775,12 +775,12 @@
     8,
     15
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Born_outside_Ireland_1901",
    "denominator": {
     "column": "Birthplace_answered_1901",
     "label": "people whose birthplace is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-farming-returns-ded",
@@ -863,12 +863,12 @@
     75,
     85
    ],
-   "legendNote": "The census includes farm labourers, gardeners and people working with animals. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Farming_1901",
    "denominator": {
     "column": "With_occupation_1901",
     "label": "people with an occupation"
-   }
+   },
+   "legendNote": "Includes farm labourers, gardeners and people working with animals. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-under-15-returns-ded",
@@ -950,12 +950,12 @@
     32,
     35
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Under_15_1901",
    "denominator": {
     "column": "Age_answered_1901",
     "label": "people whose age is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-aged-65-returns-ded",
@@ -1037,12 +1037,12 @@
     12,
     15
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911.",
    "numeratorColumn": "Aged_65_and_over_1901",
    "denominator": {
     "column": "Age_answered_1901",
     "label": "people whose age is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1901-people-per-home-returns-ded",
@@ -1123,7 +1123,7 @@
     5.2,
     5.6
    ],
-   "legendNote": "Returns with more than 20 people, such as barracks and workhouses, are left out. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure. On the boundaries of 1911."
+   "legendNote": "Returns with more than 20 people, such as barracks and workhouses, are left out. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
   },
   {
    "id": "ireland-1911-born-outside-county-returns-ded",
@@ -1205,12 +1205,12 @@
     30,
     50
    ],
-   "legendNote": "Belfast counts with County Antrim. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Born_outside_county_1911",
    "denominator": {
     "column": "Birthplace_answered_1911",
     "label": "people whose birthplace is known"
-   }
+   },
+   "legendNote": "Belfast counts with County Antrim. Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-born-outside-ireland-returns-ded",
@@ -1292,12 +1292,12 @@
     8,
     15
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Born_outside_Ireland_1911",
    "denominator": {
     "column": "Birthplace_answered_1911",
     "label": "people whose birthplace is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-farming-returns-ded",
@@ -1380,12 +1380,12 @@
     75,
     85
    ],
-   "legendNote": "The census includes farm labourers, gardeners and people working with animals. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Farming_1911",
    "denominator": {
     "column": "With_occupation_1911",
     "label": "people with an occupation"
-   }
+   },
+   "legendNote": "Includes farm labourers, gardeners and people working with animals. Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-under-15-returns-ded",
@@ -1467,12 +1467,12 @@
     32,
     35
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Under_15_1911",
    "denominator": {
     "column": "Age_answered_1911",
     "label": "people whose age is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-aged-65-returns-ded",
@@ -1554,12 +1554,12 @@
     12,
     15
    ],
-   "legendNote": "Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Aged_65_and_over_1911",
    "denominator": {
     "column": "Age_answered_1911",
     "label": "people whose age is known"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-people-per-home-returns-ded",
@@ -1640,7 +1640,7 @@
     5.2,
     5.6
    ],
-   "legendNote": "Returns with more than 20 people, such as barracks and workhouses, are left out. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure."
+   "legendNote": "Returns with more than 20 people, such as barracks and workhouses, are left out. Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-children-per-married-woman-returns-ded",
@@ -1722,7 +1722,10 @@
     5.1,
     5.5
    ],
-   "legendNote": "All married women who gave their years of marriage. No answer counts as no children. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure."
+   "columnLabels": {
+    "Married_women_1911": "Counted: married women who gave years of marriage"
+   },
+   "legendNote": "No answer counts as no children. Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "ireland-1911-children-still-living-returns-ded",
@@ -1732,7 +1735,7 @@
    "category": "data-population",
    "description": "",
    "valueColumn": "Children_living_pct_1911",
-   "valueLabel": "Still living (%)",
+   "valueLabel": "% of children born",
    "logarithmic": false,
    "tableColumns": [
     "District",
@@ -1804,12 +1807,12 @@
     87,
     90
    ],
-   "legendNote": "Of the children born to married women. Counted from the census returns. A division is blank where its returns do not match its printed population. Some divisions share one figure.",
    "numeratorColumn": "Children_living_1911",
    "denominator": {
     "column": "Children_born_1911",
     "label": "children born"
-   }
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   }
  ]
 }
