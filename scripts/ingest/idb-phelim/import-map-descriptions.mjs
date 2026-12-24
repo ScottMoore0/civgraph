@@ -54,7 +54,7 @@ import { createHash } from 'node:crypto';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRedundantNote, plain } from './descriptions-docx.mjs';
 import { withCredits } from './source-credits.mjs';
 import { withLinks } from './source-links.mjs';
-import { closestMap, keepDetails, keepParagraph, keepSources, mapNamedBy, versionOf, withVersions, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex, squash } from './map-description-match.mjs';
+import { byAnother, closestMap, keepDetails, keepParagraph, keepSources, mapNamedBy, versionOf, withVersions, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex, squash } from './map-description-match.mjs';
 
 /** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
 /** @typedef {import('./descriptions-docx.mjs').DocMap} DocMap */
@@ -154,7 +154,7 @@ const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue)
 
 /** A row whose description another author wrote: its maps' texts wait for the owner's word, unless
  * their details list for the map says whose its description is ("Description: Phelim Birch"). */
-const heldRow = (/** @type {string | null} */ id) => !!id && !!descriptions.rows[id]?.by && descriptions.rows[id]?.by !== author;
+const heldRow = (/** @type {string | null} */ id) => !!id && byAnother(descriptions.rows[id], author);
 
 /** Who their details lists say wrote the description above them. @param {{ details: import('./descriptions-docx.mjs').DetailList[] }} body */
 const writerOf = (body) => body.details.map((d) => d.fields.find((f) => f.name === 'description')).map((f) => (f ? plain(f.segments).trim() : '')).find(Boolean) || '';

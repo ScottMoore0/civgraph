@@ -157,6 +157,43 @@ test('the Licence page lists Irish Election Literature as an archive Civgraph li
   await expect(page.locator('#rights-used-with-credit ~ ul.sources-list').first()).not.toContainText('Irish Election Literature');
 });
 
+// The European elections in Northern Ireland have no results text, but may have a Context section
+// (owner, 23 December 2026). None is written yet, so the page's real Function answers here over the
+// records build with a fixture text added to the election's card.
+test('a European election page shows a Context text and its author, and no heading without one', async ({ page }) => {
+  const slug = 'european-parliament-2019-05-23';
+  const url = `${BASE}/browse/elections/${slug}`;
+  await page.goto(url, { waitUntil: 'load', timeout: 120_000 });
+  await expect(page.locator('main h1')).toContainText('2019 European election in Northern Ireland');
+  const written = Object.keys(require('../../data/catalogue/election-contexts.json').elections).includes('european-parliament__2019-05-23');
+  await expect(page.locator('#context')).toHaveCount(written ? 1 : 0);
+
+  const { openSqlite } = await import('@civgraph/storage/node');
+  const { toD1 } = await import('@civgraph/storage/store.js');
+  const { RECORDS_DB } = await import('@civgraph/loader/paths.mjs');
+  const { browsePageHandler } = await import('@civgraph/api/pages/browse-page.js');
+  const store = openSqlite(RECORDS_DB, { readOnly: true });
+  const context = { text: ['A fixture paragraph.', 'And a second.'], by: 'Scott Moore' };
+  const withContext = Object.assign(Object.create(store), {
+    async first(sql, params) {
+      const row = await store.first(sql, params);
+      if (!row?.card || !(params || []).includes(slug)) return row;
+      return { ...row, card: JSON.stringify({ ...JSON.parse(row.card), context }) };
+    },
+  });
+  await page.route(url, async (route) => {
+    const answer = await browsePageHandler('elections')({ request: new Request(url), env: { ELECTIONS_DB: toD1(withContext) }, params: {}, waitUntil: () => {} });
+    await route.fulfill({ status: answer.status, headers: Object.fromEntries(answer.headers), body: await answer.text() });
+  });
+  await page.reload({ waitUntil: 'load' });
+  const section = page.locator('#context');
+  await expect(section.locator('h2')).toContainText('Context');
+  await expect(section).toContainText('By Scott Moore');
+  await expect(section.locator('blockquote p')).toHaveText(context.text);
+  await expect(page.locator('#description')).toHaveCount(0);
+  await expect(page.locator('#result')).toHaveCount(1);
+});
+
 test('an old #/ address of a record opens its server-rendered page', async ({ page }) => {
   await page.goto(`${BASE}/browse/#/persons/gerry-adams-27771`, { timeout: 120_000 });
   await expect(page).toHaveURL(/\/browse\/persons\/gerry-adams-27771$/, { timeout: 120_000 });

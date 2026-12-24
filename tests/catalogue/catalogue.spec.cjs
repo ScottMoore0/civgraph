@@ -1277,7 +1277,9 @@ test('N25 descriptions: an opened row, an election and a map Details page say wh
   // By-elections (the fifteen of January 1986 have a text) are one filter away.
   const byElections = new Set(catalogue.elections.filter((e) => e.kind === 'by-election').map((e) => e.key));
   const memberOf = new Map(GROUPED.flatMap((g) => g.members.map((m) => [m.election, g.id])));
-  const described = new Set([...Object.keys(desc.elections), ...Object.keys(texts.elections)].filter((key) => !byElections.has(key)).map((key) => memberOf.get(key) || key));
+  // A Context text alone also makes the fold (the European elections in Northern Ireland).
+  const contexts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/election-contexts.json'), 'utf8'));
+  const described = new Set([...Object.keys(desc.elections), ...Object.keys(texts.elections), ...Object.keys(contexts.elections)].filter((key) => !byElections.has(key)).map((key) => memberOf.get(key) || key));
   for (const g of GROUPED) if (g.about) described.add(g.id);
   await expect.poll(() => pane(page).locator('.cn-erow:has(.cn-erow__about)').evaluateAll((rows) => new Set(rows.map((r) => r.getAttribute('data-cn-election'))).size)).toBe(described.size);
   // The plebiscites' entry carries Phelim Birch's description.
