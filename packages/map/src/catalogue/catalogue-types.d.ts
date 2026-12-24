@@ -98,6 +98,8 @@ export interface CatalogueSourceGroup {
  */
 export interface CatalogueAbout {
   text?: CatalogueWords[];
+  /** a topic's description written for one place and some of its measures: shown only with a statistic of them (row-model.mjs aboutFor) */
+  for?: { place?: string; measures?: string[] };
   /** words of the text that name another row of the catalogue, each a link to it; the text stays as written */
   refs?: CatalogueRef[];
   links?: Array<{ url: string; label: string }>;

@@ -7,7 +7,7 @@ import os
 import re
 from pathlib import Path
 
-from history_entries import CC_BY, POPULATION, RELIGIONS, entry
+from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
@@ -28,16 +28,23 @@ UNCLEAR = 'Townlands whose figures we could not confirm have no colour.'
 
 
 UNCLEAR_LABEL = {'Unclear': 'Figures not confirmed'}
+# The figures are the printed census's, published 1843 to 1913 under a Crown copyright long run out; the CSO's scans of the
+# books, from which only the figures are taken, are its CC BY 4.0. So the census is the provider and the figures public domain,
+# as the towns' figures (history_town_populations.py) and the Local Government Board's return of 1901 (w64-combined, 24 Dec 2026).
+# Draft wording of the licence's name: data/owner-wording.json (townland-licence).
+PROVIDER = 'Census of Ireland'
+LICENCE = {'name': 'Public domain (the printed census); facts only from the Central Statistics Office’s scans, which are CC BY 4.0', 'short': 'Public domain',
+           'url': 'https://creativecommons.org/publicdomain/mark/1.0/'}
 
 
 def source(what, books):
-    return {'title': f'Census of Ireland, {" and ".join(map(str, books))}, county books: {what} (Central Statistics Office copies)', 'url': ARCHIVE, 'licence': CC_BY}
+    return {'title': f'Census of Ireland, {" and ".join(map(str, books))}, county books: {what} (Central Statistics Office copies)', 'url': ARCHIVE, 'licence': LICENCE}
 
 
 def townlands(table):
     file = lambda county: f'{FOLDER}/{county}-{table}.csv'
     return {'geography': 'ni-townlands-1844', 'csv': file(COUNTIES[0]), 'joinKey': 'OBJECTID', 'csvKeyColumn': 'Id', 'areaType': 'Townland',
-            'jurisdiction': 'ireland', 'provider': 'CSO', 'columnLabels': UNCLEAR_LABEL,
+            'jurisdiction': 'ireland', 'provider': PROVIDER, 'columnLabels': UNCLEAR_LABEL,
             'parts': [{'geography': f'{county}-townlands', 'csv': file(county), 'joinKey': 'TOWNLAND_ID' if county in NI else 'OBJECTID', 'csvKeyColumn': 'Id'} for county in COUNTIES]}
 
 
@@ -95,7 +102,7 @@ def parish_entries():
                 f'ireland-{year}-{column.lower()}-parish', f'{name} {year} (by civil parish)', value=f'{column}_pct', label=f'{name} (%)',
                 columns=['Barony', 'County', 'Persons', *(c for _, _, c, _ in PARISH_GROUPS), 'OtherReligion', 'Unclear', f'{column}_pct'],
                 keywords=['religion', name.lower(), 'civil parish', 'all-island', str(year)], source=source('religion in each parish', [year]),
-                geography='civil-parishes-by-province', csv=csv, joinKey='id', areaType='Civil parish', jurisdiction='ireland', provider='CSO', columnLabels=UNCLEAR_LABEL,
+                geography='civil-parishes-by-province', csv=csv, joinKey='id', areaType='Civil parish', jurisdiction='ireland', provider=PROVIDER, columnLabels=UNCLEAR_LABEL,
                 parts=[{'geography': f'civil-parishes-{p}'} for p in ('connacht', 'leinster', 'munster', 'ulster')],
                 year=year, topic=topic, topicLabel=label, theme='religion', table='Table XXVIII' if year == 1891 else 'Table XXIX', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
                 numeratorColumn=column, denominator={'column': 'Persons', 'label': 'people'},

@@ -107,11 +107,27 @@ export function withStatistics(source, entries) {
   const out = withSeriesRows(withTopics(source, entries));
   const shown = new Set(out.series.filter((s) => s.topics).flatMap((s) => s.members));
   const { count, problems } = countSourceTables(entries.filter((e) => shown.has(e.id)));
+  problems.push(...unnamedAreas(source, entries.filter((e) => shown.has(e.id))));
   return {
     ...out,
     subjects: out.subjects.map((sub) => (sub.id === STATISTICS_SUBJECT && count ? { ...sub, tables: count } : sub)),
     ...(problems.length ? { statisticProblems: [...(out.statisticProblems || []), ...problems] } : {}),
   };
+}
+
+/**
+ * A shown statistic's area type must have a plain name among the subject's areas: the card's Area
+ * box, the strip under the map and the series row all take the name from there, and an area type
+ * with none is shown as an empty box (the townland, parish and town maps of w64, 24 Dec 2026).
+ * @param {Arrangement} source @param {Statistic[]} shown
+ * @returns {string[]}
+ */
+export function unnamedAreas(source, shown) {
+  const subject = source.subjects.find((sub) => sub.id === STATISTICS_SUBJECT);
+  const named = new Set((subject?.areas || []).filter((a) => a.name).map((a) => a.type));
+  const missing = new Map();
+  for (const e of shown) if (!named.has(e.areaType)) missing.set(e.areaType, [...(missing.get(e.areaType) || []), e.id]);
+  return [...missing].map(([type, ids]) => `area type "${type}" has no plain name in the statistics subject's areas, so ${ids.length} statistic(s) show an empty Area box (${ids.slice(0, 3).join(', ')}${ids.length > 3 ? ', ...' : ''})`);
 }
 
 /**

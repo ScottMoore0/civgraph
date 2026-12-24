@@ -15,6 +15,7 @@
 import { rowCreditLine } from '../../../core/src/credits.mjs';
 import { yearSpan } from '../../../core/src/format.js';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
+import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
 
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRowMember} CatalogueRowMember */
@@ -152,6 +153,23 @@ export function rowCount(s, rec) {
 
 /** The topic a statistic is in: the last whose measures start at or before its own. Undefined for a map. @param {CatalogueRow} s @param {CatalogueRowMember} m @returns {CatalogueTopic | undefined} */
 export const topicOf = (s, m) => s.topics?.findLast((t) => t.from <= (m.measure ?? 0));
+
+/**
+ * A topic's description where it was written for the statistic chosen, else undefined. Phelim Birch
+ * wrote each for his Northern Ireland maps, some for one measure ("Census statistics on Catholicism in
+ * Northern Ireland"): descriptions.json `for` names the place (the jurisdictions registry's choice,
+ * as the Place menu) and the measures, and a statistic of another place or measure shows none, his
+ * words unchanged (w64-combined, 24 Dec 2026).
+ * @param {CatalogueRow} s @param {CatalogueRowMember} m @param {import('./catalogue-types.d.ts').CatalogueAbout | undefined} about
+ * @returns {import('./catalogue-types.d.ts').CatalogueAbout | undefined}
+ */
+export function aboutFor(s, m, about) {
+  const scope = about?.for;
+  if (!scope) return about;
+  if (scope.place && jurisdictions[m.at?.[0] ?? -1]?.choice !== scope.place) return undefined;
+  if (scope.measures && !scope.measures.includes(String(s.measures?.[m.measure ?? 0]))) return undefined;
+  return about;
+}
 
 /** A topic's measures, in its order. @param {CatalogueRow} s @param {CatalogueTopic} t @returns {string[]} */
 export function topicMeasures(s, t) {

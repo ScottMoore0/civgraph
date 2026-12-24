@@ -177,3 +177,9 @@ test('a statistic whose source tables cannot be told is reported, not guessed', 
   const out = withStatistics(planned(), [...PLANNED.slice(1), stat('p', 'people', { theme: 'population', table: 'somewhere' })]);
   assert.match(String(out.statisticProblems), /p\b.*somewhere/);
 });
+
+test('a shown statistic whose area type has no plain name is reported, as its Area box would be empty', () => {
+  const out = withStatistics(planned(), [...PLANNED.slice(1), stat('p', 'people', { theme: 'population', areaType: 'Townland' })]);
+  assert.match(String(out.statisticProblems), /area type "Townland" has no plain name.*\(p\)/);
+  assert.equal(withStatistics(planned(), PLANNED).statisticProblems, undefined);
+});

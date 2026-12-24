@@ -90,7 +90,8 @@ test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures 
   const ccby = new Set(['Pobal', 'CSO', 'Phelim Birch', 'The National Archives, Ireland']);
   // The Local Government Board's return of 1901, a parliamentary paper (w62-1901-cork; the licence is for the owner to confirm),
   // and Harrison's report of 1972, printed by HMSO, whose Crown copyright ran out after 50 years (w64-harrison; the same).
-  // And the printed censuses of 1831-91, the towns' figures (w64-townlands; the same).
+  // And the printed censuses: the towns' figures of 1851-91, and the townlands' and parishes' of 1841-1911 read from the
+  // CSO's scans, facts only (w64-townlands and w64-combined; the same).
   const publicDomain = new Set(['Local Government Board for Ireland', 'Local Government Boundaries Commissioner for Northern Ireland', 'Census of Ireland']);
   for (const e of entries) {
     const providers = [e.provider].flat();

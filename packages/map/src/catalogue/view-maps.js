@@ -15,7 +15,7 @@ import { filteredLine, shelfTotals, sortProviders } from './filter-model.mjs';
 import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
-import { alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
+import { aboutFor, alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { setHidden } from '../state-helpers.mjs';
@@ -738,7 +738,7 @@ function seriesPanelHtml(c, s) {
   const m = /** @type {CatalogueRowMember} the statistic chosen is one of the row's */ (s.members.find((x) => x.id === id));
   const name = statisticName(s, m);
   const more = `<button type="button" class="cn-iconbtn cn-iconbtn--sm" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(name)}" title="More">${icon('ellipsis')}</button>`;
-  return `<div class="cn-statistic" data-statistic="${esc(id)}">${aboutHtml(topic.about)}${pickerBarHtml(c, s, { list, chosen: id, noun: 'topic', name, tools: mapToolsHtml(c, id, name, { small: true }) + more })}
+  return `<div class="cn-statistic" data-statistic="${esc(id)}">${aboutHtml(aboutFor(s, m, topic.about))}${pickerBarHtml(c, s, { list, chosen: id, noun: 'topic', name, tools: mapToolsHtml(c, id, name, { small: true }) + more })}
     <div class="cn-statistic__choices">${menus}${addButtonHtml(s, m, name)}</div>
     ${c.closedMaps?.has(s.id) ? '' : `<div class="cn-ed">${mapDescriptionHtml(c, id)}${factsHtml(c, m, c.rec(id))}</div>`}</div>`;
 }
