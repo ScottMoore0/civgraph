@@ -42,8 +42,16 @@ test('source texts: the printed tables add up', () => {
 });
 
 test('source texts: the marks of the text', () => {
-  assert.equal(inlineHtml('1972\\* & *Staff numbers*—[so printed]'), '1972* &amp; <em>Staff numbers</em>—<span class="source-text__note">[so printed]</span>');
-  assert.equal(inlineHtml('the [p. 23] town'), 'the <a class="source-text__page" id="p23" href="#p23">[p. 23]</a> town');
+  // Owner, 24 Dec 2026 (the structured-labels table, 82-87): "[sic]" explained for screen readers and on hover or focus;
+  // the page number in the margin, drawn from data-page so that copying never runs it into the sentence.
+  assert.equal(inlineHtml('1972\\* & *Staff numbers*—[line missing]'), '1972* &amp; <em>Staff numbers</em>—<span class="source-text__note">[line missing]</span>');
+  assert.equal(inlineHtml('Rural Distict [sic] Councils'), 'Rural Distict <span class="source-text__note source-text__sic" tabindex="0">[sic]<span class="source-text__explain">As printed in the book</span></span> Councils');
+  assert.equal(inlineHtml('the [p. 23] town'), 'the <a class="source-text__page" id="p23" href="#p23" data-page="23" aria-label="Page 23"></a> town');
+  for (const t of registry) {
+    const { html, notes } = sourceTextHtml(readFileSync(t.text, 'utf8'));
+    assert.doesNotMatch(html.replace(/<[^>]+>/g, ''), /\[p\. \d+\]/, `${t.id}: no page number in the text itself`);
+    for (const n of notes) assert.ok(['list of books omitted', 'sic', 'line missing', 'sic: 235,209 on p. 26'].includes(n), `${t.id}: [${n}]`);
+  }
   const out = sourceTextHtml('### Registration\n\n(a) one\n\n### Registration\n\n| A | B |\n|---|---:|\n| x | 1 |');
   assert.deepEqual(out.headings.map((h) => h.id), ['registration', 'registration-2']);
   assert.match(out.html, /<p class="source-text__item">\(a\) one<\/p>/);

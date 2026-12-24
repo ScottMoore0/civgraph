@@ -9,7 +9,7 @@
  */
 
 /** The list's heading, on the election's record page and in the Elections app. */
-export const AGREEING_ARTICLES_HEADING = 'Academic articles whose figures agree with these';
+export const AGREEING_ARTICLES_HEADING = 'Academic articles';
 
 /**
  * @typedef {'candidates' | 'electorate' | 'figures' | 'seats' | 'turnout' | 'valid poll' | 'vote shares' | 'votes'} AgreedFigure

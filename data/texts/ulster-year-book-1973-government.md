@@ -56,7 +56,7 @@ A County Borough Council has the same powers and duties as a County Council, on 
 
 #### Borough Councils
 
-The nine Borough Councils of Ballymena, Bangor, Carrickfergus, Coleraine, Larne, Lisburn, Lurgan, Newtownards and Portadown have the powers and duties of Urban District Councils and in addition possess certain powers and privileges under the Municipal Corporations (Ireland) Act 1840, one of which is the ability to confer the freedom of the borough on persons whom the Councils wishes [so printed] to honour.
+The nine Borough Councils of Ballymena, Bangor, Carrickfergus, Coleraine, Larne, Lisburn, Lurgan, Newtownards and Portadown have the powers and duties of Urban District Councils and in addition possess certain powers and privileges under the Municipal Corporations (Ireland) Act 1840, one of which is the ability to confer the freedom of the borough on persons whom the Councils wishes [sic] to honour.
 
 #### Urban District Councils
 
@@ -78,7 +78,7 @@ It is also possible in some instances for authorities to hand over certain of th
 
 ### Reorganisation of local government
 
-A major legislative step towards reorganisation was taken in March 1972 with the passing by the Northern Ireland Parliament of the Local Government Act (Northern Ireland) 1972. The Act provides for the abolition of all existing local authorities in Northern Ireland and for the setting up of a new local government system of 26 elected District Councils. It deals with the constitution, powers and procedures of the new Councils, including qualifications of councillors, council meetings, the election of chairmen and vice-chairmen, the establishment of committees, the election of [a line is missing here in the book] ment and transfer of officers, budget and financial arrangements, borrowing, audit, bye-laws and other legal and administrative matters.
+A major legislative step towards reorganisation was taken in March 1972 with the passing by the Northern Ireland Parliament of the Local Government Act (Northern Ireland) 1972. The Act provides for the abolition of all existing local authorities in Northern Ireland and for the setting up of a new local government system of 26 elected District Councils. It deals with the constitution, powers and procedures of the new Councils, including qualifications of councillors, council meetings, the election of chairmen and vice-chairmen, the establishment of committees, the election of [line missing] ment and transfer of officers, budget and financial arrangements, borrowing, audit, bye-laws and other legal and administrative matters.
 
 The Act also recognises the ceremonial and representative role of the new Councils. In the case of the County Boroughs of Belfast and Londonderry, it provides for the existing charters to be continued (with some modifications) and in other cases, leaves it open to each new Council to petition for a charter designating its District as a Borough or to resolve that an existing charter should have effect in relation to the whole of its District.
 
@@ -90,7 +90,7 @@ In October 1972, the Secretary of State announced the Government’s decision to
 
 An Order to give effect to this decision, the Draft Local Government (Postponement of Elections and Reorganisation) (Northern Ireland) Order 1972 was laid before Parliament in November 1972.
 
-The new District Councils following their election in the Spring of 1973 had several months for planning and preparations before assuming their functions fully on 1 October 1973. They will exercise local environmental functions including environmental health, cleansing and sanitation, recreation and entertainment, markets and abattoirs, local harbours, cemeteries and building regulations. In additon [so printed] they will play an essential role [p. 25] in the large scale services such as Education, Health, Roads, Planning, Water Supply, Sewerage, Fire, which are to be administered by Area Boards, Ministries and other central bodies. In some cases it will be a representational role, for instance on Area Boards and in others a consultative role, for instance in the administration of Roads, Planning, Water Supply and Sewerage services by the Ministry of Development.
+The new District Councils following their election in the Spring of 1973 had several months for planning and preparations before assuming their functions fully on 1 October 1973. They will exercise local environmental functions including environmental health, cleansing and sanitation, recreation and entertainment, markets and abattoirs, local harbours, cemeteries and building regulations. In additon [sic] they will play an essential role [p. 25] in the large scale services such as Education, Health, Roads, Planning, Water Supply, Sewerage, Fire, which are to be administered by Area Boards, Ministries and other central bodies. In some cases it will be a representational role, for instance on Area Boards and in others a consultative role, for instance in the administration of Roads, Planning, Water Supply and Sewerage services by the Ministry of Development.
 
 Throughout 1972, detailed planning and preparations for the new Councils and for the transition to the new system of administration was continued with the help and advice of the Local Government Consultative Committee which is representative of the 3 main Local Authority Associations, the Belfast City Council and the 3 Development Commissions.
 
@@ -191,8 +191,6 @@ The following table shows the District Councils and the number of Wards in each 
 | North Down | 20 | 35,776 |
 | Ards | 17 | 32,969 |
 | Castlereagh | 19 | 41,463 |
-| Belfast | 51 | 33,163 |
-
-[The figure for Belfast is as printed. It is far too low: page 26 gives the county borough 235,209 electors in 1973.]
+| Belfast | 51 | 33,163 [sic: 235,209 on p. 26] |
 
 For bibliography see page 290

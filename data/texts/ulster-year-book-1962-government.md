@@ -516,7 +516,7 @@ Urban District Councils are responsible for the levying and collection of rates 
 
 #### Rural District Councils
 
-The Rural District Councils are primarily sanitary and housing authorities, and in these capacities they carry out very similar functions to those of the Borough and Urban District Councils. Many of the additional powers of the latter bodies can, however, be conferred on Rural District Councils by Orders made under the Public Health and Local Government Acts; but as already mentioned the Rural Council look [so printed] to the County Council for various services, and do not themselves levy rates. The money required to meet the net cost of the services they provide is supplied by the County Councils on demand.
+The Rural District Councils are primarily sanitary and housing authorities, and in these capacities they carry out very similar functions to those of the Borough and Urban District Councils. Many of the additional powers of the latter bodies can, however, be conferred on Rural District Councils by Orders made under the Public Health and Local Government Acts; but as already mentioned the Rural Council look [sic] to the County Council for various services, and do not themselves levy rates. The money required to meet the net cost of the services they provide is supplied by the County Councils on demand.
 
 ### Local authority organisation
 
@@ -596,4 +596,4 @@ The following table shows the number of county electoral divisions and district 
 | Londonderry County Borough | — | 3 | — |
 | Total | 129 | 97 | 606 |
 
-[The section ends with a list of books, which is left out here.]
+[list of books omitted]

@@ -439,9 +439,15 @@ What section/category/series should your submission be in?* ¦ ¦
 
 # The pages that give a section of a book in full (scripts/build/build-source-texts.mjs, 23 Dec 2026).
 # DRAFTS for the owner (data/owner-wording.json).
-@pages.source_text.source From {book} ({publisher}, {year}), section {section}, pages {pages}. ¦ ¦
-@pages.source_text.credit Credit: Ulster Year Book, HMSO, {year}. Its Crown copyright has expired, so you may copy and reuse this text. ¦ ¦
-@pages.source_text.reading The words are as printed. A mark such as [p. 21] shows where a page of the book begins. Other words in square brackets are Civgraph's. ¦ ¦
+@pages.source_text.book Book ¦ ¦
+@pages.source_text.publisher Publisher ¦ ¦
+@pages.source_text.year Year ¦ ¦
+@pages.source_text.section Section ¦ ¦
+@pages.source_text.pages Pages ¦ ¦
+@pages.source_text.licence Licence ¦ ¦
+@pages.source_text.licence_value Open Government Licence ¦ ¦
+@pages.source_text.page Page {n} ¦ ¦
+@pages.source_text.sic As printed in the book ¦ ¦
 @pages.source_text.contents Contents ¦ ¦
 
 # The Townlands page (w64-townlands): its headings and controls, keyed with no translation yet.

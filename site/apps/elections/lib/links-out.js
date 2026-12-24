@@ -16,9 +16,9 @@ export const LINKS_TEXT = Object.freeze({
   literatureHeading: 'Election literature',
   literatureLead: 'Links to Irish Election Literature (irishelectionliterature.com), which holds these items. Civgraph keeps no copy.',
   posted: 'posted',
-  sourceTexts: 'Read in full',
+  sourceTexts: 'Full text',
   sourceTextPages: 'pages {pages}',
-  articlesHeading: 'Academic articles whose figures agree with these',
+  articlesHeading: 'Academic articles',
 });
 
 /**

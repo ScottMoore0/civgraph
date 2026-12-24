@@ -1334,61 +1334,148 @@
    ]
   },
   {
-   "id": "w64-source-text-source",
+   "id": "w64-source-text-book",
+   "status": "approved",
+   "at": [
+    "i18n:pages.source_text.book"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Book",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-source-text-publisher",
    "status": "draft",
    "at": [
-    "i18n:pages.source_text.source"
+    "i18n:pages.source_text.publisher"
    ]
   },
   {
-   "id": "w64-source-text-credit",
+   "id": "w64-source-text-year",
+   "status": "approved",
+   "at": [
+    "i18n:pages.source_text.year"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Year",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-source-text-section",
    "status": "draft",
    "at": [
-    "i18n:pages.source_text.credit"
+    "i18n:pages.source_text.section"
    ]
   },
   {
-   "id": "w64-source-text-reading",
+   "id": "w64-source-text-pages",
+   "status": "approved",
+   "at": [
+    "i18n:pages.source_text.pages"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Pages",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-source-text-licence",
+   "status": "approved",
+   "at": [
+    "i18n:pages.source_text.licence"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Licence",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-source-text-licence-value",
    "status": "draft",
    "at": [
-    "i18n:pages.source_text.reading"
+    "i18n:pages.source_text.licence_value"
+   ]
+  },
+  {
+   "id": "w64-source-text-page",
+   "status": "draft",
+   "at": [
+    "i18n:pages.source_text.page"
+   ]
+  },
+  {
+   "id": "w64-source-text-sic-explained",
+   "status": "draft",
+   "at": [
+    "i18n:pages.source_text.sic"
    ]
   },
   {
    "id": "w64-source-text-link-heading",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.links.source_texts"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Full text",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "w64-source-text-note-books-left-out",
-   "status": "draft",
+   "status": "approved",
    "at": [
-    "source-text:ulster-year-book-1962-government:The section ends"
-   ]
+    "source-text:ulster-year-book-1962-government:list of books"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "list of books omitted",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "w64-source-text-note-so-printed",
-   "status": "draft",
+   "status": "approved",
    "at": [
-    "source-text:ulster-year-book-1962-government:so printed",
-    "source-text:ulster-year-book-1973-government:so printed"
-   ]
+    "source-text:ulster-year-book-1962-government:sic",
+    "source-text:ulster-year-book-1973-government:sic"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "sic",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "w64-source-text-note-line-missing",
-   "status": "draft",
+   "status": "approved",
    "at": [
-    "source-text:ulster-year-book-1973-government:a line"
-   ]
+    "source-text:ulster-year-book-1973-government:line missing"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "line missing",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "w64-source-text-note-belfast-figure",
-   "status": "draft",
+   "status": "approved",
    "at": [
-    "source-text:ulster-year-book-1973-government:The figure"
-   ]
+    "source-text:ulster-year-book-1973-government:sic: 235"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "sic: 235,209 on p. 26",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "w64-voters-religion-known",
@@ -1509,10 +1596,15 @@
   },
   {
    "id": "papers-articles-heading",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.links.articles_heading"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Academic articles",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "townland-density-note",

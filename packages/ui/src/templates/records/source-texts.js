@@ -1,5 +1,5 @@
 /**
- * "Read in full" on a body's and an election's record page: the sections of books the site gives in
+ * "Full text" on a body's and an election's record page: the sections of books the site gives in
  * full that describe the body at the time (the election-context registry's sourceTexts; owner, 23 Dec
  * 2026), each linked, with its pages. Rendered with the shared components.
  */
@@ -17,7 +17,7 @@ export function sourceTextsSection(subject) {
   if (!texts.length) return '';
   return recordSection({
     id: 'source-texts',
-    title: 'Read in full',
+    title: 'Full text',
     body: html`<ul>${join(texts.map((t) => html`<li>${link(t.path, t.title)} <span>pages ${t.pages}</span></li>`))}</ul>`,
   });
 }

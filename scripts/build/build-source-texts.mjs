@@ -10,9 +10,10 @@
  *   ...generated...
  *   <!-- /source-text:body -->
  *
- * which this fills: the title, where the text is from, its credit, how to read it, a list of its
- * headings and the text itself, from data/texts/<name>.md (scripts/lib/source-text-html.mjs). The
- * page's own words are keyed lines of data/i18n/strings/pages.txt.
+ * which this fills: the title, the book's facts as fields (book, publisher, year, section, pages and
+ * licence; owner, 24 Dec 2026, the structured-labels table, 80-81), a list of its headings and the
+ * text itself, from data/texts/<name>.md (scripts/lib/source-text-html.mjs), its page numbers in the
+ * margin (82). The page's own words are keyed lines of data/i18n/strings/pages.txt.
  *
  *   node scripts/build/build-source-texts.mjs           rewrite the regions
  *   node scripts/build/build-source-texts.mjs --check   fail if a page is out of date
@@ -50,14 +51,15 @@ const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ??
  */
 export function renderSourceText(text, markdown, words) {
   const w = (/** @type {string} */ k) => { if (!words[k]) throw new Error(`${STRINGS}: no pages.source_text.${k}`); return fill(words[k], { book: text.book, publisher: text.publisher, year: text.published, section: text.section, pages: text.pages }); };
-  const { html, headings } = sourceTextHtml(markdown);
-  const toc = headings.map((h) => `<li${h.level === 3 ? ' class="source-text__toc-sub"' : ''}><a href="#${h.id}">${inlineHtml(h.text)}</a></li>`).join('\n');
+  const marks = { page: words['page'] || w('page'), sic: w('sic') };
+  const { html, headings } = sourceTextHtml(markdown, marks);
+  const toc = headings.map((h) => `<li${h.level === 3 ? ' class="source-text__toc-sub"' : ''}><a href="#${h.id}">${inlineHtml(h.text, marks)}</a></li>`).join('\n');
+  /** @type {[string, string][]} */
+  const fields = [['book', text.book], ['publisher', text.publisher], ['year', text.published], ['section', text.section], ['pages', text.pages], ['licence', w('licence_value')]];
   return [
     `<h1>${inlineHtml(text.title)}</h1>`,
     '<div class="source-text__about">',
-    `<p>${inlineHtml(w('source'))}</p>`,
-    `<p>${inlineHtml(w('credit'))}</p>`,
-    `<p>${inlineHtml(w('reading')).replace(/<a class="source-text__page" id="p21" href="#p21">(\[p\. 21\])<\/a>/, '<span class="source-text__page">$1</span>')}</p>`,
+    `<dl class="source-text__fields">${fields.map(([k, v]) => `<div><dt>${inlineHtml(w(k), marks)}</dt><dd>${inlineHtml(v, marks)}</dd></div>`).join('')}</dl>`,
     '</div>',
     `<nav class="source-text__toc" aria-label="${w('contents')}"><ul>\n${toc}\n</ul></nav>`,
     '<article class="source-text">',

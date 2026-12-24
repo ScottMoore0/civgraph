@@ -24,9 +24,13 @@ for (const size of SIZES) {
       test(`the ${year} chapter: its credit, contents, page numbers and text`, async ({ page }) => {
         await page.goto(`/pages/ulster-year-book-${year}.html`);
         await expect(page.locator('main h1')).toHaveText(/^The Ulster Year Book, .*: Government$/);
-        await expect(page.locator('.source-text__about')).toContainText(`Ulster Year Book, HMSO, ${year}`);
+        await expect(page.locator('.source-text__fields')).toContainText(`Year${year}`);
+        await expect(page.locator('.source-text__fields')).toContainText('LicenceOpen Government Licence');
         await expect(page.locator('.source-text')).toContainText(words);
-        expect(await page.locator('.source-text .source-text__page').allTextContents()).toEqual(Array.from({ length: Number(last) - Number(first) + 1 }, (_, i) => `[p. ${Number(first) + i}]`));
+        // The page numbers are in the margin, named for screen readers and never part of the copied text (owner, 24 Dec 2026, 82).
+        const pages = Array.from({ length: Number(last) - Number(first) + 1 }, (_, i) => Number(first) + i);
+        expect(await page.locator('.source-text .source-text__page').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label')))).toEqual(pages.map((n) => `Page ${n}`));
+        expect(await page.locator('.source-text').evaluate((el) => /\bp\. \d+\b/.test(el.textContent || '') && !el.textContent?.includes('on p. 26'))).toBe(false);
         await shot(page, `${year}-${size.width}`);
         await page.locator('.source-text__toc').getByRole('link', { name: 'Electoral divisions' }).click();
         await expect(page.locator('#electoral-divisions')).toBeInViewport();
