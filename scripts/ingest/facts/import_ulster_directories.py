@@ -58,7 +58,7 @@ BELFAST_OFFICES = {
     'mayor-belfast-corporation': ('Mayor of Belfast (before 1921; Lord Mayor from 1892)', 'mayor'),
 }
 COUNTY_OFFICES = {'lord-lieutenant': ('Lord Lieutenant', 'county-lieutenant'), 'vice-lieutenant': ('Vice-Lieutenant', 'county-lieutenant'), 'high-sheriff': ('High Sheriff', 'high-sheriff')}
-COUNCIL_OFFICES = {'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-chairman of', 'council-vice-chair'),
+COUNCIL_OFFICES = {'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
                    'deputy-vice-chair': ('Deputy vice-chairman of', 'council-vice-chair'), 'councillor': ('Member of', 'councillor')}
 
 
