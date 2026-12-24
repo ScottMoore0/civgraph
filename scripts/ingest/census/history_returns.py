@@ -258,12 +258,14 @@ def percent(slug, name, column, total, label, year, words, topic, theme, breaks,
 
 def statistics():
     irish = ['irish language', 'gaeltacht']
-    out = [percent('irish-speakers', 'Irish speakers', 'Irish_speakers', 'People', f'Irish speakers {y} (%)', y, irish, ('irish-speakers-historic', 'Irish speakers (early censuses)'), 'language', [2, 5, 10, 25, 50, 75], 'people', 'No answer means that no Irish was claimed.') for y in YEARS]
+    # Topics of their own where the printed censuses' rows already hold the topic: the batch sign-off of 8 Dec 2026
+    # covers those topics' maps by their fingerprint, and the returns are a second source (w64-combined, 24 Dec 2026).
+    out = [percent('irish-speakers', 'Irish speakers', 'Irish_speakers', 'People', f'Irish speakers {y} (%)', y, irish, ('irish-speakers-returns', 'Irish speakers (census returns)'), 'language', [2, 5, 10, 25, 50, 75], 'people', 'No answer means that no Irish was claimed.') for y in YEARS]
     out.append(statistic('irish-speakers-change', 'Change in Irish speakers 1901 to 1911', 'Irish_speakers_change_points', 'Change 1901 to 1911 (percentage points)', None, [f'Irish_speakers_pct_{y}' for y in YEARS], irish,
-                         ('irish-speakers-historic-change', 'Change in Irish speakers (early censuses)'), 'language', 'change', [-100, 100], [-20, -10, -5, 0, 5, 10]))
-    out.append(percent('cannot-read', 'People who could not read', 'Cannot_read', 'Aged_9_and_over', 'Cannot read (%)', 1901, ['illiteracy', 'literacy', 'education'], ('cannot-read-or-write', 'People who cannot read or write'), 'education', [4, 6, 8, 10, 15, 25], 'people aged 9 and over'))
+                         ('irish-speakers-returns-change', 'Change in Irish speakers (census returns)'), 'language', 'change', [-100, 100], [-20, -10, -5, 0, 5, 10]))
+    out.append(percent('cannot-read', 'People who could not read', 'Cannot_read', 'Aged_9_and_over', 'Cannot read (%)', 1901, ['illiteracy', 'literacy', 'education'], ('cannot-read-or-write-returns', 'People who cannot read or write (census returns)'), 'education', [4, 6, 8, 10, 15, 25], 'people aged 9 and over'))
     for (column, _), slug, name, breaks, note in zip(FAITHS, ('roman-catholics', 'church-of-ireland', 'presbyterians'), ('Roman Catholics', 'Church of Ireland', 'Presbyterians'), ([10, 25, 50, 75, 90, 95, 99], [1, 5, 10, 20, 30, 50], [1, 5, 10, 25, 50, 75]), ('', 'The census calls them Protestant Episcopalians.', '')):
-        out.append(percent(slug, name, column, 'Religion_answered', f'{name} (%)', 1901, ['religion', name.lower()], (f'{slug}-historic', f'{name} (early censuses)'), 'religion', breaks, 'people whose religion is known', note))
+        out.append(percent(slug, name, column, 'Religion_answered', f'{name} (%)', 1901, ['religion', name.lower()], (f'{slug}-returns', f'{name} (census returns)'), 'religion', breaks, 'people whose religion is known', note))
     for y in YEARS:
         out += [
             percent('born-outside-county', 'People born outside their county', 'Born_outside_county', 'Birthplace_answered', 'Born outside the county (%)', y, ['birthplace', 'migration'], ('born-outside-county-historic', 'People born outside their county (early censuses)'), 'birthplace', [5, 10, 15, 20, 30, 50], 'people whose birthplace is known', 'Belfast counts with County Antrim.'),
