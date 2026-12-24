@@ -42,7 +42,7 @@ const KIND_LABELS = {
   'chief-whip': 'Chief whip', 'leader-of-house': 'Leader of the house', speaker: 'Speaker', 'deputy-speaker': 'Deputy speaker',
   'presiding-officer': 'Presiding officer', 'law-officer': 'Law officer', chair: 'Chair', 'civil-service-head': 'Head of the civil service',
   commissioner: 'Commissioner', mayor: 'Mayor', 'deputy-mayor': 'Deputy mayor', 'council-chair': 'Council chair', 'council-vice-chair': 'Council vice-chair',
-  'council-committee': 'Council committee', 'council-chief-executive': 'Council chief executive', 'high-sheriff': 'High sheriff',
+  'council-committee': 'Council committee', 'council-chief-executive': 'Council chief executive', 'county-lieutenant': 'Lieutenant of a county', 'high-sheriff': 'High sheriff',
   councillor: 'Council seat', 'party-leader': 'Party leader', 'party-deputy-leader': 'Party deputy leader', 'party-president': 'Party president',
   'party-vice-president': 'Party vice-president', 'party-chair': 'Party chair', 'party-vice-chair': 'Party vice-chair',
   'party-general-secretary': 'Party general secretary', 'party-chief-whip': 'Party chief whip', 'party-secretary': 'Party secretary',

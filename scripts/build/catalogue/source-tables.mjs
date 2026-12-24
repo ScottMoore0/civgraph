@@ -9,6 +9,7 @@
  *     same codes again (T1_1 of 2011, 2016 and 2022 are three tables);
  *   - a Census 2021 Flexible Table Builder table by the variable it was made for;
  *   - a deprivation measure's published results once for each measure (NIMDM2005, 2010 and 2017);
+ *   - the census figures the Belfast and Ulster street directories repeat, once for every year they are drawn;
  *   - a printed census volume's table by its census, volume and number (1936 Volume 1 Table 11);
  *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413);
  *   - a report's table by its author, year and first page (Harrison 1972 p. xvi).
@@ -60,6 +61,8 @@ export function sourceTables(entry) {
     else if (/^\d{4} Volume \d+ Table \d+$/.test(code)) tables.push(code);
     // The Local Government Boundaries Commissioner's report of 1972, by the page its table starts on.
     else if (/^Harrison 1972 p\. [ivxlc]+$/.test(code)) tables.push(code);
+    // The town figures of the censuses of 1851 to 1891, as the street directories repeat them (history_town_populations.py).
+    else if (code === 'Ulster street directories') tables.push(code);
     else if (/^(MS-)?[A-Z]+\d+[A-Z\d]*$|^COUNTY_NI$|^[A-Z]{5,}$/.test(code)) tables.push(code);
     else unknown.push(code);
   }
