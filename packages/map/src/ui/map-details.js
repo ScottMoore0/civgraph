@@ -159,7 +159,7 @@ export class MapDetailsMethods {
             const link = ref.url ? `<a href="${this.escapeHtml(ref.url)}" target="_blank" rel="noopener">${label}</a>` : label;
             const note = ref.note ? ` <span class="catalogue-detail__ref-note">${this.escapeHtml(ref.note)}</span>` : '';
             const accessed = ref.accessed ? ` <span class="catalogue-detail__ref-accessed">Accessed ${this.escapeHtml(ref.accessed)}</span>` : '';
-            return `<div class="catalogue-detail__ref"><span class="catalogue-detail__ref-num">[${num}]</span> ${link}${note}${referenceFieldsHtml(ref.fields, (s) => this.escapeHtml(String(s)))}${accessed}</div>`;
+            return `<div class="catalogue-detail__ref"><span class="catalogue-detail__ref-num">[${num}]</span> ${link}${note}${referenceFieldsHtml(/** @type {import('../../../core/src/reference-fields.mjs').ReferenceFields | undefined} */ (ref['fields']), (s) => this.escapeHtml(String(s)))}${accessed}</div>`;
         }).join('');
 
         // The data file the attribute table reads. Not shown: the Details page no longer lists the
