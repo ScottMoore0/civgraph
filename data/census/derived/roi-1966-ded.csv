@@ -31,8 +31,8 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,150,,,Killedmond,Carlow Rural District,Carlow,349,329,186,143,-5.7,4645,Census,17.5,87
 ,174,,,Killerrig,Carlow Rural District,Carlow,155,156,88,68,0.6,2748,Census,14.0,87
 ,156,,,Leighlinbridge,Carlow Rural District,Carlow,1050,1036,535,501,-1.3,6148,Census,41.6,87
-,158,,,Muinebeag Rural,Carlow Rural District,Carlow,442,474,272,202,7.2,3668,Census,31.9,87
-,157,,,Muinebeag Urban,Carlow Rural District,Carlow,2071,2154,1051,1103,4.0,744,Census,715.4,87
+,158,,,Muinebeag (Bagenalstown) Rural,Carlow Rural District,Carlow,442,474,272,202,7.2,3668,Census,31.9,87
+,157,,,Muinebeag (Bagenalstown) Urban,Carlow Rural District,Carlow,2071,2154,1051,1103,4.0,744,Census,715.4,87
 ,144,,,Myshall,Carlow Rural District,Carlow,304,287,161,126,-5.6,4270,Census,16.6,87
 ,159,,,Nurney,Carlow Rural District,Carlow,616,620,340,280,0.6,5923,Census,25.9,87
 ,155,,,Old Leighlin,Carlow Rural District,Carlow,358,326,176,150,-8.9,4781,Census,16.8,87
@@ -82,7 +82,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,337,,,Kilmainham,Dublin City,Dublin,17086,17585,8514,9071,2.9,768,Census,5658.0,88
 ,349,,,Kimmage,Dublin City,Dublin,22243,22197,10745,11452,-0.2,631,Census,8692.5,88
 ,316,,,Mansion House,Dublin City,Dublin,9859,8827,4004,4823,-10.5,325,Census,6711.4,88
-,352,,,Merchants Quay,Dublin City,Dublin,19394,19225,8832,10393,-0.9,371,Census,12804.9,88
+,352,,,Merchants' Quay,Dublin City,Dublin,19394,19225,8832,10393,-0.9,371,Census,12804.9,88
 ,312,,,Pembroke East,Dublin City,Dublin,18330,18670,8256,10414,1.9,1395,Census,3307.1,88
 ,319,,,Pembroke West,Dublin City,Dublin,12855,12582,5395,7187,-2.1,505,Census,6156.6,88
 ,344,,,Rathfarnham,Dublin City,Dublin,12742,14466,6616,7850,13.5,1103,Census,3240.8,88
@@ -90,10 +90,10 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,318,,,Rathmines East,Dublin City,Dublin,16255,16732,6818,9914,2.9,753,Census,5490.8,88
 ,343,,,Rathmines West,Dublin City,Dublin,21016,22065,9505,12560,5.0,662,Census,8236.2,88
 ,355,,,Royal Exchange,Dublin City,Dublin,6165,5293,2523,2770,-14.1,164,Census,7975.2,88
-,354,,,Saint Kevin's,Dublin City,Dublin,6512,5900,2404,3496,-9.4,154,Census,9467.0,88
+,354,,,St. Kevin's,Dublin City,Dublin,6512,5900,2404,3496,-9.4,154,Census,9467.0,88
 ,317,,,South Dock,Dublin City,Dublin,6914,5818,2460,3358,-15.9,259,Census,5550.8,88
 ,345,,,Terenure,Dublin City,Dublin,12253,12536,5786,6750,2.3,440,Census,7040.3,88
-,350,,,Ushers Quay,Dublin City,Dublin,18765,19316,8938,10378,2.9,546,Census,8741.9,88
+,350,,,Usher's,Dublin City,Dublin,18765,19316,8938,10378,2.9,546,Census,8741.9,88
 ,353,,,Wood Quay,Dublin City,Dublin,8908,8723,4100,4623,-2.1,116,Census,18581.9,88
 ,311,,,Blackrock No 1,Dun Laoghaire Borough,Dublin,4185,4244,1820,2424,1.4,453,Census,2315.0,89
 ,306,,,Blackrock No 2,Dun Laoghaire Borough,Dublin,5500,5578,2390,3188,1.4,451,Census,3056.2,89
@@ -207,8 +207,8 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,536,,,Clane,Naas No 1 Rural District,Kildare,850,883,458,425,3.9,4665,Census,46.8,91
 ,535,,,Donore,Naas No 1 Rural District,Kildare,371,329,170,159,-11.3,4982,Census,16.3,91
 ,534,,,Downings,Naas No 1 Rural District,Kildare,618,650,344,306,5.2,3976,Census,40.4,91
-,556,,,Droichead Nua Rural,Naas No 1 Rural District,Kildare,683,699,350,349,2.3,4757,Census,36.3,91
-,565,,,Droichead Nua Urban,Naas No 1 Rural District,Kildare,3568,4183,2140,2043,17.2,694,Census,1489.4,91
+,556,,,Droichead Nua (Newbridge) Rural,Naas No 1 Rural District,Kildare,683,699,350,349,2.3,4757,Census,36.3,91
+,565,,,Droichead Nua (Newbridge) Urban,Naas No 1 Rural District,Kildare,3568,4183,2140,2043,17.2,694,Census,1489.4,91
 ,579,,,Dunmurry,Naas No 1 Rural District,Kildare,256,245,133,112,-4.3,3975,Census,15.2,91
 ,562,,,Feighcullen,Naas No 1 Rural District,Kildare,283,270,153,117,-4.6,2722,Census,24.5,91
 ,208,,,Gilltown,Naas No 1 Rural District,Kildare,615,654,350,304,6.3,7975,Census,20.3,91
@@ -384,7 +384,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,188,,,Tankardstown,Athy No 2 Rural District,Laois,277,241,122,119,-13.0,3797,Census,15.7,94
 ,906,,,Timogue,Athy No 2 Rural District,Laois,304,264,147,117,-13.2,4796,Census,13.6,94
 ,911,,,Vicarstown,Athy No 2 Rural District,Laois,177,159,83,76,-10.2,3085,Census,12.7,94
-,873,,,Anderin,Mountmellick Rural District,Laois,193,187,108,79,-3.1,5914,Census,7.8,94
+,873,,,Arderin,Mountmellick Rural District,Laois,193,187,108,79,-3.1,5914,Census,7.8,94
 ,604,,,Ballybrittas,Mountmellick Rural District,Laois,442,466,261,205,5.4,3877,Census,29.7,94
 ,905,,,Ballycarroll,Mountmellick Rural District,Laois,253,257,136,121,1.6,2535,Census,25.1,94
 ,897,,,Ballyfin,Mountmellick Rural District,Laois,561,544,328,216,-3.0,8686,Census,15.5,94
@@ -415,8 +415,8 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,872,,,Nealstown,Mountmellick Rural District,Laois,88,85,50,35,-3.4,4749,Census,4.4,94
 ,898,,,Omoresforest,Mountmellick Rural District,Laois,437,423,236,187,-3.2,5029,Census,20.8,94
 ,603,,,Portarlington South,Mountmellick Rural District,Laois,2404,2376,1215,1161,-1.2,2856,Census,205.6,94
-,903,,,Portlaoighise Rural,Mountmellick Rural District,Laois,2879,2915,1466,1449,1.3,5379,Census,133.9,94
-,902,,,Portlaoighise Urban,Mountmellick Rural District,Laois,3133,3434,1758,1676,9.6,507,Census,1673.7,94
+,903,,,Portlaoighise (Maryborough) Rural,Mountmellick Rural District,Laois,2879,2915,1466,1449,1.3,5379,Census,133.9,94
+,902,,,Portlaoighise (Maryborough) Urban,Mountmellick Rural District,Laois,3133,3434,1758,1676,9.6,507,Census,1673.7,94
 ,614,,,Rearymore,Mountmellick Rural District,Laois,292,284,155,129,-2.7,4149,Census,16.9,94
 ,613,,,Rosenallis,Mountmellick Rural District,Laois,338,334,191,143,-1.2,4728,Census,17.5,94
 ,910,,,Sallyford,Mountmellick Rural District,Laois,358,360,193,167,0.6,4869,Census,18.3,94
@@ -540,8 +540,8 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,428,,,Mullary,Louth Rural District,Louth,517,539,272,267,4.3,5988,Census,22.2,97
 ,435,,,St Peter's,Louth Rural District,Louth,1284,1331,654,677,3.7,9340,Census,35.2,97
 ,434,,,Termonfeckin,Louth Rural District,Louth,1134,1232,594,638,8.6,7068,Census,43.1,97
-,450,,,An Uaimh Urban,Navan Urban District,Meath,3998,4367,2028,2339,9.2,458,Census,2356.1,97
-,482,,,Ceanannas Mór Urban,Kells Urban District,Meath,2193,2274,1104,1170,3.7,281,Census,1999.7,97
+,450,,,An Uaimh (Navan) Urban,Navan Urban District,Meath,3998,4367,2028,2339,9.2,458,Census,2356.1,97
+,482,,,Ceanannus Mór (Kells) Urban,Kells Urban District,Meath,2193,2274,1104,1170,3.7,281,Census,1999.7,97
 ,514,,,Trim Urban,Trim Urban District,Meath,1378,1467,719,748,6.5,166,Census,2183.8,97
 ,457,,,Drumcondra,Ardee No 2 Rural District,Meath,1015,1011,516,495,-0.4,11474,Census,21.8,97
 ,459,,,Grangegeeth,Ardee No 2 Rural District,Meath,445,463,260,203,4.0,6503,Census,17.6,97
@@ -565,7 +565,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,491,,,Burry,Kells Rural District,Meath,213,205,107,98,-3.8,3689,Census,13.7,97
 ,469,,,Carrickleck,Kells Rural District,Meath,451,469,265,204,4.0,4464,Census,26.0,97
 ,472,,,Castlekeeran,Kells Rural District,Meath,443,387,206,181,-12.6,3991,Census,24.0,97
-,484,,,Ceanannas Mór Rural,Kells Rural District,Meath,654,656,321,335,0.3,4995,Census,32.5,97
+,484,,,Ceanannus Mór (Kells) Rural,Kells Rural District,Meath,654,656,321,335,0.3,4995,Census,32.5,97
 ,477,,,Cruicetown,Kells Rural District,Meath,317,341,200,141,7.6,5129,Census,16.4,98
 ,490,,,Girley,Kells Rural District,Meath,357,340,185,155,-4.8,5061,Census,16.6,98
 ,476,,,Kilmainham,Kells Rural District,Meath,517,524,288,236,1.4,6193,Census,20.9,98
@@ -588,12 +588,12 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,443,,,Mellifont,Meath Rural District,Meath,455,454,248,206,-0.2,6087,Census,18.4,98
 ,437,,,St Mary's,Meath Rural District,Meath,1745,2003,1003,1000,14.8,9016,Census,54.9,98
 ,380,,,Stamullin,Meath Rural District,Meath,1275,1355,702,653,6.3,9302,Census,36.0,98
-,449,,,An Uaimh Rural,Navan Rural District,Meath,2634,3061,1498,1563,16.2,14583,Census,51.9,98
+,449,,,An Uaimh (Navan) Rural,Navan Rural District,Meath,2634,3061,1498,1563,16.2,14583,Census,51.9,98
 ,451,,,Ardbraccan,Navan Rural District,Meath,1207,1289,680,609,6.8,9554,Census,33.3,98
 ,448,,,Ardmulchan,Navan Rural District,Meath,573,668,349,319,16.6,5977,Census,27.6,98
 ,516,,,Bective,Navan Rural District,Meath,567,541,294,247,-4.6,5014,Census,26.7,98
 ,454,,,Castletown,Navan Rural District,Meath,689,731,391,340,6.1,8550,Census,21.1,98
-,452,,,Donaghpatrirk,Navan Rural District,Meath,1136,1074,545,529,-5.5,10507,Census,25.3,98
+,452,,,Donaghpatrick,Navan Rural District,Meath,1136,1074,545,529,-5.5,10507,Census,25.3,98
 ,444,,,Kentstown,Navan Rural District,Meath,659,683,342,341,3.6,7573,Census,22.3,98
 ,445,,,Painestown,Navan Rural District,Meath,786,832,427,405,5.9,8137,Census,25.3,98
 ,453,,,Rathkenny,Navan Rural District,Meath,543,564,315,249,3.9,5499,Census,25.3,98
@@ -827,7 +827,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,646,,,Woodland,Mullingar Rural District,Westmeath,256,241,134,107,-5.9,3308,Census,18.0,102
 ,115,,,Enniscorthy Urban,Enniscorthy Urban District,Wexford,5754,5762,2750,3012,0.1,287,Census,4961.0,102
 ,75,,,New Ross Urban,New Ross Urban District,Wexford,4178,4293,2032,2261,2.8,340,Census,3120.1,102
-,76,,,Rosbercon,New Ross Urban District,Wexford,316,275,131,144,-13.0,120,Census,566.3,102
+,76,,,Rosbercon Urban,New Ross Urban District,Wexford,316,275,131,144,-13.0,120,Census,566.3,102
 ,24,,,Wexford No 1 Urban,Wexford Urban District,Wexford,2327,2554,1145,1409,9.8,123,Census,5131.0,103
 ,25,,,Wexford No 2 Urban,Wexford Urban District,Wexford,5949,5964,2846,3118,0.3,261,Census,5646.5,103
 ,23,,,Wexford No 3 Urban,Wexford Urban District,Wexford,1697,1602,741,861,-5.6,121,Census,3271.6,103
@@ -840,7 +840,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,4,,,Ballyvaldon,Enniscorthy Rural District,Wexford,440,454,245,209,3.2,5636,Census,19.9,103
 ,19,,,Bolaboy,Enniscorthy Rural District,Wexford,467,458,237,221,-1.9,4831,Census,23.4,103
 ,108,,,Bree,Enniscorthy Rural District,Wexford,773,722,416,306,-6.6,7051,Census,25.3,103
-,99,,,Castleboro',Enniscorthy Rural District,Wexford,682,674,372,302,-1.2,6669,Census,25.0,103
+,99,,,Castleboro,Enniscorthy Rural District,Wexford,682,674,372,302,-1.2,6669,Census,25.0,103
 ,117,,,Castledockrell,Enniscorthy Rural District,Wexford,345,345,200,145,0.0,4499,Census,18.9,103
 ,2,,,Castle Ellis,Enniscorthy Rural District,Wexford,520,492,261,231,-5.4,6392,Census,19.0,103
 ,3,,,Castle Talbot,Enniscorthy Rural District,Wexford,506,465,254,211,-8.1,5030,Census,22.8,103
@@ -989,7 +989,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,291,,,Altidore,Rathdrum Rural District,Wicklow,243,261,140,121,7.4,4768,Census,13.5,105
 ,273,,,Arklow Rural,Rathdrum Rural District,Wicklow,1019,1034,550,484,1.5,15753,Census,16.2,105
 ,267,,,Aughrim,Rathdrum Rural District,Wicklow,788,800,415,385,1.5,6630,Census,29.8,105
-,268,,,Ovoca,Rathdrum Rural District,Wicklow,598,509,267,242,-14.9,3633,Census,34.6,105
+,268,,,Avoca,Rathdrum Rural District,Wicklow,598,509,267,242,-14.9,3633,Census,34.6,105
 ,240,,,Ballinaclash,Rathdrum Rural District,Wicklow,409,354,203,151,-13.4,4867,Census,18.0,105
 ,241,,,Ballinacor,Rathdrum Rural District,Wicklow,233,172,100,72,-26.2,12868,Census,3.3,105
 ,239,,,Ballinderry,Rathdrum Rural District,Wicklow,285,254,140,114,-10.9,5238,Census,12.0,105
@@ -1205,7 +1205,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,941,,Macroom Urban,Macroom Urban District,Cork,2169,2224,1078,1146,2.5,2718,Census,202.2,109
 ,,138,,Mallow North Urban,Mallow Urban District,Cork,2906,2992,1457,1535,3.0,956,Census,773.4,109
 ,,132,,Mallow South Urban,Mallow Urban District,Cork,2446,2540,1220,1320,3.8,650,Census,965.6,109
-,,80,,Middleton Urban,Middleton Urban District,Cork,2772,2837,1390,1447,2.3,380,Census,1844.8,109
+,,80,,Midleton Urban,Middleton Urban District,Cork,2772,2837,1390,1447,2.3,380,Census,1844.8,109
 ,,1023,,Skibbereen Urban,Skibbereen Urban District,Cork,2028,2028,953,1075,0.0,1006,Census,498.1,110
 ,,233,,Youghal Urban,Youghal Urban District,Cork,5043,5108,2455,2653,1.3,1203,Census,1049.2,110
 ,,21,,Ballinadee,Bandon Rural District,Cork,324,328,162,166,1.2,4266,Census,19.0,110
@@ -1457,7 +1457,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,56,,Ightermurragh,Middleton Rural District,Cork,816,866,417,449,6.1,7362,Census,29.1,114
 ,,48,,Inch,Middleton Rural District,Cork,451,430,239,191,-4.7,5496,Census,19.3,114
 ,,76,,Lisgoold,Middleton Rural District,Cork,404,425,227,198,5.2,7103,Census,14.8,114
-,,81,,Middleton Rural,Middleton Rural District,Cork,1486,1607,806,801,8.1,8833,Census,45.0,114
+,,81,,Midleton Rural,Middleton Rural District,Cork,1486,1607,806,801,8.1,8833,Census,45.0,114
 ,,57,,Mogeely,Middleton Rural District,Cork,264,275,149,126,4.2,4396,Census,15.5,114
 ,,47,,Rostellan,Middleton Rural District,Cork,604,614,306,308,1.7,4083,Census,37.2,114
 ,,72,,Templebodan,Middleton Rural District,Cork,413,400,205,195,-3.1,7375,Census,13.4,114
@@ -2113,7 +2113,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,229,,Grange,Youghal No 2 Rural District,Waterford,293,295,148,147,0.7,3210,Census,22.7,126
 ,,230,,Kinsalebeg,Youghal No 2 Rural District,Waterford,408,399,214,185,-2.2,4399,Census,22.4,126
 ,,62,,Templemichael,Youghal No 2 Rural District,Waterford,386,363,187,176,-6.0,8261,Census,10.9,126
-9,,,,Ballinasloe,Ballinasloe Urban District,Galway,5711,5828,2962,2866,2.0,4228,Census,340.6,126
+9,,,,Ballinasloe Urban,Ballinasloe Urban District,Galway,5711,5828,2962,2866,2.0,4228,Census,340.6,126
 634,,,,Galway East Urban,Galway Urban District,Galway,4828,6154,3149,3005,27.5,1249,Census,1217.5,126
 637,,,,Galway North Urban,Galway Urban District,Galway,3794,3787,1825,1962,-0.2,1504,Census,622.2,126
 636,,,,Galway South Urban,Galway Urban District,Galway,5959,7188,3404,3784,20.6,694,Census,2559.4,126
@@ -2122,7 +2122,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 95,,,,Ahascragh,Ballinasloe No 1 Rural District,Galway,676,663,335,328,-1.9,8268,Census,19.8,127
 90,,,,Aughrim,Ballinasloe No 1 Rural District,Galway,537,570,304,266,6.1,6124,Census,23.0,127
 91,,,,Ballinasloe Rural,Ballinasloe No 1 Rural District,Galway,412,407,221,186,-1.2,4711,Census,21.3,127
-108,,,,Ballmacward,Ballinasloe No 1 Rural District,Galway,342,279,162,117,-18.4,4321,Census,16.0,127
+108,,,,Ballymacward,Ballinasloe No 1 Rural District,Galway,342,279,162,117,-18.4,4321,Census,16.0,127
 1,,,,Clonfert,Ballinasloe No 1 Rural District,Galway,465,448,244,204,-3.7,7633,Census,14.5,127
 11,,,,Clontuskert,Ballinasloe No 1 Rural District,Galway,354,335,171,164,-5.4,4448,Census,18.6,127
 10,,,,Kellysgrove,Ballinasloe No 1 Rural District,Galway,324,306,165,141,-5.6,5754,Census,13.1,127
@@ -2146,7 +2146,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 561,,,,Derrycunlagh,Clifden Rural District,Galway,62,60,33,27,-3.2,8764,Census,1.7,127
 562,,,,Derrylea,Clifden Rural District,Galway,141,127,69,58,-9.9,10447,Census,3.0,127
 556,,,,Doonloughan,Clifden Rural District,Galway,203,154,93,61,-24.1,3529,Census,10.8,127
-558,,,,Errislanan,Clifden Rural District,Galway,284,260,134,126,-8.5,5097,Census,12.6,127
+558,,,,Errislannan,Clifden Rural District,Galway,284,260,134,126,-8.5,5097,Census,12.6,127
 566,,,,Illion,Clifden Rural District,Galway,170,161,95,66,-5.3,8975,Census,4.4,127
 555,,,,Inishbofin,Clifden Rural District,Galway,248,247,147,100,-0.4,3264,Census,18.7,127
 645,,,,Knockboy,Clifden Rural District,Galway,1019,959,498,461,-5.9,8939,Census,26.5,127
@@ -2350,7 +2350,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 240,,,,Carrick-on-Shannon,Carrick-On-Shannon No 1 Rural District,Leitrim,1791,1913,935,978,6.8,5555,Census,85.1,130
 305,,,,Drumreilly East,Carrick-On-Shannon No 1 Rural District,Leitrim,157,130,77,53,-17.2,4623,Census,6.9,131
 307,,,,Drumreilly West,Carrick-On-Shannon No 1 Rural District,Leitrim,231,200,105,95,-13.4,5995,Census,8.2,131
-257,,,,Drumshambo,Carrick-On-Shannon No 1 Rural District,Leitrim,1018,950,443,507,-6.7,3712,Census,63.2,131
+257,,,,Drumshanbo,Carrick-On-Shannon No 1 Rural District,Leitrim,1018,950,443,507,-6.7,3712,Census,63.2,131
 236,,,,Drumsna,Carrick-On-Shannon No 1 Rural District,Leitrim,654,587,316,271,-10.2,5337,Census,27.2,131
 238,,,,Gortnagullion,Carrick-On-Shannon No 1 Rural District,Leitrim,434,393,206,187,-9.4,4513,Census,21.5,131
 239,,,,Gowel,Carrick-On-Shannon No 1 Rural District,Leitrim,322,306,169,137,-5.0,3334,Census,22.7,131
@@ -2367,7 +2367,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 292,,,,Melvin,Kinlough Rural District,Leitrim,273,261,142,119,-4.4,3452,Census,18.7,131
 344,,,,Tullaghan,Kinlough Rural District,Leitrim,670,640,345,295,-4.5,6262,Census,25.3,131
 313,,,,Arigna,Manorhamilton Rural District,Leitrim,121,85,48,37,-29.8,4405,Census,4.8,131
-296,,,,Ballaghameeham,Manorhamilton Rural District,Leitrim,501,437,242,195,-12.8,6955,Census,15.5,131
+296,,,,Ballaghameehan,Manorhamilton Rural District,Leitrim,501,437,242,195,-12.8,6955,Census,15.5,131
 300,,,,Belhavel,Manorhamilton Rural District,Leitrim,448,384,217,167,-14.3,5353,Census,17.7,131
 303,,,,Cloonclare,Manorhamilton Rural District,Leitrim,346,299,165,134,-13.6,4912,Census,15.0,131
 299,,,,Cloonlogher,Manorhamilton Rural District,Leitrim,387,321,178,143,-17.1,8233,Census,9.6,131
@@ -2470,7 +2470,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 531,,,,Glencastle,Belmullet Rural District,Mayo,746,719,361,358,-3.6,9141,Census,19.4,133
 543,,,,Glenco,Belmullet Rural District,Mayo,211,178,99,79,-15.6,27168,Census,1.6,133
 532,,,,Goolamore,Belmullet Rural District,Mayo,344,311,155,156,-9.6,8778,Census,8.8,133
-538,,,,Knockaduff,Belmullet Rural District,Mayo,612,595,330,265,-2.8,8173,Census,18.0,133
+538,,,,Knockadaff,Belmullet Rural District,Mayo,612,595,330,265,-2.8,8173,Census,18.0,133
 535,,,,Knocknalower,Belmullet Rural District,Mayo,1347,1246,670,576,-7.5,11108,Census,27.7,133
 537,,,,Muingnabo,Belmullet Rural District,Mayo,532,474,252,222,-10.9,15640,Census,7.5,133
 533,,,,Muings,Belmullet Rural District,Mayo,433,437,225,212,0.9,7462,Census,14.5,133
@@ -2593,11 +2593,11 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 229,,,,Aughrim East,Boyle No 1 Rural District,Roscommon,343,293,153,140,-14.6,4960,Census,14.6,135
 228,,,,Aughrim West,Boyle No 1 Rural District,Roscommon,311,289,149,140,-7.1,4575,Census,15.6,135
 252,,,,Ballyfarnan,Boyle No 1 Rural District,Roscommon,308,291,159,132,-5.5,1870,Census,38.5,135
-249,,,,Ballyformoyle,Boyle No 1 Rural District,Roscommon,233,205,112,93,-12.0,3018,Census,16.8,135
+249,,,,Ballyfermoyle,Boyle No 1 Rural District,Roscommon,233,205,112,93,-12.0,3018,Census,16.8,135
 405,,,,Boyle Rural,Boyle No 1 Rural District,Roscommon,736,702,355,347,-4.6,6125,Census,28.3,135
 404,,,,Boyle Urban,Boyle No 1 Rural District,Roscommon,1739,1789,868,921,2.9,749,Census,590.2,135
 407,,,,Breedoge,Boyle No 1 Rural District,Roscommon,447,408,220,188,-8.7,4452,Census,22.6,135
-241,,,,Cloonteem,Boyle No 1 Rural District,Roscommon,360,312,168,144,-13.3,4194,Census,18.4,135
+241,,,,Cloonteen,Boyle No 1 Rural District,Roscommon,360,312,168,144,-13.3,4194,Census,18.4,135
 226,,,,Creeve,Boyle No 1 Rural District,Roscommon,203,184,101,83,-9.4,3510,Census,13.0,135
 244,,,,Croghan,Boyle No 1 Rural District,Roscommon,432,407,228,179,-5.8,5918,Census,17.0,135
 251,,,,Crossna,Boyle No 1 Rural District,Roscommon,349,302,164,138,-13.5,4434,Census,16.8,135
@@ -2800,7 +2800,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,,111,Ballyhaise,Cavan Rural District,Cavan,631,626,339,287,-0.8,4368,Census,35.4,138
 ,,,75,Ballymachugh,Cavan Rural District,Cavan,743,687,370,317,-7.5,7183,Census,23.6,138
 ,,,71,Bellananagh,Cavan Rural District,Cavan,872,854,447,407,-2.1,3711,Census,56.9,138
-,,,102,Belturbet,Cavan Rural District,Cavan,1093,1100,542,558,0.6,1133,Census,239.9,138
+,,,102,Belturbet Urban,Cavan Rural District,Cavan,1093,1100,542,558,0.6,1133,Census,239.9,138
 ,,,81,Bruce Hall,Cavan Rural District,Cavan,279,270,152,118,-3.2,2335,Census,28.6,138
 ,,,107,Butler's Bridge,Cavan Rural District,Cavan,317,302,170,132,-4.7,1933,Census,38.6,138
 ,,,45,Canningstown,Cavan Rural District,Cavan,629,602,337,265,-4.3,5949,Census,25.0,138
@@ -2853,7 +2853,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,,84,Loughdawan,Mullaghoran Rural District,Cavan,491,481,269,212,-2.0,3350,Census,35.5,139
 ,,,82,Scrabby,Mullaghoran Rural District,Cavan,595,579,313,266,-2.7,4162,Census,34.4,139
 ,,,178,Buncrana Urban,Buncrana Urban District,Donegal,2960,2916,1366,1550,-1.5,998,Census,722.0,139
-,,,287,Bundoran,Bundoran Urban District,Donegal,1326,1421,663,758,7.2,866,Census,405.5,139
+,,,287,Bundoran Urban,Bundoran Urban District,Donegal,1326,1421,663,758,7.2,866,Census,405.5,139
 ,,,235,Letterkenny Urban,Letterkenny Urban District,Donegal,4329,4527,2210,2317,4.6,1281,Census,873.3,139
 ,,,288,Ballintra,Ballyshannon Rural District,Donegal,623,588,303,285,-5.6,7190,Census,20.2,140
 ,,,289,Ballyshannon Rural,Ballyshannon Rural District,Donegal,838,709,383,326,-15.4,9369,Census,18.7,140
@@ -2910,7 +2910,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,,285,Kilgoly,Glenties Rural District,Donegal,676,605,338,267,-10.5,13223,Census,11.3,141
 ,,,278,Killybegs,Glenties Rural District,Donegal,1597,1559,810,749,-2.4,7423,Census,51.9,141
 ,,,281,Largymore,Glenties Rural District,Donegal,541,520,275,245,-3.9,5554,Census,23.1,141
-,,,266,Lottermacaward,Glenties Rural District,Donegal,894,812,452,360,-9.2,9692,Census,20.7,141
+,,,266,Lettermacaward,Glenties Rural District,Donegal,894,812,452,360,-9.2,9692,Census,20.7,141
 ,,,267,Maas,Glenties Rural District,Donegal,306,297,166,131,-2.9,7075,Census,10.4,141
 ,,,265,Maghery,Glenties Rural District,Donegal,881,725,392,333,-17.7,10720,Census,16.7,141
 ,,,286,Malinbeg,Glenties Rural District,Donegal,445,421,199,222,-5.4,8348,Census,12.5,141
@@ -2962,7 +2962,7 @@ fid_connacht,fid_leinster,fid_munster,fid_ulster,Geography,District,County,Popul
 ,,,228,Seacor,Letterkenny Rural District,Donegal,95,88,53,35,-7.4,5972,Census,3.6,141
 ,,,226,Templedouglas,Letterkenny Rural District,Donegal,602,576,310,266,-4.3,9166,Census,15.5,141
 ,,,240,Ballyarr,Millford Rural District,Donegal,297,287,157,130,-3.4,3976,Census,17.8,142
-,,,251,Carriekart,Millford Rural District,Donegal,825,780,398,382,-5.5,6044,Census,31.9,142
+,,,251,Carrickart,Millford Rural District,Donegal,825,780,398,382,-5.5,6044,Census,31.9,142
 ,,,174,Carrowkeel,Millford Rural District,Donegal,638,634,337,297,-0.6,6981,Census,22.4,142
 ,,,252,Cranford,Millford Rural District,Donegal,783,700,363,337,-10.6,6836,Census,25.3,142
 ,,,171,Fanad North,Millford Rural District,Donegal,795,750,393,357,-5.7,7791,Census,23.8,142

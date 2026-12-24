@@ -6,7 +6,8 @@ no digital edition by DED. Every district's DEDs add to its printed total and ev
 (persons, males and females); history-ded-statistics.test.mjs holds the totals. fid_<province> is the DED's
 row in that province's map file, which is civ_fid in its tiles; a figure the book gives for several DEDs together is
 on a row for each. A row with no fid is an area added to a town that no map draws. Area_from is Map where the book
-prints no area (Dublin City in 1971, Limerick City in 1956). Page is the printed page.
+prints no area (Dublin City in 1971, Limerick City in 1956). Page is the printed page. Geography is the name as that census
+prints it, without its footnote marks and "(pt.)"; a figure for several divisions together carries our own label.
 """
 import json
 
