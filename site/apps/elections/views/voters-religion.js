@@ -10,8 +10,11 @@ import { VOTERS_RELIGION_TEXT as T, boroughRows, boroughUrl, denominationRows, s
 
 /** @typedef {import('../lib/voters-religion.js').VotersReligion} VotersReligion @typedef {import('../lib/voters-religion.js').BoroughRow} BoroughRow */
 
-/** A row's share in words: "35.4%", "about 53%". @param {BoroughRow} r */
-const shareWords = (r) => (r.approx ? fill(T.about, { share: fmtPct(r.protestant, shareDigits(r)) }) : fmtPct(r.protestant, shareDigits(r)));
+/** A row's share in words: "35.4%", "about 53%", and the other figure of his text where it differs: "52.6% (52.8% in his text)". @param {BoroughRow} r */
+const shareWords = (r) => {
+  const share = r.approx ? fill(T.about, { share: fmtPct(r.protestant, shareDigits(r)) }) : fmtPct(r.protestant, shareDigits(r));
+  return r.inText === undefined ? share : fill(T.inText, { share, text: fmtPct(r.inText, shareDigits(r)) });
+};
 
 /** The page's sections. @param {VotersReligion} data */
 export function votersReligionHtml(data) {
@@ -25,7 +28,8 @@ export function votersReligionHtml(data) {
   const s = data.source;
   return `<section><h2 id="el-vr-chart">${esc(T.chart)}</h2>
       <figure class="cg-chart">${chart}</figure>
-      <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="el-vr-chart"><table class="cg-table cg-table--compact" aria-labelledby="el-vr-chart" data-voters-religion>
+      <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="el-vr-chart"><table class="cg-table cg-table--compact" data-voters-religion>
+        <caption>${esc(T.known)}</caption>
         <thead><tr><th scope="col">${esc(T.borough)}</th><th scope="col" class="num">${esc(T.year)}</th><th scope="col" class="num">${esc(T.voters)}</th><th scope="col" class="num">${esc(T.people)}</th><th scope="col" class="num">${esc(T.page)}</th></tr></thead>
         <tbody>${rows.map((r) => `<tr><th scope="row"><a href="${esc(boroughUrl(r.area))}">${esc(r.borough)}</a></th><td class="num">${r.year}</td><td class="num">${esc(shareWords(r))}</td><td class="num">${esc(fmtPct(r.population))}</td><td class="num">${esc(r.page)}</td></tr>`).join('')}</tbody>
       </table></div>
@@ -36,7 +40,8 @@ export function votersReligionHtml(data) {
         <tbody>${denominationRows(data).map((r) => `<tr><th scope="row"><a href="${esc(boroughUrl(r.area))}">${esc(r.borough)}</a></th><td class="num">${r.year}</td><td>${esc(T[r.denomination])}</td><td class="num">${esc(fmtPct(r.share))}</td><td class="num">${esc(r.page)}</td></tr>`).join('')}</tbody>
       </table></div></section>
     <h2>${esc(T.aboutFigures)}</h2>
-    <ul class="el-notes">${[T.noteSome, T.noteSources, T.noteElectors, T.notePeople, T.noteSligo, T.noteRegister].map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    <dl class="cg-facts"><div><dt>${esc(T.hoppenSources)}</dt><dd>${esc(T.sourcesList)}</dd></div></dl>
+    <ul class="el-notes">${[T.noteElectors, T.notePeople, T.noteRegister].map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
     <p class="el-muted">${esc(fill(T.source, s))}</p>`;
 }
 
@@ -44,6 +49,6 @@ export function votersReligionHtml(data) {
 export async function render(root, _route, ctx) {
   const data = await boroughReligion();
   if (ctx.stale()) return T.title;
-  root.innerHTML = `<header class="el-head"><h1>${esc(T.title)}</h1><p class="el-lead">${esc(T.lead)}</p></header>${votersReligionHtml(data)}`;
+  root.innerHTML = `<header class="el-head"><h1>${esc(T.title)}</h1></header>${votersReligionHtml(data)}`;
   return T.title;
 }

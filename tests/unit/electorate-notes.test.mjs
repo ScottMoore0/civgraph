@@ -13,13 +13,18 @@ test('a contest of 1833-49 with an electorate carries the note, with its source'
   const line = note({});
   assert.equal(line?.label, 'Electorate');
   assert.equal(line?.note, 'ireland-1833-49');
-  assert.match(String(line?.text), /eight years/);
+  // Owner, 24 Dec 2026 (the structured-labels table, 56-58): his sentence, and only that the figure is of electors on the list.
+  assert.equal(line?.text.startsWith('Certificates lasted eight years, so people who had died or moved stayed on the list. '), true);
+  assert.deepEqual(line?.figures, [`On the list: ${number(Number(line?.text.match(/On the list: ([\d,]+)/)?.[1].replace(/,/g, '')))}`]);
   assert.match(String(line?.text), /Hoppen.*pp\. 5–7\)$/);
-  assert.doesNotMatch(String(line?.text), /\{\w+\}|Hoppen gives/);
+  assert.doesNotMatch(String(line?.text), /\{\w+\}|Real electors/);
 });
 
-test('a constituency he gives both numbers for has them too', () => {
-  assert.match(String(note({ constituency: 'Belfast' })?.text), /For 1840, Hoppen gives 6,000 electors on the list here and about 1,900 real ones\./);
+test('a contest in a year he gives both numbers for has them too, and only that contest', () => {
+  assert.deepEqual(note({ constituency: 'Dundalk', date: '1841-06-29' })?.figures, ['On the list: 559', 'Real electors: about 300']);
+  assert.match(String(note({ constituency: 'Clonmel', date: '1837-07-24' })?.text), /On the list: 795\. Real electors: about 526\. \(/);
+  // Belfast's figures are for 1840; its contest of 1841 says only that its electorate is of electors on the list.
+  assert.deepEqual(note({ constituency: 'Belfast', electorate: 6512 })?.figures, ['On the list: 6,512']);
   assert.equal(doc.notes[0].places.length, 11);
   for (const p of doc.notes[0].places) assert.ok(p.real < p.nominal, p.constituency);
 });

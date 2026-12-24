@@ -1385,25 +1385,47 @@
    ]
   },
   {
-   "id": "w64-voters-religion-lead",
+   "id": "w64-voters-religion-known",
+   "status": "approved",
+   "at": [
+    "i18n:elections.voters_religion.known"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Irish boroughs with a known figure",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-voters-religion-hoppen-sources",
+   "status": "approved",
+   "at": [
+    "i18n:elections.voters_religion.hoppen_sources"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Hoppen’s sources",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-voters-religion-sources-list",
    "status": "draft",
    "at": [
-    "i18n:elections.voters_religion.lead"
+    "i18n:elections.voters_religion.sources_list"
    ]
   },
   {
-   "id": "w64-voters-religion-note-some",
-   "status": "draft",
+   "id": "w64-voters-religion-in-text",
+   "status": "approved",
    "at": [
-    "i18n:elections.voters_religion.note_some"
-   ]
-  },
-  {
-   "id": "w64-voters-religion-note-sources",
-   "status": "draft",
-   "at": [
-    "i18n:elections.voters_religion.note_sources"
-   ]
+    "i18n:elections.voters_religion.in_text"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "{share} ({text} in his text)",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "w64-voters-religion-note-electors",
@@ -1425,13 +1447,6 @@
    ]
   },
   {
-   "id": "w64-voters-religion-note-sligo",
-   "status": "draft",
-   "at": [
-    "i18n:elections.voters_religion.note_sligo"
-   ]
-  },
-  {
    "id": "w64-voters-religion-note-register",
    "status": "draft",
    "at": [
@@ -1440,17 +1455,51 @@
   },
   {
    "id": "w64-electorates-1833-49",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "electorate-note:ireland-1833-49:text"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Certificates lasted eight years, so people who had died or moved stayed on the list.",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
-   "id": "w64-electorates-1833-49-place",
-   "status": "draft",
+   "id": "w64-electorates-1833-49-list",
+   "status": "approved",
    "at": [
-    "electorate-note:ireland-1833-49:placeText"
-   ]
+    "electorate-note:ireland-1833-49:listLabel"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "On the list",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-electorates-1833-49-real",
+   "status": "approved",
+   "at": [
+    "electorate-note:ireland-1833-49:realLabel"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Real electors",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "w64-electorates-1833-49-real-text",
+   "status": "approved",
+   "at": [
+    "electorate-note:ireland-1833-49:realText"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "about {real}",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "papers-articles-heading",

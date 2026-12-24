@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "about": "The religion of the electors of Irish parliamentary boroughs, 1832-84, as K. T. Hoppen prints it (owner approval of 23 Dec 2026, item 4; stream w64-elections). Percentages only: nobody is named. approx marks a figure he prints with 'c.' (about). population is the Protestant share of the borough's people at the nearest census, which he gives from 1861 only. area is the constituency's slug on the site. Read by site/apps/elections/lib/voters-religion.js; test elections-app-voters-religion.test.mjs.",
+  "about": "The religion of the electors of Irish parliamentary boroughs, 1832-84, as K. T. Hoppen prints it (owner approval of 23 Dec 2026, item 4; stream w64-elections). Percentages only: nobody is named. approx marks a figure he prints with 'c.' (about). population is the Protestant share of the borough's people at the nearest census, which he gives from 1861 only. area is the constituency's slug on the site. inText is the figure his text gives where it differs from his table's (Sligo, 1859: p. 290), shown beside it. Read by site/apps/elections/lib/voters-religion.js; test elections-app-voters-religion.test.mjs.",
   "source": {
     "author": "K. Theodore Hoppen",
     "title": "Elections, Politics, and Society in Ireland 1832–1885",
@@ -115,7 +115,9 @@
       "year": 1859,
       "protestant": 52.6,
       "population": 21.7,
-      "page": "37"
+      "page": "37",
+      "inText": 52.8,
+      "inTextPage": "290"
     },
     {
       "borough": "Bandon",

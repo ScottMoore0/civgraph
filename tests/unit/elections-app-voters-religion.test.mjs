@@ -38,5 +38,10 @@ test('the page shows every row, every note and the source', () => {
   assert.match(html, /35\.4%/);
   assert.match(html, /K\. Theodore Hoppen, Elections, Politics, and Society in Ireland 1832–1885 \(Oxford: Clarendon Press, 1984\)/);
   assert.doesNotMatch(html, /\{\w+\}|undefined|NaN/);
-  assert.ok(html.includes(VOTERS_RELIGION_TEXT.noteSome));
+  // Owner, 24 Dec 2026 (the structured-labels table, 50-52, 55): the table's heading, his sources as a field, Sligo's second figure in its cell.
+  assert.ok(html.includes(`<caption>${VOTERS_RELIGION_TEXT.known}</caption>`));
+  assert.match(html, /<dt>Hoppen’s sources<\/dt><dd>voters’ lists, newspapers, letters and party reports<\/dd>/);
+  assert.match(html, /<td class="num">52\.6% \(52\.8% in his text\)<\/td>/);
+  assert.ok(html.includes(VOTERS_RELIGION_TEXT.noteElectors));
+  assert.doesNotMatch(html, /These are the only boroughs|For Sligo in 1859/);
 });
