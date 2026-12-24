@@ -4772,3 +4772,9 @@ body.test2-party-strip-open {
 .official-check__mark { display: inline-block; margin-inline-start: 6px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.75em; font-weight: 600; white-space: nowrap; }
 .official-check__sources { font-size: 0.875em; margin: 4px 0; }
 .official-check__from { font-weight: 600; }
+
+/* A map reference's facts as fields (packages/core/src/reference-fields.mjs). */
+.catalogue-detail__ref-fields { margin: 2px 0 6px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 10px; font-size: 0.92em; }
+.catalogue-detail__ref-fields > div { display: contents; }
+.catalogue-detail__ref-fields dt { font-weight: 600; }
+.catalogue-detail__ref-fields dd { margin: 0; }

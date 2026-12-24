@@ -18,6 +18,7 @@ import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
 import { aboutFor, alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
+import { referenceFieldsHtml } from '../../../core/src/reference-fields.mjs';
 import { setHidden } from '../state-helpers.mjs';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
@@ -583,7 +584,7 @@ function referencesHtml(refs, { numbered = true } = {}) {
     const link = ref.url ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener">${label}</a>` : label;
     const note = ref.note ? ` <span class="catalogue-detail__ref-note">${esc(ref.note)}</span>` : '';
     const accessed = ref.accessed ? ` <span class="catalogue-detail__ref-accessed">Accessed ${esc(ref.accessed)}</span>` : '';
-    return `<div class="catalogue-detail__ref">${numbered ? `<span class="catalogue-detail__ref-num">[${i + 1}]</span> ` : ''}${link}${note}${accessed}</div>`;
+    return `<div class="catalogue-detail__ref">${numbered ? `<span class="catalogue-detail__ref-num">[${i + 1}]</span> ` : ''}${link}${note}${referenceFieldsHtml(ref.fields, esc)}${accessed}</div>`;
   }).join('');
 }
 

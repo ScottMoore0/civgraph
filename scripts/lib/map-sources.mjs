@@ -22,7 +22,7 @@
 /** @typedef {{ text: string, url?: string }} Segment */
 /** @typedef {{ n: string, text: string | Segment[], map?: string }} SourceItem */
 /** @typedef {{ label?: string, map?: string, items: SourceItem[] }} SourceGroup */
-/** @typedef {{ label?: string, url?: string, note?: string, accessed?: string }} Reference */
+/** @typedef {{ label?: string, url?: string, note?: string, fields?: import('@civgraph/core/reference-fields.mjs').ReferenceFields, accessed?: string }} Reference */
 /** @typedef {'repeat' | 'download' | 'keep'} VerdictKind */
 /** What becomes of one reference, and why. `of`: the number of the source of theirs it repeats. @typedef {{ map: string, url?: string, label?: string, verdict: VerdictKind, of?: string, reason: string }} Verdict */
 /** @typedef {{ id: string, label: string, of?: string }} Member */

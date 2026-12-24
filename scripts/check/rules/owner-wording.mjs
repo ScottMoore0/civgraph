@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
+import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
 import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
@@ -68,7 +69,8 @@ function textAt(place) {
     // map-reference:<map id>:<the start of the reference's label>.
     const [id, ...label] = rest;
     const reference = maps.get(String(id))?.references?.find((r) => r.label.startsWith(label.join(':')));
-    return reference?.note || null;
+    // A reference's facts as fields (packages/core/src/reference-fields.mjs) are its text: "Label: value" each.
+    return reference?.note || referenceFieldsText(/** @type {{ fields?: import('@civgraph/core/reference-fields.mjs').ReferenceFields }} */ (reference || {}).fields) || null;
   }
   if (kind === 'source-text') {
     // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.

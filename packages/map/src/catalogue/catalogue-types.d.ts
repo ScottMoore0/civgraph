@@ -58,6 +58,8 @@ export interface CatalogueReference {
   label?: string;
   url?: string;
   note?: string;
+  /** the reference's facts as fields, in place of a note (packages/core/src/reference-fields.mjs) */
+  fields?: import('../../../core/src/reference-fields.mjs').ReferenceFields;
   accessed?: string;
 }
 
