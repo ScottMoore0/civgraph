@@ -79,14 +79,18 @@ GENERIC = {'city', 'south', 'west', 'east', 'north', 'central', 'inner', 'no', '
 # pair is rejected. Any other reason leaves it for the owner to decide (held).
 REJECT = ('both ids in one election', 'ElectionsIreland names relatives', 'Snr, Jnr or a numeral',
           'the ie person already holds', 'the ie person would join two', 'several ie ids for this',
-          'rejected on the papers')
+          'rejected on the papers', 'split under the rule for joining people')
 
 # Pairs the papers show to be other men: never written, even with --fresh. ElectionsIreland 1338
 # joins three Daniel Kennedys; IrelandElection.com 2117 is the Nenagh councillor of Foilduff,
 # Rearcross (Clann na Poblachta, 1950-79), not the Labour man of Ballagh whose rows keep ei:1338
 # (Irish Independent, 9 and 20 Jan 1932; King's County Chronicle, 20 Jul 1955; research-K1, 13 Nov 2026).
+# Also a pair an owner-approved split separates: the rule for joining people (w64-person-rules, owner
+# 23 Dec 2026: "Split them, except where a source shows one person") split joins resting on one id
+# alone, and the crosswalk may not join them back.
 REJECTED_PAIRS = {
     ('ie:2117', 'ei:1338'): 'rejected on the papers: three Daniel Kennedys share ei:1338 (research-K1, MG-100, 13 Nov 2026)',
+    ('ie:20261', 'ei:4744'): "split under the rule for joining people (owner, 23 Dec 2026): Michelle O'Neill of Waterford No 3, 1991-99, and of Wexford, 2024, share only ElectionsIreland's id 4744, with 25 years between",
 }
 
 
