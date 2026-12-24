@@ -91,7 +91,7 @@ export function counted(id, n, fmt, total) {
 
 /**
  * A data note: an id (the data-limit attribute, for tests and styling hooks) and its sentences.
- * @typedef {{ id: 'winners' | 'union' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers' | 'coverage-votes' | 'areas' | 'stages' | 'completeness' | 'first-prefs-only', sentences: string[] }} Limit
+ * @typedef {{ id: 'winners' | 'union' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers' | 'coverage-votes' | 'areas' | 'stages' | 'completeness' | 'first-prefs-only' | 'electorate', sentences: string[] }} Limit
  */
 
 /** Whether a voting system's count transfers votes (registry `transfers`). @param {unknown} system */
@@ -293,7 +293,7 @@ export function electionCoverageLimits(detail, results, fmt) {
 export function electorateNoteLimits(notes) {
   return (Array.isArray(notes) ? notes : [])
     .filter((n) => n && typeof n === 'object' && typeof n.note === 'string' && n.note && typeof n.text === 'string' && n.text.trim())
-    .map((n) => ({ id: 'electorate', sentences: [String(n.text).trim()] }));
+    .map((n) => /** @type {Limit} */ ({ id: 'electorate', sentences: [String(n.text).trim()] }));
 }
 
 /**
