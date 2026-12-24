@@ -79,4 +79,7 @@ test('two townlands of one name in a division: print says which, and a count of 
   const map = { 1: ['BALLISNAHYNY', ['MO1']], 2: ['BALLISNAHYNY', ['MO1']] };
   assert.deepEqual(join(t, { a: ['Ballisnahyny', ['MO1'], 43] }, map, { 1: 33, 2: 43 }), { a: '2' });
   assert.deepEqual(join(t, { a: ['Ballisnahyny', ['MO1'], 76] }, map, { 1: 33, 2: 43 }), {});
+  // Cappagh, Kerry, 1911: 95 people are the 91 and the 4 of two townlands, however near 91 they are.
+  assert.deepEqual(join(t, { a: ['Ballisnahyny', ['MO1'], 95] }, map, { 1: 91, 2: 4 }), {});
+  assert.deepEqual(join(t, { a: ['Ballisnahyny', ['MO1'], 91], b: ['Ballisnahyny', ['MO1'], 4] }, map, { 1: 91, 2: 4 }), { a: '1', b: '2' });
 });

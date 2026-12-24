@@ -129,6 +129,7 @@ def join(places, townlands, printed, towns=()):
     def is_exact(key, tid):
         return said[key][0].whole == names[tid][0].whole
 
+    both = set()
     offers = defaultdict(dict)  # place -> {townland: (distance, edge, print disagrees)}
     for key, (_, codes, people) in places.items():
         for tid in {t for c in codes for t in lies.get(c, ())}:
@@ -140,6 +141,19 @@ def join(places, townlands, printed, towns=()):
             if n is None or n and (edge or against):
                 continue
             offers[key][tid] = (n, edge, against or tid not in printed)
+    # One place with just the people of two townlands of its name, and neither has a place of its own: the archive files
+    # them together, and the count is neither's.
+    named = defaultdict(list)
+    for key, offer in offers.items():
+        for tid, (n, _, _) in offer.items():
+            if not n and tid in printed:
+                named[tid].append(key)
+    for key in list(offers):
+        people = places[key][2]
+        two = [tid for tid, keys in named.items() if keys == [key] and printed[tid]]
+        if len(two) > 1 and people not in {printed[t] for t in two} and any(people == printed[a] + printed[b] for a in two for b in two if a < b):
+            del offers[key]
+            both.add(key)
     claims = defaultdict(dict)
     for key, offer in offers.items():
         best = min(offer.values())
@@ -160,7 +174,7 @@ def join(places, townlands, printed, towns=()):
     # Parts: the name with a telling word that no townland near it has.
     whole = {(said[key][0].core, said[key][0].told) for key in out}
     for key, (_, codes, _) in places.items():
-        if key in out or key in offers or town(key):
+        if key in out or key in offers or key in both or town(key):
             continue
         near = [tid for tid in {t for c in codes for t in lies.get(c, ())} if set(codes) & set(townlands[tid][1])]
         if any(b.core == said[key][0].core and b.told == said[key][0].told for tid in near for b in names[tid]) or (said[key][0].core, said[key][0].told) in whole:
@@ -197,7 +211,7 @@ def join(places, townlands, printed, towns=()):
     taken = set(out.values())
     far = defaultdict(list)
     for key, (_, codes, people) in places.items():
-        if key in out or town(key) or not people:
+        if key in out or key in both or town(key) or not people:
             continue
         a = said[key][0]
         for tid in {t for c in codes for t in lies.get(c, ())} - taken:
@@ -215,7 +229,7 @@ def join(places, townlands, printed, towns=()):
         held[tid] += places[key][2]
     rest = defaultdict(list)
     for key, (_, codes, people) in places.items():
-        if key in out or named_town(key) or not people:
+        if key in out or key in both or named_town(key) or not people:
             continue
         for tid in {t for c in codes for t in lies.get(c, ())} & set(held):
             if printed.get(tid) == held[tid] + people and alike(said[key][0], names[tid][0], people):
@@ -231,7 +245,7 @@ def join(places, townlands, printed, towns=()):
     for key, (_, _, people) in places.items():
         left[said[key][0].whole, people].append(key)
     out.update({keys[0]: called[what][0] for what, keys in left.items()
-                if len(keys) == 1 and keys[0] not in out and len(called.get(what, ())) == 1 and called[what][0] not in taken and not town(keys[0])})
+                if len(keys) == 1 and keys[0] not in out and keys[0] not in both and len(called.get(what, ())) == 1 and called[what][0] not in taken and not town(keys[0])})
     return out
 
 
