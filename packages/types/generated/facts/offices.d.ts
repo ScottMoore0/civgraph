@@ -13,7 +13,7 @@ export interface OfficesDocument {
   institutions: Array<{
     id: Slug;
     name: string;
-    kind: "government" | "legislature" | "council" | "party" | "civil-service" | "public-body" | "head-of-state";
+    kind: "government" | "legislature" | "council" | "party" | "civil-service" | "public-body" | "head-of-state" | "church";
     /** The institution's own jurisdiction, and the one its offices take unless they name another; for an institution with jurisdictions, one of theirs. */
     jurisdiction: Jurisdiction;
     /** Where an institution (a party organised on both sides of the border) acts in more than one jurisdiction: the periods, each dated and cited. An office's tenures must fall within a period of the office's jurisdiction (checkOffices). A northern-ireland period starts no earlier than partition, 3 May 1921. Without it, the institution's offices share its one jurisdiction. */
@@ -32,7 +32,7 @@ export interface OfficesDocument {
     name: string;
     institution: Slug;
     jurisdiction: Jurisdiction;
-    kind: "head-of-government" | "deputy-head-of-government" | "head-of-state" | "minister" | "minister-of-state" | "junior-minister" | "secretary-of-state" | "chief-whip" | "leader-of-house" | "speaker" | "deputy-speaker" | "presiding-officer" | "law-officer" | "chair" | "civil-service-head" | "commissioner" | "mayor" | "deputy-mayor" | "council-chair" | "high-sheriff" | "councillor" | "party-leader" | "party-deputy-leader" | "party-president" | "party-vice-president" | "party-chair" | "party-vice-chair" | "party-general-secretary" | "party-chief-whip" | "party-secretary" | "party-group-leader" | "nominated-member" | "member" | "chief-secretary" | "opposition-spokesperson" | "viceroy" | "judge" | "official";
+    kind: "head-of-government" | "deputy-head-of-government" | "head-of-state" | "minister" | "minister-of-state" | "junior-minister" | "secretary-of-state" | "chief-whip" | "leader-of-house" | "speaker" | "deputy-speaker" | "presiding-officer" | "law-officer" | "chair" | "civil-service-head" | "commissioner" | "mayor" | "deputy-mayor" | "council-chair" | "council-vice-chair" | "council-committee" | "council-chief-executive" | "high-sheriff" | "councillor" | "party-leader" | "party-deputy-leader" | "party-president" | "party-vice-president" | "party-chair" | "party-vice-chair" | "party-general-secretary" | "party-chief-whip" | "party-secretary" | "party-group-leader" | "nominated-member" | "member" | "chief-secretary" | "opposition-spokesperson" | "viceroy" | "judge" | "official" | "department-head" | "chief-executive" | "church-leader" | "party-officer";
     partyId?: Slug;
     start: DateOrNull;
     startPrecision: PrecisionOrNull;

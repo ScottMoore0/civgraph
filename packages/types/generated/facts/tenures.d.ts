@@ -22,6 +22,8 @@ export interface TenuresDocument {
     startBy?: Date;
     /** Where the end is not known: the last date a source shows the person still in post (end is then null). It is not an end: the tenure may have run on. Its precision is the precision it carries. */
     stillInPostOn?: Date;
+    /** For an office that is a committee (kind council-committee): the post the person held on it. The pages show it with the committee's name. */
+    role?: "chair" | "vice-chair" | "deputy-chair" | "co-chair";
     began: "elected" | "appointed" | "co-opted" | "acting" | "by-succession" | null;
     ended: "resigned" | "dismissed" | "died" | "term-ended" | "defeated" | "office-abolished" | null;
     predecessor?: PersonId;

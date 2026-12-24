@@ -129,8 +129,11 @@ test('offices: links to the councils and parties registries', () => {
     if (!councilForInstitution(councils, inst.id)) unlinked.push(inst.id);
   }
   // Belfast's institution stands for a succession of three councils (councilsForInstitution);
-  // Dublin's and Cork's stand for councils outside the registry's dated councils.
-  assert.deepEqual(unlinked.sort(), ['council-belfast', 'council-cork', 'council-dublin']);
+  // the Republic's stand for councils of before 2014, outside the registry's dated councils (Dublin and Cork at first,
+  // the others with the Irish Almanacs' heads of councils, w64-yearbooks).
+  assert.ok(['council-cork', 'council-dublin', 'council-carlow'].every((id) => unlinked.includes(id)));
+  const south = new Set(registry.offices.institutions.filter((i) => i.jurisdiction === 'ireland').map((i) => i.id));
+  assert.deepEqual(unlinked.filter((id) => !south.has(id)), ['council-belfast']);
   assert.deepEqual(councilsForInstitution(councils, 'council-belfast').map((c) => c.id),
     ['belfast-county-borough-council', 'ni-1973-belfast', 'ni-2014-belfast']);
   assert.deepEqual(councilsForInstitution(councils, 'council-dublin'), []);

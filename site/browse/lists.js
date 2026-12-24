@@ -8,7 +8,7 @@ import { loadJson } from './data.js';
 import { filterPanelHtml } from './filter-panel.js';
 import { renderThumbnail } from './maps.js';
 import { renderRegisterInterestList } from './register-interests.js';
-import { ballotLabelsShown } from './router.js';
+import { ballotLabelsShown, councilCommitteesShown } from './router.js';
 import { headingTrail, sourceSectionControls } from './sections-view.js';
 import {
   cleanStatus, escapeAttr, filterItems, formatDate, formatNumber, metaForItem, normalizeArray,
@@ -139,6 +139,23 @@ export async function loadPersonFacets() {
   return state.personFacets;
 }
 
+/**
+ * The note and button of the offices list's council committees.
+ * @param {number} count  the committees the list's search leaves
+ * @param {boolean} shown
+ */
+export function councilCommitteesNote(count, shown) {
+  const n = formatNumber(count);
+  const text = shown
+    ? (count === 1 ? `Including ${n} council committee, listed last.` : `Including ${n} council committees, listed last.`)
+    : (count === 1 ? `${n} council committee is not listed.` : `${n} council committees are not listed.`);
+  return `
+    <p class="browse-description browse-labels-note">
+      ${text}
+      <button type="button" class="browse-btn browse-btn--small" data-council-committees aria-pressed="${shown}">${shown ? 'Hide council committees' : 'Show council committees'}</button>
+    </p>`;
+}
+
 /** @param {string} type @param {BrowseItem[]} items */
 export function renderList(type, items) {
   if (type === 'register-interests') {
@@ -165,6 +182,14 @@ export function renderList(type, items) {
           <button type="button" class="browse-btn browse-btn--small" data-ballot-labels aria-pressed="${shown}">${shown ? 'Hide' : 'Show'} ballot-paper labels</button>
         </p>`;
     }
+  }
+  // Offices: the councils' committees wait behind a button in the same way, so that the 130 of them
+  // do not bury the other offices; a search finds them under the same button.
+  if (type === 'offices') {
+    const committees = filtered.filter((item) => item['councilCommittee']);
+    const shown = councilCommitteesShown();
+    filtered = [...filtered.filter((item) => !item['councilCommittee']), ...(shown ? committees : [])];
+    if (committees.length) labelsNote = councilCommitteesNote(committees.length, shown);
   }
   els.results.innerHTML = `
     ${renderListFilterControls(type, items, listCountText(filtered.length, items.length), type === 'persons' ? state.personFacets?.facets : null, state.query ? '' : labelsNote)}

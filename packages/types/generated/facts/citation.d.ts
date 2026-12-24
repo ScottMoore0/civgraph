@@ -17,5 +17,8 @@ export interface CitationDocument {
   /** The id of the extraction fact the citation rests on (traceability; not shown). */
   fact?: string;
   accessed?: string;
+  /** A working note, not shown. */
   note?: string;
+  /** A sentence shown after the citation on the person and office pages, approved by the owner (data/owner-wording.json). */
+  readerNote?: string;
 }

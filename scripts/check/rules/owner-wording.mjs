@@ -8,7 +8,7 @@
  *   node scripts/check/rules/owner-wording.mjs           exit 1 while any item is a draft or changed
  *   node scripts/check/rules/owner-wording.mjs --list    print every item and its text; exit 0
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
@@ -44,6 +44,13 @@ function textAt(place) {
     let value = entries.get(String(id));
     for (const step of String(field).split('.')) value = value && typeof value === 'object' ? /** @type {Record<string, unknown>} */ (value)[step] : undefined;
     return typeof value === 'string' ? value : null;
+  }
+  if (kind === 'facts-text') {
+    const [file, key] = rest;
+    const at = path.join(ROOT, 'data/facts', `${file}.json`);
+    if (!/^[a-z0-9-]+$/.test(String(file)) || !existsSync(at)) return null;
+    const text = /** @type {{ texts?: Record<string, string> }} */ (JSON.parse(readFileSync(at, 'utf8'))).texts?.[String(key)];
+    return typeof text === 'string' ? text : null;
   }
   return null;
 }

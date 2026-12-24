@@ -291,6 +291,14 @@ function bindEvents() {
       return;
     }
 
+    const councilCommittees = event.target.closest('[data-council-committees]');
+    if (councilCommittees) {
+      event.preventDefault();
+      state.councilCommittees.to(councilCommitteesShown() ? 'hidden' : 'shown');
+      rerenderList();
+      return;
+    }
+
     const login = event.target.closest('[data-contributor-login]');
     if (login) {
       // The address may have changed since the link was drawn.
@@ -484,6 +492,11 @@ export function ballotLabelsShown() {
   return state.ballotLabels.state() === 'shown';
 }
 
+/** Whether the offices list shows the councils' committees. */
+export function councilCommitteesShown() {
+  return state.councilCommittees.state() === 'shown';
+}
+
 function currentAddress() {
   return `${location.pathname}${location.search}${location.hash}`;
 }
@@ -500,6 +513,7 @@ function readListControls(type, params) {
     state.listFilters[type] = filters;
   }
   if (type === 'parties') settle(state.ballotLabels, params.get('labels') === '1' ? 'shown' : 'hidden');
+  if (type === 'offices') settle(state.councilCommittees, params.get('committees') === '1' ? 'shown' : 'hidden');
   if (LIST_SORTS[type]) {
     const sort = params.get('sort') || '';
     state.listSort[type] = LIST_SORTS[type].some((option) => option.key === sort) ? sort : '';
@@ -534,6 +548,7 @@ export function syncListAddress() {
   }
   for (const [key, value] of Object.entries(state.listFilters[state.activeType] || {})) if (value) params.set(`f.${key}`, value);
   if (state.activeType === 'parties' && ballotLabelsShown()) params.set('labels', '1');
+  if (state.activeType === 'offices' && councilCommitteesShown()) params.set('committees', '1');
   if (LIST_SORTS[state.activeType] && state.listSort[state.activeType]) params.set('sort', /** @type {string} */ (state.listSort[state.activeType]));
   if (state.activeType === 'register-interests') {
     const controls = state.registerInterestControls;

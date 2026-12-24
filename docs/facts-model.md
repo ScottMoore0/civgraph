@@ -8,7 +8,7 @@ Civgraph's records were elections, candidacies, parties and people. This adds th
 2. **Party lifecycle and internal contests.** When a party was founded, renamed, split or wound up, and the ballots its own members held (leadership elections, nomination contests).
 3. **Affiliation over time.** A person's party, independence or whip as dated intervals.
 
-Every fact carries a citation in the repository's shape (`data/elections/web-checked-sources.json`). A book cites its page. Nothing is copied from a source's text. A date the source does not give is `null`, and every date records its precision (`year`, `month` or `day`). Where a source shows only that a person was in post by a date, and not when they began, a tenure or honour has `start: null` and `startBy` (the person page reads "in post by …"); its id ends `by-<date>`.
+Every fact carries a citation in the repository's shape (`data/elections/web-checked-sources.json`). A book cites its page. Nothing is copied from a source's text. A date the source does not give is `null`, and every date records its precision (`year`, `month` or `day`). A committee is one office (kind `council-committee`), and a tenure of it has the `role` held: chair, vice-chair, deputy chair or co-chair. A citation's `note` is a working note; a `readerNote` is shown after it on the person and office pages and is a sentence the owner approves (`data/owner-wording.json`). Where a source shows only that a person was in post by a date, and not when they began, a tenure or honour has `start: null` and `startBy` (the person page reads "in post by …"); its id ends `by-<date>`.
 
 ## Files (the source of truth, in git)
 
@@ -79,7 +79,7 @@ These follow the conventions of `DESIGN.md` §2.2: a natural key, `ord` where so
 
 ```sql
 CREATE TABLE institutions (institution_id TEXT PRIMARY KEY, name TEXT NOT NULL,
-  kind TEXT NOT NULL,                      -- government|legislature|council|party|civil-service|public-body|head-of-state
+  kind TEXT NOT NULL,                      -- government|legislature|council|party|civil-service|public-body|head-of-state|church
   jurisdiction TEXT NOT NULL, party_id TEXT, body_slug TEXT, ord INTEGER, row_hash TEXT NOT NULL);
 
 CREATE TABLE offices (office_id TEXT PRIMARY KEY, name TEXT NOT NULL,
