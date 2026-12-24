@@ -33,7 +33,7 @@ test.describe('council offices', () => {
       await expect(page.locator('h1')).toHaveText('Mayor of Derry');
       const row = page.locator('#holders tr', { hasText: 'Kathleen McCloskey' });
       await expect(row).toContainText('in post by 2002');
-      await expect(page.locator('.cg-citations')).toContainText('Northern Ireland Yearbook 2003, p. 231 – The book does not date its council pages.');
+      await expect(page.locator('.cg-citations')).toContainText('Northern Ireland Yearbook 2003, p. 231 – The book’s council pages are undated.');
       await finish(page, 'mayor-derry', width);
     });
 
@@ -79,7 +79,7 @@ test.describe('council offices', () => {
       await page.setViewportSize({ width, height });
       await page.goto('/browse/offices/ni-permanent-secretary-department-of-finance-and-personnel');
       await expect(page.locator('#holders tr', { hasText: 'Pat Carvill' })).toContainText('in post by');
-      await expect(page.locator('.cg-citations')).toContainText('The book does not date its lists.');
+      await expect(page.locator('.cg-citations')).toContainText('The book’s lists are undated.');
       await finish(page, 'permanent-secretary', width);
       await page.goto('/browse/offices/ie-minister-for-lands');
       await expect(page.locator('#holders')).toContainText('The book gives only the year of appointment.');
