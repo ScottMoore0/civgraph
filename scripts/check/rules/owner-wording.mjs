@@ -54,6 +54,7 @@ function textAt(place) {
     if (!/^[a-z0-9-]+$/.test(String(file)) || !existsSync(at)) return null;
     const text = /** @type {{ texts?: Record<string, string> }} */ (JSON.parse(readFileSync(at, 'utf8'))).texts?.[String(key)];
     return typeof text === 'string' ? text : null;
+  }
   if (kind === 'map-reference') {
     // map-reference:<map id>:<the start of the reference's label>.
     const [id, ...label] = rest;
