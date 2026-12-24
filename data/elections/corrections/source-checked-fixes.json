@@ -112,7 +112,8 @@
     "w64-facts-2026-12-23": "Enniskillen Borough, 20 May 1964: two votes, one candidate's initial, and each ward's electorate, total poll and spoiled papers, from the Fermanagh Herald and the Impartial Reporter (owner approval, 23 December 2026).",
     "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures).",
     "yearbooks-2026-12-23": "Three Dáil electorates and a candidate's forename the owner approved on 23 Dec 2026, each as the official results volume of the 28th Dáil prints it and the Irish Almanac and Yearbook of Facts gives it too (stream w64-yearbook-texts).",
-    "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so."
+    "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so.",
+    "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers)."
   },
   "records": [
     {
@@ -249839,122 +249840,6 @@
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/waterford.json",
-      "source": {
-        "publisher": "ElectionsIreland.org",
-        "title": "ElectionsIreland.org: 6th Dail - Waterford First Preference Votes",
-        "url": "https://electionsireland.org/result.cfm?election=1927sep&cons=226",
-        "accessed": "2026-09-12"
-      },
-      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 32,097, and 4 elected for 4 seats.",
-      "category": "gap-fill",
-      "operations": [
-        {
-          "op": "replaceCandidates",
-          "candidates": [
-            {
-              "name": "Captain William Redmond",
-              "party": "Non party/Independent",
-              "first_pref": 6623,
-              "final_count": 1,
-              "counts": [
-                6623,
-                1.03,
-                0,
-                1
-              ],
-              "status": "",
-              "ei_candidate_id": 1087
-            },
-            {
-              "name": "Patrick Little",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 6434,
-              "final_count": 2,
-              "counts": [
-                6434,
-                1.0,
-                0,
-                2
-              ],
-              "status": "",
-              "ei_candidate_id": 1670
-            },
-            {
-              "name": "Dr Vincent White",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 5595,
-              "final_count": 3,
-              "counts": [
-                5595,
-                0.87,
-                0,
-                3
-              ],
-              "status": "",
-              "ei_candidate_id": 1444
-            },
-            {
-              "name": "Se\u00e1n Goulding",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 5744,
-              "final_count": 4,
-              "counts": [
-                5744,
-                0.89,
-                0,
-                4
-              ],
-              "status": "",
-              "ei_candidate_id": 1742
-            },
-            {
-              "name": "John Butler",
-              "party": "Non party/Independent",
-              "first_pref": 3118,
-              "final_count": 0,
-              "counts": [
-                3118,
-                0.49,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1447
-            },
-            {
-              "name": "Nicholas Wall",
-              "party": "Farmers",
-              "first_pref": 4583,
-              "final_count": 0,
-              "counts": [
-                4583,
-                0.71,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1446
-            }
-          ]
-        },
-        {
-          "op": "set",
-          "path": "seats",
-          "value": 4
-        },
-        {
-          "op": "set",
-          "path": "meta.valid_poll",
-          "value": 32097
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 6420
-        }
-      ]
-    },
-    {
-      "batch": "ie-crosscheck-fills-2026-10-30",
       "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/donegal.json",
       "source": {
         "publisher": "ElectionsIreland.org",
@@ -251222,200 +251107,6 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5646
-        }
-      ]
-    },
-    {
-      "batch": "ie-crosscheck-fills-2026-10-30",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-06-09/waterford.json",
-      "source": {
-        "publisher": "ElectionsIreland.org",
-        "title": "ElectionsIreland.org: 5th Dail - Waterford First Preference Votes",
-        "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=226",
-        "accessed": "2026-09-12"
-      },
-      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 12 candidates, first preferences adding up to the valid poll of 31,583, and 4 elected for 4 seats.",
-      "category": "gap-fill",
-      "operations": [
-        {
-          "op": "replaceCandidates",
-          "candidates": [
-            {
-              "name": "Captain William Redmond",
-              "party": "Non party/Independent",
-              "first_pref": 7687,
-              "final_count": 1,
-              "counts": [
-                7687,
-                1.22,
-                0,
-                1
-              ],
-              "status": "",
-              "ei_candidate_id": 1087
-            },
-            {
-              "name": "Dr Vincent White",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 3806,
-              "final_count": 2,
-              "counts": [
-                3806,
-                0.6,
-                0,
-                2
-              ],
-              "status": "",
-              "ei_candidate_id": 1444
-            },
-            {
-              "name": "Patrick Little",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 3769,
-              "final_count": 3,
-              "counts": [
-                3769,
-                0.6,
-                0,
-                3
-              ],
-              "status": "",
-              "ei_candidate_id": 1670
-            },
-            {
-              "name": "Caitlin Brugha",
-              "party": "Sinn F\u00e9in",
-              "first_pref": 3579,
-              "final_count": 4,
-              "counts": [
-                3579,
-                0.57,
-                0,
-                4
-              ],
-              "status": "",
-              "ei_candidate_id": 1442
-            },
-            {
-              "name": "Nicholas Wall",
-              "party": "Farmers",
-              "first_pref": 2187,
-              "final_count": 0,
-              "counts": [
-                2187,
-                0.35,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1446
-            },
-            {
-              "name": "Richard Keane",
-              "party": "Labour",
-              "first_pref": 1299,
-              "final_count": 0,
-              "counts": [
-                1299,
-                0.21,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1449
-            },
-            {
-              "name": "Thomas Dunne",
-              "party": "Labour",
-              "first_pref": 795,
-              "final_count": 0,
-              "counts": [
-                795,
-                0.13,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1674
-            },
-            {
-              "name": "Declan Conway",
-              "party": "Non party/Independent",
-              "first_pref": 1453,
-              "final_count": 0,
-              "counts": [
-                1453,
-                0.23,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1672
-            },
-            {
-              "name": "Michael O'Brien",
-              "party": "Farmers",
-              "first_pref": 1189,
-              "final_count": 0,
-              "counts": [
-                1189,
-                0.19,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 4980
-            },
-            {
-              "name": "John Butler",
-              "party": "Non party/Independent",
-              "first_pref": 2534,
-              "final_count": 0,
-              "counts": [
-                2534,
-                0.4,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1447
-            },
-            {
-              "name": "James Daly",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 1297,
-              "final_count": 0,
-              "counts": [
-                1297,
-                0.21,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1673
-            },
-            {
-              "name": "Michael O'Ryan",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 1988,
-              "final_count": 0,
-              "counts": [
-                1988,
-                0.31,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1671
-            }
-          ]
-        },
-        {
-          "op": "set",
-          "path": "seats",
-          "value": 4
-        },
-        {
-          "op": "set",
-          "path": "meta.valid_poll",
-          "value": 31583
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 6317
         }
       ]
     },
@@ -257351,634 +257042,6 @@
           "accessed": "2026-11-11"
         }
       ],
-      "alsoBatches": [
-        "arith-audit-2026-11-11"
-      ]
-    },
-    {
-      "batch": "ie-crosscheck-fills-2026-10-30",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-06-09/dublin-south.json",
-      "source": {
-        "publisher": "ElectionsIreland.org",
-        "title": "ElectionsIreland.org: 5th Dail - Dublin South First Preference Votes",
-        "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=102",
-        "accessed": "2026-10-30"
-      },
-      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 15 candidates, first preferences adding up to the valid poll of 52,952, and 7 elected for 7 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: Se\u00e1n Lemass 8,547 (ElectionsIreland 8,522). With these the first preferences add up to Gallagher's valid poll of 52,952. Robert Briscoe (Fianna F\u00e1il) had 1,705 first preferences in June 1927, not 18,647, as Gallagher's Irish Elections 1922-44 gives; the corrected figure is the one behind the national totals (the count table shown already has it). The quota was 6,620 (52,952 valid votes for 7 seats), as Gallagher prints it; the 21,951 shown came from the import.",
-      "category": "missing-candidates",
-      "operations": [
-        {
-          "op": "replaceCandidates",
-          "candidates": [
-            {
-              "name": "Se\u00e1n Lemass",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 8547,
-              "final_count": 1,
-              "counts": [
-                8547,
-                1.29,
-                0,
-                1
-              ],
-              "status": "",
-              "ei_candidate_id": 1472
-            },
-            {
-              "name": "James Beckett",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 8183,
-              "final_count": 2,
-              "counts": [
-                8183,
-                1.24,
-                0,
-                2
-              ],
-              "status": "",
-              "ei_candidate_id": 1537
-            },
-            {
-              "name": "Vincent Rice",
-              "party": "Non party/Independent",
-              "first_pref": 6575,
-              "final_count": 3,
-              "counts": [
-                6575,
-                0.99,
-                0,
-                3
-              ],
-              "status": "",
-              "ei_candidate_id": 1538
-            },
-            {
-              "name": "Countess Constance de Markievicz",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 4026,
-              "final_count": 4,
-              "counts": [
-                4026,
-                0.61,
-                0,
-                4
-              ],
-              "status": "",
-              "ei_candidate_id": 994
-            },
-            {
-              "name": "Myles Keogh",
-              "party": "Non party/Independent",
-              "first_pref": 5290,
-              "final_count": 5,
-              "counts": [
-                5290,
-                0.8,
-                0,
-                5
-              ],
-              "status": "",
-              "ei_candidate_id": 1263
-            },
-            {
-              "name": "Peadar Doyle",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 4428,
-              "final_count": 6,
-              "counts": [
-                4428,
-                0.67,
-                0,
-                6
-              ],
-              "status": "",
-              "ei_candidate_id": 1267
-            },
-            {
-              "name": "Thomas Lawlor",
-              "party": "Labour",
-              "first_pref": 2826,
-              "final_count": 7,
-              "counts": [
-                2826,
-                0.43,
-                0,
-                7
-              ],
-              "status": "",
-              "ei_candidate_id": 1539
-            },
-            {
-              "name": "John O'Neill",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 2555,
-              "final_count": 0,
-              "counts": [
-                2555,
-                0.39,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1307
-            },
-            {
-              "name": "Denis Healy",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 918,
-              "final_count": 0,
-              "counts": [
-                918,
-                0.14,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1489
-            },
-            {
-              "name": "Se\u00e1n Campbell",
-              "party": "Labour",
-              "first_pref": 1825,
-              "final_count": 0,
-              "counts": [
-                1825,
-                0.28,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1540
-            },
-            {
-              "name": "Thomas Nagle",
-              "party": "Labour",
-              "first_pref": 821,
-              "final_count": 0,
-              "counts": [
-                821,
-                0.12,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1192
-            },
-            {
-              "name": "Charles Murphy",
-              "party": "Sinn F\u00e9in",
-              "first_pref": 2211,
-              "final_count": 0,
-              "counts": [
-                2211,
-                0.33,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1266
-            },
-            {
-              "name": "Patrick Morgan",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 921,
-              "final_count": 0,
-              "counts": [
-                921,
-                0.14,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1542
-            },
-            {
-              "name": "Michael O'Mullane",
-              "party": "Non party/Independent",
-              "first_pref": 2121,
-              "final_count": 0,
-              "counts": [
-                2121,
-                0.32,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1268
-            },
-            {
-              "name": "Robert Briscoe",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 1705,
-              "final_count": 0,
-              "counts": [
-                1705,
-                0.26,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1541
-            }
-          ]
-        },
-        {
-          "op": "set",
-          "path": "seats",
-          "value": 7
-        },
-        {
-          "op": "set",
-          "path": "meta.valid_poll",
-          "value": 52952
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 6616
-        },
-        {
-          "op": "candidate",
-          "name": "Robert Briscoe",
-          "set": {
-            "first_pref": 1705,
-            "counts": [
-              1705,
-              0.26
-            ]
-          },
-          "totalsOnly": true
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 6620
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Quota",
-          "value": "6620"
-        }
-      ],
-      "additionalSources": [
-        {
-          "publisher": "Michael Gallagher, Irish Elections 1922-44: Results and Analysis (PSAI Press, 1993), p. 62",
-          "title": "Irish Elections 1922-44: Results and Analysis",
-          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf"
-        },
-        {
-          "title": "Irish Elections 1922-44: Results and Analysis",
-          "publisher": "Michael Gallagher (PSAI Press, 1993), p. 62",
-          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
-          "accessed": "2026-11-11"
-        }
-      ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here.",
-      "alsoBatches": [
-        "arith-audit-2026-11-11"
-      ]
-    },
-    {
-      "batch": "ie-crosscheck-fills-2026-10-30",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-06-09/dublin-county.json",
-      "source": {
-        "publisher": "ElectionsIreland.org",
-        "title": "ElectionsIreland.org: 5th Dail - Dublin County First Preference Votes",
-        "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=88",
-        "accessed": "2026-10-30"
-      },
-      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 20 candidates, first preferences adding up to the valid poll of 70,090, and 8 elected for 8 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: James Morris 378 (ElectionsIreland 379). With these the first preferences add up to Gallagher's valid poll of 70,090. Robert Brennan (Fianna F\u00e1il) had 1,009 first preferences in June 1927, not 16,126, and Dr Kathleen Lynn (Sinn F\u00e9in) 1,937, not 1,332, as Gallagher's Irish Elections 1922-44 gives; the corrected figures are the ones behind the national totals (the count table shown already has them). The quota was 7,788 (70,090 valid votes for 8 seats), as Gallagher prints it; the 28,713 shown came from the import.",
-      "category": "missing-candidates",
-      "operations": [
-        {
-          "op": "replaceCandidates",
-          "candidates": [
-            {
-              "name": "Kevin O'Higgins",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 15918,
-              "final_count": 1,
-              "counts": [
-                15918,
-                0.23,
-                0,
-                1
-              ],
-              "status": "",
-              "ei_candidate_id": 1225
-            },
-            {
-              "name": "Major Bryan Cooper",
-              "party": "Non party/Independent",
-              "first_pref": 9378,
-              "final_count": 2,
-              "counts": [
-                9378,
-                0.13,
-                0,
-                2
-              ],
-              "status": "",
-              "ei_candidate_id": 1543
-            },
-            {
-              "name": "Patrick Belton",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 8751,
-              "final_count": 3,
-              "counts": [
-                8751,
-                0.12,
-                0,
-                3
-              ],
-              "status": "",
-              "ei_candidate_id": 600
-            },
-            {
-              "name": "Desmond Fitzgerald",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 3902,
-              "final_count": 4,
-              "counts": [
-                3902,
-                0.06,
-                0,
-                4
-              ],
-              "status": "",
-              "ei_candidate_id": 984
-            },
-            {
-              "name": "John Good",
-              "party": "Non party/Independent",
-              "first_pref": 4204,
-              "final_count": 5,
-              "counts": [
-                4204,
-                0.06,
-                0,
-                5
-              ],
-              "status": "",
-              "ei_candidate_id": 1228
-            },
-            {
-              "name": "Thomas Johnson",
-              "party": "Labour",
-              "first_pref": 4257,
-              "final_count": 6,
-              "counts": [
-                4257,
-                0.06,
-                0,
-                6
-              ],
-              "status": "",
-              "ei_candidate_id": 1227
-            },
-            {
-              "name": "Se\u00e1n MacEntee",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 4238,
-              "final_count": 7,
-              "counts": [
-                4238,
-                0.06,
-                0,
-                7
-              ],
-              "status": "",
-              "ei_candidate_id": 1232
-            },
-            {
-              "name": "Batt O'Connor",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 1602,
-              "final_count": 8,
-              "counts": [
-                1602,
-                0.02,
-                0,
-                8
-              ],
-              "status": "",
-              "ei_candidate_id": 1240
-            },
-            {
-              "name": "Sean Brady",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 1636,
-              "final_count": 0,
-              "counts": [
-                1636,
-                0.02,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1547
-            },
-            {
-              "name": "James Morris",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 378,
-              "final_count": 0,
-              "counts": [
-                378,
-                0.01,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1552
-            },
-            {
-              "name": "Gerald Tench",
-              "party": "Non party/Independent",
-              "first_pref": 315,
-              "final_count": 0,
-              "counts": [
-                315,
-                0.0,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1553
-            },
-            {
-              "name": "John Rooney",
-              "party": "Cumann na nGaedheal",
-              "first_pref": 1263,
-              "final_count": 0,
-              "counts": [
-                1263,
-                0.02,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1235
-            },
-            {
-              "name": "Mary Guinness",
-              "party": "Non party/Independent",
-              "first_pref": 1413,
-              "final_count": 0,
-              "counts": [
-                1413,
-                0.02,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1549
-            },
-            {
-              "name": "Denis Byrne",
-              "party": "Non party/Independent",
-              "first_pref": 994,
-              "final_count": 0,
-              "counts": [
-                994,
-                0.01,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1551
-            },
-            {
-              "name": "Kathleen Lynn",
-              "party": "Sinn F\u00e9in",
-              "first_pref": 1937,
-              "final_count": 0,
-              "counts": [
-                1937,
-                0.03,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1229
-            },
-            {
-              "name": "Henry Harrison",
-              "party": "Non party/Independent",
-              "first_pref": 1919,
-              "final_count": 0,
-              "counts": [
-                1919,
-                0.03,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1546
-            },
-            {
-              "name": "Robert Brennan",
-              "party": "Fianna F\u00e1il",
-              "first_pref": 1009,
-              "final_count": 0,
-              "counts": [
-                1009,
-                0.01,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1550
-            },
-            {
-              "name": "William Norton",
-              "party": "Labour",
-              "first_pref": 2440,
-              "final_count": 0,
-              "counts": [
-                2440,
-                0.03,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1545
-            },
-            {
-              "name": "John McCabe",
-              "party": "Non party/Independent",
-              "first_pref": 1610,
-              "final_count": 0,
-              "counts": [
-                1610,
-                0.02,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1236
-            },
-            {
-              "name": "Patrick Curran",
-              "party": "Labour",
-              "first_pref": 2926,
-              "final_count": 0,
-              "counts": [
-                2926,
-                0.04,
-                0
-              ],
-              "status": "",
-              "ei_candidate_id": 1544
-            }
-          ]
-        },
-        {
-          "op": "set",
-          "path": "seats",
-          "value": 8
-        },
-        {
-          "op": "set",
-          "path": "meta.valid_poll",
-          "value": 70090
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 70092
-        },
-        {
-          "op": "candidate",
-          "name": "Robert Brennan",
-          "set": {
-            "first_pref": 1009,
-            "counts": [
-              1009,
-              0.13
-            ]
-          },
-          "totalsOnly": true
-        },
-        {
-          "op": "candidate",
-          "name": "Kathleen Lynn",
-          "set": {
-            "first_pref": 1937,
-            "counts": [
-              1937,
-              0.25
-            ]
-          },
-          "totalsOnly": true
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 7788
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Quota",
-          "value": "7788"
-        }
-      ],
-      "additionalSources": [
-        {
-          "publisher": "Michael Gallagher, Irish Elections 1922-44: Results and Analysis (PSAI Press, 1993), p. 63",
-          "title": "Irish Elections 1922-44: Results and Analysis",
-          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf"
-        },
-        {
-          "title": "Irish Elections 1922-44: Results and Analysis",
-          "publisher": "Michael Gallagher (PSAI Press, 1993), p. 63",
-          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
-          "accessed": "2026-11-11"
-        }
-      ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here.",
       "alsoBatches": [
         "arith-audit-2026-11-11"
       ]
@@ -278167,69 +277230,6 @@
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
-      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1982-10-20/south-antrim.json",
-      "source": {
-        "title": "The Electoral Office for Northern Ireland: 1982 Northern Ireland Assembly Election results records, summary sheet (page 2) and Constituency of South Antrim, pages 5-8",
-        "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
-        "accessed": "2026-10-30"
-      },
-      "operations": [
-        {
-          "op": "candidate",
-          "name": "Billy Bell",
-          "set": {
-            "Status": "Elected",
-            "Occurred_On_Count": "23"
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Seamus Close",
-          "set": {
-            "Status": "Elected",
-            "Occurred_On_Count": "23"
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Gordon Mawhinney",
-          "set": {
-            "Status": "Elected",
-            "Occurred_On_Count": "23"
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Frank Millar",
-          "set": {
-            "Candidate_Id": "89297-jr"
-          }
-        }
-      ],
-      "reason": "Billy Bell, Seamus Close and Gordon Mawhinney were also elected for South Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 7 of its 10 members elected. This Frank Millar is Frank Millar junior (born 1954), UUP candidate for South Antrim at the 1982 Assembly election and for Belfast West in 1987, not his father, who was elected for North Belfast as an Independent Unionist on the same day in 1982. Given the id 89297-jr, which the registry joins to his 1984 Belfast South Assembly by-election (Wikipedia: Frank Millar Jr). Nothing in the results changes.",
-      "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
-      "alsoBatches": [
-        "elliott-flackes-1999-2026-11-06"
-      ],
-      "additionalSources": [
-        {
-          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, Frank Millar (junior), p. 352",
-          "publisher": "Blackstaff Press",
-          "url": null,
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "Frank Millar Jr",
-          "publisher": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Frank_Millar_Jr",
-          "accessed": "2026-11-06"
-        }
-      ]
-    },
-    {
-      "batch": "ni-booklets-sweep-2026-10-30",
       "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1982-10-20/belfast-east.json",
       "source": {
         "title": "The Electoral Office for Northern Ireland: 1982 Northern Ireland Assembly Election results records, summary sheet (page 2) and Constituency of Belfast East, pages 12-13",
@@ -292625,79 +291625,6 @@
     },
     {
       "batch": "party-research-2026-11-02",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-north-east.json",
-      "source": {
-        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 239 (printed SFWP; legend p. 100)",
-        "publisher": "Royal Irish Academy",
-        "url": null,
-        "accessed": "2026-11-02"
-      },
-      "additionalSources": [
-        {
-          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second D\u00e1il and Bye-Elections to Twenty-First D\u00e1il (1977-1981), prefatory note 2 and the constituency tables",
-          "publisher": "Stationery Office, Dublin (Houses of the Oireachtas)",
-          "url": null,
-          "localCopy": "data/downloads/oireachtas-dail-pdfs/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
-          "accessed": "2026-11-02"
-        }
-      ],
-      "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
-      "category": "party-labels",
-      "operations": [
-        {
-          "op": "candidate",
-          "name": "Pat McCartan",
-          "set": {
-            "party": "Sinn F\u00e9in The Workers' Party",
-            "Party_As_Printed": "S.F.W.P.",
-            "Party_Name": "Sinn F\u00e9in The Workers' Party"
-          }
-        }
-      ]
-    },
-    {
-      "batch": "party-research-2026-11-02",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-north-west.json",
-      "source": {
-        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 240 (printed SFWP; legend p. 100)",
-        "publisher": "Royal Irish Academy",
-        "url": null,
-        "accessed": "2026-11-02"
-      },
-      "additionalSources": [
-        {
-          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second D\u00e1il and Bye-Elections to Twenty-First D\u00e1il (1977-1981), prefatory note 2 and the constituency tables",
-          "publisher": "Stationery Office, Dublin (Houses of the Oireachtas)",
-          "url": null,
-          "localCopy": "data/downloads/oireachtas-dail-pdfs/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
-          "accessed": "2026-11-02"
-        }
-      ],
-      "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
-      "category": "party-labels",
-      "operations": [
-        {
-          "op": "candidate",
-          "name": "Proinsias de Rossa",
-          "set": {
-            "party": "Sinn F\u00e9in The Workers' Party",
-            "Party_As_Printed": "S.F.W.P.",
-            "Party_Name": "Sinn F\u00e9in The Workers' Party"
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Michael Kenny",
-          "set": {
-            "party": "Sinn F\u00e9in The Workers' Party",
-            "Party_As_Printed": "S.F.W.P.",
-            "Party_Name": "Sinn F\u00e9in The Workers' Party"
-          }
-        }
-      ]
-    },
-    {
-      "batch": "party-research-2026-11-02",
       "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-south-central.json",
       "source": {
         "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 239 (printed SFWP; legend p. 100)",
@@ -292756,58 +291683,6 @@
             "party": "Sinn F\u00e9in The Workers' Party",
             "Party_As_Printed": "S.F.W.P.",
             "Party_Name": "Sinn F\u00e9in The Workers' Party"
-          }
-        }
-      ]
-    },
-    {
-      "batch": "party-research-2026-11-02",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-west.json",
-      "source": {
-        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 241 (printed SFWP; legend p. 100)",
-        "publisher": "Royal Irish Academy",
-        "url": null,
-        "accessed": "2026-11-02"
-      },
-      "additionalSources": [
-        {
-          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second D\u00e1il and Bye-Elections to Twenty-First D\u00e1il (1977-1981), prefatory note 2 and the constituency tables",
-          "publisher": "Stationery Office, Dublin (Houses of the Oireachtas)",
-          "url": null,
-          "localCopy": "data/downloads/oireachtas-dail-pdfs/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
-          "accessed": "2026-11-02"
-        }
-      ],
-      "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
-      "category": "party-labels",
-      "operations": [
-        {
-          "op": "candidate",
-          "name": "Mick Finnegan",
-          "set": {
-            "party": "Sinn F\u00e9in The Workers' Party",
-            "Party_As_Printed": "S.F.W.P.",
-            "Party_Name": "Sinn F\u00e9in The Workers' Party"
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Tomas MacGiolla",
-          "set": {
-            "party": "Sinn F\u00e9in The Workers' Party",
-            "Party_As_Printed": "S.F.W.P.",
-            "Party_Name": "Sinn F\u00e9in The Workers' Party"
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Anthony O'Hara",
-          "set": {
-            "party": "Anti H-Block",
-            "Party_As_Printed": "",
-            "partyInferred": true,
-            "partyBasis": "H-Block/Armagh prisoner candidate (An Phoblacht/Republican News, 20 June 1981, pp. 10-11); the ballot showed no description",
-            "Party_Name": "Anti H-Block"
           }
         }
       ]
@@ -308939,25 +307814,6 @@
       "reason": "Glenn Brady (Independent; 536 first preferences, 668 after the second count and 703 after the third, then excluded) was missing: a broken row in Wikipedia's count table dropped him when it was imported. With him the first preferences add up to the official valid poll of 63,440 and the fourth count hands out his votes. Added to the count table (data/elections/dail-wikipedia-counts).",
       "category": "arithmetic",
       "operations": []
-    },
-    {
-      "batch": "arith-audit-2026-11-11",
-      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/wexford.json",
-      "source": {
-        "title": "1981 General Election: Wexford",
-        "publisher": "ElectionsIreland.org",
-        "url": "https://electionsireland.org/result.cfm?election=1981&cons=232",
-        "accessed": "2026-11-11"
-      },
-      "reason": "The quota was 8,304: 49,820 valid votes for 5 seats, divided by 6 and rounded down, plus one, as the Electoral Act fixes it. The 9,965 shown was ElectionsIreland.org's, which lists Wexford 1981 with 4 seats; the 5 members returned are not in doubt.",
-      "category": "arithmetic",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 8304
-        }
-      ]
     },
     {
       "batch": "arith-audit-2026-11-11",
@@ -481654,6 +480510,1565 @@
       "alsoBatches": [
         "dail-1974-electorates-2026-12-21"
       ]
+    },
+    {
+      "batch": "ie-crosscheck-fills-2026-10-30",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/waterford.json",
+      "source": {
+        "publisher": "ElectionsIreland.org",
+        "title": "ElectionsIreland.org: 6th Dail - Waterford First Preference Votes",
+        "url": "https://electionsireland.org/result.cfm?election=1927sep&cons=226",
+        "accessed": "2026-09-12"
+      },
+      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 32,097, and 4 elected for 4 seats. William Redmond stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Captain William Redmond",
+              "party": "Non party/Independent",
+              "first_pref": 6623,
+              "final_count": 1,
+              "counts": [
+                6623,
+                1.03,
+                0,
+                1
+              ],
+              "status": "",
+              "ei_candidate_id": 1087
+            },
+            {
+              "name": "Patrick Little",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 6434,
+              "final_count": 2,
+              "counts": [
+                6434,
+                1.0,
+                0,
+                2
+              ],
+              "status": "",
+              "ei_candidate_id": 1670
+            },
+            {
+              "name": "Dr Vincent White",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 5595,
+              "final_count": 3,
+              "counts": [
+                5595,
+                0.87,
+                0,
+                3
+              ],
+              "status": "",
+              "ei_candidate_id": 1444
+            },
+            {
+              "name": "Se\u00e1n Goulding",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 5744,
+              "final_count": 4,
+              "counts": [
+                5744,
+                0.89,
+                0,
+                4
+              ],
+              "status": "",
+              "ei_candidate_id": 1742
+            },
+            {
+              "name": "John Butler",
+              "party": "Non party/Independent",
+              "first_pref": 3118,
+              "final_count": 0,
+              "counts": [
+                3118,
+                0.49,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1447
+            },
+            {
+              "name": "Nicholas Wall",
+              "party": "Farmers",
+              "first_pref": 4583,
+              "final_count": 0,
+              "counts": [
+                4583,
+                0.71,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1446
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 32097
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 6420
+        },
+        {
+          "op": "candidate",
+          "name": "Captain William Redmond",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 110",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ],
+      "internalNote": "First preferences: William Redmond 6,623. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "ie-crosscheck-fills-2026-10-30",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-06-09/waterford.json",
+      "source": {
+        "publisher": "ElectionsIreland.org",
+        "title": "ElectionsIreland.org: 5th Dail - Waterford First Preference Votes",
+        "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=226",
+        "accessed": "2026-09-12"
+      },
+      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 12 candidates, first preferences adding up to the valid poll of 31,583, and 4 elected for 4 seats. William Redmond stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 83,598 votes and 8 seats at the election, the sum of Gallagher's figures.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Captain William Redmond",
+              "party": "Non party/Independent",
+              "first_pref": 7687,
+              "final_count": 1,
+              "counts": [
+                7687,
+                1.22,
+                0,
+                1
+              ],
+              "status": "",
+              "ei_candidate_id": 1087
+            },
+            {
+              "name": "Dr Vincent White",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 3806,
+              "final_count": 2,
+              "counts": [
+                3806,
+                0.6,
+                0,
+                2
+              ],
+              "status": "",
+              "ei_candidate_id": 1444
+            },
+            {
+              "name": "Patrick Little",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 3769,
+              "final_count": 3,
+              "counts": [
+                3769,
+                0.6,
+                0,
+                3
+              ],
+              "status": "",
+              "ei_candidate_id": 1670
+            },
+            {
+              "name": "Caitlin Brugha",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 3579,
+              "final_count": 4,
+              "counts": [
+                3579,
+                0.57,
+                0,
+                4
+              ],
+              "status": "",
+              "ei_candidate_id": 1442
+            },
+            {
+              "name": "Nicholas Wall",
+              "party": "Farmers",
+              "first_pref": 2187,
+              "final_count": 0,
+              "counts": [
+                2187,
+                0.35,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1446
+            },
+            {
+              "name": "Richard Keane",
+              "party": "Labour",
+              "first_pref": 1299,
+              "final_count": 0,
+              "counts": [
+                1299,
+                0.21,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1449
+            },
+            {
+              "name": "Thomas Dunne",
+              "party": "Labour",
+              "first_pref": 795,
+              "final_count": 0,
+              "counts": [
+                795,
+                0.13,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1674
+            },
+            {
+              "name": "Declan Conway",
+              "party": "Non party/Independent",
+              "first_pref": 1453,
+              "final_count": 0,
+              "counts": [
+                1453,
+                0.23,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1672
+            },
+            {
+              "name": "Michael O'Brien",
+              "party": "Farmers",
+              "first_pref": 1189,
+              "final_count": 0,
+              "counts": [
+                1189,
+                0.19,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 4980
+            },
+            {
+              "name": "John Butler",
+              "party": "Non party/Independent",
+              "first_pref": 2534,
+              "final_count": 0,
+              "counts": [
+                2534,
+                0.4,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1447
+            },
+            {
+              "name": "James Daly",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 1297,
+              "final_count": 0,
+              "counts": [
+                1297,
+                0.21,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1673
+            },
+            {
+              "name": "Michael O'Ryan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1988,
+              "final_count": 0,
+              "counts": [
+                1988,
+                0.31,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1671
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 31583
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 6317
+        },
+        {
+          "op": "candidate",
+          "name": "Captain William Redmond",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 74",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ],
+      "internalNote": "First preferences: William Redmond 7,687. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "ie-crosscheck-fills-2026-10-30",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-06-09/dublin-south.json",
+      "source": {
+        "publisher": "ElectionsIreland.org",
+        "title": "ElectionsIreland.org: 5th Dail - Dublin South First Preference Votes",
+        "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=102",
+        "accessed": "2026-10-30"
+      },
+      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 15 candidates, first preferences adding up to the valid poll of 52,952, and 7 elected for 7 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: Se\u00e1n Lemass 8,547 (ElectionsIreland 8,522). With these the first preferences add up to Gallagher's valid poll of 52,952. Robert Briscoe (Fianna F\u00e1il) had 1,705 first preferences in June 1927, not 18,647, as Gallagher's Irish Elections 1922-44 gives; the corrected figure is the one behind the national totals (the count table shown already has it). The quota was 6,620 (52,952 valid votes for 7 seats), as Gallagher prints it; the 21,951 shown came from the import. Vincent Rice stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 83,598 votes and 8 seats at the election, the sum of Gallagher's figures.",
+      "category": "missing-candidates",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Se\u00e1n Lemass",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 8547,
+              "final_count": 1,
+              "counts": [
+                8547,
+                1.29,
+                0,
+                1
+              ],
+              "status": "",
+              "ei_candidate_id": 1472
+            },
+            {
+              "name": "James Beckett",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 8183,
+              "final_count": 2,
+              "counts": [
+                8183,
+                1.24,
+                0,
+                2
+              ],
+              "status": "",
+              "ei_candidate_id": 1537
+            },
+            {
+              "name": "Vincent Rice",
+              "party": "Non party/Independent",
+              "first_pref": 6575,
+              "final_count": 3,
+              "counts": [
+                6575,
+                0.99,
+                0,
+                3
+              ],
+              "status": "",
+              "ei_candidate_id": 1538
+            },
+            {
+              "name": "Countess Constance de Markievicz",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 4026,
+              "final_count": 4,
+              "counts": [
+                4026,
+                0.61,
+                0,
+                4
+              ],
+              "status": "",
+              "ei_candidate_id": 994
+            },
+            {
+              "name": "Myles Keogh",
+              "party": "Non party/Independent",
+              "first_pref": 5290,
+              "final_count": 5,
+              "counts": [
+                5290,
+                0.8,
+                0,
+                5
+              ],
+              "status": "",
+              "ei_candidate_id": 1263
+            },
+            {
+              "name": "Peadar Doyle",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 4428,
+              "final_count": 6,
+              "counts": [
+                4428,
+                0.67,
+                0,
+                6
+              ],
+              "status": "",
+              "ei_candidate_id": 1267
+            },
+            {
+              "name": "Thomas Lawlor",
+              "party": "Labour",
+              "first_pref": 2826,
+              "final_count": 7,
+              "counts": [
+                2826,
+                0.43,
+                0,
+                7
+              ],
+              "status": "",
+              "ei_candidate_id": 1539
+            },
+            {
+              "name": "John O'Neill",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 2555,
+              "final_count": 0,
+              "counts": [
+                2555,
+                0.39,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1307
+            },
+            {
+              "name": "Denis Healy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 918,
+              "final_count": 0,
+              "counts": [
+                918,
+                0.14,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1489
+            },
+            {
+              "name": "Se\u00e1n Campbell",
+              "party": "Labour",
+              "first_pref": 1825,
+              "final_count": 0,
+              "counts": [
+                1825,
+                0.28,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1540
+            },
+            {
+              "name": "Thomas Nagle",
+              "party": "Labour",
+              "first_pref": 821,
+              "final_count": 0,
+              "counts": [
+                821,
+                0.12,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1192
+            },
+            {
+              "name": "Charles Murphy",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 2211,
+              "final_count": 0,
+              "counts": [
+                2211,
+                0.33,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1266
+            },
+            {
+              "name": "Patrick Morgan",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 921,
+              "final_count": 0,
+              "counts": [
+                921,
+                0.14,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1542
+            },
+            {
+              "name": "Michael O'Mullane",
+              "party": "Non party/Independent",
+              "first_pref": 2121,
+              "final_count": 0,
+              "counts": [
+                2121,
+                0.32,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1268
+            },
+            {
+              "name": "Robert Briscoe",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1705,
+              "final_count": 0,
+              "counts": [
+                1705,
+                0.26,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1541
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 52952
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 6616
+        },
+        {
+          "op": "candidate",
+          "name": "Robert Briscoe",
+          "set": {
+            "first_pref": 1705,
+            "counts": [
+              1705,
+              0.26
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 6620
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "6620"
+        },
+        {
+          "op": "candidate",
+          "name": "Vincent Rice",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Michael Gallagher, Irish Elections 1922-44: Results and Analysis (PSAI Press, 1993), p. 62",
+          "title": "Irish Elections 1922-44: Results and Analysis",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf"
+        },
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis",
+          "publisher": "Michael Gallagher (PSAI Press, 1993), p. 62",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-11-11"
+        },
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 62",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Vincent Rice 6,575. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
+      "alsoBatches": [
+        "arith-audit-2026-11-11",
+        "w64-papers-2026-12-23"
+      ]
+    },
+    {
+      "batch": "ie-crosscheck-fills-2026-10-30",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-06-09/dublin-county.json",
+      "source": {
+        "publisher": "ElectionsIreland.org",
+        "title": "ElectionsIreland.org: 5th Dail - Dublin County First Preference Votes",
+        "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=88",
+        "accessed": "2026-10-30"
+      },
+      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 20 candidates, first preferences adding up to the valid poll of 70,090, and 8 elected for 8 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: James Morris 378 (ElectionsIreland 379). With these the first preferences add up to Gallagher's valid poll of 70,090. Robert Brennan (Fianna F\u00e1il) had 1,009 first preferences in June 1927, not 16,126, and Dr Kathleen Lynn (Sinn F\u00e9in) 1,937, not 1,332, as Gallagher's Irish Elections 1922-44 gives; the corrected figures are the ones behind the national totals (the count table shown already has them). The quota was 7,788 (70,090 valid votes for 8 seats), as Gallagher prints it; the 28,713 shown came from the import. Henry Harrison, John McCabe and Gerald Tench stood for the National League, not as Independents: Gallagher prints them under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 83,598 votes and 8 seats at the election, the sum of Gallagher's figures.",
+      "category": "missing-candidates",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Kevin O'Higgins",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 15918,
+              "final_count": 1,
+              "counts": [
+                15918,
+                0.23,
+                0,
+                1
+              ],
+              "status": "",
+              "ei_candidate_id": 1225
+            },
+            {
+              "name": "Major Bryan Cooper",
+              "party": "Non party/Independent",
+              "first_pref": 9378,
+              "final_count": 2,
+              "counts": [
+                9378,
+                0.13,
+                0,
+                2
+              ],
+              "status": "",
+              "ei_candidate_id": 1543
+            },
+            {
+              "name": "Patrick Belton",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 8751,
+              "final_count": 3,
+              "counts": [
+                8751,
+                0.12,
+                0,
+                3
+              ],
+              "status": "",
+              "ei_candidate_id": 600
+            },
+            {
+              "name": "Desmond Fitzgerald",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 3902,
+              "final_count": 4,
+              "counts": [
+                3902,
+                0.06,
+                0,
+                4
+              ],
+              "status": "",
+              "ei_candidate_id": 984
+            },
+            {
+              "name": "John Good",
+              "party": "Non party/Independent",
+              "first_pref": 4204,
+              "final_count": 5,
+              "counts": [
+                4204,
+                0.06,
+                0,
+                5
+              ],
+              "status": "",
+              "ei_candidate_id": 1228
+            },
+            {
+              "name": "Thomas Johnson",
+              "party": "Labour",
+              "first_pref": 4257,
+              "final_count": 6,
+              "counts": [
+                4257,
+                0.06,
+                0,
+                6
+              ],
+              "status": "",
+              "ei_candidate_id": 1227
+            },
+            {
+              "name": "Se\u00e1n MacEntee",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 4238,
+              "final_count": 7,
+              "counts": [
+                4238,
+                0.06,
+                0,
+                7
+              ],
+              "status": "",
+              "ei_candidate_id": 1232
+            },
+            {
+              "name": "Batt O'Connor",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 1602,
+              "final_count": 8,
+              "counts": [
+                1602,
+                0.02,
+                0,
+                8
+              ],
+              "status": "",
+              "ei_candidate_id": 1240
+            },
+            {
+              "name": "Sean Brady",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1636,
+              "final_count": 0,
+              "counts": [
+                1636,
+                0.02,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1547
+            },
+            {
+              "name": "James Morris",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 378,
+              "final_count": 0,
+              "counts": [
+                378,
+                0.01,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1552
+            },
+            {
+              "name": "Gerald Tench",
+              "party": "Non party/Independent",
+              "first_pref": 315,
+              "final_count": 0,
+              "counts": [
+                315,
+                0.0,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1553
+            },
+            {
+              "name": "John Rooney",
+              "party": "Cumann na nGaedheal",
+              "first_pref": 1263,
+              "final_count": 0,
+              "counts": [
+                1263,
+                0.02,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1235
+            },
+            {
+              "name": "Mary Guinness",
+              "party": "Non party/Independent",
+              "first_pref": 1413,
+              "final_count": 0,
+              "counts": [
+                1413,
+                0.02,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1549
+            },
+            {
+              "name": "Denis Byrne",
+              "party": "Non party/Independent",
+              "first_pref": 994,
+              "final_count": 0,
+              "counts": [
+                994,
+                0.01,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1551
+            },
+            {
+              "name": "Kathleen Lynn",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1937,
+              "final_count": 0,
+              "counts": [
+                1937,
+                0.03,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1229
+            },
+            {
+              "name": "Henry Harrison",
+              "party": "Non party/Independent",
+              "first_pref": 1919,
+              "final_count": 0,
+              "counts": [
+                1919,
+                0.03,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1546
+            },
+            {
+              "name": "Robert Brennan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1009,
+              "final_count": 0,
+              "counts": [
+                1009,
+                0.01,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1550
+            },
+            {
+              "name": "William Norton",
+              "party": "Labour",
+              "first_pref": 2440,
+              "final_count": 0,
+              "counts": [
+                2440,
+                0.03,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1545
+            },
+            {
+              "name": "John McCabe",
+              "party": "Non party/Independent",
+              "first_pref": 1610,
+              "final_count": 0,
+              "counts": [
+                1610,
+                0.02,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1236
+            },
+            {
+              "name": "Patrick Curran",
+              "party": "Labour",
+              "first_pref": 2926,
+              "final_count": 0,
+              "counts": [
+                2926,
+                0.04,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 1544
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 70090
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 70092
+        },
+        {
+          "op": "candidate",
+          "name": "Robert Brennan",
+          "set": {
+            "first_pref": 1009,
+            "counts": [
+              1009,
+              0.13
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Kathleen Lynn",
+          "set": {
+            "first_pref": 1937,
+            "counts": [
+              1937,
+              0.25
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 7788
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "7788"
+        },
+        {
+          "op": "candidate",
+          "name": "Henry Harrison",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John McCabe",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerald Tench",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Michael Gallagher, Irish Elections 1922-44: Results and Analysis (PSAI Press, 1993), p. 63",
+          "title": "Irish Elections 1922-44: Results and Analysis",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf"
+        },
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis",
+          "publisher": "Michael Gallagher (PSAI Press, 1993), p. 63",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-11-11"
+        },
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 63",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Henry Harrison 1,919, John McCabe 1,610, Gerald Tench 315. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
+      "alsoBatches": [
+        "arith-audit-2026-11-11",
+        "w64-papers-2026-12-23"
+      ]
+    },
+    {
+      "batch": "ni-booklets-sweep-2026-10-30",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1982-10-20/south-antrim.json",
+      "source": {
+        "title": "The Electoral Office for Northern Ireland: 1982 Northern Ireland Assembly Election results records, summary sheet (page 2) and Constituency of South Antrim, pages 5-8",
+        "publisher": "The Electoral Office for Northern Ireland",
+        "url": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
+        "accessed": "2026-10-30"
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Billy Bell",
+          "set": {
+            "Status": "Elected",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Seamus Close",
+          "set": {
+            "Status": "Elected",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Gordon Mawhinney",
+          "set": {
+            "Status": "Elected",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Frank Millar",
+          "set": {
+            "Candidate_Id": "89297-jr"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "George Herron",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_Colour": "",
+            "Party_As_Printed": "U.U."
+          }
+        }
+      ],
+      "reason": "Billy Bell, Seamus Close and Gordon Mawhinney were also elected for South Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 7 of its 10 members elected. This Frank Millar is Frank Millar junior (born 1954), UUP candidate for South Antrim at the 1982 Assembly election and for Belfast West in 1987, not his father, who was elected for North Belfast as an Independent Unionist on the same day in 1982. Given the id 89297-jr, which the registry joins to his 1984 Belfast South Assembly by-election (Wikipedia: Frank Millar Jr). Nothing in the results changes. George Herron was not a candidate of the Ulster Unionist Party. The official sheet describes him as U.U. and the party's six candidates as O.U.P.; the Belfast News-Letter lists him twice as an Independent Unionist. Without his 1,797 votes the party has 188,277 votes, the 29.7% that articles on the election print for it.",
+      "category": "figures",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheet read on the page image; the News-Letter seen in search extracts of the Irish Newspaper Archives. Owner approval of 23 Dec 2026, on a second source.",
+      "alsoBatches": [
+        "elliott-flackes-1999-2026-11-06",
+        "w64-papers-2026-12-23"
+      ],
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, Frank Millar (junior), p. 352",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-11-06"
+        },
+        {
+          "title": "Frank Millar Jr",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Frank_Millar_Jr",
+          "accessed": "2026-11-06"
+        },
+        {
+          "title": "The Electoral Office for Northern Ireland: 1982 Northern Ireland Assembly Election results records, Constituency of South Antrim, page 5",
+          "publisher": "The Electoral Office for Northern Ireland",
+          "url": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Belfast News-Letter, 28 September 1982, p. 6, and 14 October 1982, p. 5",
+          "publisher": "Belfast News-Letter",
+          "url": null,
+          "accessed": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "batch": "party-research-2026-11-02",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-north-east.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 239 (printed SFWP; legend p. 100)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-11-02"
+      },
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil and Bye-Elections to Twenty-First Dáil (1977-1981), prefatory note 2 and the constituency tables",
+          "publisher": "Stationery Office, Dublin (Houses of the Oireachtas)",
+          "url": null,
+          "localCopy": "data/downloads/oireachtas-dail-pdfs/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3, 22 and 54",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The ballot read Sinn Féin The Workers' Party: the registered name changed from Sinn Féin on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn Féin' read as the Provisional party. Michael O'Donoghue stood for the Socialist Labour Party, not as an Independent: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Pat McCartan",
+          "set": {
+            "party": "Sinn Féin The Workers' Party",
+            "Party_As_Printed": "S.F.W.P.",
+            "Party_Name": "Sinn Féin The Workers' Party"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael O'Donoghue",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ]
+    },
+    {
+      "batch": "party-research-2026-11-02",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-north-west.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 240 (printed SFWP; legend p. 100)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-11-02"
+      },
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil and Bye-Elections to Twenty-First Dáil (1977-1981), prefatory note 2 and the constituency tables",
+          "publisher": "Stationery Office, Dublin (Houses of the Oireachtas)",
+          "url": null,
+          "localCopy": "data/downloads/oireachtas-dail-pdfs/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3, 23 and 54",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The ballot read Sinn Féin The Workers' Party: the registered name changed from Sinn Féin on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn Féin' read as the Provisional party. Matt Merrigan and Billy Keegan stood for the Socialist Labour Party, not as Independents: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Proinsias de Rossa",
+          "set": {
+            "party": "Sinn Féin The Workers' Party",
+            "Party_As_Printed": "S.F.W.P.",
+            "Party_Name": "Sinn Féin The Workers' Party"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Kenny",
+          "set": {
+            "party": "Sinn Féin The Workers' Party",
+            "Party_As_Printed": "S.F.W.P.",
+            "Party_Name": "Sinn Féin The Workers' Party"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Matthew Merrigan",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "William Keegan",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ]
+    },
+    {
+      "batch": "party-research-2026-11-02",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-west.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 241 (printed SFWP; legend p. 100)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-11-02"
+      },
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil and Bye-Elections to Twenty-First Dáil (1977-1981), prefatory note 2 and the constituency tables",
+          "publisher": "Stationery Office, Dublin (Houses of the Oireachtas)",
+          "url": null,
+          "localCopy": "data/downloads/oireachtas-dail-pdfs/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3, 28 and 54",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The ballot read Sinn Féin The Workers' Party: the registered name changed from Sinn Féin on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn Féin' read as the Provisional party. Ivor Nolan stood for the Socialist Labour Party, not as an Independent: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Mick Finnegan",
+          "set": {
+            "party": "Sinn Féin The Workers' Party",
+            "Party_As_Printed": "S.F.W.P.",
+            "Party_Name": "Sinn Féin The Workers' Party"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Tomas MacGiolla",
+          "set": {
+            "party": "Sinn Féin The Workers' Party",
+            "Party_As_Printed": "S.F.W.P.",
+            "Party_Name": "Sinn Féin The Workers' Party"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Anthony O'Hara",
+          "set": {
+            "party": "Anti H-Block",
+            "Party_As_Printed": "",
+            "partyInferred": true,
+            "partyBasis": "H-Block/Armagh prisoner candidate (An Phoblacht/Republican News, 20 June 1981, pp. 10-11); the ballot showed no description",
+            "Party_Name": "Anti H-Block"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Ivor Nolan",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ]
+    },
+    {
+      "batch": "arith-audit-2026-11-11",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/wexford.json",
+      "source": {
+        "title": "1981 General Election: Wexford",
+        "publisher": "ElectionsIreland.org",
+        "url": "https://electionsireland.org/result.cfm?election=1981&cons=232",
+        "accessed": "2026-11-11"
+      },
+      "reason": "The quota was 8,304: 49,820 valid votes for 5 seats, divided by 6 and rounded down, plus one, as the Electoral Act fixes it. The 9,965 shown was ElectionsIreland.org's, which lists Wexford 1981 with 4 seats; the 5 members returned are not in doubt. John Teehan stood for the Socialist Labour Party, not as an Independent: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
+      "category": "arithmetic",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 8304
+        },
+        {
+          "op": "candidate",
+          "name": "John Teehan",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3, 48 and 54",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ]
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/cork-borough.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 97",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "John Horgan stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Horgan",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: John Horgan 2,452. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/louth.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 107",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "James Coburn stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Coburn",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: James Coburn 5,666. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/meath.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 108",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "Richard McDonnell stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Richard McDonnell",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: Richard McDonnell 1,142. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/wexford.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 111",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "John Keating stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Keating",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: John Keating 2,654. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1977-06-16/dublin-artane.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil, pp. 21, 50 and 54",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Nomination Strategies in the Irish STV System: The Dail Elections of 1969, 1973 and 1977, p. 367",
+          "publisher": "British Journal of Political Science",
+          "url": "https://doi.org/10.1017/s0007123400001836",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Ireland at the Polls: The Dáil Election of 1977, ed. Howard R. Penniman (1978), pp. 183 and 185",
+          "publisher": "American Enterprise Institute, Washington",
+          "url": null,
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "The Irish general election, 1977 (1978), p. 26",
+          "publisher": "Parliamentary Affairs",
+          "url": "https://doi.org/10.1093/oxfordjournals.pa.a054240",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Irish Independent, 3 June 1977, p. 6, and 8 June 1977, p. 7; Irish Press, 8 June 1977, p. 7",
+          "publisher": "Irish Independent; Irish Press",
+          "url": null,
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "Noel Browne stood as Independent Labour in 1977, not for Labour, which had refused to ratify him. The Irish Independent and his own campaign committee call him that, and so does an article in Parliamentary Affairs. The official return prints his name without a party, where it prints (Lab.) after Labour's own candidates, and Ireland at the Polls counts his votes and seat outside Labour's. The official return gives Labour 186,410 votes, which is Civgraph's figure without him.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel C Browne",
+          "set": {
+            "party": "Independent Labour",
+            "Party_Name": "Independent Labour",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "Official volume read on the page images (pp. 21, 50, 54); the newspapers seen in search extracts of the Irish Newspaper Archives. The book prints press figures, so its Labour total is 186,412. Owner approval of 23 Dec 2026, on a second source."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/2005-05-05/belfast-west.json",
+      "source": {
+        "title": "The Electoral Office for Northern Ireland: Parliamentary Election results 2005, Constituency of Belfast West, page 8",
+        "publisher": "The Electoral Office for Northern Ireland",
+        "url": "https://web.archive.org/web/20111020162819/http://www.eoni.org.uk/parliamentary_election_results_2005.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "Chris McGimpsey stood for the Ulster Unionist Party, as the official result gives (Christopher David McGimpsey, UUP, 779 votes). The import had him as Alliance, which had no candidate in the constituency.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Chris McGimpsey",
+          "set": {
+            "Party_Name": "UUP",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner approval of 23 Dec 2026, on a second source."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3, 21 and 54",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "Noel Browne stood for the Socialist Labour Party, not as an Independent: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel C Browne",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dn-laoghaire.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3, 29 and 54",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "Dermot Boucher stood for the Socialist Labour Party, not as an Independent: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Dermot Boucher",
+          "set": {
+            "party": "Socialist Labour Party",
+            "Party_As_Printed": "S.L.P.",
+            "Party_Name": "Socialist Labour Party"
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026."
     }
   ]
 }

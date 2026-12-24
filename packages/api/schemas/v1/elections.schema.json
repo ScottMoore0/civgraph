@@ -1874,6 +1874,28 @@
                 "turnout"
               ]
             },
+            "agreeingArticles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "url",
+                  "note"
+                ]
+              }
+            },
             "partyTotalsOnly": {
               "type": "boolean"
             },

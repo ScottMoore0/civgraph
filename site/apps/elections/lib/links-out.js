@@ -18,6 +18,7 @@ export const LINKS_TEXT = Object.freeze({
   posted: 'posted',
   sourceTexts: 'Read in full',
   sourceTextPages: 'pages {pages}',
+  articlesHeading: 'Academic articles whose figures agree with these',
 });
 
 /**
@@ -25,6 +26,19 @@ export const LINKS_TEXT = Object.freeze({
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsCitationsContestAnswer} CitationsAnswer
  * @typedef {NonNullable<CitationsAnswer['literature']>[number]} LiteratureItem  one item, with the candidates it is for
  */
+
+/**
+ * The academic articles whose figures for the whole election agree with these results: one folded
+ * list with its count, each article linked, with the pages and which figures agree
+ * (packages/core/src/article-agreements.mjs). '' where there are none.
+ * @param {readonly { label: string, url: string, note?: string }[] | null | undefined} articles
+ */
+export function agreeingArticlesHtml(articles) {
+  const list = (articles || []).filter((a) => /^https:\/\//i.test(String(a.url || '')) && a.label);
+  if (!list.length) return '';
+  return `<details class="cg-details el-articles"><summary>${esc(LINKS_TEXT.articlesHeading)} (${list.length})</summary><ul class="cg-citations">`
+    + `${list.map((a) => `<li><a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a>${a.note ? ` <span class="el-muted">${esc(a.note)}</span>` : ''}</li>`).join('')}</ul></details>`;
+}
 
 /** @param {Record<string, ResultVolume>} volumes @param {string} electionKey */
 export const volumeFor = (volumes, electionKey) => volumes[electionKey] || null;

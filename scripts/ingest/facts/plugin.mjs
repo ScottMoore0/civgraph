@@ -19,6 +19,7 @@ export default definePlugin({
     { id: 'ulster-year-books', title: 'Ulster Year Book 1960-62 and 1973 (HMSO, Belfast)', publisher: 'HMSO', rights: 'OGL', note: 'Crown copyright; the owner reads them under the Open Government Licence (23 Dec 2026).' },
     { id: 'irish-almanacs', title: 'Irish Almanac and Yearbook of Facts 1997, 1998 and 1999 (Artcam)', publisher: 'Artcam Ireland', rights: 'facts-with-citation', note: 'The owner approved taking facts and data (23 Dec 2026); no text is copied and no scan is published.' },
     { id: 'ulster-street-directories', title: 'Belfast and Ulster street directories, 1843-1900 (Henderson; the Belfast and Province of Ulster Directory)', publisher: 'Public Record Office of Northern Ireland', url: 'https://www.nidirect.gov.uk/services/search-street-directories', rights: 'facts-with-citation', note: 'Names, offices and dates of office-holders only; no scan, no text, no address and no ordinary resident.' },
+    { id: 'academic-papers-stage6', title: 'Journal articles and chapters on Irish elections, parties, offices and census figures (the core-PDFs extraction, stage 6)', rights: 'facts-with-citation', note: 'Held privately by the owner; facts and references only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 23 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -48,6 +49,9 @@ export default definePlugin({
     academicLedgerReport: { env: 'CIVGRAPH_ACADEMIC_LEDGER_REPORT', description: 'where every ledger row the academic-ledger step reads and what became of it is written' },
     academicPre1801: { env: 'CIVGRAPH_ACADEMIC_PRE1801', description: 'the pre-1801 rows of the w58-academic ledger, ranks 28-31, as w59-academic prepared them (pre1801-rows.csv)' },
     academicPre1801Report: { env: 'CIVGRAPH_ACADEMIC_PRE1801_REPORT', description: 'where every pre-1801 row and what became of it is written (pre1801-import-report.csv)' },
+    stage6Papers: { env: 'CIVGRAPH_STAGE6_PAPERS', description: 'the staged extraction of 607 more papers and its comparison with the site (core-pdfs-catalogue stage6: facts.csv, import/)' },
+    stage6Images: { env: 'CIVGRAPH_STAGE6_IMAGES', description: 'the facts read on the page images of 28 of those papers, compared the same way (facts.csv, comparison_raw.csv)' },
+    stage6Report: { env: 'CIVGRAPH_STAGE6_REPORT', description: 'where every row of those papers and what became of it is written (agreements-report.csv)' },
     academicProtectorate: { env: 'CIVGRAPH_ACADEMIC_PROTECTORATE', description: 'the Irish members of the Protectorate Parliaments as w60-data prepared them (protectorate-import.csv: rank 19 of the w58-academic ledger with the 12 seats the page images put right)' },
     niYearbooks: { env: 'CIVGRAPH_NI_YEARBOOKS', description: 'the rows of the Northern Ireland Yearbooks as w64-yearbooks prepared them (yearbooks-import.csv: one a printed fact, its person matched by council, party and seat)' },
     booksOffices: { env: 'CIVGRAPH_BOOKS_OFFICES', description: 'the office holders of the Northern Ireland Yearbooks (all but the councils), the Ulster Year Books and the Irish Almanacs as w64-yearbooks prepared them (books-offices-import.json: institutions, offices, persons, tenures)' },
@@ -173,6 +177,22 @@ export default definePlugin({
     'ulster-directories': {
       title: 'Load the office-holders of the Belfast and Ulster street directories (data/offices/tenures/ulster-directories.json, 96 offices, persons from 912001)',
       argv: ['python', 'scripts/ingest/facts/import_ulster_directories.py', '--rows', '{input:ulsterDirectories}', '--write'],
+    },
+    // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
+    // complete from the start, each term on two sources read for this step (the table is in the importer). After every
+    // step above that writes a tenure file: it takes the held terms over under their published ids.
+    'heads-of-government': {
+      title: 'Load the heads of government and the Presidents of Ireland from the start (data/offices/tenures/heads-of-government.json, two offices, the rename of 1937)',
+      argv: ['python', 'scripts/ingest/facts/import_heads_of_government.py', '--write'],
+    },
+    // Then the 607 papers of stage 6: the facts that agree with the site, as citations; then the new ones that fit a record it has.
+    'papers-agreements': {
+      title: 'Cite the stage-6 papers where they agree (data/elections/article-agreements.json, web-checked-sources.json batch journal-figures-2026-12-23, tenures, party events)',
+      argv: ['python', 'scripts/ingest/facts/import_papers_agreements.py', '--stage6', '{input:stage6Papers}', '--images', '{input:stage6Images}', '--records', '{input:recordsDb}', '--report', '{input:stage6Report}', '--write'],
+    },
+    'papers-new-facts': {
+      title: 'Load the new facts of the stage-6 papers (data/offices/tenures/academic-papers.json, party events, dates of birth and death)',
+      argv: ['python', 'scripts/ingest/facts/import_papers_new_facts.py', '--stage6', '{input:stage6Papers}', '--images', '{input:stage6Images}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

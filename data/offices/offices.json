@@ -4325,12 +4325,19 @@
    "institution": "ni-government",
    "jurisdiction": "northern-ireland",
    "kind": "head-of-government",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
+   "start": "1921-06-07",
+   "startPrecision": "day",
+   "end": "1973-07-18",
+   "endPrecision": "day",
    "nameHistory": [],
-   "citations": []
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23"
+    }
+   ]
   },
   {
    "id": "ni-senate-opposition-leader",
@@ -4809,17 +4816,79 @@
    "citations": []
   },
   {
+   "id": "ie-president-dail-eireann",
+   "name": "President of Dáil Éireann",
+   "institution": "dail-eireann",
+   "jurisdiction": "ireland",
+   "kind": "head-of-government",
+   "start": "1919-01-22",
+   "startPrecision": "day",
+   "end": "1922-12-06",
+   "endPrecision": "day",
+   "nameHistory": [
+    {
+     "name": "President of the Ministry",
+     "note": "an earlier title"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    }
+   ]
+  },
+  {
+   "id": "ie-president-executive-council",
+   "name": "President of the Executive Council",
+   "institution": "ie-government",
+   "jurisdiction": "ireland",
+   "kind": "head-of-government",
+   "start": "1922-12-06",
+   "startPrecision": "day",
+   "end": "1937-12-29",
+   "endPrecision": "day",
+   "nameHistory": [],
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Constitution of the Irish Free State (Saorstát Éireann) Act, 1922",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/html",
+     "note": "in operation from 6 December 1922"
+    },
+    {
+     "kind": "official",
+     "title": "Bunreacht na hÉireann",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+     "note": "in operation from 29 December 1937"
+    }
+   ]
+  },
+  {
    "id": "taoiseach",
    "name": "Taoiseach",
    "institution": "ie-government",
    "jurisdiction": "ireland",
    "kind": "head-of-government",
-   "start": null,
-   "startPrecision": null,
+   "start": "1937-12-29",
+   "startPrecision": "day",
    "end": null,
    "endPrecision": null,
    "nameHistory": [],
-   "citations": []
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Bunreacht na hÉireann",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+     "note": "in operation from 29 December 1937"
+    }
+   ]
   },
   {
    "id": "uk-home-secretary",
@@ -24333,6 +24402,22 @@
      "title": "Public Expenditure, National Development Plan Delivery and Reform (Alteration of Name of Department and Title of Minister) Order 2025 (S.I. No. 243 of 2025)",
      "publisher": "Government of Ireland",
      "url": "https://www.irishstatutebook.ie/eli/2025/si/243/made/en/html"
+    }
+   ]
+  },
+  {
+   "fromName": "President of the Executive Council",
+   "from": "ie-president-executive-council",
+   "toName": "Taoiseach",
+   "to": "taoiseach",
+   "date": "1937-12-29",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Bunreacht na hÉireann",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+     "note": "in operation from 29 December 1937"
     }
    ]
   }

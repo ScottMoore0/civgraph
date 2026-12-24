@@ -98,7 +98,7 @@ export function officeBody(record, { canonical, links } = {}) {
       h.start ? dateText(h.start) : h.inPostBy || '',
       html`${h.end ? dateText(h.end) : h.stillInPost || ''}${h.note ? html`<br><span class="cg-muted">${h.note}</span>` : ''}`,
       [BEGAN[h.began || ''] || h.began, ENDED[h.ended || ''] || h.ended].filter(Boolean).join('; '),
-      refMarks(holderRefs[i]),
+      refMarks(holderRefs[i], { max: 8 }),
     ]),
   });
 

@@ -24,7 +24,7 @@ import { renderReferendum } from './referendum.js';
 import { recallPetitionHtml } from './recall-petition.js';
 import { ballotPapersHtml } from '../lib/ballot-papers.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
-import { LINKS_TEXT, literatureHtml, sourceTextsHtml, volumeFor } from '../lib/links-out.js';
+import { LINKS_TEXT, agreeingArticlesHtml, literatureHtml, sourceTextsHtml, volumeFor } from '../lib/links-out.js';
 import { pagesOnlyContest, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { resultVolumes, sourceTextsFor } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { areaResultsFrame, mountAreaResults } from './area-results.js';
@@ -242,6 +242,7 @@ export async function render(root, route, ctx) {
       ${volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}. ${esc(LINKS_TEXT.volumeNote)}</span></p>` : ''}
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
       ${sourceTextsHtml(sourceTextsFor({ bodySlug: detail.bodySlug, from: detail.date, to: detail.date }))}
+      ${agreeingArticlesHtml(detail.agreeingArticles)}
       ${literatureHtml(literature)}
     </section>`;
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.

@@ -398,6 +398,12 @@ export interface ElectionsDetailAnswer {
       } | null);
       [key: string]: unknown;
     };
+    agreeingArticles?: {
+      label: string;
+      url: string;
+      note: string;
+      [key: string]: unknown;
+    }[];
     partyTotalsOnly?: boolean;
     partyTotals?: {
       electorate: number;
