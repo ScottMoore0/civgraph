@@ -37,8 +37,8 @@ test.describe('census returns', () => {
   test.setTimeout(150000);
 
   test.beforeEach(async ({ page }) => {
-    await page.route(/data\/census\/derived\/townlands\/([^?]+)/, (route) => {
-      const body = FILES[/townlands\/([^?]+)/.exec(route.request().url())[1]];
+    await page.route(/data\/census\/derived\/townlands\/returns-[\d-]+\/([^?]+)/, (route) => {
+      const body = FILES[/returns-[\d-]+\/([^?]+)/.exec(route.request().url())[1]];
       return body ? route.fulfill({ body, contentType: 'text/plain' }) : route.fulfill({ status: 404 });
     });
   });

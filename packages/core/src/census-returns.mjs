@@ -18,7 +18,8 @@
 /** @typedef {{ title: string, rows: { label: string, texts: string[] }[] }} ReturnsGroup a subject's figures, a text a census */
 /** @typedef {{ header: string[], rows: Record<string, string>[] }} Table */
 
-export const RETURNS_FOLDER = 'data/census/derived/townlands';
+/** Dated: a file on R2 is never overwritten, so corrected tables take a new folder (24 Dec 2026: each place joined to its own townland). */
+export const RETURNS_FOLDER = 'data/census/derived/townlands/returns-2026-12-24';
 export const RETURNS_YEARS = /** @type {const} */ (['1901', '1911']);
 /** Fewer homes than this, and the figures describe a few families. */
 const FEW_HOMES = 5;

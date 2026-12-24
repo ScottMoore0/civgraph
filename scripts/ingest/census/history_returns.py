@@ -3,7 +3,8 @@
 Reads the totals made privately from the National Archives' census returns (CIVGRAPH_CENSUS_RETURNS_DIR: one CSV a year
 by division and one by townland or street) and writes
   data/census/derived/ireland-1901-1911-returns-ded.csv   the divisions, one row a feature of eds-1911
-  data/census/derived/townlands/<county>-returns-<year>.csv, returns-index.json (--townlands)   every townland, street and division
+  data/census/derived/townlands/returns-<date>/<county>-returns-<year>.csv, returns-index.json (--townlands)   every townland,
+                                                           street and division: a new folder each time, as R2 files are never overwritten
   data/database/data-entries/history-returns.json          the statistics
 
 A division whose count is more than 10% from its printed population has no figures. Some divisions the archive files
@@ -24,6 +25,7 @@ from pathlib import Path
 
 from history_entries import CC_BY, DED_1911, entry
 from history_lib import REPO, share, whole
+from returns_townlands import join, town_key
 
 OUT_CSV = REPO / 'data/census/derived/ireland-1901-1911-returns-ded.csv'
 OUT_ENTRIES = REPO / 'data/database/data-entries/history-returns.json'
@@ -100,30 +102,34 @@ def letters(name):
 
 
 def read_places(folder):
-    """{county: {'t': {townland id: place}, 's': {(division, letters of the name): place}}}. A townland the archive files in parts is added up."""
+    """{county: {'t': {townland id: place}, 's': {(division, letters of the name): place}}}. A townland the archive files in parts is
+    added up. Which townland a place is: returns_townlands.py, from the townland map (map-townlands.csv: the divisions each
+    townland lies in) and the printed people (townland-print.csv, town-print.csv)."""
     out = defaultdict(lambda: {'t': {}, 's': {}})
+    townlands, printed, towns = defaultdict(dict), defaultdict(dict), defaultdict(lambda: defaultdict(int))
+    for r in rows(folder / 'map-townlands.csv'):
+        townlands[r['county']][r['id']] = (r['name'], r['divisions'].split(), r['next_to'].split())
+    for r in rows(folder / 'townland-print.csv'):
+        printed[r['county'], int(r['year'])][r['id']] = whole(r['people'])
+    for r in rows(folder / 'town-print.csv'):
+        for code in {r['code'], ''}:
+            towns[r['county'], int(r['year'])][code, town_key(r['name'])] += whole(r['people'])
     # The archive's names that need a hand: a 0 it has for "nil" (Mun0ly is Munnilly), a filing note, a house number.
     right = {r['archive_name']: r['name'] for r in rows(folder / 'place-name-fixes.csv')}
     for year in YEARS:
-        for r in rows(folder / f'ireland-{year}-returns-townland.csv.gz'):
-            name = place_name(r['townland'])
-            unit, name, tid = r['unit'], right.get(name, name), re.sub(r'\.0$|^nan$', '', r['tid'] or '')
-            group, new = out[county_file(r['county'])], {'name': '', 'divisions': set()}
-            place = group['t'].setdefault(tid, new) if tid else group['s'].setdefault((unit, letters(name)), new)
-            place['name'] = place['name'] or (in_words(r['printed_name']) if tid else '') or name
-            place['divisions'].add(unit)
-            place[year] = add(place.get(year), figures(r, r['county'], year))
-    for group in out.values():
-        # A place known as a townland in one census only: the same name in the same division in the other is that townland.
-        named = defaultdict(list)
-        for tid, p in group['t'].items():
-            for unit in p['divisions']:
-                named[unit, letters(p['name'])].append(tid)
-        for key, p in list(group['s'].items()):
-            same = [group['t'][tid] for tid in named.get(key, [])]
-            if len(same) == 1 and not any(year in p and year in same[0] for year in YEARS):
-                same[0].update({year: p[year] for year in YEARS if year in p})
-                del group['s'][key]
+        filed = defaultdict(dict)
+        for at, r in enumerate(rows(folder / f'ireland-{year}-returns-townland.csv.gz')):
+            filed[county_file(r['county'])][at] = r
+        for county, lines in filed.items():
+            joined = join({at: (r['townland'], r['unit'].split('+') if r['unit'] else [], whole(r['persons'])) for at, r in lines.items()}, townlands[county], printed[county, year], towns[county, year])
+            for at, r in lines.items():
+                name, tid = place_name(r['townland']), joined.get(at)
+                unit, name = r['unit'], right.get(name, name)
+                group, new = out[county], {'name': in_words(townlands[county][tid][0]) if tid else name, 'divisions': set()}
+                # Without a settled division, the archive's own name for it keeps two Main Streets apart.
+                place = group['t'].setdefault(tid, new) if tid else group['s'].setdefault((unit or r['ded'], letters(name)), new)
+                place['divisions'].add(unit)
+                place[year] = add(place.get(year), figures(r, r['county'], year))
     return out
 
 
@@ -140,7 +146,7 @@ def write_counties(folder, divisions, target):
         for tid in group['t']:
             where['ni' if county in NORTH else 'roi'].setdefault(tid, []).append(i)
         lines = [(tid, 'townland', p['name'], ' '.join(sorted(filter(None, p['divisions']))), p) for tid, p in sorted(group['t'].items(), key=lambda x: int(x[0]))]
-        lines += [('', 'place', p['name'], unit, p) for (unit, _), p in sorted(group['s'].items())]
+        lines += [('', 'place', p['name'], ''.join(p['divisions']), p) for _, p in sorted(group['s'].items(), key=lambda x: x[0])]
         for line in lines:
             for code in re.split(r'[ +]', line[3]):
                 if code:
