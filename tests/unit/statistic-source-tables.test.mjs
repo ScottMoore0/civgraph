@@ -31,3 +31,20 @@ test('a table is counted once however many maps are made from it; what is not kn
   assert.equal(count, 2);
   assert.deepEqual(problems.map((p) => p.slice(0, 2)), ['d:', 'e:', 'f:']);
 });
+
+test('the census county books of 1851 to 1911 by the census their title names (w64-townlands)', () => {
+  const book = (year) => `Census of Ireland, ${year}, county books: religion in each parish (Central Statistics Office copies)`;
+  assert.deepEqual(tables('1851 townland table', book(1851)).tables, ['1851 townland table']);
+  assert.deepEqual(tables('Townland tables', book('1851 and 1911')).tables, ['1851 townland table', '1911 townland table']);
+  assert.deepEqual(tables('Table XXIX', book(1901)).tables, ['1901 Table XXIX']);
+  assert.notDeepEqual(tables('Table XXIX', book(1901)).tables, tables('Table XXIX', book(1911)).tables); // the same number in two censuses is two tables
+  assert.deepEqual(tables('Table XXIX').unknown, ['Table XXIX']); // no census named: reported, not guessed
+  assert.deepEqual(tables('Townland tables', 'a page somewhere').unknown, ['Townland tables']);
+});
+
+test('the household returns of 1901 and 1911 are forms, not a table (w64-returns); an entry of no table from anywhere else is still reported', () => {
+  const returns = { id: 'r', source: { url: 'https://nationalarchives.ie/collections/search-the-census/' } };
+  assert.deepEqual(countSourceTables([returns, { id: 'a', table: 'KS402NI' }]), { count: 1, problems: [] });
+  assert.deepEqual(countSourceTables([{ id: 'g', source: { url: 'https://example.org/' } }]).problems.map((p) => p.slice(0, 2)), ['g:']);
+  assert.deepEqual(countSourceTables([{ ...returns, table: 'a page somewhere' }]).problems.map((p) => p.slice(0, 2)), ['r:']); // a table named is still checked
+});

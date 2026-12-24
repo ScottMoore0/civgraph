@@ -12,15 +12,22 @@
  *   - the census figures the Belfast and Ulster street directories repeat, once for every year they are drawn;
  *   - a printed census volume's table by its census, volume and number (1936 Volume 1 Table 11);
  *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413);
- *   - a report's table by its author, year and first page (Harrison 1972 p. xvi).
+ *   - a report's table by its author, year and first page (Harrison 1972 p. xvi);
+ *   - a table of the census county books of 1851 to 1911 by its census, which the source's title
+ *     names: the townland table (1851 townland table) or a numbered one (Table XXIX of 1901).
  * A spreadsheet that is not a publisher's table (irish.xlsx, Phelim Birch's own from the census
- * reports) is not one. Anything else is a problem the catalogue check reports, never a guess. Pure.
+ * reports) is not one, nor are the census household returns of 1901 and 1911, which Civgraph
+ * totalled from the forms (w64-returns). Anything else is a problem the catalogue check reports, never a guess. Pure.
  */
 
-/** @typedef {{ id: string, table?: string, source?: { title?: string } }} SourcedEntry */
+/** @typedef {{ id: string, table?: string, source?: { title?: string, url?: string } }} SourcedEntry */
 
 /** Sources that are a file of figures gathered from tables, not a table. */
 const NOT_TABLES = new Set(['irish.xlsx']);
+/** Sources, by address, that are forms rather than tables: the National Archives' 1901 and 1911 household returns. */
+const NOT_TABLE_SOURCES = new Set(['https://nationalarchives.ie/collections/search-the-census/']);
+/** The censuses a county-book source names: "Census of Ireland, 1851 and 1911, county books: ...". */
+const COUNTY_BOOK_YEARS = /^Census of Ireland, (\d{4})(?: and (\d{4}))?, county books/;
 /** The builder's variables an all-island entry gives by name (scripts/ingest/census/build_island_stats.py). @type {Record<string, string>} */
 const BUILDER_NAMES = { 'Ethnic Group': 'ETHNIC_GROUP_INTERMEDIATE', Religion: 'RELIGION_BELONG_TO_DVO', Tenure: 'HH_TENURE_AGG7' };
 
@@ -38,7 +45,8 @@ export function sourceTables(entry) {
   const listed = String(entry.table || '').replace(/^Tables (\d+) and (\d+)$/, 'Table $1; Table $2').replaceAll('Flexible Table Builder, ', 'Flexible Table Builder:');
   for (const part of listed.split(/; | and |, /)) {
     const code = part.trim();
-    if (NOT_TABLES.has(code)) continue;
+    // No table named is not a table of no name: the count below reports such an entry unless its source is listed.
+    if (!code || NOT_TABLES.has(code)) continue;
     const builder = /^Flexible Table Builder(?::(\w+)| \(([^)]+)\))?$/.exec(code);
     if (builder) {
       const variable = builder[1] || BUILDER_NAMES[String(builder[2])];
@@ -63,6 +71,15 @@ export function sourceTables(entry) {
     else if (/^Harrison 1972 p\. [ivxlc]+$/.test(code)) tables.push(code);
     // The town figures of the censuses of 1851 to 1891, as the street directories repeat them (history_town_populations.py).
     else if (code === 'Ulster street directories') tables.push(code);
+    // The census county books of 1851 to 1911 (w64-townlands): a census's townland table, or a
+    // numbered table of the census the title names (Table XXIX is in 1901 and in 1911).
+    else if (/^\d{4} townland table$/.test(code)) tables.push(code);
+    else if (code === 'Townland tables' || /^Table [IVXLC]+$/.test(code)) {
+      const years = (COUNTY_BOOK_YEARS.exec(title) || []).slice(1).filter(Boolean);
+      if (code === 'Townland tables' && years.length) for (const year of years) tables.push(`${year} townland table`);
+      else if (years.length === 1) tables.push(`${years[0]} ${code}`);
+      else unknown.push(code);
+    }
     else if (/^(MS-)?[A-Z]+\d+[A-Z\d]*$|^COUNTY_NI$|^[A-Z]{5,}$/.test(code)) tables.push(code);
     else unknown.push(code);
   }
@@ -82,7 +99,8 @@ export function countSourceTables(entries) {
   for (const entry of entries) {
     const { tables, unknown } = sourceTables(entry);
     for (const t of tables) all.add(t);
-    if (unknown.length || (!tables.length && !NOT_TABLES.has(String(entry.table)))) problems.push(`${entry.id}: its source table "${entry.table || ''}" is not one the count knows (scripts/build/catalogue/source-tables.mjs)`);
+    const forms = !entry.table && NOT_TABLE_SOURCES.has(String(entry.source?.url || ''));
+    if (unknown.length || (!tables.length && !forms && !NOT_TABLES.has(String(entry.table)))) problems.push(`${entry.id}: its source table "${entry.table || ''}" is not one the count knows (scripts/build/catalogue/source-tables.mjs)`);
   }
   return { count: all.size, problems };
 }
