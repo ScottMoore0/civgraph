@@ -1,8 +1,8 @@
 // The Townlands page: choose a county, find a townland, read its figures; the address keeps the townland. The county's
-// tables are the fixture of tests/unit/townlands.test.mjs, answered in place of the data origin.
+// tables are the fixture of townlands.test.mjs, answered in place of the data origin.
 const path = require('node:path');
 const { readFileSync } = require('node:fs');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 const FIXTURES = path.join(__dirname, '..', 'fixtures', 'townlands');
 

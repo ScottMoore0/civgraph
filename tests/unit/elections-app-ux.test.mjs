@@ -1,7 +1,7 @@
 /**
  * The Elections app's speed, load failures, counts on a phone and Dáil change figures
  * (w47-elections-ux, 6 Dec 2026). Pure parts only: no network, no records build. The page as a
- * reader meets it is tests/browser/elections-ux.spec.cjs.
+ * reader meets it is elections-ux.spec.cjs.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

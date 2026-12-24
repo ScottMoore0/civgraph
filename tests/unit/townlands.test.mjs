@@ -12,7 +12,8 @@ import {
 } from '../../site/assets/pages/js/townlands-model.js';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
-const [people, houses, land, about] = TABLES.map((table) => parseCsv(read(`tests/fixtures/townlands/kildare-${table}.csv`)).rows);
+const fixture = (table) => readFileSync(new URL(`../fixtures/townlands/kildare-${table}.csv`, import.meta.url), 'utf8');
+const [people, houses, land, about] = TABLES.map((table) => parseCsv(fixture(table)).rows);
 const of = (rows, id) => rows.find((row) => row.Id === id);
 const entries = JSON.parse(read('data/database/data-entries/history-townlands.json')).dataEntries;
 
@@ -61,7 +62,7 @@ test('the statistics: 32 counties each, one table a county, and columns the tabl
   const parishes = entries.filter((e) => e.areaType === 'Civil parish');
   assert.equal(townlands.length, 19);
   assert.equal(parishes.length, 12);
-  const header = Object.fromEntries(TABLES.map((table) => [table, Object.keys(parseCsv(read(`tests/fixtures/townlands/kildare-${table}.csv`)).rows[0])]));
+  const header = Object.fromEntries(TABLES.map((table) => [table, Object.keys(parseCsv(fixture(table)).rows[0])]));
   for (const entry of townlands) {
     assert.equal(entry.parts.length, 32, entry.id);
     assert.equal(new Set(entry.parts.map((p) => p.csv)).size, 32, entry.id);
