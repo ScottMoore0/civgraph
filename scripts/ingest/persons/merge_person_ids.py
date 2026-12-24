@@ -62,6 +62,7 @@ import confirmed_merge_log
 import display_names
 import ei_relatives
 import kept_apart
+import person_join_rule
 import person_lifespans
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,6 +88,10 @@ SUCCESSOR_SUFFIX = re.compile(r'\b(jn?r|jun|junior|sn?r|sen|senior|[IVX]{2,})\b'
 CONFIRMED = os.path.join(PERS, 'person_id_confirmed_merges.csv')
 # IrelandElection.com person ids that are ElectionsIreland ones; see build_ie_ei_crosswalk.py.
 IE_EI_CROSSWALK = os.path.join(PERS, 'ie-ei-crosswalk.csv')
+
+
+# The classes that join on a pattern; the others record a source or a person's check.
+RULE_CLASSES = {'LGR-2014', 'SAME-SEAT-SEQUENCE', 'STRAY-INTO-CURATED'}
 
 
 def crosswalk_pairs(obs):
@@ -285,11 +290,13 @@ def observations():
     from build_person_registry_v2 import declared_identity, declared_row, label_blanked_identity_keys
     blanked = label_blanked_identity_keys()
     obs = collections.defaultdict(list)
+    rule = person_join_rule.Reader(REPO)
     for f in sorted(glob.glob(os.path.join(META, '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
         key, body = d.get('key'), d.get('bodySlug') or ''
         yr = str(d.get('date') or '')[:4]
         for r in d.get('results') or []:
+            contest = rule.contest(d, r)
             con = str(r.get('constituency') or '').strip()
             for c in (r.get('candidates') or []):
                 pid = c.get('personId')
@@ -304,6 +311,7 @@ def observations():
                                  'date': str(d.get('date') or ''),
                                  'party': party_of(c),
                                  'src': src,
+                                 'facts': rule.candidacy(contest, c),
                                  'off': list(c.get('officialPersonIds') or []),
                                  # the generation the cleaned name carries ("Jnr", "Snr", "III": name-suffixes.mjs)
                                  'suffix': str((c.get('nameParts') or {}).get('suffix') or '')})
@@ -350,6 +358,7 @@ def main():
             bykey[m].append(e['personId'])
 
     merges, skipped = [], collections.Counter()
+    logged = {(r['class'], r['keep'], r['drop']) for r in person_join_rule.read_rows(LOG)}
     seen = set()
     for m, pids in bykey.items():
         pids = sorted(set(pids))
@@ -515,6 +524,13 @@ def main():
                 if cls is None:
                     continue
                 keep, drop = (a, b) if a < b else (b, a)
+                # The classes that rest on the name and a pattern need two facts besides the name, no gap
+                # of more than 15 years and no move across the border (person_join_rule.py; owner, 23 Dec
+                # 2026). A merge the log holds from before the rule is made again: the owner decides those.
+                if cls in RULE_CLASSES and (cls, str(keep), str(drop)) not in logged \
+                        and not person_join_rule.supported([x['facts'] for x in oa], [x['facts'] for x in ob]):
+                    skipped[f'{cls}: fewer than two facts besides the name, a long gap or the border'] += 1
+                    continue
                 merges.append({'class': cls, 'keep': keep, 'drop': drop,
                                'name': ents[keep]['displayName'],
                                'keep_years': f"{ents[keep].get('firstYear')}-{ents[keep].get('lastYear')}",

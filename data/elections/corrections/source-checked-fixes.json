@@ -109,6 +109,7 @@
     "w59-papers-doubts-2026-12-18": "A doubt left open by w57/w58-papers settled by two independent sources: County Dublin's electorate at the general election of 1835 is 2,132 in both the return of 1836 (H.C. 1836 (227)) and Walker's volume, not the 2,478 shown (Stooks Smith's figure, carried by Wikipedia). Also corrects the Walker page cited for County Sligo 1835 (printed p. 60; p. 76 was the scan's page). Owner brief of 18 Dec 2026 (stream w59-papers).",
     "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
     "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers).",
+    "w64-facts-2026-12-23": "Enniskillen Borough, 20 May 1964: two votes, one candidate's initial, and each ward's electorate, total poll and spoiled papers, from the Fermanagh Herald and the Impartial Reporter (owner approval, 23 December 2026).",
     "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures)."
   },
   "records": [
@@ -296480,17 +296481,45 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/flg77.htm",
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Local Government Election Results 1977, Lisburn Area B (declaration sheet: W. G. Bleakes \"O. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "News Letter, 5 May 1977, p. 6: nominations, \"William George Bleakes (Off. Un.)\"",
+          "publisher": "Belfast News-Letter (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BNL19770505.1.6",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Belfast Telegraph, 5 May 1977, p. 7: nominations, \"William George Bleakes (Off. U)\"",
+          "publisher": "Belfast Telegraph (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770505.1.7",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1977, p. 13: first count, \"W. G. Bleakes (Off U) 606\"",
+          "publisher": "Belfast Telegraph (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770520.1.13",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
         }
       ],
-      "reason": "William Bleakes and John Curry were United Ulster Unionist Party candidates, not UUP: ARK labels them UUUP. Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats (2 in Lisburn), which Civgraph had counted as UUP; with these labels every council's UUP and UUUP seats agree with the book.",
+      "reason": "John Curry was a United Ulster Unionist Party candidate, not UUP: ARK labels him UUUP. William Bleakes was an Official Unionist: the Electoral Office's declaration sheet, the News Letter and the Belfast Telegraph all say so. ARK has him as UUUP, and Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats, 2 of them in Lisburn; without him it has 11, 1 in Lisburn, and the UUP has 177 where the book has 176.",
       "category": "party-labels",
       "operations": [
         {
           "op": "candidate",
           "name": "William Bleakes",
           "set": {
-            "Party_Name": "UUUP",
-            "Party_As_Printed": "UUUP/UUUC"
+            "Party_Name": "UUP",
+            "Party_As_Printed": "O. Un."
           }
         },
         {
@@ -296501,6 +296530,9 @@
             "Party_As_Printed": "UUUP/UUUC"
           }
         }
+      ],
+      "alsoBatches": [
+        "w64-facts-2026-12-23"
       ]
     },
     {
@@ -463401,6 +463433,146 @@
       ]
     },
     {
+      "batch": "w64-facts-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/east-ward.json",
+      "source": {
+        "title": "Fermanagh Herald, 30 May 1964, p. 5: electorate, total poll, percentage and every candidate's votes, ward by ward",
+        "publisher": "Fermanagh Herald (via the Irish Newspaper Archives, search extract)",
+        "url": "https://irishnewsarchive.com/?a=d&d=FMH19640530.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Impartial Reporter and Farmers' Journal, 28 May 1964, p. 7 (\"Enniskillen Election\"): names, votes and turnout",
+          "publisher": "Impartial Reporter (read from the page image)",
+          "url": null,
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Irish News, 1 May 1964, p. 1: the East Ward Unionists selected F. W. Hart",
+          "publisher": "Irish News (via the Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=INW19640501.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "Hart had 690 votes and Crawford 685, as the Fermanagh Herald and the Impartial Reporter both print; the Belfast Telegraph's table has 691 and 686. The Telegraph's \"P. W. Hart\" is F. W. Hart in the Impartial Reporter and the Irish News, and Fred in the Herald. The electorate (1,061), total poll (859) and spoiled papers (4) are the Herald's: 81 per cent, which agrees with \"more than 80\" in the Impartial Reporter.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1061"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "859"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "4"
+        },
+        {
+          "op": "candidate",
+          "name": "F. W. Hart",
+          "set": {
+            "Candidate_First_Pref_Votes": "690.00",
+            "Total_Votes": "690.00"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "George Crawford",
+          "set": {
+            "Candidate_First_Pref_Votes": "685.00",
+            "Total_Votes": "685.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w64-facts-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/north-ward.json",
+      "source": {
+        "title": "Fermanagh Herald, 30 May 1964, p. 5: electorate, total poll, percentage and every candidate's votes, ward by ward",
+        "publisher": "Fermanagh Herald (via the Irish Newspaper Archives, search extract)",
+        "url": "https://irishnewsarchive.com/?a=d&d=FMH19640530.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Impartial Reporter and Farmers' Journal, 28 May 1964, p. 7 (\"Enniskillen Election\"): names, votes and turnout",
+          "publisher": "Impartial Reporter (read from the page image)",
+          "url": null,
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate (1,197), total poll (659) and spoiled papers (7) are the Fermanagh Herald's. Its table gives 55 per cent and its text 54.89; the Impartial Reporter has \"just over 54\".",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1197"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "659"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "batch": "w64-facts-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/south-ward.json",
+      "source": {
+        "title": "Fermanagh Herald, 30 May 1964, p. 5: electorate, total poll, percentage and every candidate's votes, ward by ward",
+        "publisher": "Fermanagh Herald (via the Irish Newspaper Archives, search extract)",
+        "url": "https://irishnewsarchive.com/?a=d&d=FMH19640530.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Impartial Reporter and Farmers' Journal, 28 May 1964, p. 7 (\"Enniskillen Election\"): names, votes and turnout",
+          "publisher": "Impartial Reporter (read from the page image)",
+          "url": null,
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate (692), total poll (567) and spoiled papers (3) are the Fermanagh Herald's: 82 per cent, which agrees with \"over 81\" in the Impartial Reporter.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "692"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "567"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "3"
+        }
+      ]
+    },
+    {
       "batch": "w62-labels-bh-2026-12-23",
       "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/ballymena-area-a.json",
       "source": {
@@ -464933,9 +465105,23 @@
           "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 134: Elizabeth Seawright printed \"Protestant Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "News Letter, 27 April 1993, p. 42: nominations for Court, \"Elizabeth Seawright (Prot. Un.)\"",
+          "publisher": "Belfast News-Letter (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BNL19930427.1.42",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
         }
       ],
-      "reason": "Joseph Coggle stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "reason": "Joseph Coggle stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent. Elizabeth Seawright stood on 19 May 1993 as Protestant Unionist, as the Electoral Office's declaration sheet and the News Letter print; Civgraph had the Progressive Unionist Party, as ARK does.",
       "category": "party-labels",
       "operations": [
         {
@@ -464946,7 +465132,19 @@
             "Party_As_Printed": "Independent Unionist",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Elizabeth Seawright",
+          "set": {
+            "Party_Name": "Protestant Unionist",
+            "Party_As_Printed": "Protestant Unionist",
+            "Party_Colour": "#d46a4c"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w64-facts-2026-12-23"
       ]
     },
     {

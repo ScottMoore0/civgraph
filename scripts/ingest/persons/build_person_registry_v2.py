@@ -38,6 +38,7 @@ import display_names
 import ei_relatives
 import kept_apart
 import person_id_issued
+import person_join_rule
 import person_lifespans
 import published_person_ids
 
@@ -296,6 +297,7 @@ def scan():
     rows = []
     councils = {}
     blanked, blanked_used = label_blanked_identity_keys(), set()
+    rule = person_join_rule.Reader(REPO)
     def council_of(source_file):
         if not source_file:
             return ''
@@ -314,6 +316,7 @@ def scan():
         date = str(d.get('date') or '')
         yr = date[:4]
         for r in d.get('results') or []:
+            contest = rule.contest(d, r)
             area = council_area(council_of(r.get('sourceFile'))) if d.get('bodySlug') == 'ireland-local' else ''
             for c in (r.get('candidates') or []):
                 nm = (c.get('name') or '').strip()
@@ -337,7 +340,8 @@ def scan():
                              'year': int(yr) if yr.isdigit() else 0,
                              'date': date,
                              'party': party_of(c),
-                             'off': official_ids(c)})
+                             'off': official_ids(c),
+                             'facts': rule.candidacy(contest, c)})
     check_label_blanked_used(blanked, blanked_used)
     return rows
 
@@ -840,6 +844,18 @@ def main():
                 by_name[nm].append(k)
     apart_rules = kept_apart.load()
     merges, review = {}, []
+    # A NAME IS NOT ENOUGH (person_join_rule.py; owner, 23 Dec 2026). A name join between two systems
+    # that the last registry did not make already needs two facts besides the name, no gap of more than
+    # 15 years and no move across the border. Without them the two stay two people, which can be seen
+    # and mended. A join the last registry made is not undone here: the owner decides those.
+    held_by_rule = []
+
+    def new_and_unsupported(ks):
+        if set.intersection(*[prev_by_source.get(k[1], set()) for k in ks]):
+            return False
+        return any(not person_join_rule.supported([r['facts'] for r in groups[k]],
+                                                  [r['facts'] for o in ks if o != k for r in groups[o]]) for k in ks)
+
     for nm, keys in by_name.items():
         if len(keys) < 2:
             continue
@@ -858,11 +874,17 @@ def main():
                     and not any(kept_apart.apart(apart_rules, kept_apart.group_keys(groups[a]),
                                                  kept_apart.group_keys(groups[b]))
                                 for i, a in enumerate(keys) for b in keys[i + 1:]):
+                if new_and_unsupported(keys):
+                    held_by_rule.append(nm)
+                    review.append(nm)
+                    continue
                 for k in keys[1:]:
                     merges[k] = keys[0]
                 continue
         review.append(nm)
     review = set(review)
+    if held_by_rule:
+        print(f'{len(held_by_rule):,} new name join(s) held back by the rule on joins: ' + ', '.join(sorted(held_by_rule)[:12]))
 
     merged = collections.defaultdict(list)
     for k, v in groups.items():

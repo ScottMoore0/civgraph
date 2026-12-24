@@ -536,7 +536,7 @@ export function decideForenameFill(target, pool) {
  * @property {string} [first]          the forename (resolved only)
  * @property {string} [middle]         the written-out middle name a held abbreviation stands for (resolved only)
  * @property {string} [initialIs]      with `first`: the printed initial is this second forename, and `first` is a forename the
- *                                     print left out ("C. Patterson" is Irvine Charles Patterson); reviewed-newspaper only
+ *                                     print left out (as "C. Smith" for a John Charles Smith); reviewed-newspaper only
  * @property {string} rule            reviewed-same-ward-record, reviewed-same-person, reviewed-newspaper, reviewed-directory,
  *                                     kept-woman-title, kept-as-printed (reviewed-directory: a printed directory of the time, the
  *                                     Belfast and Ulster Directory, lists him a member of that council in full; wave 43, 6 Dec 2026)
@@ -599,7 +599,7 @@ export function reviewedFillDecision(cleaned, decision) {
 
 /**
  * What a fill writes in place of the printed form: the forename, the middle name, or the left-out
- * forename and the initial written out ("Irvine Charles"). The change a fill records carries it as `to`.
+ * forename and the initial written out ("John Charles"). The change a fill records carries it as `to`.
  * @param {ForenameFill} fill
  * @returns {string}
  */
@@ -625,7 +625,7 @@ export function cleanedWithFill(name, table, fill) {
     return withMiddleName(cleaned, held.token, fill.middle, table, { rule: fill.rule, from: held.token, to: fill.middle });
   }
   if (fill?.first && fill.initialIs) {
-    // "C. Patterson" -> "Irvine Charles Patterson": the left-out forename first, the initial written out after it.
+    // "C. Smith" -> "John Charles Smith": the left-out forename first, the initial written out after it.
     if (!forenameMissing(cleaned) || !INITIAL.test(cleaned.parts.first) || !forenameConsistent(cleaned.parts.first, fill.initialIs)) return cleaned;
     const middle = [fill.initialIs, cleaned.parts.middle].filter(Boolean).join(' ');
     return withForename({ ...cleaned, parts: { ...cleaned.parts, middle } }, fill.first, table,
