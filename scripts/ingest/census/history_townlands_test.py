@@ -52,6 +52,14 @@ class OwnLines(unittest.TestCase):
         self.assertEqual(a.id, '')
 
 
+    def test_the_people_of_a_bracket_of_lines(self):
+        a = line('1901', '1', 'Coolyhane', 'Macroom', (2714, 3, 0), {'p1901': 3016, 'p1891': 3449, 'p1881': 3793}, 116)
+        b = line('1891', '1', 'Coolyhane', 'Macroom', (288, 1, 1), {'p1891': 74, 'p1881': 72}, 147)
+        a.reads = {'readM': {'area': ((2714, 3, 0), True), 'p1901': (3016, False)}}
+        place({'1891': [b], '1901': [a]}, {'1': ('Coolyhane', 'Macroom')}, {'1': 287})
+        self.assertEqual((a.id, b.id), ('', '1'))
+
+
 class Figures(unittest.TestCase):
     def reads(self, program, **eyes):
         r = line('1891', '1', 'X', 'Y', None, {'p1861': program} if program is not None else {}, passed=False)

@@ -50,6 +50,8 @@ COUNTIES = {"King_s": 'Offaly', "Queen_s": 'Laois'}
 NI = {'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 # Limerick 1901 was read from page images 1 to 73 of a book whose copy online has them at 803 to 875.
 PAGE_SHIFT = {('Limerick', '1901'): 802}
+# Books whose scans cut the pence off: a valuation there is given only where two readings made it out.
+PENCE_CUT_OFF = {('Queen_s', '1911'), ('Clare', '1901')}
 STRICT = os.environ.get('TOWNLAND_STRICT') == '1'
 
 
@@ -347,7 +349,7 @@ def own_lines(books, gaz, sizes):
                 elif r.eye_name and name_score(r, gaz[r.id]) < .6 or name != readings.plain(gaz[r.id]['name']) and alone_of_name[name] and not area_fits(r, r.id, sizes, elsewhere):
                     r.id = ''
                     n["another townland's name"] += 1
-            if r.id and far_off(r, sizes.get(r.id)) and printed_acres(r) > sizes[r.id]:
+            if r.id and far_off(r, sizes.get(r.id)) and (printed_acres(r) is None or printed_acres(r) > sizes[r.id]):
                 # acres that cannot be the townland's: misread, if its people are those another book prints for it; else not its line
                 others = [[o] for b, rs in lines_of[r.id].items() if b != book for o in rs if not far_off(o, sizes.get(r.id)) and printed_acres(o) is not None]
                 if agrees_with_another(shared_people([r]), others):
@@ -385,6 +387,9 @@ def own_lines(books, gaz, sizes):
             elif far_off(r, sizes.get(r.id)):
                 r.id = ''
                 n["acres three times off the map's"] += 1
+            elif not (r.paired or r.named or name_score(r, gaz[r.id]) or area_fits(r, r.id, sizes, elsewhere)):
+                r.id = ''       # Hazelwood is not Hazelwood Demesne
+                n["another townland's name"] += 1
             elif not (r.paired or area_fits(r, r.id, sizes, elsewhere) or parish_fits(r, gaz[r.id]) or by_name_alone(r, gaz[r.id], sizes.get(r.id), alone_of_name)):
                 r.id = ''
                 free.append(r)
@@ -523,6 +528,9 @@ def another_places_lines(books, gaz, sizes):
             compared = [(c, o) for c in mine for o in whole if o != b and c in whole[o]]
             if len({c for c, _ in compared}) < 2 or any(mine[c] == whole[o][c] for c, o in compared):
                 continue
+            if all(max(mine[c], whole[o][c]) >= 200 and max(mine[c], whole[o][c]) >= 5 * min(mine[c], whole[o][c]) for c, o in compared):
+                for r in by_book[b]:
+                    r.doubt = True      # a town's people beside the townland's: given, not confirmed
             witness = any(whole[o][c] == whole[k][c] > 0 for c, o in compared for k in whole if k not in (o, b) and c in whole[k])
             unsure = min(name_score(r, gaz[i]) for r in by_book[b]) < .9 if i in gaz else False     # a name only like the townland's
             if (witness or unsure) and not agrees_with_another(mine, [rows for o, rows in by_book.items() if o != b]):
@@ -540,6 +548,9 @@ def another_places_lines(books, gaz, sizes):
 def far_off(r, size):
     """Whether the printed acres are over three times the map's, or under a third of them, and it is not a scrap of land."""
     a = printed_acres(r)
+    if a is None:       # under a bracket: the acres of several lines, and its people may be theirs together
+        under = [c['area'][0] for c in r.reads.values() if 'area' in c and c['area'][0]] or ([r.area] if r.area else [])
+        a = acres(under[0]) if under else None
     return a is not None and size is not None and abs(a - size) > 3 and not size / 3 <= a <= 3 * size
 
 
@@ -916,6 +927,8 @@ def county(slug, series, land_dir, sizes):
             if a is not None and not (ok and ground[b]):
                 un.append(f'area {b}')
             v, vok = land(mine, b, 'val')
+            if (slug, b) in PENCE_CUT_OFF and not vok:
+                v = None
             ld[f'Valuation_{b}'] = '' if v is None else f'{v:.2f}'.rstrip('0').rstrip('.')
             if v is not None and not (vok and ground[b]):
                 un.append(f'valuation {b}')
