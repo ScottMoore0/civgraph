@@ -594,7 +594,30 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
     rawResult.correctionNote = rawResult.correctionNote ? `${rawResult.correctionNote} ${note}` : note;
   }
   if (record.sourceNote) rawResult.sourceNote = record.sourceNote;
+  if (record.officialResults) rawResult.officialCheck = officialCheckOf(record);
   return rawResult;
+}
+
+/**
+ * A contest checked against its official results (packages/core/src/official-check.mjs): the record's
+ * officialResults with the valid poll and seats its own operations set, and the official book it
+ * cites ("<title> (<month> <year>), p. N" of its official additional source).
+ * @param {SourceCheckedFix} record
+ * @returns {import('@civgraph/core/official-check.mjs').OfficialCheck}
+ */
+export function officialCheckOf(record) {
+  const set = (/** @type {string} */ field) => Number(record.operations?.find((op) => op.op === 'set' && op.path === field)?.value);
+  const book = (record.additionalSources || []).find((source) => source.kind === 'official' && /\(\w+ \d{4}\), pp?\. /.test(String(source.title)));
+  const printed = /\((?:\w+ )?(\d{4})\), (pp?\. .+)$/.exec(String(book?.title || ''));
+  if (!book || !printed || !Number.isFinite(set('meta.valid_poll')) || !Number.isFinite(set('seats'))) {
+    throw new Error(`source-checked-fixes: ${record.sourceFile} has officialResults without its valid poll, seats and official book`);
+  }
+  return {
+    .../** @type {Omit<import('@civgraph/core/official-check.mjs').OfficialCheck, 'validPoll' | 'seats' | 'book'>} */ (record.officialResults),
+    validPoll: set('meta.valid_poll'),
+    seats: set('seats'),
+    book: { publisher: String(book.publisher), year: String(printed[1]), pages: String(printed[2]) },
+  };
 }
 
 // Ballot paper descriptions (data/elections/ballot-descriptions.json): what a candidate's ballot

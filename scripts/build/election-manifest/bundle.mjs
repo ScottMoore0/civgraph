@@ -86,6 +86,8 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     if (rollNote) notes.push(rollNote);
     if (petitions.length) result['petitions'] = petitions.map(({ contest: _contest, ...fact }) => fact);
     if (notes.length) result['contestNotes'] = notes;
+    // A contest checked against its official results (packages/core/src/official-check.mjs): the table that replaces its correction note.
+    if (enrichedRawResult?.officialCheck) result['officialCheck'] = enrichedRawResult.officialCheck;
     // A contest file whose source printed only the members elected says so (losersNotPrinted: true);
     // the Elections app notes it on that contest (site/apps/elections/lib/limits.js).
     if (rawResult?.['losersNotPrinted'] === true) result['losersNotPrinted'] = true;

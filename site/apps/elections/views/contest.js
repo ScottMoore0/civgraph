@@ -32,6 +32,7 @@ import { contestChangeFrame, mountContestChange } from './seat-change.js';
 import { votesWentHtml } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { OFFICIAL_CHECK_TEXT, officialCheckHtml, officialCheckTable } from '../../../pkg/core/src/official-check.mjs';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
 export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', members: 'Members elected' });
@@ -184,6 +185,7 @@ export async function render(root, route, ctx) {
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
     ${stvp ? votesWentHtml(stvp.events, sheet) : ''}
+    ${officialCheckSection(c, /** @type {Array<Record<string, unknown>>} */ (result.candidates || []))}
     ${ballotPapers}
     ${contestChangeFrame()}
     ${areaContextSection()}
@@ -207,6 +209,29 @@ export async function render(root, route, ctx) {
     ctx.navigate(`${location.pathname}${s ? `?${s}` : ''}`, { replace: true, keepScroll: true });
   }, { signal: ctx.signal });
   return title;
+}
+
+/**
+ * A contest checked against its official results (packages/core/src/official-check.mjs; owner, 24 Dec
+ * 2026): the table that replaces its correction note, under the note's own label, with Civgraph's
+ * figures added up from the candidates on this page. What the table cannot hold stays as the note's
+ * sentences, beneath it.
+ * @param {Record<string, unknown>} c the contest
+ * @param {Array<Record<string, unknown>>} candidates
+ */
+export function officialCheckSection(c, candidates) {
+  const check = /** @type {import('../../../pkg/core/src/official-check.mjs').OfficialCheck | undefined} */ (c['officialCheck']);
+  if (!check) return '';
+  const table = officialCheckTable(check, candidates.map((k) => ({
+    name: String(k['name'] || ''),
+    party: String(k['party'] || ''),
+    shownParty: String(k['partyName'] || k['party'] || ''),
+    firstPrefs: num(k['firstPrefs']),
+    elected: k['elected'] === 1 || k['elected'] === true,
+  })), { formatNumber: fmtInt });
+  const notes = Array.isArray(c['contestNotes']) ? /** @type {Array<{ label?: string, text?: string }>} */ (c['contestNotes']) : [];
+  const left = notes.filter((n) => n.label === OFFICIAL_CHECK_TEXT.heading && n.text).map((n) => `<p>${esc(n.text)}</p>`).join('');
+  return `<section aria-labelledby="el-corrected" class="el-official-check"><h2 id="el-corrected">${esc(OFFICIAL_CHECK_TEXT.heading)}</h2>${officialCheckHtml(table, esc)}${left}</section>`;
 }
 
 /** How many counts fit across a printed page (portrait A4). */

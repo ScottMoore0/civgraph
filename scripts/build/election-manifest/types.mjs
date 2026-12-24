@@ -46,7 +46,8 @@
  *   boundaryNote?: string,
  *   correctionNote?: string | undefined,
  *   sourceNote?: string | undefined,
- *   countSourceNote?: string | undefined
+ *   countSourceNote?: string | undefined,
+ *   officialCheck?: import('@civgraph/core/official-check.mjs').OfficialCheck | undefined
  * }} RawResult
  */
 /**
@@ -261,7 +262,9 @@
  *   operations?: SourceCheckedFixOp[],
  *   source?: { publisher?: string, title?: string },
  *   reason?: string,
- *   sourceNote?: string
+ *   sourceNote?: string,
+ *   additionalSources?: Array<{ publisher?: string, title?: string, kind?: string }>,
+ *   officialResults?: Omit<import('@civgraph/core/official-check.mjs').OfficialCheck, 'validPoll' | 'seats' | 'book'>
  * }} SourceCheckedFix
  */
 /**

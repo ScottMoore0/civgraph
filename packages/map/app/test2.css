@@ -4762,3 +4762,13 @@ body.test2-party-strip-open {
     display: none !important;
   }
 }
+
+/* A contest checked against its official results (packages/core/src/official-check.mjs): a row whose two
+   figures differ is shaded and marked "Differs" in words, so colour is not the only sign. */
+.official-check__table { width: auto; margin: 4px 0 8px; }
+.official-check__table caption { text-align: start; font-weight: 600; padding: 4px 0; }
+.official-check__table td.num { text-align: end; }
+.official-check__differs > th, .official-check__differs > td { background: color-mix(in srgb, var(--warning) 22%, transparent); font-weight: 600; }
+.official-check__mark { display: inline-block; margin-inline-start: 6px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.75em; font-weight: 600; white-space: nowrap; }
+.official-check__sources { font-size: 0.875em; margin: 4px 0; }
+.official-check__from { font-weight: 600; }
