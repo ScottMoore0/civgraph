@@ -47,6 +47,7 @@ const SERVED = [
   'pkg/core/src/link-health.mjs',
   'pkg/core/src/live-count-machines.mjs',
   'pkg/core/src/live-count.mjs',
+  'pkg/core/src/official-check.mjs', // the 1974 council table, on the Elections app's contest page (owner, 24 Dec 2026)
   'pkg/core/src/party-browse-slugs.mjs', // a party registry id's Browse page, for the Elections app's party-strength tables (w59-seats, owner 18 Dec 2026)
   'pkg/core/src/party-events.mjs',
   'pkg/core/src/party-names.mjs', // party abbreviations with the full name, for the Elections app and the place lookup (w53-display-fixes, owner 13 Dec 2026)

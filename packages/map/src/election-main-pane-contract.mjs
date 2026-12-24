@@ -385,7 +385,7 @@ function withCorrectedNote(notes, check) {
  * @returns {string | null}
  */
 function officialCheckOf(result = {}) {
-  const check = /** @type {import('@civgraph/core/official-check.mjs').OfficialCheck | undefined} */ (result['officialCheck']);
+  const check = /** @type {import('../../core/src/official-check.mjs').OfficialCheck | undefined} */ (result['officialCheck']);
   if (!check) return null;
   const candidates = Array.isArray(result['candidates']) ? /** @type {Array<Record<string, unknown>>} */ (result['candidates']) : [];
   return officialCheckHtml(officialCheckTable(check, candidates.map((c) => ({

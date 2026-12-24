@@ -69,6 +69,7 @@ test('the statistics: 32 counties each, one table a county, and columns the tabl
     for (const part of entry.parts) assert.equal(part.joinKey, /antrim|armagh|down|fermanagh|londonderry|tyrone/.test(part.geography) ? 'TOWNLAND_ID' : 'OBJECTID', part.geography);
     const table = /-(people|houses|land)\.csv$/.exec(entry.csv)[1];
     for (const column of [entry.valueColumn, ...entry.tableColumns]) assert.ok(header[table].includes(column), `${entry.id}: no column ${column}`);
-    assert.match(entry.noFigureNote, /could not confirm/, entry.id);
+    // The approved pattern's words (owner, 24 Dec 2026; packages/core/src/owner-notes.mjs).
+    assert.match(entry.noFigureNote, /^Blank townlands have no confirmed figure[.,]/, entry.id);
   }
 });

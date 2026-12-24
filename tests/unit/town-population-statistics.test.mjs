@@ -12,11 +12,11 @@ const read = (/** @type {string} */ file) => readFileSync(path.join(REPO_ROOT, f
 const entries = JSON.parse(read('data/database/data-entries/history-towns.json')).dataEntries;
 const { header, rows } = parseCsv(read(entries[0].csv));
 
-test('five censuses, each naming columns the CSV has and saying it is no new count', () => {
+test('five censuses, each naming columns the CSV has, with no note (the owner removed it, 24 Dec 2026, item 42)', () => {
   assert.deepEqual(entries.map((e) => e.year), [1851, 1861, 1871, 1881, 1891]);
   for (const entry of entries) {
     for (const column of [entry.valueColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
-    assert.match(entry.legendNote, /not a new count/, entry.id);
+    assert.equal(entry.legendNote, undefined, entry.id);
     assert.ok(rows.filter((r) => r[entry.valueColumn] && r.Settlement).length >= 25, entry.id);
   }
 });
