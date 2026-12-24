@@ -197,6 +197,8 @@ export function appFile(path) {
 }
 /** The census figures of the area context (census/ni-areas.json, scripts/build/elections-app/census-context.mjs). */
 export const censusAreas = () => appFile('/apps/elections/census/ni-areas.json');
+/** The religion of borough voters, 1832-84 (voters/boroughs-religion.json). @returns {Promise<import('./voters-religion.js').VotersReligion>} */
+export const boroughReligion = () => /** @type {Promise<import('./voters-religion.js').VotersReligion>} */ (appFile('/apps/elections/voters/boroughs-religion.json'));
 /** The licences the widget names (embed/licences.json, scripts/build/elections-app/embed-licences.mjs). */
 export const embedLicences = () => appFile('/apps/elections/embed/licences.json');
 

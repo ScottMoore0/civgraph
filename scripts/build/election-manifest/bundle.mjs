@@ -10,13 +10,14 @@ import { applySubPanels } from '../../lib/candidate-sub-panels.mjs';
 import { markSharedFeatureNames } from '@civgraph/map/election/area-join.mjs';
 import { petitionNote } from '@civgraph/core/election-petitions.mjs';
 import { contestBallotPapers } from '@civgraph/core/ballot-paper-statistics.mjs';
+import { electorateNote } from '@civgraph/core/electorate-notes.mjs';
 import { ELECTION_TYPES, ROOT, ELECTION_ROOT } from './context.mjs';
 import { resultsInPapers } from './paper-values.mjs';
 import { normalizeName, slugify, parseNumber, unique, readJson, slash } from './records.mjs';
 import { nameKeys } from './name-keys.mjs';
 import { matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
 import { loadOrBuildAnchorIndex, findAnchorForMatch, isSyntheticNonGeographicResult, syntheticNonGeographicMatch } from './anchors.mjs';
-import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, applyBallotDescriptions, applyDeclarationSheetWording, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
+import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, ELECTORATE_NOTES, applyBallotDescriptions, applyDeclarationSheetWording, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
 import { enrichDailResultWithOfficialData, enrichDailResultWithWikipediaCounts } from './dail.mjs';
 import { attachOfficialPersonIds, applyLifespanEvidence } from './persons.mjs';
 import { classifyElection, classifyElectionResult, markUnopposedReturns, contestNotes, formatElectionSubtitle, modeAvailable, electionKey } from './classify.mjs';
@@ -80,6 +81,9 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     const petitions = resultPath ? PETITIONS_BY_CONTEST.get(slash(path.relative(ELECTION_ROOT, resultPath))) || [] : [];
     const petitionLine = petitionNote(petitions);
     if (petitionLine) notes.push(petitionLine);
+    // The electorates of 1833-49 count people who had died or gone: said on each contest that has one.
+    const rollNote = electorateNote(ELECTORATE_NOTES, { bodySlug: entry.bodySlug, date: entry.date, constituency: result.constituency || constituency, electorate: result.electorate }, (n) => n.toLocaleString('en-GB'));
+    if (rollNote) notes.push(rollNote);
     if (petitions.length) result['petitions'] = petitions.map(({ contest: _contest, ...fact }) => fact);
     if (notes.length) result['contestNotes'] = notes;
     // A contest file whose source printed only the members elected says so (losersNotPrinted: true);

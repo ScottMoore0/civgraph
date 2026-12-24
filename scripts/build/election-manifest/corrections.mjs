@@ -586,6 +586,11 @@ export const PETITIONS_BY_CONTEST = petitionsByContest(existsSync(WESTMINSTER_PE
 // (packages/core/src/ballot-paper-statistics.mjs): each contest carries its own figures.
 const BALLOT_PAPER_STATISTICS = path.join(ROOT, 'data', 'elections', 'ballot-paper-statistics.json');
 export const BALLOT_PAPERS_BY_ELECTION = statisticsByElection(existsSync(BALLOT_PAPER_STATISTICS) ? readJson(BALLOT_PAPER_STATISTICS) : { licence: { name: '', url: '' }, rounds: [] });
+// Notes on electorates that are right as printed but mislead (the lists of 1833-49; owner approval of
+// 23 Dec 2026, item 4): packages/core/src/electorate-notes.mjs says which contests carry one.
+const ELECTORATE_NOTES_FILE = path.join(ROOT, 'data', 'elections', 'electorate-notes.json');
+/** @type {import('@civgraph/core/electorate-notes.mjs').ElectorateNotes} */
+export const ELECTORATE_NOTES = existsSync(ELECTORATE_NOTES_FILE) ? readJson(ELECTORATE_NOTES_FILE) : { notes: [] };
 /** @type {Map<string, { candidates?: Record<string, string> }>} */
 const ballotDescriptionIndex = new Map(
   Object.entries(existsSync(BALLOT_DESCRIPTIONS) ? readJson(BALLOT_DESCRIPTIONS).contests || {} : {})

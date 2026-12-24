@@ -36,11 +36,17 @@ for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
 
 /** @type {Map<string, { id: string, references?: { label: string, note?: string }[] }>} every map by id */
 const maps = new Map((/** @type {{ maps: { id: string, references?: { label: string, note?: string }[] }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
+/** @type {Map<string, Record<string, unknown>>} the notes on electorates by id */
+const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/electorate-notes.json'), 'utf8'))).notes.map((note) => [String(note['id']), note]));
 
 /** @param {string} place */
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
   if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
+  if (kind === 'electorate-note') {
+    const value = electorateNotes.get(String(rest[0]))?.[String(rest[1])];
+    return typeof value === 'string' ? value : null;
+  }
   if (kind === 'data-entry') {
     // data-entry:<id>:<field>, the field a path into the entry (cellText.Join.same).
     const [id, field] = rest;
