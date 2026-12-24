@@ -155,6 +155,10 @@ class Figures(unittest.TestCase):
         self.assertTrue(T.two_books_alike({'1891': [a], '1901': [b]}, 1891, 2, 60))
         self.assertFalse(T.two_books_alike({'1891': [a]}, 1891, 2, 60))
 
+    def test_inhabited_houses_that_lost_a_ten(self):
+        self.assertTrue(T.lost_a_ten(62, 12, 2) and T.lost_a_ten(80, 16, 6) and T.lost_a_ten(17, 2, 1))
+        self.assertFalse(T.lost_a_ten(171, 52, 42) or T.lost_a_ten(62, 12, 12) or T.lost_a_ten(40, 2, 2))
+
     def test_a_nought_between_people_is_withheld(self):
         p = {f'Population_{y}': v for y, v in zip(T.YEARS, (102, 78, 82, 0, 0, 0, 0, 35))}
         self.assertEqual(T.no_count(p, {}), [1871, 1881, 1891, 1901])
