@@ -32,8 +32,8 @@ export const VOTERS_RELIGION_TEXT = Object.freeze({
   episcopalian: 'Episcopalian (Church of Ireland)',
   aboutFigures: 'About these figures',
   noteElectors: 'In every borough where both shares are known, Protestants had a larger share of the vote than of the population. Hoppen puts this down to their numbers in the towns, their wealth and the freemen’s votes.',
-  notePeople: 'The share of the people is from the nearest census. He gives it from 1861 only: he says the religious figures published in 1835 cannot be applied to these boroughs.',
-  noteRegister: 'Before 1850 the lists of electors also held people who had died or moved.',
+  notePeople: 'Population shares are from the nearest census, from 1861 on.',
+  noteRegister: 'Before 1850, the lists still included people who had died or moved.',
   source: 'Source: {author}, {title} ({publisher}, {year}), pp. 36–7, 268–9, 290, 318 and 487.',
 });
 

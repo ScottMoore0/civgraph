@@ -25,7 +25,7 @@ for (const size of SIZES) {
         await page.goto(`/pages/ulster-year-book-${year}.html`);
         await expect(page.locator('main h1')).toHaveText(/^The Ulster Year Book, .*: Government$/);
         await expect(page.locator('.source-text__fields')).toContainText(`Year${year}`);
-        await expect(page.locator('.source-text__fields')).toContainText('LicenceOpen Government Licence');
+        await expect(page.locator('.source-text__fields')).toContainText('LicenceCrown copyright, expired');
         await expect(page.locator('.source-text')).toContainText(words);
         // The page numbers are in the margin, named for screen readers and never part of the copied text (owner, 24 Dec 2026, 82).
         const pages = Array.from({ length: Number(last) - Number(first) + 1 }, (_, i) => Number(first) + i);

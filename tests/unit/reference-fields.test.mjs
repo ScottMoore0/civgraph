@@ -20,6 +20,8 @@ test("the 1972 maps' references carry their facts as fields, none dropped", () =
   const report = refs.find((/** @type {any} */ r) => r.label.startsWith('Local Government Boundaries: Final Recommendations'));
   assert.equal(report.note, undefined);
   assert.deepEqual(Object.fromEntries(report.fields).submitted, '25 Apr 1972');
-  assert.equal(Object.fromEntries(report.fields).format, 'Printed report');
-  assert.match(Object.fromEntries(report.fields).inForce, /Local Government \(Boundaries\) Order \(Northern Ireland\) 1972, without modification/);
+  // The words put to the owner (drafts, 24 Dec 2026): no "Format"; the pages say what each range holds.
+  assert.equal(Object.fromEntries(report.fields).format, undefined);
+  assert.equal(Object.fromEntries(report.fields).pages, '3-307 (boundaries), xvi-xxvi (electors)');
+  assert.equal(Object.fromEntries(report.fields).inForce, 'Local Government (Boundaries) Order (Northern Ireland) 1972');
 });

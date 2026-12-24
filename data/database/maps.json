@@ -6680,7 +6680,7 @@
         "Scott Moore"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1972_2026-12-23.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1972_2026-12-24.fgb"
       },
       "style": {
         "color": "#00B1C8",
@@ -6820,19 +6820,15 @@
             ],
             [
               "pages",
-              "3-307, xvi-xxvi"
+              "3-307 (boundaries), xvi-xxvi (electors)"
             ],
             [
               "inForce",
-              "Local Government (Boundaries) Order (Northern Ireland) 1972, without modification"
+              "Local Government (Boundaries) Order (Northern Ireland) 1972"
             ],
             [
               "usedFor",
-              "The boundary of each of the 526 wards, with its townlands and streets (pp. 3-307); each ward's electors on the 1971 register (pp. xvi-xxvi)"
-            ],
-            [
-              "format",
-              "Printed report"
+              "ward boundaries and electors"
             ]
           ]
         },
@@ -6846,11 +6842,15 @@
             ],
             [
               "scale",
-              "Belfast 1:25,000; the other districts one inch to one mile, with larger plans of the towns"
+              "Belfast 1:25,000; other districts one inch to one mile"
             ],
             [
               "usedFor",
-              "The guide from which this edition's ward lines were drawn"
+              "guide for the ward lines"
+            ],
+            [
+              "aiLines",
+              "31 places, 13 km, December 2026; 20 traced from these sheets"
             ]
           ]
         },
@@ -6860,7 +6860,37 @@
           "fields": [
             [
               "usedFor",
-              "The lines themselves, wherever a ward follows a townland: 91% of the length of this edition's boundaries"
+              "ward lines that follow a townland, 91% of their length"
+            ]
+          ]
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+          "fields": [
+            [
+              "usedFor",
+              "lines at 8 places, taken with AI tools"
+            ]
+          ]
+        },
+        {
+          "label": "OSNI Open Data — 1:50,000 Transport — Transport lines",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-transport-transport-lines",
+          "fields": [
+            [
+              "usedFor",
+              "the line between Coalisland North and South, taken with AI tools"
+            ]
+          ]
+        },
+        {
+          "label": "NIEA: Northern Ireland River Segments",
+          "url": "https://admin.opendatani.gov.uk/dataset/https-www-daera-ni-gov-uk-sites-default-files-publications-doe-riversegmentgml-zip",
+          "fields": [
+            [
+              "usedFor",
+              "the line between Trooperslane and Lower Greenisland, taken with AI tools"
             ]
           ]
         },
@@ -7244,7 +7274,7 @@
         "Scott Moore"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/DEAs_1972_2026-12-23.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/DEAs_1972_2026-12-24.fgb"
       },
       "style": {
         "color": "#63B3FF",
@@ -7279,15 +7309,11 @@
             ],
             [
               "inForce",
-              "Local Government (District Electoral Areas) Regulations (Northern Ireland) 1973, which grouped these wards into this edition's areas"
+              "Local Government (District Electoral Areas) Regulations (Northern Ireland) 1973"
             ],
             [
               "usedFor",
-              "The electors of each ward on the 1971 register"
-            ],
-            [
-              "format",
-              "Printed report"
+              "electors of each ward"
             ]
           ]
         },
@@ -7677,7 +7703,7 @@
         "Scott Moore"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/LGD_1972_2026-12-23.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/LGD_1972_2026-12-24.fgb"
       },
       "style": {
         "color": "#00409B",
@@ -7708,19 +7734,25 @@
             ],
             [
               "pages",
-              "3-307, xiv-xv"
+              "3-307 (boundaries), xiv-xv (area, population, valuation, electors)"
             ],
             [
               "inForce",
-              "Local Government (Boundaries) Order (Northern Ireland) 1972, without modification"
+              "Local Government (Boundaries) Order (Northern Ireland) 1972"
             ],
             [
               "usedFor",
-              "The 26 districts, through their wards (pp. 3-307); each district's area, population, valuation and electors (pp. xiv-xv)"
-            ],
+              "district boundaries and figures"
+            ]
+          ]
+        },
+        {
+          "label": "Ordnance Survey of Northern Ireland: Local Government District maps showing wards and townlands (Belfast, 1974)",
+          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy",
+          "fields": [
             [
-              "format",
-              "Printed report"
+              "aiLines",
+              "4 places on the edge of Belfast, 1 km, December 2026"
             ]
           ]
         },
