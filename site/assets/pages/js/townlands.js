@@ -8,11 +8,11 @@ import { parseCsv } from '../../../pkg/core/src/csv.mjs';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { html, raw, toHtmlString } from '../../../pkg/core/src/html.js';
 import {
-  TABLES, censusLines, change, findTownlands, landLines, readState, sourcePages, stateSearch, townlandKey,
+  TABLES, bookDifferences, censusLines, change, findTownlands, landLines, readState, sourcePages, stateSearch, townlandKey,
 } from './townlands-model.js';
 
 /** The tables are on the data origin, which answers civgraph.net only: a local server passes them through /_r/. */
-const DATA = `${location.hostname === 'localhost' ? '/_r' : SITE.dataOrigin}/data/census/derived/townlands`;
+const DATA = `${location.hostname === 'localhost' ? '/_r' : SITE.dataOrigin}/data/census/derived/townland-tables`;
 const SHOWN = 60;
 
 /** @typedef {import('./townlands-model.js').Row} Row */
@@ -101,8 +101,9 @@ function detailHtml(people, data, county) {
     <div id="tl-returns"></div>
     <div class="tl-notes">
       ${unclear ? html`<p>Figures marked “unclear” may be misread, or may cover only part of the townland. We could not confirm them from the printed totals or from another census book.</p>` : ''}
+      ${bookDifferences(about).map(({ year, figures }) => html`<p>The census books give different numbers of people for ${year}: ${figures}.</p>`)}
       <p>Towns and villages are often counted on a line of their own, and are then not included here.</p>
-      <p>Source: ${raw(sourcePages(about, county).map(({ book, pages }) => toHtmlString(html`Census of Ireland ${book}, ${pages.map(({ page, url }, i) => html`${i ? ', ' : ''}${url ? html`<a href="${url}" rel="noopener">page ${page}</a>` : `page ${page}`}`)}`)).join('; '))}.</p>
+      <p>Source: ${raw(sourcePages(about, county, counties).map(({ book, pages }) => toHtmlString(html`Census of Ireland ${book}, ${pages.map(({ page, url }, i) => html`${i ? ', ' : ''}${url ? html`<a href="${url}" rel="noopener">page ${page}</a>` : `page ${page}`}`)}`)).join('; '))}.</p>
     </div>`;
 }
 

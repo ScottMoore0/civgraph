@@ -3,7 +3,7 @@
  *
  * A townland's key is tl-<county>-<id>: the id of the county's townland map (OBJECTID in the Republic,
  * TOWNLAND_ID in Northern Ireland), as the elections place lookup has it. Its figures are one row in each
- * of the county's tables, data/census/derived/townlands/<county>-people.csv, -houses.csv, -land.csv and -about.csv
+ * of the county's tables, data/census/derived/townland-tables/<county>-people.csv, -houses.csv, -land.csv and -about.csv
  * (scripts/ingest/census/history_townlands.py), fetched when the county is chosen.
  */
 
@@ -116,14 +116,28 @@ export function landLines(land) {
 export const change = (people, from, to) => cell(people, `Change_${from}_${to}_pct`);
 
 /**
- * The books and pages a townland's figures are on.
- * @param {Row | undefined} row @param {County} county
+ * The books and pages a townland's figures are on: "1891:12+13", or "1891@galway:12" where the county boundary has moved
+ * and the townland is in the other county's book.
+ * @param {Row | undefined} row @param {County} county @param {Record<string, County>} [counties]
  * @returns {Array<{ book: string, title: string, pages: Array<{ page: string, url: string }> }>}
  */
-export function sourcePages(row, county) {
+export function sourcePages(row, county, counties = {}) {
   return String(row?.['Pages'] || '').split(' ').filter(Boolean).map((part) => {
-    const [book = '', pages = ''] = part.split(':');
-    const source = county.books[book];
-    return { book, title: source?.title || '', pages: pages.split('+').map((page) => ({ page, url: source?.url ? `${source.url}#page=${page}` : '' })) };
+    const [printed = '', pages = ''] = part.split(':');
+    const [book = '', other = ''] = printed.split('@');
+    const source = (other ? counties[other] : county)?.books[book];
+    return {
+      book: other ? `${book} (County ${counties[other]?.name || other})` : book, title: source?.title || '',
+      pages: pages.split('+').map((page) => ({ page, url: source?.url ? `${source.url}#page=${page}` : '' }))
+    };
+  });
+}
+
+/** The years two books print differently, as the table words them: "8 in the 1891 book, 7 in the 1881 book".
+ * @param {Row | undefined} row @returns {Array<{ year: string, figures: string }>} */
+export function bookDifferences(row) {
+  return String(row?.['Books_differ'] || '').split('; ').filter(Boolean).map((part) => {
+    const at = part.indexOf(': ');
+    return { year: part.slice(0, at), figures: part.slice(at + 2) };
   });
 }

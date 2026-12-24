@@ -1,4 +1,4 @@
-"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townlands/<county>-<table>.csv,
+"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables/<county>-<table>.csv,
 table = people, houses, land or about (males and females, barony, and the
 printed pages), one row a townland of the site's townland maps.
 
@@ -7,18 +7,29 @@ Read from the county books of 1851, 1891, 1901 and 1911 (CSO historical reports)
   TOWNLAND_LAND     areas and valuations read from the same pages (<county>-<year>-<part>.json)
   TOWNLAND_AREAS    each map townland's area in acres (json: county file -> id -> acres)
 
+  TOWNLAND_READINGS second and third readings by eye (history_townland_readings.py); may be left out
+  TOWNLAND_1881     figures of the 1881 book by townland id, read by eye (<county>.csv); may be left out
+  TOWNLAND_STRICT   1: a printed total confirms nothing (to count what rests on totals alone)
+
 What a figure must pass to be given as it stands:
-  - the townlands of its parish or division add to the printed total it stands under, or
-  - a later book prints the same figure for the same townland.
+  - two readings made apart agree on it (the program's, those by eye, or two books that print it), or
+  - the program read it, no other reading differs, and the townlands of its parish or division then added to the printed
+    total. No reading is ever chosen because a total comes out.
 and the book's lines must cover the townland's ground (its printed acres near the map's, or near the other books').
-Otherwise it is given and named in the row's Unclear column, and no map or change uses it.
-Which townland a printed row is: its name within its parish (townland_census_match.py), and its printed area against
-the map's. A row whose name was not found is also taken by its printed area: the same acres, roods and perches as one
-townland in another book, with a like name. A townland printed in parts is their sum.
+Otherwise it is given and named in the row's Unclear column, and no map or change uses it. Where two books print different
+figures, the earlier book's is given and both are named in the about table's Books_differ.
+
+Which townland a printed line is: its name within its parish (townland_census_match.py), and its printed area against
+the map's or another book's. The parish or the area must agree, or the line is no townland's. Two lines are added
+together only where the book splits one townland: their names say "part of", or their acres together are the townland's.
+Otherwise each goes to the townland of its own parish and acres, and where neither settles it, none of them is used.
+A figure printed once for several lines (a bracket) is no single townland's, and is left out.
 """
 import collections
+import copy
 import csv
 import difflib
+import itertools
 import json
 import os
 import re
@@ -26,18 +37,20 @@ import sys
 from pathlib import Path
 
 from history_deds_1911 import titled
+import history_townland_readings as readings
 
 HERE = Path(__file__).resolve().parent
 YEARS = (1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911)
 BOOKS = ('1851', '1891', '1901', '1911')
 # The book each year is taken from, then the later books that print it again.
-BOOKS_OF = {1841: ('1851',), 1851: ('1851', '1891'), 1861: ('1891',), 1871: ('1891',), 1881: ('1891', '1901'),
+BOOKS_OF = {1841: ('1851', '1881'), 1851: ('1851', '1891', '1881'), 1861: ('1891', '1881'), 1871: ('1891', '1881'), 1881: ('1881', '1891', '1901'),
             1891: ('1891', '1901', '1911'), 1901: ('1901', '1911'), 1911: ('1911',)}
 SEXES = (1841, 1851, 1891, 1901, 1911)
 COUNTIES = {"King_s": 'Offaly', "Queen_s": 'Laois'}
 NI = {'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 # Limerick 1901 was read from page images 1 to 73 of a book whose copy online has them at 803 to 875.
 PAGE_SHIFT = {('Limerick', '1901'): 802}
+STRICT = os.environ.get('TOWNLAND_STRICT') == '1'
 
 
 def written(name):
@@ -70,12 +83,17 @@ class Row:
     """One printed line of a book: a townland, or a part of one."""
 
     def __init__(self, book, rec, cross, land, passed):
+        self.y = rec.get('y', 0)
         self.book, self.page, self.label = book, rec['page'], rec['label'] or ''
         self.parish, self.ded = rec.get('parish') or '', rec.get('ded') or ''
         self.values, self.passed = rec['values'], passed
         self.town = rec['kind'] == 'town'
         self.adds = rec['arith'] != 'failed'
         self.weak = {c for f in rec.get('flags', []) if f.startswith('weak:') for c in f[5:].split(',')} if not passed else set()
+        self.reads, self.named, self.total, self.eye_name, self.eye_parish = {}, False, False, '', ''
+        self.acres_with_another, self.book_of_1881, self.paired = False, {}, False
+        self.printed_in = ''
+        self.doubt, self.added_up, self.sheets, self.lines = False, {}, {}, {}
         self.id = re.sub(r'\.0$', '', (cross or {}).get('townland_id', ''))
         self.match = (cross or {}).get('match', '')
         self.area, self.area_ok, self.val, self.val_ok = None, False, None, False
@@ -90,6 +108,60 @@ class Row:
                 if any(v):
                     setattr(self, name, tuple(v))
                     setattr(self, name + '_ok', e['check'] == 'met' and not e['reread'])
+
+
+    @classmethod
+    def by_eye(cls, book, source, i, name, parish, page, cells, sheet=None):
+        """A line the program does not have, as read by eye."""
+        r = cls(book, {'page': page, 'label': name, 'parish': parish, 'values': {}, 'kind': 'townland', 'arith': 'read', 'y': 0}, None, None, False)
+        r.sheets = {source: sheet}
+        r.id, r.match, r.named, r.eye_name, r.eye_parish, r.reads = i, 'eye' if i else '', bool(i), name, parish, {source: cells}
+        return r
+
+    def program(self, m):
+        return self.area if m == 'area' else self.val if m == 'val' else self.values.get(m)
+
+    def settle(self, m):
+        """(figure, whether it stands, what it stands on) of one measure: 'two readings', 'total' or ''."""
+        v, good, on = self.reading(m)
+        return v, good and not self.doubt, on
+
+    def reading(self, m):
+        eye = [c[m] for c in self.reads.values() if m in c]
+        if any(joint for _, joint in eye):
+            return None, False, 'joint'
+        mine = self.program(m)
+        seen = [v for v, _ in eye]
+        if m in self.added_up and (mine is not None and same_figure(m, self.added_up[m], mine) or not seen):
+            seen.append(self.added_up[m])     # a reader's sum of males and females: it bears out the program's reading only
+        if not seen:
+            by_total = {'area': self.area_ok, 'val': self.val_ok}.get(m, self.passed)
+            return mine, bool(mine is not None and by_total and not STRICT), 'total' if by_total else ''
+        votes = collections.Counter()
+        for v in seen:
+            votes[v] += sum(same_figure(m, v, w) for w in seen) + (mine is not None and same_figure(m, v, mine))
+        best = votes.most_common()
+        v = best[0][0]
+        agreeing = sum(same_figure(m, v, w) for w in seen) + (mine is not None and same_figure(m, v, mine))
+        rival = any(sum(same_figure(m, u, w) for w in seen) + (mine is not None and same_figure(m, u, mine)) >= agreeing
+                    for u in {*seen} if not same_figure(m, u, v))
+        good = agreeing >= 2 and not rival or self.book_of_1881.get(m, (None,))[0] == v
+        return v, good, 'two readings' if good else ''
+
+
+def same_figure(m, a, b):
+    """Two readings of one cell: the same, or (a valuation) the program's digits without their spaces or a halfpenny."""
+    if a == b:
+        return True
+    if m != 'val':
+        return False
+    if a[:2] == b[:2] and abs(a[2] - b[2]) < 1:
+        return True
+    for x, y in ((a, b), (b, a)):
+        run = f'{x[0]}{x[1]}{int(x[2])}'
+        if y[1] == y[2] == 0 and x[1] + x[2] > 0 and str(y[0]) in (run, run[:-1] if x[2] == 0 else run):
+            return True
+    return False
 
 
 def load(series, land_dir, slug):
@@ -168,14 +240,406 @@ def settle_places(books, gaz, sizes):
     return n
 
 
-def townland_rows(rows, size):
-    """The printed rows that make up one townland: all of them, unless one alone has its area (another townland of the name)."""
-    if len(rows) > 1 and size and all(r.area for r in rows):
-        whole = sum(acres(r.area) for r in rows)
-        alone = [r for r in rows if close(acres(r.area), size)]
-        if not close(whole, size) and len(alone) == 1:
-            return alone
-    return rows
+def printed_acres(r):
+    v = r.settle('area')[0]
+    return acres(v) if v else None
+
+
+PARISHES = {}
+
+
+def parish_read(printed, county_parishes):
+    """The parish of the county a printed heading is, or None where it was read too badly to tell."""
+    if printed not in PARISHES:
+        ranked = sorted(((readings.like(printed, p), p) for p in county_parishes), reverse=True)[:2]
+        PARISHES[printed] = ranked[0][1] if ranked and ranked[0][0] >= .75 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= .04) else None
+    return PARISHES[printed]
+
+
+def parish_fits(r, g):
+    """Whether the line stands under the townland's parish; None where the book's heading was not read well enough to tell."""
+    printed = r.eye_parish or r.parish
+    if not printed or not written(g['parish']):
+        return None
+    if readings.like(printed, g['parish']) >= .75 or readings.plain(g['parish']) in readings.plain(printed):
+        return True
+    return False if parish_read(printed, g['county_parishes']) else None
+
+
+def area_fits(r, i, sizes, elsewhere):
+    """Whether the line's acres are the townland's: near the map's, or printed the same for it in another book."""
+    a = printed_acres(r)
+    if a is None:
+        return None
+    return bool(i in sizes and close(a, sizes[i])) or any(b != r.book and abs(a - x) < .05 for b, x in elsewhere.get(i, ()))
+
+
+def own_lines(books, gaz, sizes):
+    """Leaves each line with the townland it is, by parish and by acres, and none added to another townland's of the same
+    name. Returns how many were moved each way."""
+    n = collections.Counter()
+    PARISHES.clear()
+    county_parishes = sorted({written(g['parish']) for g in gaz.values()} - {''})
+    for g in gaz.values():
+        g['county_parishes'] = county_parishes
+    # the acres each book gives the whole of a townland: of its line, or of its lines together where that is the map's
+    elsewhere = collections.defaultdict(set)
+    for book, rows in books.items():
+        lines = collections.defaultdict(list)
+        for r in rows:
+            if r.id in gaz and not r.total and not r.town and parish_fits(r, gaz[r.id]) is not False:
+                lines[r.id].append(printed_acres(r))
+        for i, found in lines.items():
+            if None not in found and (len(found) == 1 or i in sizes and close(sum(found), sizes[i])):
+                elsewhere[i].add((book, sum(found)))
+    # an empty line without acres only points to where the townland is printed
+    peopled = {(r.id, c) for rows in books.values() for r in rows if r.id for c, v in r.values.items() if c[0] == 'p' and v}
+    for rows in books.values():
+        for r in rows:
+            if r.id and not r.town and printed_acres(r) is None and not r.reads and not any(r.values.values()) and any((r.id, c) in peopled for c in r.values):
+                r.id = ''
+                n['empty line without acres'] += 1
+    # a line whose acres are not its townland's but are those of another of the same name
+    named_alike = collections.defaultdict(list)
+    for i, g in gaz.items():
+        named_alike[letters(g['name'])].append(i)
+    moves = []
+    for rows in books.values():
+        for r in rows:
+            a = printed_acres(r)
+            if not r.id or r.town or r.paired or a is None or r.id not in sizes or abs(a - sizes[r.id]) <= max(3, .15 * sizes[r.id]):
+                continue
+            fits = [i for i in named_alike[letters(gaz[r.id]['name'])] if i != r.id and i in sizes and abs(a - sizes[i]) <= max(1, .03 * sizes[i])]
+            if len(fits) == 1 and parish_fits(r, gaz[fits[0]]) is False:
+                # its heading is another parish: only where the other's line is as plainly this one's
+                holds = [printed_acres(o) for o in rows if o.id == fits[0] and not o.town]
+                fits = fits if len(holds) == 1 and holds[0] is not None and close(holds[0], sizes[r.id]) and not close(holds[0], sizes[fits[0]]) else []
+            if len(fits) == 1:
+                moves.append((r, fits[0]))
+    for r, i in moves:
+        r.id, r.match = i, 'acres, of the same name'
+        n['given to the other townland of the name, by acres'] += 1
+    in_parts = printed_in_parts(books, sizes, gaz)
+    lines_of = collections.defaultdict(lambda: collections.defaultdict(list))
+    for book, rows in books.items():
+        for r in rows:
+            if r.id and not r.town and not r.total:
+                lines_of[r.id][book].append(r)
+    alone_of_name = collections.Counter(readings.plain(g['name']) for g in gaz.values())
+    by_name = collections.defaultdict(list)
+    for i, g in gaz.items():
+        for word in readings.plain(g['name']).split():
+            by_name[word[:3]].append(i)
+    for book, rows in books.items():
+        free = []
+        for r in rows:
+            if r.total:
+                r.id = ''
+            if r.town or r.total:
+                continue
+            if r.id and r.id not in gaz:
+                r.id = ''
+            if r.id and not r.paired and not r.named:
+                name = readings.plain(r.eye_name or r.label)
+                if not name and not area_fits(r, r.id, sizes, elsewhere):
+                    r.id = ''
+                    n['no name'] += 1
+                elif r.eye_name and name_score(r, gaz[r.id]) < .6 or name != readings.plain(gaz[r.id]['name']) and alone_of_name[name] and not area_fits(r, r.id, sizes, elsewhere):
+                    r.id = ''
+                    n["another townland's name"] += 1
+            if r.id and far_off(r, sizes.get(r.id)) and printed_acres(r) > sizes[r.id]:
+                # acres that cannot be the townland's: misread, if its people are those another book prints for it; else not its line
+                others = [[o] for b, rs in lines_of[r.id].items() if b != book for o in rs if not far_off(o, sizes.get(r.id)) and printed_acres(o) is not None]
+                if agrees_with_another(shared_people([r]), others):
+                    r.area, r.area_ok = None, False
+                    for c in r.reads.values():
+                        c.pop('area', None)
+                    n['acres misread'] += 1
+                else:
+                    r.id = ''
+                    n["acres three times off the map's"] += 1
+            if not r.id:
+                free.append(r)
+        mine = collections.defaultdict(list)
+        for r in rows:
+            if r.id and not r.town:
+                mine[r.id].append(r)
+        split = set()
+        for i, found in mine.items():
+            if len(found) < 2:
+                continue
+            keep = whole_townland(found, i, gaz[i], sizes, elsewhere, in_parts, [rs for b, rs in lines_of[i].items() if b != book])
+            split.update(map(id, keep if len(keep) > 1 else ()))
+            for r in found:
+                if r not in keep:
+                    r.id = ''
+                    free.append(r)
+            n['two lines of one name: parts of a townland' if len(keep) > 1 else 'two lines of one name: one kept' if keep else 'two lines of one name: neither kept'] += 1
+        # a line by itself: its parish or its acres must be the townland's, and it must not be one part of it
+        for r in rows:
+            if not r.id or r.town or id(r) in split:
+                continue
+            if r.id in in_parts and only_a_part(r, in_parts[r.id]) or is_part(r) and not (r.id in sizes and printed_acres(r) and close(printed_acres(r), sizes[r.id])):
+                r.id = ''
+                n['one part of a townland, the other not found'] += 1
+            elif far_off(r, sizes.get(r.id)):
+                r.id = ''
+                n["acres three times off the map's"] += 1
+            elif not (r.paired or area_fits(r, r.id, sizes, elsewhere) or parish_fits(r, gaz[r.id]) or by_name_alone(r, gaz[r.id], sizes.get(r.id), alone_of_name)):
+                r.id = ''
+                free.append(r)
+                n['neither parish nor acres'] += 1
+        # a line let go, or read by eye with its name, goes to the townland of that name, parish and acres, where one is left
+        taken = {r.id for r in rows if r.id and not r.town}
+        for r in free:
+            name = r.eye_name or r.label
+            near = {i for word in readings.plain(name).split() for i in by_name.get(word[:3], ())} - taken
+            fits = [i for i in near if area_fits(r, i, sizes, elsewhere) and readings.like(name, gaz[i]['name']) >= .8
+                    and not (i in in_parts and only_a_part(r, in_parts[i])) and (not is_part(r) or i in sizes and close(printed_acres(r), sizes[i]))]
+            exact = [i for i in fits if any(b != book and abs(printed_acres(r) - x) < .05 for b, x in elsewhere.get(i, ()))]
+            right = [i for i in fits if parish_fits(r, gaz[i])] or [i for i in fits if parish_fits(r, gaz[i]) is None and name_score(r, gaz[i]) >= .88] \
+                or [i for i in exact if name_score(r, gaz[i]) >= .88]
+            if len(right) == 1:
+                r.id, r.match = right[0], 'own parish and acres'
+                taken.add(right[0])
+                n['taken to its own townland'] += 1
+        # two lines not placed, of one name, whose acres together are those of a townland still wanting
+        loose = collections.defaultdict(list)
+        for r in free:
+            if not r.id and printed_acres(r):
+                for i in {i for word in readings.plain(r.eye_name or r.label).split() for i in by_name.get(word[:3], ())} - taken:
+                    if i in sizes and name_score(r, gaz[i]) >= .88:
+                        loose[i].append(r)
+        for i, found in loose.items():
+            found = [r for r in once_each(found) if not r.id]
+            pairs = [(q, r) for q, r in itertools.combinations(found, 2) if abs(printed_acres(q) + printed_acres(r) - sizes[i]) <= max(2, .02 * sizes[i])
+                     and (parish_fits(q, gaz[i]) or parish_fits(r, gaz[i]) or alone_of_name[readings.plain(gaz[i]['name'])] == 1)]
+            if len(pairs) == 1:
+                for r in pairs[0]:
+                    r.id, r.match = i, 'two parts'
+                n['two lines that together are a townland'] += 1
+    n["another place's lines, by the years other books print"] += another_places_lines(books, gaz, sizes)
+    return n
+
+
+def by_name_alone(r, g, size, alone_of_name):
+    """The only townland of that name in the county, and the line's acres within 15% of the map's; or, where neither the
+    acres nor the parish heading were read, its name alone."""
+    if alone_of_name[readings.plain(g['name'])] > 1 or readings.like(r.eye_name or r.label, g['name']) < .8:
+        return False
+    a = printed_acres(r)
+    return abs(a - size) <= .15 * size if a is not None and size else parish_fits(r, g) is not False
+
+
+def once_each(rows):
+    """The lines without a second framing of the same one."""
+    once = []
+    for r in rows:
+        if not any(o.page == r.page and abs(o.y - r.y) <= 25 and o.y and r.y for o in once):
+            once.append(r)
+    return once
+
+
+def printed_in_parts(books, sizes, gaz):
+    """{townland: {column: (its parts' people, by book)}} of townlands a book prints as several lines whose acres together
+    are the townland's: those that lie in two parishes or divisions."""
+    out = {}
+    for book, rows in books.items():
+        mine = collections.defaultdict(list)
+        for r in rows:
+            if r.id and not r.town and not r.total:
+                mine[r.id].append(r)
+        for i, found in mine.items():
+            found = once_each(found)
+            a = [printed_acres(r) for r in found]
+            if len(found) < 2 or None in a or i not in sizes or not close(sum(a), sizes[i]) or any(close(x, sizes[i]) for x in a) \
+                    or min(name_score(r, gaz[i]) for r in found) < .88:
+                continue
+            for y in readings.PEOPLE[book]:
+                parts = [r.settle(f'p{y}')[0] for r in found]
+                if None not in parts:
+                    out.setdefault(i, {}).setdefault(f'p{y}', []).append(parts)
+            out.setdefault(i, {})
+    return out
+
+
+QUALIFIERS = {'north', 'south', 'east', 'west', 'upper', 'lower', 'middle', 'great', 'little', 'big', 'more', 'beg', 'glebe', 'demesne'}
+
+
+def name_score(r, g):
+    """How like the townland's name the printed one is, whatever the page left after it; 0 where one is a North or a Little
+    and the other is not."""
+    said, named = readings.plain(r.eye_name or r.label).split(), readings.plain(g['name']).split()
+    if QUALIFIERS & set(said) != QUALIFIERS & set(named):
+        return 0
+    a, b = letters(r.eye_name or r.label), letters(g['name'])
+    return max(difflib.SequenceMatcher(None, a, b).ratio(), difflib.SequenceMatcher(None, a[:len(b)], b).ratio()) if a and b else 0
+
+
+def is_part(r):
+    return bool(re.search(r'(?i)\bpart of\b|\bpt\b|\(part|\(rural|\(urban', f'{r.eye_name} {r.label}'))
+
+
+def shared_people(lines):
+    """{column: people} of lines taken together, for the columns every one of them has."""
+    out = {}
+    for y in readings.PEOPLE.get(lines[0].book, ()):
+        got = [r.settle(f'p{y}')[0] for r in lines]
+        if None not in got:
+            out[f'p{y}'] = sum(got)
+    return out
+
+
+def ways_to_take(lines):
+    lines = lines[:5]
+    return [pick for n in range(1, len(lines) + 1) for pick in itertools.combinations(lines, n)]
+
+
+def agrees_with_another(people, others):
+    """Whether these people are, in every year both print (at least one of them not nought), those of some way of taking
+    another book's lines for the townland."""
+    for lines in others:
+        for pick in ways_to_take(lines):
+            theirs = shared_people(pick)
+            both = [c for c in people if c in theirs]
+            if both and any(people[c] for c in both) and all(people[c] == theirs[c] for c in both):
+                return True
+    return False
+
+
+def another_places_lines(books, gaz, sizes):
+    """Drops a book's lines from a townland where the years it shares with other books are all different, and two of those
+    others print the same as each other, or its name is only like the townland's: they are the lines of another place. Where name, parish and acres are all the
+    townland's they are kept but do not stand. Returns how many townlands."""
+    n = 0
+    own = collections.defaultdict(lambda: collections.defaultdict(list))
+    for book, rows in books.items():
+        for r in rows:
+            if r.id and not r.town:
+                own[r.id][book].append(r)
+    for i, by_book in own.items():
+        whole = {b: shared_people(rows) for b, rows in by_book.items()}
+        for b, mine in whole.items():
+            compared = [(c, o) for c in mine for o in whole if o != b and c in whole[o]]
+            if len({c for c, _ in compared}) < 2 or any(mine[c] == whole[o][c] for c, o in compared):
+                continue
+            witness = any(whole[o][c] == whole[k][c] > 0 for c, o in compared for k in whole if k not in (o, b) and c in whole[k])
+            unsure = min(name_score(r, gaz[i]) for r in by_book[b]) < .9 if i in gaz else False     # a name only like the townland's
+            if (witness or unsure) and not agrees_with_another(mine, [rows for o, rows in by_book.items() if o != b]):
+                a = [printed_acres(r) for r in by_book[b]]
+                if None not in a and i in sizes and close(sum(a), sizes[i]) and all(parish_fits(r, gaz[i]) for r in by_book[b]):
+                    for r in by_book[b]:
+                        r.doubt = True      # its name, parish and acres are the townland's: given, not confirmed
+                    continue
+                for r in by_book[b]:
+                    r.id = ''
+                n += 1
+    return n
+
+
+def far_off(r, size):
+    """Whether the printed acres are over three times the map's, or under a third of them, and it is not a scrap of land."""
+    a = printed_acres(r)
+    return a is not None and size is not None and abs(a - size) > 3 and not size / 3 <= a <= 3 * size
+
+
+def only_a_part(r, parts):
+    """Whether a line by itself has one part's people and not the whole townland's, for a townland printed in parts."""
+    for column, ways in parts.items():
+        v = r.settle(column)[0]
+        for w in ways:
+            if v is not None and v != sum(w) and v in w:
+                return True
+    return False
+
+
+def whole_townland(rows, i, g, sizes, elsewhere, parts_known, others=()):
+    """Which of several lines given one townland are that townland: all, where the book splits it; one; or none."""
+    once = once_each(rows)
+    if len(once) == 1:
+        return once
+    # lines of the townland's own name whose acres are its acres only together: a townland in parts
+    size, a = sizes.get(i), [printed_acres(r) for r in once]
+    if size and None not in a and close(sum(a), size) and not any(close(x, size) for x in a) and min(name_score(r, g) for r in once) >= .88:
+        return once
+    # the years other books print again say whose the lines are
+    said = [pick for pick in ways_to_take(once) if agrees_with_another(shared_people(pick), others)]
+    if said and len(said[-1]) < len(once):
+        largest = [pick for pick in said if len(pick) == len(said[-1])]
+        if len(largest) != 1:
+            return []
+        once = list(largest[0])
+        if len(once) == 1:
+            return once
+    size, a = sizes.get(i), [printed_acres(r) for r in once]
+    parts = all(re.search(r'(?i)\bpart\b|\bpt\b', r.eye_name or r.label) for r in once)
+    # The books of 1901 and 1911 go by electoral division. A townland in two parishes has a line for each there, one after
+    # the other, and its acres are often printed once, for both.
+    together = once[0].book in ('1901', '1911') and once[0].ded and len({r.ded for r in once}) == 1 and \
+        max(r.page for r in once) - min(r.page for r in once) <= 1 and all(
+            readings.like(once[0].eye_name or once[0].label, r.eye_name or r.label) >= .75 for r in once)
+    if together and size:
+        known = [(r, x) for r, x in zip(once, a) if x is not None and x > .02 * size]
+        if len(known) < len(once) and known and close(sum(x for _, x in known), size):
+            for r in once:
+                r.acres_with_another = r not in [k for k, _ in known]
+            return once
+    if all(x is not None for x in a):
+        if together and size and close(sum(a), size):
+            return once
+        if size:
+            # the lines, one or several, whose acres are the townland's: the nearest to the map's, if no other comes as near
+            ways = sorted((abs(sum(x for x, on in zip(a, pick) if on) - size), sum(pick), pick)
+                          for pick in itertools.product((0, 1), repeat=min(len(once), 6)) if any(pick))
+            names = [name_score(r, g) for r in once]
+            worst = {w[2]: min(x for x, on in zip(names, w[2]) if on) for w in ways}
+            # lines are only added together under the townland's own name
+            near = [w for w in ways if w[0] <= max(3, .05 * size) and (w[1] == 1 or worst[w[2]] >= .88)]
+            top = max((worst[w[2]] for w in near), default=0)
+            near = [w for w in near if worst[w[2]] >= top - .08]
+            if i in parts_known and near and near[0][1] == 1 and len(once) == 2 and min(names) >= .88:
+                near = []               # its two parts, the acres of both printed with one
+                for r, x in zip(once, a):
+                    r.acres_with_another = not close(x, size)
+                return once
+            if near:
+                best = [w for w in near if w[0] <= near[0][0] + .005 * size + .3]
+                # as near with the line of another parish as without it: the parish settles it
+                best = [w for w in best if all(parish_fits(r, g) is not False for r, on in zip(once, w[2]) if on)] or best
+                if len(best) == 1 or best[0][1] < best[1][1] and best[0][0] <= best[1][0]:
+                    return [r for r, on in zip(once, best[0][2]) if on]
+                return []
+            # nothing comes near: a townland all of whose lines together are nearest, and not far off, is their sum
+            if (parts or together or len({r.eye_parish or r.parish for r in once}) > 1) and abs(sum(a) - size) <= .15 * size and ways[0][1] == len(once):
+                return once
+        fits = [r for r, x in zip(once, a) if any(b != r.book and abs(x - y) < .05 for b, y in elsewhere.get(i, ()))]
+        fits = [r for r in fits if parish_fits(r, g)] or fits
+        return fits if len(fits) == 1 else once if parts and not size else []
+    if parts or i in parts_known and len(once) == max((len(w) for ws in parts_known[i].values() for w in ws), default=2):
+        return once
+    here = [r for r in once if parish_fits(r, g) and area_fits(r, i, sizes, elsewhere) is not False]
+    sure = [r for r in here if area_fits(r, i, sizes, elsewhere)]
+    if len(sure) == 1:
+        return sure
+    return here if len(here) == 1 and i not in parts_known and all(parish_fits(r, g) is False for r in once if r is not here[0]) else []
+
+
+def take_apart(own, sizes, n):
+    """Valuations the program read as one number are taken apart, by what the other books value an acre at."""
+    for i, books in own.items():
+        size = sizes.get(i)
+        each = {b: [(v[0] + v[1] / 20) / size for r in rows if (v := r.settle('val')[0])] for b, rows in books.items()} if size else {}
+        for b, rows in books.items():
+            for r in rows:
+                if not r.val or r.val[1] or r.val[2] or r.val_ok or any('val' in c for c in r.reads.values()):
+                    continue
+                other = sorted(x for k, xs in each.items() if k != b for x in xs)
+                usual = other[len(other) // 2] if other else None
+                a = printed_acres(r) or size
+                if usual and a and r.val[0] / a >= 4 * usual:
+                    apart = readings.ran_together(r.val, usual, a)
+                    n['valuation taken apart' if apart else 'valuation left out: digits run together'] += 1
+                    r.val = apart
 
 
 def group_col(column):
@@ -183,29 +647,79 @@ def group_col(column):
 
 
 def total(rows, column):
-    """(sum of a column over a townland's rows, whether every row passed), or None where a row lacks it."""
-    if not rows or any(r.values.get(column) is None for r in rows):
+    """(sum of a column over a townland's lines, whether every line's stands, on what), or None where a line lacks it."""
+    if not rows:
         return None
-    return sum(r.values[column] for r in rows), all(r.passed for r in rows)
+    if column[0] == 'p':
+        got = [r.settle(column) for r in rows]
+    else:
+        got = [(r.values.get(column), r.passed and not STRICT, 'total') for r in rows]
+    if any(v is None for v, _, _ in got):
+        return None
+    return sum(v for v, _, _ in got), all(ok for _, ok, _ in got), 'two readings' if all(h == 'two readings' for _, _, h in got) else 'total'
 
 
-def figure(own, year, kind, ground):
-    """The figure of a year and whether it stands: from its own book, or as a later book has it."""
+def figure(own, year, kind, ground, differ=None):
+    """The figure of a year and whether it stands: from its own book, or as a later book has it. Two books that both stand
+    and print different figures are named in differ."""
     seen = []
     for book in BOOKS_OF[year]:
         t = total(own.get(book), f'{kind}{year}')
         if t is not None:
-            seen.append((book, t[0], t[1] and ground[book]))
+            seen.append((book, t[0], t[1] and ground.get(book, True)))
     if not seen:
         return None, False
-    first = seen[0]
-    if first[2]:
-        return first[1], True
-    same = any(v == first[1] for _, v, _ in seen[1:])
-    if same and first[1] > 0 and ground[first[0]]:
-        return first[1], True
-    sure = [s for s in seen[1:] if s[2]]
-    return (sure[0][1], True) if sure else (first[1], False)
+    sure = [s for s in seen if s[2]]
+    if differ is not None and len({v for _, v, _ in sure}) > 1:
+        differ[year] = ', '.join(f'{v} in the {b} book' for b, v, _ in sure)
+    if seen[0][2]:
+        return seen[0][1], True
+    # two books print the same, each read by itself
+    counts = collections.Counter(v for b, v, _ in seen if ground.get(b, True))
+    by_eye = any(f'{kind}{year}' in c for rows in own.values() for r in rows for c in r.reads.values())
+    for b, v, _ in seen:
+        if counts[v] > 1 and (v > 0 or by_eye):
+            return v, True
+    if sure:
+        return sure[0][1], True
+    eye = [v for b, v, _ in seen if any(f'{kind}{year}' in c for r in own[b] for c in r.reads.values())]
+    return (eye[0] if eye else seen[0][1]), False
+
+
+def no_count(p, mine):
+    """The years whose nought may only mean the people were counted elsewhere: a dot in the book, where the townland had
+    20 people or more at the census before or after, or its line is in a town or urban district or under a bracket."""
+    known = [(y, p[f'Population_{y}']) for y in YEARS if p[f'Population_{y}'] != '']
+    out = []
+    for k, (y, v) in enumerate(known):
+        if v != 0:
+            continue
+        lines = [r for b in BOOKS_OF[y] for r in mine.get(b, ())]
+        beside = [n for _, n in known[max(0, k - 1):k] + known[k + 1:k + 2]]
+        # a run of noughts: what stands before and after the run
+        before = next((n for _, n in reversed(known[:k]) if n), 0)
+        after = next((n for _, n in known[k + 1:] if n), 0)
+        town = any(re.search(r'(?i)urban|\bu\.? ?d\b|\btown\b(?!land)', f'{r.label} {r.eye_name} {r.ded}') for r in lines)
+        if max([*beside, before, after], default=0) >= 20 or town or any(joint for r in lines for c in r.reads.values() for _, joint in c.values()):
+            out.append(y)
+    return out
+
+
+def same_ground(gaz, sizes):
+    """{townland: the first record of the same ground} where the map draws one townland twice: one name, parish and extent,
+    and one middle."""
+    first, out = collections.defaultdict(list), {}
+    for i, g in sorted(gaz.items(), key=lambda x: int(x[0])):
+        k = (letters(g['name']), g['parish'])
+        for j in first[k]:
+            o = gaz[j]
+            if i in sizes and j in sizes and abs(sizes[i] - sizes[j]) <= .01 * sizes[j] + .05 and \
+                    abs(float(g['lon']) - float(o['lon'])) < .002 and abs(float(g['lat']) - float(o['lat'])) < .0012:
+                out[i] = j
+                break
+        else:
+            first[k].append(i)
+    return out
 
 
 def pounds(v):
@@ -214,26 +728,129 @@ def pounds(v):
 
 def land(own, book, name):
     rows = own.get(book)
-    if not rows or any(getattr(r, name) is None for r in rows):
+    got = [r.settle(name) for r in rows or () if not (name == 'area' and r.acres_with_another)]
+    if not got or any(v is None for v, _, _ in got):
         return None, False
-    parts = [getattr(r, name) for r in rows]
-    return sum(acres(p) if name == 'area' else pounds(p) for p in parts), all(getattr(r, name + '_ok') for r in rows)
+    return sum(acres(v) if name == 'area' else pounds(v) for v, _, _ in got), all(ok for _, ok, _ in got)
+
+
+ANOTHER_COUNTY = {}
+
+
+def other_books(series, land_dir, folder, slug):
+    """Another county's books with their readings: where the county boundary moved, a townland stands in its old county's."""
+    if slug not in ANOTHER_COUNTY:
+        books = load(series, land_dir, slug)
+        new, _ = readings.attach(books, folder, slug)
+        for book, lines in new.items():
+            books[book].extend(Row.by_eye(book, source, '', name, parish, page, cells, cells.pop('sheet', None)) for source, _, name, parish, page, cells in lines)
+        ANOTHER_COUNTY[slug] = books
+    return ANOTHER_COUNTY[slug]
+
+
+def take_pairs(path, books, gaz, n, slug, elsewhere):
+    """Lines a person placed (TOWNLAND_READINGS/left/<county>.pairs.csv): only whose they are. The figures are the readings'."""
+    if not path.exists():
+        return
+    with open(path, encoding='utf-8') as f:
+        for x in csv.DictReader(f):
+            i, book = x['townland_id'], x['book']
+            printed_in = x['sheet'].rsplit('-', 2)[0]
+            abroad = printed_in and printed_in != slug
+            if i not in gaz or book not in books or abroad and not re.fullmatch(r"[A-Z][a-z]+(_s)?", printed_in):
+                n['pairs whose line was not found'] += 1
+                continue
+            cells = readings.cells(book, x['acres_ARP'], x['populations'], x['LSD'])
+            people = {m: v for m, v in cells.items() if m[0] == 'p'}
+            found = [r for r in (elsewhere(printed_in).get(book, []) if abroad else books[book]) if any(all(c.get(m) == v for m, v in people.items()) and c.get('area') == cells.get('area') for c in r.reads.values())]
+            if len(found) > 1:
+                found = [r for r in found if r.eye_name == x['printed_name']]
+            if len(found) != 1 or not people:
+                n['pairs whose line was not found'] += 1
+                continue
+            for r in books[book]:
+                if r.id == i and r is not found[0]:
+                    r.id = ''
+            if abroad:
+                found = [copy.copy(found[0])]
+                found[0].printed_in = printed_in
+                books[book].append(found[0])
+                n["pairs in another county's book"] += 1
+            found[0].id, found[0].match, found[0].named, found[0].paired = i, 'by hand', True, True
+            n['pairs'] += 1
+
+
+def book_of_1881(folder, slug, gaz):
+    """The 1881 book's figures, one reading by eye of every line, matched to townlands by parish and name."""
+    path = Path(folder) / f'{slug}.csv'
+    out = []
+    if not path.exists():
+        return out
+    with open(path, encoding='utf-8') as f:
+        for x in csv.DictReader(f):
+            cells = {f'p{y}': (int(x[f'{y}_1881_book']), False) for y in (1841, 1851, 1861, 1871, 1881)
+                     if x[f'{y}_1881_book'] != '' and x[f'{y}_doubtful'] != '1'}
+            if x['Id'] in gaz and cells:
+                out.append(Row.by_eye('1881', 'book of 1881', x['Id'], x['Name_1881_book'], x['Parish'], int(x['Page_1881_book']), cells))
+    return out
 
 
 def county(slug, series, land_dir, sizes):
     with open(series.parent / 'gazetteer' / f'{slug.replace("_", chr(39))}.csv', encoding='utf-8') as f:
         gaz = {re.sub(r'\.0$', '', r['id']): r for r in csv.DictReader(f) if r['id'] not in ('', 'nan')}     # a few of the map's rows have no id to join by
     books = load(series, land_dir, slug)
-    n = settle_places(books, gaz, sizes)
+    n = collections.Counter()
+    if folder := os.environ.get('TOWNLAND_READINGS'):
+        new, n = readings.attach(books, Path(folder), slug)
+        for book, lines in new.items():
+            joined = []
+            on_page = collections.defaultdict(list)
+            for source, i, name, parish, page, cells in lines:
+                sheet = cells.pop('sheet', None)
+                same = [r for r in on_page[page] if source not in r.reads and one_line_read_twice(r, i, name, cells)]
+                if len(same) == 1:
+                    same[0].reads[source], same[0].sheets[source] = cells, sheet
+                elif not any(source in r.reads and r.reads[source] == cells and r.id == i for r in on_page[page]):
+                    joined.append(Row.by_eye(book, source, i, name, parish, page, cells, sheet))
+                    on_page[page].append(joined[-1])
+            books[book].extend(joined)
+            n['lines the program does not have'] += len(joined)
+    n.update(settle_places(books, gaz, sizes))
+    if folder:
+        take_pairs(Path(folder) / 'left' / f'{COUNTIES.get(slug, slug).lower()}.pairs.csv', books, gaz, n, slug, lambda other: other_books(series, land_dir, Path(folder), other))
+    n.update(own_lines(books, gaz, sizes))
+    if folder := os.environ.get('TOWNLAND_1881'):
+        lines = collections.defaultdict(list)
+        for rows in books.values():
+            for r in rows:
+                if r.id and not r.town:
+                    lines[r.id, r.book].append(r)
+        in_parts = {i for (i, _), rows in lines.items() if len(rows) > 1}
+        books['1881'] = []
+        for e in book_of_1881(folder, slug, gaz):
+            # one line of the 1881 book is all of a townland only where no other book prints it in parts
+            if e.id not in in_parts:
+                books['1881'].append(e)
+            else:
+                for book in BOOKS:
+                    for r in lines.get((e.id, book), ()):
+                        r.book_of_1881 = e.reads['book of 1881']
     own = collections.defaultdict(lambda: collections.defaultdict(list))
     for book, rows in books.items():
         for r in rows:
             if r.id and not r.town:
                 own[r.id][book].append(r)
+    take_apart(own, sizes, n)
+    twice = same_ground(gaz, sizes)
+    for i, j in twice.items():
+        # drawn twice: whichever record has a book's lines, both have the figures
+        for book in {*own[i], *own[j]}:
+            own[i][book] = own[j][book] = own[j].get(book) or own[i].get(book)
+        n['ground drawn twice on the map'] += 1
     tables = ([], [], [], [])
     tally = collections.Counter()
     for i, g in gaz.items():
-        mine = {b: townland_rows(rs, sizes.get(i)) for b, rs in own.get(i, {}).items()}
+        mine, differ = own.get(i, {}), {}
         size = sizes.get(i)
         areas = {b: land(mine, b, 'area') for b in BOOKS}
         # an area stands when its total does, when another book prints the same one, or when the map agrees
@@ -252,9 +869,9 @@ def county(slug, series, land_dir, sizes):
             tally[f'ground differs {b}'] += not ground[b]
         base = {'Id': i, 'Geography': written(g['name']), 'Parish': written(g['parish']), 'County': COUNTIES.get(slug, slug)}
         about = {'Id': i, 'Barony': written(g['barony'])}
-        p, un = dict(base), []
+        p, un, nought = dict(base), [], set()
         for y in YEARS:
-            v, ok = figure(mine, y, 'p', ground)
+            v, ok = figure(mine, y, 'p', ground, differ)
             p[f'Population_{y}'] = '' if v is None else v
             if v is not None and not ok:
                 un.append(str(y))
@@ -264,9 +881,14 @@ def county(slug, series, land_dir, sizes):
             m, f = figure(mine, y, 'm', ground), figure(mine, y, 'f', ground)
             whole = m[0] is not None and f[0] is not None and p[f'Population_{y}'] == m[0] + f[0]
             about[f'Males_{y}'], about[f'Females_{y}'] = (m[0], f[0]) if whole else ('', '')
+        for y in no_count(p, mine):
+            p[f'Population_{y}'] = ''
+            un = [x for x in un if x != str(y)]
+            nought.add(y)
+            tally['noughts withheld'] += 1
         p['Unclear'] = ' '.join(un)
         sure = {y: p[f'Population_{y}'] for y in YEARS if p[f'Population_{y}'] != '' and str(y) not in un}
-        extent = lambda y: next((areas[b][0] for b in BOOKS_OF[y] if areas[b][0] is not None and areas[b][1]), size)
+        extent = lambda y: next((areas[b][0] for b in BOOKS_OF[y] if b in areas and areas[b][0] is not None and areas[b][1]), size)
         for y in YEARS:
             a = extent(y)
             p[f'People_per_km2_{y}'] = round(sure[y] / (a * SQ_KM_PER_ACRE), 1) if y in sure and a and a >= 1 else ''
@@ -276,13 +898,13 @@ def county(slug, series, land_dir, sizes):
             p[f'Change_{a}_{b}_pct'] = round(100 * (sure[b] - sure[a]) / sure[a], 1) if alike and a in sure and b in sure and sure[a] >= 10 else ''
         h, un = dict(base), []
         for y in YEARS:
-            v, ok = figure(mine, y, 'h', ground)
+            v, ok = figure(mine, y, 'h', ground) if y not in nought else (None, False)
             h[f'Houses_{y}'] = '' if v is None else v
             if v is not None and not ok:
                 un.append(str(y))
         for y in SEXES:
             v, _ = figure(mine, y, 'hi', ground)
-            ok = all(r.adds for r in mine.get(BOOKS_OF[y][0], []))      # inhabited, empty and being built make the houses
+            ok = all(r.adds for r in mine.get(next(b for b in BOOKS_OF[y] if b in BOOKS), []))      # inhabited, empty and being built make the houses
             good = v is not None and h[f'Houses_{y}'] != '' and v <= h[f'Houses_{y}']
             h[f'Inhabited_{y}'] = v if good else ''
             h[f'People_per_house_{y}'] = round(sure[y] / v, 1) if good and ok and v and y in sure and str(y) not in un else ''
@@ -301,12 +923,57 @@ def county(slug, series, land_dir, sizes):
             tally[f'area {b}'] += a is not None; tally[f'area {b} stands'] += a is not None and ok
             tally[f'val {b}'] += v is not None; tally[f'val {b} stands'] += v is not None and vok
         ld['Unclear'] = ', '.join(un)
-        about['Pages'] = ' '.join(f'{b}:{"+".join(sorted({str(r.page + PAGE_SHIFT.get((slug, b), 0)) for r in mine[b]}, key=int))}' for b in BOOKS if mine.get(b))
+        about['Pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in (*BOOKS, '1881') if mine.get(b))
+        about['Same_ground_as'] = twice.get(i, '')
+        about['Books_differ'] = '; '.join(f'{y}: {v}' for y, v in sorted(differ.items()))
+        tally['books differ'] += bool(differ)
         for table, row in zip(tables, (p, h, ld, about)):
             table.append(row)
         tally['townlands'] += 1
         tally['with any figure'] += bool(mine)
-    return tables, n, tally
+    return (*tables, unsettled(slug, own, tables)), n, tally
+
+
+def one_line_read_twice(r, i, name, cells):
+    """Whether a line read by eye is one already read: like names, and all of its figures the same but one."""
+    if i and r.id and i != r.id or readings.like(r.eye_name, name) < .8:
+        return False
+    first = next(iter(r.reads.values()))
+    both = [m for m in cells if m in first]
+    return len(both) >= 3 and sum(cells[m] != first[m] for m in both) <= 1
+
+
+def pages_of(slug, book, lines):
+    """'1891:12+13', or '1891@galway:12' where the lines are in another county's book."""
+    out = collections.defaultdict(set)
+    for r in lines:
+        out[r.printed_in or slug].add(r.page + PAGE_SHIFT.get((r.printed_in or slug, book), 0))
+    return ' '.join(f'{book}{"" if c == slug else "@" + COUNTIES.get(c, c).lower()}:{"+".join(map(str, sorted(pages)))}' for c, pages in out.items())
+
+
+def unsettled(slug, own, tables):
+    """The cells of placed lines that do not stand, and whose figure does not stand in the tables either: what to read again."""
+    people, land_of = ({r['Id']: r for r in t} for t in (tables[0], tables[2]))
+    out = []
+    for i, books in own.items():
+        if i not in people:
+            continue
+        open_years = {y for y in YEARS if people[i][f'Population_{y}'] == '' or str(y) in people[i]['Unclear'].split()}
+        for book in BOOKS:
+            for r in books.get(book, ()):
+                wanted = [(f'p{y}', f'persons{y}') for y in readings.PEOPLE[book] if y in open_years]
+                wanted += [(m, f'{w}{book}') for m, w in (('area', 'area'), ('val', 'valuation'))
+                           if land_of[i][f"{'Acres' if m == 'area' else 'Valuation'}_{book}"] == '' or f'{w} {book}' in land_of[i]['Unclear'].split(', ')]
+                for m, measure in wanted:
+                    v, ok, on = r.settle(m)
+                    if ok or on == 'joint':
+                        continue
+                    votes = {k: c[m][0] for k, c in r.reads.items() if m in c}
+                    if r.program(m) is not None:
+                        votes['program'] = r.program(m)
+                    out.append({'county': slug, 'book': book, 'townland_id': i, 'name': people[i]['Geography'], 'page': r.page, 'row_y': r.y or None,
+                                'sheet': next(iter(r.sheets.values()), None), 'line': next(iter(r.lines.values()), None), 'printed_name': r.eye_name or r.label, 'measure': measure, 'votes': votes})
+    return out
 
 
 def write(path, rows):
@@ -320,9 +987,11 @@ def write(path, rows):
 def main(out, slugs):
     series, land_dir = Path(os.environ['TOWNLAND_SERIES']), Path(os.environ['TOWNLAND_LAND'])
     sizes = json.loads(Path(os.environ['TOWNLAND_AREAS']).read_text(encoding='utf-8'))
-    every = collections.Counter()
+    every, again = collections.Counter(), []
     for slug in slugs or sorted(sizes):
         tables, n, tally = county(slug, series, land_dir, sizes[slug])
+        again.extend(tables[4])
+        tables = tables[:4]
         name = COUNTIES.get(slug, slug).lower()
         order = {r['Id']: (r['Geography'], int(r['Id'])) for r in tables[0]}
         for table, rows in zip(('people', 'houses', 'land', 'about'), tables):
@@ -331,6 +1000,8 @@ def main(out, slugs):
         every.update(tally)
         print(name, dict(n), {k: v for k, v in tally.items() if k in ('townlands', 'with any figure')},
               ' '.join(f'{y}:{tally[f"p{y} stands"]}/{tally[f"p{y}"]}' for y in YEARS))
+    if path := os.environ.get('TOWNLAND_UNSETTLED'):
+        Path(path).write_text(json.dumps(again, ensure_ascii=False), encoding='utf-8')
     return every
 
 

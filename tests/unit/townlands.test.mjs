@@ -5,10 +5,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { parseCsv } from '@civgraph/core/csv.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
 import {
-  TABLES, YEARS, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
+  TABLES, YEARS, bookDifferences, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
 } from '../../site/assets/pages/js/townlands-model.js';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
@@ -37,7 +38,7 @@ test('a name is found from its first letters, then from any of them', () => {
 test('figures no check confirms are marked, and no change is drawn from them', () => {
   const lines = censusLines(of(people, '5201'), of(houses, '5201'), of(about, '5201'));
   assert.deepEqual(lines.map((l) => l.year), YEARS);
-  assert.deepEqual(lines.filter((l) => l.persons.unclear).map((l) => l.year), [1841, 1851, 1861, 1871]);
+  assert.deepEqual(lines.filter((l) => l.persons.unclear).map((l) => l.year), [1841]);
   assert.equal(lines.at(-1).persons.value, 173);
   assert.equal(lines.at(-1).males.value + lines.at(-1).females.value, 173);
   assert.equal(lines[2].males.value, null, 'no sexes were printed by townland for 1861');
@@ -57,6 +58,20 @@ test('every figure has the page of its book', () => {
   assert.equal(pages[2].pages[0].url, '', 'a book with no copy online has no link');
 });
 
+test('a townland whose county boundary has moved cites the other county\'s book', () => {
+  const book = (name, url) => ({ name, map: '', books: { 1891: { title: `Census of Ireland 1891, County ${name}`, url } } });
+  const counties = { clare: book('Clare', 'https://example.org/clare.pdf'), galway: book('Galway', 'https://example.org/galway.pdf') };
+  const [first, second] = sourcePages({ Pages: '1891:12 1891@galway:52+53' }, counties.clare, counties);
+  assert.deepEqual([first.book, first.pages[0].url], ['1891', 'https://example.org/clare.pdf#page=12']);
+  assert.deepEqual([second.book, second.pages.map((p) => p.url)], ['1891 (County Galway)', ['https://example.org/galway.pdf#page=52', 'https://example.org/galway.pdf#page=53']]);
+});
+
+test('the years two census books print differently are named', () => {
+  assert.deepEqual(bookDifferences({ Books_differ: '1861: 7 in the 1891 book, 8 in the 1881 book; 1871: 89 in the 1891 book, 99 in the 1881 book' }),
+    [{ year: '1861', figures: '7 in the 1891 book, 8 in the 1881 book' }, { year: '1871', figures: '89 in the 1891 book, 99 in the 1881 book' }]);
+  assert.deepEqual(bookDifferences({ Books_differ: '' }), []);
+});
+
 test('the statistics: 32 counties each, one table a county, and columns the tables have', () => {
   const townlands = entries.filter((e) => e.areaType === 'Townland');
   const parishes = entries.filter((e) => e.areaType === 'Civil parish');
@@ -71,4 +86,10 @@ test('the statistics: 32 counties each, one table a county, and columns the tabl
     for (const column of [entry.valueColumn, ...entry.tableColumns]) assert.ok(header[table].includes(column), `${entry.id}: no column ${column}`);
     assert.match(entry.noFigureNote, /could not confirm/, entry.id);
   }
+});
+
+test('which printed lines are a townland\'s, and when a figure stands (history_townlands_test.py)', (t) => {
+  const run = spawnSync(process.env.CIVGRAPH_PYTHON || 'python', [path.join(REPO_ROOT, 'scripts/ingest/census/history_townlands_test.py')], { encoding: 'utf8' });
+  if (run.error) return t.skip(`no python (${run.error.message})`);
+  assert.equal(run.status, 0, run.stderr);
 });
