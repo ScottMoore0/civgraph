@@ -134,3 +134,37 @@ test('PJR-08 the persons step runs the rule before the published-ids gate, and t
   assert.match(read('merge_person_ids.py'), /RULE_CLASSES = \{'LGR-2014', 'SAME-SEAT-SEQUENCE', 'STRAY-INTO-CURATED'\}/);
   assert.match(read('build_person_registry_v2.py'), /if new_and_unsupported\(keys\):/);
 });
+
+test('PJR-09 the re-key of 24 Dec 2026 moved person numbers only: no contest pair was added or lost, each row moved once', () => {
+  // Eighteen joins listed from before the rule stood on the live site under a person a split later renumbered (w64-combined,
+  // coordinator, 24 Dec 2026: re-key them "only where the contest pair is exactly the one already listed").
+  const rows = (f) => {
+    const [head, ...lines] = readFileSync(new URL(`data/elections/persons/${f}`, REPO), 'utf8').trim().split(/\r?\n/);
+    const cols = head.split(',');
+    return lines.map((l) => {
+      const out = []; let cur = ''; let q = false;
+      for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; }
+      out.push(cur);
+      return Object.fromEntries(cols.map((c, i) => [c, out[i]]));
+    });
+  };
+  const pair = (r) => [r.a, r.b].sort().join(' ~ ');
+  const joins = rows('joins-before-the-rule.csv');
+  const moved = rows('joins-before-the-rule-rekeyed.csv');
+  assert.equal(moved.length, 18);
+  for (const m of moved) {
+    const p = pair(m);
+    assert.equal(joins.filter((r) => pair(r) === p && r.person_id === m.new_person_id).length, 1, `${m.name}: ${p} under ${m.new_person_id}`);
+    assert.equal(joins.filter((r) => pair(r) === p && r.person_id === m.old_person_id).length, 0, `${m.name}: ${p} left under ${m.old_person_id}`);
+  }
+  const before = spawnSync('git', ['show', '1c545182af:data/elections/persons/joins-before-the-rule.csv'], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (before.status !== 0) return; // a checkout without that commit (a shallow clone): the checks above still hold
+  const old = before.stdout.trim().split(/\r?\n/).slice(1);
+  const key = (l) => { const f = l.split(','); return f.slice(-2).sort().join(' ~ '); };
+  const count = (ls) => ls.reduce((m, l) => m.set(key(l), (m.get(key(l)) || 0) + 1), new Map());
+  const was = count(old);
+  const now = count(readFileSync(new URL('data/elections/persons/joins-before-the-rule.csv', REPO), 'utf8').trim().split(/\r?\n/).slice(1));
+  for (const [k, n] of now) assert.ok((was.get(k) || 0) >= n, `pair added since the re-key: ${k}`);
+  for (const m of moved) assert.equal(now.get(pair(m)), was.get(pair(m)), `pair count changed: ${pair(m)}`);
+  for (const m of moved) assert.ok(old.some((l) => l.startsWith(`${m.old_person_id},`) && key(l) === pair(m)), `${m.name} was listed under ${m.old_person_id}`);
+});

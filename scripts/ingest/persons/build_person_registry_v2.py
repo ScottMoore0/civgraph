@@ -221,6 +221,43 @@ def label_blanked_identity_keys():
     return out
 
 
+
+# An id's span and the silence that make it two careers (split_implausible_careers, and the joins after it).
+MAX_PLAUSIBLE_SPAN, MIN_SILENCE = 60, 25
+
+def split_implausible_careers(groups, rows):
+    """IMPLAUSIBLE CAREERS ARE SPLIT AT THEIR LONGEST SILENCE (see the build). An id that spans more than 60
+    years with a gap of 25 or more is two careers; each half keeps the id, keyed with its years.
+
+    A row a declared key took off a candidacy id (label-blanked-identity-keys.csv; the row's `was_id`)
+    still counts towards that id's span. Splitting a man's earliest or latest rows off must not shorten the
+    id's span below 60 years and so join the two namesakes this rule kept apart: the Clogher Robert Reid of
+    1905-08 and the Ballymena one of 1958-64 were held apart only by the Armagh rows of 1899, which the split
+    of 23 Dec 2026 gave a key of their own (w64-combined, 24 Dec 2026). A half with no rows is never made.
+    Changes groups in place; returns [(key, last year before the silence, first year after)]."""
+    moved_years = collections.defaultdict(set)
+    for r in rows:
+        if r.get('was_id') and r['year']:
+            moved_years[r['was_id']].add(r['year'])
+    career_splits = []
+    for k in [k for k in groups if k[0] in ('src', 'id')]:
+        own = sorted({r['year'] for r in groups[k] if r['year']})
+        yrs = sorted(set(own) | (moved_years.get(k[1], set()) if k[0] == 'id' else set()))
+        if len(yrs) < 2 or yrs[-1] - yrs[0] <= MAX_PLAUSIBLE_SPAN:
+            continue
+        gap, last_before, first_after = max((yrs[i + 1] - yrs[i], yrs[i], yrs[i + 1]) for i in range(len(yrs) - 1))
+        if gap < MIN_SILENCE:
+            continue
+        early = [r for r in groups[k] if (r['year'] or 0) <= last_before]
+        late = [r for r in groups[k] if (r['year'] or 0) >= first_after]
+        if not early or not late:
+            continue
+        del groups[k]
+        groups[k + ('%d-%d' % (min((r['year'] for r in early if r['year']), default=last_before), last_before),)] = early
+        groups[k + ('%d-%d' % (first_after, max((r['year'] for r in late if r['year']), default=first_after)),)] = late
+        career_splits.append((k, last_before, first_after))
+    return career_splits
+
 def declared_row(keys, election, constituency, candidate):
     """The row of label-blanked-identity-keys.csv that lists this candidacy: its name, or, where two
     candidates of one name stood in one contest, the name and the first preferences
@@ -330,10 +367,13 @@ def scan():
                 cid = str(c.get('id') or '').strip()
                 src = str(c.get('sourcePersonId') or '').strip()
                 bk = declared_row(blanked, d.get('key'), r.get('constituency'), c)
+                was_id = ''
                 if bk in blanked:
+                    was_id = cid
                     cid, src = declared_identity(blanked[bk], cid, src)
                     blanked_used.add(bk)
-                rows.append({'id': cid, 'name': nm, 'area': area,
+                    was_id = was_id if was_id != cid else ''
+                rows.append({'id': cid, 'was_id': was_id, 'name': nm, 'area': area,
                              'cons': str(r.get('constituency') or ''),
                              'src': src,
                              'key': d.get('key'), 'body': d.get('bodySlug'),
@@ -583,21 +623,7 @@ def main():
     # nothing else. It is still a rule, not a proof, and it only ever splits: a wrong split
     # is visible and fixable, a wrong merge is neither. Each half keeps the id and records
     # its years as `era`, which the stamper uses to pick the right half for a contest.
-    MAX_PLAUSIBLE_SPAN, MIN_SILENCE = 60, 25
-    career_splits = []
-    for k in [k for k in groups if k[0] in ('src', 'id')]:
-        yrs = sorted({r['year'] for r in groups[k] if r['year']})
-        if len(yrs) < 2 or yrs[-1] - yrs[0] <= MAX_PLAUSIBLE_SPAN:
-            continue
-        gap, last_before, first_after = max((yrs[i + 1] - yrs[i], yrs[i], yrs[i + 1]) for i in range(len(yrs) - 1))
-        if gap < MIN_SILENCE:
-            continue
-        early = [r for r in groups[k] if (r['year'] or 0) <= last_before]
-        late = [r for r in groups[k] if (r['year'] or 0) >= first_after]
-        del groups[k]
-        groups[k + ('%d-%d' % (yrs[0], last_before),)] = early
-        groups[k + ('%d-%d' % (first_after, yrs[-1]),)] = late
-        career_splits.append((k, last_before, first_after))
+    career_splits = split_implausible_careers(groups, rows)
 
     # OFFICIAL IDS DECIDE. The Houses of the Oireachtas, the NI Assembly, the UK Parliament
     # and Democracy Club each give a person one id (data/elections/persons/

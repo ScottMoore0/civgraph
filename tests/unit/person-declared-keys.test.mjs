@@ -131,3 +131,30 @@ test('PDK-05 "name #votes" lists one of two same-name candidates of a contest, a
   ].join('\n'));
   if (out) assert.deepEqual(out, [true, false, false, true, true]);
 });
+
+test('PDK-06 rows a declared key took off an id still count towards its span: an approved split does not join the namesakes the 60-year rule kept apart', (t) => {
+  // Robert Reid (w64-combined, 24 Dec 2026): "Robert Reid|" held Armagh 1899, Clogher 1905-08 and Ballymena 1958-64 and was
+  // split at the 1908-58 silence. The split of 23 Dec gave the Armagh rows a key of their own; the rest span 59 years.
+  const out = runPython(t, [
+    PRELUDE,
+    'import build_person_registry_v2 as b',
+    "row = lambda y, i, was='': {'year': y, 'id': i, 'was_id': was}",
+    "rows = [row(1899, 'Robert Reid||Armagh Rural 1899', 'Robert Reid|'), row(1905, 'Robert Reid|'), row(1908, 'Robert Reid|'), row(1958, 'Robert Reid|'), row(1964, 'Robert Reid|')]",
+    "g = {('id', 'Robert Reid|'): rows[1:], ('id', 'Robert Reid||Armagh Rural 1899'): rows[:1]}",
+    'cut = b.split_implausible_careers(g, rows)',
+    "bare = [row(1905, 'X|'), row(1908, 'X|'), row(1958, 'X|'), row(1964, 'X|')]",
+    "g2 = {('id', 'X|'): bare}",
+    'cut2 = b.split_implausible_careers(g2, bare)',
+    "edge = [row(1899, 'Y||k', 'Y|'), row(1950, 'Y|'), row(1964, 'Y|')]",
+    "g3 = {('id', 'Y|'): edge[1:]}",
+    'cut3 = b.split_implausible_careers(g3, edge)',
+    "print(json.dumps([sorted('|'.join(map(str, k)) for k in g), [[r['year'] for r in v] for k, v in sorted(g.items())], len(cut2), len(g2), len(cut3), len(g3)]))",
+  ].join('\n'));
+  if (out) {
+    assert.deepEqual(out[0], ['id|Robert Reid||1905-1908', 'id|Robert Reid||1958-1964', 'id|Robert Reid||Armagh Rural 1899']);
+    assert.equal(out[2], 0, 'an id with no rows taken off it keeps the old measure: 59 years is one career');
+    assert.equal(out[3], 1);
+    assert.equal(out[4], 0, 'a silence next to the taken rows alone makes no empty half');
+    assert.equal(out[5], 1);
+  }
+});
