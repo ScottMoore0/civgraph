@@ -150,6 +150,11 @@ for (const [file, read] of /** @type {Array<[string, (doc: WalkerOverlayFile) =>
     addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, r.status !== 'replace');
     if (r.totalPoll != null && r.spoilt != null) addWalkerCorrection(r.sourceFile, 'poll', { totalPoll: r.totalPoll, spoilt: r.spoilt });
   })],
+  // The total poll and spoiled votes of 49 contests that had none (the general election of 1997, the
+  // European elections of 1999 and 2009), from Nealon's Guides (w65-nealon).
+  ['nealon-polls.json', (doc) => (doc.records || []).forEach((r) => {
+    if (r.totalPoll != null && r.spoilt != null) addWalkerCorrection(r.sourceFile, 'poll', { totalPoll: r.totalPoll, spoilt: r.spoilt });
+  })],
   // Electorates from Wikipedia's constituency election boxes, for contests whose files record none;
   // the article is named in the panel's Electorate note. A printed compilation read above (Walker,
   // Gallagher) wins: where one already gives the contest an electorate, the Wikipedia record is not
@@ -464,6 +469,12 @@ export function applyPartyLabelInterpretations(resultPath, rawResult) {
 // sidecar then finds the candidates it matches its rows to, and the national totals, built from
 // the flat rows, count the right votes; replaced later, the list would overwrite the sidecar's
 // count-by-count rows instead.
+//
+// So do the figures a fix sets on the file's own `meta` (electorate, quota, total poll, spoiled).
+// A count sidecar writes its countInfo from that meta, and the page reads countInfo first: set
+// after the sidecar, 471 corrected figures of 24 Dec 2026 never reached the site (the electorate
+// of European 2009 South, 802,696, still read 861,727). The overlays that settle a figure later
+// (Walker, Gallagher, the official volumes) still win, as they did.
 /** @type {Set<string>} */
 const prefilledImports = new Set();
 /**
@@ -475,11 +486,29 @@ export function fillReplacedImport(resultPath, rawResult) {
   if (!resultPath || !rawResult || rawResult.Constituency?.countGroup) return rawResult;
   if (!Array.isArray(rawResult.candidates)) return rawResult;
   const key = slash(path.relative(ROOT, resultPath));
-  const fill = sourceCheckedFixIndex.get(key)?.operations?.find((op) => op.op === 'replaceCandidates');
-  if (!fill) return rawResult;
+  const operations = sourceCheckedFixIndex.get(key)?.operations || [];
+  const figures = fileFigures(operations);
+  const filled = figures ? { ...rawResult, meta: { ...rawResult.meta, ...figures } } : rawResult;
+  const fill = operations.find((op) => op.op === 'replaceCandidates');
+  if (!fill) return filled;
   prefilledImports.add(key);
   // A replaceCandidates operation carries its list.
-  return { ...rawResult, candidates: /** @type {ScraperCandidate[]} */ (fill.candidates).map((candidate) => ({ ...candidate })) };
+  return { ...filled, candidates: /** @type {ScraperCandidate[]} */ (fill.candidates).map((candidate) => ({ ...candidate })) };
+}
+
+/**
+ * The figures a source-checked fix sets on the contest file's own `meta`, by field; null for none.
+ * @param {Array<{ op?: string, path?: string, value?: unknown }>} operations
+ * @returns {Record<string, unknown> | null}
+ */
+export function fileFigures(operations) {
+  /** @type {Record<string, unknown>} */
+  const figures = {};
+  for (const { op, path: where, value } of operations) {
+    const field = op === 'set' ? /^meta\.(\w+)$/.exec(String(where))?.[1] : undefined;
+    if (field) figures[field] = value;
+  }
+  return Object.keys(figures).length ? figures : null;
 }
 
 /**
