@@ -127,4 +127,6 @@
 @media (max-width: 40rem) {
   .source-text { padding-left: var(--space-10); }
   .source-text__page { width: var(--space-8); font-size: var(--text-xs); }
+  /* No page number is in a table, so on a phone a table takes the margin too and scrolls no more than it did. */
+  .source-text .cg-table-wrap { margin-left: calc(-1 * var(--space-10)); }
 }
