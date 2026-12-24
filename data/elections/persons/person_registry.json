@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 180600,
+ "idHighWater": 180601,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -761649,21 +761649,16 @@
     "Fianna Fáil",
     "Independent Fianna Fáil"
    ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:21847)",
    "provisional": true,
-   "era": [
-    1979,
-    1985
-   ],
-   "localArea": "donegal",
-   "eraReason": "rows of a name with no id in one council area, none more than 15 years from another; namesakes elsewhere are other people",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "nameKeyedRows": [
     "john kelly"
    ],
    "mergedFrom": [
-    157002
+    157002,
+    180437
    ]
   },
   {
@@ -892510,8 +892505,8 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "nameVariants": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
     146957,
     147042,
@@ -1150557,39 +1150552,6 @@
    "provisional": true
   },
   {
-   "id": "p180437",
-   "personId": 180437,
-   "displayName": "John Kelly",
-   "aliases": [
-    "John Kelly"
-   ],
-   "matchKeys": [
-    "john kelly"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2014,
-   "lastYear": 2014,
-   "bodies": [
-    "dail-eireann"
-   ],
-   "parties": [
-    "Lab."
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ei:7770)",
-   "provisional": true,
-   "era": [
-    2014,
-    2014
-   ],
-   "eraReason": "rows of a name or id whose official person, by the dates Wikidata gives, was under 18 or dead at the time",
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p180438",
    "personId": 180438,
    "displayName": "Philip Cahill",
@@ -1155206,6 +1155168,39 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:8785)",
    "provisional": true
+  },
+  {
+   "id": "p180601",
+   "personId": 180601,
+   "displayName": "John Kelly",
+   "aliases": [
+    "John Kelly"
+   ],
+   "matchKeys": [
+    "john kelly"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2014,
+   "lastYear": 2014,
+   "bodies": [
+    "dail-eireann"
+   ],
+   "parties": [
+    "Lab."
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ei:7770)",
+   "provisional": true,
+   "era": [
+    2014,
+    2014
+   ],
+   "eraReason": "rows of a name or id whose official person, by the dates Wikidata gives, was under 18 or dead at the time",
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",
