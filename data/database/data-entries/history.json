@@ -2828,7 +2828,7 @@
    "joinKey": "W72_ID",
    "csvKeyColumn": "W72_ID",
    "valueColumn": "Electors",
-   "valueLabel": "Electors",
+   "valueLabel": "Electors, 1971 register",
    "ramp": "viridis",
    "domain": [
     100,
@@ -2882,7 +2882,7 @@
     2500,
     5000
    ],
-   "legendNote": "Electors on the 1971 register, as the Local Government Boundaries Commissioner counted them for the wards he recommended in April 1972. The wards of Cookstown add to two more than the district total he printed, and those of Castlereagh to two fewer."
+   "legendNote": "Wards compared with printed total: Cookstown +2, Castlereagh −2"
   },
   {
    "id": "ni-1971-electors-lgd1972",
@@ -2896,7 +2896,7 @@
    "joinKey": "NAME",
    "csvKeyColumn": "NAME",
    "valueColumn": "Electors",
-   "valueLabel": "Electors",
+   "valueLabel": "Electors, 1971 register",
    "ramp": "viridis",
    "domain": [
     9647,
@@ -2913,10 +2913,11 @@
     "Net_annual_value"
    ],
    "columnLabels": {
+    "Electors": "Electors, 1971 register",
     "Area_acres": "Area (acres)",
-    "Population_1971": "Population in 1971 (provisional)",
-    "Rateable_value": "Rateable value (£)",
-    "Net_annual_value": "Net annual value (£)"
+    "Population_1971": "Population, 1971 census (provisional)",
+    "Rateable_value": "Rateable value (£), 1 April 1971",
+    "Net_annual_value": "Net annual value (£), 1 April 1971"
    },
    "keywords": [
     "electors",
@@ -2954,8 +2955,7 @@
     30000,
     40000,
     50000
-   ],
-   "legendNote": "Electors on the 1971 register, from the Local Government Boundaries Commissioner's report of April 1972. The population is the provisional figure of the 1971 census, and the valuation is of 1 April 1971."
+   ]
   }
 
  ]
