@@ -8,7 +8,7 @@ const path = require('path');
 // otherwise passed through to the bucket. Without the local bundle the suite is skipped:
 // it needs `node scripts/ingest/census/build-census-explorer-bundle.mjs` to have been run.
 const ROOT = path.join(__dirname, '..', '..');
-const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-09.json');
+const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-23.json');
 const PXSTAT = process.env.CSO_PXSTAT_DIR || 'E:/from-D/cso-pxstat';
 // The fetch of 9 Dec 2026: new/ holds R2 data/cso-pxstat/2026-12-09/, revisions/ data/cso-pxstat/revisions/2026-12-09/.
 const PXSTAT_UPDATE = process.env.CSO_PXSTAT_UPDATE_DIR || 'D:/cso-pxstat-2026-12-09';

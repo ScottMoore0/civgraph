@@ -4,10 +4,10 @@
  *
  * Every output lands under data/census/ (gitignored) and is published to R2 at the same
  * key under https://data.civgraph.net/, which is where the page reads it from. R2 keys are never
- * overwritten, so the bundle and the ROI list carry a date (EDITION): a rebuild that changes them
+ * overwritten, so the bundle and the ROI list carry a date (BUNDLE_EDITION, EDITION): a rebuild that changes them
  * takes a new date here and in the page's BUNDLE (site/pages/census-explorer.html).
  *
- *   data/census/explorer-bundle-<EDITION>.json  concepts, the NI table list (2001, 2011, 2021),
+ *   data/census/explorer-bundle-<BUNDLE_EDITION>.json  concepts, the NI table list (2001, 2011, 2021),
  *                                           the geography -> map-layer registry, NI totals and
  *                                           council comparisons, and pointers to the files below
  *   data/census/explorer-roi-<EDITION>.json  the ROI census cubes (CSO PxStat), with years, the
@@ -23,7 +23,8 @@
  *   data/census/derived/*.csv                  crosswalks and derived series (see CONCEPT notes)
  *   scripts/ingest/census/explorer/*.json             tracked reference lists: the 2001 bulk-table titles,
  *                                              the 2021 ready-made table list, FTB variable labels
- *   R2 manifests (fetched once into --cache):  data/census/{2001,2011}-cleaned/manifest.json and
+ *   R2 manifests (fetched once into --cache):  data/census/2001-cleaned/manifest-2026-12-23.json,
+ *                                              data/census/2011-cleaned/manifest.json and
  *                                              data/census/nisra-ftb/manifest.json (70 MB)
  *   R2 cleaned tables (into --cache):          the NI- and district-level files the totals use
  *   --pxstat <dir>                             the CSO PxStat mirror of 29 Apr 2026 (R2 data/cso-pxstat/):
@@ -82,7 +83,9 @@ const DERIVED = `${CENSUS}/derived`;
 const INPUTS = 'scripts/ingest/census/explorer';
 // The date in the names of the files this writes (see the header): new R2 keys, never overwritten.
 const EDITION = '2026-12-09';
-const OUT_BUNDLE = `${CENSUS}/explorer-bundle-${EDITION}.json`;
+// 23 Dec 2026: the bundle alone was rebuilt, with the 2001 tables KS12c and UV093
+const BUNDLE_EDITION = '2026-12-23';
+const OUT_BUNDLE = `${CENSUS}/explorer-bundle-${BUNDLE_EDITION}.json`;
 const OUT_ROI = `${CENSUS}/explorer-roi-${EDITION}.json`;
 const OUT_DZ = `${CENSUS}/explorer-dz-series.json`;
 const OUT_FTB = `${CENSUS}/explorer/ftb`;
@@ -384,7 +387,7 @@ async function niTables() {
   const out = [];
   // 2001
   // the cleaned-table manifests
-  const m01 = /** @type {{ tables: CleanedManifestTable[] }} */ (JSON.parse(await r2('data/census/2001-cleaned/manifest.json')));
+  const m01 = /** @type {{ tables: CleanedManifestTable[] }} */ (JSON.parse(await r2('data/census/2001-cleaned/manifest-2026-12-23.json')));
   /** @type {Map<string, { code: string, title: string, unit?: string | undefined, sfx: string, files: Record<string, number> }>} */
   const by01 = new Map();
   for (const t of m01.tables) {
