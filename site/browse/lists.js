@@ -139,20 +139,18 @@ export async function loadPersonFacets() {
   return state.personFacets;
 }
 
+/** The offices list's tick box for the councils' committees, with their number (key browse.council_committees.box; owner, 24 Dec 2026, the structured-labels table, 75-79). */
+export const COUNCIL_COMMITTEES_BOX = 'Council committees ({n})';
+
 /**
- * The note and button of the offices list's council committees.
+ * The offices list's tick box for the council committees: ticked, they are listed last.
  * @param {number} count  the committees the list's search leaves
  * @param {boolean} shown
  */
 export function councilCommitteesNote(count, shown) {
-  const n = formatNumber(count);
-  const text = shown
-    ? (count === 1 ? `Including ${n} council committee, listed last.` : `Including ${n} council committees, listed last.`)
-    : (count === 1 ? `${n} council committee is not listed.` : `${n} council committees are not listed.`);
   return `
     <p class="browse-description browse-labels-note">
-      ${text}
-      <button type="button" class="browse-btn browse-btn--small" data-council-committees aria-pressed="${shown}">${shown ? 'Hide council committees' : 'Show council committees'}</button>
+      <label class="browse-check"><input type="checkbox" data-council-committees${shown ? ' checked' : ''}> ${COUNCIL_COMMITTEES_BOX.replace('{n}', formatNumber(count))}</label>
     </p>`;
 }
 

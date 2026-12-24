@@ -87,17 +87,17 @@ test.describe('council offices', () => {
     });
   }
 
-  test('the offices list keeps the committees behind a button, and the address follows', async ({ page }) => {
+  test('the offices list keeps the committees behind a tick box with their number, and the address follows', async ({ page }) => {
     test.skip(!RECORDS, 'needs the records build');
     await page.goto('/browse/#/offices');
-    const button = page.locator('[data-council-committees]');
-    await expect(button).toHaveText('Show council committees');
-    await expect(page.locator('.browse-labels-note')).toContainText('130 council committees are not listed.');
+    const box = page.locator('[data-council-committees]');
+    await expect(box).not.toBeChecked();
+    await expect(page.locator('.browse-labels-note')).toContainText('Council committees (130)');
     await finish(page, 'offices-list', 1280, false);
-    await button.click();
-    await expect(page.locator('[data-council-committees]')).toHaveAttribute('aria-pressed', 'true');
+    await box.click();
+    await expect(page.locator('[data-council-committees]')).toBeChecked();
     await expect(page).toHaveURL(/committees=1/);
     await page.goto('/browse/#/offices?q=contract%20services');
-    await expect(page.locator('.browse-labels-note')).toContainText('council committees are not listed.');
+    await expect(page.locator('.browse-labels-note')).toContainText(/Council committees \(\d+\)/);
   });
 });
