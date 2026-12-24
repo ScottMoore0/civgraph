@@ -895,8 +895,8 @@ def unlikely_houses(people, inhabited):
 
 def lost_a_ten(people, houses, inhabited):
     """Whether the inhabited houses look to have lost their leading 1 (12 read as 2), which only one book prints: more than
-    15 people to each of them but not to each house, or ten or more short of 11 to 19 houses."""
-    return 15 * inhabited < people <= 15 * houses or 11 <= houses <= 19 and houses - inhabited >= 10
+    15 people to each of them but not to each house, or ten or more short of 11 to 19 houses. people: None where not known."""
+    return people is not None and 15 * inhabited < people <= 15 * houses or 11 <= houses <= 19 and houses - inhabited >= 10
 
 
 def two_books_alike(mine, y, houses, people):
@@ -1185,6 +1185,9 @@ def county(slug, series, land_dir, sizes):
                 shown = False
                 h[f'Inhabited_{y}'] = ''
                 tally[f'inhabited houses unlikely {y}'] += 1
+            elif good and not shown and str(y) not in un and lost_a_ten(None, h[f'Houses_{y}'], v):
+                h[f'Inhabited_{y}'] = ''
+                tally[f'inhabited houses unlikely, no ratio {y}'] += 1
             h[f'People_per_house_{y}'] = round(sure[y] / v, 1) if shown else ''
         un.sort()
         h['Unclear'] = ' '.join(un)

@@ -157,6 +157,7 @@ class Figures(unittest.TestCase):
 
     def test_inhabited_houses_that_lost_a_ten(self):
         self.assertTrue(T.lost_a_ten(62, 12, 2) and T.lost_a_ten(80, 16, 6) and T.lost_a_ten(17, 2, 1))
+        self.assertTrue(T.lost_a_ten(None, 14, 4) and not T.lost_a_ten(None, 14, 12) and not T.lost_a_ten(None, 2, 1))
         self.assertFalse(T.lost_a_ten(171, 52, 42) or T.lost_a_ten(62, 12, 12) or T.lost_a_ten(40, 2, 2))
 
     def test_a_nought_between_people_is_withheld(self):
