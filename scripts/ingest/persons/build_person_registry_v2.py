@@ -1216,6 +1216,16 @@ def main():
             for pid in prev_by_key.get(k[1], set()):
                 if prev[pid].get('keyedBy') == 'name':
                     evidence.append(((0, 0, 1), span_fit(pid, v), len(v), -pid, name_fit(pid, v), str(k), k, pid))
+        # A prior entity that held no source, person or official id was its name and its years alone (the
+        # 2014 Dail candidate John Kelly, 111135, whose ElectionsIreland id the era rule sets aside). A group
+        # with no ids of its own whose years fall in that entity's span is it; one whose years do not is not.
+        # Left to the visiting order, the larger Glenties John Kelly of 1979-85 took 111135 by name (w64-combined,
+        # 24 Dec 2026). A declared key joins nothing on the name.
+        if not persons and not sources and not offs and not any(r.get('id') in declared for r in v if r.get('id')):
+            for pid in set().union(*[prev_by_key.get(matchkey(r['name']), set()) for r in v]):
+                e = prev[pid]
+                if not (e.get('sourceIds') or e.get('sourcePersonIds') or e.get('officialPersonIds')) and span_fit(pid, v) > 0:
+                    evidence.append(((0, 0, 1), span_fit(pid, v), len(v), -pid, name_fit(pid, v), str(k), k, pid))
     by_evidence = {}
     for score, _fit, _size, _neg, _named, _sk, k, pid in sorted(evidence, key=lambda t: t[:6], reverse=True):
         if k in by_evidence or pid in by_evidence.values():
@@ -1253,8 +1263,13 @@ def main():
             # A half held back from its survivor's prior join takes the drop id it had (above).
             back = held_back.get(k)
             kept = None if back is not None else by_evidence.get(k)
+            # A DECLARED KEY JOINS NOTHING ON THE NAME, here as in curated_name_guard: a group split off
+            # under one (w64-person-rules' Strabane John Kelly of 1907-13) is visited before a smaller
+            # namesake whose only tie to its published id is the name, and took it by name: 111135, the
+            # 2014 Dail candidate's page, went to the Strabane councillor (w64-combined, 24 Dec 2026).
+            by_name = set() if any(r.get('id') in declared for r in v if r.get('id')) else mks
             if kept is None and back is None:
-                kept = reclaim(group_persons, group_sources, mks, seen_pid)
+                kept = reclaim(group_persons, group_sources, by_name, seen_pid)
             # No prior person is this group's own: if the last build merged it away, its drop id
             # (person_id_issued.reclaim_drop), so a re-stamp with no input change is a no-op.
             if back is None and kept is None and drops:
@@ -1265,7 +1280,7 @@ def main():
                     pointed |= prev_by_source.get(sid, set())
                 for o in {o for r in v for o in r['off']}:
                     pointed |= prev_by_official.get(o, set())
-                for mk in mks:
+                for mk in by_name:
                     pointed |= prev_by_key.get(mk, set()) | prev_by_namerows.get(mk, set())
                 back = person_id_issued.reclaim_drop(pointed, person_id_issued.group_years(r['year'] for r in v), drops, seen_pid)
                 if back in prev:  # a drop id is never a live id; refuse one that somehow is

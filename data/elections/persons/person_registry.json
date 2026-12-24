@@ -57,8 +57,8 @@
    "fix-john-carson-ballymena"
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
-  "crossSystemMerges": 1001,
-  "sameNameLeftSplit": 3188
+  "crossSystemMerges": 1002,
+  "sameNameLeftSplit": 3187
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -13011,8 +13011,7 @@
    ],
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
-   "provisional": false,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "provisional": false
   },
   {
    "id": "p20303",
@@ -339147,8 +339146,8 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p180601",
-   "personId": 180601,
+   "id": "p111135",
+   "personId": 111135,
    "displayName": "John Kelly",
    "aliases": [
     "John Kelly"
@@ -339156,22 +339155,27 @@
    "matchKeys": [
     "john kelly"
    ],
-   "sourceIds": [
-    "John Kelly||East Ward 1907-1913"
-   ],
+   "sourceIds": [],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1907,
-   "lastYear": 1913,
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2014,
+   "lastYear": 2014,
    "bodies": [
-    "strabane-urban-district-council"
+    "dail-eireann"
    ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "parties": [
+    "Lab."
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ei:7770)",
    "provisional": true,
+   "era": [
+    2014,
+    2014
+   ],
+   "eraReason": "rows of a name or id whose official person, by the dates Wikidata gives, was under 18 or dead at the time",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
@@ -366947,12 +366951,13 @@
    "sourceIds": [],
    "sourcePersonIds": [
     "ei:4744",
-    "ie:15717"
+    "ie:15717",
+    "ie:20261"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 2024,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1991,
    "lastYear": 2024,
    "bodies": [
     "dail-eireann",
@@ -366960,12 +366965,16 @@
    ],
    "parties": [
     "Fianna Fáil",
+    "Fine Gael",
+    "Progressive Democrats",
     "Wexford Ind. Alliance"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:4744)",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "mergedFrom": [
+    180005
+   ]
   },
   {
    "id": "p113307",
@@ -892472,7 +892481,7 @@
   {
    "id": "p144744",
    "personId": 144744,
-   "displayName": "Stephen S. Stevenson",
+   "displayName": "Stephen Samuel Stevenson",
    "aliases": [
     "Stephen Samuel Stevenson",
     "Stephen S. Stevenson",
@@ -1138428,37 +1138437,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p180005",
-   "personId": 180005,
-   "displayName": "Michelle O'Neill",
-   "aliases": [
-    "Michelle O'Neill"
-   ],
-   "matchKeys": [
-    "michelle o neill"
-   ],
-   "sourceIds": [
-    "Michelle O'Neill||Waterford No 3 1991-1999"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1991,
-   "lastYear": 1999,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fine Gael",
-    "Progressive Democrats"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p180006",
    "personId": 180006,
    "displayName": "Alexander Sharpe",
@@ -1155170,8 +1155148,8 @@
    "provisional": true
   },
   {
-   "id": "p111135",
-   "personId": 111135,
+   "id": "p180601",
+   "personId": 180601,
    "displayName": "John Kelly",
    "aliases": [
     "John Kelly"
@@ -1155179,27 +1155157,22 @@
    "matchKeys": [
     "john kelly"
    ],
-   "sourceIds": [],
+   "sourceIds": [
+    "John Kelly||East Ward 1907-1913"
+   ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2014,
-   "lastYear": 2014,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1907,
+   "lastYear": 1913,
    "bodies": [
-    "dail-eireann"
+    "strabane-urban-district-council"
    ],
-   "parties": [
-    "Lab."
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ei:7770)",
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "era": [
-    2014,
-    2014
-   ],
-   "eraReason": "rows of a name or id whose official person, by the dates Wikidata gives, was under 18 or dead at the time",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
