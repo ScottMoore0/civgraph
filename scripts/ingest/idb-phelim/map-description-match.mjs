@@ -349,6 +349,16 @@ export const keepParagraph = (segments) => (segments.some((s) => s.url) ? segmen
  */
 
 /**
+ * Whether a row's description is by someone other than the document's author: an import never
+ * changes its words (Local Government Districts is Scott Moore's own; owner, 23 Dec 2026).
+ * @param {{ by?: string } | undefined} row a row of descriptions.json
+ * @param {string} author the document's author, descriptions.json's `author`
+ */
+export function byAnother(row, author) {
+  return !!row?.by && row.by !== author;
+}
+
+/**
  * His source lists as descriptions.json keeps them: the numbers written with nothing after them
  * are left out; a list left with no source is dropped.
  * @param {SourceGroup[]} groups

@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
 import { CONTEXTS_FILE, contextOf, electionAbouts, HOLDS_FILE, readElectionAbouts, RESULTS_TEXTS_FILE } from '../../scripts/lib/election-about.mjs';
-import { changedTexts, contextProblems, textsToShow } from '../../scripts/build/build-election-texts.mjs';
+import { changedTexts, contextKeys, contextProblems, textsToShow } from '../../scripts/build/build-election-texts.mjs';
 
 const CREDIT = "Generated from Civgraph's records";
 const read = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
@@ -62,6 +62,20 @@ test('a Context text needs an election with a page and one of the authors the fi
   assert.deepEqual(contextProblems(file({ a: { text: ['Why.'], by: 'Phelim Birch' } }), new Set(['a'])), []);
   assert.match(contextProblems(file({ a: { text: ['Why.'], by: 'A program' } }), new Set(['a'])).join(), /by "A program"; only Scott Moore and Phelim Birch/);
   assert.match(contextProblems(file({ b: { text: ['Why.'], by: 'Scott Moore' } }), new Set(['a'])).join(), /b is not a Northern Ireland election/);
+});
+
+test('the nine European elections in Northern Ireland may have a Context text, and it is all their page says of them', () => {
+  // The frozen facts hold the nine polls by date; an election's key is its body and date.
+  const { otherPolls } = JSON.parse(readFileSync(new URL('../fixtures/election-text/facts.json', import.meta.url), 'utf8'));
+  const european = otherPolls.map((/** @type {{ body: string, date: string }} */ p) => ({ key: `${p.body}__${p.date}` }));
+  assert.deepEqual(european.map((/** @type {{ key: string }} */ e) => e.key.slice(0, -6)), [1979, 1984, 1989, 1994, 1999, 2004, 2009, 2014, 2019].map((y) => `european-parliament__${y}`));
+  const texts = Object.fromEntries(european.map((/** @type {{ key: string }} */ e) => [e.key, { text: ['Why.'], by: 'Scott Moore' }]));
+  const file = { authors: ['Scott Moore', 'Phelim Birch'], elections: texts };
+  assert.deepEqual(contextProblems(file, contextKeys([described('a', {})], european)), []);
+  assert.equal(contextProblems(file, contextKeys([described('a', {})], [])).length, 9);
+  assert.match(contextProblems({ ...file, elections: { 'ireland-european__2019-05-24': { text: ['Why.'], by: 'Scott Moore' } } }, contextKeys([], european)).join(), /is not a Northern Ireland election/);
+  const about = electionAbouts({ results: read(RESULTS_TEXTS_FILE), contexts: file });
+  for (const { key } of european) assert.deepEqual(about(key), { context: { text: ['Why.'], by: 'Scott Moore' } }, `${key}: no results text`);
 });
 
 test('the list of changed texts gives the words before and after', () => {

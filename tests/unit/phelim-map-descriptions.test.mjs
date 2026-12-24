@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, isRedundantNote, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
-import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
+import { byAnother, dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
 import { withCredits } from '../../scripts/ingest/idb-phelim/source-credits.mjs';
 import { withLinks } from '../../scripts/ingest/idb-phelim/source-links.mjs';
 import { aboutHtml, detailRowsHtml, mapAboutHtml, mapSourcesHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
@@ -311,4 +311,14 @@ test('a re-import puts the links back, and they change nothing a second time', (
   const bare = { m: { text: ['See Row.'], sources: [{ items: [{ n: '1', text: 'Townlands' }] }] } };
   const linked = withLinks(bare, { m: [{ text: 'Row', row: 'r' }] }, { rows: {}, maps: {}, sources: { Townlands: 't' }, transcripts: {} });
   assert.deepEqual(linked, { m: { text: ['See Row.'], refs: [{ text: 'Row', row: 'r' }], sources: [{ items: [{ n: '1', text: 'Townlands', map: 't' }] }] } });
+});
+
+test("the owner's own row text is marked as his, so an import of Phelim's document leaves it alone", () => {
+  const { author, rows: described } = JSON.parse(readFileSync(new URL('../../data/catalogue/descriptions.json', import.meta.url), 'utf8'));
+  const row = described['local-government-local-government-districts'];
+  assert.deepEqual(row.text, ['Local Government Districts are the areas covered by Northern Ireland’s district councils. There were 26 from 1973, and there have been 11 since 2015.']);
+  assert.equal(row.by, 'Scott Moore');
+  assert.ok(byAnother(row, author));
+  assert.ok(!byAnother(described['counties-counties'], author), 'his own rows are re-imported');
+  assert.ok(!byAnother({ by: author }, author) && !byAnother({}, author) && !byAnother(undefined, author));
 });

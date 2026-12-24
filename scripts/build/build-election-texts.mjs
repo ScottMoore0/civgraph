@@ -16,7 +16,8 @@
  *   - a hold that is out of date: the records no longer have the figures it was made for. Read the
  *     election's new text, then delete the hold;
  *   - an approved wording of a party total whose figure the records no longer give;
- *   - a Context text with no author, or one not in the file's list, or for no election;
+ *   - a Context text with no author, or one not in the file's list, or for no election with a page
+ *     (the elections described here, and the nine European elections, which get no results text);
  *   - (--check) texts that are not what the records give now: run the build.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -69,6 +70,17 @@ export function textsToShow(described, holds, written) {
 }
 
 /**
+ * The elections that may have a Context text: those the program describes, and the European
+ * elections, which have a page but no results text (owner, 23 December 2026). Pure.
+ * @param {Pick<Described, 'key'>[]} described
+ * @param {{ key: string }[]} otherPolls  the facts' (packages/core/src/election-text/facts.mjs)
+ * @returns {Set<string>}
+ */
+export function contextKeys(described, otherPolls) {
+  return new Set([...described, ...otherPolls].map((e) => e.key));
+}
+
+/**
  * The Context file's faults. Pure.
  * @param {import('../lib/election-about.mjs').Contexts} contexts
  * @param {ReadonlySet<string>} keys  the elections with a page
@@ -108,9 +120,10 @@ function main(args) {
   const holds = read(HOLDS_FILE);
   /** @type {string[]} */
   const notes = [];
-  const described = describeElections(readElectionFacts(REPO_ROOT), words, { withheld: holds.partyTotals, wordings: holds.wordings || [], notes });
+  const facts = readElectionFacts(REPO_ROOT);
+  const described = describeElections(facts, words, { withheld: holds.partyTotals, wordings: holds.wordings || [], notes });
   const { texts, problems, held, personal } = textsToShow(described, holds, read(DESCRIPTIONS_FILE).elections || {});
-  problems.push(...contextProblems(read(CONTEXTS_FILE), new Set(described.map((d) => d.key))));
+  problems.push(...contextProblems(read(CONTEXTS_FILE), contextKeys(described, facts.otherPolls)));
 
   const file = path.join(REPO_ROOT, RESULTS_TEXTS_FILE);
   const before = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { elections: {} };

@@ -127,7 +127,7 @@ export function readElectionFacts(root) {
   const context = loadRegistry('election-context', { root });
   return {
     elections, westminsterByElections, wonBefore: { [UK]: [...wonBefore].sort() },
-    otherPolls: entries.filter((e) => e.bodySlug in words.otherPolls && e.kind === 'general').sort(byDate).map((e) => ({ body: e.bodySlug, date: e.date.slice(0, 10) })),
+    otherPolls: entries.filter((e) => e.bodySlug in words.otherPolls && e.kind === 'general').sort(byDate).map((e) => ({ key: e.key, body: e.bodySlug, date: e.date.slice(0, 10) })),
     linkedReferendums: Object.fromEntries(Object.values(words.referendums.linked).flatMap((key) => {
       const entry = byKey.get(key);
       return entry ? [[key, contestsOf(entry)]] : [];
