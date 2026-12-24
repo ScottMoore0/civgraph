@@ -113,7 +113,8 @@
     "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures).",
     "yearbooks-2026-12-23": "Three Dáil electorates and a candidate's forename the owner approved on 23 Dec 2026, each as the official results volume of the 28th Dáil prints it and the Irish Almanac and Yearbook of Facts gives it too (stream w64-yearbook-texts).",
     "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so.",
-    "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers)."
+    "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers).",
+    "byelection-party-2026-12-24": "The party of one candidate at the Galway West by-election of 22 May 2026, from the official results book (reported by the owner, 24 Dec 2026)."
   },
   "records": [
     {
@@ -482278,6 +482279,27 @@
         }
       ],
       "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026."
+    },
+    {
+      "batch": "byelection-party-2026-12-24",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/2026-05-22/galway-west.json",
+      "source": {
+        "title": "Galway West By-Election 2026: Results, Transfer of Votes and Statistics, pp. 4 and 6-7",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2026/2026-07-10_bye-election-to-the-34th-dail-which-was-held-on-22nd-may-2026-constituency-of-galway-west_en.pdf",
+        "accessed": "2026-12-24"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel Thomas",
+          "set": {
+            "party": "Independent Ireland"
+          }
+        }
+      ],
+      "internalNote": "Noel Thomas stood for Independent Ireland: the official book prints \"Thomas, Noel (IndI)\" and gives IndI as Independent Ireland. The import had Identity Ireland, another party. Reported by the owner, 24 Dec 2026; the other 16 candidates' parties agree with the book."
     }
   ]
 }
