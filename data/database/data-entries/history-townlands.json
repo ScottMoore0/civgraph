@@ -44,7 +44,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -56,193 +56,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -314,7 +314,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -326,193 +326,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -584,7 +584,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -596,193 +596,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -854,7 +854,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -866,193 +866,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -1124,7 +1124,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -1136,193 +1136,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -1394,7 +1394,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -1406,193 +1406,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -1664,7 +1664,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -1676,193 +1676,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -1934,7 +1934,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -1946,193 +1946,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -2205,7 +2205,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -2217,193 +2217,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -2475,7 +2475,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-people.csv",
+   "csv": "data/census/derived/townland-tables/antrim-people.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -2487,193 +2487,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-people.csv",
+     "csv": "data/census/derived/townland-tables/antrim-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-people.csv",
+     "csv": "data/census/derived/townland-tables/armagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-people.csv",
+     "csv": "data/census/derived/townland-tables/carlow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-people.csv",
+     "csv": "data/census/derived/townland-tables/cavan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-people.csv",
+     "csv": "data/census/derived/townland-tables/clare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-people.csv",
+     "csv": "data/census/derived/townland-tables/cork-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-people.csv",
+     "csv": "data/census/derived/townland-tables/donegal-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-people.csv",
+     "csv": "data/census/derived/townland-tables/down-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-people.csv",
+     "csv": "data/census/derived/townland-tables/dublin-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-people.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-people.csv",
+     "csv": "data/census/derived/townland-tables/galway-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-people.csv",
+     "csv": "data/census/derived/townland-tables/kerry-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-people.csv",
+     "csv": "data/census/derived/townland-tables/kildare-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-people.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-people.csv",
+     "csv": "data/census/derived/townland-tables/laois-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-people.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-people.csv",
+     "csv": "data/census/derived/townland-tables/limerick-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-people.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-people.csv",
+     "csv": "data/census/derived/townland-tables/longford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-people.csv",
+     "csv": "data/census/derived/townland-tables/louth-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-people.csv",
+     "csv": "data/census/derived/townland-tables/mayo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-people.csv",
+     "csv": "data/census/derived/townland-tables/meath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-people.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-people.csv",
+     "csv": "data/census/derived/townland-tables/offaly-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-people.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-people.csv",
+     "csv": "data/census/derived/townland-tables/sligo-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-people.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-people.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-people.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-people.csv",
+     "csv": "data/census/derived/townland-tables/waterford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-people.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-people.csv",
+     "csv": "data/census/derived/townland-tables/wexford-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-people.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-people.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -2739,7 +2739,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-houses.csv",
+   "csv": "data/census/derived/townland-tables/antrim-houses.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -2751,193 +2751,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/antrim-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/armagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-houses.csv",
+     "csv": "data/census/derived/townland-tables/carlow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-houses.csv",
+     "csv": "data/census/derived/townland-tables/cavan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-houses.csv",
+     "csv": "data/census/derived/townland-tables/clare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-houses.csv",
+     "csv": "data/census/derived/townland-tables/cork-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-houses.csv",
+     "csv": "data/census/derived/townland-tables/donegal-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-houses.csv",
+     "csv": "data/census/derived/townland-tables/down-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-houses.csv",
+     "csv": "data/census/derived/townland-tables/dublin-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-houses.csv",
+     "csv": "data/census/derived/townland-tables/galway-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-houses.csv",
+     "csv": "data/census/derived/townland-tables/kerry-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-houses.csv",
+     "csv": "data/census/derived/townland-tables/kildare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-houses.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-houses.csv",
+     "csv": "data/census/derived/townland-tables/laois-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-houses.csv",
+     "csv": "data/census/derived/townland-tables/limerick-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-houses.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-houses.csv",
+     "csv": "data/census/derived/townland-tables/longford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-houses.csv",
+     "csv": "data/census/derived/townland-tables/louth-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-houses.csv",
+     "csv": "data/census/derived/townland-tables/mayo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-houses.csv",
+     "csv": "data/census/derived/townland-tables/meath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-houses.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-houses.csv",
+     "csv": "data/census/derived/townland-tables/offaly-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-houses.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-houses.csv",
+     "csv": "data/census/derived/townland-tables/sligo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-houses.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-houses.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-houses.csv",
+     "csv": "data/census/derived/townland-tables/waterford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-houses.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-houses.csv",
+     "csv": "data/census/derived/townland-tables/wexford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-houses.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -3002,7 +3002,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-houses.csv",
+   "csv": "data/census/derived/townland-tables/antrim-houses.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -3014,193 +3014,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/antrim-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/armagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-houses.csv",
+     "csv": "data/census/derived/townland-tables/carlow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-houses.csv",
+     "csv": "data/census/derived/townland-tables/cavan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-houses.csv",
+     "csv": "data/census/derived/townland-tables/clare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-houses.csv",
+     "csv": "data/census/derived/townland-tables/cork-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-houses.csv",
+     "csv": "data/census/derived/townland-tables/donegal-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-houses.csv",
+     "csv": "data/census/derived/townland-tables/down-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-houses.csv",
+     "csv": "data/census/derived/townland-tables/dublin-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-houses.csv",
+     "csv": "data/census/derived/townland-tables/galway-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-houses.csv",
+     "csv": "data/census/derived/townland-tables/kerry-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-houses.csv",
+     "csv": "data/census/derived/townland-tables/kildare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-houses.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-houses.csv",
+     "csv": "data/census/derived/townland-tables/laois-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-houses.csv",
+     "csv": "data/census/derived/townland-tables/limerick-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-houses.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-houses.csv",
+     "csv": "data/census/derived/townland-tables/longford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-houses.csv",
+     "csv": "data/census/derived/townland-tables/louth-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-houses.csv",
+     "csv": "data/census/derived/townland-tables/mayo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-houses.csv",
+     "csv": "data/census/derived/townland-tables/meath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-houses.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-houses.csv",
+     "csv": "data/census/derived/townland-tables/offaly-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-houses.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-houses.csv",
+     "csv": "data/census/derived/townland-tables/sligo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-houses.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-houses.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-houses.csv",
+     "csv": "data/census/derived/townland-tables/waterford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-houses.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-houses.csv",
+     "csv": "data/census/derived/townland-tables/wexford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-houses.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -3265,7 +3265,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-houses.csv",
+   "csv": "data/census/derived/townland-tables/antrim-houses.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -3277,193 +3277,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/antrim-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/armagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-houses.csv",
+     "csv": "data/census/derived/townland-tables/carlow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-houses.csv",
+     "csv": "data/census/derived/townland-tables/cavan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-houses.csv",
+     "csv": "data/census/derived/townland-tables/clare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-houses.csv",
+     "csv": "data/census/derived/townland-tables/cork-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-houses.csv",
+     "csv": "data/census/derived/townland-tables/donegal-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-houses.csv",
+     "csv": "data/census/derived/townland-tables/down-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-houses.csv",
+     "csv": "data/census/derived/townland-tables/dublin-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-houses.csv",
+     "csv": "data/census/derived/townland-tables/galway-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-houses.csv",
+     "csv": "data/census/derived/townland-tables/kerry-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-houses.csv",
+     "csv": "data/census/derived/townland-tables/kildare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-houses.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-houses.csv",
+     "csv": "data/census/derived/townland-tables/laois-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-houses.csv",
+     "csv": "data/census/derived/townland-tables/limerick-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-houses.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-houses.csv",
+     "csv": "data/census/derived/townland-tables/longford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-houses.csv",
+     "csv": "data/census/derived/townland-tables/louth-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-houses.csv",
+     "csv": "data/census/derived/townland-tables/mayo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-houses.csv",
+     "csv": "data/census/derived/townland-tables/meath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-houses.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-houses.csv",
+     "csv": "data/census/derived/townland-tables/offaly-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-houses.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-houses.csv",
+     "csv": "data/census/derived/townland-tables/sligo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-houses.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-houses.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-houses.csv",
+     "csv": "data/census/derived/townland-tables/waterford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-houses.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-houses.csv",
+     "csv": "data/census/derived/townland-tables/wexford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-houses.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -3528,7 +3528,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-houses.csv",
+   "csv": "data/census/derived/townland-tables/antrim-houses.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -3540,193 +3540,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/antrim-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/armagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-houses.csv",
+     "csv": "data/census/derived/townland-tables/carlow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-houses.csv",
+     "csv": "data/census/derived/townland-tables/cavan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-houses.csv",
+     "csv": "data/census/derived/townland-tables/clare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-houses.csv",
+     "csv": "data/census/derived/townland-tables/cork-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-houses.csv",
+     "csv": "data/census/derived/townland-tables/donegal-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-houses.csv",
+     "csv": "data/census/derived/townland-tables/down-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-houses.csv",
+     "csv": "data/census/derived/townland-tables/dublin-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-houses.csv",
+     "csv": "data/census/derived/townland-tables/galway-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-houses.csv",
+     "csv": "data/census/derived/townland-tables/kerry-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-houses.csv",
+     "csv": "data/census/derived/townland-tables/kildare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-houses.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-houses.csv",
+     "csv": "data/census/derived/townland-tables/laois-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-houses.csv",
+     "csv": "data/census/derived/townland-tables/limerick-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-houses.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-houses.csv",
+     "csv": "data/census/derived/townland-tables/longford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-houses.csv",
+     "csv": "data/census/derived/townland-tables/louth-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-houses.csv",
+     "csv": "data/census/derived/townland-tables/mayo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-houses.csv",
+     "csv": "data/census/derived/townland-tables/meath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-houses.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-houses.csv",
+     "csv": "data/census/derived/townland-tables/offaly-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-houses.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-houses.csv",
+     "csv": "data/census/derived/townland-tables/sligo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-houses.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-houses.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-houses.csv",
+     "csv": "data/census/derived/townland-tables/waterford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-houses.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-houses.csv",
+     "csv": "data/census/derived/townland-tables/wexford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-houses.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -3791,7 +3791,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-houses.csv",
+   "csv": "data/census/derived/townland-tables/antrim-houses.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -3803,193 +3803,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/antrim-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/armagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-houses.csv",
+     "csv": "data/census/derived/townland-tables/carlow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-houses.csv",
+     "csv": "data/census/derived/townland-tables/cavan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-houses.csv",
+     "csv": "data/census/derived/townland-tables/clare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-houses.csv",
+     "csv": "data/census/derived/townland-tables/cork-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-houses.csv",
+     "csv": "data/census/derived/townland-tables/donegal-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-houses.csv",
+     "csv": "data/census/derived/townland-tables/down-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-houses.csv",
+     "csv": "data/census/derived/townland-tables/dublin-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-houses.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-houses.csv",
+     "csv": "data/census/derived/townland-tables/galway-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-houses.csv",
+     "csv": "data/census/derived/townland-tables/kerry-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-houses.csv",
+     "csv": "data/census/derived/townland-tables/kildare-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-houses.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-houses.csv",
+     "csv": "data/census/derived/townland-tables/laois-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-houses.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-houses.csv",
+     "csv": "data/census/derived/townland-tables/limerick-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-houses.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-houses.csv",
+     "csv": "data/census/derived/townland-tables/longford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-houses.csv",
+     "csv": "data/census/derived/townland-tables/louth-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-houses.csv",
+     "csv": "data/census/derived/townland-tables/mayo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-houses.csv",
+     "csv": "data/census/derived/townland-tables/meath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-houses.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-houses.csv",
+     "csv": "data/census/derived/townland-tables/offaly-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-houses.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-houses.csv",
+     "csv": "data/census/derived/townland-tables/sligo-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-houses.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-houses.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-houses.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-houses.csv",
+     "csv": "data/census/derived/townland-tables/waterford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-houses.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-houses.csv",
+     "csv": "data/census/derived/townland-tables/wexford-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-houses.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-houses.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -4054,7 +4054,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-land.csv",
+   "csv": "data/census/derived/townland-tables/antrim-land.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -4066,193 +4066,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-land.csv",
+     "csv": "data/census/derived/townland-tables/antrim-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-land.csv",
+     "csv": "data/census/derived/townland-tables/armagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-land.csv",
+     "csv": "data/census/derived/townland-tables/carlow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-land.csv",
+     "csv": "data/census/derived/townland-tables/cavan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-land.csv",
+     "csv": "data/census/derived/townland-tables/clare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-land.csv",
+     "csv": "data/census/derived/townland-tables/cork-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-land.csv",
+     "csv": "data/census/derived/townland-tables/donegal-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-land.csv",
+     "csv": "data/census/derived/townland-tables/down-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-land.csv",
+     "csv": "data/census/derived/townland-tables/dublin-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-land.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-land.csv",
+     "csv": "data/census/derived/townland-tables/galway-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-land.csv",
+     "csv": "data/census/derived/townland-tables/kerry-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-land.csv",
+     "csv": "data/census/derived/townland-tables/kildare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-land.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-land.csv",
+     "csv": "data/census/derived/townland-tables/laois-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-land.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-land.csv",
+     "csv": "data/census/derived/townland-tables/limerick-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-land.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-land.csv",
+     "csv": "data/census/derived/townland-tables/longford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-land.csv",
+     "csv": "data/census/derived/townland-tables/louth-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-land.csv",
+     "csv": "data/census/derived/townland-tables/mayo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-land.csv",
+     "csv": "data/census/derived/townland-tables/meath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-land.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-land.csv",
+     "csv": "data/census/derived/townland-tables/offaly-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-land.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-land.csv",
+     "csv": "data/census/derived/townland-tables/sligo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-land.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-land.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-land.csv",
+     "csv": "data/census/derived/townland-tables/waterford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-land.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-land.csv",
+     "csv": "data/census/derived/townland-tables/wexford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-land.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -4317,7 +4317,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-land.csv",
+   "csv": "data/census/derived/townland-tables/antrim-land.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -4329,193 +4329,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-land.csv",
+     "csv": "data/census/derived/townland-tables/antrim-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-land.csv",
+     "csv": "data/census/derived/townland-tables/armagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-land.csv",
+     "csv": "data/census/derived/townland-tables/carlow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-land.csv",
+     "csv": "data/census/derived/townland-tables/cavan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-land.csv",
+     "csv": "data/census/derived/townland-tables/clare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-land.csv",
+     "csv": "data/census/derived/townland-tables/cork-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-land.csv",
+     "csv": "data/census/derived/townland-tables/donegal-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-land.csv",
+     "csv": "data/census/derived/townland-tables/down-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-land.csv",
+     "csv": "data/census/derived/townland-tables/dublin-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-land.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-land.csv",
+     "csv": "data/census/derived/townland-tables/galway-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-land.csv",
+     "csv": "data/census/derived/townland-tables/kerry-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-land.csv",
+     "csv": "data/census/derived/townland-tables/kildare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-land.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-land.csv",
+     "csv": "data/census/derived/townland-tables/laois-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-land.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-land.csv",
+     "csv": "data/census/derived/townland-tables/limerick-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-land.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-land.csv",
+     "csv": "data/census/derived/townland-tables/longford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-land.csv",
+     "csv": "data/census/derived/townland-tables/louth-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-land.csv",
+     "csv": "data/census/derived/townland-tables/mayo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-land.csv",
+     "csv": "data/census/derived/townland-tables/meath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-land.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-land.csv",
+     "csv": "data/census/derived/townland-tables/offaly-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-land.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-land.csv",
+     "csv": "data/census/derived/townland-tables/sligo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-land.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-land.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-land.csv",
+     "csv": "data/census/derived/townland-tables/waterford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-land.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-land.csv",
+     "csv": "data/census/derived/townland-tables/wexford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-land.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -4580,7 +4580,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-land.csv",
+   "csv": "data/census/derived/townland-tables/antrim-land.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -4592,193 +4592,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-land.csv",
+     "csv": "data/census/derived/townland-tables/antrim-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-land.csv",
+     "csv": "data/census/derived/townland-tables/armagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-land.csv",
+     "csv": "data/census/derived/townland-tables/carlow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-land.csv",
+     "csv": "data/census/derived/townland-tables/cavan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-land.csv",
+     "csv": "data/census/derived/townland-tables/clare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-land.csv",
+     "csv": "data/census/derived/townland-tables/cork-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-land.csv",
+     "csv": "data/census/derived/townland-tables/donegal-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-land.csv",
+     "csv": "data/census/derived/townland-tables/down-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-land.csv",
+     "csv": "data/census/derived/townland-tables/dublin-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-land.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-land.csv",
+     "csv": "data/census/derived/townland-tables/galway-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-land.csv",
+     "csv": "data/census/derived/townland-tables/kerry-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-land.csv",
+     "csv": "data/census/derived/townland-tables/kildare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-land.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-land.csv",
+     "csv": "data/census/derived/townland-tables/laois-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-land.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-land.csv",
+     "csv": "data/census/derived/townland-tables/limerick-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-land.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-land.csv",
+     "csv": "data/census/derived/townland-tables/longford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-land.csv",
+     "csv": "data/census/derived/townland-tables/louth-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-land.csv",
+     "csv": "data/census/derived/townland-tables/mayo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-land.csv",
+     "csv": "data/census/derived/townland-tables/meath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-land.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-land.csv",
+     "csv": "data/census/derived/townland-tables/offaly-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-land.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-land.csv",
+     "csv": "data/census/derived/townland-tables/sligo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-land.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-land.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-land.csv",
+     "csv": "data/census/derived/townland-tables/waterford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-land.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-land.csv",
+     "csv": "data/census/derived/townland-tables/wexford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-land.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -4843,7 +4843,7 @@
     }
    },
    "geography": "ni-townlands-1844",
-   "csv": "data/census/derived/townlands/antrim-land.csv",
+   "csv": "data/census/derived/townland-tables/antrim-land.csv",
    "joinKey": "OBJECTID",
    "csvKeyColumn": "Id",
    "areaType": "Townland",
@@ -4855,193 +4855,193 @@
    "parts": [
     {
      "geography": "antrim-townlands",
-     "csv": "data/census/derived/townlands/antrim-land.csv",
+     "csv": "data/census/derived/townland-tables/antrim-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "armagh-townlands",
-     "csv": "data/census/derived/townlands/armagh-land.csv",
+     "csv": "data/census/derived/townland-tables/armagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "carlow-townlands",
-     "csv": "data/census/derived/townlands/carlow-land.csv",
+     "csv": "data/census/derived/townland-tables/carlow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cavan-townlands",
-     "csv": "data/census/derived/townlands/cavan-land.csv",
+     "csv": "data/census/derived/townland-tables/cavan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "clare-townlands",
-     "csv": "data/census/derived/townlands/clare-land.csv",
+     "csv": "data/census/derived/townland-tables/clare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "cork-townlands",
-     "csv": "data/census/derived/townlands/cork-land.csv",
+     "csv": "data/census/derived/townland-tables/cork-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "donegal-townlands",
-     "csv": "data/census/derived/townlands/donegal-land.csv",
+     "csv": "data/census/derived/townland-tables/donegal-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "down-townlands",
-     "csv": "data/census/derived/townlands/down-land.csv",
+     "csv": "data/census/derived/townland-tables/down-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "dublin-townlands",
-     "csv": "data/census/derived/townlands/dublin-land.csv",
+     "csv": "data/census/derived/townland-tables/dublin-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "fermanagh-townlands",
-     "csv": "data/census/derived/townlands/fermanagh-land.csv",
+     "csv": "data/census/derived/townland-tables/fermanagh-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "galway-townlands",
-     "csv": "data/census/derived/townlands/galway-land.csv",
+     "csv": "data/census/derived/townland-tables/galway-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kerry-townlands",
-     "csv": "data/census/derived/townlands/kerry-land.csv",
+     "csv": "data/census/derived/townland-tables/kerry-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kildare-townlands",
-     "csv": "data/census/derived/townlands/kildare-land.csv",
+     "csv": "data/census/derived/townland-tables/kildare-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "kilkenny-townlands",
-     "csv": "data/census/derived/townlands/kilkenny-land.csv",
+     "csv": "data/census/derived/townland-tables/kilkenny-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "laois-townlands",
-     "csv": "data/census/derived/townlands/laois-land.csv",
+     "csv": "data/census/derived/townland-tables/laois-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "leitrim-townlands",
-     "csv": "data/census/derived/townlands/leitrim-land.csv",
+     "csv": "data/census/derived/townland-tables/leitrim-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "limerick-townlands",
-     "csv": "data/census/derived/townlands/limerick-land.csv",
+     "csv": "data/census/derived/townland-tables/limerick-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "londonderry-townlands",
-     "csv": "data/census/derived/townlands/londonderry-land.csv",
+     "csv": "data/census/derived/townland-tables/londonderry-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "longford-townlands",
-     "csv": "data/census/derived/townlands/longford-land.csv",
+     "csv": "data/census/derived/townland-tables/longford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "louth-townlands",
-     "csv": "data/census/derived/townlands/louth-land.csv",
+     "csv": "data/census/derived/townland-tables/louth-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "mayo-townlands",
-     "csv": "data/census/derived/townlands/mayo-land.csv",
+     "csv": "data/census/derived/townland-tables/mayo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "meath-townlands",
-     "csv": "data/census/derived/townlands/meath-land.csv",
+     "csv": "data/census/derived/townland-tables/meath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "monaghan-townlands",
-     "csv": "data/census/derived/townlands/monaghan-land.csv",
+     "csv": "data/census/derived/townland-tables/monaghan-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "offaly-townlands",
-     "csv": "data/census/derived/townlands/offaly-land.csv",
+     "csv": "data/census/derived/townland-tables/offaly-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "roscommon-townlands",
-     "csv": "data/census/derived/townlands/roscommon-land.csv",
+     "csv": "data/census/derived/townland-tables/roscommon-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "sligo-townlands",
-     "csv": "data/census/derived/townlands/sligo-land.csv",
+     "csv": "data/census/derived/townland-tables/sligo-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tipperary-townlands",
-     "csv": "data/census/derived/townlands/tipperary-land.csv",
+     "csv": "data/census/derived/townland-tables/tipperary-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "tyrone-townlands",
-     "csv": "data/census/derived/townlands/tyrone-land.csv",
+     "csv": "data/census/derived/townland-tables/tyrone-land.csv",
      "joinKey": "TOWNLAND_ID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "waterford-townlands",
-     "csv": "data/census/derived/townlands/waterford-land.csv",
+     "csv": "data/census/derived/townland-tables/waterford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "westmeath-townlands",
-     "csv": "data/census/derived/townlands/westmeath-land.csv",
+     "csv": "data/census/derived/townland-tables/westmeath-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wexford-townlands",
-     "csv": "data/census/derived/townlands/wexford-land.csv",
+     "csv": "data/census/derived/townland-tables/wexford-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     },
     {
      "geography": "wicklow-townlands",
-     "csv": "data/census/derived/townlands/wicklow-land.csv",
+     "csv": "data/census/derived/townland-tables/wicklow-land.csv",
      "joinKey": "OBJECTID",
      "csvKeyColumn": "Id"
     }
@@ -5840,7 +5840,7 @@
     }
    },
    "geography": "civil-parishes-by-province",
-   "csv": "data/census/derived/ireland-1911-parish-religion.csv",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2.csv",
    "joinKey": "id",
    "areaType": "Civil parish",
    "jurisdiction": "ireland",
@@ -5932,7 +5932,7 @@
     }
    },
    "geography": "civil-parishes-by-province",
-   "csv": "data/census/derived/ireland-1911-parish-religion.csv",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2.csv",
    "joinKey": "id",
    "areaType": "Civil parish",
    "jurisdiction": "ireland",
@@ -6023,7 +6023,7 @@
     }
    },
    "geography": "civil-parishes-by-province",
-   "csv": "data/census/derived/ireland-1911-parish-religion.csv",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2.csv",
    "joinKey": "id",
    "areaType": "Civil parish",
    "jurisdiction": "ireland",
@@ -6114,7 +6114,7 @@
     }
    },
    "geography": "civil-parishes-by-province",
-   "csv": "data/census/derived/ireland-1911-parish-religion.csv",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2.csv",
    "joinKey": "id",
    "areaType": "Civil parish",
    "jurisdiction": "ireland",

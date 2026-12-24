@@ -1,5 +1,5 @@
 """The statistics of the townland and civil parish tables (history_townlands.py, history_parish_religion.py):
-writes data/database/data-entries/history-townlands.json and data/census/derived/townlands/index.json.
+writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
 import json
@@ -11,7 +11,7 @@ from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
-FOLDER = 'data/census/derived/townlands'
+FOLDER = 'data/census/derived/townland-tables'
 NI = ('antrim', 'armagh', 'down', 'fermanagh', 'londonderry', 'tyrone')
 COUNTIES = sorted((*NI, 'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin', 'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
                    'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan', 'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford',
@@ -94,7 +94,8 @@ PARISH_GROUPS = [*RELIGIONS, ('methodists-historic', 'Methodists (early censuses
 def parish_entries():
     out = []
     for year in (1891, 1901, 1911):
-        csv = f'data/census/derived/ireland-{year}-parish-religion.csv'
+        # 1911 has a second edition: the first gave Castletownkindalen's figures to Castletowndelvin
+        csv = f'data/census/derived/ireland-{year}-parish-religion{"-2" if year == 1911 else ""}.csv'
         for topic, label, column, breaks in PARISH_GROUPS:
             name = label.replace(' (early censuses)', '')
             out.append(entry(

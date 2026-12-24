@@ -5,10 +5,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { parseCsv } from '@civgraph/core/csv.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
 import {
-  TABLES, YEARS, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
+  TABLES, YEARS, bookDifferences, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
 } from '../../site/assets/pages/js/townlands-model.js';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
@@ -36,25 +37,41 @@ test('a name is found from its first letters, then from any of them', () => {
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {
   const lines = censusLines(of(people, '5201'), of(houses, '5201'), of(about, '5201'));
-  assert.deepEqual(lines.map((l) => l.year), YEARS);
-  assert.deepEqual(lines.filter((l) => l.persons.unclear).map((l) => l.year), [1841, 1851, 1861, 1871]);
+  assert.deepEqual(lines.map((l) => l.year), YEARS.slice(1), 'the book of 1851 has only part of Ardree, so 1841 has no line');
+  assert.deepEqual(lines.filter((l) => l.houses.unclear).map((l) => l.year), [1851, 1861, 1871]);
+  const doubtful = censusLines({ ...of(people, '5201'), Unclear: '1861 1871' }, of(houses, '5201'), of(about, '5201'));
+  assert.deepEqual(doubtful.filter((l) => l.persons.unclear).map((l) => l.year), [1861, 1871]);
   assert.equal(lines.at(-1).persons.value, 173);
   assert.equal(lines.at(-1).males.value + lines.at(-1).females.value, 173);
-  assert.equal(lines[2].males.value, null, 'no sexes were printed by townland for 1861');
+  assert.equal(lines[1].males.value, null, 'no sexes were printed by townland for 1861');
   assert.equal(change(of(people, '5201'), 1841, 1851), null);
   assert.equal(change(of(people, '31345'), 1841, 1851), 5.6);
-  const area = landLines(of(land, '5201'));
-  assert.ok(area.find((l) => l.year === 1851).acres.unclear, 'the book of 1851 has 477 of its 800 acres');
+  const area = landLines({ ...of(land, '5201'), Acres_1851: '476.82', Unclear: 'area 1851' });
+  assert.ok(area.find((l) => l.year === 1851).acres.unclear, 'a book that has 477 of its 800 acres');
   assert.equal(area.find((l) => l.year === 1851).perAcre, null);
   assert.ok(!area.find((l) => l.year === 1901).acres.unclear);
 });
 
 test('every figure has the page of its book', () => {
   const county = { name: 'Kildare', map: 'kildare-townlands', books: { 1851: { title: 'Census of Ireland 1851, County Kildare', url: 'https://example.org/a.pdf' } } };
-  const pages = sourcePages(of(about, '5201'), county);
+  const pages = sourcePages(of(about, '31345'), county);
   assert.deepEqual(pages.map((p) => p.book), ['1851', '1891', '1901', '1911']);
-  assert.deepEqual(pages[0].pages, [{ page: '13', url: 'https://example.org/a.pdf#page=13' }]);
+  assert.deepEqual(pages[0].pages, [{ page: '11', url: 'https://example.org/a.pdf#page=11' }]);
   assert.equal(pages[2].pages[0].url, '', 'a book with no copy online has no link');
+});
+
+test('a townland whose county boundary has moved cites the other county\'s book', () => {
+  const book = (name, url) => ({ name, map: '', books: { 1891: { title: `Census of Ireland 1891, County ${name}`, url } } });
+  const counties = { clare: book('Clare', 'https://example.org/clare.pdf'), galway: book('Galway', 'https://example.org/galway.pdf') };
+  const [first, second] = sourcePages({ Pages: '1891:12 1891@galway:52+53' }, counties.clare, counties);
+  assert.deepEqual([first.book, first.pages[0].url], ['1891', 'https://example.org/clare.pdf#page=12']);
+  assert.deepEqual([second.book, second.pages.map((p) => p.url)], ['1891 (County Galway)', ['https://example.org/galway.pdf#page=52', 'https://example.org/galway.pdf#page=53']]);
+});
+
+test('the years two census books print differently are named', () => {
+  assert.deepEqual(bookDifferences({ Books_differ: '1861: 7 in the 1891 book, 8 in the 1881 book; 1871: 89 in the 1891 book, 99 in the 1881 book' }),
+    [{ year: '1861', figures: '7 in the 1891 book, 8 in the 1881 book' }, { year: '1871', figures: '89 in the 1891 book, 99 in the 1881 book' }]);
+  assert.deepEqual(bookDifferences({ Books_differ: '' }), []);
 });
 
 test('the statistics: 32 counties each, one table a county, and columns the tables have', () => {
@@ -72,4 +89,10 @@ test('the statistics: 32 counties each, one table a county, and columns the tabl
     // The approved pattern's words (owner, 24 Dec 2026; packages/core/src/owner-notes.mjs).
     assert.match(entry.noFigureNote, /^Blank townlands have no confirmed figure[.,]/, entry.id);
   }
+});
+
+test('which printed lines are a townland\'s, and when a figure stands (history_townlands_test.py)', (t) => {
+  const run = spawnSync(process.env.CIVGRAPH_PYTHON || 'python', [path.join(REPO_ROOT, 'scripts/ingest/census/history_townlands_test.py')], { encoding: 'utf8' });
+  if (run.error) return t.skip(`no python (${run.error.message})`);
+  assert.equal(run.status, 0, run.stderr);
 });
