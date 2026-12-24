@@ -135,13 +135,15 @@ test.describe('Civgraph Elections', () => {
   // Where an election is on file in part (owner, 6 Dec 2026, "Do 1-3", item 3): stated where it
   // applies, counted from the page's own data (lib/limits.js electionCoverageLimits).
   test('coverage: partial elections say what is on file, with figures counted from the records', async ({ page }) => {
-    // The Republic's local elections: N of M areas, or N where M is not on file.
-    await page.goto('/elections/ireland-local-1974-06-18/');
-    await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ of the \d+ local electoral areas that voted in this election\./);
-    // 1979 is complete since 8 Dec 2026 (152 areas), so it says nothing of the kind.
-    await page.goto('/elections/ireland-local-1979-06-07/');
-    await expect(page.locator('h1')).toContainText('1979');
-    await expect(page.locator('[data-limit="areas"]')).toHaveCount(0);
+    // The Republic's local elections: N of M areas, or N where M is not on file. No election is
+    // N of M now: 1974 was the last (112 of 176) until w64-elections filed its other 32 council areas
+    // (23 Dec 2026: 144 of 144), so the sentence is held by tests/unit/elections-app-limits.test.mjs.
+    // 1974 and 1979 (complete since 8 Dec 2026, 152 areas) say nothing of the kind.
+    for (const [slug, year] of [['ireland-local-1974-06-18', '1974'], ['ireland-local-1979-06-07', '1979']]) {
+      await page.goto(`/elections/${slug}/`);
+      await expect(page.locator('h1')).toContainText(year);
+      await expect(page.locator('[data-limit="areas"]')).toHaveCount(0);
+    }
     await page.goto('/elections/ireland-local-1942-08-19/');
     await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ local electoral areas\. How many areas voted in this election is not on file\./);
     // STV contests with a poll but no stage-by-stage count (Dáil 1992; until
@@ -652,11 +654,13 @@ test.describe('Civgraph Elections: chart data, methods, checked dates', () => {
     await expect(page.locator('#data-transfers caption')).toHaveText('Every transfer of the count');
     // Belfast North 2019: the latest checked day of its agreeing sources. It was EONI's own results
     // page (11 Nov 2026) until the stage-5 journal citations (batch journal-figures-2026-12-13,
-    // Irish Political Studies 35(2), accessed 13 Dec 2026) were checked against its figures.
+    // Irish Political Studies 35(2), accessed 13 Dec 2026), and then the stage-6 ones (batch
+    // journal-figures-2026-12-23, w64-papers, the owner's yes of 23 Dec 2026: Tonge and Evans,
+    // Hayward, Tonge, accessed 23 Dec 2026) were checked against its figures.
     await page.goto('/elections/house-of-commons-of-the-united-kingdom-2019-12-12/belfast-north/');
     const fact = page.locator('dl.cg-facts dd[data-checked]');
-    await expect(fact).toHaveAttribute('data-checked', '2026-12-13');
-    await expect(fact.locator('time')).toHaveText('13 Dec 2026');
+    await expect(fact).toHaveAttribute('data-checked', '2026-12-23');
+    await expect(fact.locator('time')).toHaveText('23 Dec 2026');
     await expect(page.locator('dl.cg-facts dt', { hasText: 'Data checked' })).toBeVisible();
     await expect(page.locator('ol.el-cites .el-compared').first()).toContainText('Compared on');
   });

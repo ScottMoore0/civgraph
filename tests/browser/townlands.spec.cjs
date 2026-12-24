@@ -1,5 +1,6 @@
 // The Townlands page: choose a county, find a townland, read its figures; the address keeps the townland. The county's
-// tables are the fixture of townlands.test.mjs, answered in place of the data origin.
+// tables are the fixture of townlands.test.mjs, answered in place of the data origin, with its 1901 and 1911 returns (kildare-returns-*.csv:
+// the three townlands' rows of the real tables, w64-returns).
 const path = require('node:path');
 const { readFileSync } = require('node:fs');
 const { test, expect } = require('./helpers/no-tile-network.cjs');
@@ -28,6 +29,8 @@ for (const width of [375, 1280]) {
     await expect(people.getByRole('row', { name: /^1911/ })).toContainText('173');
     await expect(people.getByRole('row', { name: /^1851/ })).toContainText('unclear');
     await expect(page.locator('#tl-detail')).toContainText('Figures marked “unclear” may be misread');
+    // The page also draws the townland's 1901 and 1911 census returns (w64-returns), from the county's two returns tables.
+    await expect(page.locator('#tl-returns')).toContainText('Census returns, 1901 and 1911');
     expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.querySelector("#tl-detail").getBoundingClientRect().right) - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }

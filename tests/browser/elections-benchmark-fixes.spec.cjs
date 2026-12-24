@@ -123,8 +123,18 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
   });
 
   test('fix 10: a contest lists its strongest source first (a book before a results compilation)', async ({ page }) => {
+    // By the source-kinds registry: an academic source (strength 2) before a book (3) before a results
+    // compilation (5). Since w64-papers (stage 6, the owner's yes of 23 Dec 2026, batch
+    // journal-figures-2026-12-23) O'Doherty's article, checked against these figures, is filed here
+    // as academic, so it comes first and the book second, as stage 5's articles already do on live.
     await page.goto('/elections/northern-ireland-forum-for-political-dialogue-1996-05-30/north-antrim/');
-    const first = page.locator('ol.el-cites li').first();
-    await expect(first).toContainText('Northern Ireland: A Political Directory', { timeout: 20000 });
+    const cites = page.locator('ol.el-cites li');
+    await expect(cites.first()).toContainText("O'Doherty, Paul, 'The d'Hondt and Hare/Niemeyer Methods", { timeout: 20000 });
+    const texts = await cites.allTextContents();
+    const book = texts.findIndex((t) => t.includes('Northern Ireland: A Political Directory'));
+    const compilations = texts.map((t, i) => (/results compilation/.test(t) ? i : -1)).filter((i) => i >= 0);
+    expect(book).toBe(1);
+    expect(compilations.length).toBeGreaterThan(0);
+    for (const i of compilations) expect(i).toBeGreaterThan(book);
   });
 });

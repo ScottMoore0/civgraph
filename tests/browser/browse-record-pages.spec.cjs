@@ -231,7 +231,9 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
         expect(await page.locator(`details#${folded?.id}`).evaluate((d) => d.open)).toBe(true);
       } else {
         // the desktop page is as the server wrote it: only the sections the template folds are closed
-        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords', 'cite'], `${url} #${s.id}`).toContain(s.id);
+        // ('articles', an election's agreeing academic articles, folded by design since w64-papers: the
+        // owner's yes of 23 Dec 2026 to the stage-6 citations; packages/ui/src/templates/records/literature.js)
+        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords', 'cite', 'articles'], `${url} #${s.id}`).toContain(s.id);
       }
       await context.close();
     }
