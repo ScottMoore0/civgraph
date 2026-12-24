@@ -17,7 +17,9 @@ A join that fails is allowed only when
   - it was on the site when the rule came in (joins-before-the-rule.csv, one row a join: 23 Dec 2026). The 479
     weakest of those (a gap of more than 15 years with one fact or none; the party or the name alone with a council
     of before 1973; and the two Mary Campbells the owner named) were split the same day, except the 60 a source shows to be one person (owner: "Split them,
-    except where a source shows one person. I approve"). The rest stand. The file only shrinks.
+    except where a source shows one person. I approve"). The rest stand. The file only shrinks. A row stays with
+    its person when a merge renumbers him (person_id_merges.csv) or a split gives the candidacies it took a new
+    number (label-blanked-identity-keys.csv, prior_person_id): both of the join's candidacies must have been his.
   - someone has checked it: person_joins_reviewed.csv (the two candidacies, the evidence, the date), or a pair of
     person_id_confirmed_merges.csv whose keys the two pieces hold.
 Anything else fails the persons step (gate(), run by audit_person_ids.py), which lists the joins in
@@ -257,9 +259,20 @@ def allowance(persons_dir):
             pid = merged[pid]
         return pid
 
+    # A person renumbered by a split is still the person the row is of, for the candidacies the split took:
+    # label-blanked-identity-keys.csv gives each of them a key and the person id it had before.
+    prior = collections.defaultdict(set)
+    for r in read_rows(os.path.join(persons_dir, 'label-blanked-identity-keys.csv')):
+        if (r.get('prior_person_id') or '').isdigit() and (r.get('identity_key') or '').strip():
+            prior[r['identity_key'].strip()].add(int(r['prior_person_id']))
+
+    def before_split(x):
+        return {q for k in x['keys'] for q in prior.get(k, ())}
+
     def allowed(pid, a, b):
         pair = frozenset((a['place'], b['place']))
-        if pair in reviewed or any(p == pid or now(p) == pid for p in by_places.get(pair, ())):
+        was = before_split(a) & before_split(b)
+        if pair in reviewed or any(p == pid or now(p) == pid or p in was for p in by_places.get(pair, ())):
             return True
         for i in {i for x in a['keys'] for i in by_key.get(x, ())}:
             k, d = confirmed[i]

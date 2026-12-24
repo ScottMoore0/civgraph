@@ -99,7 +99,7 @@ test('PJR-05 the place words name real counties, and hold the ones the councils 
   for (const [word, counties] of Object.entries(elections)) for (const c of counties) assert.ok(known.has(c), `${word}: ${c}`);
 });
 
-test('PJR-06 a join from before the rule is let stand, for that person only; a checked one too; a confirmed merge by its keys', (t) => {
+test('PJR-06 a join from before the rule is let stand, for that person only, through a merge or a split; a checked one too; a confirmed merge by its keys', (t) => {
   const out = runPython(t, `${PRELUDE}
 import tempfile, os
 d = tempfile.mkdtemp()
@@ -109,12 +109,16 @@ w('joins-before-the-rule.csv', 'person_id,name,reason,facts,gap,a,b\\n10,X,name 
 w('person_joins_reviewed.csv', 'a,b,name,evidence,date\\ne1|C,e5|D,X,"The Herald, 1 May",2027-01-01\\ne1|E,e5|F,X,,2027-01-01\\n')
 w('person_id_confirmed_merges.csv', 'keep,drop,name,keep_keys,drop_keys\\n1,2,X,k1 ; k2,k9\\n')
 w('person_id_merges.csv', 'class,keep,drop,name\\nX,20,10,X\\n')
+w('label-blanked-identity-keys.csv', 'election,constituency,name,identity_key,prior_person_id,label_blanked_in\\ne1,A,X,X||A,10,t\\ne5,B,X,X||B,10,t\\ne5,B,Y,Y||B,12,t\\n')
 al = p.allowance(d)
 def r(place, keys=''):
     return c(1950, place=place, keys=keys)
 print(json.dumps([al(10, r('e1|A'), r('e5|B')), al(20, r('e5|B'), r('e1|A')), al(11, r('e1|A'), r('e5|B')),
-  al(11, r('e1|C'), r('e5|D')), al(11, r('e1|E'), r('e5|F')), al(11, r('x|1', 'k2'), r('x|2', 'k9')), al(11, r('x|1', 'k2'), r('x|2', 'k1'))]))`);
-  if (out) assert.deepEqual(out, [true, true, false, true, false, true, false]);
+  al(11, r('e1|C'), r('e5|D')), al(11, r('e1|E'), r('e5|F')), al(11, r('x|1', 'k2'), r('x|2', 'k9')), al(11, r('x|1', 'k2'), r('x|2', 'k1')),
+  al(30, r('e1|A', 'X||A'), r('e5|B', 'X||B')), al(30, r('e1|A', 'X||A'), r('e5|B')), al(30, r('e1|A', 'X||A'), r('e5|B', 'Y||B'))]))`);
+  // The last three: a split gave both candidacies of the listed join a new number (30), so the join stands; one of them
+  // only, or the other from another person (12), does not.
+  if (out) assert.deepEqual(out, [true, true, false, true, false, true, false, true, false, false]);
 });
 
 test('PJR-07 the list of joins from before the rule only shrinks, and every checked join has its evidence', () => {
