@@ -52,6 +52,9 @@ NI = {'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 PAGE_SHIFT = {('Limerick', '1901'): 802}
 # Books whose scans cut the pence off: a valuation there is given only where two readings made it out.
 PENCE_CUT_OFF = {('Queen_s', '1911'), ('Clare', '1901')}
+# Cells left out by hand: (county, book, page, y, column). Kilross's 1891 people in the 1901 book read 173, a broken 8: the books
+# of 1891 and 1911 have 178.
+LEFT_OUT = {('Tipperary', '1901', 97, 1707, 'p1891')}
 STRICT = os.environ.get('TOWNLAND_STRICT') == '1'
 
 
@@ -309,7 +312,7 @@ def other_halves(books, gaz, sizes, by_name, n):
         rest = collections.defaultdict(list)
         for r in rows:
             if not r.id and not r.town and not r.total:
-                for i in {i for word in readings.plain(r.eye_name or r.label).split() for i in by_name.get(word[:3], ())}:
+                for i in sorted({i for word in readings.plain(r.eye_name or r.label).split() for i in by_name.get(word[:3], ())}, key=int):
                     if name_score(r, gaz[i]) >= .75:
                         rest[i].append(r)
         for i, lines in rest.items():
@@ -522,7 +525,7 @@ def own_lines(books, gaz, sizes):
         taken = {r.id for r in rows if r.id and not r.town}
         for r in free:
             name = r.eye_name or r.label
-            near = {i for word in readings.plain(name).split() for i in by_name.get(word[:3], ())} - taken
+            near = sorted({i for word in readings.plain(name).split() for i in by_name.get(word[:3], ())} - taken, key=int)
             fits = [i for i in near if area_fits(r, i, sizes, elsewhere) and readings.like(name, gaz[i]['name']) >= .8
                     and not (i in in_parts and only_a_part(r, in_parts[i])) and (not is_part(r) or i in sizes and close(printed_acres(r), sizes[i]))]
             exact = [i for i in fits if any(b != book and abs(printed_acres(r) - x) < .05 for b, x in elsewhere.get(i, ()))]
@@ -536,7 +539,7 @@ def own_lines(books, gaz, sizes):
         loose = collections.defaultdict(list)
         for r in free:
             if not r.id and printed_acres(r):
-                for i in {i for word in readings.plain(r.eye_name or r.label).split() for i in by_name.get(word[:3], ())} - taken:
+                for i in sorted({i for word in readings.plain(r.eye_name or r.label).split() for i in by_name.get(word[:3], ())} - taken, key=int):
                     if i in sizes and name_score(r, gaz[i]) >= .88:
                         loose[i].append(r)
         for i, found in loose.items():
@@ -1044,6 +1047,12 @@ def county(slug, series, land_dir, sizes):
                     on_page[page].append(joined[-1])
             books[book].extend(joined)
             n['lines the program does not have'] += len(joined)
+    for county_, book, page, y, column in LEFT_OUT:
+        for r in books.get(book, ()) if county_ == slug else ():
+            if (r.page, r.y) == (page, y):
+                r.values = {**r.values, column: None}
+                for cells in r.reads.values():
+                    cells.pop(column, None)
     n.update(settle_places(books, gaz, sizes))
     if folder:
         take_pairs(Path(folder) / 'left' / f'{COUNTIES.get(slug, slug).lower()}.pairs.csv', books, gaz, n, slug, lambda other: other_books(series, land_dir, Path(folder), other))
