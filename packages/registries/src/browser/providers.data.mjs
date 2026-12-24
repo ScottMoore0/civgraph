@@ -638,6 +638,34 @@ export default {
    [
     "XrysD"
    ]
+  ],
+  [
+   "nli",
+   "National Library of Ireland",
+   "NLI",
+   [
+    "National Library of Ireland"
+   ],
+   "IE",
+   ""
+  ],
+  [
+   "national-archives-ireland",
+   "The National Archives, Ireland",
+   "The National Archives, Ireland",
+   [
+    "The National Archives, Ireland"
+   ],
+   "IE",
+   ""
+  ],
+  [
+   "census-of-ireland",
+   "Census of Ireland",
+   "Census of Ireland",
+   [
+    "Census of Ireland"
+   ]
   ]
  ],
  "people": [
