@@ -15,6 +15,8 @@
  *                                    facts it loads (the Northern Ireland Yearbooks' source notes)
  *   map-reference:<map>:<label>      the note of a map's reference (data/database/maps.json),
  *                                    named by the start of its label
+ *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
+ *                                    (data/texts/<file>.md), named by its first words
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  */

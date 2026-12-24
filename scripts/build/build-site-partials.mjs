@@ -100,6 +100,9 @@ const PAGES = new Map([
   // Phelim Birch's two forms (owner approval 18 Dec 2026): their button opens a pre-filled email.
   ['site/pages/report.html', SITE_PAGE],
   ['site/pages/submit.html', SITE_PAGE],
+  // Two sections of the Ulster Year Book in full (owner, 23 Dec 2026), written by build-source-texts.mjs.
+  ['site/pages/ulster-year-book-1962.html', SITE_PAGE],
+  ['site/pages/ulster-year-book-1973.html', SITE_PAGE],
   // Information pages drafted 11 Nov 2026 (launch stream `pages`): Privacy
   // and Downloads. Each is unlinked and noindex until its `live` flag (info-pages.js) is set;
   // Licence and How to cite, live from 24 Nov 2026, are sections of About now.

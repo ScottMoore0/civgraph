@@ -11,6 +11,7 @@ import electionTypes from '@civgraph/registries/browser/election-types.mjs';
 import { backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
+import { sourceTextsSection } from './source-texts.js';
 
 /**
  * The browse_entities.detail fields this page reads (every one may be absent).
@@ -146,6 +147,7 @@ export function bodyBody(record, { canonical, links } = {}) {
       note: constituencyTotal > constituencies.length ? `${numberText(constituencies.length)} of ${numberText(constituencyTotal)}` : '',
       body: constituencyTable,
     }),
+    sourceTextsSection({ bodySlug: record.slug, from: record.firstYear, to: record.lastYear }),
   ];
 
   const jsonLd = {

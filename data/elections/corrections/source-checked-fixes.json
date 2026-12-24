@@ -110,7 +110,8 @@
     "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
     "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers).",
     "w64-facts-2026-12-23": "Enniskillen Borough, 20 May 1964: two votes, one candidate's initial, and each ward's electorate, total poll and spoiled papers, from the Fermanagh Herald and the Impartial Reporter (owner approval, 23 December 2026).",
-    "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures)."
+    "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures).",
+    "yearbooks-2026-12-23": "Three Dáil electorates and a candidate's forename the owner approved on 23 Dec 2026, each as the official results volume of the 28th Dáil prints it and the Irish Almanac and Yearbook of Facts gives it too (stream w64-yearbook-texts)."
   },
   "records": [
     {
@@ -475318,6 +475319,125 @@
             "officialMark": 0,
             "uncertain": 14,
             "total": 14
+          }
+        }
+      ]
+    },
+    {
+      "batch": "yearbooks-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1996-04-02/dublin-west.json",
+      "source": {
+        "title": "General election to the 28th Dáil, June 1997: results and transfer of votes, p. 75 (by-election, 2 April 1996)",
+        "publisher": "Houses of the Oireachtas Library",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "kind": "official",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Almanac and Yearbook of Facts 1997, p. 29",
+          "publisher": "ArtCam Publishing",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate was 65,534, as the official results volume and the Irish Almanac print it. The 62,534 on file was ElectionsIreland.org's.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 65534
+        }
+      ],
+      "internalNote": "IrelandElection.com also has 62,534. The almanac gives a total poll of 28,636, not used: one source."
+    },
+    {
+      "batch": "yearbooks-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1997-06-06/kildare-south.json",
+      "source": {
+        "title": "General election to the 28th Dáil, June 1997: results and transfer of votes, p. 35 (Kildare South)",
+        "publisher": "Houses of the Oireachtas Library",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "kind": "official",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Almanac and Yearbook of Facts 1998, p. 37",
+          "publisher": "ArtCam Publishing",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate was 47,030, as the official results volume and the Irish Almanac print it. The 47,852 on file was ElectionsIreland.org's.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 47030
+        }
+      ]
+    },
+    {
+      "batch": "yearbooks-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1997-06-06/laoighis-offaly.json",
+      "source": {
+        "title": "General election to the 28th Dáil, June 1997: results and transfer of votes, p. 36 (Laoighis-Offaly)",
+        "publisher": "Houses of the Oireachtas Library",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "kind": "official",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Almanac and Yearbook of Facts 1998, p. 37",
+          "publisher": "ArtCam Publishing",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The electorate was 83,232, as the official results volume and the Irish Almanac print it. The 84,358 on file was ElectionsIreland.org's.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 83232
+        }
+      ]
+    },
+    {
+      "batch": "yearbooks-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1994-06-09/dublin-south-central.json",
+      "source": {
+        "title": "General election to the 28th Dáil, June 1997: results and transfer of votes, p. 74 (by-election, 9 June 1994)",
+        "publisher": "Houses of the Oireachtas Library",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "kind": "official",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Almanac and Yearbook of Facts 1997, p. 28",
+          "publisher": "ArtCam Publishing",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "The Sinn Féin candidate was Martina Gibney, as the official results volume and the Irish Almanac print her. The row called her Martin.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Martin Gibney",
+          "set": {
+            "name": "Martina Gibney"
           }
         }
       ]

@@ -90,6 +90,24 @@ export interface ElectionContextRegistry {
     url: string;
     heldIn: string;
   }[];
+  /** Sections of books the site gives in full, each a page of its own (path) made from its text (text, Markdown) by scripts/build/build-source-texts.mjs. links: the elections and bodies whose pages link to it, by a body, or by the Northern Ireland councils before 1973 (the councils registry's), with the dates between which it applies. */
+  sourceTexts: {
+    id: Slug;
+    path: string;
+    title: string;
+    book: string;
+    publisher: string;
+    published: string;
+    section: string;
+    pages: string;
+    text: string;
+    links: {
+      body?: Slug;
+      councils?: "northern-ireland-before-1973";
+      from: Date;
+      to: Date;
+    }[];
+  }[];
 }
 
 export type Date = string;

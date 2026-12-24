@@ -1,0 +1,68 @@
+/*
+ * The pages that give a section of a book in full (scripts/build/build-source-texts.mjs), on the
+ * plain page layout (plain.css). Layout only: every value is a token.
+ */
+.source-text,
+.source-text__about {
+  max-width: 44rem;
+  line-height: var(--leading-relaxed);
+}
+
+.source-text__about {
+  color: var(--color-text-muted);
+}
+
+.source-text__about p {
+  margin: 0 0 var(--space-2);
+}
+
+.source-text__toc {
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.source-text__toc ul {
+  columns: 20rem 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-text__toc li {
+  padding: var(--space-1) 0;
+  break-inside: avoid;
+  font-weight: var(--font-bold);
+}
+
+.source-text__toc .source-text__toc-sub {
+  padding-left: var(--space-3);
+  font-weight: inherit;
+}
+
+.source-text h2 { margin: var(--space-8) 0 var(--space-3); }
+.source-text h3 { margin: var(--space-6) 0 var(--space-2); }
+.source-text h4 { margin: var(--space-4) 0 var(--space-2); font-style: italic; }
+.source-text p { margin: 0 0 var(--space-3); }
+/* The pages' own table margin (shared.css) would leave a gap inside the scrolling box. */
+.source-text .cg-table-wrap { margin: var(--space-4) 0; }
+.source-text table { margin: 0; }
+.source-text thead th { white-space: normal; vertical-align: bottom; }
+.source-text [id] { scroll-margin-top: 6rem; }
+
+.source-text .source-text__item {
+  padding-left: var(--space-6);
+  text-indent: calc(-1 * var(--space-4));
+}
+
+/* A page of the book begins here: a link to itself, so a passage can be cited by its page. */
+.source-text__page,
+.source-text__note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.plain a.source-text__page { text-decoration: none; }
+.plain a.source-text__page:hover,
+.plain a.source-text__page:focus-visible { text-decoration: underline; }
