@@ -1592,7 +1592,8 @@ export class TestMapLibreController {
       } : {
         'line-color': layer.style?.color || MAP_COLOURS.layerLine,
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, Math.max(0.4, Number(layer.style?.weight || 1) * 0.55), 12, Math.max(0.8, Number(layer.style?.weight || 1) * 1.4)],
-        'line-opacity': 0.88
+        // Tens of thousands of townlands: at the scale of a county their outlines would cover their colours.
+        'line-opacity': layer.style?.outlineFrom ? ['interpolate', ['linear'], ['zoom'], layer.style.outlineFrom, 0, layer.style.outlineFrom + 2, 0.88] : 0.88
       }
     }));
 

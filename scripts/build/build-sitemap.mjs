@@ -120,6 +120,7 @@ export const TOP_LEVEL_PAGES = [
   '/qub',
   '/pages/about',
   '/pages/census-explorer',
+  '/pages/townlands',
   // Not /pages/status: off the menus and out of search engines since 18 Dec 2026 (owner approval);
   // its address still works, with a noindex line.
   '/pages/api',

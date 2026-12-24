@@ -93,6 +93,8 @@ const PAGES = new Map([
   // The Irish University Libraries Search (/libraries, 28 Nov 2026), on the same shared search app; unlisted, noindex.
   ['site/apps/library-search/index.html', SEARCH_APP_PAGE],
   ['site/pages/census-explorer.html', SITE_PAGE],
+  // Every townland's figures in the printed censuses (owner approval, 23 Dec 2026).
+  ['site/pages/townlands.html', SITE_PAGE],
   ['site/pages/status.html', SITE_PAGE],
   ['site/pages/api.html', SITE_PAGE],
   // Contact (Phelim Birch's text, owner approval 18 Dec 2026): linked from the footer.

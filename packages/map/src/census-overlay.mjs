@@ -28,6 +28,7 @@
 import { CENSUS_NO_DATA_FILL, CENSUS_RAMPS, MAP_COLOURS } from './views/colours.mjs';
 
 import { siteNumber } from '../../core/src/format.js';
+export { parseCsv } from '../../core/src/csv.mjs';
 import { roundTo, statisticClasses } from './statistic-classes.mjs';
 
 /** @typedef {{ name: string, short: string, url: string }} Licence */
@@ -131,39 +132,6 @@ export function rampSample(rampName, t) {
   const i = Math.floor(x);
   if (i >= stops.length - 1) return stops[stops.length - 1];
   return lerpHex(/** @type {string} */ (stops[i]), /** @type {string} */ (stops[i + 1]), x - i);
-}
-
-/**
- * RFC 4180 enough for these files: quoted cells, doubled quotes, CRLF or LF.
- * @param {unknown} text
- */
-export function parseCsv(text) {
-  /** @type {string[][]} */
-  const records = [];
-  /** @type {string[]} */
-  let row = [];
-  let cell = '';
-  let quoted = false;
-  const src = String(text || '').replace(/^﻿/, '');
-  for (let i = 0; i < src.length; i += 1) {
-    const c = src[i];
-    if (quoted) {
-      if (c === '"' && src[i + 1] === '"') { cell += '"'; i += 1; } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && src[i + 1] === '\n') i += 1;
-      row.push(cell); cell = '';
-      if (row.some((v) => v !== '')) records.push(row);
-      row = [];
-    } else cell += c;
-  }
-  row.push(cell);
-  if (row.some((v) => v !== '')) records.push(row);
-  const header = records.shift() || [];
-  const rows = records.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
-  return { header, rows };
 }
 
 /** @param {unknown} raw */
@@ -597,17 +565,20 @@ export function overlayRuntimeLayer(entry, geographyLayer, { id = entry.id, geog
     loadable: true,
     censusOverlay: entry,
     geographyId: geography,
-    style: { ...(geographyLayer.style || {}), color: MAP_COLOURS.censusOutline, weight: 0.6, fillColor: MAP_COLOURS.censusFill, fillOpacity: 0.8 },
+    style: { ...(geographyLayer.style || {}), color: MAP_COLOURS.censusOutline, weight: 0.6, fillColor: MAP_COLOURS.censusFill, fillOpacity: 0.8, ...(entry.areaType === 'Townland' ? { outlineFrom: TOWNLANDS_OUTLINED_FROM } : {}) },
     // Districts, wards and towns keep their names. Thousands of Small Areas, Data Zones and
     // Super Data Zones are labelled by code ("N00001508") or by a zone name, which buries the
-    // colours a reader came for; their names are in the details on a click.
-    labelProperty: UNLABELLED_GEOGRAPHIES.has(geography) ? null : geographyLayer.labelProperty,
+    // colours a reader came for; their names are in the details on a click. So are townlands'.
+    labelProperty: UNLABELLED_GEOGRAPHIES.has(geography) || entry.areaType === 'Townland' ? null : geographyLayer.labelProperty,
     duplicateFeatureIds: geographyLayer['duplicateFeatureIds']
   };
 }
 
 /** Stands between a statistic's id and its part's boundary map; no published id holds a colon. */
 const PART_MARK = '::';
+
+/** The zoom at which townlands' outlines begin to show. */
+const TOWNLANDS_OUTLINED_FROM = 9;
 
 const UNLABELLED_GEOGRAPHIES = new Set(['sa-2011', 'dz-2021', 'sdz-2021', 'oa-2001', 'soa-2011', 'roi-small-areas-2011', 'roi-small-areas-2022']);
 

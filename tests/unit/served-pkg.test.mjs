@@ -33,6 +33,7 @@ const SERVED = [
   'pkg/core/src/browse-groups.mjs', // the kinds of source, in Browse's search (owner, 23 Dec 2026)
   'pkg/core/src/bye-election.mjs', // the two spellings by body, in the Elections app and Browse (Phelim Birch, 21 Dec 2026)
   'pkg/core/src/contest-outcomes.mjs',
+  'pkg/core/src/csv.mjs', // the county tables of the Townlands page (owner, 23 Dec 2026)
   'pkg/core/src/date-format.mjs',
   'pkg/core/src/election-date-renames.mjs',
   'pkg/core/src/election-domain.mjs',

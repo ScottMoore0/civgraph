@@ -50,6 +50,7 @@ const PAGES = [
   'site/apps/elections/index.html',
   'site/pages/about.html',
   'site/pages/census-explorer.html',
+  'site/pages/townlands.html',
   'site/pages/status.html',
   'site/pages/api.html',
   'site/pages/contact.html',

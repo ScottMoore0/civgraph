@@ -1,0 +1,45 @@
+// The Townlands page: choose a county, find a townland, read its figures; the address keeps the townland. The county's
+// tables are the fixture of tests/unit/townlands.test.mjs, answered in place of the data origin.
+const path = require('node:path');
+const { readFileSync } = require('node:fs');
+const { test, expect } = require('@playwright/test');
+
+const FIXTURES = path.join(__dirname, '..', 'fixtures', 'townlands');
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/\/data\/census\/derived\/townlands\//, (route) => {
+    const name = path.basename(new URL(route.request().url()).pathname);
+    return route.fulfill({ body: readFileSync(path.join(FIXTURES, name), 'utf8'), contentType: name.endsWith('.json') ? 'application/json' : 'text/csv' });
+  });
+});
+
+for (const width of [375, 1280]) {
+  test(`a townland is found and its figures read, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/pages/townlands.html');
+    await page.getByLabel('County', { exact: true }).selectOption('kildare');
+    await expect(page.locator('#tl-count')).toHaveText('3 townlands');
+    await page.getByLabel('Townland', { exact: true }).fill('ardr');
+    await expect(page.locator('#tl-count')).toHaveText('1 townland');
+    await page.getByRole('link', { name: 'Ardree' }).click();
+    await expect(page.getByRole('heading', { name: 'Ardree, County Kildare' })).toBeFocused();
+    await expect(page).toHaveURL(/\?t=tl-kildare-5201$/);
+    const people = page.getByRole('table', { name: 'People and houses' });
+    await expect(people.getByRole('row', { name: /^1911/ })).toContainText('173');
+    await expect(people.getByRole('row', { name: /^1851/ })).toContainText('unclear');
+    await expect(page.locator('#tl-detail')).toContainText('Figures marked “unclear” may be misread');
+    expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.querySelector("#tl-detail").getBoundingClientRect().right) - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('the address opens a townland, Back returns, and an unknown one says so', async ({ page }) => {
+  await page.goto('/pages/townlands.html?t=tl-kildare-31345');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Abbeyland, County Kildare');
+  await expect(page.locator('.tl-change')).toContainText('Between 1841 and 1851 the population rose by 6%.');
+  await page.getByRole('link', { name: 'Ardree' }).click();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Ardree, County Kildare');
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Abbeyland, County Kildare');
+  await page.goto('/pages/townlands.html?t=tl-kildare-1');
+  await expect(page.locator('#tl-detail')).toContainText('We have no townland with this address.');
+});
