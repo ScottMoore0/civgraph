@@ -888,6 +888,20 @@ def books_disagree(mine, differ, areas):
     return out
 
 
+def unlikely_houses(people, inhabited):
+    """More than 15 people to an inhabited house, or fewer than 1.5 in three houses or more."""
+    return people > 15 * inhabited or inhabited >= 3 and people < 1.5 * inhabited
+
+
+def two_books_alike(mine, y, houses, people):
+    """Whether two books each print these houses and these people for the year."""
+    found = 0
+    for b, rows in mine.items():
+        h = total(rows, f'h{y}')
+        found += h is not None and h[0] == houses and shared_people(rows).get(f'p{y}') == people
+    return found >= 2
+
+
 def neighbours(p, un):
     known = [(y, p[f'Population_{y}']) for y in YEARS if p[f'Population_{y}'] != '' and str(y) not in un]
     for (a, v), (b, w) in zip(known, known[1:]):
@@ -1154,7 +1168,14 @@ def county(slug, series, land_dir, sizes):
             ok = all(r.adds for r in mine.get(next(b for b in BOOKS_OF[y] if b in BOOKS), []))      # inhabited, empty and being built make the houses
             good = v is not None and h[f'Houses_{y}'] != '' and v <= h[f'Houses_{y}']
             h[f'Inhabited_{y}'] = v if good else ''
-            h[f'People_per_house_{y}'] = round(sure[y] / v, 1) if good and ok and v and y in sure and str(y) not in un else ''
+            shown = good and ok and v and y in sure and str(y) not in un
+            if shown and unlikely_houses(sure[y], v) and not two_books_alike(mine, y, h[f'Houses_{y}'], sure[y]):
+                # nobody read the houses a second time: a count that gives such a household is a misread one, as far as we can tell
+                un.append(str(y))
+                shown = False
+                tally[f'houses unlikely {y}: {"over 15" if sure[y] / v > 15 else "under 1.5"}'] += 1
+            h[f'People_per_house_{y}'] = round(sure[y] / v, 1) if shown else ''
+        un.sort()
         h['Unclear'] = ' '.join(un)
         ld, un = dict(base), []
         for b in BOOKS:

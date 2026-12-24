@@ -147,6 +147,14 @@ class Figures(unittest.TestCase):
         self.assertIsNone(readings.ran_together((186, 0, 0), .5, 372))
         self.assertTrue(T.same_figure('val', (186, 15, 0), (18615, 0, 0)))
 
+    def test_an_unlikely_count_of_houses_needs_two_books(self):
+        self.assertTrue(T.unlikely_houses(160, 10) and T.unlikely_houses(4, 3))
+        self.assertFalse(T.unlikely_houses(150, 10) or T.unlikely_houses(2, 2) or T.unlikely_houses(5, 3))
+        a = line('1891', '1', 'X', 'Y', None, {'h1891': 2, 'p1891': 60})
+        b = line('1901', '1', 'X', 'Y', None, {'h1891': 2, 'p1891': 60})
+        self.assertTrue(T.two_books_alike({'1891': [a], '1901': [b]}, 1891, 2, 60))
+        self.assertFalse(T.two_books_alike({'1891': [a]}, 1891, 2, 60))
+
     def test_a_nought_between_people_is_withheld(self):
         p = {f'Population_{y}': v for y, v in zip(T.YEARS, (102, 78, 82, 0, 0, 0, 0, 35))}
         self.assertEqual(T.no_count(p, {}), [1871, 1881, 1891, 1901])
