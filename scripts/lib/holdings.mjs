@@ -20,7 +20,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { validate } from '@civgraph/api/v1/json-schema.js';
-import { REPO_ROOT } from '@civgraph/config/node';
+import { REPO_ROOT, buildVar } from '@civgraph/config/node';
 import { mainCheckout } from '../dev/worktree/lib.mjs';
 
 /**
@@ -71,7 +71,8 @@ const PUBLIC_WHERE = { ...Object.fromEntries(DRIVE_STORES.map((d) => [d, 'local'
 
 /** The folder the master list is in on the owner's machine (or CIVGRAPH_HOLDINGS_DIR, for a trial on a made-up list), or null outside a git checkout. */
 export function masterDir() {
-  if (process.env['CIVGRAPH_HOLDINGS_DIR']) return process.env['CIVGRAPH_HOLDINGS_DIR'];
+  const given = buildVar('CIVGRAPH_HOLDINGS_DIR');
+  if (given) return given;
   try { return path.join(mainCheckout(), '.claude', 'holdings'); } catch { return null; }
 }
 
