@@ -19616,12 +19616,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "deas_1972",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deas-1972-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deas-1972-vector-2026-12-23.pmtiles",
       "tiles": "/render/tiles/generated/deas-1972/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/deas-1972/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/deas-1972-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/deas-1972-vector-2026-12-23.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/deas-1972/metadata.json",
       "style": {
@@ -19648,10 +19648,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/deas-1972.fgb",
-      "sourceDatasetLayer": "deas-1972",
+      "sourceFile": "render/source-cache/vector-intake/deas-1972-2026-12-23.fgb",
+      "sourceDatasetLayer": "deas-1972-2026-12-23",
       "featureIndexUrl": "/render/metadata/feature-indexes/deas-1972-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/deas-1972-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/deas-1972-vector-2026-12-23.labels.geojson",
       "numericProperties": [
         "Area_SqKM",
         "OBJECTID",
@@ -19678,8 +19678,8 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/deas-1972.fgb",
-        "bytes": 3560211,
+        "sourceFile": "render/source-cache/vector-intake/deas-1972-2026-12-23.fgb",
+        "bytes": 17304296,
         "files": 755,
         "pbfFiles": 754,
         "maxTileBytes": 50880
@@ -66260,12 +66260,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "lgd_1972",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-23.pmtiles",
       "tiles": "/render/tiles/generated/lgd-1972/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/lgd-1972/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles"
+        "localPath": "render/pmtiles/generated/lgd-1972-vector-2026-12-23.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/lgd-1972/metadata.json",
       "style": {
@@ -66293,9 +66293,9 @@
       "promoteId": "area_id",
       "idProperty": "area_id",
       "spatialIdProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/lgd-1972-area-ids-2026-12-15.fgb",
-      "sourceDatasetLayer": "lgd-1972-area-ids-2026-12-15",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/lgd-1972-vector-area-ids-2026-12-15.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/lgd-1972-2026-12-23.fgb",
+      "sourceDatasetLayer": "lgd-1972-2026-12-23",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/lgd-1972-vector-2026-12-23.labels.geojson",
       "numericProperties": [
         "Area_SqKM",
         "OBJECTID",
@@ -66322,8 +66322,8 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/lgd-1972.fgb",
-        "bytes": 1840048,
+        "sourceFile": "render/source-cache/vector-intake/lgd-1972-2026-12-23.fgb",
+        "bytes": 8889896,
         "files": 757,
         "pbfFiles": 756,
         "maxTileBytes": 22231
@@ -112278,12 +112278,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "wards_1972",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wards-1972-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wards-1972-vector-2026-12-23.pmtiles",
       "tiles": "/render/tiles/generated/wards-1972/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/wards-1972/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/wards-1972-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/wards-1972-vector-2026-12-23.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/wards-1972/metadata.json",
       "style": {
@@ -112310,10 +112310,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/wards-1972.fgb",
-      "sourceDatasetLayer": "wards-1972",
+      "sourceFile": "render/source-cache/vector-intake/wards-1972-2026-12-23.fgb",
+      "sourceDatasetLayer": "wards-1972-2026-12-23",
       "featureIndexUrl": "/render/metadata/feature-indexes/wards-1972-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/wards-1972-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/wards-1972-vector-2026-12-23.labels.geojson",
       "numericProperties": [
         "Area_SqKM",
         "OBJECTID",
@@ -112340,8 +112340,8 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/wards-1972.fgb",
-        "bytes": 6278844,
+        "sourceFile": "render/source-cache/vector-intake/wards-1972-2026-12-23.fgb",
+        "bytes": 28659352,
         "files": 755,
         "pbfFiles": 754,
         "maxTileBytes": 121925

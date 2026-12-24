@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T20:11:33.702Z",
+  "generatedAt": "2026-12-24T02:53:41.332Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -399,7 +399,7 @@
           "known": 3410,
           "onSite": 3410,
           "full": 3409,
-          "verified": 2620
+          "verified": 2728
         },
         "segments": [
           {
@@ -415,7 +415,7 @@
             "known": 1116,
             "onSite": 1116,
             "full": 1116,
-            "verified": 329,
+            "verified": 437,
             "basis": "B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978) lists 982; the site holds 1,116, drawing on further lists, so the larger figure is the total."
           },
           {
@@ -461,7 +461,7 @@
           "known": 1482,
           "onSite": 1482,
           "full": 1482,
-          "verified": 1419
+          "verified": 1421
         },
         "segments": [
           {
@@ -469,7 +469,7 @@
             "known": 131,
             "onSite": 131,
             "full": 131,
-            "verified": 88,
+            "verified": 90,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -642,10 +642,10 @@
         "unit": "contests",
         "about": null,
         "totals": {
-          "known": 2040,
-          "onSite": 2040,
-          "full": 2040,
-          "verified": 1921
+          "known": 2072,
+          "onSite": 2072,
+          "full": 2072,
+          "verified": 1924
         },
         "segments": [
           {
@@ -682,10 +682,10 @@
           },
           {
             "label": "1970s",
-            "known": 264,
-            "onSite": 264,
-            "full": 264,
-            "verified": 146,
+            "known": 296,
+            "onSite": 296,
+            "full": 296,
+            "verified": 149,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -818,10 +818,10 @@
         "unit": "rounds",
         "about": "Councils elected before the 1973 reorganisation: county boroughs, boroughs, urban and rural district councils and county councils. No complete list of their elections exists yet, so each bar counts rounds (one council's election on one date) against the known rounds so far: the rounds filed on the site plus rounds documented as not held.",
         "totals": {
-          "known": 1636,
-          "onSite": 1581,
-          "full": 1472,
-          "verified": 1581
+          "known": 1637,
+          "onSite": 1582,
+          "full": 1473,
+          "verified": 1582
         },
         "segments": [
           {
@@ -1629,10 +1629,10 @@
               1924,
               1964
             ],
-            "known": 13,
-            "onSite": 13,
-            "full": 13,
-            "verified": 13,
+            "known": 14,
+            "onSite": 14,
+            "full": 14,
+            "verified": 14,
             "notHeld": 0,
             "basis": null
           },
@@ -2771,8 +2771,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1918,
-          "complete": 1918,
+          "known": 1977,
+          "complete": 1977,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -2784,11 +2784,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1911,
+              1891,
               2022
             ],
-            "known": 492,
-            "complete": 492,
+            "known": 511,
+            "complete": 511,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2799,11 +2799,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1901,
+              1841,
               2022
             ],
-            "known": 486,
-            "complete": 486,
+            "known": 497,
+            "complete": 497,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2817,8 +2817,8 @@
               1841,
               2022
             ],
-            "known": 288,
-            "complete": 288,
+            "known": 307,
+            "complete": 307,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2829,11 +2829,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              2001,
+              1901,
               2022
             ],
-            "known": 180,
-            "complete": 180,
+            "known": 182,
+            "complete": 182,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2847,8 +2847,8 @@
               1851,
               2022
             ],
-            "known": 118,
-            "complete": 118,
+            "known": 121,
+            "complete": 121,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2874,11 +2874,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1911,
+              1901,
               2022
             ],
-            "known": 67,
-            "complete": 67,
+            "known": 68,
+            "complete": 68,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2914,6 +2914,21 @@
             "versions": 3
           },
           {
+            "id": "statistics-other-births-deaths",
+            "name": "Births and Deaths",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1911,
+              2024
+            ],
+            "known": 14,
+            "complete": 14,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "statistics-other-mid-year-estimates",
             "name": "Mid-year Population Estimates",
             "scope": "Ireland",
@@ -2944,21 +2959,6 @@
             "versions": 0
           },
           {
-            "id": "statistics-other-births-deaths",
-            "name": "Births and Deaths",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2014,
-              2024
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "statistics-other-benefits",
             "name": "Benefits",
             "scope": "Ireland",
@@ -2966,6 +2966,21 @@
             "years": [
               2018,
               2025
+            ],
+            "known": 11,
+            "complete": 11,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "statistics-other-local-government",
+            "name": "Local Government",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1901,
+              1971
             ],
             "known": 11,
             "complete": 11,
@@ -3008,21 +3023,6 @@
             "years": [
               2015,
               2026
-            ],
-            "known": 9,
-            "complete": 9,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-local-government-electors-1901",
-            "name": "Local Government",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1901,
-              1901
             ],
             "known": 9,
             "complete": 9,
@@ -3959,8 +3959,8 @@
         "id": "heritage-and-culture",
         "name": "Heritage & Culture",
         "totals": {
-          "known": 48,
-          "complete": 48,
+          "known": 49,
+          "complete": 49,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4083,6 +4083,18 @@
           {
             "id": "ecclesiastical-areas-catholic-dioceses-and-parishes--ireland",
             "name": "Catholic Dioceses",
+            "scope": "Ireland",
+            "shelf": "heritage-and-culture",
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "ecclesiastical-areas-catholic-parishes",
+            "name": "Catholic Parishes",
             "scope": "Ireland",
             "shelf": "heritage-and-culture",
             "years": null,

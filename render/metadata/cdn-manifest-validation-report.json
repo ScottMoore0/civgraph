@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T23:20:33.242Z",
+  "generatedAt": "2026-12-24T02:57:33.836Z",
   "totals": {
     "warnings": 0,
-    "errors": 3,
+    "errors": 9,
     "notes": 3
   },
   "notes": [
@@ -15,6 +15,12 @@
   "errors": [
     "catholic-parishes-vector: missing tilePackage.byteRangeVerifiedAt",
     "catholic-parishes-vector: missing successful CDN range verification report row",
+    "deas-1972-vector: tileUrl does not match manifest CDN URL",
+    "deas-1972-vector: missing tilePackage.byteRangeVerifiedAt",
+    "lgd-1972-vector: tileUrl does not match manifest CDN URL",
+    "lgd-1972-vector: missing tilePackage.byteRangeVerifiedAt",
+    "wards-1972-vector: tileUrl does not match manifest CDN URL",
+    "wards-1972-vector: missing tilePackage.byteRangeVerifiedAt",
     "CDN range report verified 942/943 active PMTiles layers"
   ]
 }
