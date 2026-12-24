@@ -9,7 +9,8 @@
 .tl-list a { display: inline-block; padding: var(--space-2, 0.5rem) 0; }
 .tl-parish, .tl-place, .tl-notes, .tl-count { color: var(--text-muted, inherit); }
 .tl-scroll { overflow-x: auto; margin: var(--space-4, 1rem) 0; }
-.tl-table { border-collapse: collapse; min-width: 100%; }
+/* The wrapper (.tl-scroll, focusable) scrolls a wide table, so the table stays a table on phones too (shared.css makes tables scroll themselves). */
+.tl-table { display: table; overflow: visible; border-collapse: collapse; min-width: 100%; }
 .tl-table caption { text-align: start; font-weight: 700; padding-block-end: var(--space-2, 0.5rem); }
 .tl-table th, .tl-table td { padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem); border-block-end: 1px solid var(--border, currentColor); text-align: end; white-space: nowrap; }
 .tl-table thead th { white-space: normal; vertical-align: bottom; }

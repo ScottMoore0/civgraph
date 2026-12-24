@@ -39,6 +39,15 @@ test('the address opens a townland, Back returns, and an unknown one says so', a
   await page.goto('/pages/townlands.html?t=tl-kildare-31345');
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Abbeyland, County Kildare');
   await expect(page.locator('.tl-change')).toContainText('Between 1841 and 1851 the population rose by 6%.');
+  // People per inhabited house always has one decimal (6.0, not 6); the wide tables can be scrolled from the keyboard; the
+  // census-book source line sits directly under the book tables, before the returns box.
+  await expect(page.getByRole('table', { name: 'People and houses' }).getByRole('row', { name: /^1841/ }).locator('td').last()).toHaveText('6.0');
+  await expect(page.getByRole('region', { name: 'People and houses' })).toHaveAttribute('tabindex', '0');
+  await expect(page.getByRole('region', { name: 'Area and valuation' })).toHaveAttribute('tabindex', '0');
+  expect(await page.evaluate(() => {
+    const notes = document.querySelector('#tl-detail .tl-notes');
+    return [notes?.firstElementChild?.textContent?.startsWith('Source: Census of Ireland'), notes?.previousElementSibling?.classList.contains('tl-scroll'), notes?.nextElementSibling?.id];
+  })).toEqual([true, true, 'tl-returns']);
   await page.getByRole('link', { name: 'Ardree' }).click();
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Ardree, County Kildare');
   await page.goBack();

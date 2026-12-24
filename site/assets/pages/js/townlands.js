@@ -56,14 +56,14 @@ function tables(county) {
 }
 
 /** @param {{ value: number | null, unclear: boolean }} figure @param {number} [decimals] */
-function figure({ value, unclear }, decimals = 0) {
+function figure({ value, unclear }, decimals = 0, fixed = false) {
   if (value === null) return html`<td class="tl-num"><span aria-label="not given">–</span></td>`;
-  const shown = siteNumber(value, { maximumFractionDigits: decimals });
+  const shown = siteNumber(value, { maximumFractionDigits: decimals, ...(fixed ? { minimumFractionDigits: decimals } : {}) });
   return unclear ? html`<td class="tl-num tl-unclear">${shown} <span class="tl-tag">unclear</span></td>` : html`<td class="tl-num">${shown}</td>`;
 }
 
-/** @param {number | null} value @param {number} decimals */
-const plain = (value, decimals) => figure({ value, unclear: false }, decimals);
+/** @param {number | null} value @param {number} decimals @param {boolean} [fixed] every figure with the same decimals ("5.0") */
+const plain = (value, decimals, fixed = false) => figure({ value, unclear: false }, decimals, fixed);
 
 /** @param {Row} people @param {number} from @param {number} to */
 function changeLine(people, from, to) {
@@ -87,24 +87,24 @@ function detailHtml(people, data, county) {
     ${place ? html`<p class="tl-place">Civil ${place}. <a href="/maps/#layers=${county.map}">See the townlands of County ${county.name} on the map</a></p>` : ''}
     ${lines.length ? html`
       <ul class="tl-change">${[changeLine(people, 1841, 1851), changeLine(people, 1841, 1911)]}</ul>
-      <div class="tl-scroll"><table class="tl-table">
-        <caption>People and houses</caption>
+      <div class="tl-scroll" tabindex="0" role="region" aria-labelledby="tl-people-caption"><table class="tl-table">
+        <caption id="tl-people-caption">People and houses</caption>
         <thead><tr><th scope="col">Census</th><th scope="col">People</th><th scope="col">Males</th><th scope="col">Females</th><th scope="col">Houses</th><th scope="col">Inhabited</th><th scope="col">People per inhabited house</th></tr></thead>
-        <tbody>${lines.map((l) => html`<tr><th scope="row">${l.year}</th>${figure(l.persons)}${figure(l.males)}${figure(l.females)}${figure(l.houses)}${figure(l.inhabited)}${plain(l.perHouse, 1)}</tr>`)}</tbody>
+        <tbody>${lines.map((l) => html`<tr><th scope="row">${l.year}</th>${figure(l.persons)}${figure(l.males)}${figure(l.females)}${figure(l.houses)}${figure(l.inhabited)}${plain(l.perHouse, 1, true)}</tr>`)}</tbody>
       </table></div>` : html`<p>No census figures were found for this townland.</p>`}
     ${land.length ? html`
-      <div class="tl-scroll"><table class="tl-table">
-        <caption>Area and valuation</caption>
+      <div class="tl-scroll" tabindex="0" role="region" aria-labelledby="tl-land-caption"><table class="tl-table">
+        <caption id="tl-land-caption">Area and valuation</caption>
         <thead><tr><th scope="col">Census book</th><th scope="col">Acres</th><th scope="col">Valuation (£)</th><th scope="col">£ per acre</th></tr></thead>
         <tbody>${land.map((l) => html`<tr><th scope="row">${l.year}</th>${figure(l.acres, 1)}${figure(l.pounds, 2)}${plain(l.perAcre, 2)}</tr>`)}</tbody>
       </table></div>` : ''}
-    <div id="tl-returns"></div>
     <div class="tl-notes">
+      <p>Source: ${raw(sourcePages(about, county, counties).map(({ book, pages }) => toHtmlString(html`Census of Ireland ${book}, ${pages.map(({ page, url }, i) => html`${i ? ', ' : ''}${url ? html`<a href="${url}" rel="noopener">page ${page}</a>` : `page ${page}`}`)}`)).join('; '))}.</p>
       ${unclear ? html`<p>Figures marked “unclear” may be misread, or may cover only part of the townland. We could not confirm them from the printed totals or from another census book.</p>` : ''}
       ${bookDifferences(about).map(({ year, figures }) => html`<p>${TOWNLAND_TEXT.booksDiffer.replace('{year}', year).replace('{figures}', figures)}</p>`)}
       <p>Towns and villages are often counted on a line of their own, and are then not included here.</p>
-      <p>Source: ${raw(sourcePages(about, county, counties).map(({ book, pages }) => toHtmlString(html`Census of Ireland ${book}, ${pages.map(({ page, url }, i) => html`${i ? ', ' : ''}${url ? html`<a href="${url}" rel="noopener">page ${page}</a>` : `page ${page}`}`)}`)).join('; '))}.</p>
-    </div>`;
+    </div>
+    <div id="tl-returns"></div>`;
 }
 
 /** @param {Row[]} rows */
