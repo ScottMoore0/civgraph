@@ -23,11 +23,12 @@ test('an undated book gives no start or end; a start is a minister\'s, a year or
   }
 });
 
-test('a minister with a year only says so; every reader note is one of the registered texts', () => {
+test('a minister\'s start given only to the year carries no note (its date says so); every reader note is one of the registered texts', () => {
   const known = new Set(Object.values(texts));
   for (const t of tenures) {
-    if (t.startPrecision === 'year') assert.ok(t.note?.startsWith(texts.start_year), `${t.id}: no note on the year`);
-    for (const s of (t.note || '').split(/(?<=\.) /).filter(Boolean)) assert.ok(known.has(s), `${t.id}: ${s}`);
+    // Owner, 24 Dec 2026 (the structured-labels table, 70-74): the year alone; an end says what it is from.
+    assert.equal(texts.start_year, undefined);
+    for (const s of (t.note || '').split(' · ').filter(Boolean)) assert.ok(known.has(s) && s.startsWith('End date from: '), `${t.id}: ${s}`);
     for (const c of t.citations) if (c.readerNote) assert.ok(known.has(c.readerNote) && t.startBy, `${t.id}: ${c.readerNote}`);
   }
 });

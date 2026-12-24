@@ -82,7 +82,7 @@ test.describe('council offices', () => {
       await expect(page.locator('.cg-citations')).toContainText('The book’s lists are undated.');
       await finish(page, 'permanent-secretary', width);
       await page.goto('/browse/offices/ie-minister-for-lands');
-      await expect(page.locator('#holders')).toContainText('The book gives only the year of appointment.');
+      await expect(page.locator('#holders')).toContainText('End date from: next appointment');
       await finish(page, 'minister-for-lands', width);
     });
   }

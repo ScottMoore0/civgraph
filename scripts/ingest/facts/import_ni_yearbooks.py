@@ -124,7 +124,8 @@ def main():
             t['role'] = role
         t.update(began='acting' if first['acting'] else None, ended=None)
         if first['kind'] == 'member':
-            t['note'] = words['member_note'].format(area=first['area'], year=first['election'])
+            # As labels (owner, 24 Dec 2026, the structured-labels table, 62).
+            t['note'] = ' · '.join([words['member_area'].format(area=first['area']), words['member_election'].format(year=first['election']), words['member_seated']])
         if first['kind'] == 'chief-executive':
             t['matchedBy'] = 'registered by this step: ' + NOT_JOINED.get(first['person'], 'no person Civgraph holds has this name')
         elif first['kind'] == 'member':

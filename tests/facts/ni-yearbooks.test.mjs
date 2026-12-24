@@ -79,7 +79,11 @@ test('34 chief executives registered from 909001, name and post only; the doubtf
 
 test('a co-opted member\'s note is the wording set out for the owner', () => {
   for (const t of tenures.filter((x) => kindOf(x) === 'councillor')) {
-    assert.match(t.note || '', new RegExp(`^${words.member_note.replace(/[.]/g, '\\.').replace('{area}', '[^.]+').replace('{year}', '(2001|2005)')}$`), t.id);
+    // As labels (owner, 24 Dec 2026, the structured-labels table, 62).
+    const [area, election, seated] = (t.note || '').split(' · ');
+    assert.match(area || '', new RegExp(`^${words.member_area.replace('{area}', '[^·]+')}$`), t.id);
+    assert.match(election || '', new RegExp(`^${words.member_election.replace('{year}', '(2001|2005)')}$`), t.id);
+    assert.equal(seated, words.member_seated, t.id);
     assert.equal(t.began, null, 'the book does not say how the seat was filled');
   }
 });

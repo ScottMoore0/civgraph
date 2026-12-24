@@ -137,8 +137,11 @@ def main():
             if r.get(k):
                 t[k] = r[k]
         t.update(end=r.get('end'), endPrecision=r.get('endPrecision'), began=r.get('began'), ended=r.get('ended'))
-        if r['notes']:
-            t['note'] = ' '.join(words[n] for n in r['notes'])
+        # A minister's dates as labels (owner, 24 Dec 2026, the structured-labels table, 70-74): a start the book gives only to the
+        # year is the year alone, with no note; an end says what it is from ("End date from: next appointment").
+        labels = [words[n] for n in r['notes'] if n != 'start_year']
+        if labels:
+            t['note'] = ' · '.join(labels)
         t['matchedBy'] = r['matchedBy']
         t['citations'] = [citation(c, words, bool(r.get('start'))) for c in r['citations']]
         t['id'] = tenure_id(t, taken)
