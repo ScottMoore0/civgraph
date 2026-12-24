@@ -8704,7 +8704,7 @@
       "category": "Built Environment",
       "group": "Built Environment",
       "provider": [
-        "CSO"
+        "National Library of Ireland"
       ],
       "date": null,
       "dateAdded": null,
@@ -8908,6 +8908,104 @@
         "vector tiles"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/catholic-dublin-parishes-vector.json"
+    },
+    {
+      "id": "catholic-parishes-vector",
+      "sourceMapId": "catholic-parishes",
+      "name": "Catholic Parishes",
+      "category": "Built Environment",
+      "group": "Built Environment",
+      "provider": [
+        "National Library of Ireland"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198971,
+          -10.6186598
+        ],
+        [
+          55.3828938,
+          -5.4327688
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "catholic_parishes",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+      "tiles": "/render/tiles/generated/catholic-parishes/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/catholic-parishes/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/catholic-parishes/metadata.json",
+      "style": {
+        "color": "#9C27B0",
+        "fillColor": "#9C27B0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "name",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C27B0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb",
+      "sourceDatasetLayer": "Catholic_Parishes_NLI_2026-12-23",
+      "numericProperties": [],
+      "categoricalProperties": [
+        "diocese",
+        "county"
+      ],
+      "popupProperties": [
+        "name",
+        "diocese",
+        "county",
+        "parishes_within"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-pmtiles",
+        "sourceFile": "render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb",
+        "bytes": 6415344
+      },
+      "keywords": [
+        "catholic",
+        "parishes",
+        "diocese",
+        "parish registers",
+        "religion",
+        "ecclesiastical",
+        "church",
+        "all ireland",
+        "national library of ireland",
+        "Catholic Parishes",
+        "Built Environment",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/catholic-parishes-vector.json"
     },
     {
       "id": "cavan-townlands-vector",
@@ -146747,8 +146845,8 @@
       "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 942,
+  "publicMapCount": 943,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1361
+  "detailLayerCount": 1362
 }

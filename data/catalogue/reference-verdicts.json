@@ -5250,18 +5250,24 @@
   },
   {
    "map": "catholic-dioceses",
-   "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/",
-   "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
-   "verdict": "repeat",
-   "of": "1",
-   "reason": "the same address"
+   "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+   "label": "National Library of Ireland, Catholic Parish Registers Geodata (data.gov.ie)",
+   "verdict": "keep",
+   "reason": "the file the map was made from (identical outlines, checked 23 Dec 2026); their list does not name it"
   },
   {
    "map": "catholic-dioceses",
-   "url": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip",
-   "label": "Catholic Dioceses — Diocese.zip",
-   "verdict": "download",
-   "reason": "a file of the data, not a source"
+   "url": "https://bitbucket.org/nlireland/parish_registers_geo_data",
+   "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+   "verdict": "keep",
+   "reason": "the file the map was made from (identical outlines, checked 23 Dec 2026); their list does not name it"
+  },
+  {
+   "map": "catholic-dioceses",
+   "url": "https://registers.nli.ie/",
+   "label": "Catholic Parish Registers at the NLI",
+   "verdict": "keep",
+   "reason": "the file the map was made from (identical outlines, checked 23 Dec 2026); their list does not name it"
   },
   {
    "map": "dublin-electoral-counties-1985",

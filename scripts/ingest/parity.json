@@ -93,6 +93,7 @@
     "seanad/build": { "proved": "seanad (wave 13), from the tree before the Seanad data (its election folders absent, the elections index and official person ids of the commit before): 48 files identical (40 contest files, 6 folder indexes, the elections index, the official person ids)" },
     "seanad/certificates": { "proved": "w48-seanad-votes (wave 48), from source-checked-fixes.json as it was before the batch: 1 file identical" },
     "seanad/free-state": { "proved": "seanad-3b (wave 14), from the tree without data/elections/seanad-free-state.json, the harvest cache as input: 1 file identical" },
+    "nli/catholic-parishes": { "proved": "w64-nli-parishes, 23 Dec 2026: from the National Library's parishes_ecc.geojson (sha256 df7b17d284f34e5e…) and city_parishes.geojson (sha256 d7e1c4616856a17b…), as downloaded; 1 file identical" },
     "oireachtas/governments": { "proved": "w36-governments-2, from the tree without data/offices/tenures/ireland-governments.json and with offices.json as on main cc07912614 (non-candidate-persons.json as committed: the registered holders keep their ids), the harvest cache as input: 3 files identical (with the department-renames step run after it)" },
     "oireachtas/department-renames": { "proved": "w36-governments-2, from offices.json as on main cc07912614 (no renames) after the governments step, the cached orders as input: 1 file identical" },
     "oireachtas/dail-terms": { "proved": "w36-governments-2, from the tree without data/registries/legislature-terms.json, the harvest cache as input: 1 file identical" },

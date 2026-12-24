@@ -25333,13 +25333,72 @@
       ]
     },
     {
+      "id": "catholic-parishes",
+      "name": "Catholic Parishes",
+      "slug": "catholic-parishes",
+      "category": "built-environment",
+      "provider": [
+        "National Library of Ireland"
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/built-environment/Catholic_Parishes_NLI_2026-12-23.fgb"
+      },
+      "style": {
+        "color": "#9C27B0",
+        "weight": 2
+      },
+      "keywords": [
+        "catholic",
+        "parishes",
+        "diocese",
+        "parish registers",
+        "religion",
+        "ecclesiastical",
+        "church",
+        "all ireland",
+        "national library of ireland"
+      ],
+      "labelProperty": "name",
+      "idProperty": "area_id",
+      "featureUnit": "Areas",
+      "references": [
+        {
+          "label": "National Library of Ireland, Catholic Parish Registers Geodata (data.gov.ie)",
+          "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+          "note": "The Library gives no date for the boundaries; the registers they were drawn for run \"up to 1880\". It says: \"Special thanks should go to John Grenham (https://www.johngrenham.com/) whose assistance throughout the project was invaluable. Some of the data in this set is derived from the Ordinance Survey Ireland Statutory Boundaries dataset https://data-osi.opendata.arcgis.com/datasets/nuts3-osi-national-statutory-boundaries-generalised-20m which is released under the CC-BY license.\""
+        },
+        {
+          "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data"
+        },
+        {
+          "label": "Catholic Parish Registers at the NLI",
+          "url": "https://registers.nli.ie/"
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "parishes_ecc.geojson",
+          "file": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/parishes_ecc.geojson"
+        },
+        {
+          "label": "city_parishes.geojson",
+          "file": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/city_parishes.geojson"
+        }
+      ]
+    },
+    {
       "id": "catholic-dioceses",
       "name": "Catholic Dioceses",
       "slug": "catholic-dioceses",
       "category": "built-environment",
       "provider": [
-        "CSO"
+        "National Library of Ireland"
       ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/built-environment/CatholicDioceses.fgb"
       },
@@ -25356,18 +25415,23 @@
       ],
       "references": [
         {
-          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
-          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+          "label": "National Library of Ireland, Catholic Parish Registers Geodata (data.gov.ie)",
+          "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+          "note": "The Library gives no date for the boundaries; the registers they were drawn for run \"up to 1880\". It says: \"Special thanks should go to John Grenham (https://www.johngrenham.com/) whose assistance throughout the project was invaluable. Some of the data in this set is derived from the Ordinance Survey Ireland Statutory Boundaries dataset https://data-osi.opendata.arcgis.com/datasets/nuts3-osi-national-statutory-boundaries-generalised-20m which is released under the CC-BY license.\""
         },
         {
-          "label": "Catholic Dioceses — Diocese.zip",
-          "url": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip"
+          "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data"
+        },
+        {
+          "label": "Catholic Parish Registers at the NLI",
+          "url": "https://registers.nli.ie/"
         }
       ],
       "sourceDownloads": [
         {
-          "label": "Diocese.zip",
-          "file": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip"
+          "label": "dioceses.geojson",
+          "file": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/dioceses.geojson"
         }
       ]
     },

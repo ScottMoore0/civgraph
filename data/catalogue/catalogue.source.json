@@ -199,6 +199,7 @@
    "name": "Ecclesiastical Areas",
    "kind": "Boundary",
    "series": [
+    "ecclesiastical-areas-catholic-parishes",
     "ecclesiastical-areas-catholic-dioceses-and-parishes",
     "ecclesiastical-areas-catholic-dioceses-and-parishes--ireland"
    ],
@@ -4802,6 +4803,17 @@
    }
   },
   {
+   "id": "ecclesiastical-areas-catholic-parishes",
+   "name": "Catholic Parishes",
+   "subject": "ecclesiastical-areas",
+   "scope": "Ireland",
+   "arrangement": "set",
+   "members": [
+    "catholic-parishes"
+   ],
+   "undated": true
+  },
+  {
    "id": "ecclesiastical-areas-catholic-dioceses-and-parishes",
    "name": "Catholic Parishes (Dublin)",
    "subject": "ecclesiastical-areas",
@@ -8484,6 +8496,11 @@
   {
    "id": "ulster-1891-population-town",
    "by": "Scott Moore (approved in chat 23 Dec 2026, item 6, the street directories, with the town populations \"once names are checked\": \"I approve.\"; not viewed)",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "catholic-parishes",
+   "by": "Scott Moore (in chat 23 Dec 2026, on the Catholic parishes: \"Use the library's\"; not viewed)",
    "date": "2026-12-23"
   }
  ],
