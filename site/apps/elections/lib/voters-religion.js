@@ -29,7 +29,7 @@ export const VOTERS_RELIGION_TEXT = Object.freeze({
   aboutFigures: 'About these figures',
   noteSome: 'These are the only boroughs and years with a figure. They are not a sample of the whole country.',
   noteSources: 'Hoppen took them from voters’ lists, newspapers, letters and party reports, so they are not all equally reliable. “About” marks the ones he gives as approximate.',
-  noteElectors: 'Electors were a small part of the people. In every borough where both shares are known, Protestants had a larger share of the vote than of the people. Hoppen puts this down to their numbers in the towns, their wealth and the freemen’s votes.',
+  noteElectors: 'In every borough where both shares are known, Protestants had a larger share of the vote than of the population. Hoppen puts this down to their numbers in the towns, their wealth and the freemen’s votes.',
   notePeople: 'The share of the people is from the nearest census. He gives it from 1861 only: he says the religious figures published in 1835 cannot be applied to these boroughs.',
   noteSligo: 'For Sligo in 1859 his table has 52.6%, shown here. His text (p. 290) has 52.8%.',
   noteRegister: 'Before 1850 the lists of electors also held people who had died or moved.',
