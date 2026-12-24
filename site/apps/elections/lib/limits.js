@@ -283,6 +283,20 @@ export function electionCoverageLimits(detail, results, fmt) {
 }
 
 /**
+ * A contest's notes on its electorate from data/elections/electorate-notes.json (owner approval of
+ * 23 Dec 2026, item 4: the lists of 1833-49 count people who had died or gone): the contestNotes
+ * lines the election manifest marks with their note's id (packages/core/src/electorate-notes.mjs),
+ * each a limit beside the figures. The contest's other notes are not shown here. Pure.
+ * @param {unknown} notes  the contest's contestNotes
+ * @returns {Limit[]}
+ */
+export function electorateNoteLimits(notes) {
+  return (Array.isArray(notes) ? notes : [])
+    .filter((n) => n && typeof n === 'object' && typeof n.note === 'string' && n.note && typeof n.text === 'string' && n.text.trim())
+    .map((n) => ({ id: 'electorate', sentences: [String(n.text).trim()] }));
+}
+
+/**
  * A contest's note where its count sheet gives one round of votes under a system that transfers
  * them, though the seats were not all filled on first preferences (core stagesRecorded 'missing'):
  * the later counts are not on file. Null otherwise.

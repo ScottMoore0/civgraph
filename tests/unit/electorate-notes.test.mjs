@@ -12,6 +12,7 @@ const note = (/** @type {Partial<{ bodySlug: string, date: string, constituency:
 test('a contest of 1833-49 with an electorate carries the note, with its source', () => {
   const line = note({});
   assert.equal(line?.label, 'Electorate');
+  assert.equal(line?.note, 'ireland-1833-49');
   assert.match(String(line?.text), /eight years/);
   assert.match(String(line?.text), /Hoppen.*pp\. 5–7\)$/);
   assert.doesNotMatch(String(line?.text), /\{\w+\}|Hoppen gives/);

@@ -9,7 +9,7 @@ import { cellAt, countSheet, fptpMajority, isListSystem, listContestRows, quotaP
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, keyOfSlug, num, systemName, turnoutOf,
 } from '../lib/format.js';
-import { NOTE, contestLimits, firstPrefsOnlyLimit, limitHtml, underReviewLimit, unionRoll, votesMissingNote, winnersOnly } from '../lib/limits.js';
+import { NOTE, contestLimits, electorateNoteLimits, firstPrefsOnlyLimit, limitHtml, underReviewLimit, unionRoll, votesMissingNote, winnersOnly } from '../lib/limits.js';
 import { asPrintedHtml, nameAsPrintedHtml, partyChip } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -166,6 +166,8 @@ export async function render(root, route, ctx) {
   const partial = [
     typeof detail.completenessNote === 'string' && detail.completenessNote ? /** @type {import('../lib/limits.js').Limit} */ ({ id: 'completeness', sentences: [detail.completenessNote] }) : null,
     kindNote ? null : firstPrefsOnlyLimit(sheet, system),
+    // The electorates of 1833-49 (lib/limits.js electorateNoteLimits), beside the figure they qualify.
+    ...electorateNoteLimits(c['contestNotes']),
   ].filter((l) => l !== null).map((l) => limitHtml(/** @type {import('../lib/limits.js').Limit} */ (l), esc, 'cg-notice', l?.id === 'first-prefs-only' ? methodLink('coverage') : '')).join('');
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>

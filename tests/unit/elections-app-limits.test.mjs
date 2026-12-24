@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, underReviewLimit, pivotLimitsSql, summaryLosersMissing,
-  swingLimit, votesMissingNote, electionCoverageLimits, firstPrefsOnlyLimit,
+  swingLimit, votesMissingNote, electionCoverageLimits, firstPrefsOnlyLimit, electorateNoteLimits,
 } from '../../site/apps/elections/lib/limits.js';
 import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
@@ -291,4 +291,11 @@ test('a contest counted by STV with first preferences only says the later counts
   assert.equal(firstPrefsOnlyLimit(sheet, 'fptp'), null);
   const settled = countSheet([cand('A', 600, true), cand('B', 400, false)], { seatsTotal: 1, quota: 501, votingSystem: 'stv' });
   assert.equal(firstPrefsOnlyLimit(settled, 'stv-hare'), null);
+});
+
+test('a contest shows its notes from electorate-notes.json, and none of its other notes', () => {
+  const ours = { label: 'Electorate', text: 'The lists of electors were long. (Hoppen)', note: 'ireland-1833-49' };
+  assert.deepEqual(electorateNoteLimits([{ label: 'Electorate', text: '956 electors.' }, { label: 'Note', text: 'Other.' }, ours]), [{ id: 'electorate', sentences: [ours.text] }]);
+  assert.deepEqual(electorateNoteLimits(undefined), []);
+  assert.deepEqual(electorateNoteLimits([{ label: 'Electorate', text: ' ', note: 'ireland-1833-49' }]), []);
 });

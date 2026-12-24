@@ -16,11 +16,12 @@
 
 /**
  * The note for a contest, as its contestNotes line, or null: the contest's body and date are in a
- * note's period and it has an electorate.
+ * note's period and it has an electorate. The line names its note (`note`: its id here), so a page that
+ * shows these notes and no other contest notes can find it (the Elections app's contest page).
  * @param {ElectorateNotes} doc
  * @param {{ bodySlug?: string | null, date?: unknown, constituency: string, electorate: unknown }} contest
  * @param {(n: number) => string} [number] a number as the notes print it
- * @returns {{ label: string, text: string } | null}
+ * @returns {{ label: string, text: string, note: string } | null}
  */
 export function electorateNote(doc, contest, number = (n) => String(n)) {
   if (!(Number(contest.electorate) > 0)) return null;
@@ -35,5 +36,5 @@ export function electorateNote(doc, contest, number = (n) => String(n)) {
       .replace('{nominal}', number(place.nominal))
       .replace('{real}', number(place.real)));
   }
-  return { label: 'Electorate', text: `${words.join(' ')} (${note.source})` };
+  return { label: 'Electorate', text: `${words.join(' ')} (${note.source})`, note: note.id };
 }
