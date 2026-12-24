@@ -60,3 +60,12 @@ test('Browne 1977, Herron 1982 and McGimpsey 2005 stand under the labels their o
   assert.equal(herron.printed, 'U.U.');
   assert.equal(partyOf(find('house-of-commons-of-the-united-kingdom/2005-05-05/belfast-west', 'Chris McGimpsey')), 'uup');
 });
+
+test('the Socialist Labour Party in June 1981: the seven candidates and 7,107 votes the official return prints', () => {
+  const dir = path.join(ROOT, ELECTIONS, 'dail-eireann', '1981-06-11');
+  const party = readdirSync(dir).filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+    .flatMap((f) => rowsOf(`dail-eireann/1981-06-11/${f.slice(0, -5)}`)).filter((r) => partyOf(r) === 'socialist-labour-party');
+  assert.equal(party.length, 7);
+  assert.equal(party.reduce((n, r) => n + r.votes, 0), 7107);
+  assert.ok(party.every((r) => r.printed === 'S.L.P.'));
+});
