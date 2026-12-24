@@ -78,7 +78,7 @@
        "required": ["store", "path", "files", "bytes", "measured", "role"],
        "additionalProperties": false,
        "properties": {
-        "store": { "enum": ["C", "D", "E", "F", "google-drive", "r2", "github", "internet-archive", "d1"] },
+        "store": { "enum": ["C", "D", "E", "F", "H", "google-drive", "r2", "github", "internet-archive", "d1"] },
         "path": { "type": "string", "pattern": "\\S" },
         "files": { "type": ["integer", "null"] },
         "bytes": { "type": ["integer", "null"] },

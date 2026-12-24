@@ -13,6 +13,8 @@
  *                                    a dotted path for a nested one (cellText.Join.same)
  *   facts-text:<file>:<key>          a text of data/facts/<file>.json, which an import writes into the
  *                                    facts it loads (the Northern Ireland Yearbooks' source notes)
+ *   map-reference:<map>:<label>      the note of a map's reference (data/database/maps.json),
+ *                                    named by the start of its label
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  */

@@ -14,6 +14,7 @@ test('each table by its publisher\'s code, or its codes', () => {
   assert.deepEqual(tables('HC 1901 p. 413').unknown, ['HC 1901 p. 413']);
   assert.deepEqual(tables('1936 Volume 1 Table 11').tables, ['1936 Volume 1 Table 11']); // a printed census volume
   assert.deepEqual(tables('1936 Volume 1').unknown, ['1936 Volume 1']);
+  assert.deepEqual(tables('Harrison 1972 p. xvi').tables, ['Harrison 1972 p. xvi']); // the Boundaries Commissioner's report (w64-harrison)
 });
 
 test('a Small Area table once for each census, a Flexible Table Builder table by its variable', () => {

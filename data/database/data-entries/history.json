@@ -2815,6 +2815,148 @@
      "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
     }
    }
+  },
+  {
+   "id": "ni-1971-electors-ward1972",
+   "type": "data-entry",
+   "name": "Electors 1971 (by 1972 Ward)",
+   "slug": "ni-1971-electors-ward1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-1972",
+   "csv": "data/census/derived/ni-1971-electors-ward1972.csv",
+   "joinKey": "W72_ID",
+   "csvKeyColumn": "W72_ID",
+   "valueColumn": "Electors",
+   "valueLabel": "Electors",
+   "ramp": "viridis",
+   "domain": [
+    100,
+    7104
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "District",
+    "Electors",
+    "Page"
+   ],
+   "columnLabels": {
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "electors",
+    "electorate",
+    "1971",
+    "register",
+    "local government",
+    "historic",
+    "data",
+    "ward",
+    "1972"
+   ],
+   "source": {
+    "title": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972), pp. xvi-xxvi",
+    "licence": {
+     "name": "Crown copyright, expired (HMSO, 1972)",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
+   "topic": "electors-1971",
+   "topicLabel": "Electors",
+   "theme": "local-government",
+   "year": 1971,
+   "areaType": "Ward 1972",
+   "jurisdiction": "ni",
+   "provider": "Local Government Boundaries Commissioner for Northern Ireland",
+   "table": "Harrison 1972 p. xvi",
+   "unit": "count",
+   "breaks": [
+    1000,
+    1300,
+    1500,
+    1700,
+    2000,
+    2500,
+    5000
+   ],
+   "legendNote": "Electors on the 1971 register, as the Local Government Boundaries Commissioner counted them for the wards he recommended in April 1972. The wards of Cookstown add to two more than the district total he printed, and those of Castlereagh to two fewer."
+  },
+  {
+   "id": "ni-1971-electors-lgd1972",
+   "type": "data-entry",
+   "name": "Electors 1971 (by Local Government District 1973)",
+   "slug": "ni-1971-electors-lgd1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1972",
+   "csv": "data/census/derived/ni-1971-electors-lgd1972.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "NAME",
+   "valueColumn": "Electors",
+   "valueLabel": "Electors",
+   "ramp": "viridis",
+   "domain": [
+    9647,
+    291239
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Electors",
+    "Wards",
+    "Area_acres",
+    "Population_1971",
+    "Rateable_value",
+    "Net_annual_value"
+   ],
+   "columnLabels": {
+    "Area_acres": "Area (acres)",
+    "Population_1971": "Population in 1971 (provisional)",
+    "Rateable_value": "Rateable value (£)",
+    "Net_annual_value": "Net annual value (£)"
+   },
+   "keywords": [
+    "electors",
+    "electorate",
+    "1971",
+    "register",
+    "local government",
+    "historic",
+    "data",
+    "district",
+    "council",
+    "population",
+    "valuation"
+   ],
+   "source": {
+    "title": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972), pp. xiv-xv",
+    "licence": {
+     "name": "Crown copyright, expired (HMSO, 1972)",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "electors-1971",
+   "topicLabel": "Electors",
+   "theme": "local-government",
+   "year": 1971,
+   "areaType": "LGD 1973",
+   "jurisdiction": "ni",
+   "provider": "Local Government Boundaries Commissioner for Northern Ireland",
+   "table": "Harrison 1972 p. xiv",
+   "unit": "count",
+   "breaks": [
+    15000,
+    20000,
+    30000,
+    40000,
+    50000
+   ],
+   "legendNote": "Electors on the 1971 register, from the Local Government Boundaries Commissioner's report of April 1972. The population is the provisional figure of the 1971 census, and the valuation is of 1 April 1971."
   }
+
  ]
 }

@@ -292,6 +292,14 @@ export default {
    ]
   ],
   [
+   "lgb-commissioner-ni",
+   "Local Government Boundaries Commissioner for Northern Ireland",
+   "Boundaries Commissioner",
+   [
+    "Local Government Boundaries Commissioner for Northern Ireland"
+   ]
+  ],
+  [
    "lgbc-ni",
    "Local Government Boundary Commission for Northern Ireland",
    "LGBC NI",

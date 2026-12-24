@@ -33,6 +33,9 @@ for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
   for (const entry of doc.dataEntries) entries.set(String(entry['id']), entry);
 }
 
+/** @type {Map<string, { id: string, references?: { label: string, note?: string }[] }>} every map by id */
+const maps = new Map((/** @type {{ maps: { id: string, references?: { label: string, note?: string }[] }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
+
 /** @param {string} place */
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
@@ -51,6 +54,11 @@ function textAt(place) {
     if (!/^[a-z0-9-]+$/.test(String(file)) || !existsSync(at)) return null;
     const text = /** @type {{ texts?: Record<string, string> }} */ (JSON.parse(readFileSync(at, 'utf8'))).texts?.[String(key)];
     return typeof text === 'string' ? text : null;
+  if (kind === 'map-reference') {
+    // map-reference:<map id>:<the start of the reference's label>.
+    const [id, ...label] = rest;
+    const reference = maps.get(String(id))?.references?.find((r) => r.label.startsWith(label.join(':')));
+    return reference?.note || null;
   }
   return null;
 }
