@@ -15,13 +15,21 @@
 /** @typedef {{ counties: string[], ni: Record<string, number | number[]>, roi: Record<string, number | number[]>, divisions: Record<string, string[]> }} ReturnsIndex */
 /** @typedef {{ kind: 'townland', id: string, county?: string, side?: 'ni' | 'roi', name: string } | { kind: 'division', map: string, row: number }} ReturnsTarget */
 /** @typedef {{ place: ReturnsPlace, fields: string[], within: ReturnsPlace[], key: string }} FoundPlace key: a townland's page, else '' */
-/** @typedef {{ title: string, rows: { label: string, texts: string[] }[] }} ReturnsGroup a subject's figures, a text a census */
+/** @typedef {{ title: string, rows: { label: string, texts: string[], source?: string }[] }} ReturnsGroup a subject's figures, a text a census, and for a division where each figure is from */
 /** @typedef {{ header: string[], rows: Record<string, string>[] }} Table */
 
 export const RETURNS_FOLDER = 'data/census/derived/townlands';
 export const RETURNS_YEARS = /** @type {const} */ (['1901', '1911']);
-/** Fewer homes than this, and the figures describe a few families. */
-const FEW_HOMES = 5;
+/**
+ * The box's words (keys map.census_returns.* of data/i18n/strings/app.txt). The owner approved "No figure" in the cell and a
+ * "Source" column (24 Dec 2026, the structured-labels table, 38-41); the two sources are drafts (data/owner-wording.json).
+ */
+export const RETURNS_TEXT = Object.freeze({
+  noFigure: 'No figure',
+  source: 'Source',
+  fromReturns: 'Census returns',
+  fromPrinted: '1901 returns, 1911 printed census',
+});
 /** The columns before the figures. */
 const NAMING = ['Id', 'Kind', 'Name', 'Divisions', 'Shown_with'];
 
@@ -131,37 +139,41 @@ function figure(figures, fields, field) {
   return homes ? (at('people_in_homes') || 0) / homes : null;
 }
 
+/** The subjects a division's 1911 figures are from the printed census for, not the returns. */
+const PRINTED_1911 = new Set(['Religion', 'Reading, aged 9 and over']);
+
 /**
- * A place's figures by subject, a text a census; "–" where a census has none. A row no census has a
- * person in, and a subject no census has figures for, are left out.
+ * A place's figures by subject, a text a census; "No figure" where a census has none. A row no census has a
+ * person in, and a subject no census has figures for, are left out; a place with no figures at all has its
+ * people's row, with no figure in either census. A division's rows say where their figures are from.
  * @param {ReturnsPlace} place @param {string[]} fields @param {(value: number, decimals?: number) => string} number the site's number format
+ * @param {ReturnsTarget['kind']} [kind]
  * @returns {ReturnsGroup[]}
  */
-export function returnsGroups(place, fields, number) {
-  return GROUPS.map(([title, rows]) => ({
+export function returnsGroups(place, fields, number, kind = 'townland') {
+  const groups = GROUPS.map(([title, rows]) => ({
     title,
     rows: rows.map(([field, label]) => ({ label, values: RETURNS_YEARS.map((year) => figure(place[year], fields, field)), decimals: field === 'per_home' ? 1 : 0 }))
       .filter(({ values }) => values.some((value) => value))
-      .map(({ label, values, decimals }) => ({ label, texts: values.map((value) => (value === null ? '–' : number(value, decimals))) })),
+      .map(({ label, values, decimals }) => ({
+        label,
+        texts: values.map((value) => (value === null ? RETURNS_TEXT.noFigure : number(value, decimals))),
+        ...(kind === 'division' ? { source: PRINTED_1911.has(title) ? RETURNS_TEXT.fromPrinted : RETURNS_TEXT.fromReturns } : {}),
+      })),
   })).filter((group) => group.rows.length);
+  return groups.length ? groups : noFigures();
 }
+
+/** The table of a place the returns have no figures for: its people, with no figure in either census. @returns {ReturnsGroup[]} */
+export const noFigures = () => [{ title: /** @type {string} */ (GROUPS[0]?.[0]), rows: [{ label: 'People', texts: RETURNS_YEARS.map(() => RETURNS_TEXT.noFigure) }] }];
 
 /** A place's people in each census, for a list. @param {ReturnsPlace} place @param {string[]} fields @returns {(number | null)[]} */
 export const peopleOf = (place, fields) => RETURNS_YEARS.map((year) => figure(place[year], fields, 'people'));
 
-/** Whether a place had so few homes, in either census, that its figures describe a few families. @param {ReturnsPlace} place @param {string[]} fields */
-export const hasFewHomes = (place, fields) => RETURNS_YEARS.some((year) => {
-  const homes = figure(place[year], fields, 'homes');
-  return homes !== null && homes < FEW_HOMES;
-});
-
 /**
- * What a reader needs beside a place's figures. Draft wording: data/owner-wording.json.
- * @param {ReturnsPlace} place @param {string[]} fields @param {ReturnsTarget['kind']} kind @returns {string[]}
+ * What a reader needs beside a place's figures: where a census gives it one figure with other places. Where the
+ * figures are from is the table's Source column, a small place's homes are its Homes row, and a missing figure
+ * says so in its cell (owner, 24 Dec 2026, the structured-labels table, 38-41).
+ * @param {ReturnsPlace} place @returns {string[]}
  */
-export const returnsNotes = (place, fields, kind) => [
-  ...RETURNS_YEARS.flatMap((year) => (place.shownWith[year] ? [`${year}: one figure for ${place.shownWith[year]}.`] : [])),
-  ...(kind === 'division' ? ['Religion and reading in 1911 are from the printed census.'] : []),
-  ...(hasFewHomes(place, fields) ? ['There were only a few homes here, so these figures describe a few families.'] : []),
-  'A dash means there is no reliable figure.',
-];
+export const returnsNotes = (place) => RETURNS_YEARS.flatMap((year) => (place.shownWith[year] ? [`${year}: one figure for ${place.shownWith[year]}.`] : []));

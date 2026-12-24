@@ -793,11 +793,12 @@ returned unopposed ¦ ¦
 votes not recorded ¦ ¦
 some votes not recorded ¦ ¦
 
-# The 1901 and 1911 census returns of a townland or electoral division (drafts)
-@map.census_returns.printed_1911 Religion and reading in 1911 are from the printed census. ¦ ¦
-@map.census_returns.few_homes There were only a few homes here, so these figures describe a few families. ¦ ¦
-@map.census_returns.dash A dash means there is no reliable figure. ¦ ¦
-@map.census_returns.none There are no figures from the returns for this place. ¦ ¦
+# The 1901 and 1911 census returns of a townland or electoral division (packages/core/src/census-returns.mjs RETURNS_TEXT):
+# "No figure" and "Source" approved by the owner, 24 Dec 2026; the two sources are drafts (data/owner-wording.json).
+@map.census_returns.no_figure No figure ¦ ¦
+@map.census_returns.source Source ¦ ¦
+@map.census_returns.from_returns Census returns ¦ ¦
+@map.census_returns.from_printed 1901 returns, 1911 printed census ¦ ¦
 Census returns, 1901 and 1911 ¦ ¦
 People in 1901 and 1911 ¦ ¦
 Census figures from 1841 to 1911 ¦ ¦

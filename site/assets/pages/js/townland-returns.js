@@ -40,8 +40,8 @@ document.getElementById('townlands')?.addEventListener('townland', async (event)
     const { fields, townlands } = await returnsOf(county);
     const place = townlands.get(id);
     const groups = place ? returnsGroups(place, fields, number) : [];
-    if (!place || !groups.length) return;
-    box.innerHTML = toHtmlString(html`<h3>Census returns, 1901 and 1911</h3>${raw(censusReturnsTableHtml(groups, place.name))}${returnsNotes(place, fields, 'townland').map((note) => html`<p>${note}</p>`)}${raw(censusReturnsSourceHtml)}`);
+    if (!place) return;
+    box.innerHTML = toHtmlString(html`<h3>Census returns, 1901 and 1911</h3>${raw(censusReturnsTableHtml(groups, place.name))}${returnsNotes(place).map((note) => html`<p>${note}</p>`)}${raw(censusReturnsSourceHtml)}`);
   } catch {
     box.innerHTML = toHtmlString(html`<p role="alert">The figures from the census returns could not be loaded. Please try again.</p>`);
   }

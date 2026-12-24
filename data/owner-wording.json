@@ -1990,32 +1990,42 @@
    }
   },
   {
-   "id": "census-returns-printed-1911",
+   "id": "census-returns-source",
+   "status": "approved",
+   "at": [
+    "i18n:map.census_returns.source"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "Source",
+    "words": "No need for a sample page, I approve."
+   }
+  },
+  {
+   "id": "census-returns-from-returns",
    "status": "draft",
    "at": [
-    "i18n:map.census_returns.printed_1911"
+    "i18n:map.census_returns.from_returns"
    ]
   },
   {
-   "id": "census-returns-few-homes",
+   "id": "census-returns-from-printed",
    "status": "draft",
    "at": [
-    "i18n:map.census_returns.few_homes"
+    "i18n:map.census_returns.from_printed"
    ]
   },
   {
-   "id": "census-returns-dash",
-   "status": "draft",
+   "id": "census-returns-no-figure",
+   "status": "approved",
    "at": [
-    "i18n:map.census_returns.dash"
-   ]
-  },
-  {
-   "id": "census-returns-none",
-   "status": "draft",
-   "at": [
-    "i18n:map.census_returns.none"
-   ]
+    "i18n:map.census_returns.no_figure"
+   ],
+   "approved": {
+    "on": "2026-12-24",
+    "text": "No figure",
+    "words": "No need for a sample page, I approve."
+   }
   },
   {
    "id": "official-check-on-civgraph",

@@ -23,7 +23,7 @@ test('every statistic names columns the CSV has, and says where a division is bl
     for (const column of [entry.valueColumn, ...entry.tableColumns, ...entry.parts.map((p) => p.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
     assert.match(entry.legendNote, /blank/, entry.id);
     assert.equal(entry.source.licence.short, 'CC BY 4.0');
-    if (entry.year !== 1911) assert.match(entry.legendNote, /boundaries of 1911/, entry.id);
+    if (entry.year !== 1911) assert.match(entry.legendNote, /The boundaries are those of 1911\./, entry.id);
   }
 });
 
@@ -81,18 +81,23 @@ test('a division lists its townlands and streets, and those it is filed with', (
   const { place, within, fields } = find(returnsTarget('eds-connacht-1911', { civ_fid: 0 }));
   assert.equal(place.name, 'Ballinamore');
   assert.deepEqual(within.map((p) => p.name), ['High Street', 'Shared', 'TULLY']);
-  assert.deepEqual(returnsNotes(place, fields, 'division'), ['1911: one figure for Ballinamore and Oughteragh.', 'Religion and reading in 1911 are from the printed census.', 'A dash means there is no reliable figure.']);
+  assert.deepEqual(returnsNotes(place), ['1911: one figure for Ballinamore and Oughteragh.']);
+  // A division's figures say where each is from (owner, 24 Dec 2026, the structured-labels table, 38): 1911's religion and reading are the printed census's.
+  const groups = returnsGroups(place, fields, (value) => String(value), 'division');
+  for (const group of groups) for (const row of group.rows) assert.equal(row.source, ['Religion', 'Reading, aged 9 and over'].includes(group.title) ? '1901 returns, 1911 printed census' : 'Census returns', `${group.title}: ${row.label}`);
 });
 
-test('figures: a dash for none, no row where nobody is counted, no subject without figures', () => {
+test('figures: "No figure" in the cell for none, no row where nobody is counted, no subject without figures', () => {
   const tully = LEITRIM.townlands.get('37');
   const groups = returnsGroups(tully, FIELDS, (value, decimals = 0) => value.toFixed(decimals));
   const of = (title) => groups.find((g) => g.title === title)?.rows;
   assert.deepEqual(of('People'), [{ label: 'People', texts: ['48', '42'] }, { label: 'Homes', texts: ['8', '2'] }, { label: 'People per home', texts: ['6.0', '21.0'] }]);
   assert.deepEqual(of('Religion'), [{ label: 'Roman Catholic', texts: ['48', '42'] }]);
-  assert.deepEqual(of('Reading, aged 9 and over'), [{ label: 'Cannot read', texts: ['3', '–'] }]);
+  assert.deepEqual(of('Reading, aged 9 and over'), [{ label: 'Cannot read', texts: ['3', 'No figure'] }]);
   assert.equal(of('Birthplace'), undefined);
-  assert.match(returnsNotes(tully, FIELDS, 'townland')[0], /few homes/);
+  // A small place's homes are its Homes row, not a note; a place with no figures has its people's row, with none.
+  assert.deepEqual(returnsNotes(tully), []);
+  assert.deepEqual(returnsGroups({ name: 'Empty', divisions: [], shownWith: {} }, FIELDS, String), [{ title: 'People', rows: [{ label: 'People', texts: ['No figure', 'No figure'] }] }]);
   assert.deepEqual(peopleOf(LEITRIM.places.get('LM1|High Street'), FIELDS), [238, null]);
 });
 

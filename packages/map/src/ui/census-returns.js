@@ -5,7 +5,7 @@
 import { siteNumber } from '../../../core/src/format.js';
 import { cdnUrl } from '../cdn-url.js';
 import { parseCsv } from '../../../core/src/csv.mjs';
-import { countiesOf, countyReturns, findPlace, peopleOf, RETURNS_FOLDER, RETURNS_YEARS, returnsGroups, returnsNotes, returnsTarget } from '../../../core/src/census-returns.mjs';
+import { countiesOf, countyReturns, findPlace, peopleOf, RETURNS_FOLDER, RETURNS_TEXT, RETURNS_YEARS, returnsGroups, returnsNotes, returnsTarget } from '../../../core/src/census-returns.mjs';
 import { censusReturnsBoxHtml, censusReturnsFailedHtml, censusReturnsHtml, censusReturnsNoneHtml, censusReturnsTableHtml } from '../views/census-returns.mjs';
 
 /** @typedef {import('../../../core/src/census-returns.mjs').ReturnsTarget} ReturnsTarget */
@@ -35,12 +35,12 @@ async function fillCensusReturns(box, target) {
         const index = /** @type {ReturnsIndex} */ (await (await fetchReturns('returns-index.json')).json());
         const found = findPlace(target, index, await Promise.all(countiesOf(target, index).map(fetchCounty)));
         if (!found) {
-            body.innerHTML = censusReturnsNoneHtml;
+            body.innerHTML = censusReturnsNoneHtml();
             return;
         }
         const { place, fields, within, key } = found;
-        const list = within.map((p) => ({ name: p.name, people: peopleOf(p, fields).map((n) => (n === null ? '–' : number(n))) }));
-        body.innerHTML = censusReturnsHtml({ groups: returnsGroups(place, fields, number), name: place.name, notes: returnsNotes(place, fields, target.kind), within: list, page: key && `/pages/townlands?t=${encodeURIComponent(key)}` });
+        const list = within.map((p) => ({ name: p.name, people: peopleOf(p, fields).map((n) => (n === null ? RETURNS_TEXT.noFigure : number(n))) }));
+        body.innerHTML = censusReturnsHtml({ groups: returnsGroups(place, fields, number, target.kind), name: place.name, notes: returnsNotes(place), within: list, page: key && `/pages/townlands?t=${encodeURIComponent(key)}` });
         body.querySelectorAll('[data-census-place]').forEach((row) => row.addEventListener('toggle', () => {
             const inner = within[Number(/** @type {HTMLElement} */ (row).dataset['censusPlace'])];
             if (!inner || row.querySelector('table')) return;
