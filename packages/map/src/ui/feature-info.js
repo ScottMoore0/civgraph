@@ -9,6 +9,7 @@ import dataService from '../data-service.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { labelFieldsForDetails } from '../renderer/labels.js';
+import { bindCensusReturns, censusReturnsSlot } from './census-returns.js';
 import { panelPropertyRows, ulsterScotsField } from './feature-property-rows.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
@@ -201,6 +202,8 @@ export class FeatureInfoMethods {
                 html += `<div class="feature-info__export"><button type="button" class="btn btn--sm btn--outline feature-info__export-btn" data-map-id="${this.escapeHtml(mapConfig.id)}" data-feature-index="${featureIndex}" data-feature-name="${this.escapeHtml(primaryName === 'Unnamed Feature' ? '' : primaryName)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-export-label>Download locator map (SVG)</span></button></div>`;
             }
 
+            html += censusReturnsSlot(mapConfig?.id, props);
+
             // Render all properties in a collapsible table: the fields the map's labels come from
             // first, in English, Irish and Ulster-Scots where it has them (feature-property-rows.mjs).
             const labelFields = labelFieldsForDetails(/** @type {import('../renderer/labels.js').RendererLayer} */ (/** @type {unknown} */ (mapConfig || {})));
@@ -236,6 +239,7 @@ export class FeatureInfoMethods {
             }
 
             div.innerHTML = html;
+            bindCensusReturns(div, mapConfig?.id, props);
             content.appendChild(div);
         });
 
@@ -614,6 +618,7 @@ export class FeatureInfoMethods {
                 <div data-entity-table-host="${historyTableId}"></div>
             </section>`
                 : ''}
+            ${censusReturnsSlot(mapConfig?.id, props)}
             <section class="catalogue-detail__section" aria-labelledby="catalogueFeatureAttrsH">
                 <h3 class="catalogue-detail__section-title" id="catalogueFeatureAttrsH">Attributes</h3>
                 <div class="catalogue-detail__meta">${plain.map(metaRow).join('') || '<div class="catalogue-detail__meta-row"><span class="catalogue-detail__meta-value">No attributes</span></div>'}</div>
@@ -624,6 +629,7 @@ export class FeatureInfoMethods {
             </section>
         `;
 
+        bindCensusReturns(detailView, mapConfig?.id, props);
         detailView.querySelector('.feature-load-btn')?.addEventListener('click', async () => {
             const mapId = mapConfig?.id;
             const featureIndex = feature?.id;

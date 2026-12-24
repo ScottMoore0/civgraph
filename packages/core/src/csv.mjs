@@ -3,8 +3,8 @@
  * quoted when it holds a comma, a quote or a line break). A field that would start a spreadsheet
  * formula (an equals, plus, minus or at sign first) is written with a leading apostrophe, so a
  * downloaded list cannot run one
- * (Browse's list exports, 28 Nov 2026). And reading the tables the site keeps as CSV (parseCsv).
- * Pure: the Workers, Node, the map and the Townlands page use it.
+ * (Browse's list exports, 28 Nov 2026). And read back, as the site's own CSV files are (parseCsv).
+ * Pure: the Workers, the pages and Node use it.
  */
 
 /**
@@ -29,7 +29,7 @@ export function toCsv(headers, rows) {
 }
 
 /**
- * RFC 4180 enough for the site's files: quoted cells, doubled quotes, CRLF or LF.
+ * A CSV document read back: its header, and each row by column name. Quoted cells, doubled quotes, CRLF or LF.
  * @param {unknown} text
  */
 export function parseCsv(text) {
