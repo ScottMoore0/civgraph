@@ -23,6 +23,17 @@ test('every constituency on the map has its row, once, and the seats are the Act
   }
 });
 
+test('each council electoral area is listed once a census, with its page, and Civgraph\'s contests are each matched once', () => {
+  const AREAS = { 1936: [140, 42], 1946: [132, 47], 1951: [134, 47], 1956: [134, 55], 1961: [135, 82], 1966: [140, 82], 1971: [148, 105], 1979: [149, 149], 1981: [149, 149], 1986: [177, 177], 1991: [177, 177] };
+  for (const [year, [areas, contests]] of Object.entries(AREAS)) {
+    const { rows } = parseCsv(read(`data/census/derived/roi-${year}-council-electoral-area.csv`));
+    assert.equal(new Set(rows.map((r) => `${r.Council}|${r.Electoral_area}`)).size, areas, year);
+    const matched = rows.map((r) => r.Contest).filter(Boolean);
+    assert.deepEqual([matched.length, new Set(matched).size], [contests, contests], year);
+    assert.ok(rows.every((r) => Number(r.Members) > 0 && r.Council_elections && r.Table && r.Page), year);
+  }
+});
+
 test('a figure worked out here says so, and a printed one does not', () => {
   for (const entry of entries) {
     const labels = { ...entry.columnLabels, [entry.valueColumn]: entry.valueLabel };

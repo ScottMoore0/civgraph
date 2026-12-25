@@ -35,6 +35,7 @@ export default definePlugin({
     'ward1972-crosswalk': { title: 'W72_ID to civ_fid crosswalk (data/database/census-join-crosswalks/wards-1972.json)', argv: ['python', 'scripts/ingest/census/build_ward1972_civfid_crosswalk.py'], needs: ['data/census/derived/ward1972-pop-1981.csv'] },
     'ni-electors-1971': { title: 'Electors on the 1971 register by the wards and districts of 1972, from the Boundaries Commissioner\'s report (ni-electors-1971.txt holds the figures as printed)', argv: ['python', 'scripts/ingest/census/build_ni_electors_1971.py'], outputs: [DERIVED], needs: ['scripts/ingest/census/ni-electors-1971.txt'] },
     'census-seats': { title: 'People, electors and seats of each Dail, Stormont and Westminster constituency at each census, 1926 to 1991, from the printed reports (census-seats.txt holds the tables as printed); then build:owner-notes and build:data-entries', argv: ['python', 'scripts/ingest/census/build_census_seats.py'], outputs: [DERIVED, 'data/database/data-entries/census-seats.json'], needs: ['scripts/ingest/census/census-seats.txt'] },
+    'census-electoral-areas': { title: 'People and members of each county and borough electoral area of the Republic at each census, 1936 to 1991, from the printed reports (census-electoral-areas.txt holds the tables as printed)', argv: ['python', 'scripts/ingest/census/build_census_electoral_areas.py'], outputs: [DERIVED], needs: ['scripts/ingest/census/census-electoral-areas.txt'] },
     // Cleaned builds and the explorer.
     'cleaned-2001': { title: 'The cleaned 2001 tables (build-2001-cleaned/)', argv: ['python', 'scripts/ingest/census/build-2001-cleaned/run2001.py'], network: true },
     'cleaned-2011': { title: 'The cleaned 2011 tables (build-2011-cleaned/)', argv: ['python', 'scripts/ingest/census/build-2011-cleaned/run.py'], network: true },
@@ -80,7 +81,7 @@ export default definePlugin({
     // hand: the county drivers of the two reading passes, their reports and the hand-check sheets).
     'townland_census_county.py', 'townland_census_pass2_county.py', 'townland_census_report.py',
     'townland_census_pass2_report.py', 'townland_census_handcheck.py'],
-  helpers: ['ni-electors-1971.txt', 'census-seats.txt', 'ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'history_lib.py', 'hist_census_lib.py', 'hist_census_paths.py',
+  helpers: ['ni-electors-1971.txt', 'census-seats.txt', 'census-electoral-areas.txt', 'ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'history_lib.py', 'hist_census_lib.py', 'hist_census_paths.py',
     'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
     'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
     'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],
