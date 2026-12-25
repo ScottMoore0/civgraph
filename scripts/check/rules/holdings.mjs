@@ -24,7 +24,8 @@ import { mainCheckout } from '../../dev/worktree/lib.mjs';
 import { NOT_TO_SAY, disclosureOf, driveProblems, masterErrors, readMaster, soundPart, staleRows, toPublicLedger } from '../../lib/holdings.mjs';
 import { atRisk } from '../../lib/second-copies.mjs';
 import { againstKnown, buildIndex } from '../../lib/source-index.mjs';
-import { INDEX_FILE, creditsOf, readKnown } from '../../lib/source-index-site.mjs';
+import { creditsOf, readKnown } from '../../lib/source-index-site.mjs';
+import { INDEX_FILE } from '../../lib/source-thread.mjs';
 import { recordsBuildOf } from '../../lib/source-use-site.mjs';
 import { LEDGER } from './source-ledger.mjs';
 

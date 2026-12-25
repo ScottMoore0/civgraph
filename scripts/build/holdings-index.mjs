@@ -27,7 +27,8 @@ import path from 'node:path';
 import { mainCheckout } from '../dev/worktree/lib.mjs';
 import { readMaster, soundPart } from '../lib/holdings.mjs';
 import { againstKnown, buildIndex, disclosures, sourcesOf } from '../lib/source-index.mjs';
-import { INDEX_FILE, KNOWN_FILE, creditsOf, readKnown } from '../lib/source-index-site.mjs';
+import { KNOWN_FILE, creditsOf, readKnown } from '../lib/source-index-site.mjs';
+import { INDEX_FILE } from '../lib/source-thread.mjs';
 import { recordsBuildOf } from '../lib/source-use-site.mjs';
 
 /** @typedef {import('../lib/source-index.mjs').SourceIndex} SourceIndex */

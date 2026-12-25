@@ -120,6 +120,23 @@ material counts as `never` and the rest is undecided, for the owner. A row that 
 `cite-only` has no public ledger entry; the check says so, and the ledger refuses it. `index.json`
 lists under `disclosed` where the site names such a source, and whether it says we have it.
 
+### The owner's page
+
+`npm run holdings:page` makes `holdings.html` beside the list, and its copy in the `copyTo` folder,
+and writes nothing else. `npm run holdings:build` makes it too. The page opens from disk, holds its
+own data and is as private as the list. At the top are six short lists: what waits for the owner,
+what is stuck, what is at risk, the open disagreements, new versions, and the month's unused
+sources. Below is every source, with its thread.
+
+- **It is made whatever else is wrong.** A broken row is left out and named on the page. A file
+  that is not there, or cannot be read, leaves its list saying so.
+- **Everything is worked out before the page is written** (`scripts/lib/holdings-desk.mjs` for the
+  lists, `scripts/lib/source-thread.mjs` for each source); `scripts/build/holdings-page.mjs` only draws.
+- **What waits for the owner** is best marked: `blockedBy` with `who: owner`, or a disagreement in
+  the state `owner`. A next step with the word "owner" is listed apart, because it has no date.
+- **Stuck** needs a date: `blockedBy`, or a last move in `history` 30 or more days old. A row with a
+  next step and no dated move is counted apart.
+
 ## The Disagreement Log
 
 Where two sources give different figures, a correction says what we changed; the private log says what

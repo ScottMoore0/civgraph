@@ -14,6 +14,7 @@
  *   - the searchable page beside it (scripts/build/holdings-page.mjs).
  *
  *   npm run holdings:build   write both (scripts/build/holdings.mjs)
+ *   npm run holdings:page    the page alone, whatever else is wrong
  *   npm run holdings:check   what is unlisted, gone or unchecked (scripts/check/rules/holdings.mjs)
  *   npm run holdings:r2      the same for the R2 bucket (scripts/publish/holdings-r2.mjs)
  */

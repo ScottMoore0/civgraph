@@ -9,8 +9,6 @@ import { openSqlite } from '@civgraph/storage/node';
 import { readCredits } from './source-credits.mjs';
 import { recordsBuildOf } from './source-use-site.mjs';
 
-/** The index, beside the list and as private as it. */
-export const INDEX_FILE = 'index.json';
 /** The credits that lead nowhere, each with its reason; and names to look for on the site (`words`). */
 export const KNOWN_FILE = 'index-unresolved.json';
 
