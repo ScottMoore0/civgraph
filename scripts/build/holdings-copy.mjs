@@ -4,7 +4,8 @@
  * Second copies of the sources in the private holdings list, on another disk, each file proved by
  * checksum (scripts/lib/verified-copy.mjs says how; scripts/lib/second-copies.mjs says which).
  * Without --yes it only lists what it would copy. It adds files and never overwrites, moves or
- * deletes one; it skips links, folders named RESTRICTED and the list's off-limits folders.
+ * deletes one; it skips links, folders named RESTRICTED, saved sign-ins and the list's off-limits
+ * folders.
  *
  *   npm run holdings:copy                               what has no second copy, and its size
  *   npm run holdings:copy -- --ids a,b [--measure]      the same for some; --measure counts the files
@@ -17,9 +18,9 @@
  *
  * A folder on R2, the Internet Archive or Google Drive is listed but not copied: this reads disks.
  */
-import { copyFileSync, existsSync, readFileSync, renameSync, statfsSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
-import { MASTER_FILE, masterDir, readMaster, soundPart } from '../lib/holdings.mjs';
+import { existsSync, statfsSync } from 'node:fs';
+import { readMaster, soundPart } from '../lib/holdings.mjs';
+import { updateMaster } from '../lib/holdings-write.mjs';
 import { atRisk, copyPlan, withCopy } from '../lib/second-copies.mjs';
 import { copyAll, listFiles, verifyAll } from '../lib/verified-copy.mjs';
 
@@ -52,21 +53,17 @@ const manifestOf = (/** @type {string} */ id) => `${root}/_manifests/${id}.tsv`;
 const today = () => new Date().toLocaleDateString('sv');
 
 /**
- * The list as it is now, with one row's copy recorded: read again first, since others edit it.
+ * One row's copy recorded in the list as it is now: others edit it at the same time.
  * @param {string} id @param {{ from: string[], files: number, bytes: number }} done
  */
 function record(id, done) {
-  const dir = /** @type {string} */ (masterDir());
-  const file = path.join(dir, MASTER_FILE);
-  const text = readFileSync(file, 'utf8');
-  const master = /** @type {import('../lib/holdings.mjs').Master} */ (JSON.parse(text));
-  const i = master.sources.findIndex((s) => s.id === id);
-  const row = master.sources[i];
-  if (!row) return console.error(`FLAG: ${id} has left the list; not recorded`);
-  master.sources[i] = withCopy(row, { at: `${root}/${id}`, date: today(), ...done });
-  copyFileSync(file, `${file}.bak-${new Date().toISOString().replace(/[:.]/g, '-')}-holdings-copy`);
-  writeFileSync(`${file}.new`, `${JSON.stringify(master, null, 1)}${text.endsWith('\n') ? '\n' : ''}`);
-  renameSync(`${file}.new`, file);
+  const { result } = updateMaster('holdings-copy', (master) => {
+    const i = master.sources.findIndex((s) => s.id === id);
+    const row = master.sources[i];
+    if (row) master.sources[i] = withCopy(row, { at: `${root}/${id}`, date: today(), ...done });
+    return Boolean(row);
+  }, { today: today() });
+  if (!result) return console.error(`FLAG: ${id} has left the list; not recorded`);
   console.log(`  recorded in the list: ${root}/${id}`);
 }
 

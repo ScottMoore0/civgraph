@@ -28,6 +28,9 @@ const TOO_BROAD = /^[a-z]:(\/users\/[^/]+(\/onedrive[^/]*)?(\/(downloads|desktop
 /** A folder no tool enters. */
 export const isRestricted = (/** @type {string} */ name) => /restricted/i.test(name);
 
+/** A saved sign-in (cookies, a session's state, an .env): never a source, so never copied. */
+export const isSignIn = (/** @type {string} */ name) => /^\.env(\.|$)|session[ _-]?(cookies?|state|tokens?)|(^|[ ._-])cookies?\.(json|txt|sqlite|db)$/i.test(name);
+
 /** The disk or service a location is on: a drive letter (each letter is a disk of its own), else its store. @param {Location} l */
 const placeOf = (l) => (/^[a-z]:/i.test(l.path) && l.store !== 'google-drive' ? l.path.slice(0, 1).toUpperCase() : l.store);
 

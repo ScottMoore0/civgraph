@@ -4,7 +4,7 @@
  * under a temporary name, read back from the new disk and hashed again before it takes its own
  * name. Only adds: a file already there with other contents is reported and left alone, and nothing
  * is deleted or moved. Never follows a link or junction, and never enters a folder whose name says
- * RESTRICTED. A file OneDrive keeps online only is skipped and reported, since reading it would
+ * RESTRICTED, nor copies a saved sign-in (cookies, a session). A file OneDrive keeps online only is skipped and reported, since reading it would
  * download it. Safe to stop and run again: the manifest says what is already proved.
  *
  * Used by scripts/build/holdings-copy.mjs. The manifest is the one of 23 Dec 2026, with the
@@ -15,10 +15,10 @@ import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, 
 import path from 'node:path';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { isRestricted } from './second-copies.mjs';
+import { isRestricted, isSignIn } from './second-copies.mjs';
 
 /** @typedef {{ from: string, to: string, bytes: number, mtimeMs: number }} FileJob */
-/** @typedef {{ why: 'link' | 'restricted' | 'online-only' | 'unreadable', path: string }} Skipped */
+/** @typedef {{ why: 'link' | 'restricted' | 'sign-in' | 'online-only' | 'unreadable', path: string }} Skipped */
 /** @typedef {{ sha256: string, bytes: number, verified: string, source: string, copy: string, mtimeMs: number | null }} ManifestRow */
 
 const HEADER = 'sha256\tbytes\tverified\tsource\tcopy\tsource_mtime_ms';
@@ -43,6 +43,8 @@ export function listFiles(from, to) {
       if (stat.isSymbolicLink()) { skipped.push({ why: 'link', path: src }); return; }
       if (stat.isDirectory()) {
         for (const name of readdirSync(src).sort()) visit(`${src}/${name}`, `${dst}/${name}`);
+      } else if (stat.isFile() && isSignIn(path.basename(src))) {
+        skipped.push({ why: 'sign-in', path: src });
       } else if (stat.isFile()) {
         // An online-only OneDrive file has a size and no blocks on the disk.
         if (stat.blocks === 0 && stat.size > 65536 && /\/onedrive[^/]*\//i.test(slash(src))) skipped.push({ why: 'online-only', path: src });
