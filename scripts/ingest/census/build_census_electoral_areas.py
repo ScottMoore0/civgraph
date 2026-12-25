@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""People and members of each county and borough electoral area of the Republic at each census, 1936 to 1991.
+"""People and members of each county and borough electoral area of the Republic at each census, 1936 to 1991, and people
+and area of each county electoral division of Northern Ireland in 1937.
 
 census-electoral-areas.txt holds the tables as printed in Volume I of the CSO's Census of Population reports. Every
 figure was read from the page images twice.
@@ -11,11 +12,12 @@ stays empty, and its column and row go unchecked. Each area is matched to the co
 elections whose areas the table uses, by county, name and number of members.
 
 What the reports do not print, and is worked out here, is in a column whose name ends in _calculated.
-No map of these areas before 1998 exists, so these are tables only.
+No map of the Republic's areas before 1998 exists, and Northern Ireland's map of 1935 leaves three divisions out, so these
+are tables only.
 
     python scripts/ingest/census/build_census_electoral_areas.py [--check]
 
-Outputs (tracked): data/census/derived/roi-<year>-council-electoral-area.csv
+Outputs (tracked): data/census/derived/roi-<year>-council-electoral-area.csv, ni-1937-county-electoral-division.csv
 """
 import csv
 import io
@@ -27,6 +29,7 @@ SOURCE = Path(__file__).with_name('census-electoral-areas.txt')
 DERIVED = REPO / 'data/census/derived'
 STATE = {1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 2898264, 1961: 2818341, 1966: 2884002,
          1971: 2978248, 1979: 3368217, 1981: 3443405, 1986: 3540643, 1991: 3525719}
+NORTH = {1926: 1256561 - 415151 - 45159, 1937: 1279745 - 438086 - 47813}  # Northern Ireland less its two county boroughs
 PRINT_ERRORS = {(1966, 'Persons'): 2}
 
 
@@ -55,8 +58,13 @@ def read():
     return tables
 
 
+def north(table):
+    return table['year'] == 1937
+
+
 def check(table):
     year, totals = table['year'], dict.fromkeys(table['columns'], 0)
+    whole = NORTH if north(table) else STATE
     worn = set()
     for council, areas in table['councils']:
         where = f'{year} {council["name"]}'
@@ -75,10 +83,17 @@ def check(table):
     for column in totals:
         census = year if column == 'Persons' else int(column[8:]) if column.startswith('Persons_') else None
         if census and column not in worn:
-            assert totals[column] == STATE[census] + PRINT_ERRORS.get((year, column), 0), f'{year}: {column} adds to {totals[column]}'
+            assert totals[column] == whole[census] + PRINT_ERRORS.get((year, column), 0), f'{year}: {column} adds to {totals[column]}'
 
 
 def rows_of(table):
+    if north(table):
+        yield ['County', 'County_electoral_division', *table['columns'], 'Map', 'Name_on_map', 'Table', 'Page']
+        for county, divisions in table['councils']:
+            for d in divisions:
+                yield [county['name'], d['name'], *(d[c] for c in table['columns']), f'county-ed-{table["election"]}', d['contest'],
+                       f'County report Table {table["table"]}', d['page']]
+        return
     yield ['Council', 'Electoral_area', *table['columns'], 'People_per_member_calculated', 'Council_elections', 'Contest', 'Table', 'Page']
     for council, areas in table['councils']:
         for a in areas:
@@ -92,7 +107,7 @@ def main():
         check(table)
         out = io.StringIO()
         csv.writer(out, lineterminator='\n').writerows(rows_of(table))
-        path = DERIVED / f'roi-{table["year"]}-council-electoral-area.csv'
+        path = DERIVED / ('ni-1937-county-electoral-division.csv' if north(table) else f'roi-{table["year"]}-council-electoral-area.csv')
         if '--check' in sys.argv:
             assert path.read_text(encoding='utf8') == out.getvalue(), f'{path.name} is not what the script writes'
         else:

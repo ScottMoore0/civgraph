@@ -34,6 +34,14 @@ test('each council electoral area is listed once a census, with its page, and Ci
   }
 });
 
+test('each county electoral division of 1937 has its people, and every one the 1935 map draws is matched', () => {
+  const { rows } = parseCsv(read('data/census/derived/ni-1937-county-electoral-division.csv'));
+  assert.equal(rows.length, 129);
+  const index = JSON.parse(read(`${path.dirname(REPO_PATHS.layerMetadata)}/feature-indexes/county-ed-1935-06-26-vector.json`)).items;
+  assert.deepEqual(rows.filter((r) => r.Name_on_map).map((r) => `${r.County} ${r.Name_on_map}`).sort(), index.map((i) => `${i.aliases.at(-1)} ${i.name}`).sort());
+  assert.deepEqual(rows.filter((r) => !r.Name_on_map).map((r) => r.County_electoral_division), ['Glenarm', 'Larne', 'Omagh Urban']);
+});
+
 test('a figure worked out here says so, and a printed one does not', () => {
   for (const entry of entries) {
     const labels = { ...entry.columnLabels, [entry.valueColumn]: entry.valueLabel };
