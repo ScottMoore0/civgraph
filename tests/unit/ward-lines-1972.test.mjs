@@ -2,8 +2,8 @@
 // 24 Dec 2026 ("I accept your lines."): scripts/ingest/ni-local/ward-lines-1972-review.geojson,
 // drawn by apply_ward_lines_1972.py, which wrote ward-lines-1972-applied.json. Every line is
 // accepted and drawn, ground moves only between the wards its place names, what the areas and
-// districts lose others gain, the map says the lines were drawn with AI tools, and the three
-// layers read the files with the lines in.
+// districts lose others gain, the maps carry no AI label (the owner's decision of 25 Dec 2026, having
+// checked the lines), and the three layers read the files with the lines in.
 //
 //   node --test ward-lines-1972.test.mjs
 import assert from 'node:assert/strict';
@@ -64,11 +64,10 @@ test('the three layers and downloads are the files with the lines in', () => {
   }
 });
 
-test('the wards and districts maps say the lines were drawn with AI tools', () => {
+test('the wards, areas and districts maps carry no AI label, and still cite what the lines came from (owner, 25 Dec 2026)', () => {
   const maps = read('data/database/maps.json').maps;
-  for (const id of ['wards-1972', 'lgd-1972']) {
-    const map = maps.find((/** @type {{ id: string }} */ m) => m.id === id);
-    // As a field, "Lines drawn with AI tools" (catalogue.reference_field.ai_lines).
-    assert.ok(map.references.some((/** @type {{ label: string, fields?: [string, string][] }} */ r) => r.label.startsWith('Ordnance Survey of Northern Ireland') && r.fields?.some(([field]) => field === 'aiLines')), id);
-  }
+  const refs = (/** @type {string} */ id) => maps.find((/** @type {{ id: string }} */ m) => m.id === id).references;
+  for (const id of ['wards-1972', 'deas-1972', 'lgd-1972']) assert.doesNotMatch(JSON.stringify(refs(id)), /\bAI\b/, id);
+  const labels = refs('wards-1972').map((/** @type {{ label: string }} */ r) => r.label).join('\n');
+  for (const source of ['Local Government District maps', 'Wards (1993)', '1:50,000 Transport', 'River Segments']) assert.ok(labels.includes(source), source);
 });

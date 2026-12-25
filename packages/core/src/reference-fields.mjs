@@ -16,7 +16,6 @@ export const REFERENCE_FIELD_TEXT = Object.freeze({
   sheets: 'Sheets',
   inForce: 'Brought into force by',
   usedFor: 'Used for',
-  aiLines: 'Lines drawn with AI tools',
 });
 
 /** @typedef {keyof typeof REFERENCE_FIELD_TEXT} ReferenceField */
