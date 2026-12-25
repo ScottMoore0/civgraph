@@ -36,7 +36,7 @@ test('a name is found from its first letters, then from any of them', () => {
 });
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {
-  const lines = censusLines(of(people, '5201'), of(houses, '5201'), of(about, '5201'));
+  const lines = censusLines(of(people, '5201'), { ...of(houses, '5201'), Unclear: '1851 1861 1871' }, of(about, '5201'));
   assert.deepEqual(lines.map((l) => l.year), YEARS.slice(1), 'the book of 1851 has only part of Ardree, so 1841 has no line');
   assert.deepEqual(lines.filter((l) => l.houses.unclear).map((l) => l.year), [1851, 1861, 1871]);
   const doubtful = censusLines({ ...of(people, '5201'), Unclear: '1861 1871' }, of(houses, '5201'), of(about, '5201'));

@@ -57,7 +57,7 @@ PAGE_SHIFT = {('Limerick', '1901'): 802}
 PENCE_CUT_OFF = {('Queen_s', '1911'), ('Clare', '1901')}
 # Cells left out by hand: (county, book, page, y, column). Kilross's 1891 people in the 1901 book read 173, a broken 8: the books
 # of 1891 and 1911 have 178.
-LEFT_OUT = {('Tipperary', '1901', 97, 1707, 'p1891')}
+LEFT_OUT = {('Tipperary', '1901', 97, 1707, 'p1891'), ('Tipperary', '1891', 39, 1478, 'p1861')}      # the second: Killeisk, a blotted digit
 STRICT = os.environ.get('TOWNLAND_STRICT') == '1'
 
 
@@ -492,6 +492,32 @@ def slipped(r, others):
     return bool(same) and not any(same) and (len(same) > 1 or r.doubt)
 
 
+def odd_one_out(books):
+    """Puts in doubt the one line of a townland that has a neighbour's people, where two other books print the same people as
+    each other for it (Dernamanagh: nobody in three books, 8 on the 1901 book's line). Returns how many."""
+    own, n = collections.defaultdict(lambda: collections.defaultdict(list)), 0
+    for book, rows in books.items():
+        for r in rows:
+            if r.id and not r.town and not r.total:
+                own[r.id][book].append(r)
+    for by_book in own.values():
+        lines = {b: rows[0] for b, rows in ((b, once_each(rows)) for b, rows in by_book.items()) if len(rows) == 1 and not rows[0].partial}
+        for book, r in lines.items():
+            others = [o for b, o in lines.items() if b != book]
+            if not r.doubt and slipped(r, others) and any(same_place(a, b) or nobody(a, b) for a in others for b in others if a is not b):
+                for q in by_book[book]:
+                    q.doubt, q.sound = True, False
+                n += 1
+    return n
+
+
+def nobody(a, b):
+    """Whether two books both print nobody for every year they share."""
+    mine, theirs = shared_people([a]), shared_people([b])
+    both = mine.keys() & theirs.keys()
+    return bool(both) and not any(mine[c] or theirs[c] for c in both)
+
+
 def same_ground_twice(books, gaz, sizes):
     """Marks as sound the one line of a townland whose acres are not the map's but are printed the same in another book, both
     under its very name and parish, with no line left over in either book that may be the rest of it: the bounds, or the
@@ -700,6 +726,7 @@ def own_lines(books, gaz, sizes):
     same_ground_twice(books, gaz, sizes)
     n['placed by the people other books print'] = placed_by_people(books, gaz, sizes)
     n['ground another book prints the same'] = same_ground_twice(books, gaz, sizes)      # with the lines just placed
+    n["a neighbour's people, by two other books"] = odd_one_out(books)
     return n
 
 
@@ -1064,13 +1091,15 @@ def neighbours(p, un):
 
 def sudden(mine, p, un, one_place=lambda a, b: False):
     """The years beside a change of more than three times that no book shows on its own lines: two books' lines may not be
-    one place's. A figure two books print alike stays, and so does one whose lines are plainly one place's."""
+    one place's. A figure two books print alike stays, and so does one whose lines are plainly one place's, unless another
+    book prints another figure for the year (Doon Lower and Doon Upper, 1851: 154 and 6 in one book, 6 and 154 in the next)."""
     out, people = set(), whole_people(mine)
     for a, v, b, w in neighbours(p, un):
         if any(q.get(f'p{a}') == v and q.get(f'p{b}') == w for q in people.values()):
             continue
         from_ = [[k for k in BOOKS_OF[y] if people.get(k, {}).get(f'p{y}') == x] for y, x in ((a, v), (b, w))]
         if any(one_place(j, k) for j in from_[0] for k in from_[1]):
+            out |= {y for y, x in ((a, v), (b, w)) if any(q.get(f'p{y}', x) != x for q in people.values())}
             continue
         for y, x in ((a, v), (b, w)):
             if sum(q.get(f'p{y}') == x for q in people.values()) < 2:

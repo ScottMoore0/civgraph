@@ -19,7 +19,7 @@
 /** @typedef {{ header: string[], rows: Record<string, string>[] }} Table */
 
 /** Dated: a file on R2 is never overwritten, so corrected tables take a new folder (24 Dec 2026: each place joined to its own townland). */
-export const RETURNS_FOLDER = 'data/census/derived/townlands/returns-2026-12-24';
+export const RETURNS_FOLDER = 'data/census/derived/townlands/returns-2026-12-25';
 export const RETURNS_YEARS = /** @type {const} */ (['1901', '1911']);
 /**
  * The box's words (keys map.census_returns.* of data/i18n/strings/app.txt). The owner approved "No figure" in the cell and a

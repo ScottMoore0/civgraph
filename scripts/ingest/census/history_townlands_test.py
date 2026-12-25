@@ -134,6 +134,13 @@ class SameGround(unittest.TestCase):
         place({'1891': [a], '1901': [b], '1911': [c]}, {'1': ('Ballard', 'Ballykine')}, {'1': 600})
         self.assertEqual((a.sound, b.sound, c.sound), (True, False, True))
 
+    def test_a_neighbours_people_do_not_stand_against_two_other_books(self):
+        a = line('1891', '1', 'Dernamanagh', 'Offerlane', (117, 0, 2), {'p1881': 0, 'p1891': 0})
+        b = line('1901', '1', 'Dernamanagh', 'Offerlane', (117, 0, 2), {'p1881': 10, 'p1891': 8, 'p1901': 8})
+        c = line('1911', '1', 'Dernamanagh', 'Offerlane', (117, 0, 2), {'p1891': 0, 'p1901': 0, 'p1911': 0})
+        place({'1891': [a], '1901': [b], '1911': [c]}, {'1': ('Dernamanagh', 'Offerlane')}, {'1': 117})
+        self.assertEqual((bool(a.doubt), bool(b.doubt), bool(c.doubt)), (False, True, False))
+
     def test_a_line_of_nobodys_goes_to_the_townland_of_its_people(self):
         a = line('1851', '', 'Foulkstown', 'Fethard', (300, 0, 0), {'p1841': 80, 'p1851': 64})
         b = line('1891', '1', 'Foulkstown', 'Fethard', (300, 1, 24), {'p1851': 64, 'p1891': 20})
@@ -231,6 +238,13 @@ class Figures(unittest.TestCase):
         self.assertTrue(T.lost_a_ten(62, 12, 2) and T.lost_a_ten(80, 16, 6) and T.lost_a_ten(17, 2, 1))
         self.assertTrue(T.lost_a_ten(None, 14, 4) and not T.lost_a_ten(None, 14, 12) and not T.lost_a_ten(None, 2, 1))
         self.assertFalse(T.lost_a_ten(171, 52, 42) or T.lost_a_ten(62, 12, 12) or T.lost_a_ten(40, 2, 2))
+
+    def test_a_sharp_change_another_book_contradicts_is_in_doubt(self):
+        a = line('1851', '1', 'Doon Lower', 'Kilcummin', (116, 0, 19), {'p1841': 13, 'p1851': 154})
+        p = {'Population_1841': 13, 'Population_1851': 154, 'Population_1861': 12, **{f'Population_{y}': '' for y in T.YEARS[3:]}}
+        for told, found in (({'p1861': 12}, set()), ({'p1851': 6, 'p1861': 12}, {1851})):
+            b = line('1891', '1', 'Doon Lower', 'Kilcummin', (116, 0, 19), told)
+            self.assertEqual(T.sudden({'1851': [a], '1891': [b]}, p, [], lambda j, k: True), found)
 
     def test_a_nought_between_people_is_withheld(self):
         p = {f'Population_{y}': v for y, v in zip(T.YEARS, (102, 78, 82, 0, 0, 0, 0, 35))}
