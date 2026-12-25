@@ -231,6 +231,22 @@
    "title": "Northern Ireland Assembly election results 1973 (Chief Electoral Officer), pp. 2 and 12",
    "publisher": "Electoral Office for Northern Ireland, via the Internet Archive",
    "url": "https://web.archive.org/web/20170401112853/http://www.eoni.org.uk/getmedia/e47aed4a-34c2-41f8-bb9f-a566558b5726/ni_assembly_election_results_1973"
+  },
+  "bnl-1982-09-30-p14": {
+   "title": "Statement of Persons Nominated, Northern Ireland Assembly election of 20 October 1982, read from the page image",
+   "publisher": "Belfast News Letter, 30 September 1982, p. 14 (page supplied by Phelim Birch)"
+  },
+  "in-1979-04-23-p6": {
+   "title": "Statement of Persons Nominated, UK Parliamentary election of 3 May 1979, read from the page image",
+   "publisher": "Irish News, 23 April 1979, p. 6 (page supplied by Phelim Birch)"
+  },
+  "bt-1987-05-29-p19": {
+   "title": "Statement of Persons Nominated, UK Parliamentary election of 11 June 1987, read from the page image",
+   "publisher": "Belfast Telegraph, 29 May 1987, p. 19 (page supplied by Phelim Birch)"
+  },
+  "in-1986-01-15-p9": {
+   "title": "Statement of Persons Nominated, UK Parliamentary by-elections of 23 January 1986, read from the page image",
+   "publisher": "Irish News, 15 January 1986, p. 9 (page supplied by Phelim Birch)"
   }
  },
  "contests": {
@@ -3720,7 +3736,8 @@
   "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1974-10-10/belfast-east.json": {
    "source": "bnl-1974-10-02-p9",
    "candidates": {
-    "Peter McLachlan": "Unionist Party of Northern Ireland"
+    "Peter McLachlan": "Unionist Party of Northern Ireland",
+    "William Craig": "United Ulster Unionist"
    },
    "sameAsParty": [
     "Peter McLachlan"
@@ -3746,6 +3763,99 @@
     "John Laird": "Unionist (West Belfast Loyalist Coalition)",
     "Jean Coulter": "Unionist Vanguard (West Belfast Loyalist Coalition)",
     "Hugh Smyth": "Unionist Independent Loyalist Coalition"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1974-10-10/belfast-west.json": {
+   "source": "bnl-1974-10-02-p9",
+   "candidates": {
+    "John McQuade": "United Ulster Unionist"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1974-10-10/north-antrim.json": {
+   "source": "bnl-1974-10-02-p9",
+   "candidates": {
+    "Ian Paisley": "United Ulster Unionist"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1974-10-10/mid-ulster.json": {
+   "source": "bnl-1974-10-02-p9",
+   "candidates": {
+    "John Dunlop": "U.U.U.C"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1974-10-10/londonderry.json": {
+   "source": "bnl-1974-10-02-p9",
+   "candidates": {
+    "Richard Foster": "Shopkeeper, Labour and Trade Union"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/belfast-south.json": {
+   "source": "in-1979-04-23-p6",
+   "candidates": {
+    "Jeffrey Dudgeon": "Labour Integrationist"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/fermanagh-and-south-tyrone.json": {
+   "source": "in-1979-04-23-p6",
+   "candidates": {
+    "Austin Currie": "Independent S.D.L.P."
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/south-down.json": {
+   "source": "in-1979-04-23-p6",
+   "candidates": {
+    "Peter Courtney": "Reform Party",
+    "Francis Rice": "Interdependence"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/1982-10-20/south-antrim.json": {
+   "source": "bnl-1982-09-30-p14",
+   "candidates": {
+    "Billy McDonnell": "I - S.D.L.P.",
+    "James Smith": "Independent Democratic Unionist"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1987-06-11/belfast-north.json": {
+   "source": "bt-1987-05-29-p19",
+   "candidates": {
+    "George Seawright": "Protestant Unionist"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1986-01-23/strangford.json": {
+   "source": "in-1986-01-15-p9",
+   "candidates": {
+    "Wesley Williamson": "For the Anglo Irish Agreement"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1986-01-23/east-londonderry.json": {
+   "source": "in-1986-01-15-p9",
+   "candidates": {
+    "Wesley Williamson": "For the Anglo-Irish Agreement"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1986-01-23/north-antrim.json": {
+   "source": "in-1986-01-15-p9",
+   "candidates": {
+    "Wesley Williamson": "For the Anglo-Irish Agreement"
+   },
+   "sameAsParty": []
+  },
+  "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1986-01-23/south-antrim.json": {
+   "source": "in-1986-01-15-p9",
+   "candidates": {
+    "Wesley Williamson": "For the Anglo Irish Agreement"
    },
    "sameAsParty": []
   }
