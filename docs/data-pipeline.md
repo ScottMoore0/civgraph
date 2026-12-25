@@ -22,6 +22,39 @@ broken row is named and set aside, and the rest is still checked.
   `-- --ids <id> --yes --record` to copy, prove and record a source, and `-- --ids <id> --verify
   --record` to check it again. It only adds files.
 
+### Where each source is used
+
+`npm run holdings:used` works out where on the site each source is used, from what was last
+published (the main checkout's records build and data files; `--site` for another). Nobody types the
+answer. A row's `match` says how the source is recognised:
+
+| Field | Tried on |
+|---|---|
+| `citations` | the citations of contests, and those of people, offices and party totals |
+| `maps` | the source fields of each map readers can open |
+| `statistics` | each statistic, and the Census Explorer's two files |
+| `records` | Browse's list of sources: being listed there is not being used |
+| `counts` | nothing: it names a count made in `scripts/lib/source-use-site.mjs` |
+| `none` | nothing: it says why there is nothing to look for |
+
+Rules are regular expressions, tested without case. A rule finds a source that is named; it cannot
+tell that a figure came from one that is not. Read the example it gives before trusting a new rule.
+
+It writes `used.json` beside the private list and nothing in the repository:
+
+```text
+{ schemaVersion, asOf, recordsBuild, totals: { used, listed, nowhere, 'nothing-to-find', 'no-rule' },
+  sources: [{ id, state, found: { citations?, contests?, facts?, maps?, statistics?, records?, counts?: [{ n, what }] },
+              examples: ['<place>: <id>'], why?, differs?, words }],
+  unused: { month: 'YYYY-MM', picks: [{ id, use, size, needs }] } }
+```
+
+`differs` is set where the row's `stage.live` says something else. `words` is `found` in a sentence.
+
+It also picks **five unused sources a month** to look at: held, free to use and blocked by nobody
+outside, those offered longest ago first. Their suggested uses are written by hand in
+`unused.json`, beside the list and as private; `skip` there keeps one off the five.
+
 ## Source Holdings To Back Up
 
 - Private address-layer quarantine archive: contains the raw D-drive review CSV exports and the withheld sensitive row. Keep this archive backed up, but do not commit it.
