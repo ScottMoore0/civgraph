@@ -47,6 +47,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ date: string, sample: number, errors: number, how: string }} Quality */
 /** @typedef {{ how: 'ckan' | 'arcgis' | 'http' | 'pxstat' | 'by-hand', url?: string, every: 'month' | 'quarter' | 'year', note?: string, seen?: { date: string, value: string, held?: string } }} Watch */
 /** @typedef {{ who: 'owner' | 'rights' | 'work' | 'outside', since: string, why: string }} BlockedBy */
+/** A source the site cites and Civgraph has no copy of. @typedef {{ kind: 'website' | 'newspaper' | 'book' | 'paper' | 'publisher' | 'record', noted: string }} CitedOnly */
 /**
  * @typedef {{
  *   id: string, name: string, category: string, publisher: string, url: string | null,
@@ -55,7 +56,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
  *   completeness: { held: string, exists: string, gaps: string },
  *   stage: { reached: SourceStage, extracted: string, live: string, amounts: string, scripts: string[], feeds: string[] },
  *   upkeep: { lastChecked: string, how: string, nextStep: string },
- *   notes?: string, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy,
+ *   notes?: string, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy, citedOnly?: CitedOnly,
  *   coveredBy?: string, public?: PublicWords
  * }} Source
  */
@@ -152,6 +153,8 @@ export function masterErrors(master) {
     ids.add(s.id);
     if (s.public && s.rights.class !== 'public') errors.push(`${s.id}: has a public entry but its rights are ${s.rights.class}`);
     if (s.public && !s.rights.licence) errors.push(`${s.id}: has a public entry but no rights.licence`);
+    if (s.citedOnly && (s.locations.length || s.stage.reached !== 'not-held' || s.replaceable !== 'not-held')) errors.push(`${s.id}: is marked cited, not held, but has a copy or a stage: take citedOnly off it`);
+    if (s.citedOnly && !['citations', 'maps', 'statistics', 'records'].some((k) => /** @type {Record<string, unknown>} */ (s.match ?? {})[k])) errors.push(`${s.id}: is marked cited, not held, but has no rule to find its credits by`);
     for (const l of s.locations) {
       if (DRIVES.includes(l.store) && !l.path.toUpperCase().startsWith(`${l.store}:`)) errors.push(`${s.id}: ${l.path} is listed as on drive ${l.store}`);
       for (const p of l.copyOf ?? []) if (!s.locations.some((o) => o !== l && o.path === p)) errors.push(`${s.id}: ${l.path} is a copy of ${p}, which the row does not list`);
@@ -266,13 +269,14 @@ export function driveProblems(master, disk, alsoListed = []) {
 }
 
 /**
- * Rows not checked within the list's `staleAfterDays`, or never.
+ * Rows not checked within the list's `staleAfterDays`, or never. One that is only cited has no copy
+ * to check: holdings:index shows whether it is still cited.
  * @param {Master} master
  * @param {Date} today
  */
 export function staleRows(master, today) {
   const oldest = new Date(today.getTime() - master.staleAfterDays * 86_400_000).toISOString().slice(0, 10);
-  return master.sources.filter((s) => s.upkeep.lastChecked === 'unknown' || s.upkeep.lastChecked < oldest)
+  return master.sources.filter((s) => !s.citedOnly && (s.upkeep.lastChecked === 'unknown' || s.upkeep.lastChecked < oldest))
     .map((s) => `${s.id} (last checked ${s.upkeep.lastChecked})`);
 }
 
