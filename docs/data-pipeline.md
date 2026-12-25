@@ -22,6 +22,24 @@ broken row is named and set aside, and the rest is still checked.
   `-- --ids <id> --yes --record` to copy, prove and record a source, and `-- --ids <id> --verify
   --record` to check it again. It only adds files.
 
+## The Disagreement Log
+
+Where two sources give different figures, a correction says what we changed; the private log says what
+each source printed, what was chosen, why, and by whom. It is `disagreements.json` beside the holdings
+list (never committed or uploaded; copied to the list's `copyTo` folder at each change). Its shape is
+`config/disagreements.schema.json`, its code `scripts/lib/disagreements.mjs`.
+
+- **The rule** (`packages/intake/src/disagreement-rule.mjs`): an entry is settled when two sources that
+  do not depend on each other give the figure chosen, and it says why they are independent; or by the
+  owner's decision, with his words and the date. Otherwise it is open, or `owner` while it waits for him.
+- **A figure, page or reason nobody has read is left empty**, never worked out from which figure won.
+  What Civgraph held before is kept apart (`heldBefore`), because the imported file names no source.
+- **Commands:** `npm run disagreements` counts them; `-- list`, `show`, `add`, `settle` and `move` do the
+  rest and write only with `--yes`. `npm run disagreements:load` enters the corrections that name a
+  second source and never changes an entry that is there. `npm run check:disagreements` checks the shape,
+  the rule and every pointer.
+- **Nothing in it reaches the site.** A reader's note is a draft until the owner approves it.
+
 ## Source Holdings To Back Up
 
 - Private address-layer quarantine archive: contains the raw D-drive review CSV exports and the withheld sensitive row. Keep this archive backed up, but do not commit it.
