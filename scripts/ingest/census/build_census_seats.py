@@ -54,7 +54,7 @@ OGL = {'name': 'Open Government Licence v3.0', 'short': 'OGL v3.0', 'url': 'http
 
 
 def number(text):
-    return None if text == '-' else float(text) if '.' in text else int(text)
+    return None if text in '-?' else float(text) if '.' in text else int(text)
 
 
 def read():
