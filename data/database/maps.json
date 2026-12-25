@@ -16394,7 +16394,7 @@
         "Tailte Éireann"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland_2026-12-25.fgb"
       },
       "style": {
         "color": "#169B62",
@@ -16407,7 +16407,16 @@
         "1921"
       ],
       "labelProperty": "Name",
-      "date": "1921-05-03"
+      "date": "1921-05-03",
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "eu-referendum-2016",
