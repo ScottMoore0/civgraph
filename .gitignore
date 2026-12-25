@@ -325,26 +325,10 @@ scripts/_compare_cache/
 /privaterep_refactored/
 site/app/build/test2-general-parity-report.json
 
-# Local one-off research/integration scripts. Remove a specific line before
-# promoting that script into the public build or audit toolchain.
-scripts/apply_batch1_to_maps.py
-scripts/archive_inventory.py
-scripts/backup_repo.py
-scripts/build_glpr_snapshots.py
-scripts/build_postcode_polygons.py
-scripts/build_reconciliation_workbook.py
-scripts/collegeland_emst_test.py
-scripts/compare_ark_wiki.py
-scripts/compare_bkniresults.py
-scripts/disk_breakdown.py
-scripts/integrate_batch1.py
-scripts/ocr_son_pdfs.py
-scripts/pointer_min_nn.py
-scripts/pointer_nn_distribution.py
-scripts/render_pointer_postcode_map.py
-scripts/scrape_eoni_layers.py
-scripts/settlements_property_count.py
-scripts/update-maps-1957-1965.mjs
+# Local one-off scripts: every tracked script lives in a folder of scripts/ (charter R1), so a file
+# directly in scripts/ is local.
+/scripts/*.*
+!/scripts/README.md
 
 # Wrangler local state
 .wrangler/
@@ -409,30 +393,15 @@ analysis/border-poll-dry-run/v9/_geo/
 
 # Local Playwright scratch probes
 _probe.mjs
-# ─────────────────────────────────────────────────────────────────────────────
-# LPS / Pointer-derived ADDRESS-LEVEL PROPERTY DATA — NEVER PUBLIC.
-# UPRNs, full addresses, postcodes, per-property points and anything derived
-# from them (e.g. UPRN joins against Pointer) fall under the same absolute rule
-# as Pointer itself. See the operator's local Pointer handling note, which is
-# deliberately kept outside this repository. Do NOT commit, push, upload,
-# or host. These live in the repo working dir only for local processing.
-lps_all_properties.geojson
-lps_all_properties_clean.geojson
-lps_null_geometry.geojson
-lps_null_geometry_recovered.geojson
-lps_*.geojson
-lps_*.csv
-non_domestic_properties.geojson
-*_properties.geojson
-download_lps_properties.py
-download_lps_properties*.txt
-# Broadened: download_properties.py produces non_domestic_properties.geojson,
-# which the rules above already classify never-public, but it did not match
-# the lps_ prefix, so `git add -A` would have committed the scraper itself.
-download*propert*.py
-# Private LPS->OSM synthetic/harmonisation tool + its outputs (Pointer-class).
-synth-osm/
-# ─────────────────────────────────────────────────────────────────────────────
+# Local data and tools that are never committed. No GeoJSON file belongs in this repository but the
+# two named here. The full list is in .git/info/exclude, which is not published.
+*.geojson
+!scripts/ingest/ni-local/ward-lines-1972-review.geojson
+!tests/browser/fixtures/approximate-segments-sample.geojson
+l?s_*.csv
+download*prop*.py
+download*prop*.txt
+synth-*/
 
 # Served from R2 via functions/data/maps/[[path]].js — production reads the
 # bucket, not the repo. Verified: all 605 formerly-tracked files exist on R2,

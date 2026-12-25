@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { resolveBrowseSourceItems } from '../../lib/browse-source-index.mjs';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
 
 const ROOT = process.cwd();
@@ -33,7 +34,7 @@ function main() {
 
   const sidecar = readJson(SIDE_CAR);
   assert(sidecar.schemaVersion === 1, 'medium-priority sidecar must use schemaVersion 1');
-  assert(!containsLocalPath(sidecar), 'medium-priority sidecar leaks a local filesystem path');
+  assert(!namesLocalPlace(sidecar), 'medium-priority sidecar leaks a local filesystem path');
 
   const sources = normalizeArray(sidecar.sources);
   assert(sources.length === EXPECTED_TOTAL, `expected ${EXPECTED_TOTAL} medium-priority source records, found ${sources.length}`);
@@ -55,7 +56,7 @@ function main() {
     assert(source.shortCitation && source.fullCitation, `medium-priority source ${source.id} needs citation text`);
     assert(normalizeArray(source.sourceItems).length === 1, `medium-priority source ${source.id} should preserve one source item`);
     assert(source.approval?.recommendedAction, `medium-priority source ${source.id} lost approval action`);
-    assert(!containsLocalPath(source), `medium-priority source ${source.id} leaks a local filesystem path`);
+    assert(!namesLocalPlace(source), `medium-priority source ${source.id} leaks a local filesystem path`);
 
     const group = source.sourceItems[0]?.groupTitle || 'Unknown';
     groupCounts.set(group, (groupCounts.get(group) || 0) + 1);
@@ -94,7 +95,7 @@ function main() {
       `detail ${source.id} lost its medium-priority source item`
     );
     assert(detail?.approval?.recommendedAction === source.approval.recommendedAction, `detail ${source.id} lost approval action`);
-    assert(!containsLocalPath(detail), `detail ${source.id} leaks a local filesystem path`);
+    assert(!namesLocalPlace(detail), `detail ${source.id} leaks a local filesystem path`);
     verifiedDetails += 1;
   }
 
@@ -119,10 +120,6 @@ function readDetail(detailUrl, cache, id) {
 function readJson(/** @type {string} */ filePath) {
   assert(existsSync(filePath), `missing required file: ${path.relative(ROOT, filePath)}`);
   return JSON.parse(readFileSync(filePath, 'utf8'));
-}
-
-function containsLocalPath(/** @type {unknown} */ value) {
-  return /[A-Z]:\\|\\\\|\/Users\/scomo|C:\/Users\/scomo|D:\//i.test(JSON.stringify(value));
 }
 
 function normalizeArray(/** @type {unknown} */ value) {

@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { resolveBrowseSourceItems } from '../../lib/browse-source-index.mjs';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
 
 const ROOT = process.cwd();
@@ -14,7 +15,7 @@ main();
 function main() {
   const sidecar = readJson(SIDE_CAR);
   assert(sidecar.schemaVersion === 1, 'peatland sidecar must use schemaVersion 1');
-  assert(!containsLocalPath(sidecar), 'peatland sidecar must not expose local filesystem paths');
+  assert(!namesLocalPlace(sidecar), 'peatland sidecar must not expose local filesystem paths');
   assert(!containsGeometryPayload(sidecar), 'peatland sidecar must not contain feature geometry payloads');
 
   const summary = sidecar.summary || {};
@@ -73,7 +74,7 @@ function validateBrowseSources(peatlandSources, peatlandTargets) {
     assert(indexItem, `Browse source index is missing peatland source ${source.id}`);
     const detail = readDetail(indexItem, shardCache);
     assert(detail, `Browse source detail is missing peatland source ${source.id}`);
-    assert(!containsLocalPath(detail), `Browse source detail ${source.id} leaks local path`);
+    assert(!namesLocalPlace(detail), `Browse source detail ${source.id} leaks local path`);
     assert(!containsGeometryPayload(detail), `Browse source detail ${source.id} contains geometry payload`);
     assert(normalizeArray(detail.sourceItems).length === 1, `Browse detail ${source.id} lost sourceItems`);
   }
@@ -124,10 +125,6 @@ function readJson(/** @type {string} */ filePath) {
 function normalizeArray(/** @type {unknown} */ value) {
   if (!value) return [];
   return Array.isArray(value) ? value : [value];
-}
-
-function containsLocalPath(/** @type {unknown} */ value) {
-  return /[A-Z]:\\|\\\\|\/Users\/scomo/i.test(JSON.stringify(value));
 }
 
 function containsGeometryPayload(/** @type {unknown} */ value) {
