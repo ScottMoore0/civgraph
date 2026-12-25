@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { byName, masterErrors } from '../../scripts/lib/holdings.mjs';
+import { byName, masterErrors, unknownSourceIds } from '../../scripts/lib/holdings.mjs';
 import { updateMaster } from '../../scripts/lib/holdings-write.mjs';
 import { SOURCE_STAGE, checkSourceMove } from '@civgraph/intake/source-stages.mjs';
 
@@ -33,8 +33,9 @@ test('a row with the fuller record fits, and so does an old row', () => {
   assert.deepEqual(masterErrors(list(full(), row('beta'))), []);
 });
 
-test('two rows cannot claim one name; a rule must be a regular expression; a watch needs an address', () => {
-  assert.match(masterErrors(list(full(), row('beta', { aka: { plugins: ['alpha-old'] } }))).join(), /beta: plugins alpha-old is also claimed by alpha/);
+test('a name elsewhere cannot be another row\'s id; a rule must be a regular expression; a watch needs an address', () => {
+  assert.match(masterErrors(list(full(), row('beta', { aka: { plugins: ['alpha'] } }))).join(), /beta: plugins alpha is a row's own id/);
+  assert.deepEqual(masterErrors(list(full(), row('beta', { aka: { plugins: ['alpha-old'] } }))), [], 'two rows may share a name');
   assert.match(masterErrors(list(row('beta', { match: { maps: '(' } }))).join(), /match\.maps is not a regular expression/);
   assert.match(masterErrors(list(row('beta', { match: { none: 'private', maps: 'x' } }))).join(), /nothing to look for/);
   assert.match(masterErrors(list(row('beta', { watch: { how: 'http', every: 'month' } }))).join(), /watch has no url/);
@@ -47,10 +48,12 @@ test('a history is in order and ends at the stage the row is at', () => {
 });
 
 test('a source is found by its own id and by its names elsewhere, each in its own place', () => {
-  const master = list(full(), row('beta'));
-  assert.equal(byName(master, 'plugins').get('alpha-old')?.id, 'alpha');
-  assert.equal(byName(master, 'plugins').get('beta')?.id, 'beta');
-  assert.equal(byName(master, 'batches').get('alpha-old'), undefined);
+  const master = list(full(), row('beta', { aka: { plugins: ['alpha-old'], batches: ['census'] } }));
+  const ids = (kind, name) => byName(master, kind).get(name)?.map((s) => s.id);
+  assert.deepEqual(ids('plugins', 'alpha-old'), ['alpha', 'beta']);
+  assert.deepEqual(ids('plugins', 'beta'), ['beta']);
+  assert.equal(ids('batches', 'alpha-old'), undefined);
+  assert.deepEqual(unknownSourceIds(master, ['alpha', 'alpha-old', 'census', 'site:a.example', 'gamma']), ['site:a.example', 'gamma']);
 });
 
 const facts = { rights: 'public', replaceable: 'no', secondCopy: 'yes', extracted: 'all', download: { manifest: 'm' }, quality: { sample: 10, errors: 0 } };

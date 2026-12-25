@@ -32,6 +32,25 @@ test('the CLI reports PASS and exit 0 for a valid batch', () => {
   assert.match(lines.at(-1), /^PASS: test-batch is valid/);
 });
 
+test('a source the holdings list does not know fails; without a list a note says it was not checked', () => {
+  const repo = makeRepo();
+  const { dir, manifest } = makeBatch();
+  const run = (command, unknownSources) => {
+    const lines = [];
+    const log = (l) => lines.push(l);
+    return { code: main([command, dir, '--repo', repo], { log, err: log, unknownSources }), text: lines.join('\n') };
+  };
+  const [first] = manifest.sources;
+  const unknown = run('validate', (ids) => ids.filter((id) => id === first.id));
+  assert.equal(unknown.code, 1);
+  assert.match(unknown.text, new RegExp(`ERROR: source ${first.id} is not in the holdings list`));
+  assert.equal(run('plan', () => [first.id]).code, 1);
+  assert.equal(run('validate', () => []).code, 0);
+  const noList = run('validate', () => null);
+  assert.equal(noList.code, 0);
+  assert.match(noList.text, /note: the source names were not checked/);
+});
+
 test('schema: missing fields, wrong types, unknown properties and unknown operation types', () => {
   const { manifest } = makeBatch();
   const bad = { ...manifest, status: 'done', date: '6 Nov 2026', extra: 1 };

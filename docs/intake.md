@@ -40,7 +40,7 @@ relative to the repository root.
 | `id`, `title`, `date`, `status` | `status` is one of draft, staged, committed, uploaded, published, abandoned. A real upload needs `committed` (or `uploaded`, to re-run). |
 | `summary`, `notes` | free text, copied into the report |
 | `repo` | `baseCommit` and `commits`: where the batch was applied |
-| `sources` | `id`, `title`, `publisher`, `url`, `licence`, `rights`, `citation`, `accessed`, `note`. Operations cite them by id. `rights` is one of OGL, CC-BY, CC-BY-SA, public-domain, facts-with-citation, linked-only (an archive Civgraph links to and takes no facts from, as the source ledger's value), owner-permission, unknown: `unknown` fails `validate` (ask the owner instead), and a source with neither `rights` nor `licence` is a warning. |
+| `sources` | `id`, `title`, `publisher`, `url`, `licence`, `rights`, `citation`, `accessed`, `note`. Operations cite them by id. Each `id` is a row of the private holdings list, or a name one records under `aka.batches` or `aka.plugins` (docs/data-pipeline.md). `rights` is one of OGL, CC-BY, CC-BY-SA, public-domain, facts-with-citation, linked-only (an archive Civgraph links to and takes no facts from, as the source ledger's value), owner-permission, unknown: `unknown` fails `validate` (ask the owner instead), and a source with neither `rights` nor `licence` is a warning. |
 | `personalData` | required: `{contains, handling, note}`. `handling` is none, names-only, addresses-to-census-unit or private-not-published, and must be given when `contains` is true. A JSON or CSV the batch puts into the repository with an address-like field (address, agent_address, street, postcode, ...) fails `validate` when `contains` is true, since raw addresses never reach the repository, and warns otherwise. |
 | `preparedBy`, `kinds` | optional: an agent or session label (never an email address), and what the batch is about (maps, elections, persons, ...) |
 | `approvals` | `[{step: apply/upload/publish, date, note}]`: the owner's approvals, recorded by the main session from what the owner said in chat, never by a subagent. A real upload needs an `upload` entry. |
@@ -81,7 +81,8 @@ Each has an `id` (unique), a `type`, and optionally `note` and `sources`.
 ## The commands
 
 **validate** checks the manifest against the schema; that operation and source ids are
-unique and cited sources exist; that every batch file exists (and matches its `sha256`);
+unique and cited sources exist; that the holdings list knows every source id (where the list is
+not on the machine, as in CI, a note says they were not checked); that every batch file exists (and matches its `sha256`);
 that map ids, layer ids and R2 keys are not repeated; that every file an upload sends is in
 the repository or copied in by the batch; that no R2 prefix is so broad it would list or
 rewrite the whole of `data/maps/`; that every R2 key is covered by
@@ -160,8 +161,8 @@ Every source under `scripts/ingest/<source>/` is a plugin: `plugin.mjs` beside t
 scripts names the source's publishers and rights, its personal-data handling, and every file in
 the folder as a **step** (a script the plugin runs), a **helper** (a module the steps import), a
 **research** tool (writes nothing the site uses) or **data**. `npm run intake -- plugins --check`
-lists them and fails on a file nothing accounts for; `tests/intake/ingest-plugins.test.mjs` holds
-that, and that every step whose script fetches from outside is flagged `network`.
+lists them and fails on a file nothing accounts for, and on a source id the holdings list does not
+know (`run` refuses it too); `tests/intake/ingest-plugins.test.mjs` holds the first, and that every step whose script fetches from outside is flagged `network`.
 
 ```
 npm run intake -- plugins [--check]

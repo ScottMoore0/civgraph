@@ -21,6 +21,33 @@ broken row is named and set aside, and the rest is still checked.
 - **To make one:** `npm run holdings:copy` lists what lacks a copy and writes nothing. Add
   `-- --ids <id> --yes --record` to copy, prove and record a source, and `-- --ids <id> --verify
   --record` to check it again. It only adds files.
+- **The list is changed only by a program**, through `updateMaster` (`scripts/lib/holdings-write.mjs`):
+  it takes a lock, keeps the old list, and refuses a change that leaves a new error.
+
+### From A Lead To The Site
+
+Every command below says what it would do and writes only with `--yes`.
+
+| Step | Command | What it needs |
+|---|---|---|
+| A lead is obtained | `npm run holdings:lead -- <lead id> <source id>...` (`--from <file>` for many) | a row that holds something |
+| Downloaded: `raw` | `npm run holdings:move -- <id> raw --proof "<words>" --from <address> --licence "<as read>" --manifest <file list>` | the file list with checksums, on this machine |
+| Safe: `stored` | `npm run holdings:move -- <id> stored --proof "<words>"` | a second copy on another disk, or it can be downloaded again |
+| Taken out: `extracted` | `... <id> extracted --extracted part --proof "<words>"` | rows that name the source and the page |
+| Tested: `checked` | `... <id> checked --sample 100 --errors 1 --how "<words>" --proof "<words>"` | an error rate from a sample |
+| On the site: `live` | `npm run holdings:live -- --commit <commit> --batch <batch-dir>` (or `--ids`) | a finished publish: the commit is on `origin/main` |
+
+- **The stages are one table** (`packages/intake/src/source-stages.mjs`). A move the table does not
+  list, or whose proof is missing, is refused. A move back needs only its reason. Each move adds a
+  line to the row's `history`: stage, date, who and proof.
+- **After each publish**, once `publish.sh` has finished, run `holdings:live` with the pushed commit
+  and the batches that went in. It moves only sources that are `checked`, and names the others with
+  the reason.
+- **Names elsewhere** are in the row's `aka`: its leads, its ids in the ingest plug-ins and in intake
+  batches. One name may stand for several rows (`census` is the reports of every year), but never
+  for another row's own id.
+- **A lead's own `held` is a guess by web address**, not a record that it was obtained.
+  `npm run holdings:lead -- --held` lists those still to judge. The leads file is the list's `leadsFile`.
 
 ## Source Holdings To Back Up
 
