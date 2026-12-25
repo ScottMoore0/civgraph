@@ -44,7 +44,7 @@ import {
   budgetProblems, provenanceFiles, readProvenance, slimProvenance, writeProvenance,
 } from '@civgraph/loader/election-provenance.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
-import { unregisteredSourceKinds } from '@civgraph/registries/source-kinds.mjs';
+import { unregisteredSourceKinds, withArticleKind } from '@civgraph/registries/source-kinds.mjs';
 import { withLinkHealth } from '@civgraph/core/link-health.mjs';
 import { SITE } from '@civgraph/config/config.js';
 import { creditsFromLedger, withCredit } from '../lib/credited-sources.mjs';
@@ -990,7 +990,7 @@ function build() {
       constituency: c.constituency,
       status,
       relatedWikipedia: extra?.relatedWikipedia ?? article?.url ?? null,
-      sources: sources.map((s) => withLinkHealth(withCredit(s, credits), deadLinks, SITE.dataOrigin)),
+      sources: sources.map((s) => withLinkHealth(withCredit(withArticleKind(s), credits), deadLinks, SITE.dataOrigin)),
       ...(figures ? { figures } : {}),
       ...(legislation.byElection.has(`${c.body}__${c.date}`) ? { legislation: legislation.byElection.get(`${c.body}__${c.date}`) } : {}),
     };
