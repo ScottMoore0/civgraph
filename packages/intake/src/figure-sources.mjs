@@ -19,7 +19,7 @@ import { batchPath, repoPath } from './batch.mjs';
 import { contestFiles } from './contest-files.mjs';
 
 /** @typedef {import('./batch.mjs').Batch} Batch */
-/** @typedef {Record<string, any>} Json */
+/** @typedef {Record<string, unknown>} Json */
 
 const CONTEST_DIR = 'data/elections-source/data/elections/';
 const STATISTICS_DIR = 'data/database/data-entries/';
@@ -34,7 +34,7 @@ export function correctionErrors(record, file) {
   // A correction of an id, a note or a date changes no figure.
   if (figures?.length === 0) return [];
   if (!titled(record['source'])) {
-    const whole = record['volume'] || titled(file['source']) || titled(file['provenance']?.source);
+    const whole = record['volume'] || titled(file['source']) || titled(/** @type {Json | undefined} */ (file['provenance'])?.['source']);
     return whole ? [] : ['names no source for the figure it gives: add "source" with a title'];
   }
   const others = /** @type {unknown[]} */ (record['additionalSources'] ?? []).filter(titled).length;
