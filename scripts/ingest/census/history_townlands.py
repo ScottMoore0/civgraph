@@ -97,7 +97,7 @@ class Row:
         self.weak = {c for f in rec.get('flags', []) if f.startswith('weak:') for c in f[5:].split(',')} if not passed else set()
         self.reads, self.named, self.total, self.eye_name, self.eye_parish = {}, False, False, '', ''
         self.acres_with_another, self.book_of_1881, self.paired = False, {}, False
-        self.printed_in, self.partial = '', False
+        self.printed_in, self.partial, self.sound = '', False, False
         self.doubt, self.added_up, self.sheets, self.lines = False, {}, {}, {}
         self.id = re.sub(r'\.0$', '', (cross or {}).get('townland_id', ''))
         self.match = (cross or {}).get('match', '')
@@ -393,6 +393,115 @@ def other_halves(books, gaz, sizes, by_name, n):
                 rs[0].doubt = True      # another book has the townland's whole ground, this one part of it
 
 
+BY_PEOPLE = 'the people other books print'
+
+
+def placed_by_people(books, gaz, sizes):
+    """Gives a line that is nobody's to the townland of its name which its book lacks, where every other book that has the
+    townland prints the same people for every year both have: ten or more in one year, or some in two. Under another
+    parish its acres must be another book's too, or its people alike in two years. Returns how many."""
+    own, near = collections.defaultdict(lambda: collections.defaultdict(list)), collections.defaultdict(set)
+    for book, rows in books.items():
+        for r in rows:
+            if r.id and not r.town and not r.total:
+                own[r.id][book].append(r)
+    for i in own:
+        for word in readings.plain(gaz[i]['name']).split() if i in gaz else ():
+            near[word[:3]].add(i)
+    n = 0
+    for book in BOOKS:
+        claims = []
+        for r in once_each([r for r in books.get(book, ()) if not r.id and not r.town and not r.total and not is_part(r)]):
+            mine = shared_people([r])
+            if not any(mine.values()):
+                continue
+            for i in sorted({i for word in readings.plain(r.eye_name or r.label).split() for i in near.get(word[:3], ())}, key=int):
+                score = name_score(r, gaz[i])
+                if own[i].get(book) or score < .6 or i not in sizes or far_off(r, sizes[i]):
+                    continue
+                others = {b: once_each(rows) for b, rows in own[i].items() if not any(q.doubt or q.partial for q in rows)}
+                theirs = {b: shared_people(rows) for b, rows in others.items()}
+                pairs = {(c, mine[c], t[c]) for t in theirs.values() for c in mine if c in t}
+                alike = {c for c, v, w in pairs if v == w > 0}
+                if any(v != w for _, v, w in pairs) or not alike or max(mine[c] for c in alike) < 10 and len(alike) < 2:
+                    continue
+                a = printed_acres(r)
+                acreage = a is not None and any(None not in (x := [printed_acres(q) for q in rows]) and abs(sum(x) - a) <= max(.3, .01 * a) for rows in others.values())
+                if (acreage or len(alike) > 1 or score >= .88 and parish_fits(r, gaz[i]) is not False) and (score >= .88 or acreage and len(alike) > 1):
+                    claims.append((r, i))
+        lines, places = collections.Counter(id(r) for r, _ in claims), collections.Counter(i for _, i in claims)
+        for r, i in claims:
+            if lines[id(r)] == places[i] == 1:
+                r.id, r.match = i, BY_PEOPLE
+                own[i][book].append(r)
+                n += 1
+    return n
+
+
+def plainly_its(r, g, alone):
+    """Whether a line has the townland's very name, under its parish (or a heading not read, where the county has one of the name)."""
+    fits = parish_fits(r, g)
+    return r.match == BY_PEOPLE or name_score(r, g) >= .95 and not is_part(r) and (bool(fits) or fits is None and alone)
+
+
+def rest_may_be(line, lines, g, size):
+    """Whether a line of the townland's name that is nobody's may be the rest of its ground: its acres were not read, or
+    are no more than the map has left."""
+    a = printed_acres(line)
+    return any((x := printed_acres(r)) is None or a + x <= 1.08 * size for r in lines if name_score(r, g) >= .88)
+
+
+def same_place(r, o):
+    """Whether two books' lines print the same people for every year both have, ten or more in one of them."""
+    mine, theirs = shared_people([r]), shared_people([o])
+    both = [c for c in mine if c in theirs]
+    return all(mine[c] == theirs[c] for c in both) and max((mine[c] for c in both), default=0) >= 10
+
+
+def same_ground_twice(books, gaz, sizes):
+    """Marks as sound the one line of a townland whose acres are not the map's but are printed the same in another book, both
+    under its very name and parish, with no line left over in either book that may be the rest of it: the bounds, or the
+    map, are what changed. Its people are the townland's, on the acres printed with them. Returns how many townlands."""
+    alone_of_name = collections.Counter(readings.plain(g['name']) for g in gaz.values())
+    own, spare = collections.defaultdict(lambda: collections.defaultdict(list)), {}
+    for book, rows in books.items():
+        spare[book] = collections.defaultdict(list)
+        for r in rows:
+            if r.town or r.total:
+                continue
+            if r.id:
+                own[r.id][book].append(r)
+            else:
+                for word in {w[:3] for w in readings.plain(r.eye_name or r.label).split()}:
+                    spare[book][word].append(r)
+    n = 0
+    for i, by_book in own.items():
+        if i not in gaz or i not in sizes:
+            continue
+        g, size, lines = gaz[i], sizes[i], {}
+        alone = alone_of_name[readings.plain(g['name'])] == 1
+        for book, rows in by_book.items():
+            once = once_each(rows)
+            if book not in BOOKS or len(once) != 1 or not printed_acres(once[0]) or not plainly_its(once[0], g, alone):
+                continue
+            left = {id(r): r for w in readings.plain(g['name']).split() for r in spare[book][w[:3]]}.values()
+            if not rest_may_be(once[0], once_each([once[0], *left])[1:], g, size):
+                lines[book] = once[0]
+        sound = set()
+        for book, r in lines.items():
+            a = printed_acres(r)
+            if any(b != book and abs(printed_acres(o) - a) <= max(.3, .01 * a) for b, o in lines.items()):
+                sound.add(book)
+        # the people of a line that is the townland's whole ground, printed again: the same place, whatever its acres were read as
+        whole = {b for b, r in lines.items() if not r.doubt and not r.partial and close(printed_acres(r), size)}
+        while more := {b for b in lines if b not in sound | whole and any(same_place(lines[b], lines[o]) for o in sound | whole)}:
+            sound |= more
+        for q in (q for b in sound for q in by_book[b]):
+            q.sound, q.doubt, q.partial = True, False, False
+        n += any(r.sound for r in lines.values())
+    return n
+
+
 def own_lines(books, gaz, sizes):
     """Leaves each line with the townland it is, by parish and by acres, and none added to another townland's of the same
     name. Returns how many were moved each way."""
@@ -553,6 +662,9 @@ def own_lines(books, gaz, sizes):
     n["another place's lines, by the years other books print"] += another_places_lines(books, gaz, sizes)
     other_halves(books, gaz, sizes, by_name, n)
     other_halves(books, gaz, sizes, by_name, n)      # again, with the lines the first round let go
+    same_ground_twice(books, gaz, sizes)
+    n['placed by the people other books print'] = placed_by_people(books, gaz, sizes)
+    n['ground another book prints the same'] = same_ground_twice(books, gaz, sizes)      # with the lines just placed
     return n
 
 
@@ -915,12 +1027,15 @@ def neighbours(p, un):
             yield a, v, b, w
 
 
-def sudden(mine, p, un):
+def sudden(mine, p, un, one_place=lambda a, b: False):
     """The years beside a change of more than three times that no book shows on its own lines: two books' lines may not be
-    one place's. A figure two books print alike stays."""
+    one place's. A figure two books print alike stays, and so does one whose lines are plainly one place's."""
     out, people = set(), whole_people(mine)
     for a, v, b, w in neighbours(p, un):
         if any(q.get(f'p{a}') == v and q.get(f'p{b}') == w for q in people.values()):
+            continue
+        from_ = [[k for k in BOOKS_OF[y] if people.get(k, {}).get(f'p{y}') == x] for y, x in ((a, v), (b, w))]
+        if any(one_place(j, k) for j in from_[0] for k in from_[1]):
             continue
         for y, x in ((a, v), (b, w)):
             if sum(q.get(f'p{y}') == x for q in people.values()) < 2:
@@ -1116,7 +1231,11 @@ def county(slug, series, land_dir, sizes):
             if a is not None and not ok:
                 again = any(o[0] is not None and abs(o[0] - a) < .01 for k, o in areas.items() if k != b)
                 areas[b] = (a, again or bool(size and close(a, size)))
-        ground = {b: covers(b, areas, size) and not any(r.partial for r in mine.get(b, ())) for b in areas}
+        sound = {b for b in areas if mine.get(b) and all(r.sound for r in mine[b])}
+        for b in sound:
+            a = areas[b][0]
+            areas[b] = (a, areas[b][1] or any(k in sound and abs(areas[k][0] - a) <= max(.3, .01 * a) for k in areas if k != b))
+        ground = {b: b in sound or covers(b, areas, size) and not any(r.partial for r in mine.get(b, ())) for b in areas}
         loosely = {b: a is None or size is None or abs(a - size) <= max(4, .15 * size) or any(o and k != b and abs(a - o) <= max(4, .15 * o) for k, (o, _) in areas.items())
                    for b, (a, _) in areas.items()}
         for b in BOOKS:
@@ -1140,7 +1259,7 @@ def county(slug, series, land_dir, sizes):
             un = [x for x in un if x != str(y)]
             nought.add(y)
             tally['noughts withheld'] += 1
-        for screen, years in (('books', books_disagree(mine, differ, areas)), ('jump', sudden(mine, p, un))):
+        for screen, years in (('books', books_disagree(mine, differ, areas)), ('jump', sudden(mine, p, un, lambda a, b: {a, b} <= sound))):
             for y in years:
                 if str(y) not in un and p[f'Population_{y}'] != '':
                     un.append(str(y))
