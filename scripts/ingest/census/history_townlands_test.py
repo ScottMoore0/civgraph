@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Which printed lines are a townland's, and when a figure stands: cases from the books.
 Usage: python scripts/ingest/census/history_townlands_test.py"""
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import history_townland_readings as readings
@@ -106,6 +109,75 @@ class OwnLines(unittest.TestCase):
         a.reads = {'readM': {'area': ((2714, 3, 0), True), 'p1901': (3016, False)}}
         place({'1891': [b], '1901': [a]}, {'1': ('Coolyhane', 'Macroom')}, {'1': 287})
         self.assertEqual((a.id, b.id), ('', '1'))
+
+
+class SameGround(unittest.TestCase):
+    GAZ, SIZE = {'1': ('Ballykeel', 'Aghagallon')}, {'1': 300}
+
+    def test_acres_two_books_print_alike_are_the_townlands(self):
+        a = line('1851', '1', 'Ballykeel', 'Aghagallon', (220, 1, 36), {'p1841': 112, 'p1851': 127})
+        b = line('1891', '1', 'Ballykeel', 'Aghagallon', (220, 1, 36), {'p1851': 127, 'p1891': 60})
+        place({'1851': [a], '1891': [b]}, self.GAZ, self.SIZE)
+        self.assertTrue(a.sound and b.sound and not a.doubt)
+
+    def test_a_part_of_a_townland_is_not_made_sound(self):
+        for label in ('Ballykeel, pt. of', 'Ballykeel, partof', 'Ballykeel, pi, of', 'Ballykeel, partot'):
+            a = line('1851', '1', label, 'Aghagallon', (220, 1, 36), {'p1841': 112, 'p1851': 127})
+            b = line('1891', '1', label, 'Aghagallon', (220, 1, 36), {'p1851': 127, 'p1891': 60})
+            place({'1851': [a], '1891': [b]}, self.GAZ, self.SIZE)
+            self.assertFalse(a.sound or b.sound, label)
+
+    def test_a_row_read_one_line_off_is_not_made_sound(self):
+        a = line('1891', '1', 'Ballard', 'Ballykine', (483, 0, 10), {'p1881': 72, 'p1891': 61})
+        b = line('1901', '1', 'Ballard', 'Ballykine', (483, 0, 10), {'p1881': 39, 'p1891': 23, 'p1901': 10})
+        c = line('1911', '1', 'Ballard', 'Ballykine', (483, 0, 10), {'p1891': 61, 'p1901': 55, 'p1911': 55})
+        place({'1891': [a], '1901': [b], '1911': [c]}, {'1': ('Ballard', 'Ballykine')}, {'1': 600})
+        self.assertEqual((a.sound, b.sound, c.sound), (True, False, True))
+
+    def test_a_line_of_nobodys_goes_to_the_townland_of_its_people(self):
+        a = line('1851', '', 'Foulkstown', 'Fethard', (300, 0, 0), {'p1841': 80, 'p1851': 64})
+        b = line('1891', '1', 'Foulkstown', 'Fethard', (300, 1, 24), {'p1851': 64, 'p1891': 20})
+        place({'1851': [a], '1891': [b]}, {'1': ('Foulkstown', 'Fethard')}, {'1': 300})
+        self.assertEqual(a.id, '1')
+        a = line('1851', '', 'Foulkstown', 'Fethard', (300, 0, 0), {'p1841': 80, 'p1851': 65})
+        b = line('1891', '1', 'Foulkstown', 'Clonmel', (90, 1, 24), {'p1851': 64, 'p1891': 20})
+        T.placed_by_people({'1851': [a], '1891': [b]}, {'1': {'id': '1', 'name': 'Foulkstown', 'parish': 'Fethard'}}, {'1': 300})
+        self.assertEqual(a.id, '')
+
+
+class SecondReader(unittest.TestCase):
+    HOUSES = {'h1841': 26, 'hi1841': 25, 'hu1841': 1, 'hb1841': 0}
+
+    def test_houses_both_machines_read_stand(self):
+        r = line('1851', '1', 'X', 'Y', None, {**self.HOUSES, 'p1841': 144}, passed=False)
+        self.assertFalse(T.total([r], 'h1841')[1])
+        r.second = dict(self.HOUSES)
+        self.assertTrue(T.total([r], 'h1841')[1])
+        r.second['hi1841'] = 23
+        self.assertFalse(T.total([r], 'h1841')[1])
+
+    def test_a_total_does_not_carry_a_figure_the_second_reader_sees_otherwise(self):
+        r = line('1851', '1', 'X', 'Y', None, {**self.HOUSES, 'p1841': 144}, passed=True)
+        r.second = {'h1841': 36, 'p1841': 114}
+        self.assertFalse(T.total([r], 'h1841')[1] or r.settle('p1841')[1])
+        r.second = {'p1841': 144}
+        self.assertTrue(r.settle('p1841')[1])
+
+    def test_a_line_in_doubt_is_not_made_sure_by_it(self):
+        r = line('1851', '1', 'X', 'Y', None, dict(self.HOUSES), passed=False)
+        r.second, r.doubt = dict(self.HOUSES), True
+        self.assertFalse(T.total([r], 'h1841')[1])
+
+    def test_houses_two_readers_saw_alike(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'lines').mkdir()
+            eyes = {'hi1841': 7, 'hu1841': 1, 'hb1841': 0, 'h1841': 8, 'p1841': 40}
+            for other, stands in ((eyes, True), ({**eyes, 'hi1841': 6}, False)):
+                r = line('1851', '1', 'X', 'Y', None, {'h1841': 3}, passed=False)
+                x = {'part': 1, 'page': 1, 'y': 100, 'label': 'X', 'joint': [], 'readings': [eyes, other]}
+                (Path(d) / 'lines' / 'Clare-1851.json').write_text(json.dumps([x]), encoding='utf-8')
+                readings.read_again({'1851': [r]}, Path(d), 'Clare')
+                self.assertEqual((T.total([r], 'h1841')[1], r.settle('p1841')[:2]), (stands, (40, True)))
 
 
 class Figures(unittest.TestCase):

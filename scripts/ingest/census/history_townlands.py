@@ -12,10 +12,13 @@ Read from the county books of 1851, 1891, 1901 and 1911 (CSO historical reports)
   TOWNLAND_STRICT   1: a printed total confirms nothing (to count what rests on totals alone)
 
 What a figure must pass to be given as it stands:
-  - two readings made apart agree on it (the program's, those by eye, or two books that print it), or
+  - two readings made apart agree on it (the program's, those by eye, a second machine reader's, or two books that print it), or
   - the program read it, no other reading differs, and the townlands of its parish or division then added to the printed
     total. No reading is ever chosen because a total comes out.
-and the book's lines must cover the townland's ground (its printed acres near the map's, or near the other books').
+and the book's lines must cover the townland's ground (its printed acres near the map's, or near the other books'). Where two
+books print the same acres for the one line under its very name and parish, the bounds or the map are what differ, and the
+line is the townland's (same_ground_twice). The second machine reader never learned from the county it reads: of 369,658
+figures already confirmed by eye on which it agreed with the first, 115 were wrong, 1 in 3,200 (25 December 2026).
 Otherwise it is given and named in the row's Unclear column, and no map or change uses it. Where two books print different
 figures, the earlier book's is given and both are named in the about table's Books_differ.
 
@@ -96,6 +99,8 @@ class Row:
         self.adds = rec['arith'] != 'failed'
         self.weak = {c for f in rec.get('flags', []) if f.startswith('weak:') for c in f[5:].split(',')} if not passed else set()
         self.reads, self.named, self.total, self.eye_name, self.eye_parish = {}, False, False, '', ''
+        self.second = {}        # the second machine reader's figures
+        self.houses_by_eye = set()        # the years whose houses two readers made out alike
         self.acres_with_another, self.book_of_1881, self.paired = False, {}, False
         self.printed_in, self.partial, self.sound = '', False, False
         self.doubt, self.added_up, self.sheets, self.lines = False, {}, {}, {}
@@ -126,6 +131,22 @@ class Row:
     def program(self, m):
         return self.area if m == 'area' else self.val if m == 'val' else self.values.get(m)
 
+    def read_otherwise(self, m):
+        """Whether the second machine reader plainly made out another figure in the cell: a printed total does not settle it."""
+        return self.values.get(m) is not None and m[-4:] not in self.houses_by_eye and self.second.get(m, self.values[m]) != self.values[m]
+
+    def read_twice(self, m):
+        """Whether the second machine reader made out the same count of houses, and the same inhabited, empty and being built,
+        which add to it."""
+        if m[0] != 'h' or self.doubt:
+            return False
+        if m[-4:] in self.houses_by_eye:
+            return True
+        if not self.adds:
+            return False
+        cells = [c for c in (f'{k}{m[-4:]}' for k in ('h', 'hi', 'hu', 'hb')) if self.values.get(c) is not None]
+        return m in cells and all(self.second.get(c) == self.values[c] for c in cells)
+
     def settle(self, m):
         """(figure, whether it stands, what it stands on) of one measure: 'two readings', 'total' or ''."""
         v, good, on = self.reading(m)
@@ -140,7 +161,9 @@ class Row:
         if m in self.added_up and (mine is not None and same_figure(m, self.added_up[m], mine) or not seen):
             seen.append(self.added_up[m])     # a reader's sum of males and females: it bears out the program's reading only
         if not seen:
-            by_total = {'area': self.area_ok, 'val': self.val_ok}.get(m, self.passed)
+            if mine is not None and self.second.get(m) == mine:
+                return mine, True, 'two readings'
+            by_total = {'area': self.area_ok, 'val': self.val_ok}.get(m, self.passed) and not self.read_otherwise(m)
             return mine, bool(mine is not None and by_total and not STRICT), 'total' if by_total else ''
         votes = collections.Counter()
         for v in seen:
@@ -458,6 +481,17 @@ def same_place(r, o):
     return all(mine[c] == theirs[c] for c in both) and max((mine[c] for c in both), default=0) >= 10
 
 
+def slipped(r, others):
+    """Whether a line's people are none of those the other books print for the place in the years they share: its figures are
+    a neighbour's, the row read one line up or down (Ballard and Bahana in the 1901 book). One year is enough where the line
+    was already in doubt."""
+    mine, same = shared_people([r]), []
+    for o in others:
+        theirs = shared_people([o])
+        same += [mine[c] == theirs[c] for c in mine.keys() & theirs.keys()]
+    return bool(same) and not any(same) and (len(same) > 1 or r.doubt)
+
+
 def same_ground_twice(books, gaz, sizes):
     """Marks as sound the one line of a townland whose acres are not the map's but are printed the same in another book, both
     under its very name and parish, with no line left over in either book that may be the rest of it: the bounds, or the
@@ -487,6 +521,7 @@ def same_ground_twice(books, gaz, sizes):
             left = {id(r): r for w in readings.plain(g['name']).split() for r in spare[book][w[:3]]}.values()
             if not rest_may_be(once[0], once_each([once[0], *left])[1:], g, size):
                 lines[book] = once[0]
+        lines = {b: r for b, r in lines.items() if not slipped(r, [o for c, o in lines.items() if c != b])}
         sound = set()
         for book, r in lines.items():
             a = printed_acres(r)
@@ -724,7 +759,7 @@ def name_score(r, g):
 
 
 def is_part(r):
-    return bool(re.search(r'(?i)\bpart of\b|\bpt\b|\(part|\(rural|\(urban', f'{r.eye_name} {r.label}'))
+    return bool(re.search(r'(?i)\b(?:part|p[til])[.,]{0,2}\s?o[ft]\b|\bpt\b|\(part|\(rural|\(urban', f'{r.eye_name} {r.label}'))
 
 
 def shared_people(lines):
@@ -935,7 +970,7 @@ def total(rows, column):
     if column[0] == 'p':
         got = [r.settle(column) for r in rows]
     else:
-        got = [(r.values.get(column), r.passed and not STRICT, 'total') for r in rows]
+        got = [(r.values.get(column), r.passed and not STRICT and not r.read_otherwise(column) or r.read_twice(column), 'total') for r in rows]
     if any(v is None for v, _, _ in got):
         return None
     return sum(v for v, _, _ in got), all(ok for _, ok, _ in got), 'two readings' if all(h == 'two readings' for _, _, h in got) else 'total'
@@ -1182,6 +1217,7 @@ def county(slug, series, land_dir, sizes):
                     on_page[page].append(joined[-1])
             books[book].extend(joined)
             n['lines the program does not have'] += len(joined)
+        n.update(readings.read_again(books, Path(folder), slug))
     for county_, book, page, y, column in LEFT_OUT:
         for r in books.get(book, ()) if county_ == slug else ():
             if (r.page, r.y) == (page, y):
@@ -1290,7 +1326,7 @@ def county(slug, series, land_dir, sizes):
                 un.append(str(y))
         for y in SEXES:
             v, _ = figure(mine, y, 'hi', ground)
-            ok = all(r.adds for r in mine.get(next(b for b in BOOKS_OF[y] if b in BOOKS), []))      # inhabited, empty and being built make the houses
+            ok = all(r.adds or str(y) in r.houses_by_eye for r in mine.get(next(b for b in BOOKS_OF[y] if b in BOOKS), []))      # inhabited, empty and being built make the houses
             good = v is not None and h[f'Houses_{y}'] != '' and v <= h[f'Houses_{y}']
             h[f'Inhabited_{y}'] = v if good else ''
             shown = good and ok and v and y in sure and str(y) not in un

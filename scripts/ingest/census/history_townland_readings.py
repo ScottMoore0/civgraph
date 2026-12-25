@@ -5,7 +5,9 @@ A new figure stands when two readings made apart from each other agree on it. No
 comes out. Folder (TOWNLAND_READINGS): key/ (the lines asked for: page, y, the program's figures, the townland), read/ and
 read2/ (what was read, line by line: `n|A R P|people of each census|L s d`, `!` where the named line was next to the one
 asked for, `}` where one figure is printed for several lines), keyD/, readD/ and readD2/ (single lines read once more, some twice), keyM/, readM/
-and readM2/ (whole blocks read with their names, some twice)."""
+and readM2/ (whole blocks read with their names, some twice), second/ (<county>-<book>.json: the cells as a second machine reader
+made them out, trained on other counties only; it bears out the program's figure,
+or withholds it where it plainly has another), lines/ (<county>-<book>.json: the lines left over, read once more by eye with their houses)."""
 import collections
 import difflib
 import functools
@@ -94,6 +96,11 @@ def attach(books, folder, slug):
         for r in rows:
             at[(r.page, r.y)].append(r)
             page[r.page].append(r)
+        second = folder / 'second' / f'{slug}-{book}.json'
+        if second.exists():
+            made_out = json.loads(second.read_text(encoding='utf-8'))
+            for r in rows:
+                r.second = made_out.get(f'{r.part}:{r.page}:{r.y}', {}) if r.y else {}
         moves = []
         for source, keys in BY_LINE:
             for f in sorted((folder / source).glob(f'{slug}-{book}-*.txt')):
@@ -166,6 +173,32 @@ def attach(books, folder, slug):
                     elif on:
                         new[book].append((source, '', p[0], parish, min(on), {**c, 'sheet': f.stem}))
     return new, n
+
+
+def read_again(books, folder, slug):
+    """Puts the last readings by eye (lines/) on their lines: the people as readings of their own, the houses only where two
+    readers have the same inhabited, empty, being built and all, which add up. Returns how many lines were found."""
+    n = collections.Counter()
+    for book, rows in books.items():
+        path = folder / 'lines' / f'{slug}-{book}.json'
+        if not path.exists():
+            continue
+        for x in json.loads(path.read_text(encoding='utf-8')):
+            here = [r for r in rows if r.page == x['page'] and (r.part == x['part'] and r.y == x['y'] and x['label'] in (r.label, r.eye_name) if x['y']
+                                                                else not r.y and r.eye_name == x['label'])]
+            if len(here) != 1:
+                n['lines read again, not found'] += 1
+                continue
+            r, houses = here[0], [{m: v for m, v in c.items() if m[0] == 'h'} for c in x['readings']]
+            n['lines read again'] += 1
+            for i, c in enumerate(x['readings']):
+                r.reads[f'again{i + 1}'] = {m: (v, m in x['joint']) for m, v in c.items() if m[0] == 'p'}
+            for year in {m[-4:] for m in houses[0]} if len(houses) == 2 else ():
+                a, b = ({k: h.get(f'{k}{year}') for k in ('hi', 'hu', 'hb', 'h')} for h in houses)
+                if a == b and None not in a.values() and a['hi'] + a['hu'] + a['hb'] == a['h']:
+                    r.houses_by_eye.add(year)
+                    r.values = {**r.values, **{f'{k}{year}': v for k, v in a.items()}}
+    return n
 
 
 def same_people(book, r, c):
