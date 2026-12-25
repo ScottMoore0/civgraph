@@ -4335,6 +4335,12 @@
       "provider": [
         "Paddy Matthews"
       ],
+      "references": [
+        {
+          "label": "Ordnance Survey Ireland — Townlands, an earlier edition",
+          "note": "Which edition is not recorded."
+        }
+      ],
       "featureUnit": "Townlands",
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/townlands/Townlands_Cities_Paddy_Matthews.fgb"
@@ -8507,6 +8513,18 @@
       "provider": [
         "Parlconst.org"
       ],
+      "references": [
+        {
+          "label": "Brian M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18(71) (1973), pp. 359-406",
+          "url": "https://doi.org/10.1017/S0021121400025864",
+          "note": "Redistribution of Seats Act 1885: every county but Carlow divided into single-member divisions, all but Antrim and Down keeping their old boundaries; Belfast and Dublin divided into divisions (pp. 365-6). Agrees with this edition and with the 1885 results held here."
+        },
+        {
+          "label": "Stephen A. Royle, 'The Lisburn by-elections of 1863', Irish Historical Studies 25(99) (1987), pp. 277-292",
+          "url": "https://doi.org/10.1017/S0021121400026638",
+          "note": "1885: Lisburn lost its seat and was merged into South Antrim (p. 290). Agrees with this edition and with the 1885 results held here."
+        }
+      ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/parliamentary/PC_1884.fgb"
       },
@@ -8532,6 +8550,23 @@
       "date": 1885,
       "provider": [
         "Parlconst.org"
+      ],
+      "references": [
+        {
+          "label": "Brian M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18(71) (1973), pp. 359-406",
+          "url": "https://doi.org/10.1017/S0021121400025864",
+          "note": "Redistribution of Seats Act 1885: every county but Carlow divided into single-member divisions, all but Antrim and Down keeping their old boundaries; Belfast and Dublin divided into divisions (pp. 365-6). Agrees with this edition and with the 1885 results held here."
+        },
+        {
+          "label": "James H. Murnane, 'Dr James Donnelly, Bishop of Clogher (1865-1893) and the Ascendancy in Monaghan', Clogher Record 12(3) (1987), pp. 265 ff.",
+          "url": "https://doi.org/10.2307/27699243",
+          "note": "Redistribution of Seats Act 1885: Monaghan divided into North and South Monaghan (p. 292). Agrees with this edition."
+        },
+        {
+          "label": "Gerard Moran, 'Philip Callan: The Rise and Fall of an Irish Nationalist MP, 1868-1885', Journal of the County Louth Archaeological and Historical Society 22(4) (1992), pp. 395 ff.",
+          "url": "https://doi.org/10.2307/27729722",
+          "note": "Redistribution of Seats Act 1885: Louth divided into North and South Louth, with Ardee and Collon in South Louth; Dundalk lost its seat (pp. 396, 410). Agrees with this edition and with the 1885 results held here."
+        }
       ],
       "featureUnit": "Constituencies",
       "files": {
@@ -9387,7 +9422,20 @@
       "category": "counties",
       "date": "1955-04-01",
       "provider": [
-        "Tailte Éireann"
+        "Tailte Éireann",
+        "Land & Property Services (OSNI)"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "The provinces are made by joining the counties."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
+          "note": "Open Government Licence v3.0."
+        }
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/Provinces_1955.fgb"
@@ -9978,7 +10026,13 @@
       "slug": "hsct-2007",
       "category": "health",
       "provider": [
-        "Land & Property Services (OSNI)"
+        "Department of Health (NI)"
+      ],
+      "references": [
+        {
+          "label": "Open Data NI — Department of Health trust boundaries",
+          "url": "https://admin.opendatani.gov.uk/dataset/department-of-health-trust-boundaries"
+        }
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/HSCT2007.fgb"
@@ -16420,6 +16474,12 @@
         "Land & Property Services (OSNI)",
         "Electoral Commission"
       ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies (2008) - Open Data NI",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-parliamentary-constituencies-2008"
+        }
+      ],
       "note": "Same boundaries as 2008 Parliamentary Constituencies. Used for 2016 Brexit referendum.",
       "style": {
         "color": "#003399",
@@ -16445,6 +16505,12 @@
         "Land & Property Services (OSNI)",
         "Electoral Commission"
       ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies (2008) - Open Data NI",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-parliamentary-constituencies-2008"
+        }
+      ],
       "note": "Same boundaries as 2008 Parliamentary Constituencies. Used for 2011 AV referendum turnout.",
       "style": {
         "color": "#4169E1",
@@ -16468,6 +16534,16 @@
       "cloneOf": "pc-1995",
       "provider": [
         "Parlconst.org"
+      ],
+      "references": [
+        {
+          "label": "Boundary Commission for Northern Ireland: Fourth Periodical Report on Parliamentary Constituencies and Second Supplementary Report (Cm 2949, HMSO, October 1995)"
+        },
+        {
+          "label": "Parliamentary Constituencies (Northern Ireland) Order 1995 (S.I. 1995 No. 2992)",
+          "url": "https://www.legislation.gov.uk/uksi/1995/2992/contents/made",
+          "note": "Made 23 November 1995; gave effect to the Fourth Periodical Report. First used at the 1997 general election."
+        }
       ],
       "note": "Same boundaries as 1995 Parliamentary Constituencies. Used for 1998 Good Friday Agreement referendum.",
       "style": {
@@ -16493,6 +16569,13 @@
       "provider": [
         "Land & Property Services (OSNI)"
       ],
+      "references": [
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+          "note": "Open Government Licence v3.0."
+        }
+      ],
       "note": "Northern Ireland as a single constituency for the 1975 EEC referendum.",
       "style": {
         "color": "#003399",
@@ -16516,6 +16599,13 @@
       "cloneOf": "ni-1921",
       "provider": [
         "Land & Property Services (OSNI)"
+      ],
+      "references": [
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+          "note": "Open Government Licence v3.0."
+        }
       ],
       "note": "Northern Ireland as a single constituency for the 1973 Border Poll.",
       "style": {
