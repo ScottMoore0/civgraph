@@ -72,10 +72,10 @@ export function makeBatch(overrides = {}) {
     { id: 'plu-ni-1924-04-01', op: 'add-reference', ref: { label: 'S.R. & O. 1948 No. 281', url: 'https://www.legislation.gov.uk/nisro/1948/281/contents/made' } },
   ]);
   writeFile(dir, 'corrections/seats.json', [
-    { electionKey: 'e1', constituency: 'A', field: 'seats', proposedValue: 2 },
-    { electionKey: 'e2', constituency: 'B', field: 'seats', proposedValue: 3 },
+    { electionKey: 'e1', constituency: 'A', field: 'seats', proposedValue: 2, source: { title: 'Belfast Gazette, 5 January 1923, p. 9' } },
+    { electionKey: 'e2', constituency: 'B', field: 'seats', proposedValue: 3, source: { title: 'Belfast Gazette, 5 January 1923, p. 9' } },
   ]);
-  writeFile(dir, 'elections/council/1923-01-15/ward-a.json', { area: 'Ward A' });
+  writeFile(dir, 'elections/council/1923-01-15/ward-a.json', { area: 'Ward A', source: { title: 'Belfast Gazette, 5 January 1923, p. 9' }, figureSources: { all: 1 } });
   const manifest = {
     schemaVersion: 1,
     id: 'test-batch',
