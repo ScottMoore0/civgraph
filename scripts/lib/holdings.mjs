@@ -45,7 +45,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ date: string, from: string, licence: string, licenceRead: string, manifest: string, note?: string }} Download */
 /** @typedef {{ stage: SourceStage, date: string, by: 'owner' | 'session' | 'publish' | 'copy-tool', proof: string }} Move */
 /** @typedef {{ date: string, sample: number, errors: number, how: string }} Quality */
-/** @typedef {{ how: 'ckan' | 'arcgis' | 'http' | 'pxstat' | 'by-hand', url?: string, every: 'month' | 'quarter' | 'year', note?: string, seen?: { date: string, value: string, held?: string } }} Watch */
+/** @typedef {import('@civgraph/intake/source-watch.mjs').Watch} Watch */
 /** @typedef {{ who: 'owner' | 'rights' | 'work' | 'outside', since: string, why: string }} BlockedBy */
 /** A source the site cites and Civgraph has no copy of. @typedef {{ kind: 'website' | 'newspaper' | 'book' | 'paper' | 'publisher' | 'record', noted: string }} CitedOnly */
 /**
@@ -64,7 +64,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ path: string, class: string, note: string, bytes?: number | null, files?: number | null }} Folder */
 /**
  * @typedef {{
- *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string, copyRoot?: string,
+ *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string, copyRoot?: string, leadsFile?: string,
  *   ledger?: { asOf: string, description: string, policy: string, liveStores: Record<string, unknown> },
  *   roots: Root[], folders: Folder[], snapshots?: Snapshot[], sources: Source[]
  * }} Master
@@ -173,24 +173,19 @@ export function masterErrors(master) {
 export const AKA_KINDS = /** @type {const} */ (['leads', 'plugins', 'batches', 'datasets']);
 
 /**
- * What is wrong with the thread from a lead to the site: a name elsewhere that two rows claim, a
- * rule that is not a regular expression, or a history that is out of order or stops short of the
- * stage the row says. Rows without these fields are left alone.
+ * What is wrong with the thread from a lead to the site: a name elsewhere that is another row's own
+ * id, a rule that is not a regular expression, or a history that is out of order or stops short of
+ * the stage the row says. Rows without these fields are left alone.
  * @param {Source[]} sources
  * @returns {string[]}
  */
 function threadErrors(sources) {
   /** @type {string[]} */
   const errors = [];
-  /** @type {Map<string, string>} */
-  const claimed = new Map();
+  const ids = new Set(sources.map((s) => s.id));
   for (const s of sources) {
     for (const kind of AKA_KINDS) {
-      for (const name of s.aka?.[kind] ?? []) {
-        const other = claimed.get(`${kind} ${name}`);
-        if (other) errors.push(`${s.id}: ${kind} ${name} is also claimed by ${other}`);
-        claimed.set(`${kind} ${name}`, s.id);
-      }
+      for (const name of s.aka?.[kind] ?? []) if (ids.has(name)) errors.push(`${s.id}: ${kind} ${name} is a row's own id; it needs no other name`);
     }
     for (const [part, rule] of Object.entries(s.match ?? {})) {
       if (typeof rule !== 'string' || part === 'none') continue;
@@ -208,15 +203,36 @@ function threadErrors(sources) {
 
 /**
  * The rows by every name they go by in one place (plugins, batches, leads or the data index): their
- * own id, and the names under `aka`. One name is one row.
+ * own id, and the names under `aka`. One name may be several rows: a plug-in or a website that
+ * draws on several sources has one name for them all ("census" is the reports of every year).
  * @param {Master} master @param {typeof AKA_KINDS[number]} kind
- * @returns {Map<string, Source>}
+ * @returns {Map<string, Source[]>}
  */
 export function byName(master, kind) {
-  const names = new Map(master.sources.map((s) => [s.id, s]));
-  for (const s of master.sources) for (const name of s.aka?.[kind] ?? []) names.set(name, s);
+  /** @type {Map<string, Source[]>} */
+  const names = new Map(master.sources.map((s) => [s.id, [s]]));
+  for (const s of master.sources) for (const name of s.aka?.[kind] ?? []) names.set(name, [...(names.get(name) ?? []), s]);
   return names;
 }
+
+/**
+ * The source ids no row goes by. A batch's ids may be either kind: one that a plug-in made keeps
+ * the plug-in's ids.
+ * @param {Master} master @param {readonly string[]} ids
+ */
+export function unknownSourceIds(master, ids) {
+  const known = [byName(master, 'plugins'), byName(master, 'batches')];
+  return ids.filter((id) => !known.some((names) => names.has(id)));
+}
+
+/**
+ * Whether Civgraph has anything of a source: a stage past `not-held`, or, where the stage is not
+ * known, a place that is not made from it. (A source read on its own site may have no place here.)
+ * @param {Source} source
+ */
+export const holdsSomething = ({ stage, locations }) => (stage.reached === 'unknown'
+  ? locations.some((l) => l.role !== 'derived' && l.store !== 'd1')
+  : stage.reached !== 'not-held');
 
 /** A path as compared: forward slashes, no trailing slash, lower case (Windows drives). @param {string} p */
 export const norm = (p) => p.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();

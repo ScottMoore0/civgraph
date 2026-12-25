@@ -175,6 +175,23 @@ test('the Python bridge: context as JSON on stdin, result as JSON on stdout', { 
   assert.deepEqual(JSON.parse(readFileSync(path.join(dir, 'staged/data/bridge/pybridge.json'), 'utf8')), { args: ['--year', '1925'] });
 });
 
+test('a source the holdings list does not know stops a run before anything is written', async () => {
+  const repo = makePluginRepo();
+  const dir = path.join(tempDir('names'), '2026-11-07-names');
+  let q = quiet();
+  assert.equal(await pluginMain(['run', 'demo', dir, '--repo', repo], { ...q.io, unknownSources: (ids) => [...ids] }), 1);
+  assert.ok(q.lines.some((l) => /is not in the holdings list/.test(l)));
+  assert.ok(!existsSync(dir));
+  q = quiet();
+  assert.equal(await pluginMain(['plugins', '--check', '--repo', repo], { ...q.io, unknownSources: (ids) => [...ids] }), 1);
+  assert.ok(q.lines.some((l) => /^ERROR source .* is not in the holdings list/.test(l)));
+  // Where there is no list (CI) the run goes on, with a note.
+  q = quiet();
+  assert.equal(await pluginMain(['run', 'demo', dir, '--repo', repo], { ...q.io, unknownSources: () => null }), 0);
+  assert.ok(q.lines.some((l) => /^note: the source names were not checked/.test(l)));
+  rmSync(dir, { recursive: true, force: true });
+});
+
 test('mark moves the status one guarded step and keeps the lock', async () => {
   const repo = makePluginRepo();
   const dir = path.join(tempDir('mark'), '2026-11-07-mark');

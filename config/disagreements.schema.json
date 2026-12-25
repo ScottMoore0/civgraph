@@ -1,0 +1,90 @@
+{
+ "title": "Civgraph disagreement log (disagreements.json, private, beside the holdings list)",
+ "description": "Where two sources disagree: every value with its source and page, the choice, the reason and who decided. The log is private and is never committed; only this shape is. A value or page nobody has read is null or left out, never guessed.",
+ "type": "object",
+ "required": ["schemaVersion", "entries"],
+ "additionalProperties": false,
+ "properties": {
+  "schemaVersion": { "const": 1 },
+  "description": { "type": "string" },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "subject", "field", "values", "copies", "choice", "reason", "state", "date", "entered"],
+    "additionalProperties": false,
+    "properties": {
+     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+     "subject": {
+      "type": "object",
+      "required": ["kind", "key"],
+      "additionalProperties": false,
+      "properties": { "kind": { "enum": ["contest", "map", "person", "statistic"] }, "key": { "type": "string", "pattern": "\\S" }, "name": { "type": "string" } }
+     },
+     "field": { "type": "string", "pattern": "\\S" },
+     "values": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": ["ref", "value", "source", "cited"],
+       "additionalProperties": false,
+       "properties": {
+        "ref": { "type": "string", "pattern": "^[a-z]{1,2}$" },
+        "value": { "type": ["string", "number", "null"] },
+        "reads": { "type": "string" },
+        "source": { "type": ["string", "null"], "description": "A row of the holdings list" },
+        "cited": { "type": ["string", "null"] },
+        "page": { "type": "string", "pattern": "\\S" },
+        "url": { "type": "string" },
+        "note": { "type": "string" }
+       }
+      }
+     },
+     "heldBefore": { "type": ["string", "number"], "description": "What Civgraph's imported file holds" },
+     "copies": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": ["from", "of", "why"],
+       "additionalProperties": false,
+       "properties": { "from": { "type": "string", "pattern": "^[a-z]{1,2}$" }, "of": { "type": "string", "pattern": "\\S" }, "why": { "type": "string", "pattern": "\\S" } }
+      }
+     },
+     "independent": { "type": "string", "pattern": "\\S" },
+     "within": { "type": "number", "minimum": 0 },
+     "choice": { "type": ["string", "number", "null"] },
+     "reason": { "type": ["string", "null"] },
+     "decided": {
+      "type": "object",
+      "required": ["by", "date"],
+      "additionalProperties": false,
+      "properties": { "by": { "enum": ["owner", "sources"] }, "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "words": { "type": "string", "pattern": "\\S" } }
+     },
+     "state": { "enum": ["open", "owner", "settled"] },
+     "readerNote": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+       "text": { "type": "string", "pattern": "\\S" },
+       "approved": {
+        "type": "object",
+        "required": ["date", "words"],
+        "additionalProperties": false,
+        "properties": { "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "words": { "type": "string", "pattern": "\\S" } }
+       }
+      }
+     },
+     "correction": {
+      "type": "object",
+      "required": ["file", "sourceFile"],
+      "additionalProperties": false,
+      "properties": { "file": { "type": "string", "pattern": "^data/elections/corrections/[a-z0-9-]+\\.json$" }, "sourceFile": { "type": "string", "pattern": "\\S" } }
+     },
+     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+     "entered": { "enum": ["by-hand", "corrections"] }
+    }
+   }
+  }
+ }
+}

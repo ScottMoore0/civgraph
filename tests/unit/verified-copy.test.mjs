@@ -73,6 +73,13 @@ test('links are not followed and a RESTRICTED folder is not entered', async (t) 
   assert.match(readFileSync(manifest, 'utf8'), /#skipped link/);
 });
 
+test('a saved sign-in is left out; a file that only has such a word in its name is not', () => {
+  for (const name of ['session_cookies.json', 'cookies.txt', '.env.local', 'session-2012.xml', 'cookies-and-privacy.html']) writeFileSync(`${from}/${name}`, 'x');
+  const { files, skipped } = listFiles(from, to);
+  assert.deepEqual(skipped.map((s) => [s.why, path.basename(s.path)]), [['sign-in', '.env.local'], ['sign-in', 'cookies.txt'], ['sign-in', 'session_cookies.json']]);
+  assert.deepEqual(files.map((f) => path.basename(f.from)), ['a.txt', 'cookies-and-privacy.html', 'b.txt', 'session-2012.xml']);
+});
+
 test('checking again finds a copy that has changed or gone', async () => {
   await run();
   assert.deepEqual((await verifyAll(manifest)).problems, []);
