@@ -21,6 +21,15 @@ broken row is named and set aside, and the rest is still checked.
 - **To make one:** `npm run holdings:copy` lists what lacks a copy and writes nothing. Add
   `-- --ids <id> --yes --record` to copy, prove and record a source, and `-- --ids <id> --verify
   --record` to check it again. It only adds files.
+- **What is only on R2** is copied too with `--r2`: read in pieces, proved by its ETag, and gone on
+  with after a stop (`scripts/lib/r2-second-copy.mjs`). A prefix that several rows name, such as
+  `data/maps/`, is refused.
+- **Has a source changed?** `npm run holdings:watch` asks each source whose row has a `watch` and
+  whose month, quarter or year is up one small question, and writes the answer in `watch.seen`; it
+  downloads nothing. `-- --list` shows what it knows without a request. It reads robots.txt first,
+  gives no name, and marks a source by-hand at a refusal, a sign-in, a bot check or a robots.txt
+  that bars it (`packages/intake/src/source-watch.mjs`). Set `watch.seen.held` to the date or
+  version we hold when a new copy is fetched: a later answer than that is a new version.
 
 ### Where each source is used
 
