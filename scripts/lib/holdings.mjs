@@ -39,15 +39,24 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
  *   match?: { hosts?: string[], titles?: string[] }, permission?: { decided: string, by: string, terms: string }
  * }} PublicWords
  */
+/** @typedef {import('@civgraph/intake/source-stages.mjs').SourceStage} SourceStage */
+/** Its ids elsewhere. @typedef {{ leads?: string[], plugins?: string[], batches?: string[], datasets?: string[] }} Aka */
+/** How it is recognised on the site: regular expressions, a named count, or why there is nothing to look for. @typedef {{ citations?: string, maps?: string, statistics?: string, records?: string, counts?: string[], none?: string }} Match */
+/** @typedef {{ date: string, from: string, licence: string, licenceRead: string, manifest: string, note?: string }} Download */
+/** @typedef {{ stage: SourceStage, date: string, by: 'owner' | 'session' | 'publish' | 'copy-tool', proof: string }} Move */
+/** @typedef {{ date: string, sample: number, errors: number, how: string }} Quality */
+/** @typedef {{ how: 'ckan' | 'arcgis' | 'http' | 'pxstat' | 'by-hand', url?: string, every: 'month' | 'quarter' | 'year', note?: string, seen?: { date: string, value: string, held?: string } }} Watch */
+/** @typedef {{ who: 'owner' | 'rights' | 'work' | 'outside', since: string, why: string }} BlockedBy */
 /**
  * @typedef {{
  *   id: string, name: string, category: string, publisher: string, url: string | null,
  *   rights: { class: string, terms: string, licence?: string, decisions: { date: string, text: string }[] },
  *   locations: Location[], hosting: string, secondCopy?: string, replaceable: string,
  *   completeness: { held: string, exists: string, gaps: string },
- *   stage: { reached: string, extracted: string, live: string, amounts: string, scripts: string[], feeds: string[] },
+ *   stage: { reached: SourceStage, extracted: string, live: string, amounts: string, scripts: string[], feeds: string[] },
  *   upkeep: { lastChecked: string, how: string, nextStep: string },
- *   notes?: string, coveredBy?: string, public?: PublicWords
+ *   notes?: string, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy,
+ *   coveredBy?: string, public?: PublicWords
  * }} Source
  */
 /** @typedef {{ path: string, files: boolean, ignore: string[] }} Root */
@@ -148,12 +157,62 @@ export function masterErrors(master) {
       for (const p of l.copyOf ?? []) if (!s.locations.some((o) => o !== l && o.path === p)) errors.push(`${s.id}: ${l.path} is a copy of ${p}, which the row does not list`);
     }
   }
+  errors.push(...threadErrors(sound.sources));
   const publicBroken = new Set(broken.filter((b) => b.public).map((b) => b.id));
   for (const s of sound.sources) {
     const owner = s.coveredBy && sound.sources.find((x) => x.id === s.coveredBy);
     if (s.coveredBy && !(owner && owner.public) && !publicBroken.has(s.coveredBy)) errors.push(`${s.id}: coveredBy ${s.coveredBy} is not a row with a public entry`);
   }
   return errors;
+}
+
+/** The kinds of name a source has elsewhere. */
+export const AKA_KINDS = /** @type {const} */ (['leads', 'plugins', 'batches', 'datasets']);
+
+/**
+ * What is wrong with the thread from a lead to the site: a name elsewhere that two rows claim, a
+ * rule that is not a regular expression, or a history that is out of order or stops short of the
+ * stage the row says. Rows without these fields are left alone.
+ * @param {Source[]} sources
+ * @returns {string[]}
+ */
+function threadErrors(sources) {
+  /** @type {string[]} */
+  const errors = [];
+  /** @type {Map<string, string>} */
+  const claimed = new Map();
+  for (const s of sources) {
+    for (const kind of AKA_KINDS) {
+      for (const name of s.aka?.[kind] ?? []) {
+        const other = claimed.get(`${kind} ${name}`);
+        if (other) errors.push(`${s.id}: ${kind} ${name} is also claimed by ${other}`);
+        claimed.set(`${kind} ${name}`, s.id);
+      }
+    }
+    for (const [part, rule] of Object.entries(s.match ?? {})) {
+      if (typeof rule !== 'string' || part === 'none') continue;
+      try { new RegExp(rule, 'i'); } catch { errors.push(`${s.id}: match.${part} is not a regular expression`); }
+    }
+    if (s.match?.none && Object.keys(s.match).length > 1) errors.push(`${s.id}: match.none says there is nothing to look for, beside a rule`);
+    if (s.watch && s.watch.how !== 'by-hand' && !s.watch.url) errors.push(`${s.id}: watch has no url`);
+    const moves = s.history ?? [];
+    moves.forEach((m, i) => { if (i && m.date < /** @type {Move} */ (moves[i - 1]).date) errors.push(`${s.id}: history is out of order at ${m.date}`); });
+    const last = moves[moves.length - 1];
+    if (last && last.stage !== s.stage.reached) errors.push(`${s.id}: stage is ${s.stage.reached} but its history ends at ${last.stage}`);
+  }
+  return errors;
+}
+
+/**
+ * The rows by every name they go by in one place (plugins, batches, leads or the data index): their
+ * own id, and the names under `aka`. One name is one row.
+ * @param {Master} master @param {typeof AKA_KINDS[number]} kind
+ * @returns {Map<string, Source>}
+ */
+export function byName(master, kind) {
+  const names = new Map(master.sources.map((s) => [s.id, s]));
+  for (const s of master.sources) for (const name of s.aka?.[kind] ?? []) names.set(name, s);
+  return names;
 }
 
 /** A path as compared: forward slashes, no trailing slash, lower case (Windows drives). @param {string} p */

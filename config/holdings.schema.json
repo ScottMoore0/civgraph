@@ -124,7 +124,7 @@
       "required": ["reached", "extracted", "live", "amounts", "scripts", "feeds"],
       "additionalProperties": false,
       "properties": {
-       "reached": { "enum": ["not-held", "raw", "extracted", "cleaned", "checked", "live", "unknown"] },
+       "reached": { "enum": ["not-held", "raw", "stored", "extracted", "cleaned", "checked", "live", "unknown"] },
        "extracted": { "enum": ["none", "part", "all", "unknown", "not-applicable"] },
        "live": { "enum": ["none", "part", "all", "unknown", "not-applicable"] },
        "amounts": { "type": "string", "pattern": "\\S" },
@@ -143,6 +143,97 @@
       }
      },
      "notes": { "type": "string" },
+     "aka": {
+      "type": "object",
+      "description": "Its ids elsewhere: the thread from a lead to the site",
+      "additionalProperties": false,
+      "properties": {
+       "leads": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+       "plugins": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Source ids in the ingest plugins that are not this row's own id" },
+       "batches": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Source ids in intake batches that are not this row's own id" },
+       "datasets": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Ids in the data index" }
+      }
+     },
+     "match": {
+      "type": "object",
+      "description": "How it is recognised in what the site publishes: regular expressions, tested without case (npm run holdings:used). `counts` names a count worked out in code. `none` says why there is nothing to look for",
+      "additionalProperties": false,
+      "properties": {
+       "citations": { "type": "string", "pattern": "\\S" },
+       "maps": { "type": "string", "pattern": "\\S" },
+       "statistics": { "type": "string", "pattern": "\\S" },
+       "records": { "type": "string", "pattern": "\\S" },
+       "counts": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } },
+       "none": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "download": {
+      "type": "object",
+      "required": ["date", "from", "licence", "licenceRead", "manifest"],
+      "additionalProperties": false,
+      "properties": {
+       "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "from": { "type": "string", "pattern": "\\S" },
+       "licence": { "type": "string", "pattern": "\\S", "description": "The licence or terms as read that day" },
+       "licenceRead": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "manifest": { "type": "string", "pattern": "\\S", "description": "The file list with checksums" },
+       "note": { "type": "string" }
+      }
+     },
+     "history": {
+      "type": "array",
+      "description": "One line each time it moves, oldest first (npm run holdings:move)",
+      "items": {
+       "type": "object",
+       "required": ["stage", "date", "by", "proof"],
+       "additionalProperties": false,
+       "properties": {
+        "stage": { "enum": ["not-held", "raw", "stored", "extracted", "cleaned", "checked", "live", "unknown"] },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "by": { "enum": ["owner", "session", "publish", "copy-tool"] },
+        "proof": { "type": "string", "pattern": "\\S" }
+       }
+      }
+     },
+     "quality": {
+      "type": "object",
+      "required": ["date", "sample", "errors", "how"],
+      "additionalProperties": false,
+      "properties": {
+       "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "sample": { "type": "integer", "minimum": 1 },
+       "errors": { "type": "integer", "minimum": 0 },
+       "how": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "watch": {
+      "type": "object",
+      "required": ["how", "every"],
+      "additionalProperties": false,
+      "properties": {
+       "how": { "enum": ["ckan", "arcgis", "http", "pxstat", "by-hand"] },
+       "url": { "type": "string", "pattern": "^https://" },
+       "every": { "enum": ["month", "quarter", "year"] },
+       "note": { "type": "string" },
+       "seen": {
+        "type": "object",
+        "description": "What the last look found, and what we hold: they differ when there is a new version",
+        "required": ["date", "value"],
+        "additionalProperties": false,
+        "properties": { "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "value": { "type": "string" }, "held": { "type": "string" } }
+       }
+      }
+     },
+     "blockedBy": {
+      "type": "object",
+      "required": ["who", "since", "why"],
+      "additionalProperties": false,
+      "properties": {
+       "who": { "enum": ["owner", "rights", "work", "outside"] },
+       "since": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "why": { "type": "string", "pattern": "\\S" }
+      }
+     },
      "coveredBy": { "type": "string" },
      "public": { "type": "object" }
     }
