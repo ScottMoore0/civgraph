@@ -11,7 +11,7 @@
  * (scripts/build/election-manifest/corrections.mjs puts them together as the contest's officialCheck).
  * Civgraph's figures are added up here from the candidates the page shows, never typed: a row
  * differs when the two figures differ. The words are keyed in data/i18n/strings/elections.txt (R10).
- * Pure: tests/unit/official-check.test.mjs.
+ * Pure: official-check.test.mjs.
  */
 
 /** The table's fixed words (keys elections.official_check.* of data/i18n/strings/elections.txt). */

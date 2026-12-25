@@ -9,6 +9,8 @@ Read from the county books of 1851, 1891, 1901 and 1911 (CSO historical reports)
 
   TOWNLAND_READINGS second and third readings by eye (history_townland_readings.py); may be left out
   TOWNLAND_1881     figures of the 1881 book by townland id, read by eye (<county>.csv); may be left out
+  TOWNLAND_VOLUMES  the 1861 and 1871 volumes' lines by townland id, read by a machine reader (<county>.json:
+                    history_townland_volumes.py); may be left out. They only bear a figure out: see borne_out()
   TOWNLAND_STRICT   1: a printed total confirms nothing (to count what rests on totals alone)
 
 What a figure must pass to be given as it stands:
@@ -45,6 +47,7 @@ import history_townland_readings as readings
 HERE = Path(__file__).resolve().parent
 YEARS = (1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911)
 BOOKS = ('1851', '1891', '1901', '1911')
+VOLUMES = {'1861': (1841, 1851, 1861), '1871': (1841, 1851, 1861, 1871)}      # the townland volumes of these censuses, and the years whose people each prints
 # The book each year is taken from, then the later books that print it again.
 BOOKS_OF = {1841: ('1851', '1881'), 1851: ('1851', '1891', '1881'), 1861: ('1891', '1881'), 1871: ('1891', '1881'), 1881: ('1881', '1891', '1901'),
             1891: ('1891', '1901', '1911'), 1901: ('1901', '1911'), 1911: ('1911',)}
@@ -833,7 +836,7 @@ def is_part(r):
 def shared_people(lines):
     """{column: people} of lines taken together, for the columns every one of them has."""
     out = {}
-    for y in readings.PEOPLE.get(lines[0].book, ()):
+    for y in readings.PEOPLE.get(lines[0].book) or VOLUMES.get(lines[0].book, ()):
         got = [r.settle(f'p{y}')[0] for r in lines]
         if None not in got:
             out[f'p{y}'] = sum(got)
@@ -1045,8 +1048,33 @@ def total(rows, column):
 
 
 def figure(own, year, kind, ground, differ=None):
-    """The figure of a year and whether it stands: from its own book, or as a later book has it. Two books that both stand
-    and print different figures are named in differ."""
+    """The figure of a year and whether it stands: as the county books have it or, where they do not settle it, as the 1861
+    and 1871 volumes bear it out."""
+    v, ok = figure_in_books(own, year, kind, ground, differ)
+    again = None if ok else borne_out(own, year, kind)
+    return (again, True) if again else (v, ok)
+
+
+def borne_out(own, year, kind):
+    """The figure the 1861 and 1871 volumes settle, or None. Their copies are blurred, so none of their figures counts alone:
+    it stands where the two volumes, or one of them and a county book, or two readings of one of them, have the same, and no
+    reading of any book has another. A nought settles nothing: a dot and a blot look alike."""
+    column = f'{kind}{year}'
+    if any(joint for rows in own.values() for r in rows for c in r.reads.values() for m, (_, joint) in c.items() if m == column):
+        return None         # printed once for several lines in one book: the volumes may do the same
+    seen = [(b, total(own.get(b), column)) for b in (*BOOKS_OF[year], *VOLUMES)]
+    seen = [(b, t[0], t[1]) for b, t in seen if t is not None]
+    volumes = [s for s in seen if s[0] in VOLUMES]
+    if not volumes or len({v for _, v, _ in seen}) > 1 or not volumes[0][1]:
+        return None
+    if any(r.second.get(column, r.values[column]) != r.values[column] for b, _, _ in volumes for r in own[b]):
+        return None
+    return volumes[0][1] if len(seen) > 1 or volumes[0][2] else None
+
+
+def figure_in_books(own, year, kind, ground, differ=None):
+    """The figure of a year in the county books and whether it stands: from its own book, or as a later book has it. Two
+    books that both stand and print different figures are named in differ."""
     seen = []
     for book in BOOKS_OF[year]:
         t = total(own.get(book), f'{kind}{year}')
@@ -1083,7 +1111,7 @@ def covers(book, areas, size):
 
 
 def whole_people(mine):
-    return {b: shared_people(rows) for b, rows in mine.items() if rows and b in readings.PEOPLE}
+    return {b: shared_people(rows) for b, rows in mine.items() if rows and (b in readings.PEOPLE or b in VOLUMES)}
 
 
 def books_disagree(mine, differ, areas):
@@ -1091,7 +1119,7 @@ def books_disagree(mine, differ, areas):
     in both, and not the same acres. Where the lines are the same place's, both figures stand as printed and are named."""
     out, people = [], whole_people(mine)
     for y in differ:
-        having = [b for b in people if f'p{y}' in people[b]]
+        having = [b for b in people if b in areas and f'p{y}' in people[b]]
         for b, c in itertools.combinations(having, 2):
             if people[b][f'p{y}'] == people[c][f'p{y}']:
                 continue
@@ -1267,6 +1295,23 @@ def book_of_1881(folder, slug, gaz):
     return out
 
 
+def lines_of_the_volumes(folder, slug, gaz, in_parts):
+    """The lines of the 1861 and 1871 volumes the machine reader made out, by the townland each was found to be, but not
+    those the county books print in parts: a line of theirs may be one part."""
+    path = Path(folder) / f'{slug}.json'
+    out = {b: [] for b in VOLUMES}
+    if not path.exists():
+        return out
+    for book, lines in json.loads(path.read_text(encoding='utf-8')).items():
+        for i, x in lines.items():
+            if i in gaz and i not in in_parts:
+                r = Row.by_eye(book, 'volume', i, x['label'], gaz[i]['parish'], x['page'], {})
+                r.reads, r.sheets = {}, {}
+                r.values, r.second = {m: v for m, v in x['first'].items() if v}, x['second']
+                out[book].append(r)
+    return out
+
+
 def county(slug, series, land_dir, sizes):
     with open(series.parent / 'gazetteer' / f'{slug.replace("_", chr(39))}.csv', encoding='utf-8') as f:
         gaz = {re.sub(r'\.0$', '', r['id']): r for r in csv.DictReader(f) if r['id'] not in ('', 'nan')}     # a few of the map's rows have no id to join by
@@ -1298,13 +1343,17 @@ def county(slug, series, land_dir, sizes):
     if folder:
         take_pairs(Path(folder) / 'left' / f'{COUNTIES.get(slug, slug).lower()}.pairs.csv', books, gaz, n, slug, lambda other: other_books(series, land_dir, Path(folder), other))
     n.update(own_lines(books, gaz, sizes))
+    lines = collections.defaultdict(list)
+    for rows in books.values():
+        for r in rows:
+            if r.id and not r.town:
+                lines[r.id, r.book].append(r)
+    in_parts = {i for (i, _), rows in lines.items() if len(rows) > 1}
+    volumes = lines_of_the_volumes(os.environ['TOWNLAND_VOLUMES'], slug, gaz, in_parts) if os.environ.get('TOWNLAND_VOLUMES') else {}
+    if volumes:
+        # a line of a county book nobody has claimed may be the townland a volume prints the same people for
+        n['placed by the people the 1861 and 1871 volumes print'] = placed_by_people({**books, **volumes}, gaz, sizes)
     if folder := os.environ.get('TOWNLAND_1881'):
-        lines = collections.defaultdict(list)
-        for rows in books.values():
-            for r in rows:
-                if r.id and not r.town:
-                    lines[r.id, r.book].append(r)
-        in_parts = {i for (i, _), rows in lines.items() if len(rows) > 1}
         books['1881'] = []
         for e in book_of_1881(folder, slug, gaz):
             # one line of the 1881 book is all of a townland only where no other book prints it in parts
@@ -1320,6 +1369,10 @@ def county(slug, series, land_dir, sizes):
             if r.id and not r.town:
                 own[r.id][book].append(r)
     take_apart(own, sizes, n)
+    for book, rows in volumes.items():
+        for r in rows:
+            own[r.id][book].append(r)
+        n[f'lines of the {book} volume'] = len(rows)
     twice = same_ground(gaz, sizes)
     for i, j in twice.items():
         # drawn twice: whichever record has a book's lines, both have the figures
@@ -1432,7 +1485,7 @@ def county(slug, series, land_dir, sizes):
             tally[f'area {b}'] += a is not None; tally[f'area {b} stands'] += a is not None and ok
             tally[f'val {b}'] += v is not None; tally[f'val {b} stands'] += v is not None and vok
         ld['Unclear'] = ', '.join(un)
-        about['Pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in (*BOOKS, '1881') if mine.get(b))
+        about['Pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in (*BOOKS, '1881', *VOLUMES) if mine.get(b))
         about['Same_ground_as'] = twice.get(i, '')
         about['Books_differ'] = '; '.join(f'{y}: {v}' for y, v in sorted(differ.items()))
         tally['books differ'] += bool(differ)
