@@ -48,6 +48,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {import('@civgraph/intake/source-watch.mjs').Watch} Watch */
 /** @typedef {{ who: 'owner' | 'rights' | 'work' | 'outside', since: string, why: string }} BlockedBy */
 /** A source the site cites and Civgraph has no copy of. @typedef {{ kind: 'website' | 'newspaper' | 'book' | 'paper' | 'publisher' | 'record', noted: string }} CitedOnly */
+/** Whether we may say we hold a source, which is not whether it may be published. @typedef {'named' | 'cite-only' | 'never'} Disclosure */
 /**
  * @typedef {{
  *   id: string, name: string, category: string, publisher: string, url: string | null,
@@ -56,7 +57,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
  *   completeness: { held: string, exists: string, gaps: string },
  *   stage: { reached: SourceStage, extracted: string, live: string, amounts: string, scripts: string[], feeds: string[] },
  *   upkeep: { lastChecked: string, how: string, nextStep: string },
- *   notes?: string, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy, citedOnly?: CitedOnly,
+ *   notes?: string, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy, citedOnly?: CitedOnly, disclosure?: Disclosure,
  *   coveredBy?: string, public?: PublicWords
  * }} Source
  */
@@ -140,6 +141,17 @@ export function soundPart(master) {
 const isDrivePath = (p) => /^[a-z]:[\\/]/i.test(p);
 
 /**
+ * Whether we may say we hold a source: what the row says, or, where it says nothing, `never` for
+ * private and personal material and `undecided` for the rest, which waits for the owner.
+ * @param {Source} source
+ * @returns {Disclosure | 'undecided'}
+ */
+export const disclosureOf = ({ disclosure, rights }) => disclosure ?? (['never-public', 'personal'].includes(rights.class) ? 'never' : 'undecided');
+
+/** The answers that keep a source out of the public ledger, which is a list of what we hold. @type {string[]} */
+export const NOT_TO_SAY = ['never', 'cite-only'];
+
+/**
  * What is wrong with the list itself: its shape, and what a shape cannot say. A row whose shape is
  * wrong is reported and the others are still checked.
  * @param {Master} master
@@ -153,6 +165,7 @@ export function masterErrors(master) {
     ids.add(s.id);
     if (s.public && s.rights.class !== 'public') errors.push(`${s.id}: has a public entry but its rights are ${s.rights.class}`);
     if (s.public && !s.rights.licence) errors.push(`${s.id}: has a public entry but no rights.licence`);
+    if (s.public && NOT_TO_SAY.includes(disclosureOf(s))) errors.push(`${s.id}: has a public entry but its disclosure is ${disclosureOf(s)}`);
     if (s.citedOnly && (s.locations.length || s.stage.reached !== 'not-held' || s.replaceable !== 'not-held')) errors.push(`${s.id}: is marked cited, not held, but has a copy or a stage: take citedOnly off it`);
     if (s.citedOnly && !['citations', 'maps', 'statistics', 'records'].some((k) => /** @type {Record<string, unknown>} */ (s.match ?? {})[k])) errors.push(`${s.id}: is marked cited, not held, but has no rule to find its credits by`);
     for (const l of s.locations) {
@@ -336,6 +349,7 @@ export function toPublicLedger(master, before) {
   const sources = master.sources.flatMap((s) => {
     const p = s.public;
     if (!p) return [];
+    if (NOT_TO_SAY.includes(disclosureOf(s))) throw new Error(`${s.id} may not be said to be held (disclosure: ${disclosureOf(s)}), so it cannot be in the public ledger`);
     const where = [...new Set(s.locations.filter((l) => l.role !== 'derived').map((l) => PUBLIC_WHERE[l.store]).filter((w) => w !== undefined))];
     const citations = cited.get(s.id);
     return [{

@@ -55,6 +55,7 @@ test('a list that says otherwise is told, both ways, and one that agrees is not'
   assert.match(sourceUse(row('l', { records: 'lister' }, live('part')), site).differs, /only listed/);
   assert.equal(sourceUse(row('n', { citations: 'book z' }), site).differs, undefined);
   assert.equal(sourceUse(row('p', { none: 'private' }, live('part')), site).differs, undefined);
+  assert.equal(sourceUse(row('a', { citations: 'book a' }, { citedOnly: { kind: 'book', noted: '2026-12-25' } }), site).differs, undefined, 'one that is only cited has nothing to be live');
 });
 
 test('five unused sources a month: free to use, held, not blocked, and the list goes round', () => {

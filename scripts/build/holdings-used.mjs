@@ -18,12 +18,11 @@
  */
 import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { REPO_ROOT, recordPaths } from '@civgraph/config/node';
 import { openSqlite } from '@civgraph/storage/node';
 import { mainCheckout } from '../dev/worktree/lib.mjs';
 import { readMaster, soundPart } from '../lib/holdings.mjs';
 import { inWords, sourceUse, unusedPicks } from '../lib/source-use.mjs';
-import { readSite } from '../lib/source-use-site.mjs';
+import { readSite, recordsBuildOf } from '../lib/source-use-site.mjs';
 
 /** @typedef {import('../lib/source-use.mjs').Unused} Unused */
 
@@ -38,8 +37,7 @@ const { sound, broken } = soundPart(held.master);
 for (const b of broken) console.warn(`FLAG: ${b.id} is a broken row (npm run holdings:check); left out`);
 
 const root = path.resolve(valueOf('--site') || mainCheckout());
-const inside = path.relative(REPO_ROOT, recordPaths().RECORDS_DB); // the same place in the other checkout, unless CIVGRAPH_RECORDS_DB is elsewhere
-const db = path.isAbsolute(inside) || inside.startsWith('..') ? recordPaths().RECORDS_DB : path.join(root, inside);
+const db = recordsBuildOf(root);
 if (!existsSync(db)) { console.error(`FAIL: no records build at ${db}`); process.exit(2); }
 const store = openSqlite(db, { readOnly: true });
 const site = await readSite(root, store);

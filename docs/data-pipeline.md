@@ -11,8 +11,8 @@ This document lists review inputs that were formerly read from ignored `tasks/` 
 ## The Holdings List And Second Copies
 
 Every source is a row in the private holdings list (`scripts/lib/holdings.mjs`; never committed or
-uploaded). `npm run holdings:check` says what is unlisted, gone, unchecked or held once only; a
-broken row is named and set aside, and the rest is still checked.
+uploaded). `npm run holdings:check` says what is unlisted, gone, unchecked or held once only, and which
+source credits on the site lead to no row; a broken row is named and set aside, and the rest is still checked.
 
 - **Second copies are worked out, not typed** (`scripts/lib/second-copies.mjs`): a copy counts when it
   is on another disk, or when a snapshot of the drive has it. Give a copy its `verified` date, the day
@@ -90,6 +90,35 @@ It writes `used.json` beside the private list and nothing in the repository:
 It also picks **five unused sources a month** to look at: held, free to use and blocked by nobody
 outside, those offered longest ago first. Their suggested uses are written by hand in
 `unused.json`, beside the list and as private; `skip` there keeps one off the five.
+
+### The central index
+
+`npm run holdings:index` ties every source credit on the site to one row of the list, and each row to
+what rests on it: the citations of contests, corrections, offices and people, each part of a map's
+credits, the statistics, and Browse's source records (`scripts/lib/source-credits.mjs` reads them,
+`scripts/lib/source-index.mjs` ties them). It takes seconds and writes `index.json` beside the list.
+
+- **To look something up:** `-- --source <id>`, `-- --contest <key>` (or a whole election),
+  `-- --map <id>`, `-- --on <key>` for a statistic, person, office or record.
+- **It uses the rows' `match` rules.** Where several fit: a source we hold before one only cited;
+  then the rule that fits fewest credits of that kind; then the id. The rows passed over are listed
+  under `overlaps`. A map's provider that no rule fits goes where most of that map's other credits go.
+- **A source we cite and do not hold has a row too**, marked `citedOnly`: one for each site, paper,
+  book or publisher, never one for each address. A page read in an archive belongs to its own site.
+  Take `citedOnly` off when a copy is had.
+- **A credit that leads nowhere is a fault.** `holdings:check` flags it: add a rule or a row. If it
+  names no source at all, give it a reason in `index-unresolved.json`, which also keeps the most
+  there may be. That number only falls: the command lowers it, and raising it is a decision.
+
+A rule says that a credit names a source. It does not prove that the figure is in it.
+
+### May we say we hold it?
+
+A row's `disclosure` is separate from its rights: `named` (we may say we hold it), `cite-only` (we may
+cite it, but nothing says we hold it) or `never` (not mentioned). Without one, private and personal
+material counts as `never` and the rest is undecided, for the owner. A row that is `never` or
+`cite-only` has no public ledger entry; the check says so, and the ledger refuses it. `index.json`
+lists under `disclosed` where the site names such a source, and whether it says we have it.
 
 ## The Disagreement Log
 

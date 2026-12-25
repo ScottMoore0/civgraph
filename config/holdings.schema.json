@@ -245,6 +245,10 @@
        "noted": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
       }
      },
+     "disclosure": {
+      "enum": ["named", "cite-only", "never"],
+      "description": "Whether we may say we hold the source, which is separate from whether it may be published (rights.class). named: it may be named as held. cite-only: it may be cited, but nothing says we hold it. never: it is not mentioned. Without it a row counts as never when rights.class is never-public or personal, and as undecided otherwise. A row that is never or cite-only has no `public` entry. Set only what the owner has decided or a public entry already shows"
+     },
      "coveredBy": { "type": "string" },
      "public": { "type": "object" }
     }

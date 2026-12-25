@@ -35,7 +35,7 @@ const contestOf = (file) => file.replace(/^data\/elections-source\/data\/electio
  * Every credit in a data file: an object that names a source by title, address or citation, and a
  * `source` or `volume` given as a key of the file's own list of works. A credit is on the nearest
  * thing above it that has a name: a contest file, a tenure, a person.
- * @param {unknown} value @param {{ kind: CreditKind, id: string, works?: Record<string, string>, people?: boolean }} at
+ * @param {unknown} value @param {{ kind: CreditKind, id: string, works?: Record<string, string> }} at
  * @param {Credit[]} into
  */
 export function creditsIn(value, at, into) {
@@ -91,7 +91,7 @@ export function mapCredits(map) {
 }
 
 /** Whether an attribution only says what licence the data is under. @param {string} text */
-export const isLicenceStatement = (text) => text.split(/(?<=\.)\s+(?=[A-Z])/).every((s) => /^Contains (Irish Public Sector Data|public sector information) licensed under/i.test(s));
+export const isLicenceStatement = (text) => text.split(/(?<=\.)\s+(?=[A-Z])/).every((s) => /^Contains (Irish Public Sector Data|public sector information) licensed under|^Released under an? /i.test(s));
 
 /** @param {unknown} file @param {string} name @returns {Credit[]} */
 export function statisticCredits(file, name) {
@@ -114,7 +114,7 @@ export function statisticCredits(file, name) {
 export function listedFileOf(id) {
   const [, what, name] = /^(election|map)-source:(.+)$/.exec(id) ?? [];
   if (!name) return undefined;
-  return what === 'map' ? `maps:${name}` : `contests:${name.replace('__', '/')}`;
+  return what === 'map' ? `maps:${name}` : `contests:${name.replace(/^local-government-.+?(?=__)/, 'local-government').replace('__', '/')}`;
 }
 
 /**

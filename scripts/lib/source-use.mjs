@@ -42,6 +42,7 @@ const hits = (rule, things) => { const re = new RegExp(rule, 'i'); return things
 
 /** Where the row says it stands and what was found, when they disagree. @param {Source} source @param {UseState} state */
 function difference(source, state) {
+  if (source.citedOnly) return undefined; // nothing of it is held, so its stage says nothing
   const { live } = source.stage;
   const said = live === 'part' || live === 'all';
   if (state === 'used' && !said) return `the list says live: ${live}, but it is used`;

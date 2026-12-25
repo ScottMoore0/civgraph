@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { REPO_ROOT, recordPaths } from '@civgraph/config/node';
 
 /** @typedef {import('./source-use.mjs').Site} Site */
 /** @typedef {import('./source-use.mjs').Published} Published */
@@ -35,6 +36,13 @@ export const shownMaps = (maps) => maps.filter((m) => !m['hidden'] && !m['retire
 export function statisticsIn(file, name) {
   const entries = /** @type {unknown[]} */ (Array.isArray(file) ? file : isObject(file) ? Object.values(file).find((v) => Array.isArray(v)) ?? [file] : []);
   return entries.map((e, i) => ({ id: `${name}#${isObject(e) && e['id'] !== undefined ? String(e['id']) : i}`, text: JSON.stringify(e) }));
+}
+
+/** Where the records build of a checkout is: the same place as in this one, unless CIVGRAPH_RECORDS_DB names one elsewhere. @param {string} root */
+export function recordsBuildOf(root) {
+  const here = recordPaths().RECORDS_DB;
+  const inside = path.relative(REPO_ROOT, here);
+  return path.isAbsolute(inside) || inside.startsWith('..') ? here : path.join(root, inside);
 }
 
 /**

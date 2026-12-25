@@ -15,6 +15,7 @@
  * The rows passed over are kept in `also` and reported (overlaps). A credit no rule fits may lean on
  * the thing it is on (its `of`): the source most of that thing's other credits lead to.
  */
+import { NOT_TO_SAY, disclosureOf } from './holdings.mjs';
 import { CREDIT_KINDS, WHOLE_MAP } from './source-credits.mjs';
 
 /** @typedef {import('./holdings.mjs').Source} Source */
@@ -167,13 +168,58 @@ export function sourcesOf(index, key) {
   }));
 }
 
+/** The credits that lead nowhere for a reason written by hand, and the most there may be. @typedef {{ most: number, known: Unresolved[] }} KnownUnresolved */
+
 /**
- * What is wrong with the index: a credit that leads nowhere and has no stated reason. A reason given
- * for a credit that now has a row, or has gone, is `settled`: it is dropped, so the list only shrinks.
- * @param {SourceIndex} index @param {Unresolved[]} known
- * @returns {{ fresh: Unresolved[], left: Unresolved[], settled: Unresolved[] }}
+ * The credits that lead nowhere, against the known ones. `fresh` has no reason and is a fault.
+ * `known` is what to keep: a reason whose credit now has a row, or has gone, is dropped, and `most`
+ * falls with it, so the count only falls.
+ * @param {Pick<SourceIndex, 'unresolved'>} index @param {KnownUnresolved} before
+ * @returns {{ fresh: Unresolved[], over: number, settled: Unresolved[], after: KnownUnresolved }}
  */
-export function againstKnown(index, known) {
-  const now = new Set(index.unresolved.map(creditKey));
-  return { fresh: index.unresolved.filter((u) => !u.why), left: known.filter((u) => now.has(creditKey(u))), settled: known.filter((u) => !now.has(creditKey(u))) };
+export function againstKnown({ unresolved }, before) {
+  const now = new Set(unresolved.map(creditKey));
+  const told = new Set(before.known.map(creditKey));
+  const known = before.known.filter((u) => now.has(creditKey(u)));
+  return {
+    fresh: unresolved.filter((u) => !told.has(creditKey(u))),
+    over: Math.max(0, unresolved.length - before.most),
+    settled: before.known.filter((u) => !now.has(creditKey(u))),
+    after: { most: Math.min(before.most, known.length), known },
+  };
+}
+
+/** Words that say we have the thing, not only that it is cited; a link to our own copy says it too. */
+const SAYS_HELD = /\b(held by|we hold|our (own )?cop(y|ies)|civgraph(['’]s)? copy|we have|mirror(ed)?|downloaded|private copy)\b|\/\/(\w+\.)?civgraph\.net\/data\//i;
+
+/**
+ * Where the site names or leads to a source that may only be cited, or not mentioned at all. `says`:
+ * `held` where the words or a link say we have it, `listed` where Browse lists it as a source record,
+ * `named` where it is only cited. A report for the owner: nothing public is changed by it.
+ * @typedef {{ source: string, disclosure: string, says: 'held' | 'listed' | 'named', kind: CreditKind, credits: number, on: string[], example: string }} Disclosed
+ * @param {Source[]} sources @param {Credit[]} credits
+ * @param {Record<string, string>} [words] by source: a regular expression for its name, for a source no rule finds
+ * @returns {Disclosed[]}
+ */
+export function disclosures(sources, credits, words = {}) {
+  const quiet = new Map(sources.filter((s) => NOT_TO_SAY.includes(disclosureOf(s))).map((s) => [s.id, disclosureOf(s)]));
+  const named = Object.entries(words).filter(([id]) => quiet.has(id)).map(([id, re]) => /** @type {const} */ ([id, new RegExp(re, 'i')]));
+  const ties = tieCredits(sources, credits);
+  /** @type {Map<string, Disclosed & { ids: Set<string> }>} */
+  const out = new Map();
+  credits.forEach((c, i) => {
+    const { row, by, also } = /** @type {Tie} */ (ties[i]);
+    const led = [...(row && by === 'rule' ? [row] : []), ...(by === 'rule' ? also : [])].filter((id) => quiet.has(id));
+    for (const source of new Set([...led, ...named.filter(([, re]) => re.test(c.text)).map(([id]) => id)])) {
+      const says = SAYS_HELD.test(c.text) ? 'held' : c.kind === 'records' ? 'listed' : 'named';
+      const key = `${source} ${says} ${c.kind}`;
+      const d = out.get(key) ?? { source, disclosure: String(quiet.get(source)), says, kind: c.kind, credits: 0, on: [], example: c.text.slice(0, 200), ids: new Set() };
+      d.credits += 1;
+      d.ids.add(c.id);
+      out.set(key, d);
+    }
+  });
+  const order = ['held', 'listed', 'named'];
+  return [...out.values()].map(({ ids, ...d }) => ({ ...d, on: [...ids].sort() }))
+    .sort((a, b) => order.indexOf(a.says) - order.indexOf(b.says) || (a.source < b.source ? -1 : a.source > b.source ? 1 : b.credits - a.credits));
 }
