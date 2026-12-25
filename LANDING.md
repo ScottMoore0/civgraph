@@ -9,7 +9,7 @@ Owner approvals of 23 December 2026: council heads, committee chairs and vice-ch
 - Browse's offices list leaves the 130 council committees behind a button. A council's control page links to its offices.
 
 ## Left out, each with its reason
-- 25 council rows (yearbooks-left-out.csv) and 132 others (books-offices-held.csv), in D:/civgraph-intake/wave61-2026-12-22/yearbooks. The largest groups: below the head of a body (undecided), and people who match on one fact besides the name.
+- 25 council rows (yearbooks-left-out.csv) and 132 others (books-offices-held.csv), kept outside the repository. The largest groups: below the head of a body (undecided), and people who match on one fact besides the name.
 - 8 ministers' terms are left to w64-papers, which holds them with its articles. The two disagree on when Andrews gave way to Brooke in 1943: 28 April in the almanac, 1 May in the article.
 - The Green Party in Northern Ireland's leaders of 2002-04: the owner decided on 15 December that no second institution stands for the party.
 

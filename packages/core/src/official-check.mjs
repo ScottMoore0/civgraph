@@ -2,7 +2,7 @@
 /**
  * A contest checked against the official results, as a table (owner, 24 Dec 2026, "I approve the
  * patterns and tables", for the 32 Irish council contests of 1974 that Civgraph filled from
- * IrelandElection.com: D:\civgraph-intake\wave61-2026-12-22\for-the-owner\1c Patterns and sample table.html).
+ * IrelandElection.com: "1c Patterns and sample table").
  *
  * The record (data/elections/corrections/source-checked-fixes.json, its `officialResults`) holds only
  * what the official book and the candidates' source say: the party totals that differ from Civgraph's,

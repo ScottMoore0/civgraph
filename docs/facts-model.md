@@ -147,7 +147,7 @@ The manifest already carries `bodyType` and `partyId` on these elections. A part
 
 ## The first load: Elliott & Flackes (1999)
 
-`scripts/ingest/facts/import_elliott_flackes_facts.py` reads the staged extraction of *Northern Ireland: A Political Directory 1968–1999* (`facts.jsonl`, outside the repo). It writes the files above and lists everything it could not load, with the reason, in `unmapped.csv` (`D:\civgraph-intake\facts-model-2026-11-06\`).
+`scripts/ingest/facts/import_elliott_flackes_facts.py` reads the staged extraction of *Northern Ireland: A Political Directory 1968–1999* (`facts.jsonl`, outside the repo). It writes the files above and lists everything it could not load, with the reason, in `unmapped.csv`.
 
 - People are matched to existing ids only where the name **and** the dates **and** a party or the office's body agree. A name alone never decides.
 - Where two records fit, the one with official identifiers is taken; otherwise the fact is listed as ambiguous.

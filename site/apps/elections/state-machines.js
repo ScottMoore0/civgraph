@@ -1,6 +1,6 @@
 /**
  * The Elections app's state machines (REFACTOR-PLAN.md section 11; ids EL-01..EL-14 of the arch
- * audit, 11 Nov 2026, D:\civgraph-intake\batch4-2026-11-11\arch-review\ELECTIONS-APP-AUDIT.md
+ * audit, 11 Nov 2026, ELECTIONS-APP-AUDIT.md
  * section 7), as tables over the shared helper (assets/ui/state/machine.js, the browser copy of
  * packages/core/src/state-machine.mjs), in the pattern of Browse, PRONI Search and Words.
  *

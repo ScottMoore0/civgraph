@@ -10,7 +10,7 @@
     "scope": "Public Browse/Books/Tables/Sources source and provenance records for the five approved medium-priority queues.",
     "runtimeSafety": "Records with pending conversion, duplicate/variant, geography, or special-format review are published as source/provenance records only. They are not treated as live interactive MapLibre layers until a separate conversion/runtime pass supplies validated PMTiles and catalogue metadata.",
     "links": "Current provider URLs are canonical when available; Wayback URLs are preserved when present; Internet Archive mirror links remain pending until an IA item/file URL exists.",
-    "localPaths": "Local D: and user filesystem paths are intentionally excluded from public records.",
+    "localPaths": "Local file paths are intentionally excluded from public records.",
     "alreadyLiveData": "This sidecar complements existing raw-source documents and already-on-site enrichments; it does not duplicate those generated sidecars."
   },
   "summary": {
