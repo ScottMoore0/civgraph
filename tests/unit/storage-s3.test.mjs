@@ -52,6 +52,15 @@ test('head returns the headers, null for a missing key, and throws anything else
   assert.deepEqual(sent(sdk).map((c) => [c.op, c.Key]), [['HeadObject', 'k/a.br'], ['HeadObject', 'k/none'], ['HeadObject', 'k/none'], ['HeadObject', 'k/denied']]);
 });
 
+test('getRange asks for just those bytes, and refuses a short answer or a replaced object', async () => {
+  const { sdk, store } = make({ objects: { 'k/a': { body: 'abcdefgh' } } });
+  const { etag } = await store.head('k/a');
+  assert.equal(Buffer.from(await store.getRange('k/a', 2, 3, { ifMatch: etag })).toString(), 'cde');
+  assert.deepEqual(sent(sdk)[1], { op: 'GetObject', Bucket: 'boundaries-data', Key: 'k/a', Range: 'bytes=2-4', IfMatch: etag });
+  await assert.rejects(store.getRange('k/a', 6, 5), /2 of 5 bytes at 6/);
+  await assert.rejects(store.getRange('k/a', 0, 1, { ifMatch: '"other"' }), { name: 'PreconditionFailed' });
+});
+
 test('list sends the prefix and continuation token, MaxKeys and Delimiter only when given; listAll pages', async () => {
   /** @type {Record<string, { body: string }>} */
   const objects = {};

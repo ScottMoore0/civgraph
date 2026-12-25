@@ -4,10 +4,10 @@
  * under a temporary name, read back from the new disk and hashed again before it takes its own
  * name. Only adds: a file already there with other contents is reported and left alone, and nothing
  * is deleted or moved. Never follows a link or junction, and never enters a folder whose name says
- * RESTRICTED. A file OneDrive keeps online only is skipped and reported, since reading it would
- * download it. Safe to stop and run again: the manifest says what is already proved.
+ * RESTRICTED, nor copies a saved sign-in (cookies, a session). A file OneDrive keeps online only is
+ * skipped and reported, since reading it would download it. Safe to stop and run again: the manifest says what is already proved.
  *
- * Used by scripts/build/holdings-copy.mjs. The manifest is the one of 23 Dec 2026, with the
+ * Used by scripts/build/holdings-copy.mjs; r2-second-copy.mjs does the same for objects on R2. The manifest is the one of 23 Dec 2026, with the
  * source's time added: sha256, bytes, verified, source, copy, source_mtime_ms.
  */
 import { createHash } from 'node:crypto';
@@ -15,15 +15,16 @@ import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, 
 import path from 'node:path';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { isRestricted } from './second-copies.mjs';
+import { isRestricted, isSignIn } from './second-copies.mjs';
 
 /** @typedef {{ from: string, to: string, bytes: number, mtimeMs: number }} FileJob */
-/** @typedef {{ why: 'link' | 'restricted' | 'online-only' | 'unreadable', path: string }} Skipped */
+/** @typedef {{ why: 'link' | 'restricted' | 'sign-in' | 'online-only' | 'unreadable', path: string }} Skipped */
 /** @typedef {{ sha256: string, bytes: number, verified: string, source: string, copy: string, mtimeMs: number | null }} ManifestRow */
+/** @typedef {{ outcome: 'copied' | 'already' | 'different' | 'failed', row?: ManifestRow, note?: string }} Outcome */
 
 const HEADER = 'sha256\tbytes\tverified\tsource\tcopy\tsource_mtime_ms';
 /** A copy in progress: never a name a source uses. */
-const PART = '.civgraph-part';
+export const PART = '.civgraph-part';
 const slash = (/** @type {string} */ p) => p.replace(/\\/g, '/');
 
 /**
@@ -43,6 +44,8 @@ export function listFiles(from, to) {
       if (stat.isSymbolicLink()) { skipped.push({ why: 'link', path: src }); return; }
       if (stat.isDirectory()) {
         for (const name of readdirSync(src).sort()) visit(`${src}/${name}`, `${dst}/${name}`);
+      } else if (stat.isFile() && isSignIn(path.basename(src))) {
+        skipped.push({ why: 'sign-in', path: src });
       } else if (stat.isFile()) {
         // An online-only OneDrive file has a size and no blocks on the disk.
         if (stat.blocks === 0 && stat.size > 65536 && /\/onedrive[^/]*\//i.test(slash(src))) skipped.push({ why: 'online-only', path: src });
@@ -95,7 +98,7 @@ export function writeManifest(file, rows, skipped) {
  * alone) or 'failed'.
  * @param {FileJob} job
  * @param {ManifestRow | undefined} known
- * @returns {Promise<{ outcome: 'copied' | 'already' | 'different' | 'failed', row?: ManifestRow, note?: string }>}
+ * @returns {Promise<Outcome>}
  */
 export async function copyFile(job, known) {
   const row = (/** @type {string} */ sha256) => ({ sha256, bytes: job.bytes, verified: 'ok', source: job.from, copy: job.to, mtimeMs: job.mtimeMs });
@@ -128,17 +131,21 @@ export async function copyFile(job, known) {
  * @param {{ from: string, to: string }[]} jobs
  * @param {{ manifest: string, workers?: number, saveEveryMs?: number, log?: (line: string) => void }} options
  */
-export async function copyAll(jobs, { manifest, workers = 4, saveEveryMs = 300_000, log = () => {} }) {
+export function copyAll(jobs, options) {
+  const found = jobs.map((job) => listFiles(job.from, job.to));
+  return runJobs({ files: found.flatMap((f) => f.files), skipped: found.flatMap((f) => f.skipped) }, copyFile, options);
+}
+
+/**
+ * Runs `copyOne` over a list, a few at a time, and keeps the manifest as it goes.
+ * @template {FileJob} J
+ * @param {{ files: J[], skipped: Skipped[] }} found
+ * @param {(job: J, known: ManifestRow | undefined) => Promise<Outcome>} copyOne
+ * @param {{ manifest: string, workers?: number, saveEveryMs?: number, log?: (line: string) => void }} options
+ */
+export async function runJobs({ files, skipped }, copyOne, { manifest, workers = 4, saveEveryMs = 300_000, log = () => {} }) {
   const rows = readManifest(manifest);
-  /** @type {FileJob[]} */
-  const queue = [];
-  /** @type {Skipped[]} */
-  const skipped = [];
-  for (const job of jobs) {
-    const found = listFiles(job.from, job.to);
-    queue.push(...found.files);
-    skipped.push(...found.skipped);
-  }
+  const queue = [...files];
   const total = queue.length;
   const count = { copied: 0, already: 0, different: 0, failed: 0 };
   /** @type {string[]} */
@@ -147,7 +154,7 @@ export async function copyAll(jobs, { manifest, workers = 4, saveEveryMs = 300_0
   const worker = async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
       const key = job.to.toLowerCase();
-      const { outcome, row, note } = await copyFile(job, rows.get(key));
+      const { outcome, row, note } = await copyOne(job, rows.get(key));
       count[outcome] += 1;
       if (row) rows.set(key, row);
       else problems.push(`${outcome}: ${job.from} -> ${job.to} (${note})`);

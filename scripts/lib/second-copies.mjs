@@ -28,6 +28,9 @@ const TOO_BROAD = /^[a-z]:(\/users\/[^/]+(\/onedrive[^/]*)?(\/(downloads|desktop
 /** A folder no tool enters. */
 export const isRestricted = (/** @type {string} */ name) => /restricted/i.test(name);
 
+/** A saved sign-in (cookies, a session's state, an .env): never a source, so never copied. */
+export const isSignIn = (/** @type {string} */ name) => /^\.env(\.|$)|session[ _-]?(cookies?|state|tokens?)|(^|[ ._-])cookies?\.(json|txt|sqlite|db)$/i.test(name);
+
 /** The disk or service a location is on: a drive letter (each letter is a disk of its own), else its store. @param {Location} l */
 const placeOf = (l) => (/^[a-z]:/i.test(l.path) && l.store !== 'google-drive' ? l.path.slice(0, 1).toUpperCase() : l.store);
 
@@ -102,16 +105,18 @@ export function atRisk(master, exists) {
  * `refused`: places off limits, and shared folders such as Downloads, whose files the row must name.
  * @param {Source} source @param {Master} master @param {(p: string) => boolean} exists
  * @param {string} root the folder the copies are in (the list's `copyRoot`), on another drive
- * @param {{ again?: boolean }} [options]
- * @returns {{ jobs: { from: string, to: string, bytes: number | null, files: number | null }[], elsewhere: string[], refused: string[] }}
+ * `r2`: take the places on R2 too (their `from` is a prefix, `store` r2), but not one several rows
+ * name, such as data/maps/: that is not this source.
+ * @param {{ again?: boolean, r2?: boolean }} [options]
+ * @returns {{ jobs: { from: string, to: string, bytes: number | null, files: number | null, store: string }[], elsewhere: string[], refused: string[] }}
  */
-export function copyPlan(source, master, exists, root, { again = false } = {}) {
+export function copyPlan(source, master, exists, root, { again = false, r2 = false } = {}) {
   const { single } = secondCopy(source, master, exists);
   const own = source.locations.filter((l) => l.role !== 'derived' && l.role !== 'copy').map((l) => l.path);
   const ours = again ? source.locations.find((l) => norm(l.path) === norm(`${root}/${source.id}`)) : undefined;
   const wanted = new Set([...single, ...(ours ? ours.copyOf ?? own : [])]);
   const offLimits = master.folders.filter((f) => f.class === 'off-limits').map((f) => norm(f.path));
-  /** @type {{ from: string, to: string, bytes: number | null, files: number | null }[]} */
+  /** @type {{ from: string, to: string, bytes: number | null, files: number | null, store: string }[]} */
   const jobs = [];
   /** @type {string[]} */
   const elsewhere = [];
@@ -128,10 +133,15 @@ export function copyPlan(source, master, exists, root, { again = false } = {}) {
   for (const from of wanted) {
     if (inside(from)) continue; // goes with the folder it is in
     const l = /** @type {Location} */ (source.locations.find((x) => x.path === from));
+    if (r2 && l.store === 'r2') {
+      if (master.sources.some((s) => s.id !== source.id && s.locations.some((x) => x.store === 'r2' && x.path === from))) refused.push(from);
+      else jobs.push({ from, to: `${root}/${source.id}/${names.get(from)}`, bytes: l.bytes, files: l.files, store: l.store });
+      continue;
+    }
     if (!DRIVE_STORES.includes(l.store) || l.store === 'google-drive' || placeOf(l) === root.slice(0, 1).toUpperCase()) { elsewhere.push(from); continue; }
     const at = norm(from);
     if (TOO_BROAD.test(at) || from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || at.includes('core-doi-downloads')) { refused.push(from); continue; }
-    jobs.push({ from, to: `${root}/${source.id}/${names.get(from) ?? path.posix.basename(at)}`, bytes: l.bytes, files: l.files });
+    jobs.push({ from, to: `${root}/${source.id}/${names.get(from) ?? path.posix.basename(at)}`, bytes: l.bytes, files: l.files, store: l.store });
   }
   return { jobs, elsewhere, refused };
 }

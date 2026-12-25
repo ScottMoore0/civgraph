@@ -45,7 +45,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ date: string, from: string, licence: string, licenceRead: string, manifest: string, note?: string }} Download */
 /** @typedef {{ stage: SourceStage, date: string, by: 'owner' | 'session' | 'publish' | 'copy-tool', proof: string }} Move */
 /** @typedef {{ date: string, sample: number, errors: number, how: string }} Quality */
-/** @typedef {{ how: 'ckan' | 'arcgis' | 'http' | 'pxstat' | 'by-hand', url?: string, every: 'month' | 'quarter' | 'year', note?: string, seen?: { date: string, value: string, held?: string } }} Watch */
+/** @typedef {import('@civgraph/intake/source-watch.mjs').Watch} Watch */
 /** @typedef {{ who: 'owner' | 'rights' | 'work' | 'outside', since: string, why: string }} BlockedBy */
 /**
  * @typedef {{
