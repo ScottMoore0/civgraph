@@ -17,7 +17,7 @@ import { normalizeName, slugify, parseNumber, unique, readJson, slash } from './
 import { nameKeys } from './name-keys.mjs';
 import { matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
 import { loadOrBuildAnchorIndex, findAnchorForMatch, isSyntheticNonGeographicResult, syntheticNonGeographicMatch } from './anchors.mjs';
-import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, ELECTORATE_NOTES, applyBallotDescriptions, applyDeclarationSheetWording, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
+import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, ELECTORATE_NOTES, applyBallotDescriptions, applyBallotNames, applyDeclarationSheetWording, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
 import { enrichDailResultWithOfficialData, enrichDailResultWithWikipediaCounts } from './dail.mjs';
 import { attachOfficialPersonIds, applyLifespanEvidence } from './persons.mjs';
 import { classifyElection, classifyElectionResult, markUnopposedReturns, contestNotes, formatElectionSubtitle, modeAvailable, electionKey } from './classify.mjs';
@@ -61,8 +61,8 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     const rawResult = resultPath ? ElectionDomain.withNamesakeIds(fillReplacedImport(resultPath, readJson(resultPath))) : null;
     const officialRawResult = enrichDailResultWithOfficialData(entry, rawResult, constituency);
     const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
-    const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
-      repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name))))));
+    const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotNames(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
+      repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))))));
     if (officialRawResult) rawEntries.push({ constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
     const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
     // A cause supplied by an overlay (Wikipedia's by-election lists) counts as the file's own.
@@ -150,8 +150,8 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
       const constituency = file.replace(/\.json$/, '');
       const officialRawResult = enrichDailResultWithOfficialData(entry, rawResult, constituency);
       const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
-      const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
-        repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name))))));
+      const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotNames(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
+        repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))))));
       rawEntries.push({ constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
       const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
       applyLifespanEvidence(entry, result);

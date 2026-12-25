@@ -671,6 +671,38 @@ export function applyBallotDescriptions(resultPath, rawResult) {
   return rawResult;
 }
 
+// Names as the notices of an election print them (data/elections/ballot-names.json, 25 Dec 2026):
+// Gerry Fitt stood in October 1974 as "Fitt, Gerard". The name shown stays the one the candidate is
+// known by and the notice's stands beside it as the name as printed; candidateName, which the person
+// ids are keyed on, is untouched. Applied after the source-checked fixes, whose corrected name
+// (Name_Display) wins. A name with no row in its contest stops the build: it would be lost unseen.
+const BALLOT_NAMES = path.join(ROOT, 'data', 'elections', 'ballot-names.json');
+/** @type {Map<string, Record<string, string>>} */
+const ballotNameIndex = new Map(
+  Object.entries(existsSync(BALLOT_NAMES) ? readJson(BALLOT_NAMES).contests || {} : {})
+    .map(([sourceFile, contest]) => [sourceFile, contest.candidates || {}])
+);
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyBallotNames(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const file = slash(path.relative(ROOT, resultPath));
+  for (const [name, printed] of Object.entries(ballotNameIndex.get(file) || {})) {
+    const rows = (rawResult.Constituency?.countGroup || []).filter((row) => fixCandidateName(row) === normalizeName(name));
+    if (!rows.length) throw new Error(`ballot-names: ${file} has no candidate "${name}"`);
+    for (const row of rows) {
+      row['Name_Display'] ||= name;
+      row['Name_As_Printed'] = printed;
+    }
+  }
+  return rawResult;
+}
+
 // The results sheets' own wording, council elections of 1973 to 1997 (owner approval of 23 Dec 2026;
 // data/elections/ni-local/declaration-sheet-wording.json): what the Electoral Office's declaration
 // sheet prints beside each candidate. It is the sheet's wording, not the ballot paper's, so it is

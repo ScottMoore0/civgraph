@@ -114,7 +114,8 @@
     "yearbooks-2026-12-23": "Three Dáil electorates and a candidate's forename the owner approved on 23 Dec 2026, each as the official results volume of the 28th Dáil prints it and the Irish Almanac and Yearbook of Facts gives it too (stream w64-yearbook-texts).",
     "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so.",
     "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers).",
-    "byelection-party-2026-12-24": "The party of one candidate at the Galway West by-election of 22 May 2026, from the official results book (reported by the owner, 24 Dec 2026)."
+    "byelection-party-2026-12-24": "The party of one candidate at the Galway West by-election of 22 May 2026, from the official results book (reported by the owner, 24 Dec 2026).",
+    "w67-ballot-names-2026-12-25": "Names that Civgraph had wrong, found in comparing the Statements of Persons Nominated printed in newspapers from 1965 to 1989 and settled by the official result booklets: Gerard McGettrick (Laganbank, 1985 and 1989), Samuel Miller (Limavady Town, 1985), and Joseph O'Hagan and Alister Black (Armagh, 1982). The other names on those notices are in data/elections/ballot-names.json."
   },
   "records": [
     {
@@ -189020,9 +189021,46 @@
           "set": {
             "Candidate_Id": "T1788254480-belfast"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard McKettrick",
+          "set": {
+            "Name_Display": "Gerard McGettrick",
+            "Name_Parts": {
+              "first": "Gerard",
+              "last": "McGettrick"
+            }
+          }
         }
       ],
-      "internalNote": "Robert Wilson: candidate id T1788254480 was shared with candidates of the same name in other councils (kept by Ballymoney); given T1788254480-belfast."
+      "internalNote": "Robert Wilson: candidate id T1788254480 was shared with candidates of the same name in other councils (kept by Ballymoney); given T1788254480-belfast. Gerard McKettrick is Gerard McGettrick: the result sheet and the notice both print McGettrick. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "source": {
+        "title": "Local Government Election Results 1985 (PDF p. 143: \"McGETTRICK, GERARD JOSEPH\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "accessed": "2026-12-25",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, council elections of 15 May 1985, read from the page image",
+          "publisher": "Belfast Telegraph, 25 April 1985, p. 16 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-25"
+        },
+        {
+          "title": "Statement of Persons Nominated, council elections of 15 May 1985, read from the page image",
+          "publisher": "Irish News, 25 April 1985, p. 10 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "category": "names",
+      "figureSources": {
+        "candidates@Gerard McKettrick": 1
+      },
+      "alsoBatches": [
+        "w67-ballot-names-2026-12-25"
+      ]
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -189043,9 +189081,20 @@
             "Party_As_Printed": "Independent Unionist",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Millar",
+          "set": {
+            "Name_Display": "Samuel Miller",
+            "Name_Parts": {
+              "first": "Samuel",
+              "last": "Miller"
+            }
+          }
         }
       ],
-      "internalNote": "Samuel Millar: candidate id T3754798771 was shared with candidates of the same name in other councils (kept by Belfast); given T3754798771-limavady.",
+      "internalNote": "Samuel Millar: candidate id T3754798771 was shared with candidates of the same name in other councils (kept by Belfast); given T3754798771-limavady. Samuel Millar is Samuel Miller: the result sheet and the notice both print Miller. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
       "source": {
         "title": "Local Government Election Results 1985 (PDF p. 15: William Norris printed \"Independent Unionist\")",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
@@ -189055,7 +189104,8 @@
       },
       "category": "party-labels",
       "alsoBatches": [
-        "w62-labels-2026-12-22"
+        "w62-labels-2026-12-22",
+        "w67-ballot-names-2026-12-25"
       ],
       "additionalSources": [
         {
@@ -189064,9 +189114,25 @@
           "url": "https://www.ark.ac.uk/elections/85-89lglimavady.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1985 (PDF p. 15: \"MILLER, Samuel James\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-25",
+          "kind": "official"
+        },
+        {
+          "title": "Statement of Persons Nominated and notices of election agents, council elections of 15 May 1985, read from the page image",
+          "publisher": "Derry Journal, 26 April 1985, p. 28 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-25"
         }
       ],
-      "reason": "William Norris stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent."
+      "reason": "William Norris stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "figureSources": {
+        "party@William Norris": 1,
+        "candidates@Samuel Millar": 3
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -275037,22 +275103,73 @@
           "set": {
             "Transfers": "136.20"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Jim O'Hagan",
+          "set": {
+            "Name_Display": "Joseph O'Hagan",
+            "Name_Parts": {
+              "first": "Joseph",
+              "last": "O'Hagan"
+            }
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Allister Black",
+          "set": {
+            "Name_Display": "Alister Black",
+            "Name_Parts": {
+              "first": "Alister",
+              "last": "Black"
+            }
+          }
         }
       ],
       "reason": "Armagh elected 7 members in 1982, not 8: 95,610 electors, 63,982 votes polled, 2,078 invalid and 61,904 valid, quota 7,739, as the Chief Electoral Officer's result sheet and summary sheet give. Hugh News was elected at the last count; Jim Speers was excluded at the eleventh stage and was not elected. Read from the booklet's page image: William Jeffrey had 1,942.20 after the second stage (not 1,942.00), and at the sixth stage (O'Hagan's exclusion) Tom French received 197.53 and Patrick O'Hanlon 107.54; the two transfers had been swapped. William Jeffrey received 136.20 at the second stage (McCusker's surplus), not 136.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Jim O'Hagan is Joseph Benignus O'Hagan, and Allister Black is Alister Black: the result booklet, the notice and Walker's volume agree on both. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 9",
           "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "Northern Ireland Assembly Election results, 1982 (PDF p. 9: \"O'HAGAN, Joseph Benignus\" and \"BLACK, Alister\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
+          "accessed": "2026-12-25",
+          "kind": "official"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Assembly election of 20 October 1982, read from the page image",
+          "publisher": "Belfast News Letter, 30 September 1982, p. 14 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-25"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Assembly election of 20 October 1982, read from the page image",
+          "publisher": "Irish News, 30 September 1982, p. 7 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-25"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 92",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-25",
+          "kind": "book"
         }
       ],
       "alsoBatches": [
-        "arith-audit-2026-11-11"
-      ]
+        "arith-audit-2026-11-11",
+        "w67-ballot-names-2026-12-25"
+      ],
+      "figureSources": {
+        "all": 1,
+        "candidates@Jim O'Hagan": 3,
+        "candidates@Allister Black": 3
+      }
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -342200,10 +342317,23 @@
             "Party_As_Printed": "IU",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard McKettrick",
+          "set": {
+            "Name_Display": "Gerard McGettrick",
+            "Name_Parts": {
+              "first": "Gerard",
+              "last": "McGettrick"
+            },
+            "Name_As_Printed": "McGettrick, Gerard"
+          }
         }
       ],
       "alsoBatches": [
-        "w62-labels-2026-12-22"
+        "w62-labels-2026-12-22",
+        "w67-ballot-names-2026-12-25"
       ],
       "additionalSources": [
         {
@@ -342219,8 +342349,28 @@
           "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1989 (PDF p. 127: \"McGETTRICK, GERARD\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "accessed": "2026-12-25",
+          "kind": "official"
+        },
+        {
+          "title": "Local Government Election Results 1985 (PDF p. 143: \"McGETTRICK, GERARD JOSEPH\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-25",
+          "kind": "official"
         }
-      ]
+      ],
+      "figureSources": {
+        "counts@Dixie Gilmore": 1,
+        "party@Margaret Dickson": 2,
+        "candidates@Gerard McKettrick": 4
+      },
+      "internalNote": "Gerard McKettrick is Gerard McGettrick: the result sheets of 1985 and 1989 print McGettrick. The name in the file (candidateName), which the person ids are keyed on, is unchanged."
     },
     {
       "batch": "w8-arith2-2026-11-12",
