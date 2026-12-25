@@ -12,11 +12,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { gapsOf, knownToDiffer } from '@civgraph/intake/disagreement-rule.mjs';
-import { loadRegistry } from '@civgraph/registries/index.mjs';
-import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { REVIEWED_FILES, entriesOf, reviewedEntry } from '../lib/correction-disagreements.mjs';
 import { readLog, updateLog } from '../lib/disagreements.mjs';
 import { readMaster } from '../lib/holdings.mjs';
+import { samePartyRule } from '../lib/same-party.mjs';
 
 /** @typedef {import('../lib/correction-disagreements.mjs').FixRecord} FixRecord */
 const FOLDER = 'data/elections/corrections';
@@ -35,13 +34,7 @@ const rowOf = (c) => {
   const found = rules.filter((r) => r.rule.test(`${c.url ?? ''} ${c.title ?? ''} ${c.publisher ?? ''}`));
   return found.length === 1 ? /** @type {{ id: string }} */ (found[0]).id : null;
 };
-const parties = createPartyResolver(/** @type {Parameters<typeof createPartyResolver>[0]} */ (loadRegistry('parties')));
-const words = (/** @type {string} */ s) => s.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
-/** One label for another: the same party in the registry, or its words cut short ("Ind. U." for Independent Unionist). @param {string} a @param {string} b */
-const sameParty = (a, b) => {
-  const [x, y] = [words(a), words(b)];
-  return parties.resolve(a).id === parties.resolve(b).id || (x.length === y.length && x.every((w, i) => (y[i] ?? '').startsWith(w)));
-};
+const sameParty = samePartyRule();
 
 const readJson = (/** @type {string} */ file) => JSON.parse(readFileSync(path.join(REPO_ROOT, file), 'utf8'));
 const records = /** @type {FixRecord[]} */ (readJson(FILE).records).filter((r) => r.additionalSources?.length);

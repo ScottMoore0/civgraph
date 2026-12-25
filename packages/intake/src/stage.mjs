@@ -7,9 +7,10 @@
  * two operations on the same file shows their combined effect, and nothing is written until
  * every operation has been computed without error.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { batchPath, phaseOf, readJson, repoPath, sha256File, toPosix } from './batch.mjs';
+import { batchPath, phaseOf, readJson, repoPath, sha256File } from './batch.mjs';
+import { contestFiles } from './contest-files.mjs';
 
 /** @typedef {import('./batch.mjs').Batch} Batch */
 /** @typedef {import('./batch.mjs').Operation} Operation */
@@ -183,39 +184,11 @@ function mapsJsonPatchOp(batch, op, view, out) {
   if (changes.length) view.setText(target, serialiseLike(raw, doc));
 }
 
-/** @param {string} dir */
-function listJson(dir) {
-  /** @type {string[]} */
-  const out = [];
-  /** @param {string} d */
-  const walk = (d) => {
-    for (const name of readdirSync(d).sort()) {
-      const full = path.join(d, name);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (name.endsWith('.json')) out.push(full);
-    }
-  };
-  walk(dir);
-  return out;
-}
-
 /** @type {Handler<OperationOf<'election-sources'>>} */
 function electionSourcesOp(batch, op, view, out) {
-  const from = batchPath(batch, op.fromDir);
-  const toDir = op.toDir || 'data/elections-source/data/elections';
-  /** @type {Set<string>} */
-  const exclude = new Set();
-  if (op.excludeRounds) {
-    const rounds = /** @type {{ rounds?: { slug: string, folder: string }[] }} */ (readJson(batchPath(batch, op.excludeRounds))).rounds || [];
-    for (const r of rounds) exclude.add(`${r.slug}/${r.folder}`);
-  }
-  let excluded = 0;
-  for (const file of listJson(from)) {
-    const rel = toPosix(path.relative(from, file));
-    const parts = rel.split('/');
-    if (parts.length >= 3 && exclude.has(`${parts.at(-3)}/${parts.at(-2)}`)) { excluded += 1; continue; }
+  const { files, excluded } = contestFiles(batch, op);
+  for (const { from: file, rel, to: target } of files) {
     try { JSON.parse(readFileSync(file, 'utf8')); } catch (err) { out.errors.push(`${op.id}: ${rel} is not valid JSON (${/** @type {Error} */ (err).message})`); continue; }
-    const target = `${toDir}/${rel}`;
     if (!existsSync(repoPath(batch, target))) {
       out.changes.push({ op: op.id, action: 'add', path: target, bytes: statSync(file).size });
       view.copy(target, file);

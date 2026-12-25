@@ -109,6 +109,19 @@ list (never committed or uploaded; copied to the list's `copyTo` folder at each 
   the rule and every pointer.
 - **Nothing in it reaches the site.** A reader's note is a draft until the owner approves it.
 
+## Which Source Each Figure Came From
+
+Each contest's provenance record can carry `figures`, which says which of its `sources` gave each figure,
+counted from 1: `{ "all": 1, "electorate": 2 }`. The rules are `packages/core/src/figure-sources.mjs`; how
+new work says it is in [intake.md](intake.md), "Say which source each figure came from".
+
+For older contests the provenance build works it out (`scripts/lib/figure-claims.mjs`), and only from what
+the record itself says: a file with one source whose note says what was read; a count file or an overlay
+read from a named book; a correction with one source, or one of several quoted beside the figure. An
+address kept at import proves nothing, and a figure a correction changed without saying from which source
+goes back to unsaid. `node scripts/build/build-election-provenance.mjs --figure-proof` counts what is
+proved and why the rest is not. No page shows it.
+
 ## Source Holdings To Back Up
 
 - Private address-layer quarantine archive: contains the raw D-drive review CSV exports and the withheld sensitive row. Keep this archive backed up, but do not commit it.

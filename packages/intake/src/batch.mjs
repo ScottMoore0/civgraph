@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OLD_PMTILES_PREFIX } from '@civgraph/core/layer-renames.mjs';
 import { validateAgainstSchema } from './schema.mjs';
+import { figureSourceErrors } from './figure-sources.mjs';
 import { reviewPolicy } from './review.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -402,6 +403,8 @@ export function validateBatch(batch, { checkPublicationGate = true } = {}) {
   const insideDir = !path.relative(batch.dir, batch.manifestPath).startsWith('..');
   const scanTargets = insideDir ? [batch.dir] : [batch.manifestPath, batch.dir];
   errors.push(...scanSecrets(scanTargets).map((h) => `secret check: ${h}`));
+
+  errors.push(...figureSourceErrors(batch));
 
   const policy = reviewPolicy(batch);
   errors.push(...policy.errors);
