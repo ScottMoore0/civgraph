@@ -440,7 +440,7 @@ def placed_by_people(books, gaz, sizes):
                 continue
             for i in sorted({i for word in readings.plain(r.eye_name or r.label).split() for i in near.get(word[:3], ())}, key=int):
                 score = name_score(r, gaz[i])
-                if own[i].get(book) or score < .6 or i not in sizes or far_off(r, sizes[i]):
+                if own[i].get(book) or score < .6 or i not in sizes:
                     continue
                 others = {b: once_each(rows) for b, rows in own[i].items() if not any(q.doubt or q.partial for q in rows)}
                 theirs = {b: shared_people(rows) for b, rows in others.items()}
@@ -448,9 +448,49 @@ def placed_by_people(books, gaz, sizes):
                 alike = {c for c, v, w in pairs if v == w > 0}
                 if any(v != w for _, v, w in pairs) or not alike or max(mine[c] for c in alike) < 10 and len(alike) < 2:
                     continue
+                if far_off(r, sizes[i]) and not ((printed_acres(r) or 0) < sizes[i] and len(alike) > 1 and max(mine[c] for c in alike) >= 10 and score >= .88 and parish_fits(r, gaz[i])):
+                    continue        # acres that lost a digit do not count where name, parish and two years' people all say it is the place
                 a = printed_acres(r)
                 acreage = a is not None and any(None not in (x := [printed_acres(q) for q in rows]) and abs(sum(x) - a) <= max(.3, .01 * a) for rows in others.values())
                 if (acreage or len(alike) > 1 or score >= .88 and parish_fits(r, gaz[i]) is not False) and (score >= .88 or acreage and len(alike) > 1):
+                    claims.append((r, i))
+        lines, places = collections.Counter(id(r) for r, _ in claims), collections.Counter(i for _, i in claims)
+        for r, i in claims:
+            if lines[id(r)] == places[i] == 1:
+                r.id, r.match = i, BY_PEOPLE
+                own[i][book].append(r)
+                n += 1
+    return n
+
+
+def placed_by_acres_and_people(books, gaz):
+    """Gives a line that is nobody's, whatever is left of its name, to the townland its book lacks where another book prints
+    both the same acres and the same people: five or more in one of two years, or twenty in the one year both have, and no
+    year different in any book. Only where one line and one townland answer. Returns how many."""
+    own, n = collections.defaultdict(lambda: collections.defaultdict(list)), 0
+    for book, rows in books.items():
+        for r in rows:
+            if r.id in gaz and not r.town and not r.total:
+                own[r.id][book].append(r)
+    whole = {i: {b: once_each(rows) for b, rows in by.items() if not any(q.doubt or q.partial for q in rows)} for i, by in own.items()}
+    people = {i: [t for rows in by.values() if (t := shared_people(rows))] for i, by in whole.items()}
+    by_acre = collections.defaultdict(set)
+    for i, by in whole.items():
+        for rows in by.values():
+            if None not in (x := [printed_acres(q) for q in rows]) and sum(x) >= 1:
+                by_acre[int(sum(x))].add((i, sum(x)))
+    for book in BOOKS:
+        claims = []
+        for r in once_each([r for r in books.get(book, ()) if not r.id and not r.town and not r.total]):
+            a, mine = printed_acres(r), shared_people([r])
+            if not a or not any(mine.values()):
+                continue
+            for i in {i for k in (int(a) - 1, int(a), int(a) + 1) for i, x in by_acre.get(k, ()) if abs(x - a) <= .3}:
+                pairs = {(c, mine[c], t[c]) for t in people[i] for c in mine if c in t}
+                alike = {c for c, v, w in pairs if v == w > 0}
+                if own[i].get(book) or any(v != w for _, v, w in pairs) or not alike:
+                    continue
+                if max(mine[c] for c in alike) >= (5 if len({c for c, _, _ in pairs}) > 1 else 20):
                     claims.append((r, i))
         lines, places = collections.Counter(id(r) for r, _ in claims), collections.Counter(i for _, i in claims)
         for r, i in claims:
@@ -725,6 +765,7 @@ def own_lines(books, gaz, sizes):
     other_halves(books, gaz, sizes, by_name, n)      # again, with the lines the first round let go
     same_ground_twice(books, gaz, sizes)
     n['placed by the people other books print'] = placed_by_people(books, gaz, sizes)
+    n['placed by the acres and the people another book prints'] = placed_by_acres_and_people(books, gaz)
     n['ground another book prints the same'] = same_ground_twice(books, gaz, sizes)      # with the lines just placed
     n["a neighbour's people, by two other books"] = odd_one_out(books)
     return n

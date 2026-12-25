@@ -151,6 +151,23 @@ class SameGround(unittest.TestCase):
         T.placed_by_people({'1851': [a], '1891': [b]}, {'1': {'id': '1', 'name': 'Foulkstown', 'parish': 'Fethard'}}, {'1': 300})
         self.assertEqual(a.id, '')
 
+    def test_misread_acres_do_not_keep_a_line_from_its_place(self):
+        for label, parish, acres, people, found in (('Gower North', 'Killaloe', 30, {'p1851': 14, 'p1891': 42}, '1'), ('Gower North', 'Killaloe', 30, {'p1891': 42}, ''), ('Gower North', 'Tulla', 30, {'p1851': 14, 'p1891': 42}, ''),
+                                                    ('Gower', 'Killaloe', 30, {'p1851': 14, 'p1891': 42}, ''), ('Gower North', 'Killaloe', 1200, {'p1851': 14, 'p1891': 42}, '')):
+            a = line('1891', '', label, parish, (acres, 1, 24), people)
+            b = line('1901', '1', 'Gower North', 'Killaloe', (319, 1, 24), {'p1891': 42, 'p1901': 40})
+            c = line('1851', '1', 'Gower North', 'Killaloe', (319, 1, 24), {'p1841': 9, 'p1851': 14})
+            T.placed_by_people({'1851': [c], '1891': [a], '1901': [b]}, {'1': {'id': '1', 'name': 'Gower North', 'parish': 'Killaloe', 'county_parishes': {'Killaloe', 'Tulla'}}}, {'1': 319})
+            self.assertEqual(a.id, found)
+
+    def test_a_line_that_lost_its_name_is_found_by_acres_and_people(self):
+        for area, people, found in (((330, 0, 32), {'p1851': 14, 'p1891': 42}, '1'), ((330, 0, 32), {'p1851': 15, 'p1891': 42}, ''), ((328, 0, 0), {'p1851': 14, 'p1891': 42}, '')):
+            a = line('1891', '', 'Upper', 'Kilkeel', area, people)
+            b = line('1901', '1', 'Glenloughan Upper', 'Kilkeel', (330, 0, 32), {'p1891': 42, 'p1901': 40})
+            c = line('1851', '1', 'Glenloughan Upper', 'Kilkeel', (330, 0, 32), {'p1841': 9, 'p1851': 14})
+            T.placed_by_acres_and_people({'1851': [c], '1891': [a], '1901': [b]}, {'1': {'id': '1', 'name': 'Glenloughan Upper', 'parish': 'Kilkeel'}})
+            self.assertEqual(a.id, found)
+
 
 class SecondReader(unittest.TestCase):
     HOUSES = {'h1841': 26, 'hi1841': 25, 'hu1841': 1, 'hb1841': 0}
