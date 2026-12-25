@@ -166,6 +166,10 @@ test('what a second copy takes: the single places on disks, never the off-limits
   for (const p of shared) assert.deepEqual(copyPlan(row('y', { locations: [at('C', p)] }), master, nothing, ROOT).refused, [p]);
   assert.equal(copyPlan(row('y', { locations: [at('C', 'C:/Users/me/Downloads/one.pdf')] }), master, nothing, ROOT).jobs.length, 1);
   assert.deepEqual(plan.elsewhere, ['data/x/', 'H:/work/x']);
+  const withR2 = copyPlan(source, master, nothing, ROOT, { r2: true });
+  assert.deepEqual([withR2.jobs.find((j) => j.store === 'r2')?.to, withR2.elsewhere], [`${ROOT}/x/x`, ['H:/work/x']]);
+  const shares = { ...master, sources: [source, row('z', { locations: [at('r2', 'data/x/', 'part')] })] };
+  assert.ok(copyPlan(source, shares, nothing, ROOT, { r2: true }).refused.includes('data/x/'), 'a prefix two rows name is neither one\'s own');
 });
 
 test('a finished copy is recorded on its row once, and says what it covers', () => {

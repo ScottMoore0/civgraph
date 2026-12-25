@@ -122,13 +122,16 @@ export function createFakeS3({ state = {}, log } = {}) {
   let uploadCount = 0;
 
   const handlers = {
-    async GetObject({ Key }) {
+    async GetObject({ Key, Range, IfMatch }) {
       const o = objects.get(Key);
       if (!o) throw fault('NoSuchKey', 404, 'The specified key does not exist.');
-      const bytes = o.bytes || Buffer.alloc(o.size);
+      if (IfMatch !== undefined && IfMatch !== o.etag) throw fault('PreconditionFailed', 412, 'At least one of the pre-conditions you specified did not hold.');
+      const whole = o.bytes || Buffer.alloc(o.size);
+      const range = /^bytes=(\d+)-(\d+)$/.exec(Range ?? '');
+      const bytes = range ? whole.subarray(Number(range[1]), Number(range[2]) + 1) : whole;
       return {
         Body: { transformToByteArray: async () => new Uint8Array(bytes), transformToString: async () => bytes.toString('utf8') },
-        ContentLength: o.size, ETag: o.etag, ContentType: o.contentType, CacheControl: o.cacheControl, Metadata: { ...o.metadata },
+        ContentLength: range ? bytes.length : o.size, ETag: o.etag, ContentType: o.contentType, CacheControl: o.cacheControl, Metadata: { ...o.metadata },
       };
     },
     async PutObject(input, body) {

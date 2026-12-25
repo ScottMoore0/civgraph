@@ -174,6 +174,7 @@
     "check:holdings": "node scripts/check/rules/holdings.mjs",
     "holdings:build": "node scripts/build/holdings.mjs",
     "holdings:copy": "node scripts/build/holdings-copy.mjs",
+    "holdings:watch": "node scripts/build/holdings-watch.mjs",
     "holdings:check": "node scripts/check/rules/holdings.mjs --strict",
     "holdings:r2": "node scripts/publish/holdings-r2.mjs",
     "check:map-references": "node scripts/check/rules/map-references.mjs",

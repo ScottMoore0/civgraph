@@ -18,7 +18,7 @@
  * the ones main's scripts made.
  *
  * Besides the BlobStore methods it offers what the publish chain needs and R2's bindings do not:
- * `head` (an object's size, ETag, headers and metadata), `listAll` (every entry under a prefix,
+ * `head` (an object's size, ETag, headers and metadata), `getRange` (some bytes of an object), `listAll` (every entry under a prefix,
  * paging for the caller), `copy` (server side, no download), `deleteMany` (1,000 keys a
  * request) and `putMultipart` (one object in equal parts, read one at a time: large single PUTs
  * from Node fail on the owner's network with a TLS bad_record_mac error, and 8 MiB parts work).
@@ -82,6 +82,7 @@ import { assertBlobStore } from './blob.js';
 /**
  * @typedef {import('./blob.js').BlobStore & {
  *   bucket: string,
+ *   getRange: (key: string, offset: number, length: number, options?: { ifMatch?: string }) => Promise<Uint8Array<ArrayBuffer>>,
  *   put: (key: string, body: S3Body, options?: S3PutOptions) => Promise<void>,
  *   putMultipart: (key: string, source: S3PartSource, options: S3MultipartOptions) => Promise<{ parts: number }>,
  *   head: (key: string, options?: { missing?: 'null' | 'throw' }) => Promise<S3Head | null>,
@@ -182,6 +183,20 @@ export function s3BlobStore({ bucket, client, commands }) {
     async json(key) {
       const res = await get(key);
       return res ? JSON.parse(new TextDecoder().decode(await bytesOf(res.Body))) : null;
+    },
+    /**
+     * Some bytes of an object, so that a big one is never held whole. With `ifMatch` (the ETag it
+     * was listed with) an object replaced meanwhile is an error, not a mixture of two. An answer
+     * of another length is an error too.
+     * @param {string} key @param {number} offset @param {number} length @param {{ ifMatch?: string }} [options]
+     */
+    async getRange(key, offset, length, { ifMatch } = {}) {
+      /** @type {import('@aws-sdk/client-s3').GetObjectCommandInput} */
+      const input = { Bucket: bucket, Key: key, Range: `bytes=${offset}-${offset + length - 1}` };
+      if (ifMatch !== undefined) input.IfMatch = ifMatch;
+      const bytes = await bytesOf((await client.send(new commands.GetObjectCommand(input))).Body);
+      if (bytes.byteLength !== length) throw new Error(`getRange(): ${bytes.byteLength} of ${length} bytes at ${offset} of ${key}`);
+      return bytes;
     },
     /**
      * @param {string} key
