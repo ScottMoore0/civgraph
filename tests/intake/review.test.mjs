@@ -41,7 +41,7 @@ test('personal data must say how it is handled, and preparedBy is never an email
 });
 
 test('address-like fields fail when the batch holds personal data and warn otherwise', () => {
-  const extra = (dir) => writeFile(dir, 'elections/council/1923-01-15/ward-b.json', { candidates: [{ name: 'A Candidate', agent_address: '1 Main Street' }] });
+  const extra = (dir) => writeFile(dir, 'elections/council/1923-01-15/ward-b.json', { source: { title: 'Belfast Gazette, 5 January 1923, p. 9' }, figureSources: { all: 1 }, candidates: [{ name: 'A Candidate', agent_address: '1 Main Street' }] });
   const repo = makeRepo();
   const withPd = makeBatch({ personalData: { contains: true, handling: 'names-only' } });
   extra(withPd.dir);

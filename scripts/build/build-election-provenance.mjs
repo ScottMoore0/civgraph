@@ -48,6 +48,7 @@ import { unregisteredSourceKinds } from '@civgraph/registries/source-kinds.mjs';
 import { withLinkHealth } from '@civgraph/core/link-health.mjs';
 import { SITE } from '@civgraph/config/config.js';
 import { creditsFromLedger, withCredit } from '../lib/credited-sources.mjs';
+import { figureStatements } from '../lib/figure-statements.mjs';
 
 const ELECTIONS = path.join('data', 'elections-source', 'data', 'elections');
 const REVIEW = path.join('data', 'review-inputs', 'wikipedia-cited-sources', 'contest-sources.json');
@@ -128,8 +129,8 @@ const CHECK = process.argv.includes('--check');
  */
 /** A printed source recorded in a contest file. @typedef {{ title?: string, publisher?: string, kind?: string, check?: string }} PrintedSource */
 /** A work a contest file names as its source (the Irish Parliament polls). @typedef {{ title?: string, publisher?: string, kind?: string, url?: string, note?: string }} FileSource */
-/** A contest file, the fields read. @typedef {{ constituency?: unknown, Constituency?: unknown, source_url?: unknown, source?: PrintedSource, sources?: FileSource[], checked?: unknown }} ContestFile */
-/** @typedef {{ file: string, body: string, date: string, constituency: string, sourceUrl: string | null, printed: PrintedSource | null, fileSources: FileSource[], fileCheck: string | null }} DiskContest */
+/** A contest file, the fields read. @typedef {{ constituency?: unknown, Constituency?: unknown, source_url?: unknown, source?: PrintedSource, sources?: FileSource[], checked?: unknown, figureSources?: unknown }} ContestFile */
+/** @typedef {{ file: string, body: string, date: string, constituency: string, sourceUrl: string | null, printed: PrintedSource | null, fileSources: FileSource[], fileCheck: string | null, doc: ContestFile }} DiskContest */
 /**
  * A source in the Wikipedia review file.
  * @typedef {{ url?: string, title?: string, publisher?: string, archiveUrl?: string, host?: string, kind?: string, basis?: string, scope?: string,
@@ -221,9 +222,11 @@ function contestsOnDisk() {
           // (checked: "figures read from the article's page"): cited as the sources its figures
           // were transcribed from. Other bodies' files that carry a sources list (the 1801-1831
           // Westminster imports) are cited through their own layers (hop, bibliography) instead.
-          fileSources: FILE_SOURCE_BODIES.has(body.name) && typeof doc.checked === 'string' && Array.isArray(doc.sources)
-            ? doc.sources.filter((s) => s && typeof s === 'object' && s.title) : [],
+          // A file that says which of its sources gave each figure (figureSources) cites them all.
+          fileSources: (doc.figureSources || (FILE_SOURCE_BODIES.has(body.name) && typeof doc.checked === 'string')) && Array.isArray(doc.sources)
+            ? doc.sources.filter((s) => s && typeof s === 'object' && s.title && s.title !== doc.source?.title) : [],
           fileCheck: typeof doc.checked === 'string' ? doc.checked : null,
+          doc,
         });
       }
     }
@@ -886,6 +889,7 @@ function build() {
   const corrections = correctionsLayer();
   const countBooks = countBooksLayer();
   const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
+  const statements = figureStatements();
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
     /** @type {Source[]} */
@@ -976,6 +980,9 @@ function build() {
         : sources.length ? 'recorded' : 'unsourced';
     // Anything checked outranks anything not.
     sources.sort((a, b) => Number(b.checked) - Number(a.checked));
+    // Which of them each figure came from, where the record proves it. For the record only: the shards
+    // the pages read do not carry it.
+    const figures = statements.statement(c.file, c.doc, sources);
     return {
       file: c.file,
       body: c.body,
@@ -984,6 +991,7 @@ function build() {
       status,
       relatedWikipedia: extra?.relatedWikipedia ?? article?.url ?? null,
       sources: sources.map((s) => withLinkHealth(withCredit(s, credits), deadLinks, SITE.dataOrigin)),
+      ...(figures ? { figures } : {}),
       ...(legislation.byElection.has(`${c.body}__${c.date}`) ? { legislation: legislation.byElection.get(`${c.body}__${c.date}`) } : {}),
     };
   });
@@ -1001,6 +1009,8 @@ function build() {
   return {
     bibStats,
     articleStats,
+    figureProof: statements.why,
+    figureErrors: statements.errors,
     doc: {
       schemaVersion: 1,
       generatedAt: new Date().toISOString(),
@@ -1018,7 +1028,7 @@ function build() {
   };
 }
 
-const { doc, stats, bibStats, articleStats } = build();
+const { doc, stats, bibStats, articleStats, figureProof, figureErrors } = build();
 const summary = () => {
   const { counts } = doc;
   console.log(`  contests            ${counts.contests}`);
@@ -1027,6 +1037,9 @@ const summary = () => {
   if (!stats.present) console.log(`  ! ${REVIEW} is absent: the citation layer is missing from this build`);
   else console.log(`  review rows ${stats.rows}, of which ${stats.unmatched} matched no contest and were dropped`);
   if (bibStats?.present) console.log(`  bibliography        ${bibStats.volumes} volume(s), ${bibStats.rules} coverage rule(s)`);
+  const said = doc.contests.filter((c) => c.figures);
+  console.log(`  figures' sources    ${said.filter((c) => 'all' in (c.figures ?? {})).length} contest(s) in full, ${said.filter((c) => !('all' in (c.figures ?? {}))).length} in part`);
+  if (process.argv.includes('--figure-proof')) for (const [reason, n] of Object.entries(figureProof).sort((a, b) => b[1] - a[1])) console.log(`    ${String(n).padStart(6)}  ${reason}`);
   if (articleStats?.present) console.log(`  wikipedia articles  ${articleStats.articles} article(s), matched to ${articleStats.matched} election(s)`);
   else console.log(`  ! ${BIBLIOGRAPHY} is absent: no printed citations in this build`);
   for (const [body, b] of Object.entries(counts.byBody).sort((a, b) => b[1].contests - a[1].contests)) {
@@ -1097,6 +1110,12 @@ const shardText = (/** @type {Shard} */ shard) => `${JSON.stringify({
 const unregistered = unregisteredSourceKinds(loadRegistry('source-kinds'), doc.contests.flatMap((c) => c.sources));
 if (unregistered.length) {
   console.error(`election provenance: source kind(s) not in data/registries/source-kinds.json: ${unregistered.map(([kind, n]) => `${kind} (${n})`).join(', ')}`);
+  process.exit(1);
+}
+
+// A contest file or a correction that says which source each figure came from must say it by the rules.
+if (figureErrors.length) {
+  console.error(`election provenance: ${figureErrors.length} statement(s) of figures' sources are wrong:\n  ${figureErrors.slice(0, 20).join('\n  ')}`);
   process.exit(1);
 }
 

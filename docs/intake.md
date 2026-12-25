@@ -47,6 +47,33 @@ relative to the repository root.
 | `operations` | the steps, below, run in the order listed within each phase |
 | `expectedChecks` | `beforeUpload` and `afterPostUpload`: `{command, expect: pass/fail, details, note}` |
 
+### Say which source each figure came from
+
+`validate` refuses a new or changed contest, correction, count file or statistic that does not (owner,
+25 Dec 2026). What is already in the repository, unchanged, is not asked.
+
+A contest file names its sources, and says which gave what in `figureSources`. Sources are counted from
+1: `source` first, then `sources`, then `source_url`.
+
+```json
+{ "source": { "title": "Belfast Gazette, 5 January 1923, p. 9" },
+  "sources": [{ "title": "Northern Whig, 6 January 1923, p. 5" }],
+  "figureSources": { "all": 1, "electorate": 2, "party@Ann Moore": 2 } }
+```
+
+- `all` is every figure not named beside it. Without `all`, every figure the file holds must be named.
+- The figures: `candidates`, `party`, `votes`, `counts`, `elected`, `electorate`, `totalPoll`, `validPoll`,
+  `spoiled`, `quota`, `seats`. The first five can be said of one candidate: `votes@<name as in the file>`.
+- `seats` is mostly known from the law, so `all` does not cover it and leaving it out is not an error.
+- A correction with one `source` needs nothing more. One with `additionalSources` needs `figureSources`,
+  counting `source` as 1. A correction that changes no figure (an id, a note) is not asked.
+- A statistic is one column of figures, so its own `source` says it. A count file gives `pageTitle` and
+  `pageUrl`.
+
+`npm run check:figure-sources` holds the same line for work that does not come through a batch: the
+contests that do not say it are counted by body in `config/figure-sources-baseline.json`, and a count may
+only fall.
+
 ### Operations
 
 Each has an `id` (unique), a `type`, and optionally `note` and `sources`.
