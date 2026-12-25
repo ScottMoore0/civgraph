@@ -41,6 +41,39 @@ export function browserSourceKinds(registry) {
   };
 }
 
+// A journal citation gives the article in quotation marks, then the journal, its volume (and issue), the
+// year and the pages: "'The 1991 local government elections...', Irish Political Studies 7(1) (1992), pp. 99–104".
+const VOLUME_IN_TITLE = /', .*\S (?:\d+|[IVXLCDM]+)(?: ?\([^()]*\))? \((?:[A-Z][a-z]+\.? )?\d{4}\), (?:Appendix, )?pp?\. ?\w/;
+// The same where the publisher field carries the journal: "Irish Historical Studies 18 (71), pp. 359-406".
+const VOLUME_IN_PUBLISHER = /^\D+ \d+ ?\([^()]*\), pp?\. ?\w/;
+
+/**
+ * Whether a citation is of a single journal article, by the form of the citation itself: a volume
+ * and pages, or an article in quotation marks followed by the journal the publisher field names
+ * ("'The 1981 Irish general election', Parliamentary Affairs (1982)"). A DOI does not say so (books
+ * and working papers have them too), and SSRN is a store of working papers, not a journal.
+ * @param {{ title?: string | null | undefined, publisher?: string | null | undefined }} citation
+ * @returns {boolean}
+ */
+export function journalArticle({ title, publisher }) {
+  const work = title || '';
+  const journal = publisher || '';
+  if (VOLUME_IN_TITLE.test(work) || VOLUME_IN_PUBLISHER.test(journal)) return true;
+  return journal !== '' && !journal.startsWith('SSRN') && work.includes(`', ${journal} (`);
+}
+
+/**
+ * A citation with its kind as the site names it: one filed as `academic` that is a journal article
+ * is an `academic-article` (owner, 25 Dec 2026: "academic article"); every other is left as it is.
+ * The two kinds have one strength, so no source moves in a contest's list.
+ * @template {{ title?: string | null | undefined, publisher?: string | null | undefined, kind?: string | null | undefined }} C
+ * @param {C} citation
+ * @returns {C}
+ */
+export function withArticleKind(citation) {
+  return citation.kind === 'academic' && journalArticle(citation) ? { ...citation, kind: 'academic-article' } : citation;
+}
+
 /**
  * The kinds a list of citations uses that the registry does not hold, each with how many citations
  * use it (sorted by kind). A citation with no kind (null) is not a kind and is skipped.

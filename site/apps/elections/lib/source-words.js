@@ -78,7 +78,7 @@ export function sourceWords(ci) {
 /**
  * A contest's sources, strongest first (benchmark of 29 Nov 2026, fix 10: the most-viewed results
  * listed a results website before an official return): by the source-kinds registry's strength
- * (an official return or count sheet, an academic compilation, a book, a newspaper, a results
+ * (an official return or count sheet, an academic compilation or article, a book, a newspaper, a results
  * compilation, a directory, a website; a citation with no kind counts as "other"), then the ones
  * checked against the figures before the rest, then as the records list them. Pure.
  * @template {{ kind?: string | null, checked?: boolean | number | null }} C
