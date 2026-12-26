@@ -7,7 +7,7 @@ named in a settings file outside the repository and writes only to the work fold
 Nothing it makes is committed, and nothing the site serves changes.
 
 - Tests: `python -P -X utf8 scripts/ingest/references/references_test.py` (invented citations);
-  `node --test tests/intake/ingest-plugins.test.mjs`.
+  `node --test` on `ingest-plugins.test.mjs`.
 - That second test has one failure of its own on the parent commit 6d9a6f5c27 (`explorer-ireland.mjs`
   not named in the census plugin); it is already mended on w66-pipeline.
 - Publishing: nothing to upload or build.
