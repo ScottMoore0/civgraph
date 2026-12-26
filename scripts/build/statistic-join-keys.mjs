@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/config/node';
-import { readAreaRows } from '../../packages/maps-pipeline/src/tiles/area-rows.mjs';
+import { readAreaRows } from '@civgraph/maps-pipeline/tiles/area-rows.mjs';
 import { ROW_KEY, keysOf, repeatedKeys, repositoryJoins, sourceName, tableReader } from '../check/rules/join-keys.mjs';
 
 /** @typedef {import('../check/rules/join-keys.mjs').Layer} Layer */
