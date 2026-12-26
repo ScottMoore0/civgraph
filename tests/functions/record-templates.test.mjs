@@ -278,6 +278,7 @@ test('election: a quotation stands over its source line, Wikipedia credited with
   const quotations = [
     { source: 'wikipedia', text: 'It was held … early.', by: 'Wikipedia contributors', work: 'An election', revision: 7, url: 'https://en.wikipedia.org/w/index.php?title=An_election&oldid=7', licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' } },
     { source: 'ni-commons', text: 'I say <so>.', by: 'A member', role: 'Nationalist', work: 'House of Commons of Northern Ireland debates', date: '1925-09-02', column: '1039–1040', url: 'https://example.org/d', licence: { name: 'Crown copyright expired' } },
+    { source: 'book', text: 'As printed.', by: 'An author', work: 'A book', editor: 'An editor (ed.)', publisher: 'A press', date: '1987', page: 'xiii', licence: { name: 'In copyright, quoted briefly' } },
   ];
   const body = render(electionBody({ ...ELECTION_PAGE, card: { ...ELECTION_PAGE.card, context: { quotations } } }));
   const context = body.match(/<details[^>]*id="context"[\s\S]*?<\/details>/)?.[0] || '';
@@ -285,6 +286,7 @@ test('election: a quotation stands over its source line, Wikipedia credited with
   assert.match(context, /<blockquote class="cg-citation-block" cite="[^"]+oldid=7"><p>It was held … early\.<\/p><\/blockquote><figcaption class="cg-quotation__source">Wikipedia, “<a href="[^"]+oldid=7" rel="noopener">An election<\/a>”, <span>revision<\/span> 7\. <span class="cg-quotation__licence"><a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/" rel="license noopener">CC BY-SA 4\.0<\/a>/);
   assert.match(context, /I say &lt;so&gt;\./);
   assert.match(context, /A member \(Nationalist\), <a [^>]+>House of Commons of Northern Ireland debates<\/a>, 2 September 1925, <span>columns<\/span> 1039–1040\. <span class="cg-quotation__licence"><span>Crown copyright expired<\/span>/);
+  assert.match(context, /<blockquote class="cg-citation-block"><p>As printed\.<\/p><\/blockquote><figcaption class="cg-quotation__source">An author, A book, An editor \(ed\.\), A press, 1987, <span>page<\/span> xiii\. /, 'a book without an address is named, not linked');
 });
 
 // The 1996 Forum's regional list is the whole electorate again (w55-carried): the infobox showed

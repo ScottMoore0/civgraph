@@ -124,6 +124,7 @@ export const SPECIMENS = [
     id: 'quotations', title: 'Quotations with their sources', stylesheet: 'citations.css', templates: ['quotations'],
     render: () => quotations([
       { source: 'uk-commons', text: 'A sentence as it was said … and the end of it.', by: 'A member', role: 'their party', work: 'House of Commons debates', date: '1922-11-27', column: '354', url: 'https://example.org/debates', licence: { name: 'Open Parliament Licence v3.0', url: 'https://example.org/licence' } },
+      { source: 'book', text: 'A sentence as a book has it.', by: 'An author', work: 'A book', editor: 'An editor (ed.)', publisher: 'A publisher', date: '1978', page: '26', licence: { name: 'In copyright, quoted briefly' } },
       { source: 'wikipedia', text: 'A sentence as an article gives it.', by: 'Wikipedia contributors', work: 'An article', revision: 1, url: 'https://example.org/article', licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' } },
     ]),
   },

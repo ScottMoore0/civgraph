@@ -1,7 +1,380 @@
 {
  "schemaVersion": 1,
- "description": "Bishops and archbishops of Irish sees, Catholic Church and Church of Ireland, from the Reformation on, from the Dictionary of Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it or the move to the next see does. Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).",
+ "description": "Bishops and archbishops of Irish sees, before 1536 and, for the Catholic Church and the Church of Ireland, after it, from the Dictionary of Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it or the move to the next see does. The 16 terms before 1536 are of offices that name no church, \"Bishop of Meath (before 1536)\" (owner, 26 Dec 2026: \"I approve the terms of bishops\"). Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).",
  "tenures": [
+  {
+   "id": "archbishop-armagh-before-1536:920153:1218-07-06",
+   "personId": "920153",
+   "officeId": "archbishop-armagh-before-1536",
+   "start": "1218-07-06",
+   "startPrecision": "day",
+   "end": "1227-04-17",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 6, p. 882, “Luke Netterville”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "882",
+     "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 882",
+     "fact": "dib2009-v6-p882@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "archbishop-armagh-before-1536:920152:1270-05-09",
+   "personId": "920152",
+   "officeId": "archbishop-armagh-before-1536",
+   "start": "1270-05-09",
+   "startPrecision": "day",
+   "end": "1303-05-10",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 6, p. 100, “Nicholas Mac Maoil Íosa”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "100",
+     "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 100",
+     "fact": "dib2009-v6-p100@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "archbishop-armagh-before-1536:920146:1457-05-02",
+   "personId": "920146",
+   "officeId": "archbishop-armagh-before-1536",
+   "start": "1457-05-02",
+   "startPrecision": "day",
+   "end": "1471-02-18",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 1, p. 645, “John Bole”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "645",
+     "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 645",
+     "fact": "dib2009-v1-p645@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "archbishop-dublin-before-1536:920157:1512-01",
+   "personId": "920157",
+   "officeId": "archbishop-dublin-before-1536",
+   "start": "1512-01",
+   "startPrecision": "month",
+   "end": "1521-11-29",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 594, “William Rokeby”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "594",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 594",
+     "fact": "dib2009-v8-p594@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "archbishop-dublin-before-1536:920145:1529-09-03",
+   "personId": "920145",
+   "officeId": "archbishop-dublin-before-1536",
+   "start": "1529-09-03",
+   "startPrecision": "day",
+   "end": "1534-07-28",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 1, p. 69, “John Alen”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "69",
+     "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 69",
+     "fact": "dib2009-v1-p69@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "archbishop-tuam-before-1536:920151:by-1250-12-25",
+   "personId": "920151",
+   "officeId": "archbishop-tuam-before-1536",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1250-12-25",
+   "end": "1256",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 5, p. 1009, “Flann Mac Flainn”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "1009",
+     "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 1009",
+     "fact": "dib2009-v5-p1009@w68-dib-bishops",
+     "readerNote": "Consecrated: 25 December 1250"
+    }
+   ]
+  },
+  {
+   "id": "bishop-cloyne-before-1536:920154:1413-07-26",
+   "personId": "920154",
+   "officeId": "bishop-cloyne-before-1536",
+   "start": "1413-07-26",
+   "startPrecision": "day",
+   "end": "1429",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "resigned",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 13, “Adam Payn”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "13",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 13",
+     "fact": "dib2009-v8-p13@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-emly-before-1536:920155:1306",
+   "personId": "920155",
+   "officeId": "bishop-emly-before-1536",
+   "start": "1306",
+   "startPrecision": "year",
+   "end": "1309-02-04",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 341, “Thomas of Quantock”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "341",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 341",
+     "fact": "dib2009-v8-p341@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-ferns-before-1536:920158:by-1223-07-06",
+   "personId": "920158",
+   "officeId": "bishop-ferns-before-1536",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1223-07-06",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 724, “John of St John”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "724",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 724",
+     "fact": "dib2009-v8-p724@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-kildare-before-1536:920147:1223-03-12",
+   "personId": "920147",
+   "officeId": "bishop-kildare-before-1536",
+   "start": "1223-03-12",
+   "startPrecision": "day",
+   "end": "1232-08-24",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 1, p. 844, “Ralph of Bristol”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "844",
+     "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 844",
+     "fact": "dib2009-v1-p844@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-kildare-before-1536:920148:by-1300-01",
+   "personId": "920148",
+   "officeId": "bishop-kildare-before-1536",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1300-01",
+   "end": "1332-11",
+   "endPrecision": "month",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 2, p. 260, “Walter Calf”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "260",
+     "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 260",
+     "fact": "dib2009-v2-p260@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-leighlin-before-1536:920149:by-1275-11",
+   "personId": "920149",
+   "officeId": "bishop-leighlin-before-1536",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1275-11",
+   "end": "1309-07-20",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 2, p. 480, “Nicholas Cheever”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "480",
+     "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 480",
+     "fact": "dib2009-v2-p480@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-meath-before-1536:920156:1192",
+   "personId": "920156",
+   "officeId": "bishop-meath-before-1536",
+   "start": "1192",
+   "startPrecision": "year",
+   "end": "1224",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 579, “Simon Rochfort”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "579",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 579",
+     "fact": "dib2009-v8-p579@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-meath-before-1536:920159:1460-03-26",
+   "personId": "920159",
+   "officeId": "bishop-meath-before-1536",
+   "start": "1460-03-26",
+   "startPrecision": "day",
+   "end": "1482-12",
+   "endPrecision": "month",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 922, “William Sherwood”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "922",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 922",
+     "fact": "dib2009-v8-p922@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-meath-before-1536:920157:1507-05",
+   "personId": "920157",
+   "officeId": "bishop-meath-before-1536",
+   "start": "1507-05",
+   "startPrecision": "month",
+   "end": "1512-01",
+   "endPrecision": "month",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, p. 594, “William Rokeby”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "594",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 594",
+     "fact": "dib2009-v8-p594@w68-dib-bishops"
+    }
+   ]
+  },
+  {
+   "id": "bishop-ross-before-1536:920150:1482-03-29",
+   "personId": "920150",
+   "officeId": "bishop-ross-before-1536",
+   "start": "1482-03-29",
+   "startPrecision": "day",
+   "end": "1490-04-21",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, see and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 5, p. 817, “Thaddeus MacCarthy”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "817",
+     "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 817",
+     "fact": "dib2009-v5-p817@w68-dib-bishops"
+    }
+   ]
+  },
   {
    "id": "catholic-archbishop-armagh:920049:1564-03-22",
    "personId": "920049",
@@ -69,7 +442,7 @@
      "page": "191",
      "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 191",
      "fact": "dib2009-v8-p191@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 1 December 1669"
     }
    ]
   },
@@ -278,7 +651,7 @@
      "page": "176",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 176",
      "fact": "dib2009-v5-p176@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: February 1867"
     }
    ]
   },
@@ -418,7 +791,7 @@
      "page": "101",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 101",
      "fact": "dib2009-v2-p101@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: October 1712"
     }
    ]
   },
@@ -1133,7 +1506,7 @@
      "page": "255",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 255",
      "fact": "dib2009-v6-p255@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 18 January 1846"
     }
    ]
   },
@@ -1204,7 +1577,7 @@
      "page": "829",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 829",
      "fact": "dib2009-v6-p829@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 1809"
     }
    ]
   },
@@ -1275,7 +1648,7 @@
      "page": "433",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 433",
      "fact": "dib2009-v2-p433@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: July 1782"
     }
    ]
   },
@@ -1392,7 +1765,7 @@
      "page": "940",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 940",
      "fact": "dib2009-v2-p940@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 14 September 1777"
     }
    ]
   },
@@ -1417,7 +1790,7 @@
      "page": "1027",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 1027",
      "fact": "dib2009-v5-p1027@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 8 May 1856"
     }
    ]
   },
@@ -1488,7 +1861,7 @@
      "page": "193",
      "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 193",
      "fact": "dib2009-v8-p193@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: March 1648"
     }
    ]
   },
@@ -1858,7 +2231,7 @@
      "page": "807",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 807",
      "fact": "dib2009-v6-p807@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 23 April 1815"
     }
    ]
   },
@@ -1998,7 +2371,7 @@
      "page": "12",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 12",
      "fact": "dib2009-v6-p12@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 29 September 1907"
     }
    ]
   },
@@ -2092,7 +2465,7 @@
      "page": "520",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 520",
      "fact": "dib2009-v2-p520@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: February 1895"
     }
    ]
   },
@@ -2117,7 +2490,7 @@
      "page": "1000",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 1000",
      "fact": "dib2009-v5-p1000@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 22 March 1857"
     }
    ]
   },
@@ -2142,7 +2515,7 @@
      "page": "219",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 219",
      "fact": "dib2009-v6-p219@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 11 February 1753"
     }
    ]
   },
@@ -2259,7 +2632,7 @@
      "page": "232",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 232",
      "fact": "dib2009-v5-p232@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 7 May 1645"
     }
    ]
   },
@@ -2445,7 +2818,7 @@
      "page": "920",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 920",
      "fact": "dib2009-v5-p920@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 12 December 1728"
     }
    ]
   },
@@ -2539,7 +2912,7 @@
      "page": "314",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 314",
      "fact": "dib2009-v2-p314@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 21 September 1830"
     }
    ]
   },
@@ -2748,7 +3121,7 @@
      "page": "33",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 33",
      "fact": "dib2009-v5-p33@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 2 February 1851"
     }
    ]
   },
@@ -2865,7 +3238,7 @@
      "page": "884",
      "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 884",
      "fact": "dib2009-v8-p884@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 31 January 1892"
     }
    ]
   },
@@ -3051,7 +3424,7 @@
      "page": "250",
      "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 250",
      "fact": "dib2009-v5-p250@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 1 June 1886"
     }
    ]
   },
@@ -3237,7 +3610,7 @@
      "page": "358",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 358",
      "fact": "dib2009-v6-p358@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 27 January 1661"
     }
    ]
   },
@@ -3515,7 +3888,7 @@
      "page": "315",
      "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 315",
      "fact": "dib2009-v8-p315@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 27 January 1661"
     }
    ]
   },
@@ -3931,7 +4304,7 @@
      "page": "570",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 570",
      "fact": "dib2009-v2-p570@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 1789"
     }
    ]
   },
@@ -4025,7 +4398,7 @@
      "page": "77",
      "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 77",
      "fact": "dib2009-v1-p77@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 6 October 1867"
     }
    ]
   },
@@ -4165,7 +4538,7 @@
      "page": "425",
      "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 425",
      "fact": "dib2009-v8-p425@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 29 June 1886"
     }
    ]
   },
@@ -4213,7 +4586,7 @@
      "page": "975",
      "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 975",
      "fact": "dib2009-v1-p975@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 1613"
     }
    ]
   },
@@ -4307,7 +4680,7 @@
      "page": "471",
      "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 471",
      "fact": "dib2009-v1-p471@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 8 April 1780"
     }
    ]
   },
@@ -4401,7 +4774,7 @@
      "page": "117",
      "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 117",
      "fact": "dib2009-v1-p117@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 14 May 1635"
     }
    ]
   },
@@ -4541,7 +4914,7 @@
      "page": "15",
      "citation": "Dictionary of Irish Biography (2009), vol. 1, p. 15",
      "fact": "dib2009-v1-p15@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 9 May 1630"
     }
    ]
   },
@@ -4612,7 +4985,7 @@
      "page": "564",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 564",
      "fact": "dib2009-v2-p564@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 10 May 1730"
     }
    ]
   },
@@ -4660,7 +5033,7 @@
      "page": "482",
      "citation": "Dictionary of Irish Biography (2009), vol. 2, p. 482",
      "fact": "dib2009-v2-p482@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 28 July 1745"
     }
    ]
   },
@@ -4915,7 +5288,7 @@
      "page": "367",
      "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 367",
      "fact": "dib2009-v6-p367@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: 22 December 1667"
     }
    ]
   },
@@ -5446,7 +5819,7 @@
      "page": "165",
      "citation": "Dictionary of Irish Biography (2009), vol. 8, p. 165",
      "fact": "dib2009-v8-p165@w68-dib-bishops",
-     "readerNote": "The entry gives the date of his consecration, not of his appointment."
+     "readerNote": "Consecrated: April 1839"
     }
    ]
   },

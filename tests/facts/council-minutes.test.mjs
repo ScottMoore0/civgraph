@@ -35,8 +35,8 @@ test('one chairman at a time', () => {
 
 test('Limerick County Council as its first meeting of 22 April 1899 lists it', () => {
   const first = sitting('councillor-limerick-county', '1899-04-22');
-  assert.equal(first.filter((t) => /^Elected for /.test(t.note || '')).length, 18);
-  assert.equal(first.filter((t) => t.note === 'Named by the grand jury').length, 3);
+  assert.equal(first.filter((t) => /^Elected for: /.test(t.note || '')).length, 18);
+  assert.equal(first.filter((t) => t.note === 'Named by: grand jury').length, 3);
   assert.deepEqual(sitting('chair-limerick-county', '1899-04-22').map((t) => names.get(t.personId)), ['Thomas B. Mitchell']);
 });
 
@@ -62,7 +62,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for [^.]+|Additional member chosen by the council|In place of .+|Named by the grand jury|Representative of .+ Rural District Council|Reported dead at the meeting of \d+ \w+ \d{4}|Seat declared vacant on \d+ \w+ \d{4}|Became chairman)$/;
+  const form = /^(Elected for: [^.]+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman): \d+ \w+ \d{4})$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 

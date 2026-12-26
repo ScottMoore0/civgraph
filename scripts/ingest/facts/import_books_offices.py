@@ -16,17 +16,25 @@ of Ireland bishops and county High Sheriffs. Run it after --set yearbooks, whose
 Citizens of the Treaty City (2007). A name in the list joins nobody on the name alone: the same name in the next year is one man, and a
 mayor of 1842 or later is joined where his life in the book gives the year he was sheriff. Run it after limerick-mayors.
 
+--set old-mayors (w68-old-mayors): the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842, from
+the Calendar of Ancient Records of Dublin, Caulfield's council books of Cork (1876) and Youghal (1878) and Young's Town Book of Belfast
+(1892). The same rule of names as limerick; a list that prints all a man's years on one line, or says it is his second time, joins them.
+
+--set county-histories (w68-old-mayors): the mayors, provosts, sovereigns, portreeves, bailiffs and sheriffs of Galway, Drogheda,
+Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of Clare, Limerick, Sligo, Waterford and Westmeath, from the lists printed
+in nine county and town histories. The same rule of names. Run it after old-mayors and council-directories.
+
 The rows are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end).
 
 Inputs (outside the repository):
-  --rows     books-offices-import.json w68-directories-import.json or w68-limerick-import.json: institutions, offices, persons and tenures
+  --rows     books-offices-import.json w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -84,17 +92,52 @@ SETS = {
             'each with its manuscript. The county had sheriffs of its own (high-sheriff-county-limerick). Written by '
             'scripts/ingest/facts/import_books_offices.py --set limerick (w68-offices, owner, 26 Dec 2026).'),
     },
+    'old-mayors': {
+        'out': os.path.join(TENURES_DIR, 'books-old-mayors.json'),
+        'register': os.path.join(FACTS_DIR, 'old-mayors-register.json'),
+        'ids': (930001, 933999),
+        'tag': '@w68-old-mayors',
+        'description': (
+            'The yearly officers of four towns before 1842, from printed records: the mayors, bailiffs and sheriffs of Dublin 1447 to 1831 '
+            '(the heads of the yearly assemblies in the Calendar of Ancient Records of Dublin, vols. 1-4, 6-13, 16 and 18), the mayors, bailiffs and sheriffs of '
+            'Cork 1252 to 1801 (the Pembrock manuscript in Caulfield, The Council Book of the Corporation of the City of Cork, 1876), the '
+            'sovereigns, mayors and bailiffs of Youghal 1393 to 1800 (the Cooke and Hayman manuscripts in Caulfield, The Council Book of '
+            'the Corporation of Youghal, 1878) and the sovereigns of Belfast 1613 to 1842 (Young, The Town Book of the Corporation of '
+            'Belfast, 1892). A book gives a year of office, not a day: startBy is the year it began, or the one year the book prints where '
+            'it does not say which; the note says the year as it is meant. Years the books or the held volumes lack are not filled in. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set old-mayors (w68-old-mayors, owner, 26 Dec 2026).'),
+    },
+    'county-histories': {
+        'out': os.path.join(TENURES_DIR, 'books-county-histories.json'),
+        'register': os.path.join(FACTS_DIR, 'county-histories-register.json'),
+        'ids': (934001, 939999),
+        'tag': '@w68-county-histories',
+        'description': (
+            'Yearly officers of towns and counties from the lists printed in county and town histories: Galway 1274 to 1819 (Hardiman, 1820), '
+            'Drogheda 1285 to 1842 (D\'Alton, vol. 1, 1844), Waterford city 1377 to 1891, the county of Waterford 1270 to 1891, New Ross 1658 '
+            'to 1835 and Clonmel 1843 to 1894 (Egan, about 1894), Kilkenny (Egan, about 1884, and Healy, vol. 1, 1893), and the High Sheriffs of '
+            'Clare 1577 to 1892 (Frost, 1893), Limerick 1700 to 1786 (Ferrar, 1787), Sligo 1577 to 1891 (Wood-Martin, vol. 3, 1892) and Westmeath 1727 to '
+            '1853 (Grand Juries of the County of Westmeath, vol. 1, 1853). A list gives a year, not a day: startBy is that year and the note says it. '
+            'A year or name a list lacks or prints wrongly is left out, not filled in. Written by scripts/ingest/facts/import_books_offices.py '
+            '--set county-histories (w68-old-mayors, owner, 26 Dec 2026).'),
+    },
     'dib': {
         'out': os.path.join(TENURES_DIR, 'dictionary-of-irish-biography-2009.json'),
         'register': os.path.join(FACTS_DIR, 'dib-bishops-register.json'),
         'ids': (920001, 920999),
         'tag': '@w68-dib-bishops',
         'description': (
-            'Bishops and archbishops of Irish sees, Catholic Church and Church of Ireland, from the Reformation on, from the Dictionary of '
+            'Bishops and archbishops of Irish sees, before 1536 and, for the Catholic Church and the Church of Ireland, after it, from the Dictionary of '
             'Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or '
             'provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it '
-            'or the move to the next see does. Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
+            'or the move to the next see does. The 16 terms before 1536 are of offices that name no church, "Bishop of Meath (before 1536)" '
+            '(owner, 26 Dec 2026: "I approve the terms of bishops"). Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
     },
+}
+# A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
+SETTLED_PERSONS = {
+    ('100194', 'ie-minister-for-health', '1954'): (
+        '100105', 'name, party (FG) and the seat held in 1954 | the son: his father of the same name, a minister of 1948-51, died in 1953'),
 }
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
@@ -137,9 +180,18 @@ def register(persons, add, books):
     return ids
 
 
-def citation(c, words, dated, tag):
+def date_words(date):
+    """1669-12-01, 1867-02 or 1974 as the pages print a date: "1 December 1669", "February 1867", "1974"."""
+    months = ('January February March April May June July August September October November December').split()
+    year, month, day = (date.split('-') + ['', ''])[:3]
+    return ' '.join(p for p in (str(int(day)) if day else '', months[int(month) - 1] if month else '', year) if p)
+
+
+def citation(c, words, start_by, tag):
     fact = c['fact'] + tag
-    note = None if dated or not c.get('edition') else words[f"source_{c['edition']}"]
+    # Potter calls the list unreliable "for the Medieval, Tudor and Stuart periods": his words go only on terms before 1714.
+    late = c.get('edition') == 'potter-early' and (start_by or '') >= '1714'
+    note = None if not start_by or not c.get('edition') or late else words[f"source_{c['edition']}"].replace('{date}', date_words(start_by))
     out = {k: v for k, v in c.items() if k not in ('edition', 'fact')}
     out['fact'] = fact
     if note:
@@ -194,6 +246,7 @@ def main():
     tenures = []
     for r in rows['tenures']:
         pid = ids[r['person'][1:]] if r['person'].startswith('+') else r['person']
+        pid, proof = SETTLED_PERSONS.get((pid, r['officeId'], r.get('start')), (pid, None))
         if not re.fullmatch(r'[1-9]\d*', pid) or r['officeId'] not in have_o or bool(r.get('start')) == bool(r.get('startBy')):
             fail(f"{r['officeId']}: person {pid!r}, start {r.get('start')!r}, in post by {r.get('startBy')!r}")
         t = {'id': None, 'personId': pid, 'officeId': r['officeId'], 'start': r.get('start'), 'startPrecision': r.get('startPrecision')}
@@ -208,8 +261,8 @@ def main():
             t['note'] = ' · '.join(labels)
         elif r.get('title'):   # the post by its own name, where the office covers several ("Parliamentary Secretary to the Minister for Lands")
             t['note'] = r['title']
-        t['matchedBy'] = r['matchedBy']
-        t['citations'] = [citation(c, words, bool(r.get('start')), tag) for c in r['citations']]
+        t['matchedBy'] = r['matchedBy'].replace('name, party (FG) and the seats held in the period', proof) if proof else r['matchedBy']
+        t['citations'] = [citation(c, words, r.get('startBy'), tag) for c in r['citations']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['startBy'], t['id']))

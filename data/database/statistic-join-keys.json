@@ -1,0 +1,2013 @@
+{
+ "about": "What each key that joins a statistic to its map was found to be (scripts/build/statistic-join-keys.mjs; read by scripts/check/rules/join-keys.mjs). maps: map id, property, then the boundary file, its areas, how many have no key, and the keys that areas of different names share. tables: the tables not in git, their key column and their rows, no key twice. unread: tables nobody has tested, because only the CDN holds them; the list only shrinks.",
+ "maps": {
+  "antrim-townlands": {
+   "TOWNLAND_ID": {
+    "source": "antrim-townlands.fgb",
+    "areas": 1712
+   }
+  },
+  "armagh-townlands": {
+   "TOWNLAND_ID": {
+    "source": "armagh-townlands.fgb",
+    "areas": 963
+   }
+  },
+  "carlow-townlands": {
+   "OBJECTID": {
+    "source": "carlow-townlands.fgb",
+    "areas": 568
+   }
+  },
+  "cavan-townlands": {
+   "OBJECTID": {
+    "source": "cavan-townlands.fgb",
+    "areas": 1983
+   }
+  },
+  "civil-parishes-connacht": {
+   "area_id": {
+    "source": "civil-parishes-connacht-area-ids-2026-12-08.fgb",
+    "areas": 293
+   }
+  },
+  "civil-parishes-leinster": {
+   "id": {
+    "source": "civil-parishes-leinster.fgb",
+    "areas": 959
+   }
+  },
+  "civil-parishes-munster": {
+   "id": {
+    "source": "civil-parishes-munster.fgb",
+    "areas": 830
+   }
+  },
+  "civil-parishes-ulster": {
+   "area_id": {
+    "source": "civil-parishes-ulster-area-ids-2026-12-08.fgb",
+    "areas": 366
+   }
+  },
+  "clare-townlands": {
+   "OBJECTID": {
+    "source": "clare-townlands.fgb",
+    "areas": 2237
+   }
+  },
+  "cork-townlands": {
+   "OBJECTID": {
+    "source": "cork-townlands.fgb",
+    "areas": 5621
+   }
+  },
+  "counties-ireland": {
+   "GUID": {
+    "source": "counties-ireland.fgb",
+    "areas": 32,
+    "without": 6
+   },
+   "COUNTY": {
+    "source": "counties-ireland.fgb",
+    "areas": 32
+   }
+  },
+  "counties-ni-1915": {
+   "CountyName": {
+    "source": "counties-ni-1915.fgb",
+    "areas": 6
+   }
+  },
+  "county-ed-1924-06-20": {
+   "DEDS": {
+    "source": "county-ed-1924-06-20.fgb",
+    "areas": 129
+   }
+  },
+  "dail-1947": {
+   "CON_NAME": {
+    "source": "dail-1947.fgb",
+    "areas": 40
+   }
+  },
+  "dail-1961": {
+   "CON_NAME": {
+    "source": "dail-1961.fgb",
+    "areas": 38
+   }
+  },
+  "dail-1969": {
+   "CON_NAME": {
+    "source": "dail-1969.fgb",
+    "areas": 42
+   }
+  },
+  "dail-1974": {
+   "CON_NAME": {
+    "source": "dail-1974.fgb",
+    "areas": 42
+   }
+  },
+  "dail-1980": {
+   "CON_NAME": {
+    "source": "dail-1980.fgb",
+    "areas": 41
+   }
+  },
+  "dail-1983": {
+   "CON_NAME": {
+    "source": "dail-1983.fgb",
+    "areas": 41
+   }
+  },
+  "dail-1990": {
+   "CON_NAME": {
+    "source": "dail-1990.fgb",
+    "areas": 41
+   }
+  },
+  "deas-2012": {
+   "FinalR_DEA": {
+    "source": "deas-2012.fgb",
+    "areas": 80
+   }
+  },
+  "donegal-townlands": {
+   "OBJECTID": {
+    "source": "donegal-townlands.fgb",
+    "areas": 2663
+   }
+  },
+  "down-townlands": {
+   "TOWNLAND_ID": {
+    "source": "down-townlands.fgb",
+    "areas": 1284
+   }
+  },
+  "dublin-townlands": {
+   "OBJECTID": {
+    "source": "dublin-townlands.fgb",
+    "areas": 1206
+   }
+  },
+  "dz-2021": {
+   "DZ2021_cd": {
+    "source": "dz-2021.fgb",
+    "areas": 3780
+   }
+  },
+  "eds-census-2011": {
+   "CSOED": {
+    "source": "ROI_EDs_Census_2011.fgb",
+    "areas": 3409
+   }
+  },
+  "eds-connacht-2022": {
+   "ED_GUID": {
+    "source": "eds-connacht-2022.fgb",
+    "areas": 646
+   }
+  },
+  "eds-leinster-2022": {
+   "ED_GUID": {
+    "source": "eds-leinster-2022.fgb",
+    "areas": 1264
+   }
+  },
+  "eds-munster-2022": {
+   "ED_GUID": {
+    "source": "eds-munster-2022.fgb",
+    "areas": 1202
+   }
+  },
+  "eds-ulster-2022": {
+   "ED_GUID": {
+    "source": "eds-ulster-2022.fgb",
+    "areas": 308
+   }
+  },
+  "fermanagh-townlands": {
+   "TOWNLAND_ID": {
+    "source": "fermanagh-townlands.fgb",
+    "areas": 2165
+   }
+  },
+  "galway-townlands": {
+   "OBJECTID": {
+    "source": "galway-townlands.fgb",
+    "areas": 4637
+   }
+  },
+  "kerry-townlands": {
+   "OBJECTID": {
+    "source": "kerry-townlands.fgb",
+    "areas": 2703
+   }
+  },
+  "kildare-townlands": {
+   "OBJECTID": {
+    "source": "kildare-townlands.fgb",
+    "areas": 1240
+   }
+  },
+  "kilkenny-townlands": {
+   "OBJECTID": {
+    "source": "kilkenny-townlands.fgb",
+    "areas": 1595
+   }
+  },
+  "laois-townlands": {
+   "OBJECTID": {
+    "source": "laois-townlands.fgb",
+    "areas": 1169
+   }
+  },
+  "leitrim-townlands": {
+   "OBJECTID": {
+    "source": "leitrim-townlands.fgb",
+    "areas": 1490
+   }
+  },
+  "lgd-1972": {
+   "NAME": {
+    "source": "lgd-1972-2026-12-24.fgb",
+    "areas": 26
+   }
+  },
+  "lgd-1993": {
+   "LGD_CODE": {
+    "source": "lgd-1993.fgb",
+    "areas": 69
+   }
+  },
+  "lgd-2012": {
+   "LGDCode": {
+    "source": "lgd-2012.fgb",
+    "areas": 11
+   }
+  },
+  "limerick-townlands": {
+   "OBJECTID": {
+    "source": "limerick-townlands.fgb",
+    "areas": 1975
+   }
+  },
+  "local-authorities-1915": {
+   "ENGLISH": {
+    "source": "local-authorities-1915-2026-08-16.fgb",
+    "areas": 39
+   }
+  },
+  "local-authorities-1921": {
+   "ENGLISH": {
+    "source": "local-authorities-1921.fgb",
+    "areas": 31
+   }
+  },
+  "local-authorities-1931": {
+   "ENGLISH": {
+    "source": "local-authorities-1931-2026-12-26.fgb",
+    "areas": 31
+   }
+  },
+  "local-authorities-1944": {
+   "ENGLISH": {
+    "source": "local-authorities-1944-2026-12-26.fgb",
+    "areas": 31
+   }
+  },
+  "local-authorities-1957": {
+   "ENGLISH": {
+    "source": "local-authorities-1957-2026-12-26.fgb",
+    "areas": 31
+   }
+  },
+  "local-authorities-1966": {
+   "ENGLISH": {
+    "source": "local-authorities-1966-2026-12-26.fgb",
+    "areas": 31
+   }
+  },
+  "local-authorities-1980": {
+   "ENGLISH": {
+    "source": "local-authorities-1980-2026-12-26.fgb",
+    "areas": 31
+   }
+  },
+  "local-authorities-1986": {
+   "ENGLISH": {
+    "source": "local-authorities-1986.fgb",
+    "areas": 32
+   }
+  },
+  "local-authorities-1994": {
+   "ENGLISH": {
+    "source": "local-authorities-1994.fgb",
+    "areas": 34
+   }
+  },
+  "local-authorities-2002": {
+   "ENGLISH": {
+    "source": "local-authorities-2002.fgb",
+    "areas": 34
+   }
+  },
+  "local-authorities-2008": {
+   "GEOGID": {
+    "source": "local-authorities-2008.fgb",
+    "areas": 34
+   },
+   "ENGLISH": {
+    "source": "local-authorities-2008.fgb",
+    "areas": 34
+   }
+  },
+  "local-authorities-2014": {
+   "GUID": {
+    "source": "Administrative_Areas_Ungeneralised_-2482101372601611780.geojson",
+    "areas": 31
+   },
+   "ENGLISH": {
+    "source": "Administrative_Areas_Ungeneralised_-2482101372601611780.geojson",
+    "areas": 31
+   }
+  },
+  "local-authorities-2024": {
+   "BDY_ID": {
+    "source": "local-authorities-2024-2026-12-23.fgb",
+    "areas": 31
+   },
+   "ENG_NAME_VALUE": {
+    "source": "local-authorities-2024-2026-12-23.fgb",
+    "areas": 31
+   }
+  },
+  "londonderry-townlands": {
+   "TOWNLAND_ID": {
+    "source": "londonderry-townlands.fgb",
+    "areas": 1240
+   }
+  },
+  "longford-townlands": {
+   "OBJECTID": {
+    "source": "longford-townlands.fgb",
+    "areas": 887
+   }
+  },
+  "louth-townlands": {
+   "OBJECTID": {
+    "source": "louth-townlands.fgb",
+    "areas": 692
+   }
+  },
+  "mayo-townlands": {
+   "OBJECTID": {
+    "source": "mayo-townlands.fgb",
+    "areas": 3236,
+    "without": 1
+   }
+  },
+  "meath-townlands": {
+   "OBJECTID": {
+    "source": "meath-townlands.fgb",
+    "areas": 1645
+   }
+  },
+  "monaghan-townlands": {
+   "OBJECTID": {
+    "source": "monaghan-townlands.fgb",
+    "areas": 1853
+   }
+  },
+  "nra": {
+   "NRA": {
+    "source": "nra.fgb",
+    "areas": 36
+   }
+  },
+  "nuts-3-2016-2021": {
+   "NUTS_ID": {
+    "source": "nuts-3-2016-2021.fgb",
+    "areas": 19
+   }
+  },
+  "oa-2001": {
+   "OA_CODE": {
+    "source": "oa-2001.fgb",
+    "areas": 5022
+   }
+  },
+  "offaly-townlands": {
+   "OBJECTID": {
+    "source": "offaly-townlands.fgb",
+    "areas": 1217
+   }
+  },
+  "pc-1920": {
+   "Name": {
+    "source": "pc-1920-area-ids-2026-12-15.fgb",
+    "areas": 9
+   }
+  },
+  "pc-1948": {
+   "Name": {
+    "source": "pc-1948.fgb",
+    "areas": 12
+   }
+  },
+  "roi-garda-divisions": {
+   "DIVISION": {
+    "source": "ROI_Garda_Divisions.geojson",
+    "areas": 28
+   }
+  },
+  "roi-lea-2008": {
+   "LEA_ID_CHA": {
+    "source": "roi-lea-2008.fgb",
+    "areas": 171
+   }
+  },
+  "roi-lea-2014": {
+   "GUID": {
+    "source": "roi-lea-2014.fgb",
+    "areas": 137
+   }
+  },
+  "roi-lea-2019": {
+   "GUID": {
+    "source": "roi-lea-2019.fgb",
+    "areas": 166
+   }
+  },
+  "roi-lea-cso-2022": {
+   "LEA_GUID": {
+    "source": "roi-lea-cso-2022.fgb",
+    "areas": 166
+   }
+  },
+  "roi-settlements-ungeneralised": {
+   "GUID": {
+    "source": "roi-settlements-ungeneralised.fgb",
+    "areas": 873
+   }
+  },
+  "roi-small-areas-2011": {
+   "SMALL_AREA": {
+    "source": "ROI_Small_Areas_2011.geojson",
+    "areas": 18488
+   }
+  },
+  "roi-small-areas-2022": {
+   "SA_GUID_2022": {
+    "source": "roi-small-areas-2022.fgb",
+    "areas": 18919
+   }
+  },
+  "roscommon-townlands": {
+   "OBJECTID": {
+    "source": "roscommon-townlands.fgb",
+    "areas": 2068
+   }
+  },
+  "sa-2011": {
+   "SA2011": {
+    "source": "sa-2011.fgb",
+    "areas": 4537
+   }
+  },
+  "sdz-2021": {
+   "SDZ2021_cd": {
+    "source": "sdz-2021.fgb",
+    "areas": 850
+   }
+  },
+  "settlements-2015": {
+   "Code": {
+    "source": "settlements-2015.fgb",
+    "areas": 527
+   }
+  },
+  "sligo-townlands": {
+   "OBJECTID": {
+    "source": "sligo-townlands-area-ids-2026-12-12.fgb",
+    "areas": 1274,
+    "without": 2
+   }
+  },
+  "soa-2011": {
+   "SOA_CODE": {
+    "source": "soa-2011.fgb",
+    "areas": 890
+   }
+  },
+  "stormont-1929": {
+   "NAME": {
+    "source": "stormont-1929.fgb",
+    "areas": 48
+   }
+  },
+  "tipperary-townlands": {
+   "OBJECTID": {
+    "source": "tipperary-townlands.fgb",
+    "areas": 3167
+   }
+  },
+  "tyrone-townlands": {
+   "TOWNLAND_ID": {
+    "source": "tyrone-townlands.fgb",
+    "areas": 2157
+   }
+  },
+  "wards-1993": {
+   "WARD93_ID": {
+    "source": "wards-1993.fgb",
+    "areas": 624
+   }
+  },
+  "wards-2012": {
+   "WardCode": {
+    "source": "wards-2012.fgb",
+    "areas": 462
+   }
+  },
+  "waterford-townlands": {
+   "OBJECTID": {
+    "source": "waterford-townlands.fgb",
+    "areas": 1647
+   }
+  },
+  "westmeath-townlands": {
+   "OBJECTID": {
+    "source": "westmeath-townlands.fgb",
+    "areas": 1349
+   }
+  },
+  "wexford-townlands": {
+   "OBJECTID": {
+    "source": "wexford-townlands.fgb",
+    "areas": 2317
+   }
+  },
+  "wicklow-townlands": {
+   "OBJECTID": {
+    "source": "wicklow-townlands.fgb",
+    "areas": 1374
+   }
+  }
+ },
+ "tables": {
+  "data/census/derived/census-2011-sa.csv": {
+   "SA2011": 4537
+  },
+  "data/census/derived/island/ni-2011-dea-answers.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2011-dea-people.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2011-lgd-answers.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/ni-2011-lgd-people.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/ni-2011-sa-answers.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/island/ni-2011-sa-people.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/island/ni-2021-dea-answers.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2021-dea-people.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2021-dz-answers.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/island/ni-2021-dz-people.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/island/ni-2021-lgd-answers.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/ni-2021-lgd-people.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/roi-2011-county-white.csv": {
+   "Code": 34
+  },
+  "data/census/derived/island/roi-2011-lea-white.csv": {
+   "Code": 171
+  },
+  "data/census/derived/island/roi-2011-sa-white.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/island/roi-2022-county-white.csv": {
+   "Code": 31
+  },
+  "data/census/derived/island/roi-2022-lea-white.csv": {
+   "Code": 166
+  },
+  "data/census/derived/island/roi-2022-sa-white.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/ms-a01-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ms-a01-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ms-a01-lgd.csv": {
+   "LGDCode": 11
+  },
+  "data/census/derived/ms-a01-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ms-a01-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-a07-female-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-a07-female-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-a07-female-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-a14-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ms-a14-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ms-a14-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-a14-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ms-a16-born-in-ni-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-a16-born-in-ni-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-a16-born-in-ni-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-b05-irish-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-b05-irish-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-b05-irish-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-b08-ulster-scots-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-b08-ulster-scots-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-b08-ulster-scots-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-b19-catholic-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-b19-catholic-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-b19-catholic-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-b23-catholic-background-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-b23-catholic-background-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-b23-catholic-background-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-d02-limiting-condition-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-d02-limiting-condition-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-d02-limiting-condition-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-d17-unpaid-care-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-d17-unpaid-care-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-d17-unpaid-care-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-e01-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ms-e01-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ms-e01-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-e01-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ms-e01-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-e02-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ms-e02-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ms-e02-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-e02-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ms-e02-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-e10-no-car-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-e10-no-car-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-e10-no-car-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-e15-owner-occupied-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-e15-owner-occupied-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-e15-owner-occupied-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-e15-private-rented-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-e15-private-rented-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-e15-private-rented-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-e15-social-rented-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-e15-social-rented-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-e15-social-rented-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-g01-level-4-plus-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-g01-level-4-plus-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-g01-level-4-plus-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-g01-no-quals-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-g01-no-quals-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-g01-no-quals-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-h02-unemployed-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-h02-unemployed-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-h02-unemployed-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ms-i01-work-from-home-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ms-i01-work-from-home-settlement.csv": {
+   "GeographyCode": 223
+  },
+  "data/census/derived/ms-i01-work-from-home-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2001-2011-change-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2001-2021-change-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2001-2021-change-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2001-2021-change-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2001-health-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2001-health-oa.csv": {
+   "GeographyCode": 5022
+  },
+  "data/census/derived/ni-2001-health-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2001-health-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2001-households-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2001-households-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2001-households-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2001-households-oa.csv": {
+   "GeographyCode": 5022
+  },
+  "data/census/derived/ni-2001-households-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2001-households-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2001-households-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2001-identity-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2001-identity-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2001-identity-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2001-identity-oa.csv": {
+   "GeographyCode": 5022
+  },
+  "data/census/derived/ni-2001-identity-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2001-identity-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2001-population-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2001-population-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2001-population-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2001-population-oa.csv": {
+   "GeographyCode": 5022
+  },
+  "data/census/derived/ni-2001-population-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2001-population-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2001-population-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2001-work-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2001-work-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2001-work-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2001-work-oa.csv": {
+   "GeographyCode": 5022
+  },
+  "data/census/derived/ni-2001-work-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2001-work-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2011-2021-change-2026-12-16-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2011-2021-change-2026-12-16-settlement.csv": {
+   "GeographyCode": 527
+  },
+  "data/census/derived/ni-2011-2021-change-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2011-2021-change-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2011-2021-change-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2011-2021-change-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2011-2021-change-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2011-deprivation-2026-12-16-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2011-health-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2011-health-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2011-health-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2011-health-sa.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/ni-2011-health-settlement.csv": {
+   "GeographyCode": 214
+  },
+  "data/census/derived/ni-2011-health-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2011-health-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2011-households-2026-12-17-settlement.csv": {
+   "GeographyCode": 527
+  },
+  "data/census/derived/ni-2011-households-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2011-households-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2011-households-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2011-households-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2011-households-sa.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/ni-2011-households-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2011-households-settlement.csv": {
+   "GeographyCode": 214
+  },
+  "data/census/derived/ni-2011-households-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2011-households-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2011-identity-2026-12-16-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2011-identity-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2011-identity-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2011-identity-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2011-identity-sa.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/ni-2011-identity-settlement.csv": {
+   "GeographyCode": 214
+  },
+  "data/census/derived/ni-2011-identity-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2011-identity-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2011-identity-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2011-population-2026-12-17-settlement.csv": {
+   "GeographyCode": 527
+  },
+  "data/census/derived/ni-2011-population-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2011-population-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2011-population-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2011-population-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2011-population-sa.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/ni-2011-population-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2011-population-settlement.csv": {
+   "GeographyCode": 214
+  },
+  "data/census/derived/ni-2011-population-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2011-population-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2011-population-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2011-work-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2011-work-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2011-work-lgd1993.csv": {
+   "GeographyCode": 26
+  },
+  "data/census/derived/ni-2011-work-sa.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/ni-2011-work-settlement.csv": {
+   "GeographyCode": 214
+  },
+  "data/census/derived/ni-2011-work-soa.csv": {
+   "GeographyCode": 890
+  },
+  "data/census/derived/ni-2011-work-ward1993.csv": {
+   "WARD93_ID": 582
+  },
+  "data/census/derived/ni-2021-deprivation-2026-12-16-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-deprivation-2026-12-16-nra.csv": {
+   "Geography": 36
+  },
+  "data/census/derived/ni-2021-deprivation-2026-12-16-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2021-health-2026-12-16-nra.csv": {
+   "Geography": 36
+  },
+  "data/census/derived/ni-2021-health-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2021-health-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-health-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2021-health-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2021-health-settlement.csv": {
+   "GeographyCode": 222
+  },
+  "data/census/derived/ni-2021-health-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2021-households-2026-12-16-nra.csv": {
+   "Geography": 36
+  },
+  "data/census/derived/ni-2021-households-2026-12-17-settlement.csv": {
+   "GeographyCode": 527
+  },
+  "data/census/derived/ni-2021-households-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2021-households-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-households-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2021-households-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2021-households-settlement.csv": {
+   "GeographyCode": 222
+  },
+  "data/census/derived/ni-2021-households-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2021-identity-2026-12-16-nra.csv": {
+   "Geography": 36
+  },
+  "data/census/derived/ni-2021-identity-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2021-identity-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-identity-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2021-identity-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2021-identity-settlement.csv": {
+   "GeographyCode": 222
+  },
+  "data/census/derived/ni-2021-identity-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2021-population-2026-12-16-nra.csv": {
+   "Geography": 36
+  },
+  "data/census/derived/ni-2021-population-2026-12-17-settlement.csv": {
+   "GeographyCode": 527
+  },
+  "data/census/derived/ni-2021-population-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2021-population-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-population-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2021-population-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2021-population-settlement.csv": {
+   "GeographyCode": 222
+  },
+  "data/census/derived/ni-2021-population-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2021-work-2026-12-16-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2021-work-2026-12-16-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-work-2026-12-16-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2021-work-2026-12-16-nra.csv": {
+   "Geography": 36
+  },
+  "data/census/derived/ni-2021-work-2026-12-16-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2021-work-2026-12-16-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/ni-2021-work-dea.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/ni-2021-work-dz.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/ni-2021-work-lgd.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/ni-2021-work-sdz.csv": {
+   "GeographyCode": 850
+  },
+  "data/census/derived/ni-2021-work-settlement.csv": {
+   "GeographyCode": 222
+  },
+  "data/census/derived/ni-2021-work-ward.csv": {
+   "GeographyCode": 462
+  },
+  "data/census/derived/nimdm-2005-oa.csv": {
+   "OA_CODE": 5022
+  },
+  "data/census/derived/nimdm-2005-soa.csv": {
+   "SOA_CODE": 890
+  },
+  "data/census/derived/nimdm-2010-oa.csv": {
+   "OA_CODE": 5022
+  },
+  "data/census/derived/nimdm-2010-soa.csv": {
+   "SOA_CODE": 890
+  },
+  "data/census/derived/nimdm-2017-sa.csv": {
+   "SA2011": 4537
+  },
+  "data/census/derived/nimdm-2017-soa.csv": {
+   "SOA_CODE": 890
+  },
+  "data/census/derived/pobal-hp-2011-ed.csv": {
+   "CSOED": 3409
+  },
+  "data/census/derived/pobal-hp-2016-ed.csv": {
+   "CSOED": 3409
+  },
+  "data/census/derived/roi/census-2011-2016-county-change.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2011-2016-ed-change.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-2016-sa-change.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2011-county-age.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-birthplace.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-education.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-ethnicity.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-health.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-households.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-housing.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-identity.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-language.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-population.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-religion.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-travel.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-work.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-ed-age.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-birthplace.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-education.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-ethnicity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-health.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-households.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-housing.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-identity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-language.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-population.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-religion.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-travel.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-work.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-lea-age.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-birthplace.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-education.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-ethnicity.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-health.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-households.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-housing.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-identity.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-language.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-population.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-religion.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-travel.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-work.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-sa-age.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-birthplace.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-education.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-ethnicity.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-health.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-households.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-housing.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-identity.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-language.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-population.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-religion.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-travel.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-work.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2016-2022-county-change.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-2022-ed-change.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2016-2022-lea-change.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2016-county-age.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-birthplace.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-education.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-ethnicity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-health.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-households.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-housing.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-identity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-language.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-population.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-religion.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-travel.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-work.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-ed-age.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-birthplace.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-education.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-ethnicity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-health.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-households.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-housing.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-identity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-language.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-population.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-religion.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-travel.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-work.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-lea-age.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-birthplace.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-education.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-ethnicity.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-health.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-households.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-housing.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-identity.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-language.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-population.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-religion.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-travel.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-work.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-sa-age.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-birthplace.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-education.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-ethnicity.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-health.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-households.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-housing.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-identity.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-language.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-population.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-religion.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-travel.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-work.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2022-county-age.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-birthplace.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-education.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-ethnicity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-health.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-households.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-housing.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-identity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-language.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-population.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-religion.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-travel.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-work.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-ed-age.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-birthplace.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-education.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-ethnicity.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-health.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-households.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-housing.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-identity.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-language.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-population.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-religion.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-travel.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-work.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-lea-age.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-birthplace.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-education.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-ethnicity.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-health.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-households.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-housing.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-identity.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-language.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-population.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-religion.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-travel.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-work.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-sa-age.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-birthplace.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-education.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-ethnicity.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-health.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-households.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-housing.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-identity.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-language.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-population.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-religion.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-travel.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-work.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/townland-tables/antrim-houses.csv": {
+   "Id": 1712
+  },
+  "data/census/derived/townland-tables/antrim-land.csv": {
+   "Id": 1712
+  },
+  "data/census/derived/townland-tables/antrim-people.csv": {
+   "Id": 1712
+  },
+  "data/census/derived/townland-tables/armagh-houses.csv": {
+   "Id": 963
+  },
+  "data/census/derived/townland-tables/armagh-land.csv": {
+   "Id": 963
+  },
+  "data/census/derived/townland-tables/armagh-people.csv": {
+   "Id": 963
+  },
+  "data/census/derived/townland-tables/carlow-houses.csv": {
+   "Id": 568
+  },
+  "data/census/derived/townland-tables/carlow-land.csv": {
+   "Id": 568
+  },
+  "data/census/derived/townland-tables/carlow-people.csv": {
+   "Id": 568
+  },
+  "data/census/derived/townland-tables/cavan-houses.csv": {
+   "Id": 1983
+  },
+  "data/census/derived/townland-tables/cavan-land.csv": {
+   "Id": 1983
+  },
+  "data/census/derived/townland-tables/cavan-people.csv": {
+   "Id": 1983
+  },
+  "data/census/derived/townland-tables/clare-houses.csv": {
+   "Id": 2237
+  },
+  "data/census/derived/townland-tables/clare-land.csv": {
+   "Id": 2237
+  },
+  "data/census/derived/townland-tables/clare-people.csv": {
+   "Id": 2237
+  },
+  "data/census/derived/townland-tables/cork-houses.csv": {
+   "Id": 5621
+  },
+  "data/census/derived/townland-tables/cork-land.csv": {
+   "Id": 5621
+  },
+  "data/census/derived/townland-tables/cork-people.csv": {
+   "Id": 5621
+  },
+  "data/census/derived/townland-tables/donegal-houses.csv": {
+   "Id": 2663
+  },
+  "data/census/derived/townland-tables/donegal-land.csv": {
+   "Id": 2663
+  },
+  "data/census/derived/townland-tables/donegal-people.csv": {
+   "Id": 2663
+  },
+  "data/census/derived/townland-tables/down-houses.csv": {
+   "Id": 1284
+  },
+  "data/census/derived/townland-tables/down-land.csv": {
+   "Id": 1284
+  },
+  "data/census/derived/townland-tables/down-people.csv": {
+   "Id": 1284
+  },
+  "data/census/derived/townland-tables/dublin-houses.csv": {
+   "Id": 1206
+  },
+  "data/census/derived/townland-tables/dublin-land.csv": {
+   "Id": 1206
+  },
+  "data/census/derived/townland-tables/dublin-people.csv": {
+   "Id": 1206
+  },
+  "data/census/derived/townland-tables/fermanagh-houses.csv": {
+   "Id": 2165
+  },
+  "data/census/derived/townland-tables/fermanagh-land.csv": {
+   "Id": 2165
+  },
+  "data/census/derived/townland-tables/fermanagh-people.csv": {
+   "Id": 2165
+  },
+  "data/census/derived/townland-tables/galway-houses.csv": {
+   "Id": 4637
+  },
+  "data/census/derived/townland-tables/galway-land.csv": {
+   "Id": 4637
+  },
+  "data/census/derived/townland-tables/galway-people.csv": {
+   "Id": 4637
+  },
+  "data/census/derived/townland-tables/kerry-houses.csv": {
+   "Id": 2703
+  },
+  "data/census/derived/townland-tables/kerry-land.csv": {
+   "Id": 2703
+  },
+  "data/census/derived/townland-tables/kerry-people.csv": {
+   "Id": 2703
+  },
+  "data/census/derived/townland-tables/kildare-houses.csv": {
+   "Id": 1240
+  },
+  "data/census/derived/townland-tables/kildare-land.csv": {
+   "Id": 1240
+  },
+  "data/census/derived/townland-tables/kildare-people.csv": {
+   "Id": 1240
+  },
+  "data/census/derived/townland-tables/kilkenny-houses.csv": {
+   "Id": 1595
+  },
+  "data/census/derived/townland-tables/kilkenny-land.csv": {
+   "Id": 1595
+  },
+  "data/census/derived/townland-tables/kilkenny-people.csv": {
+   "Id": 1595
+  },
+  "data/census/derived/townland-tables/laois-houses.csv": {
+   "Id": 1169
+  },
+  "data/census/derived/townland-tables/laois-land.csv": {
+   "Id": 1169
+  },
+  "data/census/derived/townland-tables/laois-people.csv": {
+   "Id": 1169
+  },
+  "data/census/derived/townland-tables/leitrim-houses.csv": {
+   "Id": 1490
+  },
+  "data/census/derived/townland-tables/leitrim-land.csv": {
+   "Id": 1490
+  },
+  "data/census/derived/townland-tables/leitrim-people.csv": {
+   "Id": 1490
+  },
+  "data/census/derived/townland-tables/limerick-houses.csv": {
+   "Id": 1975
+  },
+  "data/census/derived/townland-tables/limerick-land.csv": {
+   "Id": 1975
+  },
+  "data/census/derived/townland-tables/limerick-people.csv": {
+   "Id": 1975
+  },
+  "data/census/derived/townland-tables/londonderry-houses.csv": {
+   "Id": 1240
+  },
+  "data/census/derived/townland-tables/londonderry-land.csv": {
+   "Id": 1240
+  },
+  "data/census/derived/townland-tables/londonderry-people.csv": {
+   "Id": 1240
+  },
+  "data/census/derived/townland-tables/longford-houses.csv": {
+   "Id": 887
+  },
+  "data/census/derived/townland-tables/longford-land.csv": {
+   "Id": 887
+  },
+  "data/census/derived/townland-tables/longford-people.csv": {
+   "Id": 887
+  },
+  "data/census/derived/townland-tables/louth-houses.csv": {
+   "Id": 692
+  },
+  "data/census/derived/townland-tables/louth-land.csv": {
+   "Id": 692
+  },
+  "data/census/derived/townland-tables/louth-people.csv": {
+   "Id": 692
+  },
+  "data/census/derived/townland-tables/mayo-houses.csv": {
+   "Id": 3235
+  },
+  "data/census/derived/townland-tables/mayo-land.csv": {
+   "Id": 3235
+  },
+  "data/census/derived/townland-tables/mayo-people.csv": {
+   "Id": 3235
+  },
+  "data/census/derived/townland-tables/meath-houses.csv": {
+   "Id": 1645
+  },
+  "data/census/derived/townland-tables/meath-land.csv": {
+   "Id": 1645
+  },
+  "data/census/derived/townland-tables/meath-people.csv": {
+   "Id": 1645
+  },
+  "data/census/derived/townland-tables/monaghan-houses.csv": {
+   "Id": 1853
+  },
+  "data/census/derived/townland-tables/monaghan-land.csv": {
+   "Id": 1853
+  },
+  "data/census/derived/townland-tables/monaghan-people.csv": {
+   "Id": 1853
+  },
+  "data/census/derived/townland-tables/offaly-houses.csv": {
+   "Id": 1217
+  },
+  "data/census/derived/townland-tables/offaly-land.csv": {
+   "Id": 1217
+  },
+  "data/census/derived/townland-tables/offaly-people.csv": {
+   "Id": 1217
+  },
+  "data/census/derived/townland-tables/roscommon-houses.csv": {
+   "Id": 2068
+  },
+  "data/census/derived/townland-tables/roscommon-land.csv": {
+   "Id": 2068
+  },
+  "data/census/derived/townland-tables/roscommon-people.csv": {
+   "Id": 2068
+  },
+  "data/census/derived/townland-tables/sligo-houses.csv": {
+   "Id": 1272
+  },
+  "data/census/derived/townland-tables/sligo-land.csv": {
+   "Id": 1272
+  },
+  "data/census/derived/townland-tables/sligo-people.csv": {
+   "Id": 1272
+  },
+  "data/census/derived/townland-tables/tipperary-houses.csv": {
+   "Id": 3167
+  },
+  "data/census/derived/townland-tables/tipperary-land.csv": {
+   "Id": 3167
+  },
+  "data/census/derived/townland-tables/tipperary-people.csv": {
+   "Id": 3167
+  },
+  "data/census/derived/townland-tables/tyrone-houses.csv": {
+   "Id": 2157
+  },
+  "data/census/derived/townland-tables/tyrone-land.csv": {
+   "Id": 2157
+  },
+  "data/census/derived/townland-tables/tyrone-people.csv": {
+   "Id": 2157
+  },
+  "data/census/derived/townland-tables/waterford-houses.csv": {
+   "Id": 1647
+  },
+  "data/census/derived/townland-tables/waterford-land.csv": {
+   "Id": 1647
+  },
+  "data/census/derived/townland-tables/waterford-people.csv": {
+   "Id": 1647
+  },
+  "data/census/derived/townland-tables/westmeath-houses.csv": {
+   "Id": 1349
+  },
+  "data/census/derived/townland-tables/westmeath-land.csv": {
+   "Id": 1349
+  },
+  "data/census/derived/townland-tables/westmeath-people.csv": {
+   "Id": 1349
+  },
+  "data/census/derived/townland-tables/wexford-houses.csv": {
+   "Id": 2317
+  },
+  "data/census/derived/townland-tables/wexford-land.csv": {
+   "Id": 2317
+  },
+  "data/census/derived/townland-tables/wexford-people.csv": {
+   "Id": 2317
+  },
+  "data/census/derived/townland-tables/wicklow-houses.csv": {
+   "Id": 1374
+  },
+  "data/census/derived/townland-tables/wicklow-land.csv": {
+   "Id": 1374
+  },
+  "data/census/derived/townland-tables/wicklow-people.csv": {
+   "Id": 1374
+  },
+  "data/census/derived/ward1972-pop-1981.csv": {
+   "W72_ID": 526
+  }
+ },
+ "unread": []
+}

@@ -18,6 +18,7 @@ import { daysBetween } from '@civgraph/core/poll-average.mjs';
 import { countNoun, dateText, numberText } from '@civgraph/core/format.js';
 import { knownToDiffer, sameFigure } from '@civgraph/intake/disagreement-rule.mjs';
 import { newVersion } from '@civgraph/intake/source-watch.mjs';
+import { watchDecisions } from './holdings.mjs';
 import { STORE_WORDS } from './source-thread.mjs';
 
 /** @typedef {import('./holdings.mjs').Source} Source */
@@ -259,15 +260,16 @@ export function disagreementList(log, names, bodies) {
 /** A version or date as a watch gives it. @param {string} v */
 const versionWords = (v) => (/^\d{4}-\d{2}(-\d{2}(T.*)?)?$/.test(v) ? dateText(v) : v);
 
-/** @param {Source[]} sources @returns {List} */
-export function versionList(sources) {
+/** @param {Source[]} sources @param {import('./holdings.mjs').Settled[]} [settled] @returns {List} */
+export function versionList(sources, settled = []) {
   const watched = sources.filter((s) => s.watch);
   const fresh = watched.filter((s) => newVersion(s.watch));
   const byHand = watched.filter((s) => s.watch?.how === 'by-hand' && !newVersion(s.watch));
+  const rest = watchDecisions({ sources, settled });
   const never = watched.filter((s) => s.watch?.how !== 'by-hand' && !s.watch?.seen);
   return {
     key: 'versions', title: 'New versions', count: fresh.length, aside: `${numberText(byHand.length)} to look at by hand`,
-    intro: `We watch ${countNoun(watched.length, 'source')} for changes. The other ${numberText(sources.length - watched.length)} are not watched.`,
+    intro: `We watch ${countNoun(watched.length, 'source')} for changes. ${numberText(rest.settled.length)} need no watching (a book, a past census, a page we only cite), and ${numberText(rest.undecided.length)} are not decided.`,
     groups: [
       {
         title: 'Newer than what we have', ...(fresh.length ? {} : { note: 'Nothing newer has been seen.' }),
@@ -276,7 +278,7 @@ export function versionList(sources) {
           return { id: s.id, name: s.name, text: `Now: ${versionWords(seen.value)}. Ours: ${seen.held ? versionWords(seen.held) : 'not recorded'}.`, when: `Seen ${dateText(seen.date)}` };
         }),
       },
-      { title: 'To look at by hand', note: 'These sites do not let a program ask, or have no simple way to.', folded: true, items: byHand.map((s) => ({ id: s.id, name: s.name, text: s.watch?.note ?? '', when: { month: 'Every month', quarter: 'Every three months', year: 'Every year' }[s.watch?.every ?? 'month'] })) },
+      { title: 'To look at by hand', note: 'These sites do not let a program ask, or have no simple way to.', folded: true, items: byHand.map((s) => ({ id: s.id, name: s.name, text: s.watch?.note ?? '', when: { week: 'Every week', month: 'Every month', quarter: 'Every three months', year: 'Every year' }[s.watch?.every ?? 'month'] })) },
       { title: 'Not looked at yet', folded: true, items: never.map((s) => ({ id: s.id, name: s.name, text: s.watch?.note ?? '', when: '' })) },
     ],
     ...(watched.length ? {} : { missing: 'No source is being watched for changes yet.' }),
@@ -299,15 +301,15 @@ export function unusedList(used, names, today) {
 
 /**
  * Everything at the top of the page.
- * @param {{ sources: Source[], copies: ReadonlyMap<string, SecondCopy>, log: Disagreement[] | null, used: UsedFile | null, today: string, copyDays: number, away?: string[], bodies?: Readonly<Record<string, string>> }} from
+ * @param {{ sources: Source[], copies: ReadonlyMap<string, SecondCopy>, log: Disagreement[] | null, used: UsedFile | null, today: string, copyDays: number, away?: string[], bodies?: Readonly<Record<string, string>>, settled?: import('./holdings.mjs').Settled[] }} from
  *   `log` and `used` are null where the file is not there or cannot be read
  * @returns {Desk}
  */
-export function deskOf({ sources, copies, log, used, today, copyDays, away = [], bodies = {} }) {
+export function deskOf({ sources, copies, log, used, today, copyDays, away = [], bodies = {}, settled = [] }) {
   const names = new Map(sources.map((s) => [s.id, s.name]));
   const { list, differences } = disagreementList(log, names, bodies);
   return {
-    lists: [waitingList(sources, log, (d) => subjectWords(d, bodies), today), stuckList(sources, today), riskList(sources, copies, copyDays, today, away), list, versionList(sources), unusedList(used, names, today)],
+    lists: [waitingList(sources, log, (d) => subjectWords(d, bodies), today), stuckList(sources, today), riskList(sources, copies, copyDays, today, away), list, versionList(sources, settled), unusedList(used, names, today)],
     differences,
   };
 }

@@ -66,6 +66,15 @@ test('createRefs numbers from 1, dedupes by URL and by label + note, and skips i
   assert.equal(refs.items().length, 5, 'items() is a copy');
 });
 
+test('a quotation from a book is on the first reference to it only; a note about its own page stays', () => {
+  const refs = createRefs();
+  const quote = '“the list is sometimes unreliable” (p. 250)';
+  const cited = [['Book (2007), p. 251', quote], ['Book (2007), p. 252', quote], ['Book (2007), p. 251', quote], ['Book (2007), p. 252'], ['Another (2007), p. 252', quote], ['Lives, p. 1', 'Consecrated: 1809'], ['Lives, p. 2', 'Consecrated: 1809']]
+    .map(([label, note]) => refs.cite({ label, note }));
+  assert.deepEqual(cited, [1, 2, 1, 2, 3, 4, 5]);
+  assert.deepEqual(refs.items().map((c) => c.note), [quote, undefined, quote, 'Consecrated: 1809', 'Consecrated: 1809']);
+});
+
 test('refMarks links each number once to its reference; refList gives each its id', () => {
   const marks = s(refMarks([2, 1, 2, null]));
   assert.equal(marks, '<sup class="cg-ref"><a href="#ref-2">[2]</a><a href="#ref-1">[1]</a></sup>');

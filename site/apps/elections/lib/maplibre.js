@@ -13,6 +13,7 @@
  */
 import { AREA_MAP, MAPLIBRE_VERSION, PMTILES_VERSION, VENDOR } from '../config.js';
 import { layerUrl } from './api.js';
+import { areaExpression, areaLabelProperty, areaValue } from './area-key.js';
 import { BasemapManager } from '../../../pkg/map/src/renderer/basemap.mjs';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 import { MAP_LIBRARIES } from '../state-machines.js';
@@ -112,7 +113,7 @@ export function boundsOf(rec) {
 const ink = (withBasemap) => (withBasemap ? '' : getComputedStyle(document.documentElement).getPropertyValue('--text').trim()) || electionsAppColours.mapInk;
 
 /**
- * A map of one layer with its areas filled by a colour per feature label.
+ * A map of one layer with its areas filled by a colour per area key.
  *
  * Its lifetime is the caller's: with `signal` (a view's ctx.signal) the map is remove()d when the
  * signal aborts, which frees its WebGL context and observers; a signal already aborted when
@@ -121,8 +122,9 @@ const ink = (withBasemap) => (withBasemap ? '' : getComputedStyle(document.docum
  * @param {LayerRecord} rec the layer record
  * @param {{ colours: Map<string, string>, labels?: Map<string, string>, interactive?: boolean, preserve?: boolean, signal?: AbortSignal, basemap?: boolean,
  *   patterns?: Map<string, string>, images?: Map<string, { width: number, height: number, data: Uint8Array }> }} opts
- *   colours: feature label (upper case) -> colour; labels: feature label -> hover text (and tap text);
- *   patterns: feature label -> the id of an image in `images`, drawn over the fill (el-maps, 14 Nov
+ *   Each map is by area key (area-key.js: the label in upper case, or the id where areas share a label).
+ *   colours: area -> colour; labels: area -> hover text (and tap text);
+ *   patterns: area -> the id of an image in `images`, drawn over the fill (el-maps, 14 Nov
  *   2026: the results map's hatch for "no figure" and its stripes for a tie);
  *   basemap: false for none (the small multiples, drawn off screen and kept as pictures); the shared
  *   base map chain otherwise
@@ -131,14 +133,10 @@ const ink = (withBasemap) => (withBasemap ? '' : getComputedStyle(document.docum
 export async function areaMap(container, rec, opts) {
   const { maplibregl } = await loadMapLibre();
   if (opts.signal?.aborted) return null;
-  const prop = rec.labelProperty || rec.label_property || 'name';
-  const key = ['upcase', ['to-string', ['get', prop]]];
+  const prop = areaLabelProperty(rec);
   const fill = fillColours(rec, opts.colours);
   const patterned = [...(opts.patterns || new Map())].filter(([, id]) => opts.images?.has(id));
-  /** @type {unknown[]} */
-  const pattern = ['match', key];
-  for (const [k, id] of patterned) pattern.push(k, id);
-  pattern.push(patterned[0]?.[1] || '');
+  const pattern = areaExpression(rec, patterned, patterned[0]?.[1] || '');
   const withBasemap = opts.basemap !== false;
   /** @type {BasemapManager | null} */
   let basemap = null;
@@ -151,7 +149,7 @@ export async function areaMap(container, rec, opts) {
         { id: 'fill', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'fill-color': fill, 'fill-opacity': withBasemap ? AREA_MAP.fillOpacity : AREA_MAP.fillOpacityAlone } },
         ...(patterned.length ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
           id: 'pattern', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer,
-          filter: /** @type {import('maplibre-gl').FilterSpecification} */ (/** @type {unknown} */ (['in', key, ['literal', patterned.map(([k]) => k)]])),
+          filter: /** @type {import('maplibre-gl').FilterSpecification} */ (/** @type {unknown} */ (['==', areaExpression(rec, patterned.map(([k]) => [k, 1]), 0), 1])),
           paint: { 'fill-pattern': /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (pattern)) },
         })] : []),
         { id: 'line', type: 'line', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'line-color': ink(withBasemap), 'line-width': 0.6, 'line-opacity': 0.6 } },
@@ -186,8 +184,7 @@ export async function areaMap(container, rec, opts) {
     const show = (e) => {
       const f = e.features?.[0];
       if (!f) return;
-      const label = String(f.properties?.[prop] ?? '').toUpperCase();
-      const text = opts.labels?.get(label) || String(f.properties?.[prop] ?? '');
+      const text = areaValue(rec, opts.labels, f.properties) || String(f.properties?.[prop] ?? '');
       popup.setLngLat(e.lngLat).setText(text).addTo(map);
     };
     map.on('mousemove', 'fill', show);
@@ -200,19 +197,13 @@ export async function areaMap(container, rec, opts) {
 }
 
 /**
- * The fill colour of a layer's areas from a colour per feature label (upper case): a MapLibre
+ * The fill colour of a layer's areas from a colour per area key (area-key.js): a MapLibre
  * match expression, or the "no fill" colour when there are none.
  * @param {LayerRecord} rec @param {Map<string, string>} colours
  * @returns {import('maplibre-gl').ExpressionSpecification | string}
  */
 export function fillColours(rec, colours) {
-  if (!colours.size) return electionsAppColours.noFill;
-  const prop = rec.labelProperty || rec.label_property || 'name';
-  /** @type {unknown[]} */
-  const fill = ['match', ['upcase', ['to-string', ['get', prop]]]];
-  for (const [k, v] of colours) fill.push(k, v);
-  fill.push(electionsAppColours.noFill);
-  return /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (fill));
+  return /** @type {import('maplibre-gl').ExpressionSpecification | string} */ (/** @type {unknown} */ (areaExpression(rec, colours, electionsAppColours.noFill)));
 }
 
 /**

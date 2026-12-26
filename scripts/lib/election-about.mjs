@@ -20,7 +20,7 @@ export const HOLDS_FILE = 'data/catalogue/election-text-holds.json';
 /** @typedef {{ label: string, url: string, source?: string }} AboutLink */
 /** @typedef {import('@civgraph/ui/templates/components/index.js').Quotation} Quotation */
 /** @typedef {{ text?: string[], by?: string, quotations?: Quotation[] }} ElectionContext  a person's text with their name, quotations, or both */
-/** @typedef {Omit<Quotation, 'licence'> & { licence: string, retrieved?: string, speechId?: string }} QuotationEntry  as the file holds one: licence is a key of its licences */
+/** @typedef {Omit<Quotation, 'licence'> & { licence: string, retrieved?: string, speechId?: string, side?: string }} QuotationEntry  as the file holds one: licence is a key of its licences; side is for the balance check only */
 /** @typedef {{ licences: Record<string, { name: string, url?: string }>, elections: Record<string, QuotationEntry[]>, none: Record<string, string> }} Quotations */
 /**
  * @typedef {{ text?: string[], links?: AboutLink[], by?: string, credit?: string, context?: ElectionContext }} ElectionAbout
@@ -44,7 +44,7 @@ export function contextOf(entry) {
  * @returns {Quotation[]}
  */
 export function quotationsOf({ licences = {}, elections = {} }, key) {
-  return (elections[key] || []).map(({ licence, retrieved: _retrieved, speechId: _speechId, ...shown }) => {
+  return (elections[key] || []).map(({ licence, retrieved: _retrieved, speechId: _speechId, side: _side, ...shown }) => {
     const terms = licences[licence];
     if (!terms) throw new Error(`${QUOTATIONS_FILE}: ${key}: no licence "${licence}"`);
     return { ...shown, licence: terms };

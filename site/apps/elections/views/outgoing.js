@@ -36,7 +36,7 @@ function memberHtml(key, m) {
     m.byElection ? fill(spellByeElection(T.byElection, key), { date: fmtDate(m.byElection) }) : '',
     m.replacement ? T.replacement : '',
   ].filter(Boolean).join('; ');
-  return `<li>${url ? `<a href="${esc(url)}">${esc(m.name)}</a>` : esc(m.name)} ${partyChip(m.party || '', m.colour)}, ${seat}${more ? ` <span class="el-muted">(${esc(more)})</span>` : ''}</li>`;
+  return `<li>${url ? `<a href="${esc(url)}">${esc(m.name)}</a>` : esc(m.name)} ${partyChip(m.party || '', m.colour, m.partyId)}, ${seat}${more ? ` <span class="el-muted">(${esc(more)})</span>` : ''}</li>`;
 }
 
 /**

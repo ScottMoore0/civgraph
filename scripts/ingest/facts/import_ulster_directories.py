@@ -58,6 +58,16 @@ BELFAST_OFFICES = {
     'mayor-belfast-corporation': ('Mayor of Belfast (before 1921; Lord Mayor from 1892)', 'mayor'),
 }
 COUNTY_OFFICES = {'lord-lieutenant': ('Lord Lieutenant', 'county-lieutenant'), 'vice-lieutenant': ('Vice-Lieutenant', 'county-lieutenant'), 'high-sheriff': ('High Sheriff', 'high-sheriff')}
+WIKIPEDIA_AREAS = {'kind': 'web', 'title': 'Wikipedia, List of Irish local government areas 1898–1921', 'publisher': 'Wikipedia', 'url': 'https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921'}
+# The rural districts of the Castleblayney union: the ids carry the names of 1899, and each council changed its name while it stood (they were never
+# joined). A renamed office keeps its id (docs/facts-model.md). council id -> its later name, the name before with its last date, its end, the sources.
+RENAMED = {
+    'castleblayney-no-1-rural-district-council': ('Castleblayney Rural District Council', {'name': 'Castleblayney No. 1 Rural District Council', 'until': '1902', 'note': 'Renamed: by 1902'}, None, [WIKIPEDIA_AREAS]),
+    'castleblayney-no-2-rural-district-council': ('Crossmaglen Rural District Council', {'name': 'Castleblayney No. 2 Rural District Council', 'until': '1899-06'}, '1921-04-01', [
+        {**WIKIPEDIA_AREAS, 'note': 'Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it'},
+        {'kind': 'book', 'title': 'Census of Northern Ireland 1926: County of Armagh, p. vi', 'publisher': 'HMSO', 'page': 'vi',
+         'url': 'https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF'}]),
+}
 COUNCIL_OFFICES = {'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
                    'deputy-vice-chair': ('Deputy vice-chairman of', 'council-vice-chair'), 'councillor': ('Member of', 'councillor')}
 
@@ -72,6 +82,20 @@ def in_place(rows, mine, key='id'):
     """The rows with those of `mine` (id -> row) written where they stand, the new ones at the end."""
     held = {r[key] for r in rows}
     return [mine.get(r[key], r) for r in rows] + [r for i, r in mine.items() if i not in held]
+
+
+def renamed(office, prefix):
+    """The office of a council that changed its name, with its later name, the name before, its end and the sources; any other office as it is.
+    prefix: the office's words before the council's name."""
+    if office['institution'] not in RENAMED:
+        return office
+    name, before, end, cites = RENAMED[office['institution']]
+    return {**office, 'name': f'{prefix} {name}', 'end': end, 'endPrecision': 'day' if end else None,
+            'nameHistory': [{**before, 'name': f'{prefix} {before["name"]}'}], 'citations': cites}
+
+
+def council_name(cid, name):
+    return RENAMED[cid][0] if cid in RENAMED else name
 
 
 def title_of(directory):
@@ -116,6 +140,7 @@ def main():
     for p in rows['people']:
         if p['id']:
             ids[p['key']] = p['id']
+            n += 1 if p.get('hadNumber') else 0   # joined after the numbers were given: his stays unused, so no other person's moves
         else:
             ids[p['key']] = str(n)
             n += 1
@@ -156,11 +181,13 @@ def main():
         name, inst, kind = office_of(oid, councils)
         offices[oid] = {'id': oid, 'name': name, 'institution': inst, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
                         'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []}
+        if inst in RENAMED:
+            offices[oid] = renamed(offices[oid], name[:-len(councils[inst]) - 1])
     if {o['id'] for o in off['offices'] if o['institution'] not in {BELFAST['id'], COUNTIES['id'], *councils}} & set(offices):
         sys.exit('FAIL: an office id of this step is taken')
     off['offices'] = in_place([o for o in off['offices'] if o['id'] not in before - others - set(offices)], offices)
     off['institutions'] = in_place(off['institutions'], {i['id']: i for i in [BELFAST, COUNTIES] + [
-        {'id': cid, 'name': name, 'kind': 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items())]})
+        {'id': cid, 'name': council_name(cid, name), 'kind': 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items())]})
 
     persons = []
     for p in rows['people']:

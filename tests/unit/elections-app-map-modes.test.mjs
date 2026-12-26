@@ -15,6 +15,7 @@ import {
   MAP_PATTERNS, MAP_TEXT, NO_DATA, TIES_LISTED, bundleAreas, classEdges, classOf, closeContests, contestMargin, divergingScale, fill,
   isClose, modeFigures, partyShareIn, pollToppers, rgbaOf, sequentialScale, sortRows, spoiltShare, stripeImage,
 } from '../../site/apps/elections/lib/map-modes.js';
+import { areaExpression, areaValue } from '../../site/apps/elections/lib/area-key.js';
 import { mapStateQuery, parseMapState } from '../../site/apps/elections/lib/map-state.js';
 import { MAP_MODES, mapModeShown } from '../../site/apps/elections/state-machines.js';
 import { VIEW_TEXT, closeTableHtml, legendHtml } from '../../site/apps/elections/views/map.js';
@@ -228,4 +229,24 @@ test('a seat drawn in pieces colours every piece, and a university seat is not c
     { constituency: 'Dublin University', featureName: 'Dublin University', matched: true, syntheticNonGeographic: true, candidates: [] },
   ] });
   assert.deepEqual([a.feature, a.parts, b.feature, b.parts], ['LONGFORD', ['LONGFORD S'], null, []]);
+});
+
+test('two areas of one name each keep their own contest, found by the tiles\' id (Athlone, 2009)', () => {
+  const rec = { labelProperty: 'LEA', promoteId: 'LEA_ID' };
+  const areas = bundleAreas({ results: [
+    { constituency: 'Athlone (Roscommon)', featureName: 'Athlone', featureId: '6', featureNameShared: true, matched: true, candidates: [] },
+    { constituency: 'Athlone (Westmeath)', featureName: 'Athlone', featureId: '5', featureNameShared: true, matched: true, candidates: [] },
+    { constituency: 'Boyle', featureName: 'Boyle', featureId: '9', matched: true, candidates: [] },
+  ] });
+  const names = new Map(areas.map((a) => [String(a.feature), a.name]));
+  assert.equal(names.size, 3);
+  /** @param {string} LEA @param {number} LEA_ID */
+  const at = (LEA, LEA_ID) => areaValue(rec, names, { LEA, LEA_ID });
+  assert.deepEqual([at('Athlone', 6), at('Athlone', 5), at('Boyle', 9), at('Mullingar', 7)], ['Athlone (Roscommon)', 'Athlone (Westmeath)', 'Boyle', undefined]);
+  assert.deepEqual(areaExpression(rec, names, 'none'), ['match', ['to-string', ['get', 'LEA_ID']], '6', 'Athlone (Roscommon)', '5', 'Athlone (Westmeath)',
+    ['match', ['upcase', ['to-string', ['get', 'LEA']]], 'BOYLE', 'Boyle', 'none']]);
+  // A layer that names no id leaves the two without a fill rather than give one the other's.
+  assert.deepEqual(areaExpression({ labelProperty: 'LEA' }, names, 'none'), ['match', ['upcase', ['to-string', ['get', 'LEA']]], 'BOYLE', 'Boyle', 'none']);
+  assert.equal(areaExpression(rec, [], 'none'), 'none');
+  assert.deepEqual(bundleAreas({ results: [{ constituency: 'A', featureName: 'A', featureNameShared: true, matched: true, candidates: [] }] })[0]?.feature, null);
 });

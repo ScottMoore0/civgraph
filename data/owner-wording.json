@@ -989,17 +989,27 @@
   },
   {
    "id": "w64-yearbooks-member-area",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "facts-text:ni-yearbooks-wording:member_area"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Electoral area: {area}",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-yearbooks-member-election",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "facts-text:ni-yearbooks-wording:member_election"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Council election of {year}: not elected",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-yearbooks-member-seated",
@@ -1156,10 +1166,17 @@
    ]
   },
   {
-   "id": "w68-limerick-source-early",
+   "id": "w68-old-mayors-source-pembrock",
    "status": "draft",
    "at": [
-    "facts-text:books-offices-wording:source_potter-early"
+    "facts-text:books-offices-wording:source_pembrock"
+   ]
+  },
+  {
+   "id": "w68-old-mayors-source-cooke-hayman",
+   "status": "draft",
+   "at": [
+    "facts-text:books-offices-wording:source_cooke-hayman"
    ]
   },
   {
@@ -1188,24 +1205,39 @@
   },
   {
    "id": "w64-books-end-last",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "facts-text:books-offices-wording:end_last"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "End date from: government left office; could be earlier",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-books-end-labour",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "facts-text:books-offices-wording:end_labour"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "End date from: Labour left government",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-council-offices-heading",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.council_offices.heading"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Council offices in Browse",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-council-committees-box",
@@ -1259,17 +1291,27 @@
   },
   {
    "id": "w64-harrison-rateable-label",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ni-1971-electors-lgd1972:columnLabels.Rateable_value"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Rateable value (£), 1 April 1971",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-harrison-net-annual-label",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ni-1971-electors-lgd1972:columnLabels.Net_annual_value"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Net annual value (£), 1 April 1971",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "catalogue-reference-field-submitted",
@@ -1309,59 +1351,99 @@
   },
   {
    "id": "catalogue-reference-field-sheets",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.reference_field.sheets"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Sheets",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "catalogue-reference-field-in-force",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.reference_field.in_force"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Brought into force by",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "catalogue-reference-field-used-for",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.reference_field.used_for"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-harrison-reference-wards",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:wards-1972:Local Government Boundaries: Final Recommendations"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Submitted: 25 Apr 1972 · Pages: 3-307 (boundaries), xvi-xxvi (electors) · Brought into force by: Local Government (Boundaries) Order (Northern Ireland) 1972 · Used for: ward boundaries and electors",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-harrison-reference-districts",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:lgd-1972:Local Government Boundaries: Final Recommendations"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Submitted: 25 Apr 1972 · Pages: 3-307 (boundaries), xiv-xv (area, population, valuation, electors) · Brought into force by: Local Government (Boundaries) Order (Northern Ireland) 1972 · Used for: district boundaries and figures",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-harrison-reference-areas",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:deas-1972:Local Government Boundaries: Final Recommendations"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Pages: xvi-xxvi · Brought into force by: Local Government (District Electoral Areas) Regulations (Northern Ireland) 1973 · Used for: electors of each ward",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-harrison-reference-1974-sheets",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:wards-1972:Ordnance Survey of Northern Ireland: Local Government District maps"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Sheets: 15 · Scale: Belfast 1:25,000; other districts one inch to one mile · Used for: guide for the ward lines",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-harrison-reference-townlands",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:wards-1972:OSNI Open Data — Largescale Boundaries — Townlands"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for: ward lines that follow a townland, 91% of their length",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-source-text-book",
@@ -1377,10 +1459,15 @@
   },
   {
    "id": "w64-source-text-publisher",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.source_text.publisher"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Publisher",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-source-text-year",
@@ -1396,10 +1483,15 @@
   },
   {
    "id": "w64-source-text-section",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.source_text.section"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Section",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-source-text-pages",
@@ -1427,24 +1519,39 @@
   },
   {
    "id": "w64-source-text-licence-value",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.source_text.licence_value"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Crown copyright, expired",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-source-text-page",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.source_text.page"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Page {n}",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-source-text-sic-explained",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.source_text.sic"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "As printed in the book",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-source-text-link-heading",
@@ -1533,10 +1640,15 @@
   },
   {
    "id": "w64-voters-religion-sources-list",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.voters_religion.sources_list"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "voters’ lists, newspapers, letters and party reports",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w64-voters-religion-in-text",
@@ -1561,20 +1673,6 @@
     "text": "In every borough where both shares are known, Protestants had a larger share of the vote than of the population. Hoppen puts this down to their numbers in the towns, their wealth and the freemen’s votes.",
     "words": "I approve."
    }
-  },
-  {
-   "id": "w64-voters-religion-note-people",
-   "status": "draft",
-   "at": [
-    "i18n:elections.voters_religion.note_people"
-   ]
-  },
-  {
-   "id": "w64-voters-religion-note-register",
-   "status": "draft",
-   "at": [
-    "i18n:elections.voters_religion.note_register"
-   ]
   },
   {
    "id": "w64-electorates-1833-49",
@@ -2282,17 +2380,27 @@
   },
   {
    "id": "census-returns-from-returns",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:map.census_returns.from_returns"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Census returns",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "census-returns-from-printed",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:map.census_returns.from_printed"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "1901 returns, 1911 printed census",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "census-returns-no-figure",
@@ -2584,150 +2692,663 @@
   },
   {
    "id": "official-check-differs",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.differs"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Differs",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-not-compared",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.not_compared"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Not compared",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-electorate",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.electorate"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Electorate",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-electorate-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.electorate_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Electorate:",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-seats",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.seats"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Seats",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-seats-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.seats_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Seats:",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-members-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.members_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Members elected:",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-quota",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.quota"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Quota",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-spoiled",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.spoiled"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Spoiled ballots",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-total-poll",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.total_poll"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Total poll",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-name",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.name"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Name",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-names-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.names_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Names:",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-votes-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.votes_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "First preferences:",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-candidate-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.candidate_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "{name}:",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-says",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.says"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "{source} ({value})",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "official-check-read-partly",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.read_partly"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "{source} ({read} of the {count}, without {names})",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w65-ward-lines-reference-wards-1993",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:wards-1972:OSNI Open Data — Largescale Boundaries — Wards (1993)"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for: lines at 8 places",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w65-ward-lines-reference-roads",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:wards-1972:OSNI Open Data — 1:50,000 Transport"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for: the line between Coalisland North and South",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w65-ward-lines-reference-rivers",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "map-reference:wards-1972:NIEA: Northern Ireland River Segments"
-   ]
-  },
-  {
-   "id": "w65-townlands-books-differ",
-   "status": "draft",
-   "at": [
-    "i18n:pages.townlands.books_differ"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for: the line between Trooperslane and Lower Greenisland",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w65-townlands-other-county",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.townlands.other_county"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "{book} (County {county})",
+    "words": "I approve item 5 (wordings)"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-number",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.number"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-includes",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.includes"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-based-on",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.based_on"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Based on",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-position",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.position"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Position",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-classes",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.classes"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Classes",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-years",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.years"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Years",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-roads",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.roads"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Roads",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-made-by",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.made_by"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Made by",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-used-for",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.used_for"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-law",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.law"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Law",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-run-by",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.run_by"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Run by",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-consent-from",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.consent_from"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Consent from",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-flying-height",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.flying_height"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Flying height",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-fact-label-line-spacing",
+   "status": "approved",
+   "at": [
+    "i18n:catalogue.row_fact.line_spacing"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Line spacing",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-settlements-settlements--ni",
+   "status": "approved",
+   "at": [
+    "row-facts:settlements-settlements--ni"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“Settlement Development Limits (SDLs) are a statistical classification and delineation of settlements in Northern Ireland defined by the DOE Planning Service in November 2014.” (NISRA, https://www.nisra.gov.uk/support/geography/urban-rural-classification) · Number: 527 in 2014; 118 in 2005 · Used for: NISRA’s urban-rural classification",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-housing-and-regeneration-neighbourhood-renewal-areas",
+   "status": "approved",
+   "at": [
+    "row-facts:housing-and-regeneration-neighbourhood-renewal-areas"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“‘People and Place - a strategy for Neighbourhood Renewal’ 2003 led to 36 deprived areas across Northern Ireland being chosen to receive support.” (Department for Communities, https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal) · Includes: Neighbourhoods in the most deprived 10% of wards · Run by: Department for Communities",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-archaeology-and-monuments-scheduled-historic-monument-areas",
+   "status": "approved",
+   "at": [
+    "row-facts:archaeology-and-monuments-scheduled-historic-monument-areas"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“Monuments may be scheduled for protection under Article 3 of The Historic Monuments and Archaeological Objects (Northern Ireland) Order 1995. It is an offence to carry out changes to such structures without consent from the Department.” (Department for Communities, https://www.communities-ni.gov.uk/articles/scheduled-historic-monuments) · Number: 2,099 areas · Consent from: The Department’s Historic Environment Division",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-water-quality-water-bodies",
+   "status": "approved",
+   "at": [
+    "row-facts:water-quality-water-bodies"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“Water bodies are the basic management units for monitoring, reporting and assessing compliance with the Water Environment Regulations' environmental objectives.” (DAERA, https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle) · Number: 450 river, 21 lake, 7 transitional (estuaries) and 75 groundwater, drawn as 89 shapes · Law: Water Framework Directive, in six-year cycles",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-water-quality-drinking-water-protected-areas",
+   "status": "approved",
+   "at": [
+    "row-facts:water-quality-drinking-water-protected-areas"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 66 groundwater, 26 surface · Includes: Sources that give more than 10 cubic metres of water a day, or serve more than 50 people · Law: Water Framework Directive, Article 7",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-water-quality-wfd-status--boundaries",
+   "status": "approved",
+   "at": [
+    "row-facts:water-quality-wfd-status--boundaries"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“For surface waters (rivers, lakes and marine waters), status is assessed against five classes: ‘bad’, ‘poor’, ‘moderate’, ‘good’ and ‘high’.” (DAERA, https://www.daera-ni.gov.uk/news/northern-ireland-water-framework-directive-statistics-2018-released) · Number: 496: 450 river, 21 lake, 19 coastal and 6 transitional (estuaries) · Classes: Artificial and heavily modified waters are graded on ecological potential · Law: Water Framework Directive, which set a target of good status by 2015",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-water-quality-pollution-risk--boundaries",
+   "status": "approved",
+   "at": [
+    "row-facts:water-quality-pollution-risk--boundaries"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 172,265 land parcels · Includes: Arable land, horticulture and improved grassland · Based on: Rainfall, slope, soil, land cover, distance from rivers and river quality · Classes: Low, medium and high risk",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-rivers-lakes-and-catchments-river-basins-group",
+   "status": "approved",
+   "at": [
+    "row-facts:rivers-lakes-and-catchments-river-basins-group"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "A river basin, or catchment, is the land drained by a river and its tributaries. (Description: Phelim Birch) · Includes: Three river basin districts: North Eastern, and Neagh Bann and North Western, which are shared with the Republic of Ireland",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-place-and-street-names-place-names-gazetteer",
+   "status": "approved",
+   "at": [
+    "row-facts:place-and-street-names-place-names-gazetteer"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 336 towns and villages · Based on: OSNI’s 1:250,000 map · Position: Where the name is printed on that map",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-place-and-street-names-street-names-gazetteer",
+   "status": "approved",
+   "at": [
+    "row-facts:place-and-street-names-street-names-gazetteer"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 25,643 streets · Includes: Each street’s Unique Street Reference Number (USRN)",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-cycling-and-walking-pedestrian-crossings",
+   "status": "approved",
+   "at": [
+    "row-facts:cycling-and-walking-pedestrian-crossings"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 1,570: 1,370 with signals, 196 without and 4 not stated · Roads: Adopted and maintained by DfI Roads",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-cycling-and-walking-border-crossings",
+   "status": "approved",
+   "at": [
+    "row-facts:cycling-and-walking-border-crossings"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 208 in 2018: 194 points and 14 lines · Roads: Public roads only · Made by: Department for Infrastructure with the Republic’s Department of Transport, Tourism and Sport",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-roads-and-traffic-pothole-enquiries",
+   "status": "approved",
+   "at": [
+    "row-facts:roads-and-traffic-pothole-enquiries"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes: Enquiries and complaints from the public · Roads: Public roads maintained by DfI Roads · Years: 2014/15 to 2021/22, each from April to March",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-roads-and-traffic-ni-road-surface-defects",
+   "status": "approved",
+   "at": [
+    "row-facts:roads-and-traffic-ni-road-surface-defects"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes: Potholes, ruts, cracks and other carriageway defects · Roads: Public roads maintained by DfI Roads · Years: 2008/09 and 2010/11 to 2021/22, each from April to March",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-land-cover-and-land-use-land-use",
+   "status": "approved",
+   "at": [
+    "row-facts:land-cover-and-land-use-land-use"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“a database of sites where, based on their historic land-use, there is potential for contamination to be present” (DAERA, https://www.daera-ni.gov.uk/articles/planning-and-land-contamination) · Includes: Former petrol stations, chemical manufacturing and gas works sites",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-agriculture-and-land-management-livestock-holdings",
+   "status": "approved",
+   "at": [
+    "row-facts:agriculture-and-land-management-livestock-holdings"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes: Herds and flocks of cattle, sheep, pigs, goats and poultry · Number: In 2019: 24,221 cattle, 16,676 sheep, 996 pig and 763 goat · Position: The map reference recorded for each herd or flock",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines",
+   "status": "approved",
+   "at": [
+    "row-facts:geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Years: Flown in 2005 and 2006 · Line spacing: 200 m · Flying height: 56 m, or 240 m over built-up areas",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-lidar-point-clouds",
+   "status": "approved",
+   "at": [
+    "row-facts:lidar-point-clouds"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: Five scans of four places · Based on: Laser scanning (LiDAR); a drone survey for Newry · Used for: Road schemes (A26, York Street), storm damage (North Coast) and city centre plans (Newry)",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-geophysics-and-geochemical-survey-tellus-radiometric",
+   "status": "approved",
+   "at": [
+    "row-facts:geophysics-and-geochemical-survey-tellus-radiometric"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“The project, managed by the Geological Survey of Northern Ireland, comprised detailed geochemical surveys of soils and streams and a low-level airborne geophysical survey.” (Department for the Economy, https://www.economy-ni.gov.uk/articles/tellus-project-findings-and-legacy) · Includes: Natural radioactivity (potassium, uranium and thorium), magnetism and electrical conductivity · Years: Flown in 2005 and 2006 · Line spacing: 200 m · Flying height: 56 m, or 240 m over built-up areas",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-water-quality-pollution-risk",
+   "status": "approved",
+   "at": [
+    "row-facts:water-quality-pollution-risk"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 26 river catchments · Based on: Land cover, rainfall and terrain, using the SciMAP model",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "w68-row-facts-aerial-imagery-and-elevation-osni-orthophoto-coverage",
+   "status": "approved",
+   "at": [
+    "row-facts:aerial-imagery-and-elevation-osni-orthophoto-coverage"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Years: 2003 to 2009, 2012, 2014, 2016, 2017, 2019 and 2020 · Made by: Ulster University · Used for: A study of how the coastline has changed since the early 1800s",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "catholic-parishes-approximate",
@@ -3039,13 +3660,6 @@
    ]
   },
   {
-   "id": "w67-ni-1961-parliamentary-electors-stormont",
-   "status": "draft",
-   "at": [
-    "data-entry:ni-1961-parliamentary-electors-stormont:legendNote"
-   ]
-  },
-  {
    "id": "note-ni-1961-people-per-seat-westminster",
    "status": "generated",
    "at": [
@@ -3091,13 +3705,6 @@
    ]
   },
   {
-   "id": "w67-ni-1966-parliamentary-electors-stormont",
-   "status": "draft",
-   "at": [
-    "data-entry:ni-1966-parliamentary-electors-stormont:legendNote"
-   ]
-  },
-  {
    "id": "note-ni-1926-population-county-ed",
    "status": "generated",
    "at": [
@@ -3110,13 +3717,6 @@
       "year": 1924
      }
     }
-   ]
-  },
-  {
-   "id": "w67-ni-1937-population-county-ed",
-   "status": "draft",
-   "at": [
-    "data-entry:ni-1937-population-county-ed:legendNote"
    ]
   },
   {
@@ -3163,59 +3763,94 @@
   },
   {
    "id": "w68-quotation-column",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:browse.quotation.column"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "column",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-quotation-columns",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:browse.quotation.columns"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "columns",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-quotation-page",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:browse.quotation.page"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "page",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-quotation-pages",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:browse.quotation.pages"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "pages",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-quotation-revision",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:browse.quotation.revision"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "revision",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-quotation-crown-expired",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:browse.quotation.crown_expired"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Crown copyright expired",
+    "words": "I approve item 5 (wordings)"
+   }
+  },
+  {
+   "id": "w68-quotation-in-copyright",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.in_copyright"
    ]
   },
   {
    "id": "w68-census-answers-title",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.census_answers.title"
-   ]
-  },
-  {
-   "id": "w68-census-answers-lead",
-   "status": "draft",
-   "at": [
-    "i18n:pages.census_answers.lead"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "What people wrote in the 1901 and 1911 censuses",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-census-answers-as-copied",
@@ -3225,59 +3860,277 @@
    ]
   },
   {
-   "id": "w68-census-answers-count",
+   "id": "w68-census-answers-text",
    "status": "draft",
    "at": [
-    "i18n:pages.census_answers.count"
+    "i18n:pages.census_answers.text"
    ]
   },
   {
-   "id": "w68-census-answers-count-one",
+   "id": "w68-census-answers-different",
    "status": "draft",
    "at": [
-    "i18n:pages.census_answers.count_one"
-   ]
-  },
-  {
-   "id": "w68-census-answers-none",
-   "status": "draft",
-   "at": [
-    "i18n:pages.census_answers.none"
-   ]
-  },
-  {
-   "id": "w68-census-answers-failed",
-   "status": "draft",
-   "at": [
-    "i18n:pages.census_answers.failed"
+    "i18n:pages.census_answers.different"
    ]
   },
   {
    "id": "w68-census-answers-census-class",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.census_answers.census_class"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Class in the census",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-census-answers-group-today",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.census_answers.group_today"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Group today",
+    "words": "I approve item 5 (wordings)"
+   }
   },
   {
    "id": "w68-census-answers-county-link",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.census_answers.county_link"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "What people in this county wrote",
+    "words": "I approve item 5 (wordings)"
+   }
+  },
+  {
+   "id": "w68-statistic-note-calculated",
+   "status": "draft",
+   "at": [
+    "i18n:map.statistic_note.calculated"
    ]
   },
   {
-   "id": "w68-census-answers-source",
+   "id": "returns-1659-people-returned-barony-name",
    "status": "draft",
    "at": [
-    "i18n:pages.census_answers.source"
+    "data-entry:ireland-1659-people-returned-barony:name"
+   ]
+  },
+  {
+   "id": "returns-1659-people-returned-parish-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-parish:name"
+   ]
+  },
+  {
+   "id": "returns-1659-english-or-scots-barony-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-english-or-scots-barony:name"
+   ]
+  },
+  {
+   "id": "returns-1659-english-or-scots-parish-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-english-or-scots-parish:name"
+   ]
+  },
+  {
+   "id": "returns-1659-people-returned-topic-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-barony:topicLabel",
+    "data-entry:ireland-1659-people-returned-parish:topicLabel"
+   ]
+  },
+  {
+   "id": "returns-1659-english-or-scots-topic-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-english-or-scots-barony:topicLabel",
+    "data-entry:ireland-1659-english-or-scots-parish:topicLabel"
+   ]
+  },
+  {
+   "id": "returns-1659-people-returned-value-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-barony:valueLabel",
+    "data-entry:ireland-1659-people-returned-parish:valueLabel"
+   ]
+  },
+  {
+   "id": "returns-1659-english-or-scots-value-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-english-or-scots-barony:valueLabel",
+    "data-entry:ireland-1659-english-or-scots-parish:valueLabel"
+   ]
+  },
+  {
+   "id": "returns-1659-barony-nofigure-note",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-barony:noFigureNote",
+    "data-entry:ireland-1659-english-or-scots-barony:noFigureNote"
+   ]
+  },
+  {
+   "id": "returns-1659-parish-nofigure-note",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-parish:noFigureNote",
+    "data-entry:ireland-1659-english-or-scots-parish:noFigureNote"
+   ]
+  },
+  {
+   "id": "returns-1659-as-returned-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-barony:columnLabels.Barony_1659",
+    "data-entry:ireland-1659-english-or-scots-barony:columnLabels.Barony_1659",
+    "data-entry:ireland-1659-people-returned-parish:columnLabels.Parish_1659",
+    "data-entry:ireland-1659-english-or-scots-parish:columnLabels.Parish_1659"
+   ]
+  },
+  {
+   "id": "returns-1659-headed-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-barony:columnLabels.Settlers_headed",
+    "data-entry:ireland-1659-english-or-scots-barony:columnLabels.Settlers_headed"
+   ]
+  },
+  {
+   "id": "returns-1659-combined-column-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-parish:columnLabels.Counted_with",
+    "data-entry:ireland-1659-english-or-scots-parish:columnLabels.Counted_with"
+   ]
+  },
+  {
+   "id": "returns-1659-english-or-scots-column-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1659-people-returned-barony:columnLabels.English_or_Scots",
+    "data-entry:ireland-1659-people-returned-parish:columnLabels.English_or_Scots",
+    "data-entry:ireland-1659-english-or-scots-barony:columnLabels.English_or_Scots",
+    "data-entry:ireland-1659-english-or-scots-parish:columnLabels.English_or_Scots"
+   ]
+  },
+  {
+   "id": "returns-1659-combined-label",
+   "status": "draft",
+   "at": [
+    "i18n:map.statistic_note.combined"
+   ]
+  },
+  {
+   "id": "returns-1659-box-title",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.title"
+   ]
+  },
+  {
+   "id": "returns-1659-box-people",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.people"
+   ]
+  },
+  {
+   "id": "returns-1659-box-settlers",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.settlers"
+   ]
+  },
+  {
+   "id": "returns-1659-box-either",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.either"
+   ]
+  },
+  {
+   "id": "returns-1659-box-irish",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.irish"
+   ]
+  },
+  {
+   "id": "returns-1659-box-none",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.none"
+   ]
+  },
+  {
+   "id": "returns-1659-box-none-for",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.none_for"
+   ]
+  },
+  {
+   "id": "returns-1659-box-part",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.part"
+   ]
+  },
+  {
+   "id": "returns-1659-box-one-figure",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.one_figure"
+   ]
+  },
+  {
+   "id": "returns-1659-box-principal",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.principal"
+   ]
+  },
+  {
+   "id": "returns-1659-box-surnames",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.surnames"
+   ]
+  },
+  {
+   "id": "returns-1659-box-returns",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.returns"
+   ]
+  },
+  {
+   "id": "returns-1659-box-commissioners",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.commissioners"
+   ]
+  },
+  {
+   "id": "returns-1659-box-all-places",
+   "status": "draft",
+   "at": [
+    "i18n:map.returns_1659.all_places"
    ]
   }
  ]

@@ -3,8 +3,8 @@
  * A map reference's facts as fields beside it, in place of a note (owner, 24 Dec 2026, the structured-labels
  * table, 45-49: "submitted, pages, scale, law that brought it into force, and what we used it for"). The
  * reference (data/database/maps.json) holds `fields`, each [field, value]; the labels are keyed in
- * data/i18n/strings/app.txt (R10). Labels the table names are approved; the others are drafts, as is every
- * value (data/owner-wording.json, place map-reference:<map>:<label>). Pure.
+ * data/i18n/strings/app.txt (R10). Its labels and values are approved (24 and 26 Dec 2026;
+ * data/owner-wording.json, place map-reference:<map>:<label>). Pure.
  */
 
 /** The fields' labels (keys catalogue.reference_field.* of data/i18n/strings/app.txt). */
@@ -12,7 +12,6 @@ export const REFERENCE_FIELD_TEXT = Object.freeze({
   submitted: 'Submitted',
   pages: 'Pages',
   scale: 'Scale',
-  // Drafts: the table names these fields but not their words.
   sheets: 'Sheets',
   inForce: 'Brought into force by',
   usedFor: 'Used for',

@@ -304,7 +304,7 @@ const LIB_LIBRARY = { id: str, name: str, short: str, library: str, catalogueUrl
 /** @param {string} name @param {Record<string, string>} when @param {string} summary @param {JsonSchemaObject | undefined} schema @returns {Variant} */
 const v = (name, when, summary, schema) => ({ name, when, summary, schema });
 
-const OUTGOING_FIELDS = { name: str, personId: strOrNull, personSlug: strOrNull, party: strOrNull, colour: strOrNull, contest: str, contestSlug: str, byElection: strOrNull, replacement: bool };
+const OUTGOING_FIELDS = { name: str, personId: strOrNull, personSlug: strOrNull, party: strOrNull, partyId: strOrNull, colour: strOrNull, contest: str, contestSlug: str, byElection: strOrNull, replacement: bool };
 /** A sitting member of view=outgoing: contest is the seat held, byElection the date of the by-election they came in at, replacement whether they came in between elections without one. */
 const OUTGOING_MEMBER = obj(OUTGOING_FIELDS);
 /** One who stood and lost: stoodIn is where. */

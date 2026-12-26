@@ -46,6 +46,7 @@ import { withStatistics } from './statistics.mjs';
 import { settleCategory, settleDetails } from './map-details.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
 import { MONTH_NAMES } from '@civgraph/core/format.js';
+import { approvedRowFacts } from '@civgraph/core/row-facts.mjs';
 import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
@@ -185,6 +186,9 @@ const describedBy = (about) => {
   const by = (typeof own === 'string' && own.trim()) || descriptionAuthor;
   return by ? { ...about, by } : about;
 };
+// What a row is as a short table, with a sentence or a quotation where it needs one (row-facts.json):
+// only the rows the owner has approved as they stand (data/owner-wording.json; owner, 26 Dec 2026).
+const rowFacts = approvedRowFacts(read('data/catalogue/row-facts.json'), read('data/owner-wording.json'));
 // An election's description, or the results text written from the records where it has none, and its
 // Context section (scripts/lib/election-about.mjs, as Browse).
 const electionAbout = readElectionAbouts(ROOT);
@@ -681,6 +685,8 @@ for (const s of source.series) {
     const { sources: _sources, details: _lists, ...shown } = /** @type {{ sources?: unknown, details?: unknown }} */ (rowAbout);
     if (Object.keys(shown).length) entry.about = describedBy(shown);
   }
+  // Its table; the credit is the row's own (`by`), never the descriptions' author by default.
+  if (rowFacts[s.id]) entry.about = rowFacts[s.id];
   seriesOut.push(entry);
 }
 /** The tab a kind's rows are under (data/registries/catalogue-kinds.json). @param {string} kind */
@@ -784,13 +790,25 @@ const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map(
 /** @type {Map<string, string>} */
 const groupOfElection = new Map();
 {
-  const rowsByKey = new Map(electionsOut.map((e) => [e.key, e]));
+  // A member's text may be in electionTexts (describeElection): the entry's is built from it all the same.
+  const rowsByKey = new Map(electionsOut.map((e) => [e.key, e.described ? { ...e, about: electionTexts[e.key] } : e]));
   for (const group of ELECTION_GROUPS) {
     const row = catalogueGroupRow(group, /** @type {Map<string, import('@civgraph/map/election-groups.mjs').GroupMemberRow>} */ (/** @type {unknown} */ (rowsByKey)));
     if (!row) continue;
     for (const member of row.members) groupOfElection.set(member.key, row.key);
     const seats = row.members.reduce((n, member) => n + (rowsByKey.get(member.key)?.seats || 0), 0);
-    electionsOut.push({ ...row, seats });
+    /** @type {ElectionOut} */
+    const rec = { ...row, seats };
+    // Where a member's text is read when it is opened, so is the entry's, under the entry's key: the
+    // members are not listed, so nothing would ask for theirs.
+    const later = row.members.filter((member) => rowsByKey.get(member.key)?.described);
+    if (later.length && row.about) {
+      delete rec.about;
+      rec.described = true;
+      electionTexts[row.key] = /** @type {import('../../lib/election-about.mjs').ElectionAbout} */ (row.about);
+      for (const member of later) delete electionTexts[member.key];
+    }
+    electionsOut.push(rec);
   }
   const kept = electionsOut.filter((e) => !groupOfElection.has(e.key)).sort(compareElectionsNewestFirst);
   electionsOut.splice(0, electionsOut.length, ...kept);

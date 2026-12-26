@@ -10,6 +10,7 @@
  */
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { partyRecordKey, personPartyPages } from '@civgraph/core/party-browse-slugs.mjs';
 import { registerEntryWithoutAddresses } from '@civgraph/core/register-addresses.mjs';
 import { ENTITIES, searchText } from './browse-columns.mjs';
 import { TableWriter, int, readJson, transaction, txt } from './db.mjs';
@@ -146,15 +147,17 @@ export function ingestBrowse(db, { browseDir, paths = recordPaths() }) {
         });
       });
       out['person_cards'] = cards.finish();
-      // Each party name a card lists, once per card: the party page's members (person_card_parties).
+      // Each party name a card lists, once per card, and the record of each party its contests are
+      // counted under (`id:<slug>`): the party page's members (person_card_parties). One wording can be
+      // two parties', so members are found by the record (packages/api/src/handlers/parties/members.js);
+      // the names stay for /_api/persons?party=<name>.
+      const partyPages = /** @type {{ items?: Record<string, string> }} */ (readJson(at('party-names.json'), { items: {} })).items || {};
       const cardParties = new TableWriter(db, 'person_card_parties');
       for (const item of items) {
         const names = new Set((Array.isArray(item['parties']) ? item['parties'] : [])
           .map((party) => (party && typeof party === 'object' ? /** @type {{ name?: unknown }} */ (party).name : null))
           .filter((name) => typeof name === 'string' && name !== ''));
-        // A contest counted under another party than its wording names also lists that party's slug,
-        // so the person is found from its page (packages/api/src/handlers/parties/members.js).
-        for (const row of Array.isArray(item['elections']) ? item['elections'] : []) if (row?.partySlug) names.add(row.partySlug);
+        for (const slug of personPartyPages(item, partyPages)) names.add(partyRecordKey(slug));
         for (const party of names) cardParties.add({ party, slug: item.slug });
       }
       out['person_card_parties'] = cardParties.finish();

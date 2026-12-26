@@ -218,7 +218,7 @@ def main():
     # ---- dates of held persons, where the page shows none (one work per person)
     ref, wikidata = load(DATES_FILE), shown_dates()
     ref['people'] = {k: e for k, e in ref['people'].items() if e['source'] != SOURCE}
-    dated, checks = 0, []
+    dated, checks, fuller = 0, [], []
     for p in people:
         pid = p['person_id']
         if not pid or not (p['born'] or p['died']):
@@ -230,11 +230,16 @@ def main():
             if had and p[f]:
                 n = min(len(had), len(p[f]))
                 checks.append((had[:n] == p[f][:n], pid, p['name'], f, p[f], had))
-        new = {f: p[f] for f in ('born', 'died') if p[f] and not shown.get(f)}
+        # The book's day extends a year Wikidata gives (Tony Bromell; owner, 23 and 26 Dec 2026: full dates of birth of members and
+        # councillors, and the facts of this book).
+        longer = {f: shown[f] for f in ('born', 'died') if shown.get(f) and len(p[f]) > len(shown[f]) and p[f].startswith(shown[f] + '-')}
+        new = {f: p[f] for f in ('born', 'died') if p[f] and (f in longer or not shown.get(f))}
         if not new or other:
             continue
+        fuller += [f'{pid} {f}: {had} -> {p[f]}' for f, had in longer.items()]
         ref['people'][pid] = {'source': SOURCE, 'entry': display(p['name']), **new, 'page': p['page'],
-                              'matchedBy': HELD[pid], 'facts': ['limerick-mayors' + TAG]}
+                              'matchedBy': HELD[pid], 'facts': ['limerick-mayors' + TAG],
+                              **({'preferOver': {f: f'Wikidata gives {had}' for f, had in longer.items()}} if longer else {})}
         dated += 1
     ref['sources'][SOURCE] = {'title': f'{AUTHOR}, {WORK}', 'publisher': PUBLISHER, 'year': YEAR}
     ref['people'] = dict(sorted(ref['people'].items(), key=lambda kv: int(kv[0])))
@@ -252,6 +257,7 @@ def main():
     occ['people'] = dict(sorted(occ['people'].items(), key=lambda kv: int(kv[0])))
 
     print(f'{len(tenures)} tenures, {len(HELD)} held persons, {len(persons)} registered, {dated} date entries, {worked} occupations')
+    print('  extended:', '; '.join(fuller) or 'none')
     for ok, pid, name, f, book, had in checks:
         print(f"  {'agrees' if ok else 'DIFFERS'}: {pid} {name}, {f}: the book {book}, held {had}")
     if not a.write:

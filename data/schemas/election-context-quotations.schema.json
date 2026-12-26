@@ -1,6 +1,6 @@
 {
  "title": "Quotations of the Context sections (data/catalogue/election-context-quotations.json)",
- "description": "What other people have written or said of an election, copied exactly, each with its source and licence. Checked by npm run check:election-texts (scripts/build/build-election-texts.mjs), which also holds the rules a schema cannot: the pages exist, the licences are listed, a Wikipedia passage names its revision, a speech its day and a book its page.",
+ "description": "What other people have written or said of an election, copied exactly, each with its source and licence. Checked by npm run check:election-texts (scripts/build/build-election-texts.mjs), which also holds the rules a schema cannot: the pages exist, the licences are listed, a Wikipedia passage names its revision, a speech its day and a book its page, and no section is one-sided.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -48,20 +48,40 @@
      "type": "object",
      "additionalProperties": false,
      "required": [
+      "side",
       "source",
       "text",
       "by",
       "work",
-      "url",
       "licence"
      ],
      "properties": {
+      "side": {
+       "enum": [
+        "neutral",
+        "unionist",
+        "nationalist",
+        "labour",
+        "liberal",
+        "centre",
+        "independent",
+        "government",
+        "opposition",
+        "treaty",
+        "anti-treaty",
+        "yes",
+        "no"
+       ],
+       "description": "The side of the question of that election that the quoted words take; neutral for an encyclopedia, a historian or an official report. For the check only: pages do not show it."
+      },
       "source": {
        "enum": [
         "wikipedia",
         "uk-commons",
         "ni-commons",
-        "official-report"
+        "dail",
+        "official-report",
+        "book"
        ]
       },
       "text": {
@@ -84,6 +104,15 @@
        "pattern": "\\S",
        "description": "The article, debates or book."
       },
+      "editor": {
+       "type": "string",
+       "pattern": "\\S",
+       "description": "The editor of a book whose chapters have authors of their own, as printed on its title page."
+      },
+      "publisher": {
+       "type": "string",
+       "pattern": "\\S"
+      },
       "date": {
        "type": "string",
        "pattern": "^\\d{4}(-\\d{2}-\\d{2})?$"
@@ -94,7 +123,7 @@
       },
       "page": {
        "type": "string",
-       "pattern": "^\\d+(–\\d+)?$"
+       "pattern": "^(\\d+(–\\d+)?|[ivxlc]+)$"
       },
       "revision": {
        "type": "integer",
@@ -107,7 +136,8 @@
       },
       "url": {
        "type": "string",
-       "pattern": "^https://"
+       "pattern": "^https://",
+       "description": "Where the source can be read; a book may have none."
       },
       "speechId": {
        "type": "string",

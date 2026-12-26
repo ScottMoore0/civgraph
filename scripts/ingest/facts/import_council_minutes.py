@@ -33,7 +33,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_journal_offices import tenure_id   # noqa: E402
-from import_ulster_directories import NONCAND_FILE, OFFICES_FILE, TENURES_DIR, dump, in_place   # noqa: E402
+from import_ulster_directories import OFFICES_FILE, TENURES_DIR, in_place   # noqa: E402
+from council_facts import held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
 from import_irish_parliament import precision   # noqa: E402
 
 OUT_FILE = os.path.join(TENURES_DIR, 'council-minute-books.json')
@@ -86,6 +87,7 @@ def numbers(people):
     for p in people:
         if p['id']:
             ids[p['key']] = p['id']
+            following[p['key'].split(':')[0]] += bool(p.get('reserved'))   # registered once, since joined to a person held: the number stays his, unused
             continue
         council = p['key'].split(':')[0]
         ids[p['key']] = str(following[council])
@@ -105,12 +107,7 @@ def main():
     ids = numbers(rows['people'])
     people = {p['key']: p for p in rows['people']}
 
-    taken, others = set(), set()
-    for f in sorted(os.listdir(TENURES_DIR)):
-        if f.endswith('.json') and f != os.path.basename(OUT_FILE):
-            held = json.load(open(os.path.join(TENURES_DIR, f), encoding='utf-8'))['tenures']
-            taken |= {t['id'] for t in held}
-            others |= {t['officeId'] for t in held}
+    taken, others = held_elsewhere(OUT_FILE)
     tenures = []
     for r in rows['tenures']:
         p = people[r['person']]
@@ -119,7 +116,7 @@ def main():
         for field, value in (('startBy', r['startBy']), ('stillInPostOn', r['still']), ('note', r['note'])):
             if value:
                 t[field] = value
-        t['matchedBy'] = f'the person Civgraph holds: {p["how"]}' if p['id'] else 'registered by this step: no person Civgraph holds agrees by name and two further facts'
+        t['matchedBy'] = matched_by(p)
         t['citations'] = [citation(r['person'].split(':')[0], c) for c in r['cites']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
@@ -128,7 +125,7 @@ def main():
 
     districts = rows['councils']
     off = json.load(open(OFFICES_FILE, encoding='utf-8'))
-    before = {t['officeId'] for t in json.load(open(OUT_FILE, encoding='utf-8'))['tenures']} if os.path.exists(OUT_FILE) else set()
+    before = offices_before(OUT_FILE)
     have = {o['id']: o for o in off['offices']}
     offices, keep = {}, {t['officeId'] for t in tenures}
     for oid in sorted(keep):
@@ -137,8 +134,7 @@ def main():
             if (have[oid]['institution'], have[oid]['kind']) != (inst, kind):
                 sys.exit(f'FAIL: {oid} is another office on the site')
             continue
-        offices[oid] = {'id': oid, 'name': name, 'institution': inst, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
-                        'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []}
+        offices[oid] = undated_office(oid, name, inst, kind)
     # an office of this step that no tenure uses any more goes; a chairman's office that the site has without a holder stays
     gone = {i for i in before - others - keep if not i.startswith('chair-') or i.endswith('-rural-district-council')}
     off['offices'] = in_place([o for o in off['offices'] if o['id'] not in gone], offices)
@@ -150,18 +146,12 @@ def main():
         if p['id']:
             continue
         own = [t for t in tenures if t['personId'] == ids[p['key']]]
-        plain = p['name'][4:] if p['name'].startswith('Sir ') else p['name']
-        persons[ids[p['key']]] = {'personId': ids[p['key']], 'key': plain.lower(), 'displayName': plain, 'aliases': list(dict.fromkeys([plain, *p['aliases']])),
-                                  'officialPersonIds': [], 'basis': sorted({t['officeId'] for t in own}), 'citations': [min(own, key=since)['citations'][0]]}
+        persons[ids[p['key']]] = registered(p, ids[p['key']], own)
     print(f'{len(tenures)} tenures in {len(keep)} offices, {len(districts)} district councils, {len(persons)} persons registered, '
           f'{sum(1 for p in rows["people"] if p["id"])} joined to persons held')
     if not a.write:
         return
-    dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
-    dump(OFFICES_FILE, off)
-    nc = json.load(open(NONCAND_FILE, encoding='utf-8'))
-    nc['persons'] = in_place([p for p in nc['persons'] if p['personId'] in persons or not REGISTER_FROM <= int(p['personId']) <= REGISTER_TO], persons, 'personId')
-    dump(NONCAND_FILE, nc)
+    write_step(OUT_FILE, DESCRIPTION, tenures, off, persons, lambda i: REGISTER_FROM <= int(i) <= REGISTER_TO)
 
 
 if __name__ == '__main__':
