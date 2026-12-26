@@ -21,6 +21,7 @@
  */
 import { contestPollStatus, isUnionRollRecord } from '../../../pkg/core/src/unopposed.mjs';
 import { rampColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
+import { contestAreaKeys } from './area-key.js';
 import { fmtDelta, fmtInt, fmtPct, isStv } from './format.js';
 import { mostSeats, seatParty, tookSeat } from './most-seats.js';
 import { TIES_LISTED, TIE_PATTERNS, TIE_WORDS, rgbaOf, stripeImage } from '../../../pkg/core/src/seat-ties.mjs';
@@ -104,7 +105,7 @@ export { fill };
  */
 
 /**
- * One contest as the map reads it. feature: its boundary area (null: none, as for a university seat);
+ * One contest as the map reads it. feature: its boundary area's key (area-key.js; null: none, as for a university seat);
  * parts: the other areas of a seat the boundary map draws in pieces (seven counties in 1918).
  * @typedef {{ name: string, feature: string | null, parts?: string[], seats: number, system: string, poll: import('../../../pkg/core/src/unopposed.mjs').PollStatus, union: boolean,
  *   valid: number | null, cast: number | null, spoilt: number | null, turnout: number | null, quota: number | null,
@@ -156,11 +157,11 @@ export function bundleAreas(bundle) {
     const spoilt = spoiltGiven ?? (cast !== null && valid !== null && cast > valid ? cast - valid : null);
     // A university seat has a place on the main map (a circle), but no boundary.
     const matched = r.matched !== false && !r['syntheticNonGeographic'];
-    const feature = matched && r.featureName ? String(r.featureName).toUpperCase() : null;
+    const [feature = null, ...parts] = matched ? contestAreaKeys(r) : [];
     return {
       name: String(r.constituency || r.matchName || r.featureName || ''),
       feature,
-      parts: feature ? (/** @type {unknown[] | undefined} */ (r['featureNames']) || []).map((n) => String(n).toUpperCase()).filter((n) => n !== feature) : [],
+      parts,
       seats: pos(r.seatsTotal) || 1,
       system: String(r['votingSystem'] || bundle?.votingSystem || ''),
       poll: contestPollStatus(/** @type {Parameters<typeof contestPollStatus>[0]} */ (r)),
