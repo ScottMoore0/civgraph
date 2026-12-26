@@ -1,4 +1,4 @@
-"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables/<county>-<table>.csv,
+"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-2/<county>-<table>.csv,
 table = people, houses, land or about (males and females, barony, and the
 printed pages), one row a townland of the site's townland maps.
 
@@ -9,7 +9,7 @@ Read from the county books of 1851, 1891, 1901 and 1911 (CSO historical reports)
 
   TOWNLAND_READINGS second and third readings by eye (history_townland_readings.py); may be left out
   TOWNLAND_1881     figures of the 1881 book by townland id, read by eye (<county>.csv); may be left out
-  TOWNLAND_VOLUMES  the 1861 and 1871 volumes' lines by townland id, read by a machine reader (<county>.json:
+  TOWNLAND_VOLUMES  the lines of the 1861, 1871 and 1881 volumes by townland id, read by a machine reader (<county>.json:
                     history_townland_volumes.py); may be left out. They bear a figure out (borne_out()), and show where
                     a line is another townland's or its houses were cut a line out (put_right_by_volumes(), houses_a_line_out())
   TOWNLAND_STRICT   1: a printed total confirms nothing (to count what rests on totals alone)
@@ -22,9 +22,11 @@ What a figure must pass to be given as it stands:
 and the book's lines must cover the townland's ground (its printed acres near the map's, or near the other books'). Where two
 books print the same acres for the one line under its very name and parish, the bounds or the map are what differ, and the
 line is the townland's (same_ground_twice). The second machine reader never learned from the county it reads: of 369,658
-figures already confirmed by eye on which it agreed with the first, 115 were wrong, 1 in 3,200 (25 December 2026). The 1861
-and 1871 volumes by themselves settle 149,233 populations the county books had already confirmed, and differ in 150, 1 in
-1,000, some of them counts the census itself put right later (26 December 2026).
+figures already confirmed by eye on which it agreed with the first, 115 were wrong, 1 in 3,200 (25 December 2026). The PDFs
+held of the 1861 and 1871 volumes store one digit's shape for another's in places, so those two books settle nothing by
+themselves, nor both together: a figure of theirs stands only with a county book or the page images of the 1881 book beside
+it. The 1881 book is read from page images, twice; its figure stands unless two other books agree on another (26 December
+2026; borne_out).
 Otherwise it is given and named in the row's Unclear column, and no map or change uses it. Where two books print different
 figures, the earlier book's is given and both are named in the about table's Books_differ.
 
@@ -51,7 +53,9 @@ import history_townland_readings as readings
 HERE = Path(__file__).resolve().parent
 YEARS = (1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911)
 BOOKS = ('1851', '1891', '1901', '1911')
+IMAGES = '1881 images'       # the 1881 book as read by machine from its page images; '1881' is the same book read by eye (Donegal)
 VOLUMES = {'1861': (1841, 1851, 1861), '1871': (1841, 1851, 1861, 1871)}      # the townland volumes of these censuses, and the years whose people each prints
+TOWNLAND_VOLUMES = {**VOLUMES, IMAGES: (1841, 1851, 1861, 1871, 1881)}
 # The book each year is taken from, then the later books that print it again.
 BOOKS_OF = {1841: ('1851', '1881'), 1851: ('1851', '1891', '1881'), 1861: ('1891', '1881'), 1871: ('1891', '1881'), 1881: ('1881', '1891', '1901'),
             1891: ('1891', '1901', '1911'), 1901: ('1901', '1911'), 1911: ('1911',)}
@@ -840,7 +844,7 @@ def is_part(r):
 def shared_people(lines):
     """{column: people} of lines taken together, for the columns every one of them has."""
     out = {}
-    for y in readings.PEOPLE.get(lines[0].book) or VOLUMES.get(lines[0].book, ()):
+    for y in readings.PEOPLE.get(lines[0].book) or TOWNLAND_VOLUMES.get(lines[0].book, ()):
         got = [r.settle(f'p{y}')[0] for r in lines]
         if None not in got:
             out[f'p{y}'] = sum(got)
@@ -1052,28 +1056,48 @@ def total(rows, column):
 
 
 def figure(own, year, kind, ground, differ=None):
-    """The figure of a year and whether it stands: as the county books have it or, where they do not settle it, as the 1861
-    and 1871 volumes bear it out."""
+    """The figure of a year and whether it stands: as the county books have it or, where they do not settle it, as the
+    townland volumes of 1861, 1871 and 1881 bear it out."""
     v, ok = figure_in_books(own, year, kind, ground, differ)
     again = None if ok else borne_out(own, year, kind)
     return (again, True) if again else (v, ok)
 
 
-def borne_out(own, year, kind):
-    """The figure the 1861 and 1871 volumes settle, or None. Their copies are blurred, so none of their figures counts alone:
-    it stands where the two volumes, or one of them and a county book, or two readings of one of them, have the same, and no
-    reading of any book has another. A nought settles nothing: a dot and a blot look alike."""
+def votes(own, year, kind):
+    """{book: (figure, whether two readings of it agree)} for the county books, the 1861 and 1871 volumes and the 1881 book;
+    None where a book prints the figure once for several lines: the others may do the same."""
     column = f'{kind}{year}'
     if any(joint for rows in own.values() for r in rows for c in r.reads.values() for m, (_, joint) in c.items() if m == column):
-        return None         # printed once for several lines in one book: the volumes may do the same
-    seen = [(b, total(own.get(b), column)) for b in (*BOOKS_OF[year], *VOLUMES)]
-    seen = [(b, t[0], t[1]) for b, t in seen if t is not None]
-    volumes = [s for s in seen if s[0] in VOLUMES]
-    if not volumes or len({v for _, v, _ in seen}) > 1 or not volumes[0][1]:
         return None
-    if any(r.second.get(column, r.values[column]) != r.values[column] for b, _, _ in volumes for r in own[b]):
+    out = {b: t[:2] for b in (*BOOKS_OF[year], *TOWNLAND_VOLUMES) if (t := total(own.get(b), column))}
+    for b in {*TOWNLAND_VOLUMES} & {*out}:
+        again = {r.second.get(column) for r in own[b]}
+        out[b] = (out[b][0], None if any(r.second.get(column, r.values[column]) != r.values[column] for r in own[b]) else None not in again)
+    if IMAGES in out and '1881' in out:         # one book: the line read by eye is a second reading of it
+        v, sure = out[IMAGES]
+        out[IMAGES] = (v, None if out['1881'][0] != v and not sure else sure or out['1881'][0] == v)
+        del out['1881']
+    return out
+
+
+def borne_out(own, year, kind):
+    """The figure the volumes settle, or None. The copies of the 1861 and 1871 volumes were stored by a method that can put one
+    digit's shape in place of another's, so no figure of theirs counts by itself, nor in both of them. The 1881 book, read
+    from images stored without it, prints the same years:
+      - where the 1881 book's two readings agree, its figure stands if no other book has another, or if a second book has it
+        and no two others agree against it; against it, the figure two other books agree on;
+      - without it, a volume and a county book must have the same, and no reading of any book another.
+    A nought settles nothing: a dot and a blot look alike."""
+    seen = votes(own, year, kind)
+    if not seen or not {*TOWNLAND_VOLUMES} & {*seen}:
         return None
-    return volumes[0][1] if len(seen) > 1 or volumes[0][2] else None
+    counts = collections.Counter(v for v, _ in seen.values())
+    if seen.get(IMAGES, (0, False))[1]:
+        best = [v for v, n in counts.items() if n == max(counts.values())]
+        return best[0] if len(best) == 1 and (counts[best[0]] > 1 or len(seen) == 1) else None
+    if len(counts) > 1 or any(sure is None for _, sure in seen.values()) or not {*seen} - {*TOWNLAND_VOLUMES}:
+        return None
+    return next(iter(counts))
 
 
 def figure_in_books(own, year, kind, ground, differ=None):
@@ -1115,7 +1139,7 @@ def covers(book, areas, size):
 
 
 def whole_people(mine):
-    return {b: shared_people(rows) for b, rows in mine.items() if rows and (b in readings.PEOPLE or b in VOLUMES)}
+    return {b: shared_people(rows) for b, rows in mine.items() if rows and (b in readings.PEOPLE or b in TOWNLAND_VOLUMES)}
 
 
 def books_disagree(mine, differ, areas):
@@ -1166,13 +1190,13 @@ def sudden(mine, p, un, one_place=lambda a, b: False, late=()):
     """The years beside a change of more than three times that no book shows on its own lines: two books' lines may not be
     one place's. A figure two books print alike stays, and so does one whose lines are plainly one place's, unless another
     book prints another figure for the year (Doon Lower and Doon Upper, 1851: 154 and 6 in one book, 6 and 154 in the next).
-    late: the years only the 1861 and 1871 volumes settle. Beside one of them the county books' own figure stays."""
+    late: the years only the townland volumes settle. Beside one of them the county books' own figure stays."""
     out, people = set(), whole_people(mine)
-    books = {b: q for b, q in people.items() if b not in VOLUMES}
+    books = {b: q for b, q in people.items() if b not in TOWNLAND_VOLUMES}
     for a, v, b, w in neighbours(p, un):
         if any(q.get(f'p{a}') == v and q.get(f'p{b}') == w for q in people.values()):
             continue
-        from_ = [[k for k in (*BOOKS_OF[y], *VOLUMES) if people.get(k, {}).get(f'p{y}') == x] for y, x in ((a, v), (b, w))]
+        from_ = [[k for k in (*BOOKS_OF[y], *TOWNLAND_VOLUMES) if people.get(k, {}).get(f'p{y}') == x] for y, x in ((a, v), (b, w))]
         if any(one_place(j, k) for j in from_[0] for k in from_[1]):
             out |= {y for y, x in ((a, v), (b, w)) if any(q.get(f'p{y}', x) != x for q in books.values())}
             continue
@@ -1305,10 +1329,11 @@ def lines_of_the_volumes(folder, slug, gaz, in_parts):
     """The lines of the 1861 and 1871 volumes the machine reader made out, by the townland each was found to be, but not
     those the county books print in parts: a line of theirs may be one part."""
     path = Path(folder) / f'{slug}.json'
-    out = {b: [] for b in VOLUMES}
+    out = {b: [] for b in TOWNLAND_VOLUMES}
     if not path.exists():
         return out
     for book, lines in json.loads(path.read_text(encoding='utf-8')).items():
+        book = IMAGES if book == '1881' else book
         for i, x in lines.items():
             if i in gaz and i not in in_parts:
                 r = Row.by_eye(book, 'volume', i, x['label'], gaz[i]['parish'], x['page'], {})
@@ -1465,12 +1490,14 @@ def county(slug, series, land_dir, sizes):
     in_parts = {i for (i, _), rows in lines.items() if len(rows) > 1}
     volumes = lines_of_the_volumes(os.environ['TOWNLAND_VOLUMES'], slug, gaz, in_parts) if os.environ.get('TOWNLAND_VOLUMES') else {}
     if volumes:
+        images = volumes.pop(IMAGES)        # it settles figures only: the other two have shown whose the lines are
         moved = put_right_by_volumes(books, volumes, gaz)
         # a line of a county book nobody has claimed may be the townland a volume prints the same people for
         placed = placed_by_people({**books, **volumes}, gaz, sizes)
         out = houses_a_line_out(books, volumes)
         n['moved: the volumes show them to be another townland\'s'], n['placed by the people the 1861 and 1871 volumes print'] = len(moved), placed
         n['houses left out: cut a line out'] = len(out)
+        volumes = {**volumes, IMAGES: images}
         if os.environ.get('TOWNLAND_SHOW'):
             for kind, rows in (('moved', moved), ('houses', out)):
                 for r in rows:
@@ -1541,7 +1568,7 @@ def county(slug, series, land_dir, sizes):
             nought.add(y)
             tally['noughts withheld'] += 1
         # a volume's line is the place's where it prints the same people as a book's sound line
-        known = sound | {b for b in VOLUMES if mine.get(b) and any(same_place(r, o) for r in mine[b] for k in sound if len(mine[k]) == 1 for o in mine[k])}
+        known = sound | {b for b in TOWNLAND_VOLUMES if mine.get(b) and any(same_place(r, o) for r in mine[b] for k in sound if len(mine[k]) == 1 for o in mine[k])}
         late = {y for y in YEARS if p[f'Population_{y}'] != '' and str(y) not in un and not figure_in_books(mine, y, 'p', ground)[1]}
         for screen, years in (('books', books_disagree(mine, differ, areas)), ('jump', sudden(mine, p, un, lambda a, b: {a, b} <= known, late))):
             for y in years:
@@ -1615,7 +1642,7 @@ def county(slug, series, land_dir, sizes):
         about['Books_differ'] = '; '.join(f'{y}: {v}' for y, v in sorted(differ.items()))
         # by themselves: the townland page cites every book in Pages, and has no wording yet for the volumes
         if volumes:
-            about['Volume_pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in VOLUMES if mine.get(b))
+            about['Volume_pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in TOWNLAND_VOLUMES if mine.get(b)).replace(IMAGES, '1881')
         tally['books differ'] += bool(differ)
         for table, row in zip(tables, (p, h, ld, about)):
             table.append(row)

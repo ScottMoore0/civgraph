@@ -3,7 +3,7 @@
  *
  * A townland's key is tl-<county>-<id>: the id of the county's townland map (OBJECTID in the Republic,
  * TOWNLAND_ID in Northern Ireland), as the elections place lookup has it. Its figures are one row in each
- * of the county's tables, data/census/derived/townland-tables/<county>-people.csv, -houses.csv, -land.csv and -about.csv
+ * of the county's tables, data/census/derived/townland-tables-2/<county>-people.csv, -houses.csv, -land.csv and -about.csv
  * (scripts/ingest/census/history_townlands.py), fetched when the county is chosen.
  */
 
