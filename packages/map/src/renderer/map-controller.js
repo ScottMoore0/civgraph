@@ -717,10 +717,10 @@ export class TestMapLibreController {
 
   /**
    * Whether two fingers may turn the map. Not on a touch screen: a pinch there should zoom, and
-   * with rotation on, the slightest twist of a pinch turned the map as well (Alessio Coci,
-   * 2026-10-18). The compass button still turns it back to north, and a mouse can still rotate
+   * with rotation on, the slightest twist of a pinch turned the map as well
+   * (2026-10-18). The compass button still turns it back to north, and a mouse can still rotate
    * with a right-drag. The exception is a 3D view (terrain or a point cloud), where turning to
-   * look around is the point: there a deliberate twist rotates, as Alessio's PR #12 proposed;
+   * look around is the point: there a deliberate twist rotates, as PR #12 proposed;
    * MapLibre only starts rotating once the fingers have turned well past a pinch's wobble.
    */
   touchRotationAllowed() {

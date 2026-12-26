@@ -5413,8 +5413,8 @@ html:not([data-theme]) .feature-info__value,
 }
 
 /* No lift on hover: the list is redrawn as the map moves, and the 1px lift replayed on every
-   redraw and toggled at an item's lower edge, which made the panel shake (Alessio Coci,
-   2026-10-18). */
+   redraw and toggled at an item's lower edge, which made the panel shake
+   (2026-10-18). */
 .active-layer-item:hover {
   border-color: var(--color-primary-200);
   box-shadow: var(--shadow-sm);
