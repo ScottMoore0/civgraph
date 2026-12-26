@@ -216,3 +216,9 @@ test('the Christian Centrist Party is the Christian Solidarity Party under its n
   }
   assert.equal(built.partyNames['christian centrist party'], CSP);
 });
+
+test('the 1985 label is an independent\'s in the election texts, and still counts as unionist', () => {
+  const text = /** @type {any} */ (loadRegistry('election-text'));
+  assert.ok(NEW in text.independents && !(NEW in text.parties));
+  assert.ok(text.blocs.unionist.includes(NEW) && text.blocs.unionist.includes(OLD));
+});
