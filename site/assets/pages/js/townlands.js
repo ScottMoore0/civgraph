@@ -104,7 +104,8 @@ function detailHtml(people, data, county) {
       ${bookDifferences(about).map(({ year, figures }) => html`<p>${TOWNLAND_TEXT.booksDiffer.replace('{year}', year).replace('{figures}', figures)}</p>`)}
       <p>Towns and villages are often counted on a line of their own, and are then not included here.</p>
     </div>
-    <div id="tl-returns"></div>`;
+    <div id="tl-returns"></div>
+    <div id="tl-1659"></div>`;
 }
 
 /** @param {Row[]} rows */

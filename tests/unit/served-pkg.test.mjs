@@ -57,6 +57,7 @@ const SERVED = [
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
   'pkg/core/src/register-addresses.mjs',
+  'pkg/core/src/returns-1659.mjs', // the returns of about 1659, shared by the Townlands page and the map app (w68-census-1659)
   'pkg/core/src/roi-local-years.mjs',
   'pkg/core/src/seat-projection.mjs',
   'pkg/core/src/seat-ties.mjs', // ties for most seats and their stripes, shared by the Elections app's map and the map app's (w53-display-fixes, owner 13 Dec 2026)
@@ -70,6 +71,7 @@ const SERVED = [
   'pkg/map/src/renderer/basemap.mjs',
   'pkg/map/src/views/census-returns.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
+  'pkg/map/src/views/returns-1659.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
   'pkg/registries/src/browser/colour-palettes.mjs',
   'pkg/registries/src/browser/colours.data.mjs',
