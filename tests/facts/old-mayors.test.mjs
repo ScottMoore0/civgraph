@@ -23,8 +23,8 @@ const SPAN = {
   'bailiff-cork-city': ['1293', '1609', 585, /^Bailiff for /],
   'sheriff-cork-city': ['1609', '1801', 379, /^Sheriff for /],
   'sovereign-youghal-corporation': ['1393', '1436', 3, /^Sovereign for /],
-  'mayor-youghal-corporation': ['1475', '1800', 242, /^Mayor for /],
-  'bailiff-youghal-corporation': ['1406', '1800', 212, /^Bailiff for /],
+  'mayor-youghal-corporation': ['1475', '1800', 268, /^Mayor for /],
+  'bailiff-youghal-corporation': ['1406', '1800', 401, /^Bailiff for /],
   'sovereign-belfast': ['1613', '1842', 231, /^Sovereign for /],
 };
 
@@ -57,24 +57,27 @@ test('a year with two holders keeps both, and a year the books lack stays blank'
   assert.equal(of('sheriff-dublin-city', '1606'), 3);
   for (const year of ['1680', '1795', '1818']) assert.equal(of('mayor-dublin-corporation', year), 0, year);
   assert.equal(of('mayor-cork-corporation', '1650'), 0);
-  assert.equal(of('mayor-youghal-corporation', '1590'), 0);
+  assert.equal(of('mayor-youghal-corporation', '1540'), 0);
+  assert.equal(of('bailiff-youghal-corporation', '1590'), 0);
   assert.equal(of('sovereign-belfast', '1722'), 0);
 });
 
 test('nobody is joined on the name alone', () => {
-  const years = new Map();
+  // A term joins an earlier one of the same person only by the next year of the same list or by a second fact the book prints.
+  const FACT = /burgess table|the list says this is his|the Calendar, vol\. |the same father’s name/;
+  const people = new Map();
   for (const t of tenures) {
     if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the member /, t.id); continue; }
     assert.match(t.matchedBy, /^registered by this step: /, t.id);
-    if (/^registered by this step: (a name in the list|the same name)/.test(t.matchedBy)) years.set(t.personId, [...(years.get(t.personId) || []), t]);
+    people.set(t.personId, [...(people.get(t.personId) || []), t]);
   }
-  for (const [id, list] of years) {
-    if (tenures.some((t) => t.personId === id && /burgess table|the list says this is his/.test(t.matchedBy))) continue;
+  for (const [id, list] of people) {
+    if (list.some((t) => FACT.test(t.matchedBy))) continue;
     list.sort((a, b) => a.startBy - b.startBy);
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 2737);
+  assert.equal(persons.length, 2888);
   assert.deepEqual([...new Set(tenures.filter((t) => !mine.has(t.personId)).map((t) => t.personId))].sort(),
     ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038']);
 });

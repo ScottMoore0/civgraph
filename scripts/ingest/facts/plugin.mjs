@@ -66,6 +66,7 @@ export default definePlugin({
     directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
     limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
     oldMayors: { env: 'CIVGRAPH_OLD_MAYORS', description: 'the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 as w68-old-mayors prepared them (old-mayors-import.json: institutions, offices, persons, tenures)' },
+    countyHistories: { env: 'CIVGRAPH_COUNTY_HISTORIES', description: 'the yearly officers of Galway, Drogheda, Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of five counties as w68-old-mayors read them in county and town histories (county-histories-import.json: institutions, offices, persons, tenures)' },
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
@@ -234,6 +235,12 @@ export default definePlugin({
     'old-mayors': {
       title: 'Load the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 (data/offices/tenures/books-old-mayors.json, eight new offices, persons from 930001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'old-mayors', '--rows', '{input:oldMayors}', '--write'],
+    },
+    // The same approval: the lists of nine county and town histories. After old-mayors, and after council-directories, whose terms of
+    // 1883 and 1884 it does not enter again.
+    'county-histories': {
+      title: 'Load the yearly officers and High Sheriffs in the county and town histories (data/offices/tenures/books-county-histories.json, fourteen new offices, persons from 934001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'county-histories', '--rows', '{input:countyHistories}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
