@@ -232,6 +232,12 @@ export default definePlugin({
       title: 'Load the new facts of the stage-6 papers (data/offices/tenures/academic-papers.json, party events, dates of birth and death)',
       argv: ['python', 'scripts/ingest/facts/import_papers_new_facts.py', '--stage6', '{input:stage6Papers}', '--images', '{input:stage6Images}', '--write'],
     },
+    // The owner's answer of 26 Dec 2026 ("Fill in the gaps", w68-gaps): the leaders of the Green Party in Northern Ireland from
+    // 2002 to 2007, on the one Green Party page. After elliott-flackes and journal-offices, which write that institution.
+    'green-ni-leaders': {
+      title: 'Load the leaders of the Green Party in Northern Ireland, 2002-07 (data/offices/tenures/green-ni-leaders.json, one office)',
+      argv: ['python', 'scripts/ingest/facts/import_green_ni_leaders.py', '--write'],
+    },
     // The mayors of Limerick (owner, 23 Dec 2026; w65-potter-boundary). After the steps above, whose offices and
     // persons it leaves alone.
     'limerick-mayors': {

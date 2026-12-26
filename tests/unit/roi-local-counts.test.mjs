@@ -45,8 +45,9 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   // Granard was not contested.
   '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'mallow.json'] },
   '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
-  // Sheets with running totals hidden by the binding, or that do not close.
-  '1979-06-07': { areas: 152, without: ['athlone-roscommon.json', 'ballyragget.json', 'boyle.json', 'ennis.json', 'killaloe.json', 'letterkenny.json', 'miltown-malbay.json', 'naas.json', 'swords.json', 'tallaght.json'] },
+  // Sheets with running totals hidden by the binding, or that do not close; and the borough areas of Dun Laoghaire and
+  // Sligo, of which the book has no sheets (first preferences only: stream w65-council-gaps).
+  '1979-06-07': { areas: 157, without: ['athlone-roscommon.json', 'ballyragget.json', 'boyle.json', 'dun-laoghaire-no-1.json', 'dun-laoghaire-no-3.json', 'ennis.json', 'killaloe.json', 'letterkenny.json', 'miltown-malbay.json', 'naas.json', 'sligo-east-ward.json', 'sligo-north-ward.json', 'sligo-west-ward.json', 'swords.json', 'tallaght.json'] },
 });
 
 // The borough of Galway's three areas of 1979: the Department's book has no sheets for boroughs, so
@@ -61,7 +62,7 @@ test('RLC-01 every area from 1979 to 2024 has a count file, but for the sheets t
     const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
     const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));
     assert.equal(files.length, areas, date);
-    if (date === '1979-06-07') assert.deepEqual([indexed1979.totalAreas, indexed1979.constituencies.length], [areas, areas], 'elections_index.json: every area of 1979 has a result');
+    if (date === '1979-06-07') assert.deepEqual([indexed1979.totalAreas, indexed1979.constituencies.length], [areas + 1, areas], 'elections_index.json: every area of 1979 has a result but Dun Laoghaire No 2');
     assert.deepEqual(files.filter((file) => !have.has(file)), without, date);
   }
 });

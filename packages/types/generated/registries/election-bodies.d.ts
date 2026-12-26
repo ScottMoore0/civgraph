@@ -138,6 +138,8 @@ export interface Body {
   title?: string;
   /** The English Wikipedia article on an election, where no resolved article is on file; {year} is its year. */
   wikipediaTitle?: string;
+  /** What one contest of the body is, for the line that counts them ("4 councils"); without it, a constituency. For a body drawn on no map. */
+  contestNoun?: string;
   /** Every election of the body is held over its whole area, so none is a by-election. */
   wholeArea?: boolean;
   /** A day of the body's elections with at most this many contests is a by-election (otherwise 2): the Seanad has held by-elections in four panels on one day, and its general elections fill all seven contests. */

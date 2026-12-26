@@ -2,8 +2,10 @@
 (data/elections/roi-local-department-statistics.json): check the transcription, and compare each
 council's figures with the electoral areas Civgraph holds for the same round.
 
-The Department gives each county council's and county borough's electorate and poll, not each
-electoral area's. So a council's figures can be compared only with the sum of the areas held here,
+These tables give each county council's and county borough's electorate and poll, not each
+electoral area's. (In 1967 the same typescript goes on to give each area's valid poll and votes by
+party, AREA_PAGES; those are compared contest by contest in the batch w68-results-books-2026-12-26.)
+So a council's figures can be compared only with the sum of the areas held here,
 and they say nothing about any one area: each contest of the council is given the Department's
 statistics as a citation for the group of contests it belongs to (scope "same section"), never
 marked checked. Its note says "Partly checked" where a council total agrees exactly with the sum of
@@ -24,12 +26,13 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 STATS = os.path.join(REPO, 'data', 'elections', 'roi-local-department-statistics.json')
 WEB_CHECKED = os.path.join(REPO, 'data', 'elections', 'web-checked-sources.json')
+FIXES = os.path.join(REPO, 'data', 'elections', 'corrections', 'source-checked-fixes.json')
 ELECTIONS = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections')
 BATCH = 'w52-housing-local-stats-2026-12-10'
 BATCH_NOTE = ("Republic of Ireland local elections of 1934 to 1967: each council's electorate and poll from the "
               "Department of Housing, Local Government and Heritage's statistics (open data portal, CC BY-SA 4.0; "
               "data/elections/roi-local-department-statistics.json), compared with the sum of the electoral areas held here "
-              "(scripts/ingest/dhlgh-local/local_statistics.py). Council totals only, so no contest is marked checked. "
+              "(scripts/ingest/dhlgh-local/local_statistics.py). Council totals only, so no contest is marked checked; each area's own figures of 1967 are compared in w68-results-books-2026-12-26. "
               "Owner approval of 10 Dec 2026, stream w52-housing-elections; 1934, 1955 and 1960 added with their contests, w60-roi-locals.")
 PUBLISHER = 'Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)'
 
@@ -56,6 +59,8 @@ COUNCILS = {
     'Limerick City Council': ('county-borough', 'Limerick'),
     'Waterford City Council': ('county-borough', 'Waterford'),
     'Galway City Council': ('borough-or-urban-district', 'Galway'),
+    'Dun Laoghaire Corporation': ('borough-or-urban-district', 'Dun Laoghaire'),
+    'Sligo Corporation': ('borough-or-urban-district', 'Sligo'),
 }
 
 
@@ -93,6 +98,51 @@ def check_totals(rounds):
     return lines
 
 
+# The page of the 1967 typescript's file that gives the valid poll and the votes by party of each of a council's
+# areas. The copy published has no such page for the councils of LOST_PAGES.
+AREA_PAGES = {
+    '9': ['Carlow County Council', 'Cavan County Council', 'Clare County Council'],
+    '10': ['Cork County Council', 'Donegal County Council'],
+    '11': ['Leitrim County Council', 'Limerick County Council'],
+    '12': ['Longford County Council', 'Louth County Council', 'Mayo County Council'],
+    '13': ['Meath County Council', 'Monaghan County Council', 'Offaly County Council'],
+    '14': ['Roscommon County Council', 'Sligo County Council', 'Tipperary North Riding County Council'],
+    '15': ['Tipperary South Riding County Council', 'Waterford County Council', 'Westmeath County Council'],
+    '16': ['Wexford County Council', 'Wicklow County Council', 'Cork City Council'],
+    '17': ['Dublin City Council'],
+    '18': ['Limerick City Council'],
+}
+LOST_PAGES = ['Dublin County Council', 'Galway County Council', 'Kerry County Council', 'Kildare County Council',
+              'Kilkenny County Council', 'Laois County Council']
+
+
+def what_it_gives(year, council, label):
+    """What the Department's figures compared here are of: the council's totals, and where else each area's are."""
+    page = next((p for p, councils in AREA_PAGES.items() if council in councils), None)
+    if year == 1967 and page:
+        return f"The figures compared are the totals of {label}; each area's valid poll and votes by party are on page {page} of the file"
+    if year == 1967 and council in LOST_PAGES:
+        return f"The figures compared are the totals of {label}; the page with each area's votes is missing from the file"
+    return f"The Department gives only the totals of {label}, not each area's"
+
+
+_corrected = None
+
+
+def corrected_meta():
+    """The figures a source-checked fix sets on a contest's meta, by contest file: a contest the correction file
+    fills (category gap-fill) has none of its own."""
+    global _corrected
+    if _corrected is None:
+        _corrected = {}
+        with open(FIXES, encoding='utf-8') as fh:
+            for r in json.load(fh)['records']:
+                for op in r.get('operations') or []:
+                    if op.get('op') == 'set' and str(op.get('path')).startswith('meta.') and r.get('category') == 'gap-fill':
+                        _corrected.setdefault(r['sourceFile'], {})[op['path'][5:]] = op['value']
+    return _corrected
+
+
 def held(election):
     """The contests on file for a round, by council: [(file, constituency, meta)]."""
     folder = os.path.join(ELECTIONS, *election.split('/'))
@@ -102,7 +152,9 @@ def held(election):
     for entry in index:
         with open(os.path.join(folder, entry['file']), encoding='utf-8') as fh:
             contest = json.load(fh)
-        out.setdefault(entry['council'], []).append((f"{election}/{entry['file']}", entry['name'], contest.get('meta') or {}))
+        file = os.path.relpath(os.path.join(folder, entry['file']), REPO).replace(os.sep, '/')
+        meta = {**(contest.get('meta') or {}), **corrected_meta().get(file, {})}
+        out.setdefault(entry['council'], []).append((f"{election}/{entry['file']}", entry['name'], meta))
     return out
 
 
@@ -162,8 +214,9 @@ def compare(r, council, contests):
     differ = [no for _, d, here, _, no, _ in pairs if d != here]
     disagreements = [f'{label}: Department {n(d)}, sum of the areas here {n(here)}' for _, d, here, _, _, label in pairs if complete and d != here]
     compared = [what for what, _, _, _, _, _ in pairs]
-    label = council if row['kind'] != 'borough-or-urban-district' else f"{row['name']} urban district (in its table of borough and urban district councils)"
-    head = f"The Department gives only the totals of {label}, not each area's"
+    label = council if row['kind'] != 'borough-or-urban-district' else (
+        f"the borough of {row['name']}" if council.endswith(' Corporation') else f"{row['name']} urban district") + ' (in its table of borough and urban district councils)'
+    head = what_it_gives(r['year'], council, label)
     clauses = agree + differ + notes
     body = '; '.join(clauses)
     body = body[0].upper() + body[1:]

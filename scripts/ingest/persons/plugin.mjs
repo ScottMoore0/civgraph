@@ -27,6 +27,7 @@ export default definePlugin({
     merge: { title: 'Merge the safe classes of split person ids', argv: ['python', 'scripts/ingest/persons/merge_person_ids.py'], outputs: [`${DEFAULT_BUILD_DIR}/elections/`] },
     'name-registry': { title: 'Build the name layer and stamp name_id', argv: ['python', 'scripts/ingest/persons/build_name_registry.py'], outputs: [`${DEFAULT_BUILD_DIR}/elections/`] },
     audit: { title: 'List person ids that are probably wrong', argv: ['python', 'scripts/ingest/persons/audit_person_ids.py'] },
+    'town-candidates': { title: "Give the candidates of the Republic's borough and town councils, 1994-2009, their declared identity keys", argv: ['python', 'scripts/ingest/persons/join_town_candidates.py', '--write'], outputs: ['data/elections/persons/label-blanked-identity-keys.csv'], note: 'Without --write it only counts; --list FILE writes the candidates who may be a person held. Before the registry build.' },
     'find-split': { title: 'Find people split across two ids, from Wikipedia biographies', argv: ['python', 'scripts/ingest/persons/find_split_persons.py'], network: true },
   },
   helpers: ['build_ie_ei_crosswalk.py', 'confirmed_merge_log.py', 'display_names.py', 'ei_relatives.py', 'generated_json.py', 'kept_apart.py', 'person_id_issued.py', 'person_join_rule.py', 'person_lifespans.py', 'published_person_ids.py', 'rebuild-person-ids.sh', 'rekey-wikidata-persons.mjs', 'verify-person-redirects.mjs'],

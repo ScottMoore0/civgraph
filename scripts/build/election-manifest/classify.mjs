@@ -5,6 +5,7 @@ import { scrubUnopposedPlaceholderVotes } from '../../lib/unopposed-placeholders
 import { electionBody, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
+import { OFFICIAL_CHECK_TEXT } from '@civgraph/core/official-check.mjs';
 import { ELECTION_BODIES, ELECTION_TYPES, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
 import { normalizeName, slugify, parseNumber, compactObject } from './records.mjs';
 import { COUNCIL_BY_ELECTION_KEYS } from './corrections.mjs';
@@ -188,6 +189,9 @@ function transferDataExpectedForElection(entry, { result = null, votingSystem = 
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+/** A noteFields label: one of the correction table's, or a candidate's name. @param {string} field */
+const noteFieldLabel = (field) => ({ names: OFFICIAL_CHECK_TEXT.namesFrom, votes: OFFICIAL_CHECK_TEXT.votesFrom, elected: OFFICIAL_CHECK_TEXT.membersFrom }[field] ?? `${field}:`).replace(/:$/, '');
+
 /**
  * What a contest file says about the contest beyond its figures -- the cause of a by-election,
  * the day polling began where it differs from the election's date, the outcome of a petition,
@@ -223,6 +227,8 @@ export function contestNotes(raw) {
     ['Boundaries', raw.boundaryNote],
     ['Corrected', raw.correctionNote],
     ['Source note', raw.sourceNote],
+    // What a town council's sources say beside its list of members (noteFields), under the labels the correction tables use.
+    ...(raw.noteFields ?? []).map(([field, text]) => [noteFieldLabel(field), text]),
     // Where a contest's count-by-count figures come from (the Irish local elections' results books).
     ['Counts', raw.countSourceNote],
   ].filter(([, text]) => typeof text === 'string' && text.trim()))
@@ -259,6 +265,9 @@ export function resultsOnlyElection(bundle) {
  */
 export function formatElectionSubtitle(entry, results, unmatchedCount, hasMap = true) {
   const total = results.length || entry.constituencies.length;
+  const noun = electionBody(ELECTION_BODIES, entry.bodySlug)?.contestNoun;
+  // An area of a divided council ("Bray East, Bray Town Council") names its council last: 80 councils, not 88 contests.
+  if (noun && !hasMap) return countNoun(entry.constituencies.length === total ? new Set(entry.constituencies.map((name) => name.split(', ').pop())).size : total, noun);
   const prefix = entry.bodySlug === 'ireland-local'
     // Coverage is stated, because ElectionsIreland holds results for only some areas of
     // some years: 2024 has 63 of 166.

@@ -56,6 +56,8 @@ export const OFFICIAL_CHECK_TEXT = Object.freeze({
   name: 'Name',
   namesFrom: 'Names:',
   votesFrom: 'First preferences:',
+  // The words of the row "Valid poll", over the sources that differ on it.
+  validPollFrom: 'Valid poll:',
   candidateFrom: '{name}:',
   says: '{source} ({value})',
   readPartly: '{source} ({read} of the {count}, without {names})',
@@ -83,10 +85,11 @@ export const OFFICIAL_CHECK_TEXT = Object.freeze({
  * or adds something, `names` the candidates it is the source of, `read` how many candidates' figures
  * could be read in it, all but those `without`.
  * @typedef {{ title?: string, book?: OfficialCheck['book'], says?: string | number, names?: string[], read?: number, without?: string[] }} CitedSource
- * @typedef {{ of: 'electorate' | 'seats' | 'elected' | 'names' | 'votes' | { candidate: string }, sources: CitedSource[] }} SourceLine
+ * @typedef {{ of: 'electorate' | 'seats' | 'elected' | 'names' | 'votes' | 'validPoll' | { candidate: string }, sources: CitedSource[] }} SourceLine
+ * `papers`: the candidates are a newspaper's, named on the line "First preferences:".
  * @typedef {{
  *   form: 'note',
- *   candidatesFrom: 'source' | 'official',
+ *   candidatesFrom: 'source' | 'official' | 'papers',
  *   official: Partial<Record<NoteFigure, number>>,
  *   book?: OfficialCheck['book'],
  *   corrected?: NoteCorrection[],
@@ -163,7 +166,7 @@ export function officialCheckTable(check, candidates, { words = OFFICIAL_CHECK_T
 
 /** The rows an older note's table can have after the first three, in their order. */
 const NOTE_ROWS = /** @type {const} */ (['electorate', 'seats', 'quota', 'spoiled', 'totalPoll']);
-const NOTE_LINES = /** @type {const} */ ({ electorate: 'electorateFrom', seats: 'seatsFrom', elected: 'membersFrom', names: 'namesFrom', votes: 'votesFrom' });
+const NOTE_LINES = /** @type {const} */ ({ electorate: 'electorateFrom', seats: 'seatsFrom', elected: 'membersFrom', names: 'namesFrom', votes: 'votesFrom', validPoll: 'validPollFrom' });
 
 /**
  * An older note's table: the contest's figures beside the official ones, what was corrected and the sources.

@@ -46,6 +46,7 @@
  *   boundaryNote?: string,
  *   correctionNote?: string | undefined,
  *   sourceNote?: string | undefined,
+ *   noteFields?: Array<[string, string]> | undefined,
  *   countSourceNote?: string | undefined,
  *   officialCheck?: import('@civgraph/core/official-check.mjs').OfficialCheck | import('@civgraph/core/official-check.mjs').NoteCheck | undefined
  * }} RawResult

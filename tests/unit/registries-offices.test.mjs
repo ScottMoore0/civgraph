@@ -113,7 +113,7 @@ test('offices: Fianna Fáil and the Green Party cover both jurisdictions, open, 
   const byId = institutionsById(registry);
   const periods = (/** @type {string} */ id) => byId.get(id)?.jurisdictions?.map((p) => [p.jurisdiction, p.from, p.until ?? null]);
   assert.deepEqual(periods('party-fianna-fail'), [['ireland', '1926-05-16', null], ['northern-ireland', '2007-12-10', null]]);
-  assert.deepEqual(periods('party-green-ie'), [['ireland', '1981-12', null], ['northern-ireland', '2006', null]]);
+  assert.deepEqual(periods('party-green-ie'), [['ireland', '1981-12', null], ['northern-ireland', '1990-02-12', '2006'], ['northern-ireland', '2006', null]]);
   for (const id of ['party-fianna-fail', 'party-green-ie']) assert.ok(byId.get(id)?.jurisdictions?.every((p) => p.citations?.length), `${id}: every period is cited`);
   assert.match(byId.get('party-fianna-fail')?.jurisdictions?.[1].note ?? '', /no candidates there since/);
   // The Green Party in Northern Ireland keeps its own entity; no second institution stands for it.

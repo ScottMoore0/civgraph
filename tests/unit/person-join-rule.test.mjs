@@ -64,6 +64,22 @@ print(json.dumps([why(s(1946), s(1952)), why(s(1946), s(1953)), why(s(1946), s(1
   if (out) assert.deepEqual(out, [[], ['one fact: area'], ['one fact: area'], ['one fact: area'], true]);
 });
 
+test("PJR-02c a town council and the county council's area the town lies in, within six years, are enough; another area, or seven years, are not", (t) => {
+  const out = runPython(t, `${PRELUDE}
+r = p.Reader()
+r.councils = {'donegal': 'Donegal County Council', 'louth': 'Louth County Council'}
+def row(body, date, constituency):
+    file = 'louth' if 'Drogheda' in constituency else 'donegal'
+    return {**c(int(date[:4]), 'Donegal', side='S'), **r.contest({'key': f'{body}__{date}', 'date': date}, {'constituency': constituency, 'sourceFile': file})}
+town = lambda date, name='Buncrana Town Council': row('ireland-local-towns', date, name)
+county = lambda date, name: row('ireland-local', date, name)
+print(json.dumps([why(town('2009-06-05'), county('2009-06-05', 'Inishowen')), why(town('2004-06-11'), county('2004-06-11', 'Inishowen')),
+  why(town('1999-06-11', 'Letterkenny Urban District Council'), county('2004-06-11', 'Letterkenny')), why(town('1999-06-11', 'Letterkenny Urban District Council'), county('2009-06-05', 'Letterkenny')),
+  why(county('2004-06-11', 'Drogheda East'), county('2004-06-11', 'Drogheda West'))]))`);
+  // the map used for Buncrana is of 2009; two county areas that each hold a part of one town are not one seat
+  if (out) assert.deepEqual(out, [[], ['one fact: area'], [], ['one fact: area'], ['one fact: area']]);
+});
+
 test('PJR-03 the two Patrick Reillys fail, and a councillor returned five times passes as a chain', (t) => {
   const out = runPython(t, `${PRELUDE}
 reilly = [c(1955, 'Cavan', 'fianna-fail', side='S'), c(1960, 'Cavan', 'fianna-fail', side='S'), c(1985, 'Fermanagh', 'sinn-fein')]

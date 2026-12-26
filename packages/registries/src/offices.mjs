@@ -131,9 +131,29 @@ export function withinPeriod(period, dates) {
 }
 
 /**
+ * The periods with those that follow on from each other made one: a period that begins where the one
+ * before it ends (the Green Party in Northern Ireland, a party of its own and then a region of the
+ * island's) is one run, and an office may be held across the join.
+ * @param {JurisdictionPeriod[]} periods  of one jurisdiction
+ * @returns {JurisdictionPeriod[]}
+ */
+export function joinedPeriods(periods) {
+  /** @type {JurisdictionPeriod[]} */
+  const out = [];
+  for (const p of [...periods].sort((a, b) => compareDatePrefix(a.from, b.from))) {
+    const last = out[out.length - 1];
+    if (last && last.until === p.from) {
+      const { until: _joined, ...run } = last;
+      out[out.length - 1] = p.until ? { ...run, until: p.until } : run;
+    } else out.push(p);
+  }
+  return out;
+}
+
+/**
  * Whether an office of a jurisdiction, held on these dates, fits its institution: an institution
  * without jurisdictions takes offices of its own one only; one with jurisdictions takes an office
- * whose tenure falls within a period of the office's jurisdiction (an office no one has held: any
+ * whose tenure falls within a period, or a run of joined periods, of the office's jurisdiction (an office no one has held: any
  * period of it).
  * @param {Institution} inst
  * @param {string} jurisdiction  the office's
@@ -142,7 +162,7 @@ export function withinPeriod(period, dates) {
  */
 export function jurisdictionFits(inst, jurisdiction, dates) {
   if (!inst.jurisdictions) return inst.jurisdiction === jurisdiction;
-  const periods = inst.jurisdictions.filter((p) => p.jurisdiction === jurisdiction);
+  const periods = joinedPeriods(inst.jurisdictions.filter((p) => p.jurisdiction === jurisdiction));
   return dates ? periods.some((p) => withinPeriod(p, dates)) : periods.length > 0;
 }
 
