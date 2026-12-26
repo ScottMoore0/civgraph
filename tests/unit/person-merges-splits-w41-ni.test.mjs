@@ -58,7 +58,11 @@ test("W41NI-02 John M'Loughlin: 136208 is the Belleek man of 1899-1908; the Faug
 test('W41NI-03 every confirmed join retires its drop id with a redirect to a live keep', () => {
   assert.equal(ours.length, 65);
   for (const [keep, drop] of ours) {
-    assert.ok(byId.has(keep), `${keep} is live`);
+    // A keep that a later confirmed join retired (139203 into 139202, w68-gazette-2) answers through its
+    // own redirect, which must end at a live person.
+    let live = keep;
+    for (const seen = new Set(); !byId.has(live) && redirect.has(live) && !seen.has(live); live = Number(redirect.get(live))) seen.add(live);
+    assert.ok(byId.has(live), `${keep} is live, or redirects to a live person`);
     assert.ok(!byId.has(drop), `${drop} is retired`);
     assert.equal(redirect.get(drop), keep);
   }
