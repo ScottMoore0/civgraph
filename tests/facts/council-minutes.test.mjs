@@ -116,8 +116,13 @@ test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, 
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const on = (/** @type {string} */ office, /** @type {string} */ date) => both.filter((t) => t.officeId === office && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || t.start || '') >= date);
   const no1 = on('councillor-ballinasloe-no-1-rural-district-council', '1908-06-09');
-  assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => t.note === 'Additional member').length], [37, 3], 'Patrick Larkin was elected for two divisions');
+  assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => t.note === 'Additional member').length], [36, 3], 'Patrick Larkin was elected for two divisions, and Michael Hogan was co-opted before he was elected');
   assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1911-06-12').length, 41);
+  // the council before it, by the last meetings read: 24 sat on 2 May 1908, all on it that day
+  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1908-05-02').filter((t) => (t.startBy || t.start) < '1908-06-01').length, 35);
+  const ended = (/** @type {RegExp} */ note) => both.filter((t) => t.officeId === 'councillor-ballinasloe-no-1-rural-district-council' && note.test(t.note || '')).map((t) => (t.note || '').split('; ').at(-1));
+  assert.deepEqual(ended(/Reported dead/).sort(), ['Reported dead: 18 December 1909', 'Reported dead: 22 February 1913', 'Reported dead: 7 March 1908', 'Reported dead: 9 November 1907']);
+  assert.deepEqual(ended(/Seat vacant/).sort(), ['Seat vacant: 25 January 1913', 'Seat vacant: 26 February 1916', 'Seat vacant: 9 November 1907']);
   assert.equal(on('councillor-ballinasloe-town-commissioners', '1841-02-22').length, 21);
   assert.deepEqual(on('chair-ballinasloe-town-commissioners', '1882-10-23').map((t) => t.personId), ['124952'], 'the 4th Earl of Clancarty is the person held');
   assert.deepEqual(both.filter((t) => t.personId === '924199').map((t) => [t.officeId, t.start, t.stillInPostOn]), [['town-clerk-ballinasloe-town-commissioners', '1865-08-11', '1886-10-18']], 'Edward Steacie, one term');
