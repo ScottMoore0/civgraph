@@ -84,6 +84,17 @@ SETS = {
             'each with its manuscript. The county had sheriffs of its own (high-sheriff-county-limerick). Written by '
             'scripts/ingest/facts/import_books_offices.py --set limerick (w68-offices, owner, 26 Dec 2026).'),
     },
+    'dib': {
+        'out': os.path.join(TENURES_DIR, 'dictionary-of-irish-biography-2009.json'),
+        'register': os.path.join(FACTS_DIR, 'dib-bishops-register.json'),
+        'ids': (920001, 920999),
+        'tag': '@w68-dib-bishops',
+        'description': (
+            'Bishops and archbishops of Irish sees, Catholic Church and Church of Ireland, from the Reformation on, from the Dictionary of '
+            'Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or '
+            'provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it '
+            'or the move to the next see does. Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
+    },
 }
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
@@ -147,6 +158,7 @@ def main():
     tag, (first, last) = books['tag'], books['ids']
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
     from import_journal_offices import tenure_id   # noqa: E402
+    from import_ulster_directories import in_place   # noqa: E402
     # A person another set of books registered (registerKey) keeps that id and is not registered again.
     held = held_ids(books)
     here = [p for p in rows['persons'] if not p.get('registerKey')]
@@ -213,7 +225,8 @@ def main():
     dump(books['out'], {'schemaVersion': 1, 'description': books['description'], 'tenures': tenures})
     dump(OFFICES_FILE, off)
     nc = load(NONCAND_FILE)
-    nc['persons'] = [p for p in nc['persons'] if not first <= int(p['personId']) <= last] + persons
+    mine = {p['personId']: p for p in persons}
+    nc['persons'] = in_place([p for p in nc['persons'] if p['personId'] in mine or not first <= int(p['personId']) <= last], mine, 'personId')
     dump(NONCAND_FILE, nc)
 
 

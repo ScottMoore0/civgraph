@@ -67,6 +67,7 @@ export default definePlugin({
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
     dibDates: { env: 'CIVGRAPH_DIB_DATES', description: 'the dates of birth and death of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-dates.json: people, also)' },
+    dibBishops: { env: 'CIVGRAPH_DIB_BISHOPS', description: 'the bishops of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-bishops.json: offices, persons, tenures)' },
     whosWhoBirths: { env: 'CIVGRAPH_WHOS_WHO_BIRTHS', description: 'the dates of birth of office-holders and elected members in the 1973 Who\'s Who as w68-offices prepared them (w68-whos-who-births.json: people)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
@@ -228,6 +229,12 @@ export default definePlugin({
     'limerick-sheriffs': {
       title: 'Load the bailiffs, sheriffs and high sheriffs of the city of Limerick 1197-1921 (data/offices/tenures/books-limerick-sheriffs.json, three offices, persons from 921001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'limerick', '--rows', '{input:limerickSheriffs}', '--write'],
+    },
+    // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
+    // whose people and offices it shares.
+    'dib-bishops': {
+      title: 'Load the bishops of the Dictionary of Irish Biography (data/offices/tenures/dictionary-of-irish-biography-2009.json, persons from 920001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dib', '--rows', '{input:dibBishops}', '--write'],
     },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
     // living needs an office or an election (birth_date_rule.py).
