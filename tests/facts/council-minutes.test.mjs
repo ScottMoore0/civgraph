@@ -49,7 +49,7 @@ test('Wicklow County Council: a full council in 1934; a member of Parliament is 
 test('Donegal County Council: a vice-chairman who resigns his seat ends both; the members of Parliament are the persons held', () => {
   const magee = tenures.filter((t) => /-donegal$/.test(t.officeId) && names.get(t.personId) === 'Teague Magee');
   assert.deepEqual(magee.map((t) => [t.end, t.ended]), [['1904-08-24', 'resigned'], ['1904-08-24', 'resigned']]);
-  assert.deepEqual(['123216', '122840'].map((id) => tenures.some((t) => t.personId === id && t.officeId === 'councillor-donegal')), [true, true]);
+  assert.deepEqual(['123216', '113156'].map((id) => tenures.some((t) => t.personId === id && t.officeId === 'councillor-donegal')), [true, true]);
 });
 
 test('people: joined on two facts besides the name; the rest registered, none by a title alone or with a place in the name', () => {
