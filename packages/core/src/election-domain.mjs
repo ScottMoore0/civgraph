@@ -337,13 +337,15 @@ export function fixText(value) {
 }
 
 // ARK's re-issued result sheets named some NI council contests "Omagh Area C corrected"; the
-// word is the sheet's, not the area's, so it is dropped from the name shown.
+// word is the sheet's, not the area's, so it is dropped from the name shown. So is the asterisk
+// ElectionsIreland.org sets after some names ("Castlerea*"): the Department's results books of
+// 1974 to 1999 print none.
 /**
  * @param {unknown} value
  * @returns {string}
  */
 function contestName(value) {
-  return fixText(value).replace(/\s+corrected$/i, '');
+  return fixText(value).replace(/\*/g, '').replace(/\s+corrected$/i, '');
 }
 
 /**
