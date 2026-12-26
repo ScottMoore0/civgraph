@@ -24,21 +24,27 @@ the Calendar of Ancient Records of Dublin, Caulfield's council books of Cork (18
 Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of Clare, Limerick, Sligo, Waterford and Westmeath, from the lists printed
 in nine county and town histories. The same rule of names. Run it after old-mayors and council-directories.
 
-The rows are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
+--set belfast-gazette (w68-gazette): the appointments printed in the Belfast Gazette, 1922 to 2026: ministers and parliamentary secretaries,
+lord and vice lieutenants, high sheriffs, senators and judges of Northern Ireland. Its rows are in the repository,
+data/facts/belfast-gazette-offices.json, read by eye from the page and checked against its text. Its "dated" rows are terms other steps
+wrote: the term keeps its id and gets the day the notice prints and the notice as a source. Run it after every step that writes those terms.
+
+The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end).
 
 Inputs (outside the repository):
-  --rows     books-offices-import.json w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures
+  --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures;
+             for belfast-gazette data/facts/belfast-gazette-offices.json, with its notices and the terms it dates
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
-  data/elections/persons/non-candidate-persons.json (the set's block of ids)
+  data/elections/persons/non-candidate-persons.json (the set's block of ids), and for "dated" rows the file each term is in
 
 A second run writes every file byte for byte.
 """
@@ -133,6 +139,19 @@ SETS = {
             'or the move to the next see does. The 16 terms before 1536 are of offices that name no church, "Bishop of Meath (before 1536)" '
             '(owner, 26 Dec 2026: "I approve the terms of bishops"). Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
     },
+    'belfast-gazette': {
+        'out': os.path.join(TENURES_DIR, 'belfast-gazette.json'),
+        'register': os.path.join(FACTS_DIR, 'belfast-gazette-register.json'),
+        'ids': (950001, 951999),
+        'tag': '@w68-gazette',
+        'description': (
+            'Appointments printed in the Belfast Gazette, 1922 to 2026: ministers and parliamentary secretaries of the Government of Northern '
+            'Ireland, lord and vice lieutenants, high sheriffs, senators and judges. A start is the day of appointment or election the notice '
+            'prints; startBy is the date of the notice where it prints none; a sheriff whose notice gives only the year has the year. Each term '
+            'has its issue, date and page. High sheriffs of 1986 to 1990, 2005, 2006 and 2008, and of the county boroughs of 1964, were not '
+            'found. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette from data/facts/belfast-gazette-offices.json '
+            '(w68-gazette).'),
+    },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
 SETTLED_PERSONS = {
@@ -199,6 +218,34 @@ def citation(c, words, start_by, tag):
     return out
 
 
+def date_held_terms(rows, tag, write):
+    """Give terms other steps wrote the start a notice prints, and the notice. The term stays in its file and keeps its id; a term that is
+    neither as the row found it nor as the row leaves it has changed since the rows were made, and stops the step."""
+    files = {}
+    for r in rows:
+        doc = files.setdefault(r['file'], load(os.path.join(TENURES_DIR, r['file'])))
+        found = [i for i, t in enumerate(doc['tenures']) if t['id'] == r['id']]
+        if len(found) != 1:
+            fail(f"{r['file']}: {len(found)} terms {r['id']}")
+        t = doc['tenures'][found[0]]
+        new = {k: r[k] for k in ('start', 'startBy') if r.get(k)} or r['was']
+        now = {k: t[k] for k in ('start', 'startBy') if t.get(k)}
+        if (t['personId'], t['officeId']) != (r['personId'], r['officeId']) or now not in (new, {k: v for k, v in r['was'].items() if v}):
+            fail(f"{r['id']}: the term has changed since the notice was matched to it ({now})")
+        if r.get('start'):
+            t = {**{k: v for k, v in t.items() if k != 'startBy'}, 'start': r['start'], 'startPrecision': r['startPrecision']}
+        elif r.get('startBy'):
+            t = {**t, 'startBy': r['startBy']}
+        if r.get('began') and not t.get('began'):
+            t = {**t, 'began': r['began']}
+        mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
+        t = {**t, 'citations': [c for c in t['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine}
+        doc['tenures'][found[0]] = t
+    if write:
+        for name, doc in files.items():
+            dump(os.path.join(TENURES_DIR, name), doc)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--rows', required=True)
@@ -209,6 +256,12 @@ def main():
     books = SETS[a.set]
     tag, (first, last) = books['tag'], books['ids']
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
+    # The Gazette's rows name a notice by its mark: one notice appoints eight sheriffs.
+    notice = {k: dict(v, fact=k) for k, v in rows.get('notices', {}).items()}
+    for r in [*rows['tenures'], *rows.get('dated', [])]:
+        r['citations'] = [notice[c] if isinstance(c, str) else c for c in r['citations']]
+    for p in rows['persons']:
+        p['citation'] = notice[p['citation']] if isinstance(p['citation'], str) else p['citation']
     from import_journal_offices import tenure_id   # noqa: E402
     from import_ulster_directories import in_place   # noqa: E402
     # A person another set of books registered (registerKey) keeps that id and is not registered again.
@@ -272,7 +325,9 @@ def main():
         persons.append({'personId': ids[p['key']], 'key': p['name'].lower(), 'displayName': p['name'], 'aliases': [p['name']] + p['aliases'],
                         'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + tag)]})
     persons.sort(key=lambda p: int(p['personId']))
-    print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered")
+    date_held_terms(rows.get('dated', []), tag, a.write)
+    print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered"
+          + (f", {len(rows['dated'])} terms of other steps dated or cited" if rows.get('dated') else ''))
     if not a.write:
         return
     dump(books['out'], {'schemaVersion': 1, 'description': books['description'], 'tenures': tenures})

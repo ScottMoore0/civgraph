@@ -28,6 +28,7 @@ export default definePlugin({
     { id: 'potter-limerick-mayors', title: 'Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick City Council, 2007)', rights: 'facts-with-citation', note: 'Names, terms, dates of birth and death and occupations only, each cited to its page; no text is copied. Dates of birth of holders who may be living are given in full (owner, 26 Dec 2026).' },
     { id: 'dublin-calendar-ancient-records', title: 'Calendar of Ancient Records of Dublin, vols. 1-4, 6-13, 16 and 18 (J. T. Gilbert, R. M. Gilbert and J. F. Weldrick, eds., Dublin, 1889-1922)', rights: 'public-domain', note: 'Names, offices and years only, each cited to its volume and page; the volumes held are texts read by machine.' },
     { id: 'irish-municipal-council-books', title: 'The council books of Cork (1876) and Youghal (1878), ed. Richard Caulfield, and the Town Book of Belfast (1892), ed. Robert M. Young', rights: 'public-domain', note: 'Names, offices and years only, each cited to its page.' },
+    { id: 'belfast-gazette', title: 'Belfast Gazette, 1922 to 2026: notices of appointment and election', publisher: 'The Stationery Office', url: 'https://www.thegazette.co.uk/Belfast', rights: 'OGL', licence: 'Open Government Licence v3.0', note: 'Names, offices and dates only, each cited to its issue, date and page; no address, no text and no scan is published.' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -260,6 +261,12 @@ export default definePlugin({
     'dib-bishops': {
       title: 'Load the bishops of the Dictionary of Irish Biography (data/offices/tenures/dictionary-of-irish-biography-2009.json, persons from 920001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dib', '--rows', '{input:dibBishops}', '--write'],
+    },
+    // The appointments printed in the Belfast Gazette (w68-gazette). After every step above that writes the ministers, judges and high sheriffs of
+    // Northern Ireland: it gives their terms the day the notice prints, in the file each term is in. Its rows are in the repository.
+    'belfast-gazette': {
+      title: 'Load the ministers, lieutenants, high sheriffs, senators and judges of Northern Ireland from the Belfast Gazette 1922-2026 (data/offices/tenures/belfast-gazette.json, seventeen new offices, the dates of 131 terms held, persons from 950001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette', '--rows', 'data/facts/belfast-gazette-offices.json', '--write'],
     },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
     // living needs an office or an election (birth_date_rule.py).

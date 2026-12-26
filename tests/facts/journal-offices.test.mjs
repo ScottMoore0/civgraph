@@ -69,7 +69,7 @@ test('the committed tenures: an end and a still-in-post date never together, eve
   const files = ['data/offices/tenures/journal-articles.json', 'data/offices/tenures/irish-parliament.json', 'data/offices/tenures/irish-parliament-offices.json', 'data/offices/tenures/journal-stage5.json', 'data/offices/tenures/academic-w59.json', 'data/offices/tenures/academic-w59-judges.json', 'data/offices/tenures/academic-w59-leaders.json',
     'data/offices/tenures/academic-w59-pre1801.json', 'data/offices/tenures/academic-w60-protectorate.json', 'data/offices/tenures/ni-yearbooks.json', 'data/offices/tenures/books-office-holders.json', 'data/offices/tenures/ulster-directories.json', 'data/offices/tenures/council-directories.json', 'data/offices/tenures/council-minute-books.json',
     'data/offices/tenures/directory-1981-whos-who-1973.json', 'data/offices/tenures/books-limerick-mayors.json', 'data/offices/tenures/books-limerick-sheriffs.json', 'data/offices/tenures/dictionary-of-irish-biography-2009.json',
-    'data/offices/tenures/books-old-mayors.json', 'data/offices/tenures/books-county-histories.json', 'data/offices/tenures/udaras-na-gaeltachta.json'];
+    'data/offices/tenures/books-old-mayors.json', 'data/offices/tenures/books-county-histories.json', 'data/offices/tenures/udaras-na-gaeltachta.json', 'data/offices/tenures/belfast-gazette.json'];
   const tenures = files.flatMap((f) => readJson(f).tenures);
   assert.ok(tenures.length > 400, 'tenures load');
   for (const t of tenures) {
@@ -81,8 +81,9 @@ test('the committed tenures: an end and a still-in-post date never together, eve
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), `${p.personId} ${p.displayName}: registered here but holds nothing here`);
   // the owner's rule (4 Dec 2026): a peer named only by his title is not registered (as the Irish Parliament import).
+  // Lord Anthony Hamilton is a younger son too, as the Belfast Gazette names him.
   // Duke is the forename of Duke Crofton, esq., of Lakefield (Thom's Directory 1857, p. 890); a younger son is Lord with his own name
-  for (const p of persons) assert.ok(['Duke Crofton', 'Lord John T. Browne', 'Lord Maurice Fitzgerald'].includes(p.displayName) || !/^(the\s+)?(\d+\w*\s+)?(duke|earl|marquess|marquis|viscount|lord|baron)\b/i.test(p.displayName), `${p.displayName}: title only`);
+  for (const p of persons) assert.ok(['Duke Crofton', 'Lord John T. Browne', 'Lord Maurice Fitzgerald', 'Lord Anthony Hamilton'].includes(p.displayName) || !/^(the\s+)?(\d+\w*\s+)?(duke|earl|marquess|marquis|viscount|lord|baron)\b/i.test(p.displayName), `${p.displayName}: title only`);
 });
 
 test('the Irish Parliament importer refuses a run that would move a published person id', { skip }, () => {

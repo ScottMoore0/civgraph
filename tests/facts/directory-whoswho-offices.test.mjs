@@ -15,6 +15,8 @@ const register = readJson('data/facts/directory-whoswho-register.json').persons;
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 916001 && +p.personId <= 916999);
 const personFacts = (kind) => readJson(`data/elections/persons/reference-${kind}.json`).people;
 const officeById = new Map(offices.map((o) => [o.id, o]));
+// The Belfast Gazette's notices give some of these terms their day (tests/facts/belfast-gazette.test.mjs).
+const byGazette = (t) => t.citations.some((c) => (c.fact || '').endsWith('@w68-gazette'));
 const BOOK = "Who's Who, What's What and Where in Ireland";
 /** The Dictionary of Irish Biography gives some of these bishops an exact start or an end (w68-offices; owner, 26 Dec 2026). */
 const byDictionary = (t) => t.citations.some((c) => c.fact.startsWith('dib2009-'));
@@ -31,7 +33,7 @@ test('a list shows who was in post; a term has a start only where a life gives i
 
 test('a reader\'s note stands only on an undated list, and is one of the registered texts', () => {
   for (const t of tenures) for (const c of t.citations) {
-    if (c.readerNote) assert.ok(t.startBy && ([texts.source_iad1981, texts.source_iww1973].includes(c.readerNote) || c.readerNote.startsWith(texts.source_dib2009.replace('{date}', ''))), `${t.id}: ${c.readerNote}`);
+    if (c.readerNote) assert.ok((t.startBy || byGazette(t)) && ([texts.source_iad1981, texts.source_iww1973].includes(c.readerNote) || c.readerNote.startsWith(texts.source_dib2009.replace('{date}', ''))), `${t.id}: ${c.readerNote}`);
     if (t.startBy === '1980-11-07') assert.equal(c.readerNote, undefined, `${t.id}: the book dates that list`);
   }
 });
@@ -54,7 +56,7 @@ test('the High Sheriffs of Northern Ireland counties are offices apart from thos
   assert.equal(sheriffs.length, 12);
   for (const t of sheriffs) {
     assert.equal(officeById.get(t.officeId).institution, 'ni-county-offices');
-    assert.equal(t.note, `High Sheriff for ${t.start}`);
+    assert.equal(t.note, `High Sheriff for ${t.start.slice(0, 4)}`);
   }
   // the lives of McFarland and McCormick say "High Sheriff Londonderry": county or city is not said
   assert.deepEqual(sheriffs.filter((t) => t.officeId.endsWith('londonderry')).map((t) => t.personId), ['104076']);

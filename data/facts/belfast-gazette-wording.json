@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "about": "The words the Belfast Gazette import (scripts/ingest/facts/import_books_offices.py --set belfast-gazette) puts before readers: the notes on its terms and the names of its new offices. Drafts until the owner approves them (data/owner-wording.json).",
+ "texts": {
+  "note_sheriff_year": "High Sheriff for {year}",
+  "note_sheriff_june": "High Sheriff for the year June {year} to June {next}",
+  "note_sheriff_remainder": "High Sheriff for the remainder of {year}",
+  "note_financial": "Styled Parliamentary and Financial Secretary",
+  "office_ni-senator": "Senator, Parliament of Northern Ireland",
+  "office_ni-parliamentary-secretary-finance": "Parliamentary Secretary, Ministry of Finance (Northern Ireland)",
+  "office_ni-parliamentary-secretary-labour": "Parliamentary Secretary, Ministry of Labour (Northern Ireland)",
+  "office_ni-parliamentary-secretary-public-security": "Parliamentary Secretary, Ministry of Public Security (Northern Ireland)",
+  "office_ni-parliamentary-secretary-health-and-local-government": "Parliamentary Secretary, Ministry of Health and Local Government (Northern Ireland)",
+  "office_ni-minister-without-portfolio": "Minister without Portfolio (Northern Ireland)",
+  "office_ni-deputy-attorney-general": "Deputy Attorney General for Northern Ireland",
+  "office_recorder-of-belfast": "Recorder of Belfast",
+  "office_recorder-of-londonderry": "Recorder of Londonderry",
+  "office_ni-high-sheriff-londonderry-city": "High Sheriff of the City of Londonderry",
+  "office_lord-lieutenant-belfast": "Lord Lieutenant of the City of Belfast",
+  "office_vice-lieutenant-belfast": "Vice-Lieutenant of the City of Belfast",
+  "office_vice-lieutenant-londonderry-city": "Vice-Lieutenant of the City of Londonderry",
+  "office_vice-lieutenant-county-tyrone": "Vice-Lieutenant of County Tyrone",
+  "office_vice-lieutenant-county-fermanagh": "Vice-Lieutenant of County Fermanagh",
+  "office_vice-lieutenant-county-armagh": "Vice-Lieutenant of County Armagh",
+  "office_ni-minister-in-the-senate": "Minister in the Senate (Northern Ireland)"
+ }
+}
