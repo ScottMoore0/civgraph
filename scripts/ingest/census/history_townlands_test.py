@@ -348,6 +348,35 @@ class Figures(unittest.TestCase):
         r.reads = {'readM': c}
         self.assertEqual(r.settle('p1891')[:2], (None, False))
 
+    def test_houses_printed_once_for_several_lines_are_blank(self):
+        # Dairylands, Antrim: 518 people and 83 houses in 1851 for it and four other townlands together; 20 houses of its own in 1871
+        def own():
+            return {'1': {'1851': [line('1851', '1', 'Dairylands', '', None, {'p1851': 518, 'h1851': 83, 'hi1851': 80})],
+                          T.IMAGES: [line(T.IMAGES, '1', 'Dairylands', '', None, {'p1851': 518, 'h1851': 83, 'h1871': 20})]}}
+        bracket = {'county': 'Antrim', 'townlands': {'1': 'Dairyland', '2': 'Straid'}, 'years': [1841, 1851, 1861]}
+        books = own()
+        self.assertEqual(T.figure(books['1'], 1851, 'h', {}), (83, True))
+        self.assertEqual(T.printed_for_several(books, 'Antrim', [bracket]), ['2'])
+        for kind in ('p', 'h', 'hi'):
+            self.assertEqual(T.figure(books['1'], 1851, kind, {}), (None, False))
+        self.assertEqual(T.total(books['1'][T.IMAGES], 'h1871')[0], 20)
+        books = own()
+        self.assertEqual(T.printed_for_several(books, 'Down', [bracket]), [])       # another county's
+        self.assertEqual(T.figure(books['1'], 1851, 'h', {}), (83, True))
+
+    def test_a_bracket_on_the_people_is_on_the_houses(self):
+        r = line('1851', '1', 'Rath-beg', '', None, {'p1841': 158, 'h1841': 25, 'h1851': 11})
+        r.reads = {'read': {'p1841': (158, True), 'p1851': (78, False)}}
+        self.assertIsNone(T.total([r], 'h1841'))
+        self.assertEqual(T.total([r], 'h1851')[0], 11)
+        r.reads['read2'] = {'p1841': (158, False)}      # one reader is enough
+        self.assertIsNone(T.total([r], 'h1841'))
+
+    def test_the_list_of_brackets(self):
+        for b in json.loads(T.JOINT.read_text(encoding='utf-8')):
+            self.assertTrue(b['county'] and b['printed'] and len(b['townlands']) > 1, b)
+            self.assertTrue(set(b['years']) <= set(T.YEARS), b)
+
     def test_a_valuation_run_together_is_taken_apart_by_the_other_books(self):
         self.assertEqual(readings.ran_together((18615, 0, 0), .5, 372), (186, 15, 0))
         self.assertIsNone(readings.ran_together((186, 0, 0), .5, 372))

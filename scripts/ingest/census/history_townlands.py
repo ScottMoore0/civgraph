@@ -34,7 +34,8 @@ Which townland a printed line is: its name within its parish (townland_census_ma
 the map's or another book's. The parish or the area must agree, or the line is no townland's. Two lines are added
 together only where the book splits one townland: their names say "part of", or their acres together are the townland's.
 Otherwise each goes to the townland of its own parish and acres, and where neither settles it, none of them is used.
-A figure printed once for several lines (a bracket) is no single townland's, and is left out.
+A figure printed once for several lines (a bracket) is no single townland's, and is left out: those the readings marked, and
+those of townland-joint-figures.json, seen on the page afterwards (printed_for_several).
 """
 import collections
 import copy
@@ -70,6 +71,9 @@ PENCE_CUT_OFF = {('Queen_s', '1911'), ('Clare', '1901')}
 # of 1891 and 1911 have 178.
 LEFT_OUT = {('Tipperary', '1901', 97, 1707, 'p1891'), ('Tipperary', '1891', 39, 1478, 'p1861')}      # the second: Killeisk, a blotted digit
 STRICT = os.environ.get('TOWNLAND_STRICT') == '1'
+# Townlands whose people and houses the books print once, under a bracket, for all of them together: county, the townlands (id and
+# name), the years, and where it was seen. The tables have no form for a shared figure, so those cells are left blank.
+JOINT = HERE / 'townland-joint-figures.json'
 
 
 def written(name):
@@ -1042,9 +1046,18 @@ def group_col(column):
     return {'p': 'p', 'm': 'p', 'f': 'p'}.get(column[0], 'h')
 
 
+def shared(r, column):
+    """Whether a line prints the figure once for several lines, as any reader of it saw. A bracket on a year's people is on its
+    houses too: so on the page wherever one was looked at (December 2026)."""
+    columns = {column, f'p{column[-4:]}'} if column[0] == 'h' else {column}
+    return any(joint for c in r.reads.values() for m, (_, joint) in c.items() if m in columns)
+
+
 def total(rows, column):
     """(sum of a column over a townland's lines, whether every line's stands, on what), or None where a line lacks it."""
     if not rows:
+        return None
+    if any(shared(r, column) for r in rows):
         return None
     if column[0] == 'p':
         got = [r.settle(column) for r in rows]
@@ -1053,6 +1066,20 @@ def total(rows, column):
     if any(v is None for v, _, _ in got):
         return None
     return sum(v for v, _, _ in got), all(ok for _, ok, _ in got), 'two readings' if all(h == 'two readings' for _, _, h in got) else 'total'
+
+
+def printed_for_several(own, slug, brackets):
+    """Marks the people of townland-joint-figures.json's years as printed for several lines, on every line of its townlands: no
+    table then gives them, or the houses (shared), as one townland's own. Returns the townlands of the list with no line."""
+    idle = []
+    for b in brackets:
+        for i in b['townlands'] if b['county'] == COUNTIES.get(slug, slug) else ():
+            rows = [r for lines in own.get(i, {}).values() for r in lines]
+            for r in rows:
+                r.reads['printed for several'] = {f'p{y}': (None, True) for y in b['years']}
+            if not rows:
+                idle.append(i)
+    return idle
 
 
 def figure(own, year, kind, ground, differ=None):
@@ -1067,7 +1094,7 @@ def votes(own, year, kind):
     """{book: (figure, whether two readings of it agree)} for the county books, the 1861 and 1871 volumes and the 1881 book;
     None where a book prints the figure once for several lines: the others may do the same."""
     column = f'{kind}{year}'
-    if any(joint for rows in own.values() for r in rows for c in r.reads.values() for m, (_, joint) in c.items() if m == column):
+    if any(shared(r, column) for rows in own.values() for r in rows):
         return None
     out = {b: t[:2] for b in (*BOOKS_OF[year], *TOWNLAND_VOLUMES) if (t := total(own.get(b), column))}
     for b in {*TOWNLAND_VOLUMES} & {*out}:
@@ -1522,6 +1549,7 @@ def county(slug, series, land_dir, sizes):
         for r in rows:
             own[r.id][book].append(r)
         n[f'lines of the {book} volume'] = len(rows)
+    n['townlands of a bracket with no line'] = len(printed_for_several(own, slug, json.loads(JOINT.read_text(encoding='utf-8'))))
     twice = same_ground(gaz, sizes)
     for i, j in twice.items():
         # drawn twice: whichever record has a book's lines, both have the figures

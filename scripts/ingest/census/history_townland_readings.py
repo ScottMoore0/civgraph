@@ -192,7 +192,7 @@ def read_again(books, folder, slug):
             r, houses = here[0], [{m: v for m, v in c.items() if m[0] == 'h'} for c in x['readings']]
             n['lines read again'] += 1
             for i, c in enumerate(x['readings']):
-                r.reads[f'again{i + 1}'] = {m: (v, m in x['joint']) for m, v in c.items() if m[0] == 'p'}
+                r.reads[f'again{i + 1}'] = {m: (v, m in x['joint']) for m, v in c.items() if m[0] == 'p' or m[0] == 'h' and m in x['joint']}
             for year in {m[-4:] for m in houses[0]} if len(houses) == 2 else ():
                 a, b = ({k: h.get(f'{k}{year}') for k in ('hi', 'hu', 'hb', 'h')} for h in houses)
                 if a == b and None not in a.values() and a['hi'] + a['hu'] + a['hb'] == a['h']:
