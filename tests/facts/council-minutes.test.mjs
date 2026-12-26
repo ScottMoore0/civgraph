@@ -70,7 +70,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for: [^.]+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman): \d+ \w+ \d{4})$/;
+  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman): \d+ \w+ \d{4})$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 
@@ -89,4 +89,11 @@ test('no term is held by a number an accepted join retired', () => {
   for (const file of ['council-minute-books', 'council-directories']) {
     assert.deepEqual(json(`data/offices/tenures/${file}.json`).tenures.filter((/** @type {any} */ t) => retired.has(t.personId)), [], file);
   }
+});
+
+test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1899 aldermen, and one John Cronin in each of two wards', () => {
+  const council = (/** @type {string} */ date) => [...sitting('alderman-limerick-corporation', date), ...sitting('councillor-limerick-corporation', date)];
+  for (const date of ['1899-01-23', '1920-01-30', '1925-06-30']) assert.equal(new Set(council(date).map((t) => t.personId)).size, 40, date);
+  assert.equal(sitting('alderman-limerick-corporation', '1899-01-23').length, 8);
+  assert.equal(council('1925-06-30').filter((t) => names.get(t.personId) === 'John Cronin').length, 2);
 });

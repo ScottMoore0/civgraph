@@ -61,6 +61,7 @@ COUNCILS = {
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
     'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
+    'limerick-corporation': ('Limerick Corporation', 'limerick-corporation', 'Limerick Archives', 944201),
 }
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'),
