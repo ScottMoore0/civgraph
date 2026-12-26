@@ -27,7 +27,9 @@ in nine county and town histories. The same rule of names. Run it after old-mayo
 --set belfast-gazette (w68-gazette): the appointments printed in the Belfast Gazette, 1922 to 2026: ministers and parliamentary secretaries,
 lord and vice lieutenants, high sheriffs, senators and judges of Northern Ireland. Its rows are in the repository,
 data/facts/belfast-gazette-offices.json, read by eye from the page and checked against its text. Its "dated" rows are terms other steps
-wrote: the term keeps its id and gets the day the notice prints and the notice as a source. Run it after every step that writes those terms.
+wrote: the term keeps its id and gets the day the notice prints and the notice as a source, and where the row "corrects" the year of another
+book, a second source that agrees with the notice. Its "honours" rows add a notice to an entry of honours.json. Run it after every step that
+writes those terms, and after import_journal_person_facts.py.
 
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
@@ -36,7 +38,8 @@ appointment, and an end found as its note says, are dates of the term itself. In
 the years of other terms too, printed with the post.
 
 Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001). The committed register fixes which id is whose: an id is
-never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end).
+never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
+registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
 Inputs (outside the repository):
   --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures;
@@ -44,11 +47,13 @@ Inputs (outside the repository):
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
-  data/elections/persons/non-candidate-persons.json (the set's block of ids), and for "dated" rows the file each term is in
+  data/elections/persons/non-candidate-persons.json (the set's block of ids), for "dated" rows the file each term is in, and for
+  "honours" rows data/elections/persons/honours.json
 
 A second run writes every file byte for byte.
 """
 import argparse
+import csv
 import json
 import os
 import re
@@ -59,6 +64,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OFFICES_FILE = os.path.join(REPO, 'data', 'offices', 'offices.json')
 TENURES_DIR = os.path.join(REPO, 'data', 'offices', 'tenures')
 NONCAND_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'non-candidate-persons.json')
+HONOURS_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'honours.json')
+MERGES_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'person_id_confirmed_merges.csv')
 FACTS_DIR = os.path.join(REPO, 'data', 'facts')
 WORDING_FILE = os.path.join(FACTS_DIR, 'books-offices-wording.json')
 # A set of books: its files, its block of registered ids (never shared, moved or used again) and what its file says of itself.
@@ -146,10 +153,10 @@ SETS = {
         'tag': '@w68-gazette',
         'description': (
             'Appointments printed in the Belfast Gazette, 1922 to 2026: ministers and parliamentary secretaries of the Government of Northern '
-            'Ireland, lord and vice lieutenants, high sheriffs, senators and judges. A start is the day of appointment or election the notice '
+            'Ireland, lord and vice lieutenants, high sheriffs, senators, judges and the commissioners who replaced councils. A start is the day of appointment or election the notice '
             'prints; startBy is the date of the notice where it prints none; a sheriff whose notice gives only the year has the year. Each term '
-            'has its issue, date and page. High sheriffs of 1986 to 1990, 2005, 2006 and 2008, and of the county boroughs of 1964, were not '
-            'found. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette from data/facts/belfast-gazette-offices.json '
+            'has its issue, date and page. High sheriffs of 1986 to 1990, 2005, 2006 and 2008, of the county boroughs of 1964 and of Belfast in 1974 were '
+            'not found. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette from data/facts/belfast-gazette-offices.json '
             '(w68-gazette).'),
     },
 }
@@ -218,6 +225,37 @@ def citation(c, words, start_by, tag):
     return out
 
 
+def joined_since():
+    """A number a confirmed merge retired -> the person it answers with now."""
+    with open(MERGES_FILE, encoding='utf-8', newline='') as fh:
+        keep = {r['drop']: r['keep'] for r in csv.DictReader(fh)}
+    out = {}
+    for old in keep:
+        new = old
+        while new in keep:
+            new = keep[new]
+        out[old] = new
+    return out
+
+
+def cite_honours(rows, notice, tag, write):
+    """Add the notices to entries of honours.json another step wrote: the entry keeps its id, its dates and its own sources."""
+    if not rows:
+        return
+    doc = load(HONOURS_FILE)
+    entries = {h['id']: h for h in doc['honours']}
+    for r in rows:
+        h = entries.get(r['id'])
+        if not h or h['personId'] != r['personId'] or h.get('ended') not in (None, r.get('ended')):
+            fail(f"{r['id']}: no such honour of {r['personId']}, or it ended another way")
+        mine = [dict(notice[c['notice']], fact=c['notice'] + tag, **{k: c[k] for k in ('readerNote',) if c.get(k)}) for c in r['citations']]
+        if r.get('ended'):
+            h['ended'] = r['ended']
+        h['citations'] = [c for c in h['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine
+    if write:
+        dump(HONOURS_FILE, doc)
+
+
 def date_held_terms(rows, tag, write):
     """Give terms other steps wrote the start a notice prints, and the notice. The term stays in its file and keeps its id; a term that is
     neither as the row found it nor as the row leaves it has changed since the rows were made, and stops the step."""
@@ -238,6 +276,10 @@ def date_held_terms(rows, tag, write):
             t = {**t, 'startBy': r['startBy']}
         if r.get('began') and not t.get('began'):
             t = {**t, 'began': r['began']}
+        if r.get('end'):
+            if t.get('end') not in (None, r['end']):
+                fail(f"{r['id']}: the term has another end ({t['end']})")
+            t = {**t, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
         mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
         t = {**t, 'citations': [c for c in t['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine}
         doc['tenures'][found[0]] = t
@@ -297,8 +339,12 @@ def main():
         if f.endswith('.json') and f != os.path.basename(books['out']):
             taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
     tenures = []
+    joined = joined_since()
     for r in rows['tenures']:
         pid = ids[r['person'][1:]] if r['person'].startswith('+') else r['person']
+        if r['person'].startswith('+') and pid in joined:
+            r['matchedBy'] = f'the person Civgraph holds: {pid} is joined to {joined[pid]} in person_id_confirmed_merges.csv, which gives the proof'
+        pid = joined.get(pid, pid)
         pid, proof = SETTLED_PERSONS.get((pid, r['officeId'], r.get('start')), (pid, None))
         if not re.fullmatch(r'[1-9]\d*', pid) or r['officeId'] not in have_o or bool(r.get('start')) == bool(r.get('startBy')):
             fail(f"{r['officeId']}: person {pid!r}, start {r.get('start')!r}, in post by {r.get('startBy')!r}")
@@ -322,10 +368,13 @@ def main():
 
     persons = []
     for p in here:
+        if ids[p['key']] in joined:
+            continue
         persons.append({'personId': ids[p['key']], 'key': p['name'].lower(), 'displayName': p['name'], 'aliases': [p['name']] + p['aliases'],
                         'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + tag)]})
     persons.sort(key=lambda p: int(p['personId']))
     date_held_terms(rows.get('dated', []), tag, a.write)
+    cite_honours(rows.get('honours'), notice, tag, a.write)
     print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered"
           + (f", {len(rows['dated'])} terms of other steps dated or cited" if rows.get('dated') else ''))
     if not a.write:

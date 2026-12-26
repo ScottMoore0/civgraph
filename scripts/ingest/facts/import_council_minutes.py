@@ -8,7 +8,10 @@ deaths and secretaries, read by eye on the page images. Facts only, each cited t
 What the minutes show. A list at a first meeting shows who sat that day. It gives no votes and no date of election, so the tenure has no start:
 `startBy` is the first meeting that names the person and `stillInPostOn` the last of an unbroken run of the councils read. `began` is "elected"
 only where the minutes say so of the list. A co-option, a chairman's election and a resignation have the date of the meeting. A death has the
-date the minutes give; where they give none, the note has the meeting that reported it and there is no end. Until 1925 the chairmen of the
+date the minutes give; where they give none, the note has the meeting that reported it and there is no end. The books of Limerick Corporation
+for 1841 to 1898 report every November election and most by-elections, with the day of the poll: there a term starts on that day and ends on the
+day the member's seat was filled again (a councillor sat three years before 1853 and four after, an alderman six), or, for the last members, when
+the council of 1899 took over. Until 1925 the chairmen of the
 rural district councils sat on the county council by right: they are chairmen of their districts here, not members elected to the county.
 
 Who is joined to whom. A person Civgraph holds is used only where the name and two further facts agree (owner, 23 Dec 2026). Everyone else is
@@ -47,7 +50,7 @@ REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
     'Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the '
-    'councils\' own minute books, from 1899, and of Ballinasloe Town Commissioners from 1841. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
+    'councils\' own minute books, from 1899, and of Limerick Corporation and Ballinasloe Town Commissioners from 1841. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')
 # a council of the rows (a town's is the site's id of it) -> its name, its institution on the site, who holds the books, the first number of its people
