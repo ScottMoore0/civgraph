@@ -11,22 +11,22 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite')) || Boolean(process.env['PARITY_BASE_URL']);
 
-/** [election, contest as stored, whether to click the area as well] */
+/** [election, contest as stored, a place in or near its area where the area is clicked as well] */
 const SAMPLE = [
   ['ireland-local__2024-06-07', 'Athlone (Westmeath)', false],
   ['ireland-local__2009-06-05', 'Athlone (Roscommon)', false],
   ['dail-eireann__1918-12-14', 'Waterford County', false],
-  ['dail-eireann__1948-02-04', 'Dublin North East', true],
-  ['dail-eireann__1977-06-16', 'Dublin Cabra', true],
+  ['dail-eireann__1948-02-04', 'Dublin North East', [-6.2, 53.38]],
+  ['dail-eireann__1977-06-16', 'Dublin Cabra', [-6.29, 53.37]],
   ['dail-eireann__2011-10-27', 'Dublin West', false],
-  ['dail-eireann__2024-11-29', 'Dublin Bay North', true],
+  ['dail-eireann__2024-11-29', 'Dublin Bay North', [-6.17, 53.38]],
   ['house-of-commons-of-the-united-kingdom__1885-11-24', 'Cork City', false],
-  ['house-of-commons-of-the-united-kingdom__2024-07-04', 'Belfast East', true],
-  ['parliament-of-northern-ireland__1929-05-22', 'Belfast Ballynafeigh', true],
+  ['house-of-commons-of-the-united-kingdom__2024-07-04', 'Belfast East', [-5.86, 54.59]],
+  ['parliament-of-northern-ireland__1929-05-22', 'Belfast Ballynafeigh', [-5.92, 54.57]],
   ['northern-ireland-assembly__1973-06-28', 'Belfast East', false],
-  ['northern-ireland-assembly__2022-05-05', 'Belfast North', true],
+  ['northern-ireland-assembly__2022-05-05', 'Belfast North', [-5.93, 54.63]],
   ['northern-ireland-constitutional-convention__1975-05-01', 'Belfast East', false],
-  ['local-government-local-government-districts__1981-05-20', 'Belfast Area C', true],
+  ['local-government-local-government-districts__1981-05-20', 'Belfast Area C', [-5.95, 54.56]],
   ['local-government-local-government-districts__2023-05-18', 'Bangor Central', false],
   ['belfast-county-borough-council__1946-09-18', "St Anne's", false],
 ];
@@ -72,23 +72,19 @@ async function expectStoredCandidates(page, stored) {
 }
 
 /** Back to the whole election, then a real click on the area where the map draws it. */
-async function clickArea(page, name, stored) {
+async function clickArea(page, name, centre, stored) {
   await page.locator('#electionPaneBack').click();
+  await page.evaluate((center) => window.__civgraphTest2.mapController.map.jumpTo({ center, zoom: 11 }), centre);
   const point = await page.waitForFunction((wanted) => {
     const map = window.__civgraphTest2.mapController.map;
     const plain = (text) => String(text || '').normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
     const isArea = (f) => f.layer.type === 'fill' && Object.values(f.properties || {}).some((v) => typeof v === 'string' && plain(v) === wanted);
     const [first] = map.queryRenderedFeatures().filter(isArea);
     if (!first || map.isMoving()) return null;
-    const flat = first.geometry.coordinates.flat(Infinity);
-    const xs = flat.filter((_, i) => i % 2 === 0), ys = flat.filter((_, i) => i % 2 === 1);
-    const box = map.project([Math.min(...xs), Math.max(...ys)]), far = map.project([Math.max(...xs), Math.min(...ys)]);
-    if (far.x - box.x < 60 && far.y - box.y < 60) { map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { animate: false, maxZoom: 14 }); return null; }
     const canvas = map.getCanvas().getBoundingClientRect();
-    for (let i = 1; i < 20; i += 1) for (let j = 1; j < 20; j += 1) {
-      const x = box.x + ((far.x - box.x) * i) / 20, y = box.y + ((far.y - box.y) * j) / 20;
+    for (let x = 20; x < canvas.width; x += 12) for (let y = 20; y < canvas.height; y += 12) {
       if (document.elementFromPoint(canvas.left + x, canvas.top + y) !== map.getCanvas()) continue;
-      if ([[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].every(([dx, dy]) => map.queryRenderedFeatures([x + dx, y + dy]).some(isArea))) return { x: canvas.left + x, y: canvas.top + y };
+      if ([[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]].every(([dx, dy]) => map.queryRenderedFeatures([x + dx, y + dy]).some(isArea))) return { x: canvas.left + x, y: canvas.top + y };
     }
     return null;
   }, plain(name), { timeout: 45000, polling: 1000 });
@@ -114,7 +110,7 @@ for (const [width, height, device] of [[1280, 850, 'computer'], [390, 844, 'phon
         await page.goto(`/maps/#${new URLSearchParams({ electionBody: item.body, electionDate: key.split('__')[1], electionSelected: selected })}`);
         await expect(page.locator('#electionPaneTitle')).toContainText(name.split(' (')[0], { timeout: 60000 });
         await expectStoredCandidates(page, stored);
-        if (click && device === 'computer') await clickArea(page, name, stored);
+        if (click && device === 'computer') await clickArea(page, name, click, stored);
       });
     }
   });

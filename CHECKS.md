@@ -29,8 +29,10 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
 
 **2. Full local.**
 - `check:full` is tier 1, then `records:check` (the records database tests in
-  `tests/records/`), `test:browser:maps` (the map app at `/maps/`, and the retired apps' service workers), `test:catalogue` and
-  `test:i18n`. The last two serve the tree through `tools/dev-site/server.mjs`, which
+  `tests/records/`), `test:browser:maps` (the map app at `/maps/`, and the retired apps' service workers), `test:browser:engines` (the main tasks
+  in Chromium, Firefox and WebKit, which is Safari's engine, at computer and phone width; once: `npx playwright install firefox
+  webkit`; it reads the maps' published layers, so it is not in CI), `test:catalogue` and
+  `test:i18n`. The last two suites serve the tree through `tools/dev-site/server.mjs`, which
   answers the map APIs (`/_api/layers`, `/_api/catalogue`) from the working tree and the
   records API (`/_api/parties`, `/_api/persons`, `/_api/elections` and the other routes that
   read only the records database) from `tmp/records` through `packages/loader/src/local-api.mjs`,

@@ -234,7 +234,7 @@ test.describe('Civgraph Elections: el-fixes', () => {
     test(`a phone reads a contest without sliding the page sideways: ${slug}`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`/elections/${slug}/`);
-      await page.locator('table.el-sheet, .el-stepper').first().waitFor();
+      await page.locator('#el-result').waitFor();
       await page.waitForLoadState('networkidle');
       expect(await overflow(page)).toBe(0);
     });
