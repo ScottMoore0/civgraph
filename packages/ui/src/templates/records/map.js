@@ -86,6 +86,9 @@ export const downloadName = (url) => {
   try { return decodeURIComponent(name); } catch { return name; }
 };
 
+/** Whether an address is a pattern of tiles ({z}/{x}/{y}), which nothing answers as it stands. @param {string} url */
+const isPattern = (url) => /\{[a-z]\}/.test(url);
+
 /**
  * The map's files, each once (by address): its downloads, then its source files.
  * @param {MapRecord} record
@@ -178,7 +181,8 @@ export function mapBody(record, { canonical, links } = {}) {
         label: 'Downloads',
         cards: true,
         columns: [{ label: 'Download', rowHeader: true }, { label: 'File' }],
-        rows: files.map((f) => [f.label, link(f.url, downloadName(f.url) || f.url)]),
+        // A tile address is a pattern for a map program, not a file: shown to copy, never a link.
+        rows: files.map((f) => [f.label, isPattern(f.url) ? f.url : link(f.url, downloadName(f.url) || f.url)]),
       }),
     }),
     recordSection({
@@ -236,7 +240,7 @@ export function mapBody(record, { canonical, links } = {}) {
     ...(names.length ? { creator: names.map((name) => ({ '@type': 'Organization', name })) } : {}),
     ...(years ? { temporalCoverage: years.replace('–', '/') } : {}),
     ...(thumb ? { image: String(thumb.url) } : {}),
-    ...(files.length ? { distribution: files.map((f) => ({ '@type': 'DataDownload', contentUrl: f.url, encodingFormat: f.label })) } : {}),
+    ...(files.some((f) => !isPattern(f.url)) ? { distribution: files.filter((f) => !isPattern(f.url)).map((f) => ({ '@type': 'DataDownload', contentUrl: f.url, encodingFormat: f.label })) } : {}),
   };
   return { body, jsonLd };
 }

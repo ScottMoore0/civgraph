@@ -14,3 +14,13 @@ test('no register of interests entry on the site has lost a letter', async () =>
   const broken = readdirSync(dir).filter((file) => readFileSync(new URL(file, dir), 'utf8').includes('\ufffd'));
   assert.deepEqual(broken, []);
 });
+
+test('no approved source is named with an HTML entity, and no election file with a wiki template', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = new URL('../../data/database/approved-publication-sources-shards/', import.meta.url);
+  const records = readdirSync(dir).flatMap((file) => JSON.parse(readFileSync(new URL(file, dir), 'utf8')).items);
+  assert.ok(records.length > 1000);
+  assert.deepEqual(records.filter((r) => /&(?:[a-z]+|#\d+);/i.test(r.title)).map((r) => r.id), []);
+  const folds = readFileSync(new URL('../../data/registries/parties/label-folds.json', import.meta.url), 'utf8');
+  assert.ok(!folds.includes('{{'), 'a party label is a label, not a template');
+});

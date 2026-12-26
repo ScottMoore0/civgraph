@@ -666,6 +666,16 @@ test('page facts: sources by publisher, card references, neighbours, publisher l
   assert.deepEqual(publisherLinks(['OSNI Open Data'], ['osni']), [{ name: 'OSNI Open Data', href: '/browse/publishers/osni' }], 'one provider, one link');
 });
 
+test('a map\'s tile address is shown to copy, and is neither a link nor a file to download', () => {
+  const tiles = 'https://data.civgraph.net/data/maps/x/{z}/{x}/{y}.png';
+  const page = (downloads) => mapBody({ title: 'X', downloads }, { canonical: CANONICAL });
+  const both = page([{ label: 'xyz', url: tiles }, { label: 'GeoJSON', url: 'https://data.civgraph.net/x.geojson' }]);
+  assert.ok(render(both).includes(`<td data-label="File">${tiles}</td>`));
+  assert.ok(!render(both).includes(`href="${tiles}"`));
+  assert.deepEqual(both.jsonLd.distribution.map((d) => d.contentUrl), ['https://data.civgraph.net/x.geojson']);
+  assert.equal(page([{ label: 'xyz', url: tiles }]).jsonLd.distribution, undefined);
+});
+
 test('page facts: register text, order and sources; counts; description and text repairs', () => {
   assert.deepEqual(interestFields('Summary: Agreement - &pound;2,500.00 Regularity Of Payment: Yearly Payer Name: A and B'), {
     leading: '',
