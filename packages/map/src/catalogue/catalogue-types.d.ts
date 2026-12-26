@@ -117,6 +117,8 @@ export interface CatalogueAbout {
   credit?: string;
   /** an election's Context section: its author's words, quotations with their sources, or both */
   context?: { text?: string[]; by?: string; quotations?: Quotation[] };
+  /** a grouped entry's: what each of its elections says, under its label (packages/map/src/election-groups.mjs groupAbout) */
+  members?: Array<CatalogueAbout & { label: string }>;
 }
 
 /** A map of the catalogue as its row draws it (the document's `maps`, by id). */
