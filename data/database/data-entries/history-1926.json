@@ -1,0 +1,362 @@
+{
+ "dataEntries": [
+  {
+   "id": "roi-1926-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1926 (by District Electoral Division)",
+   "slug": "roi-1926-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1926",
+    "Acres",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population density",
+    "ded",
+    "irish free state",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, population and area (HCA25)",
+    "url": "https://data.cso.ie/table/HCA25",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA25",
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Arklow and Ennis’s divisions, so those are measured from the map."
+  },
+  {
+   "id": "roi-1926-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1926 (by District Electoral Division)",
+   "slug": "roi-1926-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1926",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Males_1926",
+    "Females_1926",
+    "Population_1926",
+    "Females_pct_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "irish free state",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, population and area (HCA25)",
+    "url": "https://data.cso.ie/table/HCA25",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA25",
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (1926)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1926",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   }
+  },
+  {
+   "id": "roi-1926-under-15-returns-ded",
+   "type": "data-entry",
+   "name": "People aged under 15 1926 (by District Electoral Division)",
+   "slug": "roi-1926-under-15-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Under_15_pct_1926",
+   "valueLabel": "Aged under 15 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Under_15_1926",
+    "Under_15_or_not_1926",
+    "Shown_with_1926",
+    "Under_15_pct_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "age",
+    "children",
+    "ded",
+    "irish free state",
+    "1926",
+    "national archives"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1926 census. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-1926-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "references": [
+    {
+     "label": "The National Archives, Ireland, permission to reuse the 1926 census",
+     "url": "https://nationalarchives.ie/search-the-1926-census-2/permission-to-reuse-census-1926/",
+     "note": "This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+    }
+   ],
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "The National Archives, Ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1926,
+   "topic": "under-15-historic",
+   "topicLabel": "People aged under 15 (early censuses)",
+   "theme": "age",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    23,
+    26,
+    28,
+    30,
+    32,
+    35
+   ],
+   "numeratorColumn": "Under_15_1926",
+   "denominator": {
+    "column": "Under_15_or_not_1926",
+    "label": "people known to be under 15 or not"
+   },
+   "noFigureNote": "No figure, or fewer than ten people in the group.",
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. Where no age can be read, the other answers on the form show whether someone is under 15."
+  },
+  {
+   "id": "roi-1926-aged-65-returns-ded",
+   "type": "data-entry",
+   "name": "People aged 65 and over 1926 (by District Electoral Division)",
+   "slug": "roi-1926-aged-65-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Aged_65_and_over_pct_1926",
+   "valueLabel": "Aged 65 and over (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Aged_65_and_over_1926",
+    "Age_answered_1926",
+    "Shown_with_1926",
+    "Aged_65_and_over_pct_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "age",
+    "older people",
+    "ded",
+    "irish free state",
+    "1926",
+    "national archives"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1926 census. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-1926-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "references": [
+    {
+     "label": "The National Archives, Ireland, permission to reuse the 1926 census",
+     "url": "https://nationalarchives.ie/search-the-1926-census-2/permission-to-reuse-census-1926/",
+     "note": "This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+    }
+   ],
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "The National Archives, Ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1926,
+   "topic": "aged-65-historic",
+   "topicLabel": "People aged 65 and over (early censuses)",
+   "theme": "age",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    15
+   ],
+   "numeratorColumn": "Aged_65_and_over_1926",
+   "denominator": {
+    "column": "Age_answered_1926",
+    "label": "people whose age is known"
+   },
+   "noFigureNote": "No figure, or fewer than ten people in the group.",
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+  }
+ ]
+}

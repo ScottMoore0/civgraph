@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 
 const texts = new Map([['i18n:a', 'One.'], ['i18n:b', 'Two.'], ['data-entry:x:legendNote', 'Two.'], ['data-entry:y:legendNote', 'Two, changed.']]);
 const textAt = (/** @type {string} */ place) => texts.get(place) ?? null;
@@ -104,4 +104,11 @@ test('a hand-edited note, or one filled with other facts, is refused', () => {
   assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1946 census. Some towns grew.'), sources),
     ['note: the note at data-entry:x:legendNote is not its approved patterns filled from its facts']);
   assert.deepEqual(wordingRefusals(patternRegister(), () => null, sources), ['note: no text at data-entry:x:legendNote']);
+});
+
+test("a map's orders are read as a line each and their source, and as nothing where it has none", () => {
+  assert.equal(ordersText({ boundaryOrders: [{ divisions: 'County Dublin', made: '1901-10-30', purposes: [['County council elections', 'from 1902'], ['Other', 'later']] }], boundaryOrdersSource: 'Report, p. 42' }),
+    'County Dublin, made 1901-10-30: County council elections from 1902; Other later\nReport, p. 42');
+  assert.equal(ordersText({}), null);
+  assert.equal(ordersText(undefined), null);
 });

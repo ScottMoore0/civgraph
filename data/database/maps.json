@@ -24910,7 +24910,54 @@
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
-      "changeNote": "The 122 divisions that had no OBJECTID (121 in what is now Northern Ireland and one in County Galway) are numbered 10001 to 10122, so that each can be selected and labelled."
+      "changeNote": "The 122 divisions that had no OBJECTID (121 in what is now Northern Ireland and one in County Galway) are numbered 10001 to 10122, so that each can be selected and labelled.",
+      "boundaryOrders": [
+        {
+          "divisions": "All 33 administrative counties and ridings",
+          "made": "1898-11-01",
+          "purposes": [
+            [
+              "First county council elections",
+              "as needed for the elections"
+            ],
+            [
+              "All other purposes",
+              "from 1 Apr 1899"
+            ]
+          ]
+        },
+        {
+          "divisions": "County Dublin",
+          "made": "1901-10-30",
+          "purposes": [
+            [
+              "County council elections",
+              "from the election of 1902"
+            ]
+          ]
+        },
+        {
+          "divisions": "Parts of Antrim, Armagh, Carlow, Cork, Down, Dublin, Kilkenny, King's County, Limerick, Louth and Wicklow",
+          "made": "1904-11-21",
+          "purposes": [
+            [
+              "County council elections",
+              "from the election of 1905"
+            ]
+          ]
+        },
+        {
+          "divisions": "Parts of Antrim, Clare, Cork, Down, Dublin, Galway, Kerry and Tipperary South Riding",
+          "made": "1907-11-13",
+          "purposes": [
+            [
+              "County council elections",
+              "from the election of 1908"
+            ]
+          ]
+        }
+      ],
+      "boundaryOrdersSource": "Local Government Board for Ireland, yearly reports: 27th, pp. 235–332; 30th, p. 42; 33rd, pp. 278–298; 36th, pp. 2–18"
     },
     {
       "id": "county-ed-1921-05-03",
@@ -61576,7 +61623,60 @@
           "type": "CSV"
         }
       ],
-      "hidden": true
+      "hidden": true,
+      "boundaryOrders": [
+        {
+          "divisions": "New urban district: Macroom",
+          "made": "1901-05-22",
+          "purposes": [
+            [
+              "All purposes",
+              "from 1 Oct 1901"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Mallow",
+          "made": "1901-09-28",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Keady",
+          "made": "1903-03-25",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Donaghadee",
+          "made": "1905-04-03",
+          "purposes": [
+            [
+              "All purposes",
+              "from 1 Jan 1906"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Arklow",
+          "made": "1909-04-22",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        }
+      ],
+      "boundaryOrdersSource": "Local Government Board for Ireland, yearly reports: 30th, pp. 57–60; 31st, p. 97; 33rd, p. xxxix; 34th, p. 268; 38th, p. 125. The orders as printed in the bills to confirm them: Mallow (1902), Keady (1903), Arklow (1910). Donaghadee: recited in the bills of 1907 and 1914"
     },
     {
       "id": "rural-urban-districts-1901",
@@ -61694,7 +61794,40 @@
           "type": "CSV"
         }
       ],
-      "hidden": true
+      "hidden": true,
+      "boundaryOrders": [
+        {
+          "divisions": "New urban district: Athy",
+          "made": "1899-11-13",
+          "purposes": [
+            [
+              "All purposes",
+              "from 1 Apr 1900"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban districts: Ballina, Carrickmacross, Castleblayney and Cavan",
+          "made": "1899-11-13",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban districts: Castlebar, Cookstown, Dungannon, Longford, Midleton, Naas, Nenagh, Omagh, Skibbereen, Strabane, Tipperary, Tullamore and Westport",
+          "made": "1899-11-14",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        }
+      ],
+      "boundaryOrdersSource": "Local Government Board for Ireland: 28th yearly report, pp. 315–318; Orders, rules and schedules under the Local Government (Ireland) Act, 1898 (1900), p. 146"
     },
     {
       "id": "administrative-counties-1899",

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
 import { rowFactsText } from '@civgraph/core/row-facts.mjs';
-import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
@@ -40,8 +40,8 @@ for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
   for (const entry of doc.dataEntries) entries.set(String(entry['id']), entry);
 }
 
-/** @type {Map<string, { id: string, dataNote?: string, references?: { label: string, note?: string }[] }>} every map by id */
-const maps = new Map((/** @type {{ maps: { id: string, dataNote?: string, references?: { label: string, note?: string }[] }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
+/** @type {Map<string, { id: string, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }>} every map by id */
+const maps = new Map((/** @type {{ maps: { id: string, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
 /** @type {Map<string, Record<string, unknown>>} the notes on electorates by id */
 const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/electorate-notes.json'), 'utf8'))).notes.map((note) => [String(note['id']), note]));
 
@@ -82,6 +82,7 @@ function textAt(place) {
     return reference?.note || referenceFieldsText(/** @type {{ fields?: import('@civgraph/core/reference-fields.mjs').ReferenceFields }} */ (reference || {}).fields) || null;
   }
   if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
+  if (kind === 'map-orders') return ordersText(maps.get(rest.join(':')));
   if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
   // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
   if (kind === 'listed-source-note') return NO_MAP_SENTENCE;
