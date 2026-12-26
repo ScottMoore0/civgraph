@@ -162,31 +162,10 @@
     "areas": 3409
    }
   },
-  "eds-connacht-1926": {
-   "CSO_ID": {
-    "source": "eds-connacht-1926-area-ids-2026-12-12.fgb",
-    "areas": 646
-   }
-  },
   "eds-connacht-2022": {
    "ED_GUID": {
     "source": "eds-connacht-2022.fgb",
     "areas": 646
-   }
-  },
-  "eds-leinster-1926": {
-   "CSO_ID": {
-    "source": "eds-leinster-1926-2026-12-09.fgb",
-    "areas": 1017,
-    "shared": [
-     {
-      "id": "03042",
-      "names": [
-       "HOWTH RURAL",
-       "HOWTH URBAN"
-      ]
-     }
-    ]
    }
   },
   "eds-leinster-2022": {
@@ -195,31 +174,10 @@
     "areas": 1264
    }
   },
-  "eds-munster-1926": {
-   "CSO_ID": {
-    "source": "eds-munster-1926-area-ids-2026-12-21.fgb",
-    "areas": 1073,
-    "shared": [
-     {
-      "id": "18086",
-      "names": [
-       "DOUGLAS",
-       "BLACKROCK"
-      ]
-     }
-    ]
-   }
-  },
   "eds-munster-2022": {
    "ED_GUID": {
     "source": "eds-munster-2022.fgb",
     "areas": 1202
-   }
-  },
-  "eds-ulster-1926": {
-   "CSO_ID": {
-    "source": "eds-ulster-1926.fgb",
-    "areas": 312
    }
   },
   "eds-ulster-2022": {
@@ -600,6 +558,60 @@
  "tables": {
   "data/census/derived/census-2011-sa.csv": {
    "SA2011": 4537
+  },
+  "data/census/derived/island/ni-2011-dea-answers.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2011-dea-people.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2011-lgd-answers.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/ni-2011-lgd-people.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/ni-2011-sa-answers.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/island/ni-2011-sa-people.csv": {
+   "GeographyCode": 4537
+  },
+  "data/census/derived/island/ni-2021-dea-answers.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2021-dea-people.csv": {
+   "Geography": 80
+  },
+  "data/census/derived/island/ni-2021-dz-answers.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/island/ni-2021-dz-people.csv": {
+   "GeographyCode": 3780
+  },
+  "data/census/derived/island/ni-2021-lgd-answers.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/ni-2021-lgd-people.csv": {
+   "GeographyCode": 11
+  },
+  "data/census/derived/island/roi-2011-county-white.csv": {
+   "Code": 34
+  },
+  "data/census/derived/island/roi-2011-lea-white.csv": {
+   "Code": 171
+  },
+  "data/census/derived/island/roi-2011-sa-white.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/island/roi-2022-county-white.csv": {
+   "Code": 31
+  },
+  "data/census/derived/island/roi-2022-lea-white.csv": {
+   "Code": 166
+  },
+  "data/census/derived/island/roi-2022-sa-white.csv": {
+   "Code": 18919
   },
   "data/census/derived/ms-a01-dea.csv": {
    "Geography": 80
@@ -1219,6 +1231,492 @@
   "data/census/derived/pobal-hp-2016-ed.csv": {
    "CSOED": 3409
   },
+  "data/census/derived/roi/census-2011-2016-county-change.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2011-2016-ed-change.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-2016-sa-change.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2011-county-age.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-birthplace.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-education.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-ethnicity.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-health.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-households.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-housing.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-identity.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-language.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-population.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-religion.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-travel.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-county-work.csv": {
+   "Code": 34
+  },
+  "data/census/derived/roi/census-2011-ed-age.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-birthplace.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-education.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-ethnicity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-health.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-households.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-housing.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-identity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-language.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-population.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-religion.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-travel.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-ed-work.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2011-lea-age.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-birthplace.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-education.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-ethnicity.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-health.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-households.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-housing.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-identity.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-language.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-population.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-religion.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-travel.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-lea-work.csv": {
+   "Code": 171
+  },
+  "data/census/derived/roi/census-2011-sa-age.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-birthplace.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-education.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-ethnicity.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-health.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-households.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-housing.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-identity.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-language.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-population.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-religion.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-travel.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2011-sa-work.csv": {
+   "Code": 18488
+  },
+  "data/census/derived/roi/census-2016-2022-county-change.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-2022-ed-change.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2016-2022-lea-change.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2016-county-age.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-birthplace.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-education.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-ethnicity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-health.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-households.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-housing.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-identity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-language.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-population.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-religion.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-travel.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-county-work.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2016-ed-age.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-birthplace.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-education.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-ethnicity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-health.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-households.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-housing.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-identity.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-language.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-population.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-religion.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-travel.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-ed-work.csv": {
+   "Code": 3409
+  },
+  "data/census/derived/roi/census-2016-lea-age.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-birthplace.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-education.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-ethnicity.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-health.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-households.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-housing.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-identity.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-language.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-population.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-religion.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-travel.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-lea-work.csv": {
+   "Code": 137
+  },
+  "data/census/derived/roi/census-2016-sa-age.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-birthplace.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-education.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-ethnicity.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-health.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-households.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-housing.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-identity.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-language.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-population.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-religion.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-travel.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2016-sa-work.csv": {
+   "Code": 18487
+  },
+  "data/census/derived/roi/census-2022-county-age.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-birthplace.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-education.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-ethnicity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-health.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-households.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-housing.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-identity.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-language.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-population.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-religion.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-travel.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-county-work.csv": {
+   "Code": 31
+  },
+  "data/census/derived/roi/census-2022-ed-age.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-birthplace.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-education.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-ethnicity.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-health.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-households.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-housing.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-identity.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-language.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-population.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-religion.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-travel.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-ed-work.csv": {
+   "Code": 3420
+  },
+  "data/census/derived/roi/census-2022-lea-age.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-birthplace.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-education.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-ethnicity.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-health.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-households.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-housing.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-identity.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-language.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-population.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-religion.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-travel.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-lea-work.csv": {
+   "Code": 166
+  },
+  "data/census/derived/roi/census-2022-sa-age.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-birthplace.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-education.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-ethnicity.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-health.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-households.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-housing.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-identity.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-language.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-population.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-religion.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-travel.csv": {
+   "Code": 18919
+  },
+  "data/census/derived/roi/census-2022-sa-work.csv": {
+   "Code": 18919
+  },
   "data/census/derived/townland-tables/antrim-houses.csv": {
    "Id": 1712
   },
@@ -1511,186 +2009,5 @@
    "W72_ID": 526
   }
  },
- "unread": [
-  "data/census/derived/island/ni-2011-dea-answers.csv",
-  "data/census/derived/island/ni-2011-dea-people.csv",
-  "data/census/derived/island/ni-2011-lgd-answers.csv",
-  "data/census/derived/island/ni-2011-lgd-people.csv",
-  "data/census/derived/island/ni-2011-sa-answers.csv",
-  "data/census/derived/island/ni-2011-sa-people.csv",
-  "data/census/derived/island/ni-2021-dea-answers.csv",
-  "data/census/derived/island/ni-2021-dea-people.csv",
-  "data/census/derived/island/ni-2021-dz-answers.csv",
-  "data/census/derived/island/ni-2021-dz-people.csv",
-  "data/census/derived/island/ni-2021-lgd-answers.csv",
-  "data/census/derived/island/ni-2021-lgd-people.csv",
-  "data/census/derived/island/roi-2011-county-white.csv",
-  "data/census/derived/island/roi-2011-lea-white.csv",
-  "data/census/derived/island/roi-2011-sa-white.csv",
-  "data/census/derived/island/roi-2022-county-white.csv",
-  "data/census/derived/island/roi-2022-lea-white.csv",
-  "data/census/derived/island/roi-2022-sa-white.csv",
-  "data/census/derived/roi/census-2011-2016-county-change.csv",
-  "data/census/derived/roi/census-2011-2016-ed-change.csv",
-  "data/census/derived/roi/census-2011-2016-sa-change.csv",
-  "data/census/derived/roi/census-2011-county-age.csv",
-  "data/census/derived/roi/census-2011-county-birthplace.csv",
-  "data/census/derived/roi/census-2011-county-education.csv",
-  "data/census/derived/roi/census-2011-county-ethnicity.csv",
-  "data/census/derived/roi/census-2011-county-health.csv",
-  "data/census/derived/roi/census-2011-county-households.csv",
-  "data/census/derived/roi/census-2011-county-housing.csv",
-  "data/census/derived/roi/census-2011-county-identity.csv",
-  "data/census/derived/roi/census-2011-county-language.csv",
-  "data/census/derived/roi/census-2011-county-population.csv",
-  "data/census/derived/roi/census-2011-county-religion.csv",
-  "data/census/derived/roi/census-2011-county-travel.csv",
-  "data/census/derived/roi/census-2011-county-work.csv",
-  "data/census/derived/roi/census-2011-ed-age.csv",
-  "data/census/derived/roi/census-2011-ed-birthplace.csv",
-  "data/census/derived/roi/census-2011-ed-education.csv",
-  "data/census/derived/roi/census-2011-ed-ethnicity.csv",
-  "data/census/derived/roi/census-2011-ed-health.csv",
-  "data/census/derived/roi/census-2011-ed-households.csv",
-  "data/census/derived/roi/census-2011-ed-housing.csv",
-  "data/census/derived/roi/census-2011-ed-identity.csv",
-  "data/census/derived/roi/census-2011-ed-language.csv",
-  "data/census/derived/roi/census-2011-ed-population.csv",
-  "data/census/derived/roi/census-2011-ed-religion.csv",
-  "data/census/derived/roi/census-2011-ed-travel.csv",
-  "data/census/derived/roi/census-2011-ed-work.csv",
-  "data/census/derived/roi/census-2011-lea-age.csv",
-  "data/census/derived/roi/census-2011-lea-birthplace.csv",
-  "data/census/derived/roi/census-2011-lea-education.csv",
-  "data/census/derived/roi/census-2011-lea-ethnicity.csv",
-  "data/census/derived/roi/census-2011-lea-health.csv",
-  "data/census/derived/roi/census-2011-lea-households.csv",
-  "data/census/derived/roi/census-2011-lea-housing.csv",
-  "data/census/derived/roi/census-2011-lea-identity.csv",
-  "data/census/derived/roi/census-2011-lea-language.csv",
-  "data/census/derived/roi/census-2011-lea-population.csv",
-  "data/census/derived/roi/census-2011-lea-religion.csv",
-  "data/census/derived/roi/census-2011-lea-travel.csv",
-  "data/census/derived/roi/census-2011-lea-work.csv",
-  "data/census/derived/roi/census-2011-sa-age.csv",
-  "data/census/derived/roi/census-2011-sa-birthplace.csv",
-  "data/census/derived/roi/census-2011-sa-education.csv",
-  "data/census/derived/roi/census-2011-sa-ethnicity.csv",
-  "data/census/derived/roi/census-2011-sa-health.csv",
-  "data/census/derived/roi/census-2011-sa-households.csv",
-  "data/census/derived/roi/census-2011-sa-housing.csv",
-  "data/census/derived/roi/census-2011-sa-identity.csv",
-  "data/census/derived/roi/census-2011-sa-language.csv",
-  "data/census/derived/roi/census-2011-sa-population.csv",
-  "data/census/derived/roi/census-2011-sa-religion.csv",
-  "data/census/derived/roi/census-2011-sa-travel.csv",
-  "data/census/derived/roi/census-2011-sa-work.csv",
-  "data/census/derived/roi/census-2016-2022-county-change.csv",
-  "data/census/derived/roi/census-2016-2022-ed-change.csv",
-  "data/census/derived/roi/census-2016-2022-lea-change.csv",
-  "data/census/derived/roi/census-2016-county-age.csv",
-  "data/census/derived/roi/census-2016-county-birthplace.csv",
-  "data/census/derived/roi/census-2016-county-education.csv",
-  "data/census/derived/roi/census-2016-county-ethnicity.csv",
-  "data/census/derived/roi/census-2016-county-health.csv",
-  "data/census/derived/roi/census-2016-county-households.csv",
-  "data/census/derived/roi/census-2016-county-housing.csv",
-  "data/census/derived/roi/census-2016-county-identity.csv",
-  "data/census/derived/roi/census-2016-county-language.csv",
-  "data/census/derived/roi/census-2016-county-population.csv",
-  "data/census/derived/roi/census-2016-county-religion.csv",
-  "data/census/derived/roi/census-2016-county-travel.csv",
-  "data/census/derived/roi/census-2016-county-work.csv",
-  "data/census/derived/roi/census-2016-ed-age.csv",
-  "data/census/derived/roi/census-2016-ed-birthplace.csv",
-  "data/census/derived/roi/census-2016-ed-education.csv",
-  "data/census/derived/roi/census-2016-ed-ethnicity.csv",
-  "data/census/derived/roi/census-2016-ed-health.csv",
-  "data/census/derived/roi/census-2016-ed-households.csv",
-  "data/census/derived/roi/census-2016-ed-housing.csv",
-  "data/census/derived/roi/census-2016-ed-identity.csv",
-  "data/census/derived/roi/census-2016-ed-language.csv",
-  "data/census/derived/roi/census-2016-ed-population.csv",
-  "data/census/derived/roi/census-2016-ed-religion.csv",
-  "data/census/derived/roi/census-2016-ed-travel.csv",
-  "data/census/derived/roi/census-2016-ed-work.csv",
-  "data/census/derived/roi/census-2016-lea-age.csv",
-  "data/census/derived/roi/census-2016-lea-birthplace.csv",
-  "data/census/derived/roi/census-2016-lea-education.csv",
-  "data/census/derived/roi/census-2016-lea-ethnicity.csv",
-  "data/census/derived/roi/census-2016-lea-health.csv",
-  "data/census/derived/roi/census-2016-lea-households.csv",
-  "data/census/derived/roi/census-2016-lea-housing.csv",
-  "data/census/derived/roi/census-2016-lea-identity.csv",
-  "data/census/derived/roi/census-2016-lea-language.csv",
-  "data/census/derived/roi/census-2016-lea-population.csv",
-  "data/census/derived/roi/census-2016-lea-religion.csv",
-  "data/census/derived/roi/census-2016-lea-travel.csv",
-  "data/census/derived/roi/census-2016-lea-work.csv",
-  "data/census/derived/roi/census-2016-sa-age.csv",
-  "data/census/derived/roi/census-2016-sa-birthplace.csv",
-  "data/census/derived/roi/census-2016-sa-education.csv",
-  "data/census/derived/roi/census-2016-sa-ethnicity.csv",
-  "data/census/derived/roi/census-2016-sa-health.csv",
-  "data/census/derived/roi/census-2016-sa-households.csv",
-  "data/census/derived/roi/census-2016-sa-housing.csv",
-  "data/census/derived/roi/census-2016-sa-identity.csv",
-  "data/census/derived/roi/census-2016-sa-language.csv",
-  "data/census/derived/roi/census-2016-sa-population.csv",
-  "data/census/derived/roi/census-2016-sa-religion.csv",
-  "data/census/derived/roi/census-2016-sa-travel.csv",
-  "data/census/derived/roi/census-2016-sa-work.csv",
-  "data/census/derived/roi/census-2022-county-age.csv",
-  "data/census/derived/roi/census-2022-county-birthplace.csv",
-  "data/census/derived/roi/census-2022-county-education.csv",
-  "data/census/derived/roi/census-2022-county-ethnicity.csv",
-  "data/census/derived/roi/census-2022-county-health.csv",
-  "data/census/derived/roi/census-2022-county-households.csv",
-  "data/census/derived/roi/census-2022-county-housing.csv",
-  "data/census/derived/roi/census-2022-county-identity.csv",
-  "data/census/derived/roi/census-2022-county-language.csv",
-  "data/census/derived/roi/census-2022-county-population.csv",
-  "data/census/derived/roi/census-2022-county-religion.csv",
-  "data/census/derived/roi/census-2022-county-travel.csv",
-  "data/census/derived/roi/census-2022-county-work.csv",
-  "data/census/derived/roi/census-2022-ed-age.csv",
-  "data/census/derived/roi/census-2022-ed-birthplace.csv",
-  "data/census/derived/roi/census-2022-ed-education.csv",
-  "data/census/derived/roi/census-2022-ed-ethnicity.csv",
-  "data/census/derived/roi/census-2022-ed-health.csv",
-  "data/census/derived/roi/census-2022-ed-households.csv",
-  "data/census/derived/roi/census-2022-ed-housing.csv",
-  "data/census/derived/roi/census-2022-ed-identity.csv",
-  "data/census/derived/roi/census-2022-ed-language.csv",
-  "data/census/derived/roi/census-2022-ed-population.csv",
-  "data/census/derived/roi/census-2022-ed-religion.csv",
-  "data/census/derived/roi/census-2022-ed-travel.csv",
-  "data/census/derived/roi/census-2022-ed-work.csv",
-  "data/census/derived/roi/census-2022-lea-age.csv",
-  "data/census/derived/roi/census-2022-lea-birthplace.csv",
-  "data/census/derived/roi/census-2022-lea-education.csv",
-  "data/census/derived/roi/census-2022-lea-ethnicity.csv",
-  "data/census/derived/roi/census-2022-lea-health.csv",
-  "data/census/derived/roi/census-2022-lea-households.csv",
-  "data/census/derived/roi/census-2022-lea-housing.csv",
-  "data/census/derived/roi/census-2022-lea-identity.csv",
-  "data/census/derived/roi/census-2022-lea-language.csv",
-  "data/census/derived/roi/census-2022-lea-population.csv",
-  "data/census/derived/roi/census-2022-lea-religion.csv",
-  "data/census/derived/roi/census-2022-lea-travel.csv",
-  "data/census/derived/roi/census-2022-lea-work.csv",
-  "data/census/derived/roi/census-2022-sa-age.csv",
-  "data/census/derived/roi/census-2022-sa-birthplace.csv",
-  "data/census/derived/roi/census-2022-sa-education.csv",
-  "data/census/derived/roi/census-2022-sa-ethnicity.csv",
-  "data/census/derived/roi/census-2022-sa-health.csv",
-  "data/census/derived/roi/census-2022-sa-households.csv",
-  "data/census/derived/roi/census-2022-sa-housing.csv",
-  "data/census/derived/roi/census-2022-sa-identity.csv",
-  "data/census/derived/roi/census-2022-sa-language.csv",
-  "data/census/derived/roi/census-2022-sa-population.csv",
-  "data/census/derived/roi/census-2022-sa-religion.csv",
-  "data/census/derived/roi/census-2022-sa-travel.csv",
-  "data/census/derived/roi/census-2022-sa-work.csv"
- ]
+ "unread": []
 }

@@ -11,7 +11,7 @@
  *   - a table has a key in two rows (the map would draw the last), or lacks its key column;
  *   - a crosswalk sends two of a table's keys to one area;
  *   - a map's key is shared by areas of different names, and the table's row for it does not name
- *     them all. ("Howth Urban and Howth Rural together" does: the CSO gives them one code.)
+ *     them all. ("Howth Urban and Howth Rural together" does.)
  *   - a map or a table has not been tested: the boundary files, and most tables, are not in git, so
  *     data/database/statistic-join-keys.json holds what each was found to be. A map with new tiles
  *     has a new source file and must be read again.
