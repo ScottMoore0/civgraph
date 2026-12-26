@@ -61,7 +61,8 @@ export default definePlugin({
     booksOffices: { env: 'CIVGRAPH_BOOKS_OFFICES', description: 'the office holders of the Northern Ireland Yearbooks (all but the councils), the Ulster Year Books and the Irish Almanacs as w64-yearbooks prepared them (books-offices-import.json: institutions, offices, persons, tenures)' },
     ulsterDirectories: { env: 'CIVGRAPH_ULSTER_DIRECTORIES', description: 'the office-holders of the Belfast and Ulster street directories as w64-directories prepared them (import.json: people, tenures and councils, read by eye)' },
     councilDirectories: { env: 'CIVGRAPH_COUNCIL_DIRECTORIES', description: 'the council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories as w67-council-directories prepared them (import.json: people, tenures and councils, read by eye)' },
-    directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them (w65-offices-import.json: institutions, offices, persons, tenures)' },
+    directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
+    limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
@@ -181,7 +182,7 @@ export default definePlugin({
     },
     // The same importer, its second set of books. After books-offices, whose offices it uses and whose registered people it keeps.
     'directory-whoswho-offices': {
-      title: 'Load the office holders of Ireland: A Directory 1981 and Who\'s Who ... in Ireland 1973 (data/offices/tenures/directory-1981-whos-who-1973.json, offices.json, persons from 916001)',
+      title: 'Load the office holders of Ireland: A Directory 1981 and Who\'s Who ... in Ireland 1973 (data/offices/tenures/directory-1981-whos-who-1973.json: with the bishops and the High Sheriffs of Northern Ireland counties, owner, 26 Dec 2026; offices.json, persons from 916001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'directories', '--rows', '{input:directoryWhosWho}', '--write'],
     },
     // The owner's approval of 23 Dec 2026 (w64-directories): Belfast's council 1843-1900, the lieutenants and high sheriffs of the
@@ -194,7 +195,7 @@ export default definePlugin({
     // The owner's instruction of 25 Dec 2026 (w67-council-directories): the councils of Louth 1916-1925, Sligo 1906, the corporations
     // of 1884 and Cork's towns in 1875. After ulster-directories, whose institutions (the councils of Newry, the county offices) it uses.
     'council-directories': {
-      title: 'Load the council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories (data/offices/tenures/council-directories.json, 144 offices, persons from 918001)',
+      title: 'Load the council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories (data/offices/tenures/council-directories.json, 142 offices, persons from 918001)',
       argv: ['python', 'scripts/ingest/facts/import_council_directories.py', '--rows', '{input:councilDirectories}', '--write'],
     },
     // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
@@ -218,6 +219,12 @@ export default definePlugin({
     'limerick-mayors': {
       title: 'Load the mayors of Limerick 1842-2008 (data/offices/tenures/books-limerick-mayors.json, two offices, persons 915001-915063, dates and occupations)',
       argv: ['python', 'scripts/ingest/facts/import_limerick_mayors.py', '--people', '{input:limerickMayorsPeople}', '--terms', '{input:limerickMayorsTerms}', '--write'],
+    },
+    // The owner's approval of 26 Dec 2026 (w68-offices): the same book's list of bailiffs and sheriffs. After limerick-mayors, whose
+    // people some of the later sheriffs are, and after council-directories, whose Thom entry for 1883 it takes over.
+    'limerick-sheriffs': {
+      title: 'Load the bailiffs, sheriffs and high sheriffs of the city of Limerick 1197-1921 (data/offices/tenures/books-limerick-sheriffs.json, three offices, persons from 921001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'limerick', '--rows', '{input:limerickSheriffs}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

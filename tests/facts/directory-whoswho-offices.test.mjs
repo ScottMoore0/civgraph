@@ -34,11 +34,37 @@ test('a reader\'s note stands only on an undated list, and is one of the registe
   }
 });
 
-test('bishops, District Justices and county High Sheriffs wait for the owner', () => {
-  for (const t of tenures) {
-    assert.notEqual(officeById.get(t.officeId).kind, 'church-leader', t.id);
-    assert.doesNotMatch(t.officeId, /^ie-district-court|^high-sheriff-(?!belfast)/, t.id);
+test('bishops of the Catholic Church and the Church of Ireland are in (owner, 26 Dec 2026); District Justices and other churches wait for him', () => {
+  const bishops = tenures.filter((t) => officeById.get(t.officeId).kind === 'church-leader');
+  assert.equal(bishops.length, 78);
+  for (const t of bishops) assert.ok(['catholic-church', 'church-of-ireland'].includes(officeById.get(t.officeId).institution), t.id);
+  for (const t of tenures) assert.doesNotMatch(t.officeId, /^ie-district-court/, t.id);
+  const nameOf = new Map(persons.map((p) => [p.personId, p.displayName]));
+  const sees = (name) => bishops.filter((t) => nameOf.get(t.personId) === name).map((t) => t.officeId).sort();
+  // the see as the book prints it, not the union it later belonged to
+  assert.deepEqual(sees('Cornelius Lucey'), ['catholic-bishop-cork', 'catholic-bishop-ross']);
+  assert.deepEqual(sees('Robert Wyse Jackson'), ['church-of-ireland-bishop-limerick-ardfert-and-aghadoe']);
+  assert.deepEqual(sees('Robert Bonsall Pike'), ['church-of-ireland-bishop-meath']);
+});
+
+test('the High Sheriffs of Northern Ireland counties are offices apart from those before 1922, and only a printed county is taken', () => {
+  const sheriffs = tenures.filter((t) => t.officeId.startsWith('ni-high-sheriff-county-'));
+  assert.equal(sheriffs.length, 12);
+  for (const t of sheriffs) {
+    assert.equal(officeById.get(t.officeId).institution, 'ni-county-offices');
+    assert.equal(t.note, `High Sheriff for ${t.start}`);
   }
+  // the lives of McFarland and McCormick say "High Sheriff Londonderry": county or city is not said
+  assert.deepEqual(sheriffs.filter((t) => t.officeId.endsWith('londonderry')).map((t) => t.personId), ['104076']);
+});
+
+test('one council has one institution, whichever directory names it', () => {
+  const names = new Map();
+  for (const i of readJson('data/offices/offices.json').institutions.filter((x) => x.kind === 'council')) {
+    assert.ok(!names.has(i.name), `${i.name}: ${names.get(i.name)} and ${i.id}`);
+    names.set(i.name, i.id);
+  }
+  assert.equal(new Set(offices.map((o) => o.id)).size, offices.length);
 });
 
 test('a post covering several is shown by its own name', () => {

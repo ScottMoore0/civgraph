@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load who held office in Ireland, north and south, from reference books, in two sets.
+"""Load who held office in Ireland, north and south, from reference books, in sets.
 
 --set yearbooks (w64-yearbooks): the Northern Ireland Yearbook 2003, 2004 and 2008 (all but their council pages, which import_ni_yearbooks.py reads), the
 Ulster Year Book 1960-62 and 1973 and the Irish Almanac and Yearbook of Facts 1997, 1998 and 1999: ministers, permanent
@@ -9,7 +9,12 @@ and the members of the Assembly's committees, the Civic Forum and the Policing B
 
 --set directories (w65-directory-whoswho): Ireland: A Directory 1981 (Institute of Public Administration) and Who's Who, What's
 What and Where in Ireland (1973): ministers and parliamentary secretaries, judges of the higher courts, heads of departments,
-heads and managers of councils, mayors, party officers and front benches. Run it after --set yearbooks, whose offices it uses.
+heads and managers of councils, mayors, party officers and front benches, and (w68-offices, owner, 26 Dec 2026) Catholic and Church
+of Ireland bishops and county High Sheriffs. Run it after --set yearbooks, whose offices it uses.
+
+--set limerick (w68-offices): the bailiffs, sheriffs and high sheriffs of the city of Limerick, 1197 to 1921, in Matthew Potter's First
+Citizens of the Treaty City (2007). A name in the list joins nobody on the name alone: the same name in the next year is one man, and a
+mayor of 1842 or later is joined where his life in the book gives the year he was sheriff. Run it after limerick-mayors.
 
 The rows are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
@@ -17,11 +22,11 @@ and listed there. A book shows a person in post on a date Civgraph reads from it
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end).
 
 Inputs (outside the repository):
-  --rows     books-offices-import.json or w65-offices-import.json: institutions, offices, persons and tenures
+  --rows     books-offices-import.json w68-directories-import.json or w68-limerick-import.json: institutions, offices, persons and tenures
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -62,9 +67,22 @@ SETS = {
         'tag': '@w65-directory-whoswho',
         'description': (
             "Tenures of offices in Ireland from Ireland: A Directory 1981 and Who's Who, What's What and Where in Ireland (1973). "
-            'The lists of both books show who was in post; the lives of 1973 give the years printed with a post. Bishops, District '
-            'Justices and county High Sheriffs are not loaded: the owner has not decided on them. Written by '
-            'scripts/ingest/facts/import_books_offices.py --set directories (w65-directory-whoswho, owner, 23 Dec 2026).'),
+            'The lists of both books show who was in post; the lives of 1973 give the years printed with a post. The bishops of the '
+            'Catholic Church and the Church of Ireland and the county High Sheriffs are loaded (owner, 26 Dec 2026); District '
+            'Justices are not: the owner has not decided on them. Written by scripts/ingest/facts/import_books_offices.py '
+            '--set directories (w65-directory-whoswho, owner, 23 Dec 2026).'),
+    },
+    'limerick': {
+        'out': os.path.join(TENURES_DIR, 'books-limerick-sheriffs.json'),
+        'register': os.path.join(FACTS_DIR, 'limerick-sheriffs-register.json'),
+        'ids': (921001, 922999),
+        'tag': '@w68-limerick-sheriffs',
+        'description': (
+            "The bailiffs (1197 to 1608), sheriffs (1609 to 1841) and high sheriffs (1842 to 1921) of the city of Limerick, from the list in "
+            'Matthew Potter, First Citizens of the Treaty City (Limerick City Council, 2007), pp. 250-267. The list gives a year, not a day: '
+            'startBy is that year and the note says it. For some years the manuscripts the list rests on name different men; all are kept, '
+            'each with its manuscript. The county had sheriffs of its own (high-sheriff-county-limerick). Written by '
+            'scripts/ingest/facts/import_books_offices.py --set limerick (w68-offices, owner, 26 Dec 2026).'),
     },
 }
 REGISTER_ABOUT = (
@@ -85,6 +103,11 @@ def dump(path, doc):
 
 def fail(message):
     sys.exit('FAIL: ' + message)
+
+
+def held_ids(books):
+    """key -> id of everyone the other sets have registered."""
+    return {k: v for other in SETS.values() if other is not books and os.path.exists(other['register']) for k, v in load(other['register'])['persons'].items()}
 
 
 def register(persons, add, books):
@@ -125,8 +148,7 @@ def main():
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
     from import_journal_offices import tenure_id   # noqa: E402
     # A person another set of books registered (registerKey) keeps that id and is not registered again.
-    held = {k: v for name, other in SETS.items() if name != a.set for k, v in load(other['register'])['persons'].items()} \
-        if any(p.get('registerKey') for p in rows['persons']) else {}
+    held = held_ids(books)
     here = [p for p in rows['persons'] if not p.get('registerKey')]
     ids = {**register(here, a.register and a.write, books), **{p['key']: held[p['registerKey']] for p in rows['persons'] if p.get('registerKey')}}
 

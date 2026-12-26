@@ -2394,12 +2394,6 @@
    "jurisdiction": "ireland"
   },
   {
-   "id": "council-bandon-town-commissioners",
-   "name": "Bandon Town Commissioners",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
    "id": "council-bantry-town-commissioners",
    "name": "Bantry Town Commissioners",
    "kind": "council",
@@ -2490,12 +2484,6 @@
    "jurisdiction": "ireland"
   },
   {
-   "id": "council-ardee-town-commissioners",
-   "name": "Ardee Town Commissioners",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
    "id": "council-ballina-udc",
    "name": "Ballina Urban District Council",
    "kind": "council",
@@ -2508,26 +2496,8 @@
    "jurisdiction": "ireland"
   },
   {
-   "id": "council-carrickmacross-udc",
-   "name": "Carrickmacross Urban District Council",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
-   "id": "council-castleblayney-udc",
-   "name": "Castleblayney Urban District Council",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
    "id": "council-monaghan-udc",
    "name": "Monaghan Urban District Council",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
-   "id": "council-ballybay-town-commissioners",
-   "name": "Ballybay Town Commissioners",
    "kind": "council",
    "jurisdiction": "ireland"
   },
@@ -3127,6 +3097,12 @@
    "name": "Youghal Town Commissioners",
    "kind": "council",
    "jurisdiction": "ireland"
+  },
+  {
+   "id": "ni-county-offices",
+   "name": "County offices in Northern Ireland",
+   "kind": "public-body",
+   "jurisdiction": "northern-ireland"
   }
  ],
  "offices": [
@@ -22735,19 +22711,6 @@
    "citations": []
   },
   {
-   "id": "chair-bandon-town-commissioners",
-   "name": "Chairman of Bandon Town Commissioners",
-   "institution": "council-bandon-town-commissioners",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "chair-bantry-town-commissioners",
    "name": "Chairman of Bantry Town Commissioners",
    "institution": "council-bantry-town-commissioners",
@@ -22943,19 +22906,6 @@
    "citations": []
   },
   {
-   "id": "chair-ardee-town-commissioners",
-   "name": "Chairman of Ardee Town Commissioners",
-   "institution": "council-ardee-town-commissioners",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "chair-ballina-udc",
    "name": "Chairman of Ballina Urban District Council",
    "institution": "council-ballina-udc",
@@ -22982,48 +22932,9 @@
    "citations": []
   },
   {
-   "id": "chair-carrickmacross-udc",
-   "name": "Chairman of Carrickmacross Urban District Council",
-   "institution": "council-carrickmacross-udc",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
-   "id": "chair-castleblayney-udc",
-   "name": "Chairman of Castleblayney Urban District Council",
-   "institution": "council-castleblayney-udc",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "chair-monaghan-udc",
    "name": "Chairman of Monaghan Urban District Council",
    "institution": "council-monaghan-udc",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
-   "id": "chair-ballybay-town-commissioners",
-   "name": "Chairman of Ballybay Town Commissioners",
-   "institution": "council-ballybay-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "council-chair",
    "start": null,
@@ -27693,19 +27604,6 @@
    "citations": []
   },
   {
-   "id": "high-sheriff-limerick-city",
-   "name": "High Sheriff of the City of Limerick",
-   "institution": "irish-county-offices",
-   "jurisdiction": "ireland",
-   "kind": "high-sheriff",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "high-sheriff-queens-county",
    "name": "High Sheriff of Queen's County",
    "institution": "irish-county-offices",
@@ -27826,19 +27724,6 @@
    "id": "mayor-kilkenny-corporation",
    "name": "Mayor of Kilkenny Corporation (before 1922)",
    "institution": "kilkenny-corporation",
-   "jurisdiction": "ireland",
-   "kind": "mayor",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
-   "id": "mayor-limerick-corporation",
-   "name": "Mayor of Limerick Corporation (before 1922)",
-   "institution": "limerick-corporation",
    "jurisdiction": "ireland",
    "kind": "mayor",
    "start": null,
@@ -28278,19 +28163,6 @@
    "citations": []
   },
   {
-   "id": "vice-chair-sligo",
-   "name": "Vice-Chairman of Sligo County Council",
-   "institution": "council-sligo",
-   "jurisdiction": "ireland",
-   "kind": "council-vice-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "vice-chair-sligo-rural-district-council",
    "name": "Vice-Chairman of Sligo Rural District Council",
    "institution": "sligo-rural-district-council",
@@ -28309,6 +28181,253 @@
    "institution": "tobercurry-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-vice-chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe",
+   "name": "Bishop of Limerick, Ardfert and Aghadoe (Church of Ireland)",
+   "institution": "church-of-ireland",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "church-of-ireland-bishop-cashel",
+   "name": "Bishop of Cashel (Church of Ireland)",
+   "institution": "church-of-ireland",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "church-of-ireland-bishop-meath",
+   "name": "Bishop of Meath (Church of Ireland)",
+   "institution": "church-of-ireland",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
+   "name": "Bishop of Ossory, Ferns and Leighlin (Church of Ireland)",
+   "institution": "church-of-ireland",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh",
+   "name": "Bishop of Killaloe, Kilfenora, Clonfert and Kilmacduagh (Church of Ireland)",
+   "institution": "church-of-ireland",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "catholic-bishop-cork",
+   "name": "Bishop of Cork (Catholic Church)",
+   "institution": "catholic-church",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "catholic-bishop-ross",
+   "name": "Bishop of Ross (Catholic Church)",
+   "institution": "catholic-church",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-elphin",
+   "name": "Auxiliary or coadjutor bishop of Elphin (Catholic Church)",
+   "institution": "catholic-church",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-ossory",
+   "name": "Auxiliary or coadjutor bishop of Ossory (Catholic Church)",
+   "institution": "catholic-church",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-clonfert",
+   "name": "Auxiliary or coadjutor bishop of Clonfert (Catholic Church)",
+   "institution": "catholic-church",
+   "jurisdiction": "ireland",
+   "kind": "church-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "ni-high-sheriff-county-antrim",
+   "name": "High Sheriff of County Antrim",
+   "institution": "ni-county-offices",
+   "jurisdiction": "northern-ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "ni-high-sheriff-county-armagh",
+   "name": "High Sheriff of County Armagh",
+   "institution": "ni-county-offices",
+   "jurisdiction": "northern-ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "ni-high-sheriff-county-down",
+   "name": "High Sheriff of County Down",
+   "institution": "ni-county-offices",
+   "jurisdiction": "northern-ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "ni-high-sheriff-county-fermanagh",
+   "name": "High Sheriff of County Fermanagh",
+   "institution": "ni-county-offices",
+   "jurisdiction": "northern-ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "ni-high-sheriff-county-londonderry",
+   "name": "High Sheriff of County Londonderry",
+   "institution": "ni-county-offices",
+   "jurisdiction": "northern-ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "ni-high-sheriff-county-tyrone",
+   "name": "High Sheriff of County Tyrone",
+   "institution": "ni-county-offices",
+   "jurisdiction": "northern-ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "bailiff-limerick-city",
+   "name": "Bailiff of the City of Limerick",
+   "institution": "irish-county-offices",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "sheriff-limerick-city",
+   "name": "Sheriff of the City of Limerick",
+   "institution": "irish-county-offices",
+   "jurisdiction": "ireland",
+   "kind": "high-sheriff",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "high-sheriff-limerick-city",
+   "name": "High Sheriff of the City of Limerick",
+   "institution": "irish-county-offices",
+   "jurisdiction": "ireland",
+   "kind": "high-sheriff",
    "start": null,
    "startPrecision": null,
    "end": null,

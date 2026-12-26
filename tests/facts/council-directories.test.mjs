@@ -15,7 +15,7 @@ const YEARS = ['1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '
 const listed = (officeId, year) => tenures.filter((t) => t.officeId === officeId && t.startBy <= year && (t.stillInPostOn || t.startBy) >= year);
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
-  assert.equal(tenures.length, 1006);
+  assert.equal(tenures.length, 1004);
   for (const t of tenures) {
     assert.ok(t.start === null && t.end === null, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
@@ -46,7 +46,7 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length, 921);
+  assert.equal(persons.length, 920);
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
@@ -67,7 +67,7 @@ test('no address, no occupation and no title of courtesy reaches the site', () =
 test('every office is Irish and in an institution the site has', () => {
   const ids = new Set(tenures.map((t) => t.officeId));
   const mine = offices.offices.filter((/** @type {any} */ o) => ids.has(o.id));
-  assert.equal(mine.length, 144);
+  assert.equal(mine.length, 142);
   for (const o of mine) {
     assert.ok(offices.institutions.some((/** @type {any} */ i) => i.id === o.institution), o.id);
     if (o.id.startsWith('town-clerk-')) assert.equal(o.kind, 'official', o.id);

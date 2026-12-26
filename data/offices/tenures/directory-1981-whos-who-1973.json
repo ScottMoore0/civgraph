@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Tenures of offices in Ireland from Ireland: A Directory 1981 and Who's Who, What's What and Where in Ireland (1973). The lists of both books show who was in post; the lives of 1973 give the years printed with a post. Bishops, District Justices and county High Sheriffs are not loaded: the owner has not decided on them. Written by scripts/ingest/facts/import_books_offices.py --set directories (w65-directory-whoswho, owner, 23 Dec 2026).",
+ "description": "Tenures of offices in Ireland from Ireland: A Directory 1981 and Who's Who, What's What and Where in Ireland (1973). The lists of both books show who was in post; the lives of 1973 give the years printed with a post. The bishops of the Catholic Church and the Church of Ireland and the county High Sheriffs are loaded (owner, 26 Dec 2026); District Justices are not: the owner has not decided on them. Written by scripts/ingest/facts/import_books_offices.py --set directories (w65-directory-whoswho, owner, 23 Dec 2026).",
  "tenures": [
   {
    "id": "aontacht-eireann-chair:100307:by-1973-05",
@@ -72,6 +72,1312 @@
      "citation": "Ireland: A Directory 1981, p. 9",
      "fact": "iad1981-p9@w65-directory-whoswho",
      "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-armagh:916287:1963",
+   "personId": "916287",
+   "officeId": "catholic-archbishop-armagh",
+   "start": "1963",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 554",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "554",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 554",
+     "fact": "iww1973-p554@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-armagh:916247:by-1980-11",
+   "personId": "916247",
+   "officeId": "catholic-archbishop-armagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-cashel-and-emly:916263:1960",
+   "personId": "916263",
+   "officeId": "catholic-archbishop-cashel-and-emly",
+   "start": "1960",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 235",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "235",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 235",
+     "fact": "iww1973-p235@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-dublin:916254:1972-02",
+   "personId": "916254",
+   "officeId": "catholic-archbishop-dublin",
+   "start": "1972-02",
+   "startPrecision": "month",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 315",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "315",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 315",
+     "fact": "iww1973-p315@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-tuam:916270:1969",
+   "personId": "916270",
+   "officeId": "catholic-archbishop-tuam",
+   "start": "1969",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 76",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "76",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 76",
+     "fact": "iww1973-p76@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-armagh:916287:1958",
+   "personId": "916287",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-armagh",
+   "start": "1958",
+   "startPrecision": "year",
+   "end": "1963",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 554",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "554",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 554",
+     "fact": "iww1973-p554@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-armagh:916248:by-1980-11",
+   "personId": "916248",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-armagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-clonfert:916272:by-1980-11",
+   "personId": "916272",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-clonfert",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-dublin:916276:1946",
+   "personId": "916276",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-dublin",
+   "start": "1946",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 100",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "100",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 100",
+     "fact": "iww1973-p100@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-dublin:916255:by-1973-05",
+   "personId": "916255",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-dublin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1973-05",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 51",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "51",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 51",
+     "fact": "iww1973-p51@w65-directory-whoswho",
+     "readerNote": "The book’s entries are undated. We take them as spring 1973."
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-dublin:916256:by-1980-11",
+   "personId": "916256",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-dublin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-dublin:916257:by-1980-11",
+   "personId": "916257",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-dublin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-dublin:916258:by-1980-11",
+   "personId": "916258",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-dublin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-dublin:916259:by-1980-11",
+   "personId": "916259",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-dublin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-elphin:916273:1970",
+   "personId": "916273",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-elphin",
+   "start": "1970",
+   "startPrecision": "year",
+   "end": "1971",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 63",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "63",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 63",
+     "fact": "iww1973-p63@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-ossory:916262:1962-09-23",
+   "personId": "916262",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-ossory",
+   "start": "1962-09-23",
+   "startPrecision": "day",
+   "end": "1964-01-10",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 27",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "27",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 27",
+     "note": "Consecrated.",
+     "fact": "iww1973-p27@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-achonry:916277:1947",
+   "personId": "916277",
+   "officeId": "catholic-bishop-achonry",
+   "start": "1947",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 111",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "111",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 111",
+     "fact": "iww1973-p111@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-achonry:910367:by-1980-11",
+   "personId": "910367",
+   "officeId": "catholic-bishop-achonry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ardagh-and-clonmacnois:916250:1967",
+   "personId": "916250",
+   "officeId": "catholic-bishop-ardagh-and-clonmacnois",
+   "start": "1967",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 78",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "78",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 78",
+     "fact": "iww1973-p78@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clogher:916282:1969",
+   "personId": "916282",
+   "officeId": "catholic-bishop-clogher",
+   "start": "1969",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 238",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "238",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 238",
+     "fact": "iww1973-p238@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clogher:910353:by-1980-11",
+   "personId": "910353",
+   "officeId": "catholic-bishop-clogher",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:916252:1953",
+   "personId": "916252",
+   "officeId": "catholic-bishop-clonfert",
+   "start": "1953",
+   "startPrecision": "year",
+   "end": "1962",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 607",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "607",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 607",
+     "fact": "iww1973-p607@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:916271:1963",
+   "personId": "916271",
+   "officeId": "catholic-bishop-clonfert",
+   "start": "1963",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 318",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "318",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 318",
+     "fact": "iww1973-p318@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-cloyne:916264:by-1980-11",
+   "personId": "916264",
+   "officeId": "catholic-bishop-cloyne",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-cork:916281:1951",
+   "personId": "916281",
+   "officeId": "catholic-bishop-cork",
+   "start": "1951",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 193",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "193",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 193",
+     "fact": "iww1973-p193@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-cork-and-ross:916265:by-1980-11",
+   "personId": "916265",
+   "officeId": "catholic-bishop-cork-and-ross",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-derry:916288:1939-08-05",
+   "personId": "916288",
+   "officeId": "catholic-bishop-derry",
+   "start": "1939-08-05",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 565",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "565",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 565",
+     "fact": "iww1973-p565@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-derry:916251:by-1980-11",
+   "personId": "916251",
+   "officeId": "catholic-bishop-derry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-down-and-connor:916252:1962",
+   "personId": "916252",
+   "officeId": "catholic-bishop-down-and-connor",
+   "start": "1962",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 607",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "607",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 607",
+     "fact": "iww1973-p607@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-dromore:916291:1944",
+   "personId": "916291",
+   "officeId": "catholic-bishop-dromore",
+   "start": "1944",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 604",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "604",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 604",
+     "fact": "iww1973-p604@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-dromore:910345:by-1980-11",
+   "personId": "910345",
+   "officeId": "catholic-bishop-dromore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-elphin:916273:1971",
+   "personId": "916273",
+   "officeId": "catholic-bishop-elphin",
+   "start": "1971",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 63",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "63",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 63",
+     "fact": "iww1973-p63@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ferns:916260:1964",
+   "personId": "916260",
+   "officeId": "catholic-bishop-ferns",
+   "start": "1964",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 152",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "152",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 152",
+     "fact": "iww1973-p152@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-galway:916279:by-1973-05",
+   "personId": "916279",
+   "officeId": "catholic-bishop-galway",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1973-05",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 41",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "41",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 41",
+     "fact": "iww1973-p41@w65-directory-whoswho",
+     "readerNote": "The book’s entries are undated. We take them as spring 1973."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-galway:916274:by-1980-11",
+   "personId": "916274",
+   "officeId": "catholic-bishop-galway",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kerry:916274:1969-11",
+   "personId": "916274",
+   "officeId": "catholic-bishop-kerry",
+   "start": "1969-11",
+   "startPrecision": "month",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 53",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "53",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 53",
+     "fact": "iww1973-p53@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kerry:916266:by-1980-11",
+   "personId": "916266",
+   "officeId": "catholic-bishop-kerry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:916261:1967",
+   "personId": "916261",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1967",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 189",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "189",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 189",
+     "fact": "iww1973-p189@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-killala:916275:1970",
+   "personId": "916275",
+   "officeId": "catholic-bishop-killala",
+   "start": "1970",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 208",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "208",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 208",
+     "fact": "iww1973-p208@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-killaloe:916268:1967",
+   "personId": "916268",
+   "officeId": "catholic-bishop-killaloe",
+   "start": "1967",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 146",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "146",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 146",
+     "fact": "iww1973-p146@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kilmore:910356:by-1980-11",
+   "personId": "910356",
+   "officeId": "catholic-bishop-kilmore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-limerick:916283:by-1973-05",
+   "personId": "916283",
+   "officeId": "catholic-bishop-limerick",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1973-05",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 240",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "240",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 240",
+     "fact": "iww1973-p240@w65-directory-whoswho",
+     "readerNote": "The book’s entries are undated. We take them as spring 1973."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-limerick:916267:by-1980-11",
+   "personId": "916267",
+   "officeId": "catholic-bishop-limerick",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-meath:916249:1968",
+   "personId": "916249",
+   "officeId": "catholic-bishop-meath",
+   "start": "1968",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 203",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "203",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 203",
+     "fact": "iww1973-p203@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ossory:916262:1964-01-10",
+   "personId": "916262",
+   "officeId": "catholic-bishop-ossory",
+   "start": "1964-01-10",
+   "startPrecision": "day",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 27",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "27",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 27",
+     "fact": "iww1973-p27@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-raphoe:916253:1965",
+   "personId": "916253",
+   "officeId": "catholic-bishop-raphoe",
+   "start": "1965",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 209",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "209",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 209",
+     "fact": "iww1973-p209@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ross:916281:1954",
+   "personId": "916281",
+   "officeId": "catholic-bishop-ross",
+   "start": "1954",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 193",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "193",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 193",
+     "fact": "iww1973-p193@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-waterford-and-lismore:916269:1965",
+   "personId": "916269",
+   "officeId": "catholic-bishop-waterford-and-lismore",
+   "start": "1965",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 315",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "315",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 315",
+     "fact": "iww1973-p315@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 232",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "232",
+     "citation": "Ireland: A Directory 1981, p. 232",
+     "fact": "iad1981-p232@w65-directory-whoswho"
     }
    ]
   },
@@ -719,9 +2025,9 @@
    ]
   },
   {
-   "id": "chair-carrickmacross-udc:916023:by-1980-11",
+   "id": "chair-carrickmacross-urban-district-council:916023:by-1980-11",
    "personId": "916023",
-   "officeId": "chair-carrickmacross-udc",
+   "officeId": "chair-carrickmacross-urban-district-council",
    "start": null,
    "startPrecision": null,
    "startBy": "1980-11",
@@ -767,9 +2073,9 @@
    ]
   },
   {
-   "id": "chair-castleblayney-udc:916024:by-1980-11",
+   "id": "chair-castleblayney-urban-district-council:916024:by-1980-11",
    "personId": "916024",
-   "officeId": "chair-castleblayney-udc",
+   "officeId": "chair-castleblayney-urban-district-council",
    "start": null,
    "startPrecision": null,
    "startBy": "1980-11",
@@ -5358,6 +6664,744 @@
    ]
   },
   {
+   "id": "church-of-ireland-archbishop-armagh:916294:1969",
+   "personId": "916294",
+   "officeId": "church-of-ireland-archbishop-armagh",
+   "start": "1969",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 617",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "617",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 617",
+     "fact": "iww1973-p617@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-armagh:916237:by-1980-11",
+   "personId": "916237",
+   "officeId": "church-of-ireland-archbishop-armagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-dublin-and-glendalough:916294:1956",
+   "personId": "916294",
+   "officeId": "church-of-ireland-archbishop-dublin-and-glendalough",
+   "start": "1956",
+   "startPrecision": "year",
+   "end": "1969",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 617",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "617",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 617",
+     "fact": "iww1973-p617@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-dublin-and-glendalough:916280:1969",
+   "personId": "916280",
+   "officeId": "church-of-ireland-archbishop-dublin-and-glendalough",
+   "start": "1969",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 42",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "42",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 42",
+     "fact": "iww1973-p42@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-dublin-and-glendalough:916243:by-1980-11",
+   "personId": "916243",
+   "officeId": "church-of-ireland-archbishop-dublin-and-glendalough",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cashel:916237:1968",
+   "personId": "916237",
+   "officeId": "church-of-ireland-bishop-cashel",
+   "start": "1968",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 17",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "17",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 17",
+     "fact": "iww1973-p17@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cashel-and-ossory:916245:by-1980-11",
+   "personId": "916245",
+   "officeId": "church-of-ireland-bishop-cashel-and-ossory",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clogher:916280:1958",
+   "personId": "916280",
+   "officeId": "church-of-ireland-bishop-clogher",
+   "start": "1958",
+   "startPrecision": "year",
+   "end": "1969",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 42",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "42",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 42",
+     "fact": "iww1973-p42@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clogher:916289:1970",
+   "personId": "916289",
+   "officeId": "church-of-ireland-bishop-clogher",
+   "start": "1970",
+   "startPrecision": "year",
+   "end": "1973",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 574",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "574",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 574",
+     "fact": "iww1973-p574@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clogher:916238:by-1980-11",
+   "personId": "916238",
+   "officeId": "church-of-ireland-bishop-clogher",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-connor:916295:1956",
+   "personId": "916295",
+   "officeId": "church-of-ireland-bishop-connor",
+   "start": "1956",
+   "startPrecision": "year",
+   "end": "1969",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 563",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "563",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 563",
+     "fact": "iww1973-p563@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-connor:916240:1969",
+   "personId": "916240",
+   "officeId": "church-of-ireland-bishop-connor",
+   "start": "1969",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 550",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "550",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 550",
+     "fact": "iww1973-p550@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cork-cloyne-and-ross:916294:1952",
+   "personId": "916294",
+   "officeId": "church-of-ireland-bishop-cork-cloyne-and-ross",
+   "start": "1952",
+   "startPrecision": "year",
+   "end": "1956",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 617",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "617",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 617",
+     "fact": "iww1973-p617@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cork-cloyne-and-ross:916284:by-1973-05",
+   "personId": "916284",
+   "officeId": "church-of-ireland-bishop-cork-cloyne-and-ross",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1973-05",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 297",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "297",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 297",
+     "fact": "iww1973-p297@w65-directory-whoswho",
+     "readerNote": "The book’s entries are undated. We take them as spring 1973."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cork-cloyne-and-ross:916246:by-1980-11",
+   "personId": "916246",
+   "officeId": "church-of-ireland-bishop-cork-cloyne-and-ross",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry-and-raphoe:916292:1969",
+   "personId": "916292",
+   "officeId": "church-of-ireland-bishop-derry-and-raphoe",
+   "start": "1969",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 606",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "606",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 606",
+     "fact": "iww1973-p606@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry-and-raphoe:910386:by-1980-11",
+   "personId": "910386",
+   "officeId": "church-of-ireland-bishop-derry-and-raphoe",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-dromore:916290:1955",
+   "personId": "916290",
+   "officeId": "church-of-ireland-bishop-down-and-dromore",
+   "start": "1955",
+   "startPrecision": "year",
+   "end": "1969",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 598",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "598",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 598",
+     "fact": "iww1973-p598@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-dromore:916293:1970",
+   "personId": "916293",
+   "officeId": "church-of-ireland-bishop-down-and-dromore",
+   "start": "1970",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 610",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "610",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 610",
+     "fact": "iww1973-p610@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-dromore:916239:by-1980-11",
+   "personId": "916239",
+   "officeId": "church-of-ireland-bishop-down-and-dromore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh:916286:1957",
+   "personId": "916286",
+   "officeId": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh",
+   "start": "1957",
+   "startPrecision": "year",
+   "end": "1971",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 331",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "331",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 331",
+     "fact": "iww1973-p331@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kilmore-elphin-and-ardagh:916290:1950",
+   "personId": "916290",
+   "officeId": "church-of-ireland-bishop-kilmore-elphin-and-ardagh",
+   "start": "1950",
+   "startPrecision": "year",
+   "end": "1955",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 598",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "598",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 598",
+     "fact": "iww1973-p598@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kilmore-elphin-and-ardagh:916241:1959",
+   "personId": "916241",
+   "officeId": "church-of-ireland-bishop-kilmore-elphin-and-ardagh",
+   "start": "1959",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 233",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "233",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 233",
+     "fact": "iww1973-p233@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe:916278:1961",
+   "personId": "916278",
+   "officeId": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe",
+   "start": "1961",
+   "startPrecision": "year",
+   "end": "1970",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 162",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "162",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 162",
+     "fact": "iww1973-p162@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe:916244:1970",
+   "personId": "916244",
+   "officeId": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe",
+   "start": "1970",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 47",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "47",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 47",
+     "fact": "iww1973-p47@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-meath:916285:1959",
+   "personId": "916285",
+   "officeId": "church-of-ireland-bishop-meath",
+   "start": "1959",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 299",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "299",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 299",
+     "fact": "iww1973-p299@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-meath-and-kildare:916244:by-1980-11",
+   "personId": "916244",
+   "officeId": "church-of-ireland-bishop-meath-and-kildare",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin:916243:1962",
+   "personId": "916243",
+   "officeId": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
+   "start": "1962",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 197",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "197",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 197",
+     "fact": "iww1973-p197@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-tuam-killala-and-achonry:916240:1958",
+   "personId": "916240",
+   "officeId": "church-of-ireland-bishop-tuam-killala-and-achonry",
+   "start": "1958",
+   "startPrecision": "year",
+   "end": "1969",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 550",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "550",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 550",
+     "fact": "iww1973-p550@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-tuam-killala-and-achonry:916242:1970",
+   "personId": "916242",
+   "officeId": "church-of-ireland-bishop-tuam-killala-and-achonry",
+   "start": "1970",
+   "startPrecision": "year",
+   "stillInPostOn": "1980-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: new person: office, body and date as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 98",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "98",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 98",
+     "fact": "iww1973-p98@w65-directory-whoswho"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 231",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "231",
+     "citation": "Ireland: A Directory 1981, p. 231",
+     "fact": "iad1981-p231@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
    "id": "councillor-cork:118829:by-1980-11",
    "personId": "118829",
    "officeId": "councillor-cork",
@@ -8512,29 +10556,6 @@
    ]
   },
   {
-   "id": "ie-minister-for-finance:112721:1973:2",
-   "personId": "112721",
-   "officeId": "ie-minister-for-finance",
-   "start": "1973",
-   "startPrecision": "year",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "TD for Fine Gael, 1959; minister, 1973",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 317",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "317",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 317",
-     "fact": "iww1973-p317@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
    "id": "ie-minister-for-fisheries-and-forestry:103569:by-1980-11-07",
    "personId": "103569",
    "officeId": "ie-minister-for-fisheries-and-forestry",
@@ -8602,31 +10623,6 @@
      "page": "6",
      "citation": "Ireland: A Directory 1981, p. 6",
      "fact": "iad1981-p6@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "ie-minister-for-industry-and-commerce:103428:by-1973-05",
-   "personId": "103428",
-   "officeId": "ie-minister-for-industry-and-commerce",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "1973-05",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "printed as holder of this office; joined on name, office and body or party (checked by hand)",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 376",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "376",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 376",
-     "fact": "iww1973-p376@w65-directory-whoswho",
-     "readerNote": "The book’s entries are undated. We take them as spring 1973."
     }
    ]
   },
@@ -12913,146 +14909,6 @@
    ]
   },
   {
-   "id": "mayor-limerick-city:100686:1954",
-   "personId": "100686",
-   "officeId": "mayor-limerick-city",
-   "start": "1954",
-   "startPrecision": "year",
-   "end": "1957",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "birth year, member of the Dáil, senator, place: Limerick",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 314",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "314",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 314",
-     "fact": "iww1973-p314@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "mayor-limerick-city:131536:1958",
-   "personId": "131536",
-   "officeId": "mayor-limerick-city",
-   "start": "1958",
-   "startPrecision": "year",
-   "end": "1959",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "Limerick City Council; mayor of Limerick, printed \"Joseph Peter Rory\"",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 190",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "190",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 190",
-     "fact": "iww1973-p190@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "mayor-limerick-city:179236:1962",
-   "personId": "179236",
-   "officeId": "mayor-limerick-city",
-   "start": "1962",
-   "startPrecision": "year",
-   "end": "1964",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "council member, place: Limerick",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 61",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "61",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 61",
-     "fact": "iww1973-p61@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "mayor-limerick-city:100686:1967",
-   "personId": "100686",
-   "officeId": "mayor-limerick-city",
-   "start": "1967",
-   "startPrecision": "year",
-   "end": "1968",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "birth year, member of the Dáil, senator, place: Limerick",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 314",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "314",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 314",
-     "fact": "iww1973-p314@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "mayor-limerick-city:131536:1970",
-   "personId": "131536",
-   "officeId": "mayor-limerick-city",
-   "start": "1970",
-   "startPrecision": "year",
-   "end": "1971",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "Limerick City Council; mayor of Limerick, printed \"Joseph Peter Rory\"",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 190",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "190",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 190",
-     "fact": "iww1973-p190@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "mayor-limerick-city:130637:by-1980-11",
-   "personId": "130637",
-   "officeId": "mayor-limerick-city",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "1980-11",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "a member of the same council, elected June 1979 (Limerick No 4, Fianna Fáil)",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Ireland: A Directory 1981, p. 80",
-     "publisher": "Institute of Public Administration",
-     "url": null,
-     "page": "80",
-     "citation": "Ireland: A Directory 1981, p. 80",
-     "fact": "iad1981-p80@w65-directory-whoswho",
-     "readerNote": "The book’s lists are undated. We take them as November 1980."
-    }
-   ]
-  },
-  {
    "id": "mayor-lisburn:23176:by-1980-11",
    "personId": "23176",
    "officeId": "mayor-lisburn",
@@ -13568,6 +15424,294 @@
      "citation": "Who's Who, What's What and Where in Ireland (1973), p. 638",
      "fact": "iww1973-p638@w65-directory-whoswho",
      "readerNote": "The book’s entries are undated. We take them as spring 1973."
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-antrim:104131:1969",
+   "personId": "104131",
+   "officeId": "ni-high-sheriff-county-antrim",
+   "start": "1969",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1969",
+   "matchedBy": "MP, council member, place: Belfast",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 584",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "584",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 584",
+     "fact": "iww1973-p584@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-armagh:135533:1948",
+   "personId": "135533",
+   "officeId": "ni-high-sheriff-county-armagh",
+   "start": "1948",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1948",
+   "matchedBy": "Portadown; Armagh County Council; full name",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 569",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "569",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 569",
+     "fact": "iww1973-p569@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-armagh:916300:1962",
+   "personId": "916300",
+   "officeId": "ni-high-sheriff-county-armagh",
+   "start": "1962",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1962",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 601",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "601",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 601",
+     "fact": "iww1973-p601@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-down:916297:1966",
+   "personId": "916297",
+   "officeId": "ni-high-sheriff-county-down",
+   "start": "1966",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1966",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 540",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "540",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 540",
+     "fact": "iww1973-p540@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-fermanagh:916301:1941",
+   "personId": "916301",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1941",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1941",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 608",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "608",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 608",
+     "fact": "iww1973-p608@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-fermanagh:26641:1954",
+   "personId": "26641",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1954",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1954",
+   "matchedBy": "born 1917; MP for Enniskillen, 1954",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 627",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "627",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 627",
+     "fact": "iww1973-p627@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-londonderry:104076:1948",
+   "personId": "104076",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1948",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1948",
+   "matchedBy": "party, place: Londonderry",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 599",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "599",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 599",
+     "fact": "iww1973-p599@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-tyrone:916296:1946",
+   "personId": "916296",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1946",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1946",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 539",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "539",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 539",
+     "fact": "iww1973-p539@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-tyrone:916298:1959",
+   "personId": "916298",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1959",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1959",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 576",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "576",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 576",
+     "fact": "iww1973-p576@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-tyrone:916302:1965",
+   "personId": "916302",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1965",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1965",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 615",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "615",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 615",
+     "fact": "iww1973-p615@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-tyrone:146018:1967",
+   "personId": "146018",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1967",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1967",
+   "matchedBy": "council member, place: Coagh",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 560",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "560",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 560",
+     "fact": "iww1973-p560@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ni-high-sheriff-county-tyrone:916299:1969",
+   "personId": "916299",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1969",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1969",
+   "matchedBy": "registered by this step: new person: office, county and year as printed; not joined to anyone on name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 599",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "599",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 599",
+     "fact": "iww1973-p599@w65-directory-whoswho"
     }
    ]
   },
@@ -14708,31 +16852,6 @@
    ]
   },
   {
-   "id": "president-of-ireland:103222:by-1980-11",
-   "personId": "103222",
-   "officeId": "president-of-ireland",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "1980-11",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "the one President of the name; TD for Clare, 1951-73",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Ireland: A Directory 1981, p. 5",
-     "publisher": "Institute of Public Administration",
-     "url": null,
-     "page": "5",
-     "citation": "Ireland: A Directory 1981, p. 5",
-     "fact": "iad1981-p5@w65-directory-whoswho",
-     "readerNote": "The book’s lists are undated. We take them as November 1980."
-    }
-   ]
-  },
-  {
    "id": "sdlp-secretary:916232:by-1973-05",
    "personId": "916232",
    "officeId": "sdlp-secretary",
@@ -14920,52 +17039,6 @@
      "page": "6",
      "citation": "Ireland: A Directory 1981, p. 6",
      "fact": "iad1981-p6@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "taoiseach:100062:1948",
-   "personId": "100062",
-   "officeId": "taoiseach",
-   "start": "1948",
-   "startPrecision": "year",
-   "end": "1951",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "birth date, member of the Dáil",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 66",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "66",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 66",
-     "fact": "iww1973-p66@w65-directory-whoswho"
-    }
-   ]
-  },
-  {
-   "id": "taoiseach:100062:1954",
-   "personId": "100062",
-   "officeId": "taoiseach",
-   "start": "1954",
-   "startPrecision": "year",
-   "end": "1957",
-   "endPrecision": "year",
-   "began": null,
-   "ended": null,
-   "matchedBy": "birth date, member of the Dáil",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Who's Who, What's What and Where in Ireland (1973), p. 66",
-     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
-     "url": null,
-     "page": "66",
-     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 66",
-     "fact": "iww1973-p66@w65-directory-whoswho"
     }
    ]
   },
