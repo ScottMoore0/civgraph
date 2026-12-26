@@ -60,12 +60,15 @@ test("ten elections have the day of the corporation's minutes, and the book's da
     const t = terms.find((x) => x.personId === person && x.start === start);
     assert.equal(minutes(t, day), 1, `${person} ${start}`);
     assert.ok(note(t).includes(`the start as ${book}`), `${person} ${start}`);
-    if (person === '915039') continue;   // the mayor before had resigned: the book's month for that stands
+    if (person === '915039') continue;   // the mayor before had resigned
     const before = terms.filter((x) => x.end === start);
     assert.equal(before.length, 1, `the term before ${start}`);
     assert.equal(minutes(before[0], day), 1);
     assert.ok(note(before[0]).includes(`the end as ${book}`));
   }
-  assert.equal(terms.find((t) => t.end === '1896-05')?.personId, '915038');
-  assert.equal(terms.filter((t) => t.citations.some((c) => c.note)).length, 17);
+  const resigned = terms.find((t) => t.end === '1896-05-28');
+  assert.equal(resigned?.personId, '915038');
+  assert.equal(minutes(resigned, '28 May 1896'), 1);
+  assert.equal(note(resigned), 'The book gives the end as May 1896');
+  assert.equal(terms.filter((t) => t.citations.some((c) => c.note)).length, 18);
 });

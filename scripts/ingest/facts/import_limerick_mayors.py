@@ -114,7 +114,7 @@ HELD = {   # person id -> two facts the book and Civgraph share, besides the nam
 
 # (the person, the book's start) -> the day the corporation elected the mayor, by its minutes, and the page: volume, printed page,
 # image of the scan. In nine the last mayor was still in office at the meeting, so that term ends the same day; in 1896 the
-# last mayor had resigned (SUCCEEDS_VACANCY) and the book's month for that stands. Each page was looked at twice.
+# last mayor had resigned, and VACATED has the day the council accepted that. Each page was looked at twice.
 ELECTED = {
     ('915039', '1896-05-28'): ('1896-06-05', '7', '130', '68R'),
     ('100046', '1928-06'): ('1928-07-07', '14', '4', '342'),
@@ -127,7 +127,7 @@ ELECTED = {
     ('121358', '1971-06'): ('1971-07-05', '36', '62', '681'),
     ('118827', '1972-06'): ('1972-07-03', '38', '85', '13'),
 }
-SUCCEEDS_VACANCY = {('915039', '1896-05-28')}
+VACATED = {('915039', '1896-05-28'): ('1896-05-28', '7', '124', '65R')}
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 
@@ -186,16 +186,14 @@ def elected_by_minutes(rows):
         key = (r['person'], r['start'])
         if key in left:
             day, *where = left.pop(key)
-            cite = minutes_citation(day, *where)
             r['book'].append(f"the start as {in_words(r['start'])}")
-            r['cites'].append(cite)
-            if key not in SUCCEEDS_VACANCY:
-                if not last or last['end'] != r['start']:
-                    sys.exit(f"FAIL: the term before {key} does not end when it starts")
-                last['book'].append(f"the end as {in_words(last['end'])}")
-                last['cites'].append(cite)
-                last['end'] = day
-            r['start'] = day
+            r['cites'].append(minutes_citation(day, *where))
+            if not last or not r['start'].startswith(last['end']):
+                sys.exit(f'FAIL: the term before {key} does not end when it starts')
+            ended, *where = VACATED.get(key, ELECTED[key])
+            last['book'].append(f"the end as {in_words(last['end'])}")
+            last['cites'].append(minutes_citation(ended, *where))
+            last['end'], r['start'] = ended, day
         last = r
     if left:
         sys.exit(f'FAIL: no such terms in the rows: {sorted(left)}')
@@ -242,7 +240,7 @@ def main():
         if f.endswith('.json') and f != os.path.basename(OUT_FILE):
             taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
     # What another source has added to a term stays (the Irish Almanac's, w64-yearbooks).
-    own = {minutes_citation(*row)['title'] for row in ELECTED.values()}
+    own = {minutes_citation(*row)['title'] for row in [*ELECTED.values(), *VACATED.values()]}
     others = {t['id']: [c for c in t['citations'] if WORK not in c['title'] and c['title'] not in own] for t in load(OUT_FILE)['tenures']} if os.path.exists(OUT_FILE) else {}
     tenures = []
     for r in terms:
