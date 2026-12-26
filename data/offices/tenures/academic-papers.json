@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Office terms from the academic papers of stage 6 (607 journal articles and chapters the owner holds, read 23 December 2026): the Irish law officers and Under-Secretaries, ministers, party offices and mayors the site did not hold, at the dates the paper prints. Facts only, each cited to the paper and page. Written by scripts/ingest/facts/import_papers_new_facts.py. Schema: data/schemas/tenures.schema.json.",
+ "description": "Office terms from the academic papers of stage 6 (607 journal articles and chapters the owner holds, read 23 December 2026): the Irish law officers and Under-Secretaries, ministers, party offices, mayors and viceroys the site did not hold, at the dates the paper prints. Facts only, each cited to the paper and page. Written by scripts/ingest/facts/import_papers_new_facts.py. Schema: data/schemas/tenures.schema.json.",
  "tenures": [
   {
    "id": "attorney-general-for-ireland:124788:1884",
@@ -295,6 +295,165 @@
      "page": "85",
      "url": "https://doi.org/10.1111/j.1750-0206.1997.tb00575.x",
      "fact": "j.1750-0206.1997.tb00575.x#8@w64-papers-new"
+    }
+   ]
+  },
+  {
+   "id": "lord-deputy-of-ireland:949004:1594-08-11",
+   "personId": "949004",
+   "officeId": "lord-deputy-of-ireland",
+   "start": "1594-08-11",
+   "startPrecision": "day",
+   "end": "1597-05-22",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the office and years as printed; no person on the site held it then",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Tuathail, Éamonn Ó, 'The Western Boundary Of Fermanagh', Clogher Record 1(4) (1956), pp. 126",
+     "page": "128",
+     "url": "https://doi.org/10.2307/27695431",
+     "fact": "27695431#7@w64-papers-new"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 8, pp. 667–669, “Sir William Russell”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "667–669",
+     "citation": "Dictionary of Irish Biography (2009), vol. 8, pp. 667–669",
+     "fact": "dib2009-v8-p667-669@w68-viceroys"
+    },
+    {
+     "kind": "book",
+     "title": "Joseph Haydn and Horace Ockerby, The Book of Dignities (London, 1890), p. 554",
+     "publisher": "W. H. Allen and Co.",
+     "url": null,
+     "page": "554",
+     "citation": "Haydn, Book of Dignities (1890), p. 554",
+     "fact": "haydn1890-p554@w68-viceroys"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-of-ireland:949001:1807-04",
+   "personId": "949001",
+   "officeId": "lord-lieutenant-of-ireland",
+   "start": "1807-04",
+   "startPrecision": "month",
+   "end": "1813-08",
+   "endPrecision": "month",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the office and years as printed; no person on the site held it then",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Jupp, P. J., 'II. Irish Parliamentary Elections and the Influence of the Catholic Vote, 1801–20', The Historical Journal 10(2) (1967), pp. 183-196",
+     "page": "193",
+     "url": "https://doi.org/10.1017/s0018246x00027436",
+     "fact": "S0018246X00027436#37@w64-papers-new"
+    },
+    {
+     "kind": "academic",
+     "title": "Kanter, Douglas, 'Robert Peel and the Waning of the \"Influence of the Crown\" in Ireland, 1812-1818', New Hibernia Review 5(2) (2001), pp. 54-71",
+     "page": "55",
+     "url": "https://doi.org/10.1353/nhr.2001.0029",
+     "fact": "nhr.2001.0029#18@w64-papers-new"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 5, p. 452, “Charles Lennox”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "452",
+     "citation": "Dictionary of Irish Biography (2009), vol. 5, p. 452",
+     "fact": "dib2009-v5-p452@w68-viceroys"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: LENNOX, Charles (1764-1819), of West Stoke, Suss.",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/lennox-charles-1764-1819",
+     "fact": "hop-lennox-charles-1764-1819@w68-viceroys"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-of-ireland:949002:1813",
+   "personId": "949002",
+   "officeId": "lord-lieutenant-of-ireland",
+   "start": "1813",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "stillInPostOn": "1817",
+   "matchedBy": "registered by this step: the office and years as printed; no person on the site held it then",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Kanter, Douglas, 'Robert Peel and the Waning of the \"Influence of the Crown\" in Ireland, 1812-1818', New Hibernia Review 5(2) (2001), pp. 54-71",
+     "page": "55",
+     "url": "https://doi.org/10.1353/nhr.2001.0029",
+     "fact": "nhr.2001.0029#19@w64-papers-new"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: PEEL, Robert II (1788-1850), of Drayton Hall, Staffs.",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/peel-robert-ii-1788-1850",
+     "fact": "hop-peel-robert-ii-1788-1850@w68-viceroys"
+    },
+    {
+     "kind": "book",
+     "title": "Joseph Haydn and Horace Ockerby, The Book of Dignities (London, 1890), p. 557",
+     "publisher": "W. H. Allen and Co.",
+     "url": null,
+     "page": "557",
+     "citation": "Haydn, Book of Dignities (1890), p. 557",
+     "fact": "haydn1890-p557@w68-viceroys"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-of-ireland:949003:by-1818",
+   "personId": "949003",
+   "officeId": "lord-lieutenant-of-ireland",
+   "start": null,
+   "startPrecision": null,
+   "end": "1821",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "startBy": "1818",
+   "matchedBy": "registered by this step: the office and years as printed; no person on the site held it then",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Kanter, Douglas, 'Robert Peel and the Waning of the \"Influence of the Crown\" in Ireland, 1812-1818', New Hibernia Review 5(2) (2001), pp. 54-71",
+     "page": "55",
+     "url": "https://doi.org/10.1353/nhr.2001.0029",
+     "fact": "nhr.2001.0029#20@w64-papers-new"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: CHETWYND TALBOT, Henry John, Visct. Ingestre (1803-1868)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/chetwynd-talbot-henry-1803-1868",
+     "fact": "hop-chetwynd-talbot-henry-1803-1868@w68-viceroys"
+    },
+    {
+     "kind": "book",
+     "title": "Joseph Haydn and Horace Ockerby, The Book of Dignities (London, 1890), p. 557",
+     "publisher": "W. H. Allen and Co.",
+     "url": null,
+     "page": "557",
+     "citation": "Haydn, Book of Dignities (1890), p. 557",
+     "fact": "haydn1890-p557@w68-viceroys"
     }
    ]
   },

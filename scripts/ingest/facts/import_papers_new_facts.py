@@ -9,9 +9,10 @@ taken is in the report of w64-papers: men the site does not hold, dates that dif
 
 Writes (with --write), each row carrying TAG so that a second run writes the same files:
   data/offices/tenures/academic-papers.json       office terms
+  data/elections/persons/non-candidate-persons.json   the viceroys the site lacked (949001-949004)
   data/elections/parties/party-events.json        party dates: new events, and citations on held ones they agree with
   data/elections/persons/reference-dates.json     dates of birth and death of people who had none
-Run after papers-agreements.
+Run after papers-agreements, and belfast-gazette again after this step: it dates and cites some of these terms.
 
   python scripts/ingest/facts/import_papers_new_facts.py --stage6 DIR --images DIR [--write]
 """
@@ -25,6 +26,7 @@ from import_papers_agreements import EVENTS, PAGE, REPO, TAG, TENURES, academic,
 
 OUT_FILE = os.path.join(TENURES, 'academic-papers.json')
 DATES_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'reference-dates.json')
+PERSONS_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'non-candidate-persons.json')
 NEW = TAG + '-new'
 
 # office, person, start, end, ended, note, how he was matched, fact ids
@@ -58,6 +60,46 @@ OFFICES = [
     ('sinn-fein-president', '105038', None, '1917-10-26', None, None, 'the founder of Sinn Féin', ['eir.2017.0027#2']),
     ('sinn-fein-vice-president', '105038', '1917-10', None, None, None, 'the founder of Sinn Féin', ['eir.2017.0027#3']),
     ('uup-leader', '49974', '2019-11', None, None, None, 'M.L.A. for South Antrim', ['1467-923X.12835#18', '07907184.2020.1816378#50']),
+]
+
+# Viceroys the site lacked (w68-citation-fixes, 26 Dec 2026). A term is printed by a paper and checked against another
+# work; `others` are those works. Whitworth and Talbot: the paper prints 1813-18 and 1818-21, Haydn's list Talbot's
+# appointment on 9 October 1817 and the History of Parliament his choice in 1817. So neither the end of the one nor the
+# start of the other is given: only what all of them agree on, Whitworth in post in 1817 and Talbot in post by 1818.
+PERSON_FROM, PERSON_TO = 949001, 949004
+CHECKED = '@w68-viceroys'   # the works a paper's term was checked against
+HOP = 'https://www.historyofparliamentonline.org/volume/'
+
+
+def dib(volume, page, name):
+    where = f"vol. {volume}, {'p.' if str(page).isdigit() else 'pp.'} {page}"
+    return {'kind': 'book', 'title': f'Dictionary of Irish Biography (2009), {where}, “{name}”', 'publisher': 'Cambridge University Press for the Royal Irish Academy',
+            'url': None, 'page': str(page), 'citation': f'Dictionary of Irish Biography (2009), {where}', 'fact': f"dib2009-v{volume}-p{str(page).replace('–', '-')}{CHECKED}"}
+
+
+def hop(period, editor, member, slug):
+    return {'kind': 'web', 'title': f'The History of Parliament: the House of Commons {period}, ed. {editor}, member biography: {member}',
+            'publisher': 'History of Parliament Trust', 'url': f'{HOP}{period}/member/{slug}', 'fact': f'hop-{slug}{CHECKED}'}
+
+
+def haydn(page):
+    return {'kind': 'book', 'title': f'Joseph Haydn and Horace Ockerby, The Book of Dignities (London, 1890), p. {page}', 'publisher': 'W. H. Allen and Co.', 'url': None,
+            'page': str(page), 'citation': f'Haydn, Book of Dignities (1890), p. {page}', 'fact': f'haydn1890-p{page}{CHECKED}'}
+
+
+THORNE, FISHER = 'R. Thorne (1986)', 'D. R. Fisher (2009)'
+VICEROYS = [
+    {'office': 'lord-lieutenant-of-ireland', 'person': '949001', 'name': 'Charles Lennox, 4th Duke of Richmond', 'aliases': ['Duke of Richmond'],
+     'start': '1807-04', 'end': '1813-08', 'facts': ['S0018246X00027436#37', 'nhr.2001.0029#18'],
+     'others': [dib(5, 452, 'Charles Lennox'), hop('1790-1820', THORNE, 'LENNOX, Charles (1764-1819), of West Stoke, Suss.', 'lennox-charles-1764-1819')]},
+    {'office': 'lord-lieutenant-of-ireland', 'person': '949002', 'name': 'Charles, Viscount Whitworth', 'aliases': ['Viscount Whitworth', 'Lord Whitworth'],
+     'start': '1813', 'stillInPostOn': '1817', 'facts': ['nhr.2001.0029#19'],
+     'others': [hop('1790-1820', THORNE, 'PEEL, Robert II (1788-1850), of Drayton Hall, Staffs.', 'peel-robert-ii-1788-1850'), haydn(557)]},
+    {'office': 'lord-lieutenant-of-ireland', 'person': '949003', 'name': 'Charles Chetwynd, 2nd Earl Talbot', 'aliases': ['Earl Talbot', 'Lord Talbot'],
+     'startBy': '1818', 'end': '1821', 'facts': ['nhr.2001.0029#20'],
+     'others': [hop('1820-1832', FISHER, 'CHETWYND TALBOT, Henry John, Visct. Ingestre (1803-1868)', 'chetwynd-talbot-henry-1803-1868'), haydn(557)]},
+    {'office': 'lord-deputy-of-ireland', 'person': '949004', 'name': 'Sir William Russell', 'aliases': ['Baron Russell of Thornhaugh'],
+     'start': '1594-08-11', 'end': '1597-05-22', 'facts': ['27695431#7'], 'others': [dib(8, '667–669', 'Sir William Russell'), haydn(554)]},
 ]
 
 # party, event type, date, related parties, note, fact ids
@@ -125,6 +167,33 @@ def tenures(facts):
     return sorted(out, key=lambda t: (t['officeId'], t['start'] or t['end'], t['id']))
 
 
+def viceroys(facts):
+    """(tenures, registered persons) of VICEROYS."""
+    terms, people = [], []
+    for v in VICEROYS:
+        start, end, by, still = (v.get(k) for k in ('start', 'end', 'startBy', 'stillInPostOn'))
+        t = {'id': f"{v['office']}:{v['person']}:{start or 'by-' + by}", 'personId': v['person'], 'officeId': v['office'], 'start': start, 'startPrecision': precision(start),
+             'end': end, 'endPrecision': precision(end), 'began': None, 'ended': None}
+        if by:
+            t['startBy'] = by
+        if still:
+            t['stillInPostOn'] = still
+        t['matchedBy'] = 'registered by this step: the office and years as printed; no person on the site held it then'
+        t['citations'] = [new_citation(facts[i]) for i in v['facts']] + v['others']
+        terms.append(t)
+        people.append({'personId': v['person'], 'key': v['name'].lower(), 'displayName': v['name'], 'aliases': [v['name'], *v['aliases']], 'officialPersonIds': [],
+                       'basis': [v['office']], 'citations': t['citations']})
+    return terms, people
+
+
+def register(doc, people):
+    """Put this step's block of persons in its place; everyone else's stays as it is."""
+    mine = [i for i, p in enumerate(doc['persons']) if PERSON_FROM <= int(p['personId']) <= PERSON_TO]
+    at = mine[0] if mine else len(doc['persons'])
+    others = [p for p in doc['persons'] if not PERSON_FROM <= int(p['personId']) <= PERSON_TO]
+    doc['persons'] = others[:at] + people + others[at:]
+
+
 def compatible(a, b):
     return a.startswith(b) or b.startswith(a)
 
@@ -174,7 +243,8 @@ def add_events(doc, facts, safest):
 
 
 def add_lives(doc, facts):
-    doc['people'] = {k: v for k, v in doc['people'].items() if not v.get('batch') == TAG[1:]}
+    # an entry a later step has joined a fuller date to (dib-dates: also) stays as that step left it
+    doc['people'] = {k: v for k, v in doc['people'].items() if v.get('batch') != TAG[1:] or v.get('also')}
     n = 0
     for pid, born, died, how, ids in LIVES:
         if pid in doc['people']:
@@ -215,8 +285,14 @@ def main():
     for name in [i for e in PARTY_EVENTS for i in e[5] if i.startswith('image:')]:
         work, event, date = name[6:].split('|')
         facts[name] = next(r for r in images if r['fname'] == work + '.pdf' and r['event'] == event and r['date'] == date)
+    read = {r['fact_id']: r for r in images}
+    for i in [i for v in VICEROYS for i in v['facts'] if i not in facts]:
+        facts[i] = read[i]
     safest = [{**facts[r['fact_id']], **r} for r in read_rows(os.path.join(a.stage6, 'import'), 'new-facts-safest.csv')]
-    terms = tenures(facts)
+    lords, people = viceroys(facts)
+    terms = sorted(tenures(facts) + lords, key=lambda t: (t['officeId'], t['start'] or t.get('startBy') or t['end'], t['id']))
+    persons = load(PERSONS_FILE)
+    register(persons, people)
     events = load(EVENTS)
     new, cited, left = add_events(events, facts, safest)
     dates = load(DATES_FILE)
@@ -229,8 +305,9 @@ def main():
     if not a.write:
         return
     dump(OUT_FILE, {'schemaVersion': 1, 'description': 'Office terms from the academic papers of stage 6 (607 journal articles and chapters the owner holds, read 23 December 2026): '
-                    'the Irish law officers and Under-Secretaries, ministers, party offices and mayors the site did not hold, at the dates the paper prints. Facts only, each cited to the '
+                    'the Irish law officers and Under-Secretaries, ministers, party offices, mayors and viceroys the site did not hold, at the dates the paper prints. Facts only, each cited to the '
                     'paper and page. Written by scripts/ingest/facts/import_papers_new_facts.py. Schema: data/schemas/tenures.schema.json.', 'tenures': terms})
+    dump(PERSONS_FILE, persons)
     dump(EVENTS, events)
     dump(DATES_FILE, dates)
 

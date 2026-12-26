@@ -14,7 +14,8 @@ page and what of it agrees. Facts and references only; no text of an article is 
   * a party's founding, split, merger, renaming or end, and its leaders: on the held party event or the leader's tenure.
 
 A row is left out, and listed in the report with the reason, where the article names another person than the record it
-was matched to, where its dates fall outside the tenure, or where no single contest can be found for it. Citations of
+was matched to, where its dates fall outside the tenure, or where no single contest can be found for it. Rows whose
+passage was read again and settled by hand are in DECIDED, with the reason; the rules never override it. Citations of
 this step carry the fact id with TAG, and are taken out first, so a second run writes the same files. Run after
 heads-of-government.
 
@@ -23,6 +24,7 @@ heads-of-government.
 import argparse
 import collections
 import csv
+import difflib
 import glob
 import json
 import os
@@ -54,8 +56,13 @@ def fold(s):
     return unicodedata.normalize('NFKD', str(s or '').replace('’', "'")).encode('ascii', 'ignore').decode().lower()
 
 
+# a title before a name or a place (Duke of Richmond, Baron Talbot, 4th Earl); H. E. Duke keeps his surname
+TITLE = re.compile(r'\b(?:Duke|Marquess|Marquis|Baron|Archbishop|Bishop)\b(?= of\b| [A-Z])|\b\d+(?:st|nd|rd|th)\b')
+
+
 def words_of(s):
-    drop = ('sir', 'dr', 'mr', 'mrs', 'ms', 'lord', 'the', 'of', 'earl', 'viscount', 'later')
+    drop = ('sir', 'dr', 'mr', 'mrs', 'ms', 'lord', 'the', 'of', 'earl', 'viscount', 'later', 'junior', 'senior')
+    s = TITLE.sub('', str(s or ''))
     return [w for w in re.findall(r'[a-z]+', fold(s).replace("'", '')) if len(w) > 1 and w not in drop]
 
 
@@ -185,6 +192,14 @@ class Contests:
             'on c.election_key=k.election_key and c.seq=k.contest_seq where k.election_key=? and k.person_id=?', (key, pid))
         return [(f.replace(PREFIX, ''), votes, elected, name) for f, votes, elected, name in rows if f]
 
+    def of_name(self, key, name, votes=None):
+        """The same for a candidate whose person id has changed since the comparison: by the name printed, with the votes where the article gives them."""
+        rows = self.db.execute(
+            'select c.source_file, k.first_prefs, k.elected, k.name from candidacies k join contests c '
+            'on c.election_key=k.election_key and c.seq=k.contest_seq where k.election_key=?', (key,))
+        return [(f.replace(PREFIX, ''), v, elected, held) for f, v, elected, held in rows
+                if f and words_of(held) == words_of(name) and (votes is None or v is not None and float(v) == votes)]
+
     def names(self):
         return dict(self.db.execute('select person_id, display_name from persons'))
 
@@ -200,11 +215,15 @@ def pages_text(pages):
     return ('pp. ' if len(p) > 1 or re.search('[-–]', p[0]) else 'p. ') + ', '.join(x.replace('-', '–') for x in p)
 
 
+def votes_said(row):
+    m = re.search(r'__\d{4}-\d\d-\d\d(?:-[a-z-]+)?: ([\d,.]+)$', row['what_agrees'])
+    return float(m.group(1).replace(',', '')) if m else None
+
+
 def person_said(row, found):
     """What the article agrees on about one candidate: his votes, that he was elected, or that he stood."""
     _, votes, elected, name = found
-    m = re.search(r'__\d{4}-\d\d-\d\d(?:-[a-z-]+)?: ([\d,.]+)$', row['what_agrees'])
-    if m and votes is not None and float(m.group(1).replace(',', '')) == float(votes):
+    if votes is not None and votes_said(row) == float(votes):
         return f'{name} {number(votes)} votes', 'candidate votes'
     if 'elected' in row['what_agrees'] and elected:
         return f'{name} elected', 'who was elected'
@@ -235,6 +254,8 @@ def elections(rows, contests, report):
             continue
         if pid:
             found = contests.of_person(key, pid)
+            if not found and (r.get('candidate') or r.get('person')):
+                found = contests.of_name(key, r.get('candidate') or r['person'], votes_said(r))
             if len(found) != 1:
                 report(r, 'left out', f'{len(found)} contests of the election hold the person')
                 continue
@@ -312,35 +333,91 @@ def dated(row):
     return bool(row.get('start') or row.get('end') or row.get('date'))
 
 
+# years a paper's date may lie outside what is held of a term with an open side, before it must be another man's
+SPAN = 40
+
+
 def within(t, row):
-    """Do the article's dates fit the tenure, to the year? A tenure with no date to compare fits only an undated row."""
-    lo, hi = year(t['start'] or t.get('startBy')), year(t['end'] or t.get('stillInPostOn'))
-    given = [y for y in (year(row.get('start') or row.get('date')), year(row.get('end'))) if y]
+    """Do the article's dates fit the tenure, to the year? A tenure with no date to compare fits only an undated row.
+
+    A term held only as "in post by" a year has no start to compare: the article's own term must then take in that year,
+    and on an open side no date may lie more than SPAN years from what is held.
+    """
+    start, by, end = year(t['start']), year(t.get('startBy')), year(t['end'] or t.get('stillInPostOn'))
+    first, last = year(row.get('start') or row.get('date') or row.get('as_at')), year(row.get('end'))
+    given = [y for y in (first, last) if y]
     if not given:
         return True
-    if lo is None and hi is None:
+    known = [y for y in (start, by, end) if y]
+    if not known:
         return False
-    return all((not t['start'] or y >= lo) and (not t['end'] or y <= hi) for y in given)
+    if start is None and by and row.get('start') and last and not first <= by <= last:
+        return False
+    return all((min(known) - SPAN if start is None else start) <= y <= (year(t['end']) or max(known) + SPAN) for y in given)
 
 
 def name_agrees(printed, slug):
-    """The article's surname is a word of the record's name; a peer's title may stand for it."""
+    """The article's surname is a word of the record's name; a peer's title may stand for it.
+
+    A given name counts only beside a surname spelt nearly alike (Audley Mervyn, Audley Mervin)."""
     held = set(re.sub(r'-\d+$', '', slug).replace('o-', 'o').split('-')) | set(slug.split('-'))
-    printed_words = words_of(printed)
-    return bool(printed_words) and bool(held & {w for w in printed_words[-2:] + printed_words[1:] if len(w) > 3 or w == printed_words[-1]})
+    before = words_of(printed.split(',')[0])
+    words = words_of(printed)
+    if ',' in printed and len(before) == 1:
+        words = before
+    elif len(before) > 1:
+        words = words[1:]
+    if held & {w for w in words if len(w) > 3 or w == words[-1]}:
+        return True
+    return len(before) > 1 and before[0] in held and any(difflib.SequenceMatcher(None, before[-1], w).ratio() >= 0.8 for w in held)
+
+
+# Rows whose passage was read again on 26 Dec 2026: the tenure each supports, or None where it supports none held, and why.
+CLERMONT = 'the member for Louth 1745-60 and Monaghan 1761-70 who became Earl of Clermont, not William Fortescue of Whiterath'
+MINISTER = 'J. M. O\'Sullivan, the Cumann na nGaedheal minister to 1932, not Jan O\'Sullivan, minister from 2014'
+RICHMOND = 'the Duke of Richmond, Lord Lieutenant 1807-13: his own term is in academic-papers.json (papers-new-facts)'
+ADVENTURER = 'one name in a list of adventurers who sat in 1661; no seat or other fact given'
+DECIDED = {
+    'eir.2012.0015#22': ('ie-minister-for-education:100093:1925', MINISTER),
+    'eir.2014.0019#55': ('ie-minister-for-education:100093:1925', MINISTER),
+    'nhr.2001.0029#8': (None, RICHMOND),
+    'nhr.2001.0029#18': (None, RICHMOND),
+    'S0018246X00027436#37': (None, RICHMOND),
+    'nhr.2001.0029#10': (None, 'Earl Talbot, Lord Lieutenant to 1821, not the Duke of Shrewsbury of 1713: his own term is in academic-papers.json'),
+    '27695431#7': (None, 'Sir William Russell, Lord Deputy in 1594: his own term is in academic-papers.json'),
+    '27729676#26': (None, 'Thomas Howard, Earl of Surrey, 1520-22, not Archbishop Thomas Jones'),
+    's002112140003399x#2': (None, 'Sir Henry Sidney, Lord Deputy 1565-71 and 1575-78, not Viscount Sidney of 1690'),
+    '27699539#14': (None, 'Sir Henry Sidney, Lord Deputy from 1565, not Viscount Sidney of 1690'),
+    '27729877#3': ('irish-commons-monaghan:901451:1761', CLERMONT),
+    '27729877#13': (None, 'James Fortescue, member for Dundalk 1757-60, not William Henry Fortescue; no Dundalk term of James is held'),
+    's0021121400022744#22': (None, f'{ADVENTURER}: Anthony Morgan of 1661 is not Marcus Anthony Morgan, member in 1736 and 1749'),
+    's0021121400022744#26': (None, f'{ADVENTURER}: Henry Tichborne, Baron Ferrard, was born in 1662'),
+    '13689880208413069#48': ('ni-first-minister:84615:1998-07-01', 'First Minister at the election of June 2001, before he resigned on 1 July'),
+}
 
 
 def tenure_rows(rows, by_office, names, report):
     """tenure id -> the rows that agree with it."""
     out = collections.defaultdict(list)
+    held = {t['id'] for ts in by_office.values() for t in ts}
     for r in rows:
+        if r['fact_id'] in DECIDED:
+            tenure, why = DECIDED[r['fact_id']]
+            if tenure and tenure not in held:
+                raise SystemExit(f"FAIL: {r['fact_id']} was settled on {tenure}, which is not held")
+            if tenure:
+                out[tenure].append(r)
+            report(r, 'tenure' if tenure else 'left out', tenure or f'read again: {why}')
+            continue
         m = re.match(r'([a-z0-9-]+): ([a-z0-9-]+)-(\d+) (.*)$', r['what_agrees'])
         printed = r.get('person') or r.get('candidate') or (r.get('value') if r['fact_type'] == 'party_fact' else '') or ''
         if not m:
             report(r, 'left out', 'the comparison names no tenure')
             continue
-        office, slug, pid, _ = m.groups()
+        office, slug, pid, since = m.groups()
         mine = [t for t in by_office.get(office, []) if t['personId'] == pid]
+        if not mine:   # its holder has another person id since the comparison (two records joined): the same office from the same day
+            mine = [t for t in by_office.get(office, []) if (t['start'] or t.get('startBy')) == since[:10] and name_agrees(printed, slug_of(names.get(t['personId'], '')))]
         if not name_agrees(printed, slug):
             other = [t for t in by_office.get(office, []) if name_agrees(printed.split(',')[0], slug_of(names.get(t['personId'], ''))) and within(t, r)]
             if len({t['personId'] for t in other}) != 1:
@@ -351,7 +428,7 @@ def tenure_rows(rows, by_office, names, report):
         if not dated(r) and office.startswith(('irish-commons-', 'protectorate-')):
             report(r, 'left out', 'undated, and namesakes held such seats')
             continue
-        if not fits or (len(fits) > 1 and not dated(r)):
+        if not fits or (len(mine) > 1 and not dated(r)):
             report(r, 'left out', 'its dates fall outside the held term' if not fits else 'undated, and the person held the office more than once')
             continue
         said = year(r.get('start') or r.get('date') or r.get('end')) or 0
@@ -396,6 +473,14 @@ def cite(target, rows):
         target['citations'].append(c)
         n += 1
     return n
+
+
+def in_place(items, was):
+    """The items in the order they stood in before this run; new ones after them."""
+    at = {}
+    for i, x in enumerate(was):
+        at.setdefault(json.dumps(x, sort_keys=True), i)
+    return sorted(items, key=lambda x: at.get(json.dumps(x, sort_keys=True), len(was)))
 
 
 def untag(target):
@@ -449,7 +534,9 @@ def main():
     names = contests.names()
     docs = {p: load(p) for p in sorted(glob.glob(os.path.join(TENURES, '*.json')))}
     tenures, by_office = {}, collections.defaultdict(list)
+    was = {}
     for t in (t for d in docs.values() for t in d['tenures']):
+        was[t['id']] = t['citations']
         untag(t)
         tenures[t['id']] = t
         by_office[t['officeId']].append(t)
@@ -468,6 +555,8 @@ def main():
         untag(e)
     by_event = event_rows(on_party, events['events'], report)
     n_tenure = sum(cite(tenures[i], rs) for i, rs in by_tenure.items())
+    for i in by_tenure:
+        tenures[i]['citations'] = in_place(tenures[i]['citations'], was[i])
     held_event = {e['id']: e for e in events['events']}
     n_event = sum(cite(held_event[i], rs) for i, rs in by_event.items())
     checked = load(WEB_CHECKED)
@@ -484,8 +573,10 @@ def main():
           f'{len(records)} on contests; {n_tenure} on {len(by_tenure)} tenures; {n_event} on {len(by_event)} party events')
     if not a.write:
         return
-    checked['records'] = others + records
-    checked['batches'] = [b for b in checked['batches'] if b.get('id') != BATCH] + [{'id': BATCH, 'note': BATCH_NOTE}]
+    at = next((i for i, r in enumerate(checked['records']) if r.get('batch') == BATCH), len(others))   # the batches of later steps stay after it
+    checked['records'] = others[:at] + records + others[at:]
+    if BATCH not in {b.get('id') for b in checked['batches']}:
+        checked['batches'].append({'id': BATCH, 'note': BATCH_NOTE})
     dump(WEB_CHECKED, checked)
     dump(ARTICLES, document)
     dump(EVENTS, events)
