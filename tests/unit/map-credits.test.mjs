@@ -51,3 +51,18 @@ test('the catalogue: only the pending maps lack a source, and the list only shri
   assert.deepEqual(creditProblems(read('data/database/maps.json').maps, read('data/catalogue/map-about.json').maps, pending), []);
   assert.ok(pending.length <= CEILING, `${pending.length} maps are pending; the most allowed is ${CEILING}`);
 });
+
+// Their Dungannon Rural and Urban Districts are XrysD's, corner for corner, and share no corner with
+// Paddy Matthews's divisions of 1930 (compared 26 Dec 2026); CC BY-SA 4.0 asks for the credit.
+test('the districts maps with two of XrysD\'s districts credit XrysD, and the 1930 map does not', () => {
+  const maps = JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps.filter((/** @type {{ id: string }} */ m) => m.id.startsWith('admin-areas-') && m.id !== 'admin-areas-1966-07-04');
+  assert.equal(maps.length, 56);
+  for (const m of maps) {
+    const has = m.id !== 'admin-areas-1930-04-01';
+    assert.equal(m.sourceCredits.some((/** @type {string} */ line) => line.startsWith("Derived from XrysD's ")), has, m.id);
+    const ref = (m.references || []).find((/** @type {{ label: string }} */ r) => r.label.startsWith('XrysD, '));
+    assert.equal(Boolean(ref?.url && /CC BY-SA 4\.0/.test(ref.note)), has, m.id);
+    // What was changed: XrysD drew the lines before 1 Apr 1949; ours of after it add that day's extension.
+    if (has) assert.equal(/^Changed: only its Dungannon .*boundary change of 1 Apr 1949\./.test(ref.note), m.id >= 'admin-areas-1949-04-01', m.id);
+  }
+});
