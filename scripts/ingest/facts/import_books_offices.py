@@ -90,11 +90,17 @@ SETS = {
         'ids': (920001, 920999),
         'tag': '@w68-dib-bishops',
         'description': (
-            'Bishops and archbishops of Irish sees, Catholic Church and Church of Ireland, from the Reformation on, from the Dictionary of '
+            'Bishops and archbishops of Irish sees, before 1536 and, for the Catholic Church and the Church of Ireland, after it, from the Dictionary of '
             'Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or '
             'provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it '
-            'or the move to the next see does. Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
+            'or the move to the next see does. The 16 terms before 1536 are of offices that name no church, "Bishop of Meath (before 1536)" '
+            '(owner, 26 Dec 2026: "I approve the terms of bishops"). Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
     },
+}
+# A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
+SETTLED_PERSONS = {
+    ('100194', 'ie-minister-for-health', '1954'): (
+        '100105', 'name, party (FG) and the seat held in 1954 | the son: his father of the same name, a minister of 1948-51, died in 1953'),
 }
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
@@ -203,6 +209,7 @@ def main():
     tenures = []
     for r in rows['tenures']:
         pid = ids[r['person'][1:]] if r['person'].startswith('+') else r['person']
+        pid, proof = SETTLED_PERSONS.get((pid, r['officeId'], r.get('start')), (pid, None))
         if not re.fullmatch(r'[1-9]\d*', pid) or r['officeId'] not in have_o or bool(r.get('start')) == bool(r.get('startBy')):
             fail(f"{r['officeId']}: person {pid!r}, start {r.get('start')!r}, in post by {r.get('startBy')!r}")
         t = {'id': None, 'personId': pid, 'officeId': r['officeId'], 'start': r.get('start'), 'startPrecision': r.get('startPrecision')}
@@ -217,7 +224,7 @@ def main():
             t['note'] = ' · '.join(labels)
         elif r.get('title'):   # the post by its own name, where the office covers several ("Parliamentary Secretary to the Minister for Lands")
             t['note'] = r['title']
-        t['matchedBy'] = r['matchedBy']
+        t['matchedBy'] = r['matchedBy'].replace('name, party (FG) and the seats held in the period', proof) if proof else r['matchedBy']
         t['citations'] = [citation(c, words, r.get('startBy'), tag) for c in r['citations']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
