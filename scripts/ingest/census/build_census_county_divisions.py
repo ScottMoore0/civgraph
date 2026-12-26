@@ -120,7 +120,7 @@ def entry_of(table):
             'valueColumn': 'Persons', 'valueLabel': 'People', 'ramp': 'viridis', 'domain': domain, 'logarithmic': False, 'breaks': [3000, 5000, 7000, 9000, 11000],
             'tableColumns': shown, 'columnLabels': {c: LABELS[c] for c in shown if c in LABELS}, 'keywords': ['census', 'historic', 'data', 'population', 'county electoral division', 'valuation', str(year)],
             'source': {'title': f'Registrar General for Northern Ireland, Census of Population of Northern Ireland {year}, the report of each county, Table {table["table"]}: county electoral divisions', 'licence': OGL},
-            'topic': 'population-present', 'topicLabel': 'Population present on census night', 'theme': 'population', 'year': year, 'areaType': f'County electoral division {table["date"][:4]}',
+            'topic': 'enumerated-population', 'topicLabel': 'Enumerated population', 'theme': 'population', 'year': year, 'areaType': f'County electoral division {table["date"][:4]}',
             'jurisdiction': 'ni', 'provider': 'Registrar General for Northern Ireland', 'table': f'{year} County Reports Table {table["table"]}', 'unit': 'count',
             **({'legendNote': DRAFT_NOTES[year]} if year in DRAFT_NOTES else {})}
 

@@ -56,6 +56,7 @@ const SERVED = [
   'pkg/core/src/poll-average.mjs',
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
+  'pkg/core/src/raw-copy-parties.mjs', // the raw copy takes the shown party (owner, 26 Dec 2026)
   'pkg/core/src/register-addresses.mjs',
   'pkg/core/src/roi-local-years.mjs',
   'pkg/core/src/seat-projection.mjs',

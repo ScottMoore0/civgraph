@@ -215,6 +215,15 @@ Added 23 December 2026 (owner approval, stream w64-directories). `scripts/ingest
 - **Not taken**: addresses, magistrates, other officials, and private residents. No scan and no text is held.
 - **Town populations** the same directories repeat from the censuses are statistics, not facts of this model: `scripts/ingest/census/history_town_populations.py`.
 
+## Councils from the directories of Louth, Sligo, Cork, Dublin and Newry (26 December 2026)
+
+Added 26 December 2026 (owner instruction, stream w67-council-directories). `scripts/ingest/facts/import_council_directories.py` (the `council-directories` step of the `facts` plugin) loads the council members, mayors, chairmen, town clerks and high sheriffs named in Tempest's Annual (Dundalk; 1916, 1919-1921, 1923-1925), Kilgannon's Almanac (Sligo, 1906), Thom's Directory of 1884 (the corporations and the high sheriffs), Guy's Directory (Cork and its towns, 1875-76) and the Newry directory of 1868. It follows the street directories above: the same dates (`startBy`, `stillInPostOn`), the same rule for joining people and the same things left out. Its people are registered from 918001.
+
+- **Not an election.** The lists are council membership at a date. Tempest's Annual heads one of them "Elected January 15th, 1920" (Dundalk Urban District Council); the tenure's `note` says so and no election is made from it.
+- **Shared offices.** The county councils of Louth and Sligo, the councils of Newry and the county offices were on the site already. Both importers leave alone what another tenure file uses, and write their own rows where they stand, so either can be run again without changing the other's.
+- **Town clerks** are of kind `official`; a commissioner who replaced a dissolved council is of kind `commissioner`.
+- **Not taken**: boards of guardians, clerks of the rural districts, harbour boards, committees and magistrates.
+
 ## The heads of government, and the papers of stage 6 (23 December 2026)
 
 Added 23 December 2026 (owner approvals of that day, stream w64-papers). Three steps of the `facts` plugin, in this order, after every step that writes a tenure file.

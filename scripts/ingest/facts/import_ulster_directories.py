@@ -68,6 +68,12 @@ def dump(path, doc):
         fh.write('\n')
 
 
+def in_place(rows, mine, key='id'):
+    """The rows with those of `mine` (id -> row) written where they stand, the new ones at the end."""
+    held = {r[key] for r in rows}
+    return [mine.get(r[key], r) for r in rows] + [r for i, r in mine.items() if i not in held]
+
+
 def title_of(directory):
     """The directory's title and year: "Belfast And Ulster 1884" is the Belfast and Province of Ulster Directory, 1884."""
     name, year = directory.rsplit(' ', 1)
@@ -140,16 +146,21 @@ def main():
 
     councils = rows['councils']
     off = json.load(open(OFFICES_FILE, encoding='utf-8'))
-    mine = {BELFAST['id'], COUNTIES['id'], *councils}
-    off['institutions'] = [i for i in off['institutions'] if i['id'] not in mine] + [BELFAST, COUNTIES] + [
-        {'id': cid, 'name': name, 'kind': 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items())]
-    off['offices'] = [o for o in off['offices'] if o['institution'] not in mine]
-    if {o['id'] for o in off['offices']} & {t['officeId'] for t in tenures}:
-        sys.exit('FAIL: an office id of this step is taken')
+    # in place: another step may use an institution or an office of this one (the district councils of Newry, the county offices),
+    # so only what this step wrote before and no longer needs goes, and what it keeps stays where it is
+    before = {t['officeId'] for t in json.load(open(OUT_FILE, encoding='utf-8'))['tenures']} if os.path.exists(OUT_FILE) else set()
+    others = {t['officeId'] for f in os.listdir(TENURES_DIR) if f.endswith('.json') and f != os.path.basename(OUT_FILE)
+              for t in json.load(open(os.path.join(TENURES_DIR, f), encoding='utf-8'))['tenures']}
+    offices = {}
     for oid in sorted({t['officeId'] for t in tenures}):
         name, inst, kind = office_of(oid, councils)
-        off['offices'].append({'id': oid, 'name': name, 'institution': inst, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
-                               'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []})
+        offices[oid] = {'id': oid, 'name': name, 'institution': inst, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
+                        'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []}
+    if {o['id'] for o in off['offices'] if o['institution'] not in {BELFAST['id'], COUNTIES['id'], *councils}} & set(offices):
+        sys.exit('FAIL: an office id of this step is taken')
+    off['offices'] = in_place([o for o in off['offices'] if o['id'] not in before - others - set(offices)], offices)
+    off['institutions'] = in_place(off['institutions'], {i['id']: i for i in [BELFAST, COUNTIES] + [
+        {'id': cid, 'name': name, 'kind': 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items())]})
 
     persons = []
     for p in rows['people']:
@@ -166,7 +177,8 @@ def main():
     dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
     dump(OFFICES_FILE, off)
     nc = json.load(open(NONCAND_FILE, encoding='utf-8'))
-    nc['persons'] = [p for p in nc['persons'] if not REGISTER_FROM <= int(p['personId']) <= REGISTER_TO] + persons
+    mine = {p['personId']: p for p in persons}
+    nc['persons'] = in_place([p for p in nc['persons'] if p['personId'] in mine or not REGISTER_FROM <= int(p['personId']) <= REGISTER_TO], mine, 'personId')
     dump(NONCAND_FILE, nc)
 
 

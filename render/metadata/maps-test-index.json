@@ -96101,30 +96101,30 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/roi-1938.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/roi-1938-2026-12-25.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
       "status": "converted",
       "bounds": [
         [
-          51.4199027,
-          -10.5803779
+          51.4198973,
+          -10.6812354
         ],
         [
-          55.3829318,
-          -5.9945041
+          55.4469322,
+          -5.9962778
         ]
       ],
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_1938",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
       "tiles": "/render/tiles/generated/roi-1938/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/roi-1938/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/roi-1938-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/roi-1938/metadata.json",
       "style": {
@@ -96151,10 +96151,10 @@
       },
       "promoteId": "Name",
       "idProperty": "Name",
-      "sourceFile": "render/source-cache/vector-intake/roi-1938.fgb",
-      "sourceDatasetLayer": "roi-1938",
+      "sourceFile": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb",
+      "sourceDatasetLayer": "RepublicOfIreland",
       "featureIndexUrl": "/render/metadata/feature-indexes/roi-1938-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-areas-2026-12-15.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-2026-12-25.labels.geojson",
       "numericProperties": [
         "Date"
       ],
@@ -96167,7 +96167,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/roi-1938.fgb",
+        "sourceFile": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb",
         "bytes": 2062805,
         "files": 3294,
         "pbfFiles": 3293,
