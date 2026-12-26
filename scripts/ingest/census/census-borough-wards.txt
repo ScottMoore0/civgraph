@@ -1,0 +1,246 @@
+// The wards inside each borough electoral area in the Republic's census reports of 1936 to 1961, as printed under the area
+// in Volume I Table 6. See build_census_electoral_areas.py. A census: # year|page. "@" is a county borough|electoral area.
+// A ward: name|people at the census before|persons|males|females|acres|rateable valuation in pounds. "-" is not printed:
+// South Ward's valuation, 14,604, is given for its two parts together. Dublin's leave out gas, water and electric mains.
+// From 1946 only Dublin's areas are divided.
+
+# 1936|13
+@ Dublin County Borough|Dublin No. 1
+Fitzwilliam Ward|13762|13865|5967|7898|201|61179
+Mansion House Ward|10587|10410|4692|5718|114|51015
+Royal Exchange Ward|5355|4693|2207|2486|72|110873
+South City Ward|3298|2860|1360|1500|55|105261
+South Dock Ward|16092|15571|7289|8282|438|81725
+Trinity Ward|10027|9595|4966|4629|162|70984
+Wood Quay Ward|21869|20468|10108|10360|157|42522
+@ Dublin County Borough|Dublin No. 2
+Ballybough Ward|11327|11335|5287|6048|135|23285
+Clontarf East Ward|4311|7051|3160|3891|1030|37474
+Clontarf West Ward|9232|19103|9236|9867|769|56794
+Drumcondra Ward|12141|21142|9609|11533|1175|71997
+Mountjoy Ward|16054|15363|7489|7874|83|40856
+North Dock Ward|27317|29839|14798|15041|940|142938
+Raheny Ward|2376|3078|1508|1570|1437|10164
+@ Dublin County Borough|Dublin No. 3
+Arran Quay Ward|33461|33241|16062|17179|566|91547
+Cabragh Ward|5326|19119|9301|9818|882|48249
+Glasnevin Ward|7150|9348|4406|4942|617|41739
+Inns' Quay Ward|22600|22805|10548|12257|220|52493
+North City Ward|6719|6401|3078|3323|83|92680
+Rotunda Ward|18038|18085|8446|9639|135|43403
+@ Dublin County Borough|Dublin No. 4
+Chapelizod Ward|615|619|292|327|194|1614
+Crumlin Ward|612|2967|1466|1501|381|9190
+Merchants' Quay Ward|26772|25126|11996|13130|312|59296
+New Kilmainham Ward|11170|16806|8296|8510|909|37000
+Phoenix Park Ward|1147|750|479|271|1752|691
+Usher's Quay Ward|25573|26884|13299|13585|714|92748
+@ Dublin County Borough|Dublin No. 5
+Pembroke East Ward|14928|16703|7283|9420|887|67478
+Pembroke West Ward|18455|19975|8468|11507|697|93620
+Rathfarnham Ward|2667|4449|1970|2479|882|21121
+Rathmines and Rathgar East Ward|19869|22074|9346|12728|745|104931
+Rathmines and Rathgar West Ward|20129|23555|10492|13063|964|106977
+Simmonscourt Ward|549|550|211|339|364|5850
+Terenure Ward|4566|14273|6852|7421|668|40453
+@ Waterford County Borough|Waterford No. 1
+West Ward|3662|5331|2620|2711|463|16938
+@ Waterford County Borough|Waterford No. 2
+Centre Ward|3303|3007|1444|1563|55|16219
+Custom House Ward|3018|2678|1276|1402|66|15315
+@ Waterford County Borough|Waterford No. 3
+South Ward (pt.)|5227|4918|2418|2500|61|-
+@ Waterford County Borough|Waterford No. 4
+South Ward (pt.)|5037|5713|2565|3148|284|-
+@ Waterford County Borough|Waterford No. 5
+Tower Ward|6400|6321|2906|3415|509|19764
+# 1946|12
+@ Dublin County Borough|Dublin No. 1
+Beann Eadair Ward|4833|5383|2346|3037|2986|26790
+Clontarf East Ward|8084|10757|4812|5945|2042|55246
+Clontarf West Ward|16026|14734|6952|7782|716|48606
+Drumcondra North Ward|6621|14612|6877|7735|811|38789
+Drumcondra South Ward|17071|16038|7483|8555|563|55246
+Raheny Ward|269|911|414|497|347|4499
+@ Dublin County Borough|Dublin No. 2
+Ballybough Ward|14629|12981|5989|6992|173|34785
+Mountjoy Ward|21350|19320|8861|10459|130|41684
+North Dock Ward|19264|16345|7843|8502|846|83488
+@ Dublin County Borough|Dublin No. 3
+Glasnevin Ward|9099|8934|3745|5189|439|44993
+Inns Quay Ward|22893|21184|9557|11627|213|50193
+Rotunda Ward|17814|14707|6693|8014|113|44470
+@ Dublin County Borough|Dublin No. 4
+Arran Quay Ward|29137|25860|12127|13733|474|75744
+Cabragh East Ward|20262|19783|9094|10689|495|59867
+Cabragh West Ward|1633|15556|7704|7852|623|30302
+Phoenix Park Ward|2289|2390|1345|1045|1895|6724
+@ Dublin County Borough|Dublin No. 5
+Crumlin Ward|3995|34111|16365|17746|707|65059
+Kilmainham Ward|15549|14932|7084|7848|768|34934
+Usher's Ward|21688|21355|10086|11269|546|86464
+@ Dublin County Borough|Dublin No. 6
+Merchant's Quay Ward|33373|27738|12765|14973|371|78905
+St. Kevin's Ward|11678|10984|4622|6362|154|49942
+Wood Quay Ward|13245|11494|5364|6130|116|31896
+@ Dublin County Borough|Dublin No. 7
+Kimmage Ward|11148|20223|9756|10467|631|35627
+Rathfarnham Ward|6955|8050|3282|4768|1103|46723
+Rathmines West Ward|24382|24677|10628|14049|662|115280
+Terenure Ward|8209|11132|5025|6107|440|41777
+@ Dublin County Borough|Dublin No. 8
+Pembroke East Ward|17236|17863|7579|10284|1259|87948
+Pembroke West Ward|16020|16332|6880|9452|505|76829
+Rathmines East Ward|17625|18592|7620|10972|753|97047
+@ Dublin County Borough|Dublin No. 9
+Mansion House Ward|17938|15898|7066|8832|325|181197
+North City Ward|11573|8904|4166|4738|140|172750
+Royal Exchange Ward|17471|12677|5815|6862|164|193283
+South Dock Ward|13553|11594|4978|6616|396|76465
+# 1951|12
+@ Dublin County Borough|Dublin No. 1
+Beann Eadair Ward|5383|5756|2604|3152|2986|31600
+Clontarf East Ward|10757|14098|6508|7590|2042|75664
+Clontarf West Ward|14734|18655|9043|9612|716|64489
+Drumcondra North Ward|14612|16537|7970|8567|811|47848
+Drumcondra South Ward|16038|15447|7243|8204|563|57250
+Raheny Ward|911|1063|509|554|347|5919
+@ Dublin County Borough|Dublin No. 2
+Ballybough Ward|12981|12847|6063|6784|174|36310
+Mountjoy Ward|19320|17521|8187|9334|130|43821
+North Dock Ward|16345|17192|8581|8611|846|87992
+@ Dublin County Borough|Dublin No. 3
+Glasnevin Ward|8934|9155|3892|5263|439|49111
+Inns Quay Ward|21184|20298|9374|10924|213|51946
+Rotunda Ward|14707|13602|6298|7304|113|49431
+@ Dublin County Borough|Dublin No. 4
+Arran Quay Ward|25860|24987|11749|13238|474|79026
+Cabragh East Ward|19783|19210|8982|10228|495|62662
+Cabragh West Ward|15556|20653|10398|10255|623|39781
+Phoenix Park Ward|2390|2893|1317|1576|1895|7218
+@ Dublin County Borough|Dublin No. 5
+Crumlin Ward|34111|37229|18340|18889|707|67870
+Kilmainham Ward|14932|18153|8866|9287|768|47134
+Ushers Ward|21355|23938|11417|12521|546|107772
+@ Dublin County Borough|Dublin No. 6
+Merchant's Quay Ward|27738|25470|11920|13550|371|85846
+St. Kevin's Ward|10984|9614|4195|5419|154|53062
+Wood Quay Ward|11494|11103|5299|5804|116|33485
+@ Dublin County Borough|Dublin No. 7
+Kimmage Ward|20223|25274|12449|12825|631|49543
+Rathfarnham Ward|8050|8214|3566|4648|1103|54054
+Rathmines West Ward|24677|24446|10759|13687|662|120090
+Terenure Ward|11132|12679|5965|6714|440|49669
+@ Dublin County Borough|Dublin No. 8
+Pembroke East Ward|17863|18662|8166|10496|1259|98720
+Pembroke West Ward|16332|15842|6775|9067|505|80170
+Rathmines East Ward|18592|18513|7752|10761|753|100759
+@ Dublin County Borough|Dublin No. 9
+Mansion House Ward|15898|14405|6465|7940|325|206823
+North City Ward|8904|7454|3580|3874|140|189112
+Royal Exchange Ward|12677|10559|5018|5541|164|232517
+South Dock Ward|11594|10714|4756|5958|396|82563
+# 1956|12
+@ Dublin County Borough|Dublin No. 1
+Artane Ward|2317|6088|3358|2730|1339|28498
+Baldoyle Ward|1158|1549|789|760|477|3873
+Beann Eadair Ward|5756|5823|2651|3172|2986|33845
+Clontarf East Ward|14098|18170|8476|9694|2042|97113
+Clontarf West Ward|21777|20544|9743|10801|759|76126
+Coolock Ward|473|2055|1031|1024|832|12700
+Drumcondra North Ward|16550|15529|7416|8113|811|51456
+Raheny Ward|1063|1947|933|1014|347|11383
+Santry Ward|134|1970|970|1000|333|14205
+@ Dublin County Borough|Dublin No. 2
+Ballybough Ward|12847|10576|4889|5687|174|37168
+Drumcondra South Ward|15440|14752|6728|8024|563|64813
+Mountjoy Ward|17521|14247|6533|7714|130|45437
+North Dock Ward|17192|14809|7173|7636|846|106085
+@ Dublin County Borough|Dublin No. 3
+Finglas East Ward|6794|15149|7536|7613|1126|51958
+Finglas West Ward|602|4879|2430|2449|1028|10754
+Glasnevin Ward|9152|8176|3417|4759|439|50375
+Inns Quay Ward|20390|16133|7314|8819|213|55515
+Rotunda Ward|13617|8882|3928|4954|113|51806
+@ Dublin County Borough|Dublin No. 4
+Arran Quay Ward|24880|22874|10609|12265|474|85422
+Cabragh East Ward|19215|16245|7458|8787|495|65691
+Cabragh West Ward|20617|21061|10408|10653|623|47800
+Phoenix Park Ward|2893|2600|1318|1282|1895|9192
+@ Dublin County Borough|Dublin No. 5
+Ballyfermot Ward|13209|29364|14614|14750|1179|74751
+Crumlin Ward|37122|35406|17122|18284|707|76709
+Kilmainham Ward|18179|18189|8780|9409|768|54681
+@ Dublin County Borough|Dublin No. 6
+Merchants' Quay Ward|25412|22593|10579|12014|371|94551
+St. Kevin's Ward|9614|7462|3099|4363|154|57503
+Usher's Ward|23938|20568|9381|11187|546|122106
+Wood Quay Ward|11245|9610|4477|5133|116|34387
+@ Dublin County Borough|Dublin No. 7
+Crumlin West Ward|968|1483|717|766|113|5515
+Kimmage Ward|25379|24036|11559|12477|631|57654
+Rathfarnham Ward|8214|10705|4725|5980|1103|75335
+Rathfarnham South Ward|599|2556|1268|1288|137|7828
+Rathmines West Ward|24539|21275|9170|12105|662|122239
+Terenure Ward|12679|12107|5560|6547|440|56362
+@ Dublin County Borough|Dublin No. 8
+Pembroke East Ward|18987|18452|8114|10338|1395|123012
+Pembroke West Ward|15801|13731|5719|8012|505|88173
+Rathmines East Ward|18461|16331|6731|9600|753|105198
+@ Dublin County Borough|Dublin No. 9
+Mansion House Ward|14453|11218|4949|6269|325|221894
+North City Ward|7454|5391|2504|2887|140|211960
+Royal Exchange Ward|10475|7357|3431|3926|164|242954
+South Dock Ward|10341|7584|3210|4374|259|80051
+# 1961|12
+@ Dublin County Borough|Dublin No. 1
+Artane Ward|6088|9158|4766|4392|1339|43911
+Baldoyle Ward|1549|1642|833|809|477|4384
+Beann Eadair Ward|5823|6077|2820|3257|2986|35395
+Clontarf East Ward|18170|19917|9293|10624|2042|108236
+Clontarf West Ward|20544|19588|9163|10425|759|78021
+Coolock Ward|2055|8131|4036|4095|832|26248
+Drumcondra North Ward|15529|14716|6930|7786|811|52048
+Raheny Ward|1947|3288|1586|1702|347|18352
+Santry Ward|1970|3404|1688|1716|333|19881
+@ Dublin County Borough|Dublin No. 2
+Ballybough Ward|10576|9533|4378|5155|174|39143
+Drumcondra South Ward|14752|13870|6137|7733|563|65931
+Mountjoy Ward|14247|13123|5992|7131|130|47400
+North Dock Ward|14809|13977|6838|7139|852|110484
+@ Dublin County Borough|Dublin No. 3
+Finglas East Ward|15149|20053|9903|10150|1126|78917
+Finglas West Ward|4879|11745|5864|5881|1028|28970
+Glasnevin Ward|8176|7835|3217|4618|439|52136
+Inns Quay Ward|16125|13649|6091|7558|213|56065
+Rotunda Ward|8882|8241|3592|4649|113|54332
+@ Dublin County Borough|Dublin No. 4
+Arran Quay Ward|22877|20242|9350|10892|474|84713
+Cabragh East Ward|16250|14749|6632|8117|495|66674
+Cabragh West Ward|21061|19530|9496|10034|623|52569
+Phoenix Park Ward|2600|2231|1261|970|1895|8752
+@ Dublin County Borough|Dublin No. 5
+Ballyfermot Ward|29330|31892|15884|16008|1179|83735
+Crumlin Ward|35418|32729|15769|16960|707|79401
+Kilmainham Ward|18223|17086|8187|8899|768|55215
+@ Dublin County Borough|Dublin No. 6
+Merchants' Quay Ward|22593|19394|8885|10509|371|96483
+St. Kevin's Ward|7462|6512|2621|3891|154|59868
+Usher's Ward|20568|18765|8585|10180|546|124616
+Wood Quay Ward|9610|8908|4116|4792|116|33513
+@ Dublin County Borough|Dublin No. 7
+Crumlin West Ward|1498|1535|735|800|113|6034
+Kimmage Ward|24009|22168|10624|11544|631|59518
+Rathfarnham Ward|10732|12742|5683|7059|1103|86606
+Rathfarnham South Ward|2556|3176|1545|1631|137|10672
+Rathmines West Ward|21275|21016|9084|11932|662|123314
+Terenure Ward|12107|12253|5543|6710|440|59525
+@ Dublin County Borough|Dublin No. 8
+Pembroke East Ward|18413|18330|7997|10333|1395|129008
+Pembroke West Ward|13731|12855|5387|7468|505|90080
+Rathmines East Ward|16321|16255|6583|9672|753|106589
+@ Dublin County Borough|Dublin No. 9
+Mansion House Ward|11218|9859|4295|5564|325|230583
+North City Ward|5391|4195|1938|2257|140|225700
+Royal Exchange Ward|7357|6165|2847|3318|164|255787
+South Dock Ward|7584|6914|2881|4033|259|83732

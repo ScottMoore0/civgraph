@@ -37,12 +37,16 @@
     "Population_1946",
     "Members",
     "Area_acres",
+    "Valuation_pounds",
+    "Valuation_note",
     "People_per_seat_calculated",
     "Page"
    ],
    "columnLabels": {
     "Members": "Seats",
     "Area_acres": "Area (acres)",
+    "Valuation_pounds": "Rateable valuation (£)",
+    "Valuation_note": "Note on the valuation",
     "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
     "Page": "Page in the report"
    },
@@ -111,12 +115,16 @@
     "Population_1951",
     "Members",
     "Area_acres",
+    "Valuation_pounds",
+    "Valuation_note",
     "People_per_seat_calculated",
     "Page"
    ],
    "columnLabels": {
     "Members": "Seats",
     "Area_acres": "Area (acres)",
+    "Valuation_pounds": "Rateable valuation (£)",
+    "Valuation_note": "Note on the valuation",
     "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
     "Page": "Page in the report"
    },
@@ -1921,7 +1929,7 @@
     22000,
     30000
    ],
-   "legendNote": "The boundaries are those of 1929. The electors printed for South Tyrone and West Tyrone may have been exchanged."
+   "legendNote": "The boundaries are those of 1929. The electors printed for South Tyrone and West Tyrone seem to have been exchanged: South Tyrone had 17,807 at the election of November 1965."
   },
   {
    "id": "ni-1966-people-per-seat-westminster",
