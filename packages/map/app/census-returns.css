@@ -1,0 +1,15 @@
+/* The filled census boxes of a townland or division: loaded when a reader opens one (packages/map/src/lazy-stylesheet.mjs). */
+/* The 1901 and 1911 census returns of a townland or division (packages/map/src/views/census-returns.mjs). */
+.census-returns h4 { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.census-returns__table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.census-returns__table :is(th, td) { padding: var(--space-1) 0; border-bottom: 1px solid var(--border); font-weight: var(--weight-regular); text-align: start; }
+.census-returns__table :is(td, thead th) { padding-inline-start: var(--space-3); text-align: end; font-variant-numeric: tabular-nums; }
+.census-returns__table :is(thead th, [scope="rowgroup"]) { padding-block-start: var(--space-3); font-weight: var(--weight-semibold); }
+.census-returns__note { margin: var(--space-2) 0; font-size: var(--text-sm); }
+.census-returns__place > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 44px; cursor: pointer; font-size: var(--text-sm); }
+.census-returns__place > summary > b { white-space: nowrap; }
+/* The returns of about 1659 (packages/map/src/views/returns-1659.mjs) share the box above. */
+[data-returns-1659] .census-returns__table > caption { padding-block-start: var(--space-3); font-weight: var(--weight-semibold); text-align: start; }
+.returns-1659__people { margin: 0; font-size: var(--text-sm); }
+.returns-1659__people > dt { margin-block-start: var(--space-2); font-weight: var(--weight-semibold); }
+.returns-1659__people > dd { margin: 0; overflow-wrap: anywhere; }

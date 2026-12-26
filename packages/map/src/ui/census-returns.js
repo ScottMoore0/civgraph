@@ -6,6 +6,7 @@ import { siteNumber } from '../../../core/src/format.js';
 import { cdnUrl } from '../cdn-url.js';
 import { parseCsv } from '../../../core/src/csv.mjs';
 import { countiesOf, countyReturns, findPlace, peopleOf, RETURNS_FOLDER, RETURNS_TEXT, RETURNS_YEARS, returnsGroups, returnsNotes, returnsTarget } from '../../../core/src/census-returns.mjs';
+import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 import { censusReturnsBoxHtml, censusReturnsFailedHtml, censusReturnsHtml, censusReturnsNoneHtml, censusReturnsTableHtml } from '../views/census-returns.mjs';
 
 /** @typedef {import('../../../core/src/census-returns.mjs').ReturnsTarget} ReturnsTarget */
@@ -31,9 +32,11 @@ async function fillCensusReturns(box, target) {
     const body = /** @type {HTMLElement} */ (box.querySelector('[data-census-returns-body]'));
     if (body.dataset['filled']) return;
     body.dataset['filled'] = 'true';
+    const styled = loadLazyStylesheet('census-returns');
     try {
         const index = /** @type {ReturnsIndex} */ (await (await fetchReturns('returns-index.json')).json());
         const found = findPlace(target, index, await Promise.all(countiesOf(target, index).map(fetchCounty)));
+        await styled;
         if (!found) {
             body.innerHTML = censusReturnsNoneHtml();
             return;
