@@ -273,8 +273,8 @@ export class PartyTablesMethods {
   partyKeyHtml(parties = []) {
     const seen = new Map();
     for (const party of parties) {
-      const abbreviation = partyAbbreviation(party);
-      const fullName = partyFullName(party);
+      const abbreviation = partyAbbreviation(party, this.activeBundle?.date);
+      const fullName = partyFullName(party, this.activeBundle?.date);
       if (abbreviation && fullName && abbreviation !== fullName && !seen.has(abbreviation)) seen.set(abbreviation, fullName);
     }
     if (!seen.size) return '';

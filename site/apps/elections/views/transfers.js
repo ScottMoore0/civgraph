@@ -57,7 +57,7 @@ export function modelTransfersFrame() {
 export function modelTransfersHtml(m, parties) {
   if (!m.rows.length) return `<p class="el-muted">${esc(T.modelNone)}</p>`;
   const name = (/** @type {string} */ id) => parties.get(id)?.party || id;
-  const chip = (/** @type {string} */ id) => partyChip(name(id), parties.get(id)?.colour);
+  const chip = (/** @type {string} */ id) => partyChip(name(id), parties.get(id)?.colour, id);
   return `<p class="el-muted">${esc(T.modelLead)}</p>
     <div class="cg-table-wrap" tabindex="0" role="region" aria-label="${esc(T.modelHeading)}"><table class="cg-table cg-table--compact cg-table--sticky-first el-party-matrix" data-modelled>
       <caption class="el-sr">${esc(T.modelCaption)}</caption>

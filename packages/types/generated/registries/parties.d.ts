@@ -27,6 +27,10 @@ export interface PartiesRegistry {
     abbreviation: string;
     fullName: string;
     spellings?: string[];
+    /** A spelling that names this party only before the date: from then on the label is another record's (its dated alias), and is shown as spelled. */
+    spellingsUntil?: {
+      [key: string]: string;
+    };
     /** The short ways result sheets write the party's own name; not repeated beside the party. */
     printedForms?: string[];
   }[];

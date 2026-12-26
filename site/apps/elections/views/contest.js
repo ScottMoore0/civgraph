@@ -109,17 +109,17 @@ export async function render(root, route, ctx) {
   if (list) {
     const lists = listContestRows(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), /** @type {{ rows?: Array<Record<string, unknown>> } | null} */ (c['forum'] ?? null));
     table = `<div class="cg-table-wrap"><table class="cg-table el-sheet el-lists"><thead><tr><th scope="col">${esc(LIST_TEXT.list)}</th><th scope="col" class="num">Votes</th><th scope="col" class="num">Share</th><th scope="col" class="num">${esc(LIST_TEXT.seats)}</th><th scope="col">${esc(LIST_TEXT.members)}</th></tr></thead><tbody>${
-      lists.map((l) => `<tr${l.seats ? ' class="cg-elected"' : ''}><th scope="row">${partyChip(l.party, l.colour)}${asPrintedHtml(l.party, l.partyAsPrinted, esc)}</th><td class="num">${fmtInt(l.votes)}</td><td class="num">${fmtPct(l.share)}</td><td class="num">${fmtInt(l.seats)}</td><td>${l.members.map((m) => personLink(m)).join(', ')}</td></tr>`).join('')
+      lists.map((l) => `<tr${l.seats ? ' class="cg-elected"' : ''}><th scope="row">${partyChip(l.party, l.colour, l.partyId)}${asPrintedHtml(l.party, l.partyAsPrinted, esc)}</th><td class="num">${fmtInt(l.votes)}</td><td class="num">${fmtPct(l.share)}</td><td class="num">${fmtInt(l.seats)}</td><td>${l.members.map((m) => personLink(m)).join(', ')}</td></tr>`).join('')
     }</tbody></table></div>`;
   } else if (sheet.kind === 'unopposed' || sheet.kind === 'none') {
     table = `<table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col">Result</th></tr></thead><tbody>${
-      sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (union ? '<span class="cg-badge cg-badge--success">Member at the Union</span>' : sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
+      sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour, r.partyId)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (union ? '<span class="cg-badge cg-badge--success">Member at the Union</span>' : sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
     }</tbody></table>`;
   } else if (sheet.kind === 'stages') {
     table = `<div class="cg-table-wrap el-sheet-wrap" id="el-sheet-full">${stageTableHtml(sheet, stv)}</div>`;
   } else {
     table = `<div class="cg-table-wrap"><table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col" class="num">${stv ? 'First preferences' : 'Votes'}</th><th scope="col" class="num">Share</th><th scope="col">Outcome</th></tr></thead><tbody>${
-      [...sheet.rows].sort((a, b) => (b.firstPrefs ?? -1) - (a.firstPrefs ?? -1)).map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td class="num">${limits.votesMissing && r.firstPrefs === null && !r.unopposed && !r.autoReturned ? `<span class="el-muted">${esc(NOTE.votesNotRecorded)}</span>` : fmtInt(r.firstPrefs)}</td><td class="num">${fmtPct(share(r.firstPrefs))}</td><td>${outcome(r, sheet.kind === 'order', sheet)}</td></tr>`).join('')
+      [...sheet.rows].sort((a, b) => (b.firstPrefs ?? -1) - (a.firstPrefs ?? -1)).map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour, r.partyId)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td class="num">${limits.votesMissing && r.firstPrefs === null && !r.unopposed && !r.autoReturned ? `<span class="el-muted">${esc(NOTE.votesNotRecorded)}</span>` : fmtInt(r.firstPrefs)}</td><td class="num">${fmtPct(share(r.firstPrefs))}</td><td>${outcome(r, sheet.kind === 'order', sheet)}</td></tr>`).join('')
     }</tbody></table></div>`;
   }
 
@@ -254,7 +254,7 @@ export function stageTableHtml(sheet, stv, from = 0, to = sheet.stages.length) {
   return `<table class="cg-table cg-table--compact cg-table--sticky-first el-sheet">
       <caption class="el-sr">Count sheet: each candidate's total at each count, with the transfer received (+) or distributed (−) above it.</caption>
       <thead><tr><th scope="col">Candidate</th>${party ? '<th scope="col">Party</th>' : ''}${shown.map(([s, i]) => `<th scope="col" class="num el-stage-head">${esc(heads[i] || fill(wordText(sheet).column, { count: s }))}</th>`).join('')}${last ? '<th scope="col">Outcome</th>' : ''}</tr></thead>
-      <tbody>${sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th>${party ? `<td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td>` : ''}${
+      <tbody>${sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th>${party ? `<td>${partyChip(r.party, r.colour, r.partyId)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td>` : ''}${
         shown.map(([s, i]) => {
           const k = cellAt(r, s);
           if (!k || k.total === null) return '<td class="num el-blank"></td>';

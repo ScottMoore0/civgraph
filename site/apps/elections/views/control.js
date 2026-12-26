@@ -86,7 +86,7 @@ export async function render(root, route, ctx) {
   const year = Math.min(range.last, Math.max(range.first, state.year ?? range.last));
   const rows = yearView(table, year);
   const counts = yearCounts(rows);
-  const chip = (/** @type {string | null} */ p) => partyChip(partyName(table.parties, p), p ? table.parties[p]?.colour : null);
+  const chip = (/** @type {string | null} */ p) => partyChip(partyName(table.parties, p), p ? table.parties[p]?.colour : null, p);
   root.innerHTML = `
     <header class="el-head"><h1>${esc(TEXT.ccTitle)}, ${year}</h1><p class="el-lead">${esc(TEXT.ccLead)}</p></header>
     <form class="el-controls" id="cc-form" onsubmit="return false">
@@ -128,7 +128,7 @@ export async function render(root, route, ctx) {
  * @param {Council} council @param {Table} table
  */
 function timelineTable(council, table) {
-  const chip = (/** @type {string | null | undefined} */ p) => partyChip(partyName(table.parties, p), p ? table.parties[p]?.colour : null);
+  const chip = (/** @type {string | null | undefined} */ p) => partyChip(partyName(table.parties, p), p ? table.parties[p]?.colour : null, p);
   const row = (/** @type {Entry} */ e) => {
     const date = e.election ? `<a href="${appUrl.election(e.election)}">${esc(fmtDate(e.date))}</a>` : esc(fmtDate(e.date));
     let event = '';
