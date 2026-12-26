@@ -4632,10 +4632,18 @@
   },
   {
    "id": "census-1926-no-figure-note",
-   "status": "draft",
+   "status": "generated",
    "at": [
     "data-entry:roi-1926-under-15-returns-ded:noFigureNote",
     "data-entry:roi-1926-aged-65-returns-ded:noFigureNote"
+   ],
+   "parts": [
+    {
+     "pattern": "G",
+     "facts": {
+      "places": "divisions"
+     }
+    }
    ]
   },
   {

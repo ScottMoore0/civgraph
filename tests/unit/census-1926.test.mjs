@@ -1,5 +1,5 @@
 // The 1926 census by electoral division (scripts/ingest/census/history_returns_1926.py): people, sexes and acres as printed,
-// ages counted from the returns. Totals only, and none that points at a person.
+// ages counted from the returns. Totals only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -39,16 +39,18 @@ test('people, men and women are the printed figures (Volume 3, page 2), and so i
   assert.deepEqual([of.DA02003, of.LK06001, of.LK07013, of.LK02013], [26772, 574, 565, 1105]);
 });
 
-test('no age group of under ten people, nor one that leaves under ten outside it', () => {
+test('a small number is shown, and a share is its count over the people it is of', () => {
   for (const r of rows) {
     for (const [group, base] of [['Under_15', 'Under_15_or_not_1926'], ['Aged_65_and_over', 'Age_answered_1926']]) {
       const known = num(r, base);
       const n = num(r, `${group}_1926`);
-      assert.equal(n === null, num(r, `${group}_pct_1926`) === null, r.DED);
-      if (n !== null) assert.ok(n >= 10 && known - n >= 10, `${r.DED} ${group}`);
-      if (known === null) assert.equal(n, null, r.DED);
+      const share = num(r, `${group}_pct_1926`);
+      assert.deepEqual([n === null, share === null], [known === null, known === null], `${r.DED} ${group}`);
+      if (known !== null) assert.ok(n >= 0 && n <= known && Math.abs(share - (100 * n) / known) < 0.0051, `${r.DED} ${group}`);
     }
   }
+  const of = Object.fromEntries(rows.map((r) => [r.DED, r]));
+  assert.deepEqual([num(of.CE10014, 'Under_15_1926'), num(of.TP15005, 'Aged_65_and_over_1926')], [1, 4]);
 });
 
 test('ages are blank where the returns cannot give them, and the same in divisions filed together', () => {

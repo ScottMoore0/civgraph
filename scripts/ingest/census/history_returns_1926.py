@@ -2,13 +2,12 @@
 
 Totals only: never a person, a return, a household or a name. Reads the CSO's HCA25 (CSO_PXSTAT_DIR) and the totals made
 privately from the National Archives' returns (CIVGRAPH_CENSUS_1926_DIR: totals-1926-ded.csv, one row a division), and writes
-  data/census/derived/roi-1926-ded-ages-2026-12-26.csv   one row a feature of eds-1926, joined by its row in its province's map
+  data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv   one row a feature of eds-1926, joined by its row in its province's map
   data/database/data-entries/history-1926.json           the statistics (then npm run build:owner-notes, build:data-entries)
 
 People, males, females and acres are the printed figures: a count from the returns never replaces one. Only ages, which print
-does not give by division, are counted. They are blank where the count is more than 10% from the printed population, where
-fewer than 85% of people can be counted, and where the age group, or everybody outside it, is under ten people. TOGETHER names
-the divisions the Archives file with each other, which share one figure (Shown_with).
+does not give by division, are counted. They are blank only where the count is more than 10% from the printed population or
+fewer than 85% of people can be counted; a small number is shown (the owner, 26 December 2026). TOGETHER names the divisions the Archives file with each other, which share one figure (Shown_with).
 
 The Archives' copy lacks 4% of ages, children's most of all, and an age that the form contradicts (a wife of 4, a child of 71
 whose parents' being alive was asked only of under-15s) is a misreading and is not used. Where there is no age, the other
@@ -25,18 +24,23 @@ from history_deds_1911 import SQ_KM, map_join, place_of, titled
 from history_entries import CC_BY, DED_1926, entry
 from history_lib import REPO, by_area, share, whole, write_csv
 
-TABLE = 'roi-1926-ded-ages-2026-12-26.csv'
+TABLE = 'roi-1926-ded-ages-all-2026-12-26.csv'
 OUT_ENTRIES = REPO / 'data/database/data-entries/history-1926.json'
 PROVINCES = ('connacht', 'leinster', 'munster', 'ulster')
 TOGETHER = [('CK09001', 'CK16025'), ('TP10001', 'TP10002'), ('KK01001', 'KK06011'), ('CN08005', 'CN08006'), ('DB06001', 'DB10007')]
 BANDS = ('0_4', '5_9', '10_14', '15_24', '25_34', '35_44', '45_54', '55_64', '65_74', '75_up')
-FEWEST, NEAR, ANSWERED = 10, 0.10, 0.85
+NEAR, ANSWERED = 0.10, 0.85
+
+
+def near(people, population):
+    """Whether a count from the returns is close enough to print to be shown."""
+    return abs(people - population) <= NEAR * population
 
 
 def ages(counted, printed):
     """(under 15, people known to be under 15 or not, 65 and over, people whose age is known) of one figure's divisions, None where it is not shown."""
     people, population = sum(whole(r['people']) for r in counted), sum(printed)
-    if abs(people - population) > NEAR * population:
+    if not near(people, population):
         return None, None, None, None
     bands = [sum(whole(r[f'age_{b}']) for r in counted) for b in BANDS]
     young, grown = (sum(whole(r[c]) for r in counted) for c in ('under_15_no_age', 'over_15_no_age'))
@@ -45,10 +49,8 @@ def ages(counted, printed):
 
 
 def shown(count, base, people):
-    """(count, base) as they may be shown: no base with too few of the people in it, no count that points at a person."""
-    if base < ANSWERED * people:
-        return None, None
-    return count if min(count, base - count) >= FEWEST else None, base
+    """(count, base), or neither where too few of the people are in the base."""
+    return (count, base) if base >= ANSWERED * people else (None, None)
 
 
 def divisions(folder):
@@ -96,7 +98,7 @@ def statistics():
             f'roi-1926-{slug}-returns-ded', f'{name} 1926 (by District Electoral Division)', value=f'{column}_pct_1926', label=f'{name.removeprefix("People ").capitalize()} (%)',
             columns=['District', 'County', f'{column}_1926', base, 'Shown_with_1926', f'{column}_pct_1926'], keywords=[*words, *WORDS, 'national archives'], source=RETURNS, references=[STATEMENT],
             **{**CSV, 'provider': 'The National Archives, Ireland'}, topic=topic, topicLabel=f'{name} (early censuses)', theme='age', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
-            numeratorColumn=f'{column}_1926', denominator={'column': base, 'label': counted}, noFigureNote='No figure, or fewer than ten people in the group.', **rest)
+            numeratorColumn=f'{column}_1926', denominator={'column': base, 'label': counted}, noFigureNote='', **rest)
     return [
         entry('roi-1926-population-density-ded', 'Population density 1926 (by District Electoral Division)', value='People_per_km2', label='People per km²',
               columns=['District', 'County', 'Population_1926', 'Acres', 'People_per_km2'], keywords=['population density', *WORDS], source=PRINT, **CSV, table='HCA25',
