@@ -185,6 +185,14 @@ class Contests:
             'on c.election_key=k.election_key and c.seq=k.contest_seq where k.election_key=? and k.person_id=?', (key, pid))
         return [(f.replace(PREFIX, ''), votes, elected, name) for f, votes, elected, name in rows if f]
 
+    def of_name(self, key, name, votes=None):
+        """The same for a candidate whose person id has changed since the comparison: by the name printed, with the votes where the article gives them."""
+        rows = self.db.execute(
+            'select c.source_file, k.first_prefs, k.elected, k.name from candidacies k join contests c '
+            'on c.election_key=k.election_key and c.seq=k.contest_seq where k.election_key=?', (key,))
+        return [(f.replace(PREFIX, ''), v, elected, held) for f, v, elected, held in rows
+                if f and words_of(held) == words_of(name) and (votes is None or v is not None and float(v) == votes)]
+
     def names(self):
         return dict(self.db.execute('select person_id, display_name from persons'))
 
@@ -200,11 +208,15 @@ def pages_text(pages):
     return ('pp. ' if len(p) > 1 or re.search('[-–]', p[0]) else 'p. ') + ', '.join(x.replace('-', '–') for x in p)
 
 
+def votes_said(row):
+    m = re.search(r'__\d{4}-\d\d-\d\d(?:-[a-z-]+)?: ([\d,.]+)$', row['what_agrees'])
+    return float(m.group(1).replace(',', '')) if m else None
+
+
 def person_said(row, found):
     """What the article agrees on about one candidate: his votes, that he was elected, or that he stood."""
     _, votes, elected, name = found
-    m = re.search(r'__\d{4}-\d\d-\d\d(?:-[a-z-]+)?: ([\d,.]+)$', row['what_agrees'])
-    if m and votes is not None and float(m.group(1).replace(',', '')) == float(votes):
+    if votes is not None and votes_said(row) == float(votes):
         return f'{name} {number(votes)} votes', 'candidate votes'
     if 'elected' in row['what_agrees'] and elected:
         return f'{name} elected', 'who was elected'
@@ -235,6 +247,8 @@ def elections(rows, contests, report):
             continue
         if pid:
             found = contests.of_person(key, pid)
+            if not found and (r.get('candidate') or r.get('person')):
+                found = contests.of_name(key, r.get('candidate') or r['person'], votes_said(r))
             if len(found) != 1:
                 report(r, 'left out', f'{len(found)} contests of the election hold the person')
                 continue
@@ -330,17 +344,34 @@ def name_agrees(printed, slug):
     return bool(printed_words) and bool(held & {w for w in printed_words[-2:] + printed_words[1:] if len(w) > 3 or w == printed_words[-1]})
 
 
+# Rows whose passage was read again: the tenure each supports, or None where it supports none held, and why.
+DECIDED = {
+    '13689880208413069#48': ('ni-first-minister:84615:1998-07-01', 'First Minister at the election of June 2001, before he resigned on 1 July'),
+}
+
+
 def tenure_rows(rows, by_office, names, report):
     """tenure id -> the rows that agree with it."""
     out = collections.defaultdict(list)
+    held = {t['id'] for ts in by_office.values() for t in ts}
     for r in rows:
+        if r['fact_id'] in DECIDED:
+            tenure, why = DECIDED[r['fact_id']]
+            if tenure and tenure not in held:
+                raise SystemExit(f"FAIL: {r['fact_id']} was settled on {tenure}, which is not held")
+            if tenure:
+                out[tenure].append(r)
+            report(r, 'tenure' if tenure else 'left out', tenure or f'read again: {why}')
+            continue
         m = re.match(r'([a-z0-9-]+): ([a-z0-9-]+)-(\d+) (.*)$', r['what_agrees'])
         printed = r.get('person') or r.get('candidate') or (r.get('value') if r['fact_type'] == 'party_fact' else '') or ''
         if not m:
             report(r, 'left out', 'the comparison names no tenure')
             continue
-        office, slug, pid, _ = m.groups()
+        office, slug, pid, since = m.groups()
         mine = [t for t in by_office.get(office, []) if t['personId'] == pid]
+        if not mine:   # its holder has another person id since the comparison (two records joined): the same office from the same day
+            mine = [t for t in by_office.get(office, []) if (t['start'] or t.get('startBy')) == since[:10] and name_agrees(printed, slug_of(names.get(t['personId'], '')))]
         if not name_agrees(printed, slug):
             other = [t for t in by_office.get(office, []) if name_agrees(printed.split(',')[0], slug_of(names.get(t['personId'], ''))) and within(t, r)]
             if len({t['personId'] for t in other}) != 1:
@@ -398,6 +429,14 @@ def cite(target, rows):
     return n
 
 
+def in_place(items, was):
+    """The items in the order they stood in before this run; new ones after them."""
+    at = {}
+    for i, x in enumerate(was):
+        at.setdefault(json.dumps(x, sort_keys=True), i)
+    return sorted(items, key=lambda x: at.get(json.dumps(x, sort_keys=True), len(was)))
+
+
 def untag(target):
     target['citations'] = [c for c in target['citations'] if not str(c.get('fact') or '').endswith(TAG)]
 
@@ -449,7 +488,9 @@ def main():
     names = contests.names()
     docs = {p: load(p) for p in sorted(glob.glob(os.path.join(TENURES, '*.json')))}
     tenures, by_office = {}, collections.defaultdict(list)
+    was = {}
     for t in (t for d in docs.values() for t in d['tenures']):
+        was[t['id']] = t['citations']
         untag(t)
         tenures[t['id']] = t
         by_office[t['officeId']].append(t)
@@ -468,6 +509,8 @@ def main():
         untag(e)
     by_event = event_rows(on_party, events['events'], report)
     n_tenure = sum(cite(tenures[i], rs) for i, rs in by_tenure.items())
+    for i in by_tenure:
+        tenures[i]['citations'] = in_place(tenures[i]['citations'], was[i])
     held_event = {e['id']: e for e in events['events']}
     n_event = sum(cite(held_event[i], rs) for i, rs in by_event.items())
     checked = load(WEB_CHECKED)
@@ -484,8 +527,10 @@ def main():
           f'{len(records)} on contests; {n_tenure} on {len(by_tenure)} tenures; {n_event} on {len(by_event)} party events')
     if not a.write:
         return
-    checked['records'] = others + records
-    checked['batches'] = [b for b in checked['batches'] if b.get('id') != BATCH] + [{'id': BATCH, 'note': BATCH_NOTE}]
+    at = next((i for i, r in enumerate(checked['records']) if r.get('batch') == BATCH), len(others))   # the batches of later steps stay after it
+    checked['records'] = others[:at] + records + others[at:]
+    if BATCH not in {b.get('id') for b in checked['batches']}:
+        checked['batches'].append({'id': BATCH, 'note': BATCH_NOTE})
     dump(WEB_CHECKED, checked)
     dump(ARTICLES, document)
     dump(EVENTS, events)

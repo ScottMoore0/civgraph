@@ -174,7 +174,8 @@ def add_events(doc, facts, safest):
 
 
 def add_lives(doc, facts):
-    doc['people'] = {k: v for k, v in doc['people'].items() if not v.get('batch') == TAG[1:]}
+    # an entry a later step has joined a fuller date to (dib-dates: also) stays as that step left it
+    doc['people'] = {k: v for k, v in doc['people'].items() if v.get('batch') != TAG[1:] or v.get('also')}
     n = 0
     for pid, born, died, how, ids in LIVES:
         if pid in doc['people']:
