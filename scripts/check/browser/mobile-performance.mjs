@@ -80,7 +80,7 @@ const CDN_LAYER_SCENARIOS = [
  * @property {number} [results]
  */
 
-const server = spawn('python', ['-m', 'http.server', String(PORT)], {
+const server = spawn('python', ['scripts/dev/test-server.py', String(PORT)], {
   stdio: 'ignore'
 });
 
@@ -113,7 +113,7 @@ try {
   }, USE_CDN);
 
   const started = performance.now();
-  await page.goto(`${BASE}/test2/`);
+  await page.goto(`${BASE}/maps/`);
   await page.waitForFunction(() => /** @type {PerfWindow} */ (/** @type {unknown} */ (window)).__civgraphTest2?.metadataService?.layers?.length);
   const bootMs = Math.round(performance.now() - started);
 
@@ -358,14 +358,14 @@ try {
   });
 
   if (failures.length) {
-    console.error('Test2 Mobile Performance Validation');
+    console.error('Map app: mobile performance');
     console.error(`mode=${result.mode} boot=${bootMs}ms heap=${result.memory || 'n/a'} pmtiles=${requestStats.pmtilesRequests} fallbackTiles=${requestStats.fallbackTileRequests} failedTiles=${requestStats.failedTiles}`);
     result.scenarios.forEach((scenario) => console.error(`- ${scenario.label}: ${JSON.stringify(scenario)}`));
     failures.forEach((failure) => console.error(`- FAIL: ${failure}`));
     process.exit(1);
   }
 
-  console.log(`PASS: /test2 mobile smoke mode=${result.mode} boot=${bootMs}ms heap=${result.memory || 'n/a'} pmtiles=${requestStats.pmtilesRequests} fallbackTiles=${requestStats.fallbackTileRequests} failedTiles=${requestStats.failedTiles}`);
+  console.log(`PASS: /maps/ mobile smoke mode=${result.mode} boot=${bootMs}ms heap=${result.memory || 'n/a'} pmtiles=${requestStats.pmtilesRequests} fallbackTiles=${requestStats.fallbackTileRequests} failedTiles=${requestStats.failedTiles}`);
   result.scenarios.forEach((scenario) => console.log(`- ${scenario.label}: ${JSON.stringify(scenario)}`));
 } finally {
   server.kill();
