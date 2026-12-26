@@ -11,10 +11,6 @@
  * (scripts/build/election-manifest/corrections.mjs puts them together as the contest's officialCheck).
  * Civgraph's figures are added up here from the candidates the page shows, never typed: a row
  * differs when the two figures differ. The words are keyed in data/i18n/strings/elections.txt (R10).
- *
- * The older notes on Irish council contests (owner, 26 Dec 2026, "I approve": 498 notes become the same
- * table, no prose left) are a NoteCheck: what the note said, read as fields into
- * data/elections/corrections/note-tables.json. An official figure nobody has compared reads "Not compared".
  * Pure: tests/unit/official-check.test.mjs.
  */
 
@@ -171,6 +167,10 @@ const NOTE_LINES = /** @type {const} */ ({ electorate: 'electorateFrom', seats: 
 
 /**
  * An older note's table: the contest's figures beside the official ones, what was corrected and the sources.
+ *
+ * The older notes on Irish council contests (owner, 26 Dec 2026, "I approve": 498 notes become the same
+ * table, no prose left) are a NoteCheck: what the note said, read as fields into
+ * data/elections/corrections/note-tables.json. An official figure nobody has compared reads "Not compared".
  * @param {NoteCheck} check
  * @param {CheckCandidate[]} candidates
  * @param {{ words?: CheckWords, figures: ContestFigures, formatNumber: (n: number) => string }} options

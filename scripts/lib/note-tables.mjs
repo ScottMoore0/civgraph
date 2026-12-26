@@ -336,8 +336,9 @@ export function noteTables({ records, byHand, countOf }) {
   return { count: older.length, tables, problems };
 }
 
-/** A candidate whose name the note also corrects is called by the corrected name in every row. @param {NoteTable} table */
+/** A candidate whose name the note also corrects is called by the corrected name in every row; who was elected comes last. @param {NoteTable} table */
 function withFinalNames(table) {
+  table.corrected?.sort((a, b) => Number('sourceElected' in a) - Number('sourceElected' in b));
   for (const name of table.corrected ?? []) {
     if (!('sourceName' in name)) continue;
     for (const fix of table.corrected ?? []) if ('candidate' in fix && fix.candidate === name.sourceName) fix.candidate = String(name.to);
