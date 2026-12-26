@@ -39,7 +39,7 @@ import { hillshadeSource, tilePyramidsOf } from './layer-kinds/terrain.mjs';
 import { INDEXED_TILES_PROTOCOL, loadIndexedTile, registerTilePyramid, unregisterTilePyramids } from './indexed-tiles.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { outlineFromFragments } from './selection-outline.mjs';
-import { pickHoverHit } from './hover-hit.mjs';
+import { pickClickHit, pickHoverHit } from './hover-hit.mjs';
 
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').LngLat} LngLat */
@@ -2600,10 +2600,18 @@ export class TestMapLibreController {
       const feature = labelElement.__civgraphFeature;
       if (feature) this.setHover(layer, feature);
     };
+    /** What a click opens: the area the hover lights, else what is within reach (hover-hit.mjs). @param {MapMouseEvent} event */
+    const clickHit = ({ point }) => {
+      const otherFills = [...this.layers.keys()].filter((id) => id !== layer.id).map((id) => `${id}-fill`).filter((id) => this.map.getLayer(id));
+      return pickClickHit({
+        at: queryAtPoint(point), near: queryAtPoint(point, CLICK_TOLERANCE_PX), fillLayerId: fillId,
+        heldElsewhere: otherFills.length > 0 && this.map.queryRenderedFeatures(point, { layers: otherFills }).length > 0,
+      });
+    };
     const onDoubleClick = (/** @type {MapMouseEvent} */ event) => {
       if (this.options.shouldSuppressLayerInteraction?.(event)) return;
       event.preventDefault?.();
-      const feature = queryAtPoint(event.point, CLICK_TOLERANCE_PX)[0];
+      const feature = clickHit(event);
       if (feature) this.selectFeature(layer, feature);
     };
     const onClick = (/** @type {MapMouseEvent} */ event) => {
@@ -2612,7 +2620,7 @@ export class TestMapLibreController {
       if (original && document.elementFromPoint(original.clientX, original.clientY)?.closest?.('.maplibre-dom-label, .maplibregl-ctrl, .map-controls, .active-layers-toggle')) {
         return;
       }
-      const feature = queryAtPoint(event.point, CLICK_TOLERANCE_PX)[0];
+      const feature = clickHit(event);
       if (!feature) {
         this.clearHover();
         return;

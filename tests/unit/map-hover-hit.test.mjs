@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { pickHoverHit } = await import('@civgraph/map/renderer/hover-hit.mjs');
+const { pickClickHit, pickHoverHit } = await import('@civgraph/map/renderer/hover-hit.mjs');
 
 const FILL = 'eds-fill';
 const LINE = 'eds-line';
@@ -37,4 +37,17 @@ test('a line feature in an area layer counts when no fill holds the pointer, aft
 
 test('no hits, no hit', () => {
   assert.equal(pickHoverHit([], FILL), undefined);
+});
+
+test('a click just inside a border opens the area it is in, not the neighbour within reach', () => {
+  const near = [hit(LINE, 'Polygon', 2), hit(FILL, 'Polygon', 2), hit(LINE, 'Polygon', 1), hit(FILL, 'Polygon', 1)];
+  assert.equal(pickClickHit({ at: [hit(FILL, 'Polygon', 1)], near, fillLayerId: FILL, heldElsewhere: false })?.id, 1);
+});
+
+test('a click beside a thin line, a point or an islet still opens it; beside an area, not where another layer holds the pointer', () => {
+  const beside = (type, heldElsewhere) => pickClickHit({ at: [], near: [hit(LINE, type, 7)], fillLayerId: FILL, heldElsewhere })?.id;
+  assert.equal(beside('LineString', true), 7);
+  assert.equal(beside('Point', false), 7);
+  assert.equal(beside('Polygon', false), 7);
+  assert.equal(beside('Polygon', true), undefined);
 });

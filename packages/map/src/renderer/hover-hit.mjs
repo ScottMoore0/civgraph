@@ -34,3 +34,18 @@ export function pickHoverHit(hits, fillLayerId) {
   if (fill) return fill;
   return hits.find((hit) => !AREA_GEOMETRIES.has(String(hit.geometry?.type)));
 }
+
+/**
+ * The hit a click opens: the one the pointer is on, as the hover lights it. Only where it is on
+ * none does the nearest hit of the box round it count (a thin line, a point, an islet), and then not
+ * another area where some other layer's area holds the pointer: a click just inside a border opened
+ * the neighbour (26 Dec 2026).
+ * @template {HoverHit} T
+ * @param {{ at: readonly T[], near: readonly T[], fillLayerId: string, heldElsewhere: boolean }} hits
+ *   at: under the pointer; near: in the box round it, both top layer first
+ * @returns {T | undefined}
+ */
+export function pickClickHit({ at, near, fillLayerId, heldElsewhere }) {
+  return pickHoverHit(at, fillLayerId)
+    ?? near.find((hit) => !heldElsewhere || !AREA_GEOMETRIES.has(String(hit.geometry?.type)));
+}
