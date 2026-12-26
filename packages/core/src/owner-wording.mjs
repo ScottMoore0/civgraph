@@ -16,6 +16,8 @@
  *   map-reference:<map>:<label>      the note of a map's reference (data/database/maps.json),
  *                                    named by the start of its label
  *   map-data-note:<map>              a map's data note (data/database/maps.json, dataNote)
+ *   map-orders:<map>                 the orders a map follows and where they are printed (maps.json,
+ *                                    boundaryOrders and boundaryOrdersSource; ordersText below)
  *   source-kind:<kind>               a kind of source's label (data/registries/source-kinds.json)
  *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
  *                                    (data/texts/<file>.md), named by its first words
@@ -38,6 +40,17 @@
  */
 
 import { composeNote } from './owner-notes.mjs';
+
+/**
+ * The words a map's orders put before readers: a line an order, then where they are printed; null when it has none.
+ * @param {{ boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string } | undefined} map
+ * @returns {string | null}
+ */
+export function ordersText(map) {
+  if (!map?.boundaryOrders?.length) return null;
+  const lines = map.boundaryOrders.map((o) => `${o.divisions}, made ${o.made}: ${(o.purposes || []).map((p) => p.join(' ')).join('; ')}`);
+  return [...lines, map.boundaryOrdersSource].filter(Boolean).join('\n');
+}
 
 /**
  * @typedef {{ on: string, text: string, words?: string }} Approval
