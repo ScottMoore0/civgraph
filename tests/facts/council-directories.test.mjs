@@ -5,19 +5,28 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const json = (/** @type {string} */ f) => JSON.parse(readFileSync(f, 'utf8'));
-/** @type {Array<{ id: string, personId: string, officeId: string, start: string | null, end: string | null, startBy: string, stillInPostOn?: string, note?: string, matchedBy: string, citations: Array<{ title: string, page: string, url: string }> }>} */
+/** @type {Array<{ id: string, personId: string, officeId: string, start: string | null, end: string | null, startBy?: string, stillInPostOn?: string, note?: string, matchedBy: string, citations: Array<{ title: string, page: string, url: string, fact?: string }> }>} */
 const tenures = json('data/offices/tenures/council-directories.json').tenures;
 const offices = json('data/offices/offices.json');
 const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => (+p.personId >= 918001 && +p.personId <= 919999) || (+p.personId >= 923001 && +p.personId <= 926999));
 const nameOf = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
 const YEARS = ['1820', '1856', '1857', '1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
+// a term the council's own minute books show as well has their dates and citations (scripts/ingest/facts/import_council_minutes.py)
+const ofMinutes = (/** @type {{ fact?: string }} */ c) => /@w68-minute-books$/.test(c.fact || '');
+const directoryOnly = tenures.filter((t) => !t.citations.some(ofMinutes));
+/** Took a dead or resigned member's seat in the year itself. @param {{ start: string | null, note?: string }} t @param {string} year */
+const coopted = (t, year) => Boolean(t.start?.startsWith(year) && /In place of: /.test(t.note || ''));
 /** The names on one council's list in one directory. @param {string} officeId @param {string} year */
-const listed = (officeId, year) => tenures.filter((t) => t.officeId === officeId && t.startBy <= year && (t.stillInPostOn || t.startBy) >= year);
+const listed = (officeId, year) => tenures.filter((t) => {
+  const from = t.start || t.startBy || '9';
+  return t.officeId === officeId && from.slice(0, 4) <= year && (t.end || t.stillInPostOn || from).slice(0, 4) >= year;
+});
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
   assert.equal(tenures.length, 5531);
-  for (const t of tenures) {
-    assert.ok(t.start === null && t.end === null, t.id);
+  assert.equal(tenures.length - directoryOnly.length, 81);
+  for (const t of directoryOnly) {
+    assert.ok(t.start === null && t.end === null && t.startBy, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
     if (t.stillInPostOn) assert.ok(YEARS.includes(t.stillInPostOn) && t.stillInPostOn > t.startBy, t.id);
     for (const c of t.citations) {
@@ -29,9 +38,9 @@ test('a directory shows who was in post, never when he took the office or left i
 
 test('the lists are whole: Louth County Council, Dundalk Urban District Council and the corporations of 1884', () => {
   // Dundalk's council as Tempest's Annual of 1920 prints it: three members for each ward but Seatown, which has more
-  assert.equal(listed('councillor-dundalk-urban-district-council', '1920').length, 18);
+  assert.equal(listed('councillor-dundalk-urban-district-council', '1920').filter((t) => !coopted(t, '1920')).length, 18);
   // from 1921 the county council is five areas of 28 seats
-  assert.equal(listed('councillor-louth', '1923').filter((t) => !/^(Representative|Co-opted$)/.test(t.note || '')).length, 28);
+  assert.equal(listed('councillor-louth', '1923').filter((t) => !/^(Representative|Co-opted(;|$))/.test(t.note || '')).length, 28);
   // Cork in 1884: 14 aldermen and, for 42 seats in seven wards, the 41 councillors Thom prints (Centre Ward has five)
   assert.equal(listed('alderman-cork-corporation', '1884').length, 14);
   assert.equal(listed('councillor-cork-corporation', '1884').length, 41);
@@ -113,7 +122,7 @@ test("Dundalk's election of 15 January 1920: the return's candidates and members
   const wards = json(`${dir}_index.json`);
   const contests = wards.map((/** @type {any} */ w) => json(dir + w.file));
   assert.deepEqual(wards.map((/** @type {any} */ w) => [w.name, w.seats, w.candidates]), [['Dundalk Middle Ward', 3, 8], ['Dundalk North Ward', 3, 6], ['Dundalk South Ward', 5, 11], ['Dundalk Seatown Ward', 7, 13]]);
-  const members = listed('councillor-dundalk-urban-district-council', '1920');
+  const members = listed('councillor-dundalk-urban-district-council', '1920').filter((t) => !coopted(t, '1920'));
   for (const [i, c] of contests.entries()) {
     const elected = c.candidates.filter((/** @type {any} */ x) => x.status === 'Elected');
     assert.equal(elected.length, wards[i].seats, c.constituency);
@@ -140,7 +149,7 @@ test('the corporations of 1857 and Waterford in 1820, whole as printed', () => {
 
 test('nothing is said of the years between two lists more than fifteen years apart', () => {
   for (const t of tenures) if (t.stillInPostOn) {
-    const years = [...new Set(t.citations.map((c) => /, (\d{4})(-\d\d)?[ (]/.exec(c.title)?.[1]))].map(Number).sort();
+    const years = [...new Set(t.citations.filter((c) => !ofMinutes(c)).map((c) => /, (\d{4})(-\d\d)?[ (]/.exec(c.title)?.[1]))].map(Number).sort();
     for (let i = 1; i < years.length; i++) assert.ok(years[i] - years[i - 1] <= 16, t.id);
   }
 });

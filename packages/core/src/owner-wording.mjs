@@ -21,6 +21,8 @@
  *                                    (data/texts/<file>.md), named by its first words
  *   row-facts:<row>                  what a catalogue row is, as a sentence or quotation and a table
  *                                    (data/catalogue/row-facts.json; packages/core/src/row-facts.mjs)
+ *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
+ *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.

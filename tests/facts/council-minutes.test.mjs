@@ -1,4 +1,4 @@
-// The members, chairmen and secretaries of county councils named in their own minute books, from 1899
+// The members, mayors, chairmen and secretaries or town clerks of county and town councils named in their own minute books, from 1899
 // (scripts/ingest/facts/import_council_minutes.py; owner instruction of 26 Dec 2026, stream w68-minute-books).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,14 +20,14 @@ test('a list of members gives no start; a co-option, a chairman and a resignatio
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
     if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, 'co-opted', t.id);
     for (const c of t.citations) {
-      assert.match(c.title, /^Minutes of .+ County Council, \d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
+      assert.match(c.title, /^Minutes of .+ (County Council|Urban District Council|Corporation), \d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^https:\/\//, t.id);
     }
   }
 });
 
-test('one chairman at a time', () => {
-  for (const office of new Set(tenures.map((t) => t.officeId).filter((o) => /^(vice-)?chair-(?!.*-rural-district-council$)/.test(o)))) {
+test('one chairman or mayor at a time', () => {
+  for (const office of new Set(tenures.map((t) => t.officeId).filter((o) => /^((vice-)?chair|mayor)-(?!.*-rural-district-council$)/.test(o)))) {
     const terms = tenures.filter((t) => t.officeId === office).sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
     terms.slice(1).forEach((t, i) => assert.ok((terms[i].end || terms[i].stillInPostOn || terms[i].start || '') <= (t.start || t.startBy || ''), t.id));
   }
@@ -50,6 +50,14 @@ test('Donegal County Council: a vice-chairman who resigns his seat ends both; th
   const magee = tenures.filter((t) => /-donegal$/.test(t.officeId) && names.get(t.personId) === 'Teague Magee');
   assert.deepEqual(magee.map((t) => [t.end, t.ended]), [['1904-08-24', 'resigned'], ['1904-08-24', 'resigned']]);
   assert.deepEqual(['123216', '113156'].map((id) => tenures.some((t) => t.personId === id && t.officeId === 'councillor-donegal')), [true, true]);
+});
+
+test('Drogheda Corporation: six aldermen and eighteen councillors in 1899, 1914 and 1925, but for the seats the books do not account for', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date).length;
+  // 1899: the sixth alderman, T. A. Dickson, may be the member of Parliament and is not entered
+  assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[5, 18], [6, 18], [6, 18]]);
+  assert.deepEqual(both.filter((t) => t.officeId === 'mayor-drogheda-corporation' && t.start === '1915-01-23').map((t) => t.personId), ['918478'], 'Luke J. Elcock, once');
 });
 
 test('people: joined on two facts besides the name; the rest registered, none by a title alone or with a place in the name', () => {
