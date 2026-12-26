@@ -107,6 +107,8 @@ def place(slug):
 
 def office_of(oid, councils, on_site=()):
     """(name, institution, kind) of an office id; a council another step has already (council-<id>) is used, not made again"""
+    if oid == 'high-sheriff-carrickfergus':
+        return 'High Sheriff of Carrickfergus (county of the town)', COUNTIES['id'], 'high-sheriff'
     for stem, (label, kind) in COUNTY_OFFICES.items():
         if oid.startswith(stem + '-'):
             return f'{label} of {place(oid[len(stem) + 1:])}', COUNTIES['id'], kind

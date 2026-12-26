@@ -200,7 +200,7 @@ export default definePlugin({
     // The owner's instruction of 25 Dec 2026 (w67-council-directories): the councils of Louth 1916-1925, Sligo 1906, the corporations,
     // towns, unions and county offices of all Ireland in 1857 and 1884, Cork's towns and unions in 1875 and the old corporations of 1820. After ulster-directories, whose institutions (the councils of Newry, the county offices) it uses.
     'council-directories': {
-      title: 'Load the council members, guardians and office-holders of the Louth, Sligo, Cork, Newry and all-Ireland directories (data/offices/tenures/council-directories.json, 1,148 offices, persons from 918001 to 919999 and from 923001)',
+      title: 'Load the council members, guardians and office-holders of the Louth, Sligo, Cork, Newry and all-Ireland directories (data/offices/tenures/council-directories.json, 1,156 offices, persons from 918001 to 919999 and from 923001)',
       argv: ['python', 'scripts/ingest/facts/import_council_directories.py', '--rows', '{input:councilDirectories}', '--write'],
     },
     // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
