@@ -2490,11 +2490,11 @@ test('supports catalogue detail, unsupported notices, and URL restore', async ({
 
 test('restores and persists detail, source, hidden layer, and panel URL state', async ({ page }) => {
   const hash = [
-    'layers=civil-parishes-by-province',
-    'hidden=civil-parishes-by-province',
+    'layers=civil-parishes-all-island',
+    'hidden=civil-parishes-all-island',
     'q=civil%20parishes',
-    'detail=civil-parishes-by-province',
-    'source=civil-parishes-by-province',
+    'detail=civil-parishes-all-island',
+    'source=civil-parishes-all-island',
     'activePanel=1',
     'controls=1',
     // A basemap that is NOT the default, so 'the URL was honoured' is provable.
@@ -2550,8 +2550,8 @@ test('restores and persists detail, source, hidden layer, and panel URL state', 
     const app = window.__civgraphTest2.app;
     const center = app.mapController.map.getCenter();
     return {
-      loaded: app.isMapLoaded('civil-parishes-by-province'),
-      visible: app.isMapVisible('civil-parishes-by-province'),
+      loaded: app.isMapLoaded('civil-parishes-all-island'),
+      visible: app.isMapVisible('civil-parishes-all-island'),
       detail: app.currentDetailMapId,
       source: app.currentSourceMapId,
       lng: center.lng,
@@ -2561,26 +2561,26 @@ test('restores and persists detail, source, hidden layer, and panel URL state', 
   });
   expect(restored.loaded).toBe(true);
   expect(restored.visible).toBe(false);
-  expect(restored.detail).toBe('civil-parishes-by-province');
-  expect(restored.source).toBe('civil-parishes-by-province');
+  expect(restored.detail).toBe('civil-parishes-all-island');
+  expect(restored.source).toBe('civil-parishes-all-island');
   expect(restored.lng).toBeCloseTo(-7.2, 1);
   expect(restored.lat).toBeCloseTo(53.35, 1);
   expect(restored.zoom).toBeCloseTo(6.25, 1);
   expect(new URL(page.url()).pathname).toBe('/maps/');
-  await expect(page).toHaveURL(/hidden=civil-parishes-by-province/);
-  await expect(page).toHaveURL(/detail=civil-parishes-by-province/);
-  await expect(page).toHaveURL(/source=civil-parishes-by-province/);
+  await expect(page).toHaveURL(/hidden=civil-parishes-all-island/);
+  await expect(page).toHaveURL(/detail=civil-parishes-all-island/);
+  await expect(page).toHaveURL(/source=civil-parishes-all-island/);
   await expect(page).toHaveURL(/activePanel=1/);
   await expect(page).toHaveURL(/controls=1/);
   await expect(page).toHaveURL(/zoom=6\.25/);
 
   await page.locator('#test2SourcePanelClose').click();
   await expect(page.locator('#test2SourcePanel')).toBeHidden();
-  await expect(page).not.toHaveURL(/source=civil-parishes-by-province/);
+  await expect(page).not.toHaveURL(/source=civil-parishes-all-island/);
 
   await page.locator('#catalogueBackLink').click();
   await expect(page.locator('#catalogueListView')).toBeVisible();
-  await expect(page).not.toHaveURL(/detail=civil-parishes-by-province/);
+  await expect(page).not.toHaveURL(/detail=civil-parishes-all-island/);
 
   await page.locator('#activeLayersClose').click();
   await expect(page.locator('#activeLayers')).toBeHidden();

@@ -5,7 +5,8 @@
  * An entity page whose slug changed after it was published keeps its old address: the Browse page
  * Function (packages/api/src/pages/browse-page.js) answers it with a 301 to the new one. _redirects cannot do
  * this, because Pages does not apply redirects to routes a Function serves (/browse/publishers/*
- * is one). This module is the only copy of the list (entity-slug-aliases.test.mjs).
+ * is one). This module is the only copy of the list (entity-slug-aliases.test.mjs);
+ * the baronies' 339 are in barony-place-aliases.js, for their number.
  *
  * Each entry is [type, old slug, new slug]; a slug matches whole, in any case.
  *
@@ -14,6 +15,7 @@
  * under the layer id's new spelling (abbey-tailte-centres-of-population-vector-1557; launch
  * decision D6, renameNumberedFeatureId in layer-renames.mjs, which the records build uses too).
  */
+import { BARONY_PLACE_ALIASES } from './barony-place-aliases.js';
 import { renameNumberedFeatureId } from './layer-renames.mjs';
 
 export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
@@ -26,8 +28,9 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The NI DEDs of 1926 were the map of 24 Jun 1925 again (owner, 8 Dec 2026).
   ['maps', 'deds-ni-1926', 'ded-1925-06-24'],
   ['sources', 'map-source-deds-ni-1926', 'map-source-ded-1925-06-24'],
-  // One barony had no name on its map; the full-detail map (owner's decision 5, 21 Dec 2026) names it in Irish.
-  ['places', 'feature-132-132', 'uibh-eachach-iochterach-an-leath-iochtair-132'],
+  // One barony had no name on its map; the full-detail map (owner's decision 5, 21 Dec 2026) named it
+  // in Irish, and the all-island map of 26 Dec 2026 in English.
+  ['places', 'feature-132-132', 'iveagh-lower-lower-half-12307654'],
   // OSNI is one provider under one name since the owner's decision of 21 Dec 2026 (Phelim Birch's C-O1):
   // the maps that were already under it had a publisher page of their own. Redirect approved by the
   // owner on 22 Dec 2026 (A10).
@@ -51,6 +54,8 @@ export function resolveEntitySlugAlias(type, slug) {
   const hit = ENTITY_SLUG_ALIASES.find(([t, from]) => t === type && from === wanted);
   if (hit) return hit[2];
   if (type === 'places') {
+    const barony = BARONY_PLACE_ALIASES.find(([from]) => from === wanted);
+    if (barony) return barony[1];
     const renamed = renameNumberedFeatureId(wanted);
     if (renamed !== wanted) return renamed;
   }

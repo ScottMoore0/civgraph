@@ -1,11 +1,13 @@
 // Map licences (launch-readiness audit finding 2, decision D1; owner, 3 and 4 Dec 2026): the standing
 // licence table is pinned (each entry names its licence, the licence's terms and its evidence), and
 // the Browse map pages that still show no licence are exactly those listed in
-// data/database/map-licence-pending.json, so the count can only go down.
+// data/database/map-licence-pending.json, so the count can only go down, and those whose rights the
+// owner has confirmed in his own words (config/map-rights-confirmed.json).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../../scripts/lib/map-licence.mjs';
+import { confirmedRightsErrors } from '../../scripts/lib/map-rights-confirmed.mjs';
 
 /** The count of unlicensed map pages on 3 Dec 2026; the list may only shrink below it. */
 const CEILING = 67;
@@ -20,6 +22,8 @@ const CEILING = 67;
 const TABLE = JSON.parse(readFileSync('data/database/provider-licences.json', 'utf8'));
 /** @type {{ maps: Pending[] }} */
 const PENDING = JSON.parse(readFileSync('data/database/map-licence-pending.json', 'utf8'));
+/** @type {{ maps: import('../../scripts/lib/map-rights-confirmed.mjs').Confirmed[] }} */
+const CONFIRMED = JSON.parse(readFileSync('config/map-rights-confirmed.json', 'utf8'));
 
 test('every standing licence names its licence, links its terms and cites its evidence', () => {
   for (const entry of TABLE.providers) {
@@ -70,10 +74,12 @@ test('the map pages with no licence are exactly the pending list, and it only sh
   }
   const listed = new Map(PENDING.maps.map((p) => [p.id, p.reason]));
   assert.equal(listed.size, PENDING.maps.length, 'a map is listed twice');
-  const joined = [...unlicensed.keys()].filter((id) => !listed.has(id));
+  assert.deepEqual(confirmedRightsErrors(CONFIRMED.maps, { pending: new Set(listed.keys()), unlicensed: new Set(unlicensed.keys()) }), []);
+  const confirmed = new Set(CONFIRMED.maps.map((c) => c.id));
+  const joined = [...unlicensed.keys()].filter((id) => !listed.has(id) && !confirmed.has(id));
   const licensed = [...listed.keys()].filter((id) => !unlicensed.has(id));
   assert.deepEqual(joined, [], 'maps with no licence that are not in data/database/map-licence-pending.json (give them one)');
   assert.deepEqual(licensed, [], 'maps in data/database/map-licence-pending.json that now have a licence (remove them from it)');
-  for (const [id, reason] of unlicensed) assert.equal(listed.get(id), reason, `${id}: the listed reason is out of date`);
+  for (const [id, reason] of unlicensed) if (!confirmed.has(id)) assert.equal(listed.get(id), reason, `${id}: the listed reason is out of date`);
   assert.ok(PENDING.maps.length <= CEILING, `${PENDING.maps.length} maps have no licence, more than the ${CEILING} of 3 Dec 2026`);
 });

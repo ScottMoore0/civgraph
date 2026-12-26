@@ -39,6 +39,7 @@ const PAIRS = {
   name: ['name:ga'],
   Name: ['IrishName', 'Name_GA'],
   NAME_TAG: ['NAME_GA'],
+  NAME_EN: ['NAME_GA'],
   MAX_CON_NA: ['MAX_CON_NA_GA'],
   CON_SEAT_: ['CON_SEAT_GA'],
   CON_NAME: ['CON_NAME_G'],

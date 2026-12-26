@@ -3,9 +3,9 @@
   "source": "data/database/maps.json",
   "testMetadata": "render/metadata/maps-test.json",
   "totals": {
-    "total": 1428,
-    "converted": 1380,
-    "convertedDirect": 1116,
+    "total": 1437,
+    "converted": 1389,
+    "convertedDirect": 1125,
     "convertedComposite": 37,
     "convertedAlias": 227,
     "needsVectorTileConversion": 0,
@@ -26691,6 +26691,172 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "civil-parishes-all-island",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Civil Parishes",
+      "category": "Civil Parishes",
+      "categoryId": "civil-parishes",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "OSM"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "OSM"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "civil-parishes-all-island-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.388867,
+          -10.6626168
+        ],
+        [
+          55.4352974,
+          -5.4325469
+        ]
+      ],
+      "style": {
+        "color": "#9932CC",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/civil-parishes-all-island-2022-04-24.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Townlands.ie",
+          "url": "https://www.townlands.ie/page/download/"
+        },
+        {
+          "label": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "civil-parishes-roi",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Civil Parishes (Republic of Ireland)",
+      "category": "Civil Parishes",
+      "categoryId": "civil-parishes",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Tailte Éireann"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "civil-parishes-roi-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6634545
+        ],
+        [
+          55.4351414,
+          -5.9944947
+        ]
+      ],
+      "style": {
+        "color": "#9932CC",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/civil-parishes-roi-2026-12-26.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann Surveying Open Data Portal - Civil Parishes -National Statutory Boundaries - Ungeneralised 2026",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/386455e9fd144225bc359addcd44caee/about"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "civil-parishes-ni",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Civil Parishes (Northern Ireland)",
+      "category": "Civil Parishes",
+      "categoryId": "civil-parishes",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "OSNI"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "civil-parishes-ni-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.0227248,
+          -8.1775026
+        ],
+        [
+          55.3129847,
+          -5.4327895
+        ]
+      ],
+      "style": {
+        "color": "#9932CC",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/civil-parishes-ni-2026-12-26.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Ordnance Survey of Northern Ireland",
+          "url": null
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "mep-1979",
       "cloneOf": null,
       "parentId": null,
@@ -49238,6 +49404,226 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "baronies-all-island",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Baronies",
+      "category": "Baronies",
+      "categoryId": "baronies",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "OSM"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "OSM"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "baronies-all-island-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4199027,
+          -10.6626168
+        ],
+        [
+          55.4352974,
+          -5.4325469
+        ]
+      ],
+      "style": {
+        "color": "#6475A9",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-all-island-2022-04-24.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Townlands.ie",
+          "url": "https://www.townlands.ie/page/download/"
+        },
+        {
+          "label": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "baronies-roi",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Baronies (Republic of Ireland) (Ungeneralised)",
+      "category": "Baronies",
+      "categoryId": "baronies",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Tailte Éireann"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "baronies-roi-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.388978,
+          -10.6634545
+        ],
+        [
+          55.4466099,
+          -5.9944947
+        ]
+      ],
+      "style": {
+        "color": "#6475A9",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-roi-2026-12-26.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - Ungeneralised 2026",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/abd753a719c84846b7ccb52e0d919554/about"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "baronies-roi-20m",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Baronies (Republic of Ireland) (Generalised 20m)",
+      "category": "Baronies",
+      "categoryId": "baronies",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Tailte Éireann"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "baronies-roi-20m-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4199132,
+          -10.6629709
+        ],
+        [
+          55.4464441,
+          -5.996287
+        ]
+      ],
+      "style": {
+        "color": "#6475A9",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-roi-20m-2026-12-26.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - 2019 - Generalised 20m",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/baronies-national-statutory-boundaries-2019-generalised-20m/about"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "baronies-ni",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Baronies (Northern Ireland)",
+      "category": "Baronies",
+      "categoryId": "baronies",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "OSNI"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "baronies-ni-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.0227248,
+          -8.0986397
+        ],
+        [
+          55.3129847,
+          -5.4327895
+        ]
+      ],
+      "style": {
+        "color": "#6475A9",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-ni-2026-12-26.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Ordnance Survey of Northern Ireland",
+          "url": null
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "gsni-bedrock-geology-polygons-250k",
       "cloneOf": null,
       "parentId": null,
@@ -52934,6 +53320,60 @@
         {
           "kind": "fgb",
           "file": "https://data.civgraph.net/data/maps/environment/noise-agglomeration-lden-r3.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+          "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "env-noise-belfast-international-airport-lden",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Environmental Noise — Belfast International Airport Lden (Round 3)",
+      "category": "Environment",
+      "categoryId": "environment",
+      "group": "Physical Geography",
+      "date": 2017,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "DAERA"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "DAERA"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "env-noise-belfast-international-airport-lden-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.5924166,
+          -6.3078501
+        ],
+        [
+          54.7117082,
+          -6.0070021
+        ]
+      ],
+      "style": {
+        "color": "#9E0142",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 0.5
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/environment/env-noise-belfast-international-airport-lden-2026-12-26.fgb"
         }
       ],
       "references": [
@@ -57917,6 +58357,60 @@
         {
           "kind": "fgb",
           "file": "https://data.civgraph.net/data/maps/transport-translink/translink-bus-stops-2026-04-03.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Translink Bus Stop List",
+          "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "translink-bus-stops-2026-11",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Translink Bus Stops (November 2026)",
+      "category": "Transport",
+      "categoryId": "transport",
+      "group": "Built Environment",
+      "date": "2026-11-12",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Translink"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Translink"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "translink-bus-stops-2026-11-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          53.3497878,
+          -8.2738578
+        ],
+        [
+          55.2398729,
+          -5.4381117
+        ]
+      ],
+      "style": {
+        "color": "#E65100",
+        "fillColor": null,
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/transport-translink/translink-bus-stops-2026-11-2026-12-26.fgb"
         }
       ],
       "references": [

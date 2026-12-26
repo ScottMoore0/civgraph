@@ -35,14 +35,14 @@ test('without WebGL the catalogue, search and Details work, and the address keep
   await expect(page.locator('#map .maplibregl-canvas-container')).toHaveCount(0);
 
   // The catalogue draws, searches, refuses to add a map (its button goes back to Add) and opens Details.
-  await page.locator('#searchInput').fill('baronies');
-  const row = page.locator('[data-cn-series]').filter({ hasText: 'Baronies' }).first();
+  await page.locator('#searchInput').fill('catholic dioceses');
+  const row = page.locator('[data-cn-series]').filter({ hasText: 'Catholic Dioceses' }).first();
   const add = row.locator('.cn-add[data-cn-toggle]').first();
   await add.click();
   await expect(add).not.toHaveAttribute('aria-busy', 'true');
   await expect(add).toContainText('Add');
   await row.getByRole('button', { name: /details|information|about/i }).first().click();
-  await expect(page).toHaveURL(/detail=baronies-all-ireland/);
+  await expect(page).toHaveURL(/detail=catholic-dioceses/);
   await expect(page.locator('#catalogueDetailView')).toBeVisible();
 
   // So does an election.

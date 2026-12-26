@@ -146745,10 +146745,1011 @@
       "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/nuts-3-1981-1992-vector.json",
       "duplicateFeatureIdCount": 0,
       "featureIdMode": "unique"
+    },
+    {
+      "id": "baronies-all-island-vector",
+      "sourceMapId": "baronies-all-island",
+      "name": "Baronies",
+      "category": "Baronies",
+      "group": "History",
+      "provider": [
+        "OSM"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/baronies-all-island-2022-04-24.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4199027,
+          -10.6626168
+        ],
+        [
+          55.4352974,
+          -5.4325469
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "baronies_all_island",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-all-island-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/baronies-all-island/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/baronies-all-island/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/baronies-all-island-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/baronies-all-island/metadata.json",
+      "style": {
+        "color": "#6475A9",
+        "fillColor": "#6475A9",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "NAME_EN",
+      "labelPropertyFallbacks": [
+        "NAME_TAG"
+      ],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6475A9",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "OSM_ID",
+      "idProperty": "OSM_ID",
+      "sourceFile": "render/source-cache/vector-intake/baronies-all-island-2022-04-24.fgb",
+      "sourceDatasetLayer": "baronies-all-island",
+      "featureIndexUrl": "/render/metadata/feature-indexes/baronies-all-island-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/baronies-all-island-vector-2026-12-26.labels.geojson",
+      "numericProperties": [
+        "OSM_ID",
+        "CO_OSM_ID",
+        "AREA",
+        "LATITUDE",
+        "LONGITUDE"
+      ],
+      "categoricalProperties": [
+        "NAME_TAG",
+        "NAME_GA",
+        "NAME_EN",
+        "LOGAINM_RE",
+        "CO_NAME",
+        "T_IE_URL",
+        "ALT_NAME",
+        "ALT_NAME_G"
+      ],
+      "popupProperties": [
+        "NAME_EN",
+        "OSM_ID",
+        "NAME_TAG",
+        "NAME_GA",
+        "ALT_NAME",
+        "LOGAINM_RE",
+        "ALT_NAME_G",
+        "CO_NAME",
+        "CO_OSM_ID"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/baronies-all-island-2022-04-24.fgb",
+        "bytes": 9494729,
+        "files": 3908,
+        "pbfFiles": 3907,
+        "maxTileBytes": 159124
+      },
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "all island",
+        "Baronies",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/baronies-all-island-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/baronies-all-island-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "baronies-roi-vector",
+      "sourceMapId": "baronies-roi",
+      "name": "Baronies (Republic of Ireland) (Ungeneralised)",
+      "category": "Baronies",
+      "group": "History",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/baronies-roi-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.388978,
+          -10.6634545
+        ],
+        [
+          55.4466099,
+          -5.9944947
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "baronies_roi",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-roi-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/baronies-roi/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/baronies-roi/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/baronies-roi-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/baronies-roi/metadata.json",
+      "style": {
+        "color": "#6475A9",
+        "fillColor": "#6475A9",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "ENG_NAME_VALUE",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6475A9",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "BDY_ID",
+      "idProperty": "BDY_ID",
+      "sourceFile": "render/source-cache/vector-intake/baronies-roi-2026-12-26.fgb",
+      "sourceDatasetLayer": "baronies-roi",
+      "featureIndexUrl": "/render/metadata/feature-indexes/baronies-roi-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/baronies-roi-vector-2026-12-26.labels.geojson",
+      "numericProperties": [
+        "BDY_ID"
+      ],
+      "categoricalProperties": [
+        "ENG_NAME_VALUE",
+        "GLE_NAME_VALUE"
+      ],
+      "popupProperties": [
+        "ENG_NAME_VALUE",
+        "BDY_ID",
+        "GLE_NAME_VALUE"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/baronies-roi-2026-12-26.fgb",
+        "bytes": 11240890,
+        "files": 3332,
+        "pbfFiles": 3331,
+        "maxTileBytes": 100956
+      },
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "republic of ireland",
+        "Baronies (Republic of Ireland) (Ungeneralised)",
+        "Baronies",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/baronies-roi-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/baronies-roi-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "baronies-roi-20m-vector",
+      "sourceMapId": "baronies-roi-20m",
+      "name": "Baronies (Republic of Ireland) (Generalised 20m)",
+      "category": "Baronies",
+      "group": "History",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/baronies-roi-20m-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4199132,
+          -10.6629709
+        ],
+        [
+          55.4464441,
+          -5.996287
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "baronies_roi_20m",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-roi-20m-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/baronies-roi-20m/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/baronies-roi-20m/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/baronies-roi-20m-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/baronies-roi-20m/metadata.json",
+      "style": {
+        "color": "#6475A9",
+        "fillColor": "#6475A9",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "ENGLISH",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6475A9",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "BY_ID",
+      "idProperty": "BY_ID",
+      "sourceFile": "render/source-cache/vector-intake/baronies-roi-20m-2026-12-26.fgb",
+      "sourceDatasetLayer": "baronies-roi-20m",
+      "featureIndexUrl": "/render/metadata/feature-indexes/baronies-roi-20m-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/baronies-roi-20m-vector-2026-12-26.labels.geojson",
+      "numericProperties": [
+        "CENTROID_X",
+        "CENTROID_Y",
+        "AREA"
+      ],
+      "categoricalProperties": [
+        "BY_ID",
+        "ENGLISH",
+        "GAEILGE",
+        "LOGAINM_ID",
+        "CONTAE",
+        "COUNTY",
+        "PROVINCE",
+        "GUID"
+      ],
+      "popupProperties": [
+        "ENGLISH",
+        "BY_ID",
+        "GAEILGE",
+        "LOGAINM_ID",
+        "CONTAE",
+        "COUNTY",
+        "PROVINCE",
+        "CENTROID_X",
+        "CENTROID_Y"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/baronies-roi-20m-2026-12-26.fgb",
+        "bytes": 5171715,
+        "files": 3327,
+        "pbfFiles": 3326,
+        "maxTileBytes": 126870
+      },
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "republic of ireland",
+        "Baronies (Republic of Ireland) (Generalised 20m)",
+        "Baronies",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/baronies-roi-20m-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/baronies-roi-20m-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "civil-parishes-all-island-vector",
+      "sourceMapId": "civil-parishes-all-island",
+      "name": "Civil Parishes",
+      "category": "Civil Parishes",
+      "group": "History",
+      "provider": [
+        "OSM"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/civil-parishes-all-island-2022-04-24.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.388867,
+          -10.6626168
+        ],
+        [
+          55.4352974,
+          -5.4325469
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "civil_parishes_all_island",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-all-island-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/civil-parishes-all-island/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/civil-parishes-all-island/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/civil-parishes-all-island-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/civil-parishes-all-island/metadata.json",
+      "style": {
+        "color": "#9932CC",
+        "fillColor": "#9932CC",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "NAME_EN",
+      "labelPropertyFallbacks": [
+        "NAME_TAG"
+      ],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9932CC",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "OSM_ID",
+      "idProperty": "OSM_ID",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-all-island-2022-04-24.fgb",
+      "sourceDatasetLayer": "civil-parishes-all-island",
+      "featureIndexUrl": "/render/metadata/feature-indexes/civil-parishes-all-island-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-all-island-vector-2026-12-26.labels.geojson",
+      "numericProperties": [
+        "OSM_ID",
+        "AREA",
+        "LATITUDE",
+        "LONGITUDE"
+      ],
+      "categoricalProperties": [
+        "NAME_TAG",
+        "NAME_EN",
+        "LOGAINM_RE",
+        "CO_NAMES",
+        "CO_OSM_IDS",
+        "T_IE_URL",
+        "NAME_GA",
+        "ALT_NAME",
+        "ALT_NAME_G",
+        "ATTRIBUTIO"
+      ],
+      "popupProperties": [
+        "NAME_EN",
+        "OSM_ID",
+        "NAME_TAG",
+        "NAME_GA",
+        "ALT_NAME",
+        "ALT_NAME_G",
+        "LOGAINM_RE",
+        "CO_NAMES",
+        "CO_OSM_IDS"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/civil-parishes-all-island-2022-04-24.fgb",
+        "bytes": 22652020,
+        "files": 3913,
+        "pbfFiles": 3912,
+        "maxTileBytes": 589964
+      },
+      "keywords": [
+        "civil parish",
+        "civil parishes",
+        "parish",
+        "historic",
+        "administrative",
+        "all island",
+        "Civil Parishes",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/civil-parishes-all-island-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/civil-parishes-all-island-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "civil-parishes-roi-vector",
+      "sourceMapId": "civil-parishes-roi",
+      "name": "Civil Parishes (Republic of Ireland)",
+      "category": "Civil Parishes",
+      "group": "History",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/civil-parishes-roi-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6634545
+        ],
+        [
+          55.4351414,
+          -5.9944947
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "civil_parishes_roi",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-roi-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/civil-parishes-roi/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/civil-parishes-roi/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/civil-parishes-roi-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/civil-parishes-roi/metadata.json",
+      "style": {
+        "color": "#9932CC",
+        "fillColor": "#9932CC",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "ENG_NAME_VALUE",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9932CC",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "BDY_ID",
+      "idProperty": "BDY_ID",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-roi-2026-12-26.fgb",
+      "sourceDatasetLayer": "civil-parishes-roi",
+      "featureIndexUrl": "/render/metadata/feature-indexes/civil-parishes-roi-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-roi-vector-2026-12-26.labels.geojson",
+      "numericProperties": [
+        "BDY_ID"
+      ],
+      "categoricalProperties": [
+        "ENG_NAME_VALUE",
+        "GLE_NAME_VALUE"
+      ],
+      "popupProperties": [
+        "ENG_NAME_VALUE",
+        "BDY_ID",
+        "GLE_NAME_VALUE"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/civil-parishes-roi-2026-12-26.fgb",
+        "bytes": 24740234,
+        "files": 3326,
+        "pbfFiles": 3325,
+        "maxTileBytes": 301840
+      },
+      "keywords": [
+        "civil parish",
+        "civil parishes",
+        "parish",
+        "historic",
+        "administrative",
+        "republic of ireland",
+        "Civil Parishes (Republic of Ireland)",
+        "Civil Parishes",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/civil-parishes-roi-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/civil-parishes-roi-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "env-noise-belfast-international-airport-lden-vector",
+      "sourceMapId": "env-noise-belfast-international-airport-lden",
+      "name": "Environmental Noise — Belfast International Airport Lden (Round 3)",
+      "category": "Environment",
+      "group": "Physical Geography",
+      "provider": [
+        "DAERA"
+      ],
+      "date": 2017,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/env-noise-belfast-international-airport-lden-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.5924166,
+          -6.3078501
+        ],
+        [
+          54.7117082,
+          -6.0070021
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "env_noise_belfast_international_airport_lden",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-belfast-international-airport-lden-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/env-noise-belfast-international-airport-lden/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/env-noise-belfast-international-airport-lden/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/env-noise-belfast-international-airport-lden-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/env-noise-belfast-international-airport-lden/metadata.json",
+      "style": {
+        "color": "#9E0142",
+        "fillColor": "#FB6A00",
+        "fillOpacity": 0.6,
+        "weight": 0.5,
+        "fillColorExpression": [
+          "match",
+          [
+            "to-number",
+            [
+              "get",
+              "gridcode"
+            ],
+            0
+          ],
+          54,
+          "#FFF176",
+          59,
+          "#FFB300",
+          64,
+          "#FB6A00",
+          69,
+          "#E31A1C",
+          74,
+          "#9E0142",
+          1000,
+          "#5E3C99",
+          "#cccccc"
+        ]
+      },
+      "labelProperty": null,
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#4F46E5",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "sourceFile": "render/source-cache/vector-intake/env-noise-belfast-international-airport-lden-2026-12-26.fgb",
+      "sourceDatasetLayer": "env-noise-belfast-international-airport-lden",
+      "numericProperties": [
+        "gridcode"
+      ],
+      "categoricalProperties": [
+        "noise_band"
+      ],
+      "popupProperties": [
+        "noise_band",
+        "gridcode"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/env-noise-belfast-international-airport-lden-2026-12-26.fgb",
+        "bytes": 17645,
+        "files": 24,
+        "pbfFiles": 23,
+        "maxTileBytes": 2550
+      },
+      "keywords": [
+        "noise",
+        "environmental noise",
+        "lden",
+        "belfast international airport",
+        "airport",
+        "daera",
+        "round 3",
+        "end",
+        "Environmental Noise — Belfast International Airport Lden (Round 3)",
+        "Environment",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/env-noise-belfast-international-airport-lden-vector.json"
+    },
+    {
+      "id": "translink-bus-stops-2026-11-vector",
+      "sourceMapId": "translink-bus-stops-2026-11",
+      "name": "Translink Bus Stops (November 2026)",
+      "category": "Transport",
+      "group": "Built Environment",
+      "provider": [
+        "Translink"
+      ],
+      "date": "2026-11-12",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/translink-bus-stops-2026-11-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "point",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          53.3497878,
+          -8.2738578
+        ],
+        [
+          55.2398729,
+          -5.4381117
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "translink_bus_stops_2026_11",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-11-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/translink-bus-stops-2026-11/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/translink-bus-stops-2026-11/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/translink-bus-stops-2026-11-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/translink-bus-stops-2026-11/metadata.json",
+      "style": {
+        "color": "#E65100",
+        "fillColor": "#E65100",
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "labelProperty": "CommonName",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#E65100",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "AtcoCode",
+      "idProperty": "AtcoCode",
+      "sourceFile": "render/source-cache/vector-intake/translink-bus-stops-2026-11-2026-12-26.fgb",
+      "sourceDatasetLayer": "translink-bus-stops-2026-11",
+      "numericProperties": [
+        "Latitude",
+        "Longitude",
+        "Easting",
+        "Northing"
+      ],
+      "categoricalProperties": [
+        "AtcoCode",
+        "CommonName",
+        "LocalityName"
+      ],
+      "popupProperties": [
+        "CommonName",
+        "AtcoCode",
+        "LocalityName",
+        "Latitude",
+        "Longitude",
+        "Easting",
+        "Northing"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/translink-bus-stops-2026-11-2026-12-26.fgb",
+        "bytes": 22739713,
+        "files": 704,
+        "pbfFiles": 703,
+        "maxTileBytes": 1705743
+      },
+      "keywords": [
+        "translink",
+        "public transport",
+        "transit",
+        "bus stops",
+        "northern ireland",
+        "Translink Bus Stops (November 2026)",
+        "Transport",
+        "Built Environment",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/translink-bus-stops-2026-11-vector.json"
+    },
+    {
+      "id": "baronies-ni-vector",
+      "sourceMapId": "baronies-ni",
+      "name": "Baronies (Northern Ireland)",
+      "category": "Baronies",
+      "group": "History",
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/baronies-ni-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.0227248,
+          -8.0986397
+        ],
+        [
+          55.3129847,
+          -5.4327895
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "baronies_ni",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-ni-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/baronies-ni/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/baronies-ni/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/baronies-ni-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/baronies-ni/metadata.json",
+      "style": {
+        "color": "#6475A9",
+        "fillColor": "#6475A9",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "BAR_NAME",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6475A9",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "BAR_NAME",
+      "idProperty": "BAR_NAME",
+      "sourceFile": "render/source-cache/vector-intake/baronies-ni-2026-12-26.fgb",
+      "sourceDatasetLayer": "baronies-ni",
+      "featureIndexUrl": "/render/metadata/feature-indexes/baronies-ni-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/baronies-ni-vector-2026-12-26.labels.geojson",
+      "numericProperties": [],
+      "categoricalProperties": [
+        "BAR_NAME"
+      ],
+      "popupProperties": [
+        "BAR_NAME"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/baronies-ni-2026-12-26.fgb",
+        "bytes": 3336041,
+        "files": 746,
+        "pbfFiles": 745,
+        "maxTileBytes": 40657
+      },
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "northern ireland",
+        "Baronies (Northern Ireland)",
+        "Baronies",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/baronies-ni-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/baronies-ni-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "civil-parishes-ni-vector",
+      "sourceMapId": "civil-parishes-ni",
+      "name": "Civil Parishes (Northern Ireland)",
+      "category": "Civil Parishes",
+      "group": "History",
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/civil-parishes-ni-2026-12-26.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.0227248,
+          -8.1775026
+        ],
+        [
+          55.3129847,
+          -5.4327895
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "civil_parishes_ni",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ni-vector-2026-12-26.pmtiles",
+      "tiles": "/render/tiles/generated/civil-parishes-ni/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/civil-parishes-ni/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/civil-parishes-ni-vector-2026-12-26.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/civil-parishes-ni/metadata.json",
+      "style": {
+        "color": "#9932CC",
+        "fillColor": "#9932CC",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "PARISH",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9932CC",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "PARISH",
+      "idProperty": "PARISH",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-ni-2026-12-26.fgb",
+      "sourceDatasetLayer": "civil-parishes-ni",
+      "featureIndexUrl": "/render/metadata/feature-indexes/civil-parishes-ni-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-ni-vector-2026-12-26.labels.geojson",
+      "numericProperties": [],
+      "categoricalProperties": [
+        "PARISH"
+      ],
+      "popupProperties": [
+        "PARISH"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/civil-parishes-ni-2026-12-26.fgb",
+        "bytes": 5926112,
+        "files": 755,
+        "pbfFiles": 754,
+        "maxTileBytes": 80653
+      },
+      "keywords": [
+        "civil parish",
+        "civil parishes",
+        "parish",
+        "historic",
+        "administrative",
+        "northern ireland",
+        "Civil Parishes (Northern Ireland)",
+        "Civil Parishes",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/civil-parishes-ni-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/civil-parishes-ni-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 942,
+  "publicMapCount": 951,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1361
+  "detailLayerCount": 1370
 }
