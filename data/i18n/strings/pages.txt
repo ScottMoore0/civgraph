@@ -222,6 +222,7 @@ Figures here ¦ ¦
 Figures here only ¦ ¦
 Flexible table pages ¦ ¦
 Households ¦ ¦
+Ireland, 1821 and 1831 ¦ ¦
 Known, not yet drawn ¦ ¦
 Latest census first ¦ ¦
 Loading… ¦ ¦
@@ -449,7 +450,6 @@ What section/category/series should your submission be in?* ¦ ¦
 @pages.source_text.page Page {n} ¦ ¦
 @pages.source_text.sic As printed in the book ¦ ¦
 @pages.source_text.contents Contents ¦ ¦
-@pages.townlands.books_differ The census books give different numbers of people for {year}: {figures}. ¦ ¦
 @pages.townlands.other_county {book} (County {county}) ¦ ¦
 
 # The Townlands page (w64-townlands): its headings and controls, keyed with no translation yet.
@@ -462,18 +462,14 @@ Townlands of the county ¦ ¦
 Townlands: census figures, 1841 to 1911 ¦ ¦
 Townlands: census figures, 1841 to 1911 - Civgraph ¦ ¦
 
-# What people wrote in the 1901 and 1911 censuses (/pages/census-answers, w68-exact-answers): drafts for the owner in data/owner-wording.json.
+# What people wrote in the 1901 and 1911 censuses (/pages/census-answers, w68-exact-answers): text, as_copied and different are drafts for the owner in data/owner-wording.json.
 @pages.census_answers.title What people wrote in the 1901 and 1911 censuses ¦ ¦
-@pages.census_answers.lead Every answer in the census returns, with the class the census office of the time would have used and a simpler group for today. ¦ ¦
-@pages.census_answers.as_copied Answers are shown exactly as the National Archives of Ireland copied them. Some contain the names of people, and some contain words now thought offensive. ¦ ¦
-@pages.census_answers.count {answers} different answers, given by {people1901} people in 1901 and {people1911} in 1911 ¦ ¦
-@pages.census_answers.count_one One answer, given by {people1901} people in 1901 and {people1911} in 1911 ¦ ¦
-@pages.census_answers.none No answer has these words. ¦ ¦
-@pages.census_answers.failed The answers could not be loaded. Please try again. ¦ ¦
+@pages.census_answers.text Text ¦ ¦
+@pages.census_answers.as_copied as copied by the National Archives of Ireland ¦ ¦
+@pages.census_answers.different Different answers ¦ ¦
 @pages.census_answers.census_class Class in the census ¦ ¦
 @pages.census_answers.group_today Group today ¦ ¦
 @pages.census_answers.county_link What people in this county wrote ¦ ¦
-@pages.census_answers.source Source: <1>The National Archives, Ireland, 1901 and 1911 censuses</1>, <2>CC BY 4.0</2>. Totals calculated by Civgraph. The <3>same answers by townland and street</3> are on the Internet Archive. ¦ ¦
 What people wrote in the 1901 and 1911 censuses - Civgraph ¦ ¦
 Find an answer ¦ ¦
 Answer or class ¦ ¦

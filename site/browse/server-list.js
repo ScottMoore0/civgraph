@@ -229,8 +229,8 @@ function indexCsvAddress(type, request) {
 }
 
 /**
- * The People filters as /_api/persons parameters. A party is sent as every spelling of it in
- * the person records (persons-facets.json), which is what the API matches.
+ * The People filters as /_api/persons parameters. A party is sent as its record's key
+ * (persons-facets.json), so its people are those counted under it, whatever their labels say.
  * @param {PersonFacets | null} personFacets
  */
 function personApiFilters(personFacets) {

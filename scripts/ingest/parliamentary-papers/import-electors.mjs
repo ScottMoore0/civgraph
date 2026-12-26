@@ -13,7 +13,7 @@
  *   last    the contest shows none and no return is of its own register: the last count before the election is
  *           given, with its date (owner, 26 Dec 2026: "Yeah sure");
  *   entitled  the contest is a borough's at the general election of 1830, and shows none: the number its clerk
- *           returned that spring as entitled to vote is given, with the day of his return (the same answer);
+ *           returned that spring as entitled to vote is given, with the day of his return (the same answer; Armagh's 13, "I approve", 26 Dec 2026);
  *   corrects  the contest shows another figure, and the evidence against that one is in CORRECTED below.
  *
  * Any other return that differs from the site is never a row: it is listed for the owner. The contest's
@@ -35,7 +35,7 @@ const WEB_CHECKED = path.join(REPO_ROOT, 'data', 'elections', 'web-checked-sourc
 const FIXES = path.join(REPO_ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 const ROWS = path.join(REPO_ROOT, 'scripts', 'ingest', 'parliamentary-papers', 'electors-returns.csv');
 const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1833 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
-const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 11 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
+const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
 
 /**
  * The papers. `paper` is the citation in the form the site uses; `counts` is what the figure is a number of.

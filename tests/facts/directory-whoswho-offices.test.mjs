@@ -31,7 +31,7 @@ test('a list shows who was in post; a term has a start only where a life gives i
 
 test('a reader\'s note stands only on an undated list, and is one of the registered texts', () => {
   for (const t of tenures) for (const c of t.citations) {
-    if (c.readerNote) assert.ok(t.startBy && [texts.source_iad1981, texts.source_iww1973, texts.source_dib2009].includes(c.readerNote), `${t.id}: ${c.readerNote}`);
+    if (c.readerNote) assert.ok(t.startBy && ([texts.source_iad1981, texts.source_iww1973].includes(c.readerNote) || c.readerNote.startsWith(texts.source_dib2009.replace('{date}', ''))), `${t.id}: ${c.readerNote}`);
     if (t.startBy === '1980-11-07') assert.equal(c.readerNote, undefined, `${t.id}: the book dates that list`);
   }
 });

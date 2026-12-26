@@ -41,9 +41,9 @@ export const OFFICIAL_CHECK_TEXT = Object.freeze({
   fromSamePapers: 'IrelandElection.com. Newspapers print the same votes.',
   fromPartly: 'IrelandElection.com ({listed} of the {count}) and newspapers of the time',
   book: '{publisher}, {year}, {pages}',
-  // Draft (data/owner-wording.json official-check-differs): the mark on a row whose two figures differ, so the shading is not the only sign.
+  // The mark on a row whose two figures differ, so the shading is not the only sign.
   differs: 'Differs',
-  // The older notes' tables (NoteCheck); drafts, "Not compared" and "Electorate" as in the sample the owner saw on 24 Dec 2026.
+  // The older notes' tables (NoteCheck); approved by the owner, 26 Dec 2026, "I approve item 5 (wordings)".
   notCompared: 'Not compared',
   electorate: 'Electorate',
   electorateFrom: 'Electorate:',

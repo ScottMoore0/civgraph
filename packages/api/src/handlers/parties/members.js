@@ -5,14 +5,15 @@
  * The page read them through /_api/persons?party=<each alias>, which answers whole Browse cards
  * and finds them by reading every card's parties (json_each over person_cards): Fianna Fáil's
  * list was seventeen requests of about 860 KB, each of which read all 37,000 cards. This view
- * finds the same people -- every card listing one of the party's names (its canonical name,
- * title, short name, observed names and known aliases, as the page sends them) -- through
+ * finds the people with a contest counted under the party's record (`id:<slug>`: one wording can
+ * be two parties', so names do not decide it; 26 Dec 2026) -- through
  * person_card_parties' primary key, reads only the cards of the page it answers, and sends the
  * few fields the page reads (packages/core/src/party-members.mjs has the format).
  *
  * Pages (of up to MAX_LIMIT) are cut in slug order, the cheap order of the index; each person
  * carries their place in the Browse people list, and the page puts them in that order.
  */
+import { partyRecordKey } from '@civgraph/core/party-browse-slugs.mjs';
 import { MEMBER_COLUMNS, MEMBERS_SCHEMA_VERSION, memberEncoder } from '@civgraph/core/party-members.mjs';
 import { parseJson } from '../_records.js';
 import { PARTIES } from '../../queries/parties.js';
@@ -57,9 +58,9 @@ export async function partyMembers(db, url, slug) {
   const limit = clamp(url.searchParams.get('limit'));
   const offset = Math.max(0, Math.floor(Number(url.searchParams.get('offset')) || 0));
   const head = { schemaVersion: MEMBERS_SCHEMA_VERSION, slug, names, limit, offset, columns: MEMBER_COLUMNS };
-  // The party's slug besides: the people with a contest counted under it by its record alone.
-  const find = [...names, slug];
   if (!names.length) return { status: 200, body: { ...head, total: 0, count: 0, dictionaries: memberEncoder().dictionaries, members: [] } };
+  // A records load from before 26 Dec 2026 lists names only.
+  const find = await db.first(PARTIES.membersByRecord) ? [partyRecordKey(slug)] : names;
   const [rows, total] = /** @type {[{ slug: string, ord: number, card: string }[], { n: number } | null]} */ (await Promise.all([
     db.all(PARTIES.membersPage(find.length), [...find, limit, offset]),
     db.first(PARTIES.membersCount(find.length), find),

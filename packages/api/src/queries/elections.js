@@ -120,7 +120,7 @@ export const ELECTIONS_API = Object.freeze({
      ORDER BY k.election_key, k.seq`,
   /** [keys JSON] -> those elections' candidacies, with the person's ids in other systems */
   outgoingCandidates: `SELECT candidacies.election_key AS electionKey, candidacies.contest_seq AS seq, candidacies.name, candidacies.person_id AS personId, ${PERSON_SLUG_COL},
-       COALESCE(json_extract(candidacies.meta, '$.partyName'), candidacies.party_label) AS party, candidacies.colour,
+       COALESCE(json_extract(candidacies.meta, '$.partyName'), candidacies.party_label) AS party, candidacies.party_id AS partyId, candidacies.colour,
        candidacies.elected, candidacies.unopposed, candidacies.status,
        json_extract(candidacies.meta, '$.sourcePersonId') AS sourceId, json_extract(candidacies.meta, '$.officialPersonIds') AS officialIds
      FROM json_each(?1) w CROSS JOIN candidacies ON candidacies.election_key = w.value

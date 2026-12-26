@@ -33,6 +33,7 @@ import { loadRecords, placeable } from '../../build/catalogue/records.mjs';
 import { withStatistics } from '../../build/catalogue/statistics.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
 import { idsFingerprint, readSignOffs } from '../../lib/catalogue-signoffs.mjs';
+import { ROW_FACT_TEXT } from '@civgraph/core/row-facts.mjs';
 import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { catalogueKindIds } from '@civgraph/registries/catalogue-kinds.mjs';
@@ -304,6 +305,17 @@ if (existsSync(peoplePath)) {
   };
   for (const [id, d] of Object.entries({ ...desc.rows, ...desc.maps })) checkRefs(`${desc.rows?.[id] ? 'row' : 'map'} ${id}`, /** @type {Parameters<typeof checkRefs>[1]} */ (d));
   for (const [id, d] of Object.entries(desc.rows || {})) { if (!seriesIds.has(id)) fail(`descriptions: row ${id} is not a catalogue series`); checkOne(`row ${id}`, d); checkSources(`row ${id}`, /** @type {{ sources?: unknown }} */ (d).sources); }
+  // What a row is as a table (row-facts.json): a row of the catalogue with no text of its own, its fields
+  // known, each value with where it was checked, a quotation with its credit and page.
+  for (const [id, r] of Object.entries(/** @type {Record<string, import('@civgraph/core/row-facts.mjs').RowFactsRecord>} */ (read('data/catalogue/row-facts.json').rows))) {
+    if (!seriesIds.has(id)) fail(`row-facts: row ${id} is not a catalogue series`);
+    if (desc.rows?.[id]) fail(`row-facts: row ${id} has a description too (descriptions.json)`);
+    if (!r.facts?.length) fail(`row-facts: row ${id} has no facts`);
+    for (const f of r.facts || []) if (!(f.field in ROW_FACT_TEXT) || !f.value?.trim() || !f.source?.length) fail(`row-facts: row ${id} has a fact without a known field, a value or a source: ${f.field}`);
+    if (r.sentence && r.quote) fail(`row-facts: row ${id} has both a sentence and a quotation`);
+    if (r.sentence && !r.sentenceSource?.length) fail(`row-facts: row ${id}'s sentence has no source`);
+    if (r.quote && (!r.quote.text?.trim() || !r.quote.source?.trim() || !/^https:\/\//.test(r.quote.url || ''))) fail(`row-facts: row ${id}'s quotation has no words, credit or page`);
+  }
   // A map's own description (descriptions.json `maps`): a map of the catalogue, its paragraphs, its
   // sources, at least one of the two; built into map-about.json, which a Details page loads when
   // it opens, with the rows' source lists (and nothing of them left in the pane's first load).
