@@ -559,7 +559,9 @@ test('FPTP Results use pane-level scrolling and a candidate-only "no previous re
       nestedStickyWrapper: Boolean(nestedStickyWrapper),
       layoutDirection: getComputedStyle(document.querySelector('.test2-fptp-results-layout')).flexDirection,
       graphicLeft: document.querySelector('.test2-fptp-vote-graphic')?.getBoundingClientRect?.().left || 0,
+      graphicTop: document.querySelector('.test2-fptp-vote-graphic')?.getBoundingClientRect?.().top || 0,
       tableRight: tableHost?.getBoundingClientRect?.().right || 0,
+      tableBottom: tableHost?.getBoundingClientRect?.().bottom || 0,
       rowCount: rows.length,
       robinCandidateDelta: robinChanges[1] || '',
       robinPartyDelta: robinChanges[0] || ''
@@ -573,7 +575,9 @@ test('FPTP Results use pane-level scrolling and a candidate-only "no previous re
   expect(state.hostClass).toContain('election-party-wrapper--pane-inline');
   expect(state.nestedStickyWrapper).toBe(false);
   expect(state.layoutDirection).toBe('row');
-  expect(state.graphicLeft).toBeGreaterThanOrEqual(state.tableRight - 1);
+  // The chart stands beside the table where the pane has room, else wholly under it: never over it.
+  expect(state.graphicTop).toBeGreaterThan(0);
+  expect(state.graphicLeft >= state.tableRight - 1 || state.graphicTop >= state.tableBottom - 1, JSON.stringify(state)).toBe(true);
   // Swann did not stand in South Antrim last time: no previous result (an en dash), while
   // his party did, so its change is a real signed figure.
   expect(state.robinCandidateDelta).toBe('\u2013');

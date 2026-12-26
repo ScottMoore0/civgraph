@@ -40,7 +40,7 @@ test('1955 counties and provinces catalogue metadata is exposed correctly', asyn
 
   // The record of each credit is what the owner's review set.
   expect(seen.recorded.counties1955).toEqual(['Phelim Birch']);
-  expect(seen.recorded.provinces1955).toEqual(['Tailte Éireann']);
+  expect(seen.recorded.provinces1955).toEqual(['Tailte Éireann', 'Land & Property Services (OSNI)']);
 
   expect(seen.counties1955.exists).toBe(true);
   expect(seen.counties1955.label).toBe('1955');

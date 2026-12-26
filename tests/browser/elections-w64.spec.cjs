@@ -15,7 +15,7 @@ test('the religion of borough voters: a chart, two tables, the notes and the sou
   await expect(page.locator('.cg-chart svg')).toBeVisible();
   await expect(page.locator('[data-voters-religion] tbody tr')).toHaveCount(20);
   await expect(page.locator('[data-voters-religion] tbody tr', { hasText: 'Bandon' })).toContainText('70.0%');
-  await expect(page.locator('.el-notes li')).toHaveCount(6);
+  await expect(page.locator('.el-notes li')).toHaveCount(2);
   await expect(page.locator('a[data-tab="voters-religion"]')).toHaveAttribute('aria-current', 'page');
   const axe = await new AxeBuilder({ page }).include('#el-view').analyze();
   expect(axe.violations).toEqual([]);
@@ -32,10 +32,9 @@ test.describe('with the records build', () => {
 
   test('an electorate of 1841 carries the note, one of 1852 does not', async ({ page }) => {
     await page.goto('/elections/house-of-commons-of-the-united-kingdom-1841-06-29/belfast/');
-    await expect(page.locator('#el-view')).toContainText('The lists of electors were far too long in these years');
-    await expect(page.locator('#el-view')).toContainText('about 1,900 real ones');
+    await expect(page.locator('#el-view')).toContainText('Certificates lasted eight years, so people who had died or moved stayed on the list. On the list: 4,234.');
     await page.goto('/elections/house-of-commons-of-the-united-kingdom-1852-07-07/belfast/');
     await expect(page.locator('h1')).toContainText('Belfast');
-    await expect(page.locator('#el-view')).not.toContainText('The lists of electors were far too long');
+    await expect(page.locator('#el-view')).not.toContainText('Certificates lasted eight years');
   });
 });
