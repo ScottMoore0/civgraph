@@ -41,16 +41,56 @@ test('a term starts on the day the notice prints, or is in post by the date of t
 test('a term another import wrote gets the day and the notice in its own file, and keeps its id and its older sources', () => {
   const files = new Map();
   assert.ok(rows.dated.length > 100);
+  // a start outside the year the older book gives is a correction: the notice and a second source, not the Gazette, agree against it
+  const corrected = rows.dated.filter((r) => r.corrects);
+  assert.deepEqual(corrected.map((r) => [r.id, r.start]), [
+    ['ni-minister-of-labour:104189:1939', '1938-08-29'], ['ni-minister-of-education:104108:1933', '1937-12-01'],
+    ['ni-minister-of-public-security:103966:1942', '1943-05-06'], ['ni-minister-of-education:103966:1952', '1950-01-12'],
+    ['ni-minister-of-home-affairs:103986:1945', '1949-11-04']]);
+  for (const r of corrected) assert.ok(r.citations.some((c) => c.startsWith('bg-')) && r.citations.some((c) => /^(hansard|dib2009)-/.test(c)), r.id);
   for (const r of rows.dated) {
     if (!files.has(r.file)) files.set(r.file, new Map(readJson(`data/offices/tenures/${r.file}`).tenures.map((t) => [t.id, t])));
     const t = files.get(r.file).get(r.id);
     assert.ok(t, r.id);
     assert.equal(t.start || undefined, r.start || r.was.start || undefined, r.id);
-    if (r.start && r.was.start) assert.ok(r.start.startsWith(r.was.start), `${r.id}: ${r.start} is not within ${r.was.start}`);
+    if (r.start && r.was.start && !r.corrects) assert.ok(r.start.startsWith(r.was.start), `${r.id}: ${r.start} is not within ${r.was.start}`);
     assert.ok(!(t.start && t.startBy), r.id);
+    if (r.end) assert.deepEqual([t.end, t.ended], [r.end, r.ended], r.id);
     assert.deepEqual(t.citations.filter((c) => c.fact?.endsWith(TAG)).map((c) => c.fact), r.citations.map((c) => c + TAG), r.id);
     assert.ok(t.citations.some((c) => !c.fact?.endsWith(TAG)), `${r.id}: the older source is gone`);
   }
+});
+
+test('a senator the honours list has is not a second time here: the entry keeps its id and year and gets the notice', () => {
+  const byId = new Map(readJson('data/elections/persons/honours.json').honours.map((h) => [h.id, h]));
+  assert.equal(rows.honours.length, 7);
+  for (const r of rows.honours) {
+    const h = byId.get(r.id);
+    assert.deepEqual(h.citations.filter((c) => c.fact?.endsWith(TAG)).map((c) => [c.fact, c.readerNote]), r.citations.map((c) => [c.notice + TAG, c.readerNote]), r.id);
+    for (const c of r.citations) if (c.readerNote) assert.match(c.readerNote, new RegExp(`^${texts.source_senate_election.replace('{date}', '\\d{1,2} [A-Z][a-z]+ \\d{4}')}$`));
+    assert.ok(h.citations.some((c) => !c.fact?.endsWith(TAG)), `${r.id}: the older source is gone`);
+    assert.deepEqual(of('ni-senator', r.personId), [], r.id);
+  }
+  const senators = new Set([...byId.values()].filter((h) => h.body === 'Senate of Northern Ireland').map((h) => h.personId));
+  assert.deepEqual(of('ni-senator').filter((t) => senators.has(t.personId)), []);
+});
+
+test('the commissioners who replaced councils, 1921 to 1946: the day of the Order and the day the council came back', () => {
+  const all = tenures.filter((t) => t.officeId.startsWith('commissioner-'));
+  assert.equal(all.length, 20);
+  for (const t of all) {
+    assert.ok(t.start && t.startPrecision === 'day', t.id);
+    if (t.end) assert.equal(t.ended, 'term-ended');
+  }
+  assert.deepEqual(all.filter((t) => !t.end).map((t) => t.id), ['commissioner-armagh-urban-district-council:950629:1934-03-06'], 'Adrian Robinson at Armagh: no notice prints his last day');
+  assert.deepEqual(of('commissioner-fermanagh-county-council').map((t) => [t.personId, t.start, t.end]), [['103902', '1921-12-21', '1924-05-29']]);
+  assert.deepEqual(of('commissioner-lisnaskea-rural-district-council').map((t) => [t.personId, t.start, t.end]), [['918581', '1922-03-14', '1924-05-29']]);
+});
+
+test('no term here is held by a number an accepted join retired', () => {
+  const retired = new Set(fs.readFileSync(path.join(ROOT, 'data/elections/persons/person_id_confirmed_merges.csv'), 'utf8').split(/\r?\n/).slice(1).map((r) => r.split(',')[1]));
+  assert.ok(retired.has('916217') && retired.has('105308'), 'Curran, Mulholland');
+  assert.deepEqual(tenures.filter((t) => retired.has(t.personId)), []);
 });
 
 test('nobody is joined on the name alone, and everybody registered holds an office here', () => {
@@ -75,7 +115,7 @@ test('the notes and the names of the new offices are the registered texts, which
 });
 
 test('notices read on the page', () => {
-  assert.equal(of('ni-high-sheriff-county-armagh').length, 78);
+  assert.equal(of('ni-high-sheriff-county-armagh').length, 82);   // 78, and four councillors joined on two facts (w68-gazette-2)
   assert.ok(of('ni-minister-of-labour', '103907').some((t) => t.startBy === '1945-06-01'), 'William Grant, issue 1249');
   // the post as the Gazette styles it, not the name another book gives it
   assert.ok(of('ni-minister-in-the-senate', '103965').some((t) => t.start === '1961-03-16'), 'Lord Glentoran, issue 2073');

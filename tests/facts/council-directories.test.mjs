@@ -29,7 +29,12 @@ const listed = (officeId, year) => tenures.filter((t) => {
 test('a directory shows who was in post, never when he took the office or left it', () => {
   assert.equal(tenures.length, 5531);
   assert.equal(tenures.length - directoryOnly.length, 94);
+  // the Belfast Gazette gives the days of the four commissioners' terms (tests/facts/belfast-gazette.test.mjs)
+  const byGazette = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w68-gazette')));
+  assert.deepEqual(byGazette.map((t) => t.id), ['commissioner-newry-board-of-guardians:918585:by-1924', 'commissioner-newry-no-1-rural-district-council:918585:by-1924',
+    'commissioner-newry-no-2-rural-district-council:918585:by-1924', 'commissioner-warrenpoint-urban-district-council:918581:by-1923']);
   for (const t of directoryOnly) {
+    if (byGazette.includes(t)) continue;
     assert.ok(t.start === null && t.end === null && t.startBy, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
     if (t.stillInPostOn) assert.ok(YEARS.includes(t.stillInPostOn) && t.stillInPostOn > t.startBy, t.id);

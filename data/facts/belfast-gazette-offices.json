@@ -1,7 +1,38 @@
 {
  "schemaVersion": 1,
- "description": "Appointments printed in the Belfast Gazette, 1922 to 2026, read by eye from the page and checked against its text: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette loads. \"tenures\" are terms Civgraph did not hold; \"notices\" are the notices by their mark; \"dated\" are terms it held with a year, a month or an \"in post by\" date, or without the notice, which keep their id. A date is the one the notice prints; startBy is the date of the notice where it prints none. No addresses. Written by hand-checked rows (w68-gazette); edit the rows here.",
- "institutions": [],
+ "description": "Appointments printed in the Belfast Gazette, 1922 to 2026, read by eye from the page and checked against its text: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette loads. \"tenures\" are terms Civgraph did not hold; \"notices\" are the notices by their mark; \"dated\" are terms it held with a year, a month or an \"in post by\" date, or without the notice, which keep their id. A date is the one the notice prints; startBy is the date of the notice where it prints none. No addresses. Written by hand-checked rows (w68-gazette); edit the rows here; and (w68-gazette-2) the commissioners who replaced councils, five dates of other books corrected (\"corrects\": the notice and a second source agree), and the notices of seven senators the honours list already has (\"honours\").",
+ "institutions": [
+  {
+   "id": "armagh-urban-district-council",
+   "name": "Armagh Urban District Council",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "keady-urban-district-council",
+   "name": "Keady Urban District Council",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "lisnaskea-rural-district-council",
+   "name": "Lisnaskea Rural District Council",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "kilkeel-rural-district-council",
+   "name": "Kilkeel Rural District Council",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "donaghadee-urban-district-council",
+   "name": "Donaghadee Urban District Council",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  }
+ ],
  "offices": [
   {
    "id": "ni-senator",
@@ -121,6 +152,132 @@
    "institution": "irish-county-offices",
    "jurisdiction": "ireland",
    "kind": "county-lieutenant"
+  },
+  {
+   "id": "commissioner-fermanagh-county-council",
+   "name": "Commissioner in place of Fermanagh County Council",
+   "institution": "council-fermanagh-county-council",
+   "jurisdiction": "northern-ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-cookstown-rural-district-council",
+   "name": "Commissioner in place of Cookstown Rural District Council",
+   "institution": "cookstown-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-cookstown-board-of-guardians",
+   "name": "Commissioner in place of Cookstown Board of Guardians",
+   "institution": "cookstown-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-armagh-urban-district-council",
+   "name": "Commissioner in place of Armagh Urban District Council",
+   "institution": "armagh-urban-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-keady-urban-district-council",
+   "name": "Commissioner in place of Keady Urban District Council",
+   "institution": "keady-urban-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-downpatrick-rural-district-council",
+   "name": "Commissioner in place of Downpatrick Rural District Council",
+   "institution": "downpatrick-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-downpatrick-board-of-guardians",
+   "name": "Commissioner in place of Downpatrick Board of Guardians",
+   "institution": "downpatrick-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-downpatrick-town-commissioners",
+   "name": "Commissioner in place of Downpatrick Town Commissioners",
+   "institution": "downpatrick-town-commissioners",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-lisnaskea-rural-district-council",
+   "name": "Commissioner in place of Lisnaskea Rural District Council",
+   "institution": "lisnaskea-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-lisnaskea-board-of-guardians",
+   "name": "Commissioner in place of Lisnaskea Board of Guardians",
+   "institution": "lisnaskea-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-magherafelt-rural-district-council",
+   "name": "Commissioner in place of Magherafelt Rural District Council",
+   "institution": "magherafelt-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-magherafelt-board-of-guardians",
+   "name": "Commissioner in place of Magherafelt Board of Guardians",
+   "institution": "magherafelt-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-strabane-rural-district-council",
+   "name": "Commissioner in place of Strabane Rural District Council",
+   "institution": "strabane-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-strabane-board-of-guardians",
+   "name": "Commissioner in place of Strabane Board of Guardians",
+   "institution": "strabane-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-newry-urban-district-council",
+   "name": "Commissioner in place of Newry Urban District Council",
+   "institution": "newry-urban-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-kilkeel-rural-district-council",
+   "name": "Commissioner in place of Kilkeel Rural District Council",
+   "institution": "kilkeel-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-kilkeel-board-of-guardians",
+   "name": "Commissioner in place of Kilkeel Board of Guardians",
+   "institution": "kilkeel-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
+  },
+  {
+   "id": "commissioner-donaghadee-urban-district-council",
+   "name": "Commissioner in place of Donaghadee Urban District Council",
+   "institution": "donaghadee-urban-district-council",
+   "jurisdiction": "ireland",
+   "kind": "commissioner"
   }
  ],
  "persons": [
@@ -5836,6 +5993,69 @@
     "ni-senator"
    ],
    "citation": "bg-2666-p488"
+  },
+  {
+   "key": "harry milne bennett|Londonderry city",
+   "name": "Harry Milne Bennett",
+   "aliases": [],
+   "basis": [
+    "ni-high-sheriff-londonderry-city"
+   ],
+   "citation": "bg-3155-p430"
+  },
+  {
+   "key": "francis gerard guckian|Londonderry city",
+   "name": "Francis Gerard Guckian",
+   "aliases": [],
+   "basis": [
+    "ni-high-sheriff-londonderry-city"
+   ],
+   "citation": "bg-3233-p18"
+  },
+  {
+   "key": "henry emerson watkin",
+   "name": "Henry Emerson Watkin",
+   "aliases": [],
+   "basis": [
+    "commissioner-cookstown-board-of-guardians"
+   ],
+   "citation": "bg-37-p363"
+  },
+  {
+   "key": "henry waring",
+   "name": "Henry Waring",
+   "aliases": [],
+   "basis": [
+    "commissioner-armagh-urban-district-council"
+   ],
+   "citation": "bg-37-p363"
+  },
+  {
+   "key": "adrian robinson",
+   "name": "Adrian Robinson",
+   "aliases": [],
+   "basis": [
+    "commissioner-armagh-urban-district-council"
+   ],
+   "citation": "bg-1315-p221"
+  },
+  {
+   "key": "ian w. knighton smith",
+   "name": "Ian W. Knighton Smith",
+   "aliases": [],
+   "basis": [
+    "commissioner-armagh-urban-district-council"
+   ],
+   "citation": "bg-1315-p221"
+  },
+  {
+   "key": "robert howard",
+   "name": "Robert Howard",
+   "aliases": [],
+   "basis": [
+    "commissioner-downpatrick-rural-district-council"
+   ],
+   "citation": "bg-37-p364"
   }
  ],
  "tenures": [
@@ -7871,21 +8091,6 @@
    ]
   },
   {
-   "person": "104202",
-   "matchedBy": "the person Civgraph holds: the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1944-05-09",
-   "stillInPostOn": "1965-06-04",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-1194-p96",
-    "bg-1460-p139",
-    "bg-1874-p133",
-    "bg-2308-p201"
-   ]
-  },
-  {
    "person": "103906",
    "matchedBy": "the person Civgraph holds: the surname and “M.P.” as printed, with the post, among the ministers of the Government of Northern Ireland in the period",
    "officeId": "ni-parliamentary-secretary-health-and-local-government",
@@ -8698,20 +8903,6 @@
    ]
   },
   {
-   "person": "104227",
-   "matchedBy": "the person Civgraph holds: baronet, and the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1951-03-14",
-   "stillInPostOn": "1961-05-29",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-1551-p63",
-    "bg-1666-p137",
-    "bg-2084-p185"
-   ]
-  },
-  {
    "person": "+charles bradley",
    "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
    "officeId": "ni-senator",
@@ -9209,17 +9400,6 @@
     "bg-1861-p53",
     "bg-2084-p185",
     "bg-2272-p361"
-   ]
-  },
-  {
-   "person": "900074",
-   "matchedBy": "the person Civgraph holds: the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1957-05-21",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-1874-p133"
    ]
   },
   {
@@ -9722,19 +9902,6 @@
    ]
   },
   {
-   "person": "900077",
-   "matchedBy": "the person Civgraph holds: the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1962-07-31",
-   "stillInPostOn": "1965-06-04",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-2145-p291",
-    "bg-2308-p201"
-   ]
-  },
-  {
    "person": "+joseph alexander love johnston|Londonderry city",
    "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
    "officeId": "ni-high-sheriff-londonderry-city",
@@ -9953,19 +10120,6 @@
    ]
   },
   {
-   "person": "103849",
-   "matchedBy": "the person Civgraph holds: the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1964-08-06",
-   "stillInPostOn": "1965-06-04",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-2261-p271",
-    "bg-2308-p201"
-   ]
-  },
-  {
    "person": "910480",
    "matchedBy": "the person Civgraph holds: judge in Northern Ireland, the term Civgraph holds, and the full name",
    "officeId": "lord-justice-of-appeal-ni",
@@ -10130,19 +10284,6 @@
    "notes": [],
    "citations": [
     "bg-2343-p25"
-   ]
-  },
-  {
-   "person": "900074",
-   "matchedBy": "the person Civgraph holds: the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1966-02-24",
-   "stillInPostOn": "1969-06-06",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-2348-p69",
-    "bg-2555-p211"
    ]
   },
   {
@@ -10447,30 +10588,6 @@
    "title": "High Sheriff for the year June 1969 to June 1970",
    "citations": [
     "bg-2559-p235"
-   ]
-  },
-  {
-   "person": "10816",
-   "matchedBy": "the person Civgraph holds: the Senate terms Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1969-06-06",
-   "began": "elected",
-   "ended": "resigned",
-   "notes": [],
-   "citations": [
-    "bg-2555-p211",
-    "bg-2663-p443"
-   ]
-  },
-  {
-   "person": "107956",
-   "matchedBy": "the person Civgraph holds: the Senate term Civgraph holds, checked against two sources",
-   "officeId": "ni-senator",
-   "startBy": "1969-06-06",
-   "began": "elected",
-   "notes": [],
-   "citations": [
-    "bg-2555-p211"
    ]
   },
   {
@@ -11186,7 +11303,7 @@
    ]
   },
   {
-   "person": "101400",
+   "person": "69704",
    "matchedBy": "the person Civgraph holds: member of Parliament (printed \"M.P.\") in the year, and councillor of Belfast",
    "officeId": "high-sheriff-belfast",
    "start": "1978",
@@ -16441,6 +16558,1369 @@
    "citations": [
     "bg-8930-p770"
    ]
+  },
+  {
+   "person": "144131",
+   "matchedBy": "the person Civgraph holds: “The Hon.” printed on both, and Fermanagh County Council in 1924 to 1933",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1922-01-04",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-25-p229"
+   ]
+  },
+  {
+   "person": "180062",
+   "matchedBy": "the person Civgraph holds: the Belfast by-election of 15 January 1923, whose report names the councillor returned for Windsor as the High Sheriff",
+   "officeId": "high-sheriff-belfast",
+   "start": "1922-02-22",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-34-p326"
+   ]
+  },
+  {
+   "person": "144055",
+   "matchedBy": "the person Civgraph holds: D.L. printed on both, and Londonderry County Council from 1924",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1923-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-79-p3"
+   ]
+  },
+  {
+   "person": "144267",
+   "matchedBy": "the person Civgraph holds: Colonel printed on both, and Fermanagh County Council from 1927",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1923-12-20",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-130-p567"
+   ]
+  },
+  {
+   "person": "134841",
+   "matchedBy": "the person Civgraph holds: the report of the Belfast election of 15 January 1925 names the candidate for St Anne's as the High Sheriff of 1924",
+   "officeId": "high-sheriff-belfast",
+   "start": "1924-01-31",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-136-p610"
+   ]
+  },
+  {
+   "person": "139136",
+   "matchedBy": "the person Civgraph holds: full name; D.L., and Mayor of Londonderry in the Senate's list, where he sat as mayor",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1924-12-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-184-p1"
+   ]
+  },
+  {
+   "person": "139136",
+   "matchedBy": "the person Civgraph holds: full name; D.L., and Mayor of Londonderry in the Senate's list, where he sat as mayor",
+   "officeId": "lord-lieutenant-county-londonderry",
+   "start": "1957-10-10",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1895-p305"
+   ]
+  },
+  {
+   "person": "139508",
+   "matchedBy": "the person Civgraph holds: D.L. and H.M. Lieutenant printed on both, and Londonderry Corporation 1923 to 1932",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1926-12-30",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-289-p3"
+   ]
+  },
+  {
+   "person": "139508",
+   "matchedBy": "the person Civgraph holds: D.L. and H.M. Lieutenant printed on both, and Londonderry Corporation 1923 to 1932",
+   "officeId": "lord-lieutenant-londonderry-city",
+   "start": "1926-11-26",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-286-p701"
+   ]
+  },
+  {
+   "person": "104247",
+   "matchedBy": "the person Civgraph holds: full name, D.S.O. and D.L. of the member of Parliament in the lists of the Government in the debates of 1936 to 1938",
+   "officeId": "ni-high-sheriff-county-down",
+   "start": "1927-12-30",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-341-p2"
+   ]
+  },
+  {
+   "person": "144475",
+   "matchedBy": "the person Civgraph holds: Major-General, C.B. and C.M.G. printed on both, and Tyrone County Council 1924 to 1930",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1927-12-30",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-341-p2"
+   ]
+  },
+  {
+   "person": "105755",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 6, pp. 105-6: member of Parliament and of Belfast Corporation, High Sheriff of Belfast in 1928",
+   "officeId": "high-sheriff-belfast",
+   "start": "1928-01-31",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-345-p115"
+   ]
+  },
+  {
+   "person": "147062",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Fermanagh County Council in 1927",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1929-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-393-p1"
+   ]
+  },
+  {
+   "person": "104576",
+   "matchedBy": "the person Civgraph holds: D.S.O. and M.P. printed on both, and a Londonderry seat in 1929",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1929-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-393-p1"
+   ]
+  },
+  {
+   "person": "147258",
+   "matchedBy": "the person Civgraph holds: D.L. printed on both, and Strabane Rural District Council in 1927",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1929-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-393-p1"
+   ]
+  },
+  {
+   "person": "139085",
+   "matchedBy": "the person Civgraph holds: full name and Major printed on both, and Belfast Corporation in 1929",
+   "officeId": "high-sheriff-belfast",
+   "start": "1929-01-31",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-397-p107"
+   ]
+  },
+  {
+   "person": "144050",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Antrim County Council 1924 to 1946",
+   "officeId": "ni-high-sheriff-county-antrim",
+   "start": "1930-01-03",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-445-p1"
+   ]
+  },
+  {
+   "person": "144050",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Antrim County Council 1924 to 1946",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1941-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1019-p1"
+   ]
+  },
+  {
+   "person": "138911",
+   "matchedBy": "the person Civgraph holds: the report of the Belfast election of 15 January 1930 names the candidate for Duncairn as High Sheriff elect",
+   "officeId": "high-sheriff-belfast",
+   "start": "1930-01-27",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-449-p126"
+   ]
+  },
+  {
+   "person": "134958",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 2, p. 610: lord mayor of Belfast, baronet, senator 1924 to 1926 and High Sheriff of County Antrim",
+   "officeId": "ni-high-sheriff-county-antrim",
+   "start": "1930-12-31",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-497-p2"
+   ]
+  },
+  {
+   "person": "134958",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 2, p. 610: lord mayor of Belfast, baronet, senator 1924 to 1926 and High Sheriff of County Antrim",
+   "officeId": "ni-senator",
+   "start": "1924-05-23",
+   "startPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "notes": [],
+   "citations": [
+    "bg-153-p809",
+    "bg-405-p359"
+   ]
+  },
+  {
+   "person": "140583",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Belfast Corporation 1923 to 1927",
+   "officeId": "high-sheriff-belfast",
+   "start": "1931-01-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-502-p109"
+   ]
+  },
+  {
+   "person": "140583",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Belfast Corporation 1923 to 1927",
+   "officeId": "ni-high-sheriff-county-antrim",
+   "start": "1941-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1019-p1"
+   ]
+  },
+  {
+   "person": "144745",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Antrim County Council 1924 to 1930",
+   "officeId": "ni-high-sheriff-county-antrim",
+   "start": "1931-12-31",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-550-p13"
+   ]
+  },
+  {
+   "person": "136614",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Armagh County Council 1927 to 1933",
+   "officeId": "ni-high-sheriff-county-armagh",
+   "start": "1931-12-31",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-550-p13"
+   ]
+  },
+  {
+   "person": "138871",
+   "matchedBy": "the person Civgraph holds: Lieutenant-Commander printed on both, and Belfast Corporation 1926 to 1939",
+   "officeId": "high-sheriff-belfast",
+   "start": "1933-01-30",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-607-p677"
+   ]
+  },
+  {
+   "person": "134857",
+   "matchedBy": "the person Civgraph holds: doctor of medicine on both, and Belfast Corporation 1912 to 1939",
+   "officeId": "high-sheriff-belfast",
+   "start": "1934-01-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-658-p37"
+   ]
+  },
+  {
+   "person": "144269",
+   "matchedBy": "the person Civgraph holds: D.L. and H.M. Lieutenant printed on both, and Londonderry County Council 1930 to 1952",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1935-01-04",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-707-p13"
+   ]
+  },
+  {
+   "person": "144269",
+   "matchedBy": "the person Civgraph holds: D.L. and H.M. Lieutenant printed on both, and Londonderry County Council 1930 to 1952",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1938-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-863-p1"
+   ]
+  },
+  {
+   "person": "144269",
+   "matchedBy": "the person Civgraph holds: D.L. and H.M. Lieutenant printed on both, and Londonderry County Council 1930 to 1952",
+   "officeId": "lord-lieutenant-county-londonderry",
+   "start": "1940-02-02",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-972-p35"
+   ]
+  },
+  {
+   "person": "145421",
+   "matchedBy": "the person Civgraph holds: Major, M.C. and D.L. printed on both, and Cookstown Rural District Council 1946 to 1952",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1936-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-759-p13"
+   ]
+  },
+  {
+   "person": "104372",
+   "matchedBy": "the person Civgraph holds: C.B.E. printed on both, and Belfast Corporation and a Belfast seat at Westminster",
+   "officeId": "high-sheriff-belfast",
+   "start": "1936-06-03",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-781-p211"
+   ]
+  },
+  {
+   "person": "103851",
+   "matchedBy": "the person Civgraph holds: the report of the Belfast election of 16 May 1938 (Belfast News-Letter, 7 May 1938) names the candidate as High Sheriff",
+   "officeId": "high-sheriff-belfast",
+   "start": "1937-10-30",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-854-p359"
+   ]
+  },
+  {
+   "person": "103851",
+   "matchedBy": "the person Civgraph holds: the report of the Belfast election of 16 May 1938 (Belfast News-Letter, 7 May 1938) names the candidate as High Sheriff",
+   "officeId": "high-sheriff-belfast",
+   "start": "1938-05-27",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-885-p199"
+   ]
+  },
+  {
+   "person": "135461",
+   "matchedBy": "the person Civgraph holds: Major and D.L. printed on both, and Tandragee Rural District Council, County Armagh, 1924 to 1936",
+   "officeId": "ni-high-sheriff-county-armagh",
+   "start": "1940-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-967-p1"
+   ]
+  },
+  {
+   "person": "144226",
+   "matchedBy": "the person Civgraph holds: Major printed on both, and Down County Council 1933 to 1949",
+   "officeId": "ni-high-sheriff-county-down",
+   "start": "1940-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-967-p1"
+   ]
+  },
+  {
+   "person": "144520",
+   "matchedBy": "the person Civgraph holds: Colonel printed on both, and Down County Council 1936 to 1946",
+   "officeId": "ni-high-sheriff-county-down",
+   "start": "1944-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1176-p1"
+   ]
+  },
+  {
+   "person": "142079",
+   "matchedBy": "the person Civgraph holds: D.L. printed on both, and Dungannon Urban District Council 1939 to 1949",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1948-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1384-p2"
+   ]
+  },
+  {
+   "person": "137776",
+   "matchedBy": "the person Civgraph holds: Major and M.C. printed on both, and Tyrone County Council to 1958",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "start": "1949-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1437-p2"
+   ]
+  },
+  {
+   "person": "137776",
+   "matchedBy": "the person Civgraph holds: Major and M.C. printed on both, and Tyrone County Council to 1958",
+   "officeId": "ni-senator",
+   "startBy": "1957-05-21",
+   "stillInPostOn": "1965-06-04",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-1874-p133",
+    "bg-2308-p201"
+   ]
+  },
+  {
+   "person": "104434",
+   "matchedBy": "the person Civgraph holds: “Councillor R. J. R. Harcourt, J.P., M.P.” (Belfast Gazette, issue 1707, 1954): the councillor and member of Parliament for Belfast",
+   "officeId": "high-sheriff-belfast",
+   "start": "1949",
+   "startPrecision": "year",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1460-p139"
+   ]
+  },
+  {
+   "person": "146518",
+   "matchedBy": "the person Civgraph holds: Colonel printed on both, and Down County Council in 1949",
+   "officeId": "ni-high-sheriff-county-down",
+   "start": "1951-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1541-p2"
+   ]
+  },
+  {
+   "person": "144428",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Down County Council 1958 to 1964",
+   "officeId": "ni-high-sheriff-county-down",
+   "start": "1952-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1593-p2"
+   ]
+  },
+  {
+   "person": "144428",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Down County Council 1958 to 1964",
+   "officeId": "vice-lieutenant-county-down",
+   "start": "1973-07-05",
+   "startPrecision": "day",
+   "stillInPostOn": "1975-07-01",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2907-p467",
+    "bg-3169-p505"
+   ]
+  },
+  {
+   "person": "138951",
+   "matchedBy": "the person Civgraph holds: Major printed on both, and Coleraine Borough Council 1939 to 1952",
+   "officeId": "ni-high-sheriff-county-londonderry",
+   "start": "1953-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1645-p2"
+   ]
+  },
+  {
+   "person": "106169",
+   "matchedBy": "the person Civgraph holds: knight on both, and Belfast Corporation and a Belfast seat at Westminster",
+   "officeId": "high-sheriff-belfast",
+   "start": "1954",
+   "startPrecision": "year",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1720-p151"
+   ]
+  },
+  {
+   "person": "144184",
+   "matchedBy": "the person Civgraph holds: Captain printed on both; Who's Who, What's What and Where in Ireland (1973), p. 548, gives the county council and the shrievalty",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1955-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1750-p3"
+   ]
+  },
+  {
+   "person": "139306",
+   "matchedBy": "the person Civgraph holds: doctor of medicine on both, and Enniskillen Borough Council 1946 to 1961",
+   "officeId": "ni-high-sheriff-county-fermanagh",
+   "start": "1957-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1854-p2"
+   ]
+  },
+  {
+   "person": "139353",
+   "matchedBy": "the person Civgraph holds: Ph.D. printed on both, and Belfast Corporation 1946 to 1958",
+   "officeId": "high-sheriff-belfast",
+   "start": "1957-06",
+   "startPrecision": "month",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1877-p166"
+   ]
+  },
+  {
+   "person": "137162",
+   "matchedBy": "the person Civgraph holds: Captain printed on both, and Armagh County Council 1955 to 1967",
+   "officeId": "ni-high-sheriff-county-armagh",
+   "start": "1965-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2284-p11"
+   ]
+  },
+  {
+   "person": "134267",
+   "matchedBy": "the person Civgraph holds: Who's Who, What's What and Where in Ireland (1973), p. 586: member of Belfast Corporation and High Sheriff in 1965",
+   "officeId": "high-sheriff-belfast",
+   "start": "1965-06-23",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "title": "High Sheriff for the year June 1965 to June 1966",
+   "citations": [
+    "bg-2310-p213"
+   ]
+  },
+  {
+   "person": "139481",
+   "matchedBy": "the person Civgraph holds: High Sheriff of the city of Londonderry in 1965 in a record Civgraph holds of the councillor, and Londonderry Corporation 1955 to 1967",
+   "officeId": "ni-high-sheriff-londonderry-city",
+   "start": "1965-06-23",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "title": "High Sheriff for the year June 1965 to June 1966",
+   "citations": [
+    "bg-2310-p213"
+   ]
+  },
+  {
+   "person": "139481",
+   "matchedBy": "the person Civgraph holds: High Sheriff of the city of Londonderry in 1965 in a record Civgraph holds of the councillor, and Londonderry Corporation 1955 to 1967",
+   "officeId": "ni-high-sheriff-londonderry-city",
+   "start": "1966-06-23",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "title": "High Sheriff for the year June 1966 to June 1967",
+   "citations": [
+    "bg-2367-p228"
+   ]
+  },
+  {
+   "person": "143640",
+   "matchedBy": "the person Civgraph holds: doctor of medicine on both, and Portadown Borough Council 1964 to 1967",
+   "officeId": "ni-high-sheriff-county-armagh",
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2340-p6"
+   ]
+  },
+  {
+   "person": "146219",
+   "matchedBy": "the person Civgraph holds: “Senator John A. Long, D.L.” in the council returns, and chairman of Londonderry County Council (Belfast Gazette, issue 44)",
+   "officeId": "ni-parliamentary-secretary-pm",
+   "startBy": "1930-10-17",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-486-p1209"
+   ]
+  },
+  {
+   "person": "146219",
+   "matchedBy": "the person Civgraph holds: “Senator John A. Long, D.L.” in the council returns, and chairman of Londonderry County Council (Belfast Gazette, issue 44)",
+   "officeId": "ni-senator",
+   "startBy": "1925-07-16",
+   "stillInPostOn": "1941-06-23",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-212-p221",
+    "bg-627-p875",
+    "bg-1044-p155",
+    "bg-1055-p225"
+   ]
+  },
+  {
+   "person": "124596",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 1, p. 158: member for Mid Armagh in 1921, lord lieutenant of Armagh and senator",
+   "officeId": "lord-lieutenant-county-armagh",
+   "start": "1924-07-07",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-159-p865"
+   ]
+  },
+  {
+   "person": "124596",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 1, p. 158: member for Mid Armagh in 1921, lord lieutenant of Armagh and senator",
+   "officeId": "ni-senator",
+   "startBy": "1929-06-20",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-417-p735"
+   ]
+  },
+  {
+   "person": "138823",
+   "matchedBy": "the person Civgraph holds: Right Honourable and H.M. Lieutenant printed in the council returns, and Limavady Urban District Council 1923 to 1936",
+   "officeId": "lord-lieutenant-county-londonderry",
+   "start": "1926-10-30",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-286-p702"
+   ]
+  },
+  {
+   "person": "104008",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 6, pp. 756-7: Speaker, baronet and lord lieutenant of County Londonderry",
+   "officeId": "lord-lieutenant-county-londonderry",
+   "start": "1960-10-17",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2052-p383"
+   ]
+  },
+  {
+   "person": "910161",
+   "matchedBy": "the person Civgraph holds: K.C.B. as head of the Northern Ireland Civil Service (Belfast Gazette, issue 6938) and in the notice of his commission",
+   "officeId": "vice-lieutenant-belfast",
+   "start": "2009-11-02",
+   "startPrecision": "day",
+   "stillInPostOn": "2014-09-15",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-7137-p637",
+    "bg-7666-p774"
+   ]
+  },
+  {
+   "person": "134419",
+   "matchedBy": "the person Civgraph holds: Elliott and Flackes (1999), p. 176: solicitor and deputy lieutenant of County Londonderry; both letters printed in the notice",
+   "officeId": "vice-lieutenant-county-londonderry",
+   "start": "2002-04-02",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-6348-p483"
+   ]
+  },
+  {
+   "person": "122877",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 6, pp. 663-4: member for North Antrim and North Armagh, lord justice of appeal and Lord Chief Justice",
+   "officeId": "lord-chief-justice-of-northern-ireland",
+   "start": "1925-11-02",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-229-p337"
+   ]
+  },
+  {
+   "person": "122877",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 6, pp. 663-4: member for North Antrim and North Armagh, lord justice of appeal and Lord Chief Justice",
+   "officeId": "lord-justice-of-appeal-ni",
+   "start": "1921-10-17",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-28-p277"
+   ]
+  },
+  {
+   "person": "105601",
+   "matchedBy": "the person Civgraph holds: Elliott and Flackes (1999), p. 173: member for North Down and county court judge from 1974",
+   "officeId": "ni-county-court-judge",
+   "start": "1974-11-20",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-3085-p759"
+   ]
+  },
+  {
+   "person": "147031",
+   "matchedBy": "the person Civgraph holds: knight and H.M. Lieutenant printed on both, and Strabane Rural District Council 1924 to 1936",
+   "officeId": "ni-senator",
+   "startBy": "1923-06-18",
+   "stillInPostOn": "1941-06-23",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-104-p236",
+    "bg-212-p221",
+    "bg-627-p875",
+    "bg-1044-p155",
+    "bg-1448-p67"
+   ]
+  },
+  {
+   "person": "179007",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 2, pp. 538-41: member for North Belfast 1907 to 1910, baronet and senator",
+   "officeId": "ni-senator",
+   "startBy": "1925-05-15",
+   "stillInPostOn": "1929-06-20",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-204-p165",
+    "bg-417-p735",
+    "bg-723-p141"
+   ]
+  },
+  {
+   "person": "123453",
+   "matchedBy": "the person Civgraph holds: senator from the first Senate to his death in March 1934 (Senate debates, 20 March 1934) in both, and County Down",
+   "officeId": "ni-senator",
+   "startBy": "1925-07-16",
+   "stillInPostOn": "1933-06-24",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-212-p221",
+    "bg-627-p875",
+    "bg-670-p137"
+   ]
+  },
+  {
+   "person": "106280",
+   "matchedBy": "the person Civgraph holds: “Senator McAllister, who was formerly a Member of the other House” (Senate debates, 16 January 1941); full name with M.P. in Belfast Gazette, issue 310",
+   "officeId": "ni-senator",
+   "startBy": "1929-06-20",
+   "stillInPostOn": "1945-08-25",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-417-p735",
+    "bg-835-p187",
+    "bg-1262-p197",
+    "bg-1513-p153"
+   ]
+  },
+  {
+   "person": "104340",
+   "matchedBy": "the person Civgraph holds: “Senator T. R. Lavery” and “M.N.P.” in the returns of Newtownards Borough Council; “Thomas R. Lavery, J.P., M.P.” in Belfast Gazette, issue 127",
+   "officeId": "ni-senator",
+   "startBy": "1930-10-24",
+   "stillInPostOn": "1933-06-24",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-488-p1289",
+    "bg-627-p875",
+    "bg-971-p27"
+   ]
+  },
+  {
+   "person": "104263",
+   "matchedBy": "the person Civgraph holds: “formerly a Member of the other House” in the Senate's tribute of 6 December 1934, and the full name",
+   "officeId": "ni-senator",
+   "startBy": "1933-06-24",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-627-p875",
+    "bg-707-p13"
+   ]
+  },
+  {
+   "person": "135662",
+   "matchedBy": "the person Civgraph holds: “Senator” printed in the council returns, and Armagh County Council 1930 to 1939",
+   "officeId": "ni-senator",
+   "startBy": "1933-06-24",
+   "stillInPostOn": "1941-06-23",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-627-p875",
+    "bg-1044-p155",
+    "bg-1194-p96"
+   ]
+  },
+  {
+   "person": "103933",
+   "matchedBy": "the person Civgraph holds: “formerly a Member of the other House” in the Senate's tribute of 6 December 1934, and a County Down seat 1921 to 1933",
+   "officeId": "ni-senator",
+   "startBy": "1934-04-27",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-670-p137",
+    "bg-707-p13"
+   ]
+  },
+  {
+   "person": "144493",
+   "matchedBy": "the person Civgraph holds: “Senator” printed in the council returns, and Cookstown Rural District Council 1924 to 1939",
+   "officeId": "ni-senator",
+   "startBy": "1937-06-22",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-835-p187",
+    "bg-993-p201"
+   ]
+  },
+  {
+   "person": "103906",
+   "matchedBy": "the person Civgraph holds: “Sir Alexander Wilson Hungerford, M.P.”, Assistant Parliamentary Secretary to the Ministry of Finance (Belfast Gazette, issue 651), the post held here",
+   "officeId": "ni-senator",
+   "startBy": "1948-08-30",
+   "stillInPostOn": "1949-06-13",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-1419-p215",
+    "bg-1460-p139"
+   ]
+  },
+  {
+   "person": "104247",
+   "matchedBy": "the person Civgraph holds: full name, D.S.O. and D.L. of the member of Parliament in the lists of the Government in the debates of 1936 to 1938",
+   "officeId": "ni-senator",
+   "startBy": "1950-12-06",
+   "stillInPostOn": "1957-05-21",
+   "began": "elected",
+   "ended": "resigned",
+   "notes": [],
+   "citations": [
+    "bg-1537-p313",
+    "bg-1874-p133",
+    "bg-2261-p271"
+   ]
+  },
+  {
+   "person": "36016",
+   "matchedBy": "the person Civgraph holds: Dictionary of Irish Biography (2009), vol. 5, pp. 1028-9: editor, senator and Assembly candidate of 1973",
+   "officeId": "ni-senator",
+   "startBy": "1953-05-26",
+   "stillInPostOn": "1969-06-06",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-1666-p137",
+    "bg-2084-p185",
+    "bg-2555-p211"
+   ]
+  },
+  {
+   "person": "134369",
+   "matchedBy": "the person Civgraph holds: “Senator Robert Armstrong (U.)” in the council returns, and Belfast Corporation 1955 to 1961",
+   "officeId": "ni-senator",
+   "startBy": "1956-04-17",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-1817-p108"
+   ]
+  },
+  {
+   "person": "139174",
+   "matchedBy": "the person Civgraph holds: “Alderman J. A. McGlade” and “Senator John Aloysius McGlade, J.P.” (Belfast Gazette, issues 1531 and 1891) with the same printed address",
+   "officeId": "ni-senator",
+   "startBy": "1957-07-19",
+   "stillInPostOn": "1961-05-29",
+   "began": "elected",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-1883-p206",
+    "bg-2084-p185",
+    "bg-2427-p237"
+   ]
+  },
+  {
+   "person": "144284",
+   "matchedBy": "the person Civgraph holds: Who's Who, What's What and Where in Ireland (1973), p. 551: senator and member of Antrim County Council",
+   "officeId": "ni-senator",
+   "startBy": "1969-06-06",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-2555-p211"
+   ]
+  },
+  {
+   "person": "135533",
+   "matchedBy": "the person Civgraph holds: Who's Who, What's What and Where in Ireland (1973), p. 569: senator and member of Armagh County Council",
+   "officeId": "ni-senator",
+   "startBy": "1969-06-06",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-2555-p211"
+   ]
+  },
+  {
+   "person": "134036",
+   "matchedBy": "the person Civgraph holds: Who's Who, What's What and Where in Ireland (1973), p. 592: senator and member of Belfast Corporation",
+   "officeId": "ni-senator",
+   "startBy": "1969-06-06",
+   "began": "elected",
+   "notes": [],
+   "citations": [
+    "bg-2555-p211"
+   ]
+  },
+  {
+   "person": "+harry milne bennett|Londonderry city",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "ni-high-sheriff-londonderry-city",
+   "start": "1975-06-03",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "title": "High Sheriff for the remainder of 1975",
+   "citations": [
+    "bg-3155-p430"
+   ]
+  },
+  {
+   "person": "+francis gerard guckian|Londonderry city",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "ni-high-sheriff-londonderry-city",
+   "start": "1976",
+   "startPrecision": "year",
+   "began": "appointed",
+   "notes": [],
+   "title": "High Sheriff for 1976",
+   "citations": [
+    "bg-3233-p18"
+   ]
+  },
+  {
+   "person": "103902",
+   "matchedBy": "the person Civgraph holds: full name, barrister and member for Queen's University, “who acted as a Commissioner” (House of Commons debates, 10 June 1929)",
+   "officeId": "commissioner-fermanagh-county-council",
+   "start": "1921-12-21",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-145-p688",
+    "bg-151-p793"
+   ]
+  },
+  {
+   "person": "+henry emerson watkin",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-cookstown-board-of-guardians",
+   "start": "1922-03-15",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p363",
+    "bg-151-p794"
+   ]
+  },
+  {
+   "person": "+henry emerson watkin",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-cookstown-rural-district-council",
+   "start": "1922-03-15",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p364",
+    "bg-151-p793"
+   ]
+  },
+  {
+   "person": "+henry waring",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-armagh-urban-district-council",
+   "start": "1922-03-14",
+   "startPrecision": "day",
+   "end": "1923-01-16",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p363",
+    "bg-80-p10"
+   ]
+  },
+  {
+   "person": "+adrian robinson",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-armagh-urban-district-council",
+   "start": "1934-03-06",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-1315-p221"
+   ]
+  },
+  {
+   "person": "+ian w. knighton smith",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-armagh-urban-district-council",
+   "start": "1941-06-13",
+   "startPrecision": "day",
+   "end": "1946-09-19",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-1315-p221"
+   ]
+  },
+  {
+   "person": "+henry waring",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-keady-urban-district-council",
+   "start": "1922-04-13",
+   "startPrecision": "day",
+   "end": "1923-01-16",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-80-p10"
+   ]
+  },
+  {
+   "person": "+robert howard",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-downpatrick-rural-district-council",
+   "start": "1922-03-14",
+   "startPrecision": "day",
+   "end": "1924-06-06",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p364",
+    "bg-151-p794"
+   ]
+  },
+  {
+   "person": "+robert howard",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-downpatrick-board-of-guardians",
+   "start": "1922-03-14",
+   "startPrecision": "day",
+   "end": "1924-06-05",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p364",
+    "bg-151-p794"
+   ]
+  },
+  {
+   "person": "+robert howard",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-downpatrick-town-commissioners",
+   "start": "1922-04-18",
+   "startPrecision": "day",
+   "end": "1923-01-16",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-80-p10"
+   ]
+  },
+  {
+   "person": "918581",
+   "matchedBy": "the person Civgraph holds: surname, rank and the same post at Warrenpoint, which Tempest's Annual of 1923 gives him",
+   "officeId": "commissioner-lisnaskea-board-of-guardians",
+   "start": "1922-03-14",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p364",
+    "bg-151-p795"
+   ]
+  },
+  {
+   "person": "918581",
+   "matchedBy": "the person Civgraph holds: surname, rank and the same post at Warrenpoint, which Tempest's Annual of 1923 gives him",
+   "officeId": "commissioner-lisnaskea-rural-district-council",
+   "start": "1922-03-14",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p365",
+    "bg-151-p795"
+   ]
+  },
+  {
+   "person": "918585",
+   "matchedBy": "the person Civgraph holds: surname, first names and the same three posts at Newry on the same dates, which Tempest's Annual of 1924 gives him",
+   "officeId": "commissioner-magherafelt-board-of-guardians",
+   "start": "1922-03-15",
+   "startPrecision": "day",
+   "end": "1924-05-31",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p365",
+    "bg-151-p797"
+   ]
+  },
+  {
+   "person": "918585",
+   "matchedBy": "the person Civgraph holds: surname, first names and the same three posts at Newry on the same dates, which Tempest's Annual of 1924 gives him",
+   "officeId": "commissioner-magherafelt-rural-district-council",
+   "start": "1922-03-15",
+   "startPrecision": "day",
+   "end": "1924-05-31",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-37-p365",
+    "bg-151-p796"
+   ]
+  },
+  {
+   "person": "104366",
+   "matchedBy": "the person Civgraph holds: full name and Major, and “the years I held office as Commissioner in Newry” (House of Commons debates, 6 December 1932)",
+   "officeId": "commissioner-strabane-rural-district-council",
+   "start": "1922-03-23",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-41-p403",
+    "bg-151-p796"
+   ]
+  },
+  {
+   "person": "104366",
+   "matchedBy": "the person Civgraph holds: full name and Major, and “the years I held office as Commissioner in Newry” (House of Commons debates, 6 December 1932)",
+   "officeId": "commissioner-strabane-board-of-guardians",
+   "start": "1922-03-23",
+   "startPrecision": "day",
+   "end": "1924-05-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-41-p404",
+    "bg-151-p796"
+   ]
+  },
+  {
+   "person": "104366",
+   "matchedBy": "the person Civgraph holds: full name and Major, and “the years I held office as Commissioner in Newry” (House of Commons debates, 6 December 1932)",
+   "officeId": "commissioner-newry-urban-district-council",
+   "start": "1922-04-13",
+   "startPrecision": "day",
+   "end": "1923-01-16",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-42-p411",
+    "bg-72-p650"
+   ]
+  },
+  {
+   "person": "+robert howard",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-kilkeel-rural-district-council",
+   "start": "1922-04-21",
+   "startPrecision": "day",
+   "end": "1924-06-06",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-42-p412",
+    "bg-151-p794"
+   ]
+  },
+  {
+   "person": "+robert howard",
+   "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
+   "officeId": "commissioner-kilkeel-board-of-guardians",
+   "start": "1922-04-21",
+   "startPrecision": "day",
+   "end": "1924-06-06",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-42-p412",
+    "bg-151-p795"
+   ]
+  },
+  {
+   "person": "918585",
+   "matchedBy": "the person Civgraph holds: surname, first names and the same three posts at Newry on the same dates, which Tempest's Annual of 1924 gives him",
+   "officeId": "commissioner-donaghadee-urban-district-council",
+   "start": "1929-07-31",
+   "startPrecision": "day",
+   "end": "1936-05-16",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "notes": [],
+   "citations": [
+    "bg-765-p75"
+   ]
   }
  ],
  "dated": [
@@ -18347,6 +19827,197 @@
    "citations": [
     "bg-5964-p845"
    ]
+  },
+  {
+   "file": "ni-yearbooks.json",
+   "id": "high-sheriff-belfast:97296:by-2004",
+   "personId": "97296",
+   "officeId": "high-sheriff-belfast",
+   "was": {
+    "startBy": "2004"
+   },
+   "start": "2004",
+   "startPrecision": "year",
+   "began": "appointed",
+   "citations": [
+    "bg-6523-p1571"
+   ]
+  },
+  {
+   "file": "directory-1981-whos-who-1973.json",
+   "id": "lord-justice-of-appeal-ni:104024:by-1973-05",
+   "personId": "104024",
+   "officeId": "lord-justice-of-appeal-ni",
+   "was": {
+    "startBy": "1973-05"
+   },
+   "start": "1956-09-28",
+   "startPrecision": "day",
+   "began": "appointed",
+   "citations": [
+    "bg-1841-p266"
+   ]
+  },
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-labour:104189:1939",
+   "personId": "104189",
+   "officeId": "ni-minister-of-labour",
+   "was": {
+    "start": "1939"
+   },
+   "start": "1938-08-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice and the list of the Government in the debates both print 29 August 1938",
+   "citations": [
+    "bg-897-p295",
+    "hansard-commons-21-government"
+   ]
+  },
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-education:104108:1933",
+   "personId": "104108",
+   "officeId": "ni-minister-of-education",
+   "was": {
+    "start": "1933"
+   },
+   "start": "1937-12-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice and the list of the Government in the debates both print 1 December 1937",
+   "citations": [
+    "bg-858-p409",
+    "hansard-commons-20-government"
+   ]
+  },
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-public-security:103966:1942",
+   "personId": "103966",
+   "officeId": "ni-minister-of-public-security",
+   "was": {
+    "start": "1942"
+   },
+   "start": "1943-05-06",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice and the index of the debates both print 6 May 1943",
+   "citations": [
+    "bg-1141-p95",
+    "hansard-commons-26-index"
+   ]
+  },
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-education:103966:1952",
+   "personId": "103966",
+   "officeId": "ni-minister-of-education",
+   "was": {
+    "start": "1952"
+   },
+   "start": "1950-01-12",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice prints 12 January 1950; the Dictionary has him at Labour to January 1950 and at Education from 1950",
+   "citations": [
+    "bg-1490-p9",
+    "dib2009-v6-p505"
+   ]
+  },
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-home-affairs:103986:1945",
+   "personId": "103986",
+   "officeId": "ni-minister-of-home-affairs",
+   "was": {
+    "start": "1945"
+   },
+   "start": "1949-11-04",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice prints 4 November 1949; the Dictionary has him at Home Affairs from 1949",
+   "citations": [
+    "bg-1480-p245",
+    "dib2009-v6-p255"
+   ]
+  },
+  {
+   "file": "council-directories.json",
+   "id": "commissioner-newry-no-1-rural-district-council:918585:by-1924",
+   "personId": "918585",
+   "officeId": "commissioner-newry-no-1-rural-district-council",
+   "was": {
+    "startBy": "1924"
+   },
+   "start": "1922-04-13",
+   "startPrecision": "day",
+   "end": "1924-06-06",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "citations": [
+    "bg-42-p410",
+    "bg-151-p797"
+   ]
+  },
+  {
+   "file": "council-directories.json",
+   "id": "commissioner-newry-no-2-rural-district-council:918585:by-1924",
+   "personId": "918585",
+   "officeId": "commissioner-newry-no-2-rural-district-council",
+   "was": {
+    "startBy": "1924"
+   },
+   "start": "1922-04-13",
+   "startPrecision": "day",
+   "end": "1924-05-30",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "citations": [
+    "bg-42-p411",
+    "bg-151-p795"
+   ]
+  },
+  {
+   "file": "council-directories.json",
+   "id": "commissioner-newry-board-of-guardians:918585:by-1924",
+   "personId": "918585",
+   "officeId": "commissioner-newry-board-of-guardians",
+   "was": {
+    "startBy": "1924"
+   },
+   "start": "1922-04-13",
+   "startPrecision": "day",
+   "end": "1924-06-06",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "citations": [
+    "bg-42-p410",
+    "bg-151-p796"
+   ]
+  },
+  {
+   "file": "council-directories.json",
+   "id": "commissioner-warrenpoint-urban-district-council:918581:by-1923",
+   "personId": "918581",
+   "officeId": "commissioner-warrenpoint-urban-district-council",
+   "was": {
+    "startBy": "1923"
+   },
+   "start": "1922-04-13",
+   "startPrecision": "day",
+   "end": "1923-01-16",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "term-ended",
+   "citations": [
+    "bg-42-p411",
+    "bg-71-p641"
+   ]
   }
  ],
  "notices": {
@@ -18382,6 +20053,86 @@
    "page": "326",
    "citation": "Belfast Gazette, issue 34, 3 March 1922, p. 326"
   },
+  "bg-37-p363": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 37, 24 March 1922, p. 363",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/37/page/363",
+   "page": "363",
+   "citation": "Belfast Gazette, issue 37, 24 March 1922, p. 363"
+  },
+  "bg-37-p364": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 37, 24 March 1922, p. 364",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/37/page/364",
+   "page": "364",
+   "citation": "Belfast Gazette, issue 37, 24 March 1922, p. 364"
+  },
+  "bg-37-p365": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 37, 24 March 1922, p. 365",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/37/page/365",
+   "page": "365",
+   "citation": "Belfast Gazette, issue 37, 24 March 1922, p. 365"
+  },
+  "bg-41-p403": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 41, 21 April 1922, p. 403",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/41/page/403",
+   "page": "403",
+   "citation": "Belfast Gazette, issue 41, 21 April 1922, p. 403"
+  },
+  "bg-41-p404": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 41, 21 April 1922, p. 404",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/41/page/404",
+   "page": "404",
+   "citation": "Belfast Gazette, issue 41, 21 April 1922, p. 404"
+  },
+  "bg-42-p410": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 42, 28 April 1922, p. 410",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/42/page/410",
+   "page": "410",
+   "citation": "Belfast Gazette, issue 42, 28 April 1922, p. 410"
+  },
+  "bg-42-p411": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 42, 28 April 1922, p. 411",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/42/page/411",
+   "page": "411",
+   "citation": "Belfast Gazette, issue 42, 28 April 1922, p. 411"
+  },
+  "bg-42-p412": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 42, 28 April 1922, p. 412",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/42/page/412",
+   "page": "412",
+   "citation": "Belfast Gazette, issue 42, 28 April 1922, p. 412"
+  },
+  "bg-71-p641": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 71, 10 November 1922, p. 641",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/71/page/641",
+   "page": "641",
+   "citation": "Belfast Gazette, issue 71, 10 November 1922, p. 641"
+  },
+  "bg-72-p650": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 72, 17 November 1922, p. 650",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/72/page/650",
+   "page": "650",
+   "citation": "Belfast Gazette, issue 72, 17 November 1922, p. 650"
+  },
   "bg-79-p3": {
    "kind": "official",
    "title": "Belfast Gazette, issue 79, 5 January 1923, p. 3",
@@ -18389,6 +20140,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/79/page/3",
    "page": "3",
    "citation": "Belfast Gazette, issue 79, 5 January 1923, p. 3"
+  },
+  "bg-80-p10": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 80, 12 January 1923, p. 10",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/80/page/10",
+   "page": "10",
+   "citation": "Belfast Gazette, issue 80, 12 January 1923, p. 10"
   },
   "bg-83-p35": {
    "kind": "official",
@@ -18406,6 +20165,14 @@
    "page": "53",
    "citation": "Belfast Gazette, issue 85, 16 February 1923, p. 53"
   },
+  "bg-104-p236": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 104, 22 June 1923, p. 236",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/104/page/236",
+   "page": "236",
+   "citation": "Belfast Gazette, issue 104, 22 June 1923, p. 236"
+  },
   "bg-130-p567": {
    "kind": "official",
    "title": "Belfast Gazette, issue 130, 21 December 1923, p. 567",
@@ -18414,6 +20181,22 @@
    "page": "567",
    "citation": "Belfast Gazette, issue 130, 21 December 1923, p. 567"
   },
+  "bg-136-p610": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 136, 1 February 1924, p. 610",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/136/page/610",
+   "page": "610",
+   "citation": "Belfast Gazette, issue 136, 1 February 1924, p. 610"
+  },
+  "bg-145-p688": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 145, 4 April 1924, p. 688",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/145/page/688",
+   "page": "688",
+   "citation": "Belfast Gazette, issue 145, 4 April 1924, p. 688"
+  },
   "bg-149-p757": {
    "kind": "official",
    "title": "Belfast Gazette, issue 149, 2 May 1924, p. 757",
@@ -18421,6 +20204,54 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/149/page/757",
    "page": "757",
    "citation": "Belfast Gazette, issue 149, 2 May 1924, p. 757"
+  },
+  "bg-151-p793": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 151, 16 May 1924, p. 793",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/151/page/793",
+   "page": "793",
+   "citation": "Belfast Gazette, issue 151, 16 May 1924, p. 793"
+  },
+  "bg-151-p794": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 151, 16 May 1924, p. 794",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/151/page/794",
+   "page": "794",
+   "citation": "Belfast Gazette, issue 151, 16 May 1924, p. 794"
+  },
+  "bg-151-p795": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 151, 16 May 1924, p. 795",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/151/page/795",
+   "page": "795",
+   "citation": "Belfast Gazette, issue 151, 16 May 1924, p. 795"
+  },
+  "bg-151-p796": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 151, 16 May 1924, p. 796",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/151/page/796",
+   "page": "796",
+   "citation": "Belfast Gazette, issue 151, 16 May 1924, p. 796"
+  },
+  "bg-151-p797": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 151, 16 May 1924, p. 797",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/151/page/797",
+   "page": "797",
+   "citation": "Belfast Gazette, issue 151, 16 May 1924, p. 797"
+  },
+  "bg-153-p809": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 153, 30 May 1924, p. 809",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/153/page/809",
+   "page": "809",
+   "citation": "Belfast Gazette, issue 153, 30 May 1924, p. 809"
   },
   "bg-159-p865": {
    "kind": "official",
@@ -18510,6 +20341,22 @@
    "page": "41",
    "citation": "Belfast Gazette, issue 240, 29 January 1926, p. 41"
   },
+  "bg-286-p701": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 286, 17 December 1926, p. 701",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/286/page/701",
+   "page": "701",
+   "citation": "Belfast Gazette, issue 286, 17 December 1926, p. 701"
+  },
+  "bg-286-p702": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 286, 17 December 1926, p. 702",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/286/page/702",
+   "page": "702",
+   "citation": "Belfast Gazette, issue 286, 17 December 1926, p. 702"
+  },
   "bg-289-p3": {
    "kind": "official",
    "title": "Belfast Gazette, issue 289, 7 January 1927, p. 3",
@@ -18533,6 +20380,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/341/page/2",
    "page": "2",
    "citation": "Belfast Gazette, issue 341, 6 January 1928, p. 2"
+  },
+  "bg-345-p115": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 345, 3 February 1928, p. 115",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/345/page/115",
+   "page": "115",
+   "citation": "Belfast Gazette, issue 345, 3 February 1928, p. 115"
   },
   "bg-393-p1": {
    "kind": "official",
@@ -18605,6 +20460,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/449/page/126",
    "page": "126",
    "citation": "Belfast Gazette, issue 449, 31 January 1930, p. 126"
+  },
+  "bg-486-p1209": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 486, 17 October 1930, p. 1209",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/486/page/1209",
+   "page": "1209",
+   "citation": "Belfast Gazette, issue 486, 17 October 1930, p. 1209"
   },
   "bg-488-p1289": {
    "kind": "official",
@@ -18694,6 +20557,14 @@
    "page": "37",
    "citation": "Belfast Gazette, issue 658, 2 February 1934, p. 37"
   },
+  "bg-670-p137": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 670, 27 April 1934, p. 137",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/670/page/137",
+   "page": "137",
+   "citation": "Belfast Gazette, issue 670, 27 April 1934, p. 137"
+  },
   "bg-679-p220": {
    "kind": "official",
    "title": "Belfast Gazette, issue 679, 29 June 1934, p. 220",
@@ -18710,6 +20581,14 @@
    "page": "13",
    "citation": "Belfast Gazette, issue 707, 11 January 1935, p. 13"
   },
+  "bg-723-p141": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 723, 3 May 1935, p. 141",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/723/page/141",
+   "page": "141",
+   "citation": "Belfast Gazette, issue 723, 3 May 1935, p. 141"
+  },
   "bg-728-p185": {
    "kind": "official",
    "title": "Belfast Gazette, issue 728, 7 June 1935, p. 185",
@@ -18725,6 +20604,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/759/page/13",
    "page": "13",
    "citation": "Belfast Gazette, issue 759, 10 January 1936, p. 13"
+  },
+  "bg-765-p75": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 765, 21 February 1936, p. 75",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/765/page/75",
+   "page": "75",
+   "citation": "Belfast Gazette, issue 765, 21 February 1936, p. 75"
   },
   "bg-780-p206": {
    "kind": "official",
@@ -18957,6 +20844,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/971/page/27",
    "page": "27",
    "citation": "Belfast Gazette, issue 971, 2 February 1940, p. 27"
+  },
+  "bg-972-p35": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 972, 9 February 1940, p. 35",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/972/page/35",
+   "page": "35",
+   "citation": "Belfast Gazette, issue 972, 9 February 1940, p. 35"
   },
   "bg-988-p159": {
    "kind": "official",
@@ -19334,6 +21229,14 @@
    "page": "125",
    "citation": "Belfast Gazette, issue 1301, 31 May 1946, p. 125"
   },
+  "bg-1315-p221": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1315, 6 September 1946, p. 221",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1315/page/221",
+   "page": "221",
+   "citation": "Belfast Gazette, issue 1315, 6 September 1946, p. 221"
+  },
   "bg-1332-p3": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1332, 3 January 1947, p. 3",
@@ -19397,6 +21300,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1418/page/211",
    "page": "211",
    "citation": "Belfast Gazette, issue 1418, 27 August 1948, p. 211"
+  },
+  "bg-1419-p215": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1419, 3 September 1948, p. 215",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1419/page/215",
+   "page": "215",
+   "citation": "Belfast Gazette, issue 1419, 3 September 1948, p. 215"
   },
   "bg-1437-p2": {
    "kind": "official",
@@ -19493,6 +21404,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1512/page/148",
    "page": "148",
    "citation": "Belfast Gazette, issue 1512, 16 June 1950, p. 148"
+  },
+  "bg-1513-p153": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1513, 23 June 1950, p. 153",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1513/page/153",
+   "page": "153",
+   "citation": "Belfast Gazette, issue 1513, 23 June 1950, p. 153"
   },
   "bg-1516-p169": {
    "kind": "official",
@@ -19638,6 +21557,14 @@
    "page": "105",
    "citation": "Belfast Gazette, issue 1714, 30 April 1954, p. 105"
   },
+  "bg-1720-p151": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1720, 11 June 1954, p. 151",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1720/page/151",
+   "page": "151",
+   "citation": "Belfast Gazette, issue 1720, 11 June 1954, p. 151"
+  },
   "bg-1749-p341": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1749, 31 December 1954, p. 341",
@@ -19782,6 +21709,14 @@
    "page": "133",
    "citation": "Belfast Gazette, issue 1874, 24 May 1957, p. 133"
   },
+  "bg-1877-p166": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1877, 14 June 1957, p. 166",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1877/page/166",
+   "page": "166",
+   "citation": "Belfast Gazette, issue 1877, 14 June 1957, p. 166"
+  },
   "bg-1883-p206": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1883, 26 July 1957, p. 206",
@@ -19797,6 +21732,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1884/page/211",
    "page": "211",
    "citation": "Belfast Gazette, issue 1884, 2 August 1957, p. 211"
+  },
+  "bg-1895-p305": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1895, 18 October 1957, p. 305",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1895/page/305",
+   "page": "305",
+   "citation": "Belfast Gazette, issue 1895, 18 October 1957, p. 305"
   },
   "bg-1900-p339": {
    "kind": "official",
@@ -20118,6 +22061,14 @@
    "page": "201",
    "citation": "Belfast Gazette, issue 2308, 11 June 1965, p. 201"
   },
+  "bg-2310-p213": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2310, 18 June 1965, p. 213",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2310/page/213",
+   "page": "213",
+   "citation": "Belfast Gazette, issue 2310, 18 June 1965, p. 213"
+  },
   "bg-2340-p6": {
    "kind": "official",
    "title": "Belfast Gazette, issue 2340, 7 January 1966, p. 6",
@@ -20149,6 +22100,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/2348/page/69",
    "page": "69",
    "citation": "Belfast Gazette, issue 2348, 4 March 1966, p. 69"
+  },
+  "bg-2367-p228": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2367, 17 June 1966, p. 228",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2367/page/228",
+   "page": "228",
+   "citation": "Belfast Gazette, issue 2367, 17 June 1966, p. 228"
   },
   "bg-2386-p363": {
    "kind": "official",
@@ -20502,6 +22461,14 @@
    "page": "416",
    "citation": "Belfast Gazette, issue 2898, 29 June 1973, p. 416"
   },
+  "bg-2907-p467": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2907, 27 July 1973, p. 467",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2907/page/467",
+   "page": "467",
+   "citation": "Belfast Gazette, issue 2907, 27 July 1973, p. 467"
+  },
   "bg-2968-p13": {
    "kind": "official",
    "title": "Belfast Gazette, issue 2968, 11 January 1974, p. 13",
@@ -20517,6 +22484,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/3070/page/647",
    "page": "647",
    "citation": "Belfast Gazette, issue 3070, 18 October 1974, p. 647"
+  },
+  "bg-3085-p759": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 3085, 29 November 1974, p. 759",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/3085/page/759",
+   "page": "759",
+   "citation": "Belfast Gazette, issue 3085, 29 November 1974, p. 759"
   },
   "bg-3106-p41": {
    "kind": "official",
@@ -20550,6 +22525,14 @@
    "page": "475",
    "citation": "Belfast Gazette, issue 3164, 27 June 1975, p. 475"
   },
+  "bg-3169-p505": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 3169, 11 July 1975, p. 505",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/3169/page/505",
+   "page": "505",
+   "citation": "Belfast Gazette, issue 3169, 11 July 1975, p. 505"
+  },
   "bg-3180-p564": {
    "kind": "official",
    "title": "Belfast Gazette, issue 3180, 15 August 1975, p. 564",
@@ -20581,6 +22564,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/3233/page/17",
    "page": "17",
    "citation": "Belfast Gazette, issue 3233, 9 January 1976, p. 17"
+  },
+  "bg-3233-p18": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 3233, 9 January 1976, p. 18",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/3233/page/18",
+   "page": "18",
+   "citation": "Belfast Gazette, issue 3233, 9 January 1976, p. 18"
   },
   "bg-3337-p765": {
    "kind": "official",
@@ -21166,6 +23157,14 @@
    "page": "1",
    "citation": "Belfast Gazette, issue 6310, 4 January 2002, p. 1"
   },
+  "bg-6348-p483": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 6348, 10 May 2002, p. 483",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/6348/page/483",
+   "page": "483",
+   "citation": "Belfast Gazette, issue 6348, 10 May 2002, p. 483"
+  },
   "bg-6388-p1083": {
    "kind": "official",
    "title": "Belfast Gazette, issue 6388, 27 September 2002, p. 1083",
@@ -21501,6 +23500,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/7658/page/698",
    "page": "698",
    "citation": "Belfast Gazette, issue 7658, 5 October 2014, p. 698"
+  },
+  "bg-7666-p774": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 7666, 2 November 2014, p. 774",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/7666/page/774",
+   "page": "774",
+   "citation": "Belfast Gazette, issue 7666, 2 November 2014, p. 774"
   },
   "bg-7682-p910": {
    "kind": "official",
@@ -21893,6 +23900,147 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/8930/page/770",
    "page": "770",
    "citation": "Belfast Gazette, issue 8930, 11 October 2026, p. 770"
+  },
+  "dib2009-v6-p255": {
+   "kind": "book",
+   "title": "Dictionary of Irish Biography (2009), vol. 6, p. 255, “Brian Maginess”",
+   "publisher": "Cambridge University Press for the Royal Irish Academy",
+   "url": null,
+   "page": "255",
+   "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 255, “Brian Maginess”"
+  },
+  "dib2009-v6-p505": {
+   "kind": "book",
+   "title": "Dictionary of Irish Biography (2009), vol. 6, p. 505, “Harry Midgley”",
+   "publisher": "Cambridge University Press for the Royal Irish Academy",
+   "url": null,
+   "page": "505",
+   "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 505, “Harry Midgley”"
+  },
+  "hansard-commons-20-government": {
+   "kind": "official",
+   "title": "Parliament of Northern Ireland, House of Commons debates, vol. XX (1937), list of the Government",
+   "publisher": "Government of Northern Ireland (Hansard)",
+   "url": null,
+   "citation": "Parliament of Northern Ireland, House of Commons debates, vol. XX (1937), list of the Government"
+  },
+  "hansard-commons-21-government": {
+   "kind": "official",
+   "title": "Parliament of Northern Ireland, House of Commons debates, vol. XXI (1938), list of the Government",
+   "publisher": "Government of Northern Ireland (Hansard)",
+   "url": null,
+   "citation": "Parliament of Northern Ireland, House of Commons debates, vol. XXI (1938), list of the Government"
+  },
+  "hansard-commons-26-index": {
+   "kind": "official",
+   "title": "Parliament of Northern Ireland, House of Commons debates, vol. XXVI (1943), index, Midgley",
+   "publisher": "Government of Northern Ireland (Hansard)",
+   "url": null,
+   "citation": "Parliament of Northern Ireland, House of Commons debates, vol. XXVI (1943), index, Midgley"
   }
- }
+ },
+ "honours": [
+  {
+   "id": "104202:senate-of-northern-ireland:1944",
+   "personId": "104202",
+   "citations": [
+    {
+     "notice": "bg-1194-p96",
+     "readerNote": "Notice of election dated 9 May 1944"
+    },
+    {
+     "notice": "bg-1460-p139"
+    },
+    {
+     "notice": "bg-1874-p133"
+    },
+    {
+     "notice": "bg-2308-p201"
+    }
+   ]
+  },
+  {
+   "id": "104227:senate-of-northern-ireland:1951",
+   "personId": "104227",
+   "citations": [
+    {
+     "notice": "bg-1551-p63",
+     "readerNote": "Notice of election dated 14 March 1951"
+    },
+    {
+     "notice": "bg-1666-p137"
+    },
+    {
+     "notice": "bg-2084-p185"
+    }
+   ]
+  },
+  {
+   "id": "900074:senate-of-northern-ireland:1957",
+   "personId": "900074",
+   "citations": [
+    {
+     "notice": "bg-1874-p133",
+     "readerNote": "Notice of election dated 21 May 1957"
+    },
+    {
+     "notice": "bg-2348-p69",
+     "readerNote": "Notice of election dated 24 February 1966"
+    },
+    {
+     "notice": "bg-2555-p211"
+    }
+   ]
+  },
+  {
+   "id": "900077:senate-of-northern-ireland:1962",
+   "personId": "900077",
+   "citations": [
+    {
+     "notice": "bg-2145-p291",
+     "readerNote": "Notice of election dated 31 July 1962"
+    },
+    {
+     "notice": "bg-2308-p201"
+    }
+   ]
+  },
+  {
+   "id": "103849:senate-of-northern-ireland:1964",
+   "personId": "103849",
+   "citations": [
+    {
+     "notice": "bg-2261-p271",
+     "readerNote": "Notice of election dated 6 August 1964"
+    },
+    {
+     "notice": "bg-2308-p201"
+    }
+   ]
+  },
+  {
+   "id": "107956:senate-of-northern-ireland:1969",
+   "personId": "107956",
+   "citations": [
+    {
+     "notice": "bg-2555-p211",
+     "readerNote": "Notice of election dated 6 June 1969"
+    }
+   ]
+  },
+  {
+   "id": "10816:senate-of-northern-ireland:1969",
+   "personId": "10816",
+   "ended": "resigned",
+   "citations": [
+    {
+     "notice": "bg-2555-p211",
+     "readerNote": "Notice of election dated 6 June 1969"
+    },
+    {
+     "notice": "bg-2663-p443"
+    }
+   ]
+  }
+ ]
 }
