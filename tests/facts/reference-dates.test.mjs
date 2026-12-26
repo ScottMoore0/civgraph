@@ -58,7 +58,7 @@ test('a date another work adds to an entry is cited to that work, and the first 
 
 test('the officials: every date with its address and the evidence for the person; those only Wikipedia or Wikidata gives are marked', () => {
   const mine = of(OFFICIALS);
-  assert.equal(mine.length, 394);
+  assert.equal(mine.length, 393);
   assert.equal(people.filter(([, e]) => Object.values(e.also || {}).some((a) => a.facts.includes(OFFICIALS))).length, 4);
   for (const [id, e] of mine) {
     assert.ok(doc.sources[e.source] && (e.url || e.page) && e.matchedBy && (e.born || e.died), id);
@@ -68,6 +68,7 @@ test('the officials: every date with its address and the evidence for the person
   const one = mine.filter(([, e]) => e.oneSource);
   assert.equal(one.length, 24);
   for (const [id, e] of one) assert.ok(!e.checkedAgainst && (e.source === 'wikipedia-en' ? e.revision : e.source === 'wikidata' && e.url), id);
+  assert.deepEqual([doc.people['158781'].born, referenceDate(doc, '158781', 'born')?.preferred], ['1932-11-15', true], 'Tony Bromell: the day in Potter, for the year in Wikidata');
   assert.match(referenceDate(doc, '905049', 'born')?.source || '', /^Wikipedia \(English\), Mike Penning, https:/);
   assert.equal(referenceDate(doc, '905068', 'born')?.value, '1949-02-04', 'Thomas Frawley');
 });
@@ -79,12 +80,12 @@ test('where another source contradicts the Dictionary, only what both give is sh
   // the Dictionary's Sir Henry Piers is Chichester's secretary, and it names the other (d. 1623); its Sheridan of 1646-1712 is Tyrconnell's
   assert.deepEqual([doc.people['901189'].died, doc.people['901365'].born, doc.people['901365'].died], ['1638-11-06', '1646', '1712-03-17']);
   const seats = json('data/offices/tenures/irish-parliament.json').tenures;
-  for (const [id, pid] of [['irish-commons-lisburn:901316:1715', '901316'], ['irish-commons-clogher:901389:1727', '901389']]) assert.equal(seats.find((/** @type {any} */ t) => t.id === id).end, doc.people[pid].died, id);
+  for (const [id, pid] of [['irish-commons-lisburn:901316:1715', '901316'], ['irish-commons-clogher:901387:1727', '901387']]) assert.equal(seats.find((/** @type {any} */ t) => t.id === id).end, doc.people[pid].died, id);
 });
 
 test('the office-holders joined to people already held: gone from the registered list, their terms on the person kept', () => {
   const merged = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((l) => l.includes('w68-offices')).map((l) => l.split(',').slice(0, 2));
-  assert.equal(merged.length, 14);   // 13, and Viscount Morpeth (w68-offices-2)
+  assert.equal(merged.length, 15);   // 13, and Viscount Morpeth and Walter Carey (w68-offices-2)
   const registered = new Set(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => p.personId));
   for (const [keep, drop] of merged) assert.ok(!registered.has(drop) && !holders.has(drop) && holders.has(keep), `${drop} into ${keep}`);
 });

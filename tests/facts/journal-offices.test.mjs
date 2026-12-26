@@ -66,7 +66,7 @@ print(json.dumps([v[0], v[1]]))`);
 });
 
 test('the committed tenures: an end and a still-in-post date never together, every one cited, registered persons in their block', () => {
-  const files = ['data/offices/tenures/journal-articles.json', 'data/offices/tenures/irish-parliament-offices.json', 'data/offices/tenures/journal-stage5.json', 'data/offices/tenures/academic-w59.json', 'data/offices/tenures/academic-w59-judges.json', 'data/offices/tenures/academic-w59-leaders.json',
+  const files = ['data/offices/tenures/journal-articles.json', 'data/offices/tenures/irish-parliament.json', 'data/offices/tenures/irish-parliament-offices.json', 'data/offices/tenures/journal-stage5.json', 'data/offices/tenures/academic-w59.json', 'data/offices/tenures/academic-w59-judges.json', 'data/offices/tenures/academic-w59-leaders.json',
     'data/offices/tenures/academic-w59-pre1801.json', 'data/offices/tenures/academic-w60-protectorate.json', 'data/offices/tenures/ni-yearbooks.json', 'data/offices/tenures/books-office-holders.json', 'data/offices/tenures/ulster-directories.json', 'data/offices/tenures/council-directories.json',
     'data/offices/tenures/directory-1981-whos-who-1973.json', 'data/offices/tenures/books-limerick-mayors.json', 'data/offices/tenures/books-limerick-sheriffs.json', 'data/offices/tenures/dictionary-of-irish-biography-2009.json'];
   const tenures = files.flatMap((f) => readJson(f).tenures);

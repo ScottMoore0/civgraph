@@ -235,7 +235,8 @@ Added 26 December 2026 (owner approvals of that day, stream w68-offices). Steps 
 - **Where two works disagree**, only the part both give is held (1895, or April 1699), or no date where they share nothing.
 - **A more exact date** (`exact` in the rows): the Dictionary's day for a year already shown. The date and its citation become the Dictionary's; the first work's own reading stays in the entry (`also.<field>.first`), and `preferOver` and `hopGives` name what was shown before.
 - **`oneSource`** marks a date of someone who may be living that rests on Wikipedia or Wikidata alone (owner, "Include them, don't leave them out").
-- **`DECIDED_ENDS`** (`import_irish_parliament.py`): seats that an article ends with the parliament, though the member died in it.
+- **`DECIDED_ENDS`** (`import_irish_parliament.py`): seats that an article ends with the parliament, though the member died in it, or leaves without an end.
+- **`DECIDED_HOLDERS`** (the same script) and **`SETTLED_PERSONS`** (`import_books_offices.py`): terms filed under a man who was dead, or a child, when they began. Each is given to the man a source names, or to a person of his own. The new people are 927001 to 927006.
 
 ## The heads of government, and the papers of stage 6 (23 December 2026)
 

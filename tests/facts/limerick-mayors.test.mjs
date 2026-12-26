@@ -39,8 +39,8 @@ test('63 persons registered from 915001, all of whom had died; the held joined o
 
 test('a holder who may be living has the date of birth the book prints, to the day (owner, 26 Dec 2026)', () => {
   const mine = Object.entries(dates).filter(([, e]) => e.source === 'potter-2007');
-  assert.equal(mine.length, 35);
+  assert.equal(mine.length, 36);
   const living = mine.filter(([, e]) => !e.died);
-  assert.equal(living.length, 16);
+  assert.equal(living.length, 17);   // and Tony Bromell, whose death (2017) Wikidata gives
   for (const [id, e] of living) assert.match(e.born || '', /^\d{4}-\d{2}-\d{2}$/, id);
 });

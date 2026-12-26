@@ -1001,8 +1001,8 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "chief-secretary-ireland:901389:1730-06-23",
-   "personId": "901389",
+   "id": "chief-secretary-ireland:901387:1730-06-23",
+   "personId": "901387",
    "officeId": "chief-secretary-ireland",
    "start": "1730-06-23",
    "startPrecision": "day",
@@ -1019,7 +1019,7 @@
      "fact": "s0021121400027231#64"
     }
    ],
-   "matchedBy": "new person: one source"
+   "matchedBy": "two facts besides the name (person_id_confirmed_merges.csv, w68-offices)"
   },
   {
    "id": "chief-secretary-ireland:901171:1737-04-09",
@@ -3577,34 +3577,6 @@
    "matchedBy": "new person: seat and years"
   },
   {
-   "id": "irish-commons-ardee:900456:1665",
-   "personId": "900456",
-   "officeId": "irish-commons-ardee",
-   "start": "1665",
-   "startPrecision": "year",
-   "end": "1666",
-   "endPrecision": "year",
-   "began": "elected",
-   "ended": null,
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Stubbs, Major-General, 'County Louth Representatives in the Irish Parliament, 1613-1758', Journal of the County Louth Archaeological Society 4(4) (1919), pp. 311",
-     "page": "313",
-     "url": "https://doi.org/10.2307/27729225",
-     "fact": "27729225#37"
-    },
-    {
-     "kind": "web",
-     "title": "Wikipedia, 'Ardee (Parliament of Ireland constituency)'",
-     "publisher": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Ardee_(Parliament_of_Ireland_constituency)",
-     "accessed": "2026-12-16"
-    }
-   ],
-   "matchedBy": "new person: one source; start corrected from 1661 to 1665: elected in place of Ruxton and Chambers, both expelled in 1665 (Stubbs, p. 313; Wikipedia) (w57-records, 16 Dec 2026; standing approval 2 of 3 Dec 2026)"
-  },
-  {
    "id": "irish-commons-ardee:900716:1661",
    "personId": "900716",
    "officeId": "irish-commons-ardee",
@@ -3632,6 +3604,77 @@
     }
    ],
    "matchedBy": "new person: one source; end corrected from 1666 to 1665: expelled with Ruxton (Stubbs, p. 313 n. 3; Wikipedia) (w57-records, 16 Dec 2026; standing approval 2 of 3 Dec 2026)"
+  },
+  {
+   "id": "irish-commons-ardee:900789:1661",
+   "personId": "900789",
+   "officeId": "irish-commons-ardee",
+   "start": "1661",
+   "startPrecision": "year",
+   "end": "1665-11-17",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Expelled from the House.",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Stubbs, Major-General, 'County Louth Representatives in the Irish Parliament, 1613-1758', Journal of the County Louth Archaeological Society 4(4) (1919), pp. 311",
+     "page": "313",
+     "url": "https://doi.org/10.2307/27729225",
+     "fact": "27729225#35"
+    },
+    {
+     "kind": "academic",
+     "title": "Harold O'Sullivan, 'The Plantation of the Cromwellian Soldiers in the Barony of Ardee, 1652-1656', Journal of the County Louth Archaeological and Historical Society 21(4) (1988)",
+     "page": "449",
+     "url": "https://doi.org/10.2307/27729656",
+     "fact": "27729656#72"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Ardee (Parliament of Ireland constituency)'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ardee_(Parliament_of_Ireland_constituency)",
+     "accessed": "2026-12-15"
+    },
+    {
+     "kind": "academic",
+     "title": "Ruxton, William, 'The Ruxtons of Ardee', Journal of the County Louth Archaeological and Historical Society 23(4) (1996), pp. 387-392",
+     "page": "387",
+     "url": "https://doi.org/10.2307/27729790",
+     "fact": "r30-0003@w59-pre1801"
+    }
+   ],
+   "matchedBy": "new person; seat corrected from Dundalk to Ardee (w56-records, 15 Dec 2026; owner approval of 15 Dec 2026): Stubbs prints Ruxton in the Ardee group, above John Chambers, with Smith and Stephens elected in their place; end corrected from 1666 to 17 November 1665 (w57-records, owner approval of 16 Dec 2026): Stubbs, p. 313 n. 3, expelled that day; Wikipedia has him expelled and replaced in 1665"
+  },
+  {
+   "id": "irish-commons-ardee:900456:1665",
+   "personId": "900456",
+   "officeId": "irish-commons-ardee",
+   "start": "1665",
+   "startPrecision": "year",
+   "end": "1666",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Stubbs, Major-General, 'County Louth Representatives in the Irish Parliament, 1613-1758', Journal of the County Louth Archaeological Society 4(4) (1919), pp. 311",
+     "page": "313",
+     "url": "https://doi.org/10.2307/27729225",
+     "fact": "27729225#37"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Ardee (Parliament of Ireland constituency)'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ardee_(Parliament_of_Ireland_constituency)",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "matchedBy": "new person: one source; start corrected from 1661 to 1665: elected in place of Ruxton and Chambers, both expelled in 1665 (Stubbs, p. 313; Wikipedia) (w57-records, 16 Dec 2026; standing approval 2 of 3 Dec 2026)"
   },
   {
    "id": "irish-commons-ardee:901035:1665",
@@ -9938,8 +9981,8 @@
    "matchedBy": "new person: life years; seat and years"
   },
   {
-   "id": "irish-commons-clogher:901389:1727",
-   "personId": "901389",
+   "id": "irish-commons-clogher:901387:1727",
+   "personId": "901387",
    "officeId": "irish-commons-clogher",
    "start": "1727",
    "startPrecision": "year",
@@ -9957,34 +10000,19 @@
     },
     {
      "kind": "academic",
+     "title": "D. W. Hayton and Stephen Karian, 'Select document: the division in the Irish House of Commons on the tithe of agistment, 18 Mar. 1736, and Swift's Character of the Legion Club', Irish Historical Studies 38(150) (2012), pp. 304-321",
+     "page": "320",
+     "url": "https://doi.org/10.1017/s0021121400001140",
+     "fact": "S0021121400001140#165"
+    },
+    {
+     "kind": "academic",
      "title": "The History of Parliament: the House of Commons 1715-1754, CAREY, Walter (1685-1757)",
      "url": "https://www.historyofparliamentonline.org/volume/1715-1754/member/carey-walter-1685-1757",
      "fact": "carey-death@w68-offices"
     }
    ],
-   "matchedBy": "new person: one source"
-  },
-  {
-   "id": "irish-commons-clogher:901387:by-1736-03-18",
-   "personId": "901387",
-   "officeId": "irish-commons-clogher",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "D. W. Hayton and Stephen Karian, 'Select document: the division in the Irish House of Commons on the tithe of agistment, 18 Mar. 1736, and Swift's Character of the Legion Club', Irish Historical Studies 38(150) (2012), pp. 304-321",
-     "page": "320",
-     "url": "https://doi.org/10.1017/s0021121400001140",
-     "fact": "S0021121400001140#165"
-    }
-   ],
-   "startBy": "1736-03-18",
-   "matchedBy": "joined to 901387, the same man (w40-ip-duplicates, owner approved 4 Dec 2026; was 901388)"
+   "matchedBy": "two facts besides the name (person_id_confirmed_merges.csv, w68-offices)"
   },
   {
    "id": "irish-commons-clogher:901360:1790",
@@ -17373,12 +17401,12 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "irish-commons-drogheda:900435:1717-11-08",
-   "personId": "900435",
+   "id": "irish-commons-drogheda:927003:1717-11-08",
+   "personId": "927003",
    "officeId": "irish-commons-drogheda",
    "start": "1717-11-08",
    "startPrecision": "day",
-   "end": "1727",
+   "end": "1726",
    "endPrecision": "year",
    "began": "elected",
    "ended": "died",
@@ -17405,7 +17433,7 @@
      "fact": "1750-0206.12531#176"
     }
    ],
-   "matchedBy": "new person: life years; seat and years"
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
   },
   {
    "id": "irish-commons-drogheda:901447:1727-11",
@@ -18561,49 +18589,6 @@
     }
    ],
    "matchedBy": "new person: one source"
-  },
-  {
-   "id": "irish-commons-ardee:900789:1661",
-   "personId": "900789",
-   "officeId": "irish-commons-ardee",
-   "start": "1661",
-   "startPrecision": "year",
-   "end": "1665-11-17",
-   "endPrecision": "day",
-   "began": "elected",
-   "ended": null,
-   "note": "Expelled from the House.",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Stubbs, Major-General, 'County Louth Representatives in the Irish Parliament, 1613-1758', Journal of the County Louth Archaeological Society 4(4) (1919), pp. 311",
-     "page": "313",
-     "url": "https://doi.org/10.2307/27729225",
-     "fact": "27729225#35"
-    },
-    {
-     "kind": "academic",
-     "title": "Harold O'Sullivan, 'The Plantation of the Cromwellian Soldiers in the Barony of Ardee, 1652-1656', Journal of the County Louth Archaeological and Historical Society 21(4) (1988)",
-     "page": "449",
-     "url": "https://doi.org/10.2307/27729656",
-     "fact": "27729656#72"
-    },
-    {
-     "kind": "web",
-     "title": "Wikipedia, 'Ardee (Parliament of Ireland constituency)'",
-     "publisher": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Ardee_(Parliament_of_Ireland_constituency)",
-     "accessed": "2026-12-15"
-    },
-    {
-     "kind": "academic",
-     "title": "Ruxton, William, 'The Ruxtons of Ardee', Journal of the County Louth Archaeological and Historical Society 23(4) (1996), pp. 387-392",
-     "page": "387",
-     "url": "https://doi.org/10.2307/27729790",
-     "fact": "r30-0003@w59-pre1801"
-    }
-   ],
-   "matchedBy": "new person; seat corrected from Dundalk to Ardee (w56-records, 15 Dec 2026; owner approval of 15 Dec 2026): Stubbs prints Ruxton in the Ardee group, above John Chambers, with Smith and Stephens elected in their place; end corrected from 1666 to 17 November 1665 (w57-records, owner approval of 16 Dec 2026): Stubbs, p. 313 n. 3, expelled that day; Wikipedia has him expelled and replaced in 1665"
   },
   {
    "id": "irish-commons-dundalk:900916:1661",
@@ -20208,28 +20193,6 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "irish-commons-dunleer:900803:by-1782",
-   "personId": "900803",
-   "officeId": "irish-commons-dunleer",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Padraig O Snodaigh, 'Notes on the Volunteers, Militia, Yeomanry and Orangemen of County Louth', Journal of the County Louth Archaeological and Historical Society 18(4) (1976), pp. 279-293",
-     "page": "281",
-     "url": "https://doi.org/10.2307/27729412",
-     "fact": "27729412#21"
-    }
-   ],
-   "startBy": "1782",
-   "matchedBy": "new person: life years; seat and years"
-  },
-  {
    "id": "irish-commons-dunleer:901499:by-1782",
    "personId": "901499",
    "officeId": "irish-commons-dunleer",
@@ -20252,13 +20215,35 @@
    "matchedBy": "new person: one source"
   },
   {
+   "id": "irish-commons-dunleer:927005:by-1782",
+   "personId": "927005",
+   "officeId": "irish-commons-dunleer",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Padraig O Snodaigh, 'Notes on the Volunteers, Militia, Yeomanry and Orangemen of County Louth', Journal of the County Louth Archaeological and Historical Society 18(4) (1976), pp. 279-293",
+     "page": "281",
+     "url": "https://doi.org/10.2307/27729412",
+     "fact": "27729412#21"
+    }
+   ],
+   "startBy": "1782",
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
+  },
+  {
    "id": "irish-commons-dunleer:900803:1783",
    "personId": "900803",
    "officeId": "irish-commons-dunleer",
    "start": "1783",
    "startPrecision": "year",
-   "end": null,
-   "endPrecision": null,
+   "end": "1790",
+   "endPrecision": "year",
    "began": "elected",
    "ended": null,
    "citations": [
@@ -20275,6 +20260,20 @@
      "page": "282",
      "url": "https://doi.org/10.2307/27729412",
      "fact": "27729412#28"
+    },
+    {
+     "kind": "academic",
+     "title": "Padraig O Snodaigh, 'Notes on the Volunteers, Militia, Yeomanry and Orangemen of County Louth', Journal of the County Louth Archaeological and Historical Society 18(4) (1976), pp. 279-293",
+     "page": "282",
+     "url": "https://doi.org/10.2307/27729412",
+     "fact": "27729412#44"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (Cambridge University Press for the Royal Irish Academy, 2009), vol. 8, PLUNKET, Katharine (1820-1932)",
+     "page": "160",
+     "url": null,
+     "fact": "foster-of-dunleer@w68-offices"
     }
    ],
    "matchedBy": "new person: life years; seat and years"
@@ -20308,28 +20307,6 @@
    "startBy": "1784",
    "note": "In the list of 1784, 1785",
    "matchedBy": "new person: seat and years"
-  },
-  {
-   "id": "irish-commons-dunleer:900803:by-1785",
-   "personId": "900803",
-   "officeId": "irish-commons-dunleer",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Padraig O Snodaigh, 'Notes on the Volunteers, Militia, Yeomanry and Orangemen of County Louth', Journal of the County Louth Archaeological and Historical Society 18(4) (1976), pp. 279-293",
-     "page": "282",
-     "url": "https://doi.org/10.2307/27729412",
-     "fact": "27729412#44"
-    }
-   ],
-   "startBy": "1785",
-   "matchedBy": "new person: life years; seat and years"
   },
   {
    "id": "irish-commons-dunleer:900375:1789",
@@ -20374,8 +20351,8 @@
    "matchedBy": "new person: seat and years"
   },
   {
-   "id": "irish-commons-dunleer:900803:1790",
-   "personId": "900803",
+   "id": "irish-commons-dunleer:927004:1790",
+   "personId": "927004",
    "officeId": "irish-commons-dunleer",
    "start": "1790",
    "startPrecision": "year",
@@ -20399,7 +20376,7 @@
      "fact": "27729412#57"
     }
    ],
-   "matchedBy": "new person: life years; seat and years"
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
   },
   {
    "id": "irish-commons-dunleer:900915:by-1791",
@@ -20601,8 +20578,8 @@
    "matchedBy": "joined to 901134, the same man (w40-ip-duplicates, owner approved 4 Dec 2026 + research confirmed; was 901135)"
   },
   {
-   "id": "irish-commons-ennis:900803:by-1784",
-   "personId": "900803",
+   "id": "irish-commons-ennis:927005:by-1784",
+   "personId": "927005",
    "officeId": "irish-commons-ennis",
    "start": null,
    "startPrecision": null,
@@ -20620,7 +20597,7 @@
     }
    ],
    "startBy": "1784",
-   "matchedBy": "new person: life years; seat and years"
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
   },
   {
    "id": "irish-commons-enniscorthy:901155:by-1634",
@@ -23741,6 +23718,34 @@
    "matchedBy": "new person: life years; seat and years"
   },
   {
+   "id": "irish-commons-lanesborough:927002:1727",
+   "personId": "927002",
+   "officeId": "irish-commons-lanesborough",
+   "start": "1727",
+   "startPrecision": "year",
+   "end": "1758",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "D. W. Hayton and Stephen Karian, 'Select document: the division in the Irish House of Commons on the tithe of agistment, 18 Mar. 1736, and Swift's Character of the Legion Club', Irish Historical Studies 38(150) (2012), pp. 304-321",
+     "page": "318",
+     "url": "https://doi.org/10.1017/s0021121400001140",
+     "fact": "S0021121400001140#57"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (Cambridge University Press for the Royal Irish Academy, 2009), vol. 2, BURGH, Thomas (1744-1810)",
+     "page": "11",
+     "url": null,
+     "fact": "burgh-of-bert@w68-offices"
+    }
+   ],
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
+  },
+  {
    "id": "irish-commons-lanesborough:900196:by-1736-03-18",
    "personId": "900196",
    "officeId": "irish-commons-lanesborough",
@@ -23761,28 +23766,6 @@
    ],
    "startBy": "1736-03-18",
    "matchedBy": "new person: one source"
-  },
-  {
-   "id": "irish-commons-lanesborough:901307:by-1736-03-18",
-   "personId": "901307",
-   "officeId": "irish-commons-lanesborough",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "D. W. Hayton and Stephen Karian, 'Select document: the division in the Irish House of Commons on the tithe of agistment, 18 Mar. 1736, and Swift's Character of the Legion Club', Irish Historical Studies 38(150) (2012), pp. 304-321",
-     "page": "318",
-     "url": "https://doi.org/10.1017/s0021121400001140",
-     "fact": "S0021121400001140#57"
-    }
-   ],
-   "startBy": "1736-03-18",
-   "matchedBy": "new person: life years; seat and years"
   },
   {
    "id": "irish-commons-lifford:900702:by-1634",
@@ -25876,26 +25859,6 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "irish-commons-member:900775:1715",
-   "personId": "900775",
-   "officeId": "irish-commons-member",
-   "start": "1715",
-   "startPrecision": "year",
-   "end": "1722",
-   "endPrecision": "year",
-   "began": "elected",
-   "ended": null,
-   "citations": [
-    {
-     "kind": "web",
-     "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: PEPPER, John (d.1725), of Enfield Chase, Mdx. | History of Parliament Online",
-     "publisher": "History of Parliament Trust",
-     "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/pepper-john-1725"
-    }
-   ],
-   "matchedBy": "new person: one source"
-  },
-  {
    "id": "irish-commons-member:900602:by-1715",
    "personId": "900602",
    "officeId": "irish-commons-member",
@@ -25923,6 +25886,26 @@
    ],
    "startBy": "1715",
    "matchedBy": "joined to 900602, the same man (w55-persons, 15 Dec 2026; standing approval 1 of 3 Dec 2026; was 901191)"
+  },
+  {
+   "id": "irish-commons-member:900775:1715",
+   "personId": "900775",
+   "officeId": "irish-commons-member",
+   "start": "1715",
+   "startPrecision": "year",
+   "end": "1722",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "citations": [
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: PEPPER, John (d.1725), of Enfield Chase, Mdx. | History of Parliament Online",
+     "publisher": "History of Parliament Trust",
+     "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/pepper-john-1725"
+    }
+   ],
+   "matchedBy": "new person: one source"
   },
   {
    "id": "irish-commons-member:901305:1715",
@@ -26100,26 +26083,6 @@
      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: PERCEVAL, John, Visct. Perceval (1711-70). | History of Parliament Online",
      "publisher": "History of Parliament Trust",
      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/perceval-john-1711-70"
-    }
-   ],
-   "matchedBy": "new person: one source"
-  },
-  {
-   "id": "irish-commons-member:901387:1731",
-   "personId": "901387",
-   "officeId": "irish-commons-member",
-   "start": "1731",
-   "startPrecision": "year",
-   "end": "1731",
-   "endPrecision": "year",
-   "began": "elected",
-   "ended": null,
-   "citations": [
-    {
-     "kind": "web",
-     "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: CAREY, Walter (1685-1757), of West Sheen, Surr. | History of Parliament Online",
-     "publisher": "History of Parliament Trust",
-     "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/carey-walter-1685-1757"
     }
    ],
    "matchedBy": "new person: one source"
@@ -27279,6 +27242,26 @@
    "matchedBy": "History of Parliament biography https://www.historyofparliamentonline.org/volume/1790-1820/member/stewart-sir-james-1756-1827 (linked to this person in data/elections/hop/hop-person-links.json, by wikidata)"
   },
   {
+   "id": "irish-commons-member:125511:1783",
+   "personId": "125511",
+   "officeId": "irish-commons-member",
+   "start": "1783",
+   "startPrecision": "year",
+   "end": "1800",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "citations": [
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: METGE, John (c.1750-1823), of Athlumney, Navan, co. Meath. | History of Parliament Online",
+     "publisher": "History of Parliament Trust",
+     "url": "http://www.historyofparliamentonline.org/volume/1820-1832/member/metge-john-1750-1823"
+    }
+   ],
+   "matchedBy": "joined to 125511, the same man (w55-persons, 15 Dec 2026; standing approval 1 of 3 Dec 2026; was 900765)"
+  },
+  {
    "id": "irish-commons-member:125524:1783",
    "personId": "125524",
    "officeId": "irish-commons-member",
@@ -27603,26 +27586,6 @@
     }
    ],
    "matchedBy": "new person: one source"
-  },
-  {
-   "id": "irish-commons-member:125511:1783",
-   "personId": "125511",
-   "officeId": "irish-commons-member",
-   "start": "1783",
-   "startPrecision": "year",
-   "end": "1800",
-   "endPrecision": "year",
-   "began": "elected",
-   "ended": null,
-   "citations": [
-    {
-     "kind": "web",
-     "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: METGE, John (c.1750-1823), of Athlumney, Navan, co. Meath. | History of Parliament Online",
-     "publisher": "History of Parliament Trust",
-     "url": "http://www.historyofparliamentonline.org/volume/1820-1832/member/metge-john-1750-1823"
-    }
-   ],
-   "matchedBy": "joined to 125511, the same man (w55-persons, 15 Dec 2026; standing approval 1 of 3 Dec 2026; was 900765)"
   },
   {
    "id": "irish-commons-member:125743:1785",
@@ -30619,27 +30582,6 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "irish-commons-monaghan:125550:1761",
-   "personId": "125550",
-   "officeId": "irish-commons-monaghan",
-   "start": "1761",
-   "startPrecision": "year",
-   "end": null,
-   "endPrecision": null,
-   "began": "elected",
-   "ended": null,
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "A. P. W. Malcomson, 'The Earl of Clermont: A Forgotten Co. Monaghan Magnate of the Late Eighteenth Century', Clogher Record 8(1) (1973), pp. 19-72",
-     "page": "35",
-     "url": "https://doi.org/10.2307/27695681",
-     "fact": "27695681#58"
-    }
-   ],
-   "matchedBy": "History of Parliament biography https://www.historyofparliamentonline.org/volume/1790-1820/member/dawson-richard-1762-1807 (linked to this person in data/elections/hop/hop-person-links.json, by wikidata)"
-  },
-  {
    "id": "irish-commons-monaghan:901451:1761",
    "personId": "901451",
    "officeId": "irish-commons-monaghan",
@@ -30673,6 +30615,27 @@
     }
    ],
    "matchedBy": "new person: life years; seat and years"
+  },
+  {
+   "id": "irish-commons-monaghan:927006:1761",
+   "personId": "927006",
+   "officeId": "irish-commons-monaghan",
+   "start": "1761",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "A. P. W. Malcomson, 'The Earl of Clermont: A Forgotten Co. Monaghan Magnate of the Late Eighteenth Century', Clogher Record 8(1) (1973), pp. 19-72",
+     "page": "35",
+     "url": "https://doi.org/10.2307/27695681",
+     "fact": "27695681#58"
+    }
+   ],
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
   },
   {
    "id": "irish-commons-monaghan:901029:1768",
@@ -31113,8 +31076,8 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "irish-commons-naas:901307:1731",
-   "personId": "901307",
+   "id": "irish-commons-naas:927001:1731",
+   "personId": "927001",
    "officeId": "irish-commons-naas",
    "start": "1731",
    "startPrecision": "year",
@@ -31136,9 +31099,16 @@
      "page": "319",
      "url": "https://doi.org/10.1017/s0021121400001140",
      "fact": "S0021121400001140#130"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (Cambridge University Press for the Royal Irish Academy, 2009), vol. 1, BOURKE, John (c.1700-1790)",
+     "page": "676",
+     "url": null,
+     "fact": "burgh-of-oldtown@w68-offices"
     }
    ],
-   "matchedBy": "new person: life years; seat and years"
+   "matchedBy": "a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)"
   },
   {
    "id": "irish-commons-naas:900714:by-1736-03-18",

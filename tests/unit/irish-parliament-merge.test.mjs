@@ -104,3 +104,24 @@ test('a tenure whose seat another source settles is filed under that seat (Hardm
   assert.ok(hardman.note);
   assert.deepEqual(parnell, tenures[1]);
 });
+
+test('the terms of several men on one record: each man has his own, and the importer would file them so again', { skip }, () => {
+  const { tenures } = JSON.parse(readFileSync('data/offices/tenures/irish-parliament.json', 'utf8'));
+  const persons = new Map(JSON.parse(readFileSync('data/elections/persons/non-candidate-persons.json', 'utf8')).persons.map((/** @type {any} */ p) => [p.personId, p]));
+  const seats = (/** @type {string} */ pid) => tenures.filter((/** @type {any} */ t) => t.personId === pid).map((/** @type {any} */ t) => `${t.officeId.slice(14)} ${t.start || t.startBy}-${t.end || ''}`);
+  assert.deepEqual(seats('901307'), ['naas 1713-1730'], 'the architect, died 1730');
+  assert.deepEqual([seats('927001'), seats('927002')], [['naas 1731-1759'], ['lanesborough 1727-1758']], 'Burgh of Oldtown; Burgh of Bert');
+  assert.deepEqual([seats('900435'), seats('927003')], [['drogheda 1692-1710'], ['drogheda 1717-11-08-1726']], 'two Edward Singletons');
+  assert.deepEqual([seats('900803'), seats('927004'), seats('927005')], [['dunleer 1783-1790'], ['dunleer 1790-1792'], ['dunleer 1782-', 'ennis 1784-']], 'three Fosters');
+  assert.deepEqual([seats('927006'), seats('125550').includes('monaghan 1761-')], [['monaghan 1761-'], false], 'Richard Dawson, born 1762, held no seat of 1761');
+  for (const t of tenures) {
+    const p = persons.get(t.personId);
+    if (/^9270/.test(t.personId)) assert.ok(p && t.citations.every((/** @type {any} */ c) => p.citations.some((/** @type {any} */ q) => q.fact === c.fact)), t.id);
+    if (p?.died && t.start) assert.ok(t.start.slice(0, 4) <= p.died.slice(0, 4), `${t.id} begins after ${p.died}`);
+  }
+  const [oldtown, bert] = call('file_decided_seats', [[
+    { id: 'irish-commons-naas:901307:1731', officeId: 'irish-commons-naas', personId: '901307', start: '1731', citations: [] },
+    { id: 'irish-commons-lanesborough:901307:by-1736-03-18', officeId: 'irish-commons-lanesborough', personId: '901307', start: null, startBy: '1736-03-18', citations: [] },
+  ]]);
+  assert.deepEqual([oldtown.id, bert.id, bert.startBy], ['irish-commons-naas:927001:1731', 'irish-commons-lanesborough:927002:1727', undefined]);
+});
