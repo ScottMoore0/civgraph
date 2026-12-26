@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * The House of Commons returns of electors in Ireland, 1833 to 1884, on the Westminster contests
+ * The House of Commons returns of electors in Ireland, 1830 to 1884, on the Westminster contests
  * (w67-electors-1803-87; owner, 25 Dec 2026: "Voter numbers, 1803 to 1887: take them from the
  * parliamentary papers we hold").
  *
@@ -10,6 +10,10 @@
  *
  *   agrees  the contest already shows this figure: the return is cited beside it as a checked source;
  *   fills   the contest shows none and the return is of the register in force: the figure is given;
+ *   last    the contest shows none and no return is of its own register: the last count before the election is
+ *           given, with its date (owner, 26 Dec 2026: "Yeah sure");
+ *   entitled  the contest is a borough's at the general election of 1830, and shows none: the number its clerk
+ *           returned that spring as entitled to vote is given, with the day of his return (the same answer);
  *   corrects  the contest shows another figure, and the evidence against that one is in CORRECTED below.
  *
  * Any other return that differs from the site is never a row: it is listed for the owner. The contest's
@@ -31,13 +35,14 @@ const WEB_CHECKED = path.join(REPO_ROOT, 'data', 'elections', 'web-checked-sourc
 const FIXES = path.join(REPO_ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 const ROWS = path.join(REPO_ROOT, 'scripts', 'ingest', 'parliamentary-papers', 'electors-returns.csv');
 const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1833 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
-const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
+const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 11 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
 
 /**
  * The papers. `paper` is the citation in the form the site uses; `counts` is what the figure is a number of.
  * @type {Record<string, { item: string, title: string, paper: string, counts: string }>}
  */
 const RETURNS = {
+  '1830-522': { item: 'op1244687', title: 'Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland', paper: 'H.C. 1830 (522), xxxi, 321', counts: 'persons entitled to vote, as returned' },
   '1833-177': { item: 'op1244941', title: 'Return of the electors registered in each county, city, town and borough in Ireland at the last general election', paper: 'H.C. 1833 (177), xxvii, 289', counts: 'electors registered at the general election of December 1832' },
   '1841-108': { item: 'op1245778', title: 'Returns of the number of electors on the register for each county, city, town and borough in Ireland', paper: 'H.C. 1841 (108), xx, 559', counts: 'electors who could vote at any election before 1 May 1841' },
   '1843-203': { item: 'op1246004', title: 'Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843', paper: 'H.C. 1843 (203), l, 259', counts: 'electors registered on 1 February 1843' },
@@ -87,14 +92,14 @@ const CORRECTED = {
   },
 };
 
-/** @typedef {{ use: string, ret: string, contest: string, area: string, figure: number, basis: string, page: string }} Row */
+/** `date`: the day a borough's own return was signed, in the paper of 1830; empty elsewhere. @typedef {{ use: string, ret: string, contest: string, area: string, figure: number, basis: string, page: string, date: string }} Row */
 
 /** @param {string} text @returns {Row[]} */
 export function rowsOf(text) {
   return text.trim().split(/\r?\n/).slice(1).map((line) => {
-    const [use = '', ret = '', contest = '', area = '', figure = '', basis = '', page = ''] = line.split(',');
-    if (!['agrees', 'fills', 'corrects'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !BASES[basis] || (use === 'corrects' && !CORRECTED[contest])) throw new Error(`electors-returns.csv: ${line}`);
-    return { use, ret, contest, area, figure: Number(figure), basis, page };
+    const [use = '', ret = '', contest = '', area = '', figure = '', basis = '', page = '', date = ''] = line.split(',');
+    if (!['agrees', 'fills', 'last', 'entitled', 'corrects'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !BASES[basis] || (use === 'entitled') !== (ret === '1830-522' && Boolean(date)) || (use === 'corrects' && !CORRECTED[contest])) throw new Error(`electors-returns.csv: ${line}`);
+    return { use, ret, contest, area, figure: Number(figure), basis, page, date };
   });
 }
 
@@ -105,7 +110,7 @@ export function sourceOf({ ret, page }) {
 }
 
 /** @param {Row} row */
-const countsOf = (row) => `${RETURNS[row.ret]?.counts}${BASES[row.basis]?.note}`;
+const countsOf = (row) => `${RETURNS[row.ret]?.counts}${row.date && ` ${row.date.length > 4 ? 'on' : 'in'} ${row.date}`}${BASES[row.basis]?.note}`;
 
 /** @param {Row} row */
 export const agreement = (row) => ({
@@ -137,6 +142,42 @@ export function fill(row) {
   };
 }
 
+/**
+ * What the sources of an earlier batch's correction gave, counted from 1: a contest has one correction
+ * record, so an electorate for one of these goes into the record it has.
+ * @type {Record<string, Record<string, number>>}
+ */
+const JOINS = {
+  '1830-07-29/dublin-university': { 'votes@John Henry North': 1, totalPoll: 1 },
+  '1830-07-29/londonderry-city': { totalPoll: 1 },
+  '1830-07-29/wexford': {},
+  '1830-07-29/youghal': { totalPoll: 1 },
+  '1834-05-17/monaghan': { totalPoll: 1 },
+};
+
+/**
+ * An earlier batch's correction with a row's electorate put in: its figure, its label and its source. Twice is
+ * the same as once.
+ * @param {any} record @param {Row} row
+ */
+export function joined(record, row) {
+  const mine = fill(row);
+  const paths = new Set(mine.operations.map((o) => o.path));
+  const others = (record.additionalSources ?? []).filter((/** @type {{ title?: string }} */ s) => s.title !== mine.source.title);
+  return {
+    ...record,
+    // The number of electors is known now.
+    ...(record.reason ? { reason: record.reason.replace('; the number of electors is not known.', '.') } : {}),
+    operations: [...record.operations.filter((/** @type {{ path?: string }} */ o) => !paths.has(o.path ?? '')), ...mine.operations],
+    alsoBatches: [...new Set([...(record.alsoBatches ?? []), BATCH])],
+    additionalSources: [...others, mine.source],
+    figureSources: { ...JOINS[row.contest], electorate: others.length + 2 },
+  };
+}
+
+/** A record as source-checked-fixes.json writes it. @param {unknown} record */
+const written = (record) => JSON.stringify(record, null, 2).replace(/^/gm, '    ');
+
 /** The electorate each contest shows in a records build. @param {string} file @returns {Map<string, number | null>} */
 function shownIn(file) {
   const db = openSqliteHandle(file, { readOnly: true });
@@ -160,7 +201,7 @@ export function withFills(text, fills) {
     const end = out.indexOf('\n    }', at) + '\n    }'.length;
     out = out[end] === ',' ? out.slice(0, at) + out.slice(end + 2) : out.slice(0, at).replace(/,\n$/, '\n') + out.slice(end + 1);
   }
-  const block = fills.map((r) => JSON.stringify(r, null, 2).replace(/^/gm, '    ')).join(',\n');
+  const block = fills.map(written).join(',\n');
   out = out.replace(/^  "batches": \{\n/m, (open) => `${open}    ${JSON.stringify(BATCH)}: ${JSON.stringify(FILLS_NOTE)},\n`);
   const close = out.lastIndexOf('\n  ]\n}');
   if (close < 0 || out[close - 1] !== '}') throw new Error('source-checked-fixes.json: its last record was not found');
@@ -190,20 +231,29 @@ function main() {
     const now = shown.get(file);
     if (now === undefined) wrong.push(`${row.contest}: not in the records build`);
     else if (row.use === 'agrees' && now !== row.figure) wrong.push(`${row.contest}: the site shows ${now}, the return ${row.figure}`);
-    else if (row.use === 'fills' && now !== null && !(ours.has(file) && now === row.figure)) wrong.push(`${row.contest}: the site shows ${now} already`);
+    else if (['fills', 'last', 'entitled'].includes(row.use) && now !== null && !(ours.has(file) && now === row.figure)) wrong.push(`${row.contest}: the site shows ${now} already`);
     else if (row.use === 'corrects' && now !== CORRECTED[row.contest]?.was && !(ours.has(file) && now === row.figure)) wrong.push(`${row.contest}: the site shows ${now}, not the figure corrected`);
-    if (row.use !== 'agrees' && corrected.has(file)) wrong.push(`${row.contest}: another batch corrects it`);
+    if (row.use !== 'agrees' && corrected.has(file) !== Boolean(JOINS[row.contest])) wrong.push(`${row.contest}: another batch's correction ${corrected.has(file) ? 'is there and JOINS does not name it' : 'is named in JOINS and is not there'}`);
   }
   if (wrong.length) throw new Error(`${wrong.length} rows do not fit the site:\n  ${wrong.join('\n  ')}`);
   const agrees = rows.filter((r) => r.use === 'agrees').map(agreement);
-  const fills = rows.filter((r) => r.use !== 'agrees').map(fill);
-  console.log(`${agrees.length} electorates agree with a return; ${fills.length} contests without one, or with a wrong one, are given it.`);
+  const given = rows.filter((r) => r.use !== 'agrees');
+  const fills = given.filter((r) => !JOINS[r.contest]).map(fill);
+  console.log(`${agrees.length} electorates agree with a return; ${given.length} contests without one, or with a wrong one, are given it.`);
   if (!process.argv.includes('--write')) return;
   web.batches = [...web.batches.filter((/** @type {{ id: string }} */ b) => b.id !== BATCH), { id: BATCH, note: AGREES_NOTE }];
   web.records = [...web.records.filter((/** @type {{ batch: string }} */ r) => r.batch !== BATCH), ...agrees];
   writeFileSync(WEB_CHECKED, `${JSON.stringify(web, null, 1)}\n`);
-  const after = withFills(fixesText, fills);
-  if (JSON.stringify(JSON.parse(after).records) !== JSON.stringify([...others, ...fills])) throw new Error('source-checked-fixes.json: the records put in are not the ones meant');
+  let after = withFills(fixesText, fills);
+  const meant = others.map((record) => {
+    const row = given.find((r) => JOINS[r.contest] && record.sourceFile === `${PREFIX}${BODY}/${r.contest}.json`);
+    if (!row) return record;
+    const next = joined(record, row);
+    if (after.split(written(record)).length !== 2) throw new Error(`source-checked-fixes.json: the correction of ${row.contest} was not found as written`);
+    after = after.replace(written(record), () => written(next));
+    return next;
+  });
+  if (JSON.stringify(JSON.parse(after).records) !== JSON.stringify([...meant, ...fills])) throw new Error('source-checked-fixes.json: the records put in are not the ones meant');
   writeFileSync(FIXES, after);
 }
 

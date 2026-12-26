@@ -1,15 +1,19 @@
-// The House of Commons returns of electors in Ireland, 1833 to 1884 (stream w67-electors-1803-87; owner, 25 Dec 2026):
-// what electors-returns.csv says is what the citations, the 14 filled electorates and the 2 corrected ones carry, and nothing else.
+// The House of Commons returns of electors in Ireland, 1830 to 1884 (stream w67-electors-1803-87; owner, 25 Dec 2026):
+// what electors-returns.csv says is what the citations, the 46 filled electorates and the 2 corrected ones carry, and nothing else.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { agreement, fill, rowsOf, withFills } from '../../scripts/ingest/parliamentary-papers/import-electors.mjs';
+import { agreement, fill, joined, rowsOf, withFills } from '../../scripts/ingest/parliamentary-papers/import-electors.mjs';
 
 const read = (/** @type {string} */ file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 const BATCH = 'parliamentary-returns-2026-12-25';
 const FIXES = 'data/elections/corrections/source-checked-fixes.json';
 const rows = rowsOf(read('scripts/ingest/parliamentary-papers/electors-returns.csv'));
 const given = rows.filter((r) => r.use !== 'agrees');
+const fileOf = (/** @type {{ contest: string }} */ r) => `data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/${r.contest}.json`;
+// A contest an earlier batch corrected has the figure put in that record.
+const earlier = JSON.parse(read(FIXES)).records.filter((/** @type {{ alsoBatches?: string[] }} */ r) => r.alsoBatches?.includes(BATCH));
+const own = given.filter((r) => !earlier.some((/** @type {{ sourceFile: string }} */ e) => e.sourceFile === fileOf(r)));
 const inBatch = (/** @type {{ records: Array<{ batch: string }> }} */ doc) => doc.records.filter((r) => r.batch === BATCH);
 
 test('PRET-01 400 electorates cite the return they agree with, in the form the site uses for a House of Commons paper', () => {
@@ -22,13 +26,14 @@ test('PRET-01 400 electorates cite the return they agree with, in the form the s
   }
 });
 
-test('PRET-02 14 by-elections of 1841 to 1873 that held no electorate have the figure of the register in force', () => {
-  const fills = rows.filter((r) => r.use === 'fills');
-  assert.equal(fills.length, 14);
-  assert.deepEqual(inBatch(JSON.parse(read(FIXES))), given.map(fill));
+test('PRET-02 46 contests that held no electorate have it: 14 from the register in force, 21 from the last count before, 11 boroughs of 1830', () => {
+  const fills = rows.filter((r) => ['fills', 'last', 'entitled'].includes(r.use));
+  assert.deepEqual(['fills', 'last', 'entitled'].map((u) => fills.filter((r) => r.use === u).length), [14, 21, 11]);
+  assert.deepEqual(inBatch(JSON.parse(read(FIXES))), own.map(fill));
   for (const r of fills.map(fill)) {
     const contest = JSON.parse(read(r.sourceFile));
-    assert.equal(contest.Constituency.countInfo.Total_Electorate, '', `${r.sourceFile} holds an electorate of its own`);
+    const cleared = earlier.some((/** @type {{ sourceFile: string }} */ e) => e.sourceFile === r.sourceFile);
+    if (!cleared) assert.equal(contest.Constituency.countInfo.Total_Electorate, '', `${r.sourceFile} holds an electorate of its own`);
     // The label must survive classify.mjs, which rewrites ", 1234" as " in 1234".
     assert.doesNotMatch(String(r.operations[1]?.value), /,\s*\d{4}/, r.sourceFile);
     assert.ok(!('reason' in r), 'a figure given where there was none is not shown as corrected');
@@ -44,7 +49,7 @@ test('PRET-03 every row names a contest file, once', () => {
 
 test('PRET-04 putting the fills in again writes the same corrections file, and a later batch after them stays', () => {
   const text = read(FIXES);
-  const fills = given.map(fill);
+  const fills = own.map(fill);
   if (inBatch(JSON.parse(text)).length && JSON.parse(text).records.at(-1).batch === BATCH) assert.equal(withFills(text, fills), text);
   const small = '{\n  "batches": {\n    "x": "one"\n  },\n  "records": [\n    {\n      "batch": "x"\n    }\n  ]\n}\n';
   const once = withFills(small, fills);
@@ -65,4 +70,24 @@ test('PRET-05 Belfast in 1841 and Cork City in 1847 show the return\'s figure, a
   }
   const walker = JSON.parse(read('data/elections/corrections/walker-1832-1880-figure-corrections.json')).records;
   assert.deepEqual(walker.filter((/** @type {{ status: string }} */ r) => r.status === 'held'), []);
+});
+
+test('PRET-06 a count that is not of the contest\'s own register shows its date, and is before the election', () => {
+  for (const r of rows.filter((row) => ['last', 'entitled'].includes(row.use))) {
+    const label = String(fill(r).operations[1]?.value);
+    const year = Number(/(1[78]\d\d)(?=[^\d(]*\()/.exec(label.replace(/;.*?\(/, ' ('))?.[1]);
+    assert.ok(year && year <= Number(r.contest.slice(0, 4)), `${r.contest}: ${label}`);
+  }
+});
+
+test('PRET-07 an electorate put into an earlier correction leaves what that one says, and twice is the same as once', () => {
+  assert.deepEqual(earlier.map((/** @type {{ sourceFile: string }} */ r) => r.sourceFile.slice(-40, -5)).length, 5);
+  for (const record of earlier) {
+    const row = given.find((r) => fileOf(r) === record.sourceFile);
+    assert.ok(row);
+    assert.deepEqual(joined(record, row), record);
+    const at = record.figureSources.electorate;
+    assert.equal(record.additionalSources[at - 2].title, fill(row).source.title);
+    assert.ok(!/number of electors is not known/.test(record.reason ?? ''));
+  }
 });
