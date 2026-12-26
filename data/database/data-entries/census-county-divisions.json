@@ -1,0 +1,162 @@
+{
+ "dataEntries": [
+  {
+   "id": "ni-1926-population-county-ed",
+   "type": "data-entry",
+   "name": "Population 1926 (by county electoral division)",
+   "slug": "ni-1926-population-county-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "county-ed-1924-06-20",
+   "csv": "data/census/derived/ni-1926-county-electoral-division.csv",
+   "joinKey": "DEDS",
+   "csvKeyColumn": "Map_key",
+   "valueColumn": "Persons",
+   "valueLabel": "People",
+   "ramp": "viridis",
+   "domain": [
+    2000,
+    17000
+   ],
+   "logarithmic": false,
+   "breaks": [
+    3000,
+    5000,
+    7000,
+    9000,
+    11000
+   ],
+   "tableColumns": [
+    "County_electoral_division",
+    "County",
+    "Area_acres",
+    "Persons_1911",
+    "Persons",
+    "Males",
+    "Females",
+    "Inhabited_houses",
+    "Private_families",
+    "Rooms",
+    "Valuation_pounds",
+    "Page"
+   ],
+   "columnLabels": {
+    "County_electoral_division": "Division",
+    "Area_acres": "Area (acres)",
+    "Persons_1911": "People, 1911",
+    "Persons": "People",
+    "Inhabited_houses": "Inhabited houses",
+    "Private_families": "Private families",
+    "Rooms": "Rooms occupied by private families",
+    "Valuation_pounds": "Rateable valuation (£)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county electoral division",
+    "valuation",
+    "1926"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5: county electoral divisions",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "enumerated-population",
+   "topicLabel": "Enumerated population",
+   "theme": "population",
+   "year": 1926,
+   "areaType": "County electoral division 1924",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1926 County Reports Table 5",
+   "unit": "count",
+   "legendNote": "The boundaries are those of 1924."
+  },
+  {
+   "id": "ni-1937-population-county-ed",
+   "type": "data-entry",
+   "name": "Population 1937 (by county electoral division)",
+   "slug": "ni-1937-population-county-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "county-ed-1935-06-26",
+   "csv": "data/census/derived/ni-1937-county-electoral-division.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "Map_key",
+   "valueColumn": "Persons",
+   "valueLabel": "People",
+   "ramp": "viridis",
+   "domain": [
+    2000,
+    17000
+   ],
+   "logarithmic": false,
+   "breaks": [
+    3000,
+    5000,
+    7000,
+    9000,
+    11000
+   ],
+   "tableColumns": [
+    "County_electoral_division",
+    "County",
+    "Area_acres",
+    "Persons_1926",
+    "Persons",
+    "Males",
+    "Females",
+    "Inhabited_houses",
+    "Private_families",
+    "Rooms",
+    "Valuation_pounds",
+    "Page"
+   ],
+   "columnLabels": {
+    "County_electoral_division": "Division",
+    "Area_acres": "Area (acres)",
+    "Persons_1926": "People, 1926",
+    "Persons": "People",
+    "Inhabited_houses": "Inhabited houses",
+    "Private_families": "Private families",
+    "Rooms": "Rooms occupied by private families",
+    "Valuation_pounds": "Rateable valuation (£)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county electoral division",
+    "valuation",
+    "1937"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, the report of each county, Table 7: county electoral divisions",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "enumerated-population",
+   "topicLabel": "Enumerated population",
+   "theme": "population",
+   "year": 1937,
+   "areaType": "County electoral division 1935",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1937 County Reports Table 7",
+   "unit": "count",
+   "legendNote": "The boundaries are those of 1935. Glenarm, Larne and Omagh Urban are not on this map."
+  }
+ ]
+}

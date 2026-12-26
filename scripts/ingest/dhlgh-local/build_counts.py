@@ -49,6 +49,8 @@ BOOKS = {
 }
 # Read by eye on the printed page as well (6 Dec 2026): the book's own figures do not close.
 # (year, contest file): reason
+# An area the import misspelt, as the books head it (area-names-2026-12-26, source-checked-fixes.json).
+PRINTED_AREAS = {'Skibereen': 'Skibbereen', 'Muinebhheag': 'Muinebeag'}
 LEFT_OUT = {
     ('2019', 'tallaght-south'): 'the eighth count adds each transfer twice, so its totals are 51 over the valid poll',
     ('2014', 'limerick-city-east'): 'counts 11, 13 and 14 do not add up to the valid poll',
@@ -290,7 +292,8 @@ def sidecar(sheet, book):
             problems.append(f"{held['name']} goes out at count {out + 1}, headed {sheet['desc'][out + 1]!r}")
     first, last = (p - book['offset'] for p in (sheet['pages'][0], sheet['pages'][-1]))
     pages = f'p. {first}' if first == last else f'pp. {first}-{last}'
-    area = re.sub(r'\s*\(.*\)$', '', contest['constituency'])
+    area = re.sub(r'\s*\(.*\)$', '', contest['constituency']).rstrip('*')  # ElectionsIreland.org's mark, not the book's
+    area = PRINTED_AREAS.get(area, area)
     return {
         'schemaVersion': 1,
         'source': book['publisher'],

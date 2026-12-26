@@ -1,7 +1,9 @@
 // Dail, Stormont and Westminster constituencies in the census reports of 1926 to 1991, as printed.
 // See build_census_seats.py. A table: # year|kind|table|page|the Act whose constituencies it uses|its columns|electors' register
-// Kinds: dail; religion (dail, by religion); stormont; westminster. "-" is a printed dash. A line "+" is a printed
-// county total and "=" a printed total for the whole area. Not transcribed: rateable valuation (1936 to 1951).
+// Kinds: dail; religion (dail, by religion); stormont; westminster; over-21 (people aged 21 and over, by Westminster constituency). "-" is a printed dash. A line "+" is a printed
+// county total and "=" a printed total for the whole area. Valuation_pounds is the rateable valuation, after appeal,
+// in the year of the census; the Dublin borough constituencies' leaves out gas, water and electric mains, as does the part of
+// Dublin County Borough in County Dublin in 1936.
 // 1926 marks Cork Borough, North, West and East Cork, and North and South Mayo with "*": see the Eighth Schedule to the 1923 Act.
 // 1936: "?" is Clare's people over 21, printed 63,773 or 63,778: the last digit is damaged.
 // 1956: Carlow-Kilkenny includes, and Waterford leaves out, the part of Waterford County Borough that was in County Kilkenny.
@@ -40,41 +42,41 @@ Tipperary|141015 136564 4451 3747 173 223 7 1 300
 Waterford|78562 75824 2738 2114 240 143 27 31 183
 Wexford|95848 90136 5712 5119 149 216 - 11 217
 Wicklow|57591 47635 9956 8662 416 492 13 14 359
-# 1936|dail|Volume 1 Table 5|8|Electoral (Revision of Constituencies) Act 1935|Population_1926 Population_1936 Over_21_1936 Members Area_acres|
-Cork|88272 93204 57431 4 5482
-Dublin North-East|66704 91548 52713 3 5486
-Dublin North-West|110495 125112 74352 5 4338
-Dublin South|144505 146278 88338 7 3134
-Dublin Townships|73381 82307 54927 3 3293
-Athlone-Longford|65952 62994 38557 3 435019
-Carlow-Kildare|82654 83051 50774 4 555232
-Cavan|82452 76670 47799 4 467162
-Clare|107343 101277 ? 5 927254
-Cork North|82259 78693 49042 4 626433
-Cork South-East|70301 69253 45366 3 323430
-Cork West|115734 106126 68213 5 851288
-Donegal East|85350 80787 49716 4 629523
-Donegal West|67158 61523 38426 3 564058
-Dublin|110569 141680 84731 5 211473
-Galway East|87348 85686 52047 4 692237
-Galway West|69739 71114 41878 3 635925
-Kerry North|84922 81487 48399 4 498860
-Kerry South|64249 58347 36389 3 662845
-Kilkenny|70990 68614 42370 3 509470
-Leitrim|63572 57971 36571 3 434045
-Leix-Offaly|104132 101417 63220 5 918528
-Limerick|140343 141153 85280 7 663971
-Louth|62739 64339 39335 3 202814
-Mayo North|66288 63235 37317 3 669206
-Mayo South|106402 98114 59750 5 664735
-Meath-Westmeath|105890 102733 63867 5 954133
-Monaghan|65131 61289 37802 3 318985
-Roscommon|71348 65797 42089 3 490752
-Sligo|63723 60384 38317 3 386636
-Tipperary|141015 137835 85681 7 1051292
-Waterford|87743 86295 53836 4 491238
-Wexford|101793 99904 62837 5 632554
-Wicklow|61496 62203 38345 3 533654
+# 1936|dail|Volume 1 Table 5|8|Electoral (Revision of Constituencies) Act 1935|Population_1926 Population_1936 Over_21_1936 Members Area_acres Valuation_pounds|
+Cork|88272 93204 57431 4 5482 263452
+Dublin North-East|66704 91548 52713 3 5486 342652
+Dublin North-West|110495 125112 74352 5 4338 411658
+Dublin South|144505 146278 88338 7 3134 712603
+Dublin Townships|73381 82307 54927 3 3293 373006
+Athlone-Longford|65952 62994 38557 3 435019 248776
+Carlow-Kildare|82654 83051 50774 4 555232 457567
+Cavan|82452 76670 47799 4 467162 281241
+Clare|107343 101277 ? 5 927254 374727
+Cork North|82259 78693 49042 4 626433 376306
+Cork South-East|70301 69253 45366 3 323430 328879
+Cork West|115734 106126 68213 5 851288 368425
+Donegal East|85350 80787 49716 4 629523 227086
+Donegal West|67158 61523 38426 3 564058 100171
+Dublin|110569 141680 84731 5 211473 681018
+Galway East|87348 85686 52047 4 692237 318110
+Galway West|69739 71114 41878 3 635925 154160
+Kerry North|84922 81487 48399 4 498860 195716
+Kerry South|64249 58347 36389 3 662845 133602
+Kilkenny|70990 68614 42370 3 509470 366703
+Leitrim|63572 57971 36571 3 434045 163384
+Leix-Offaly|104132 101417 63220 5 918528 505596
+Limerick|140343 141153 85280 7 663971 575944
+Louth|62739 64339 39335 3 202814 262293
+Mayo North|66288 63235 37317 3 669206 121030
+Mayo South|106402 98114 59750 5 664735 233535
+Meath-Westmeath|105890 102733 63867 5 954133 830745
+Monaghan|65131 61289 37802 3 318985 274860
+Roscommon|71348 65797 42089 3 490752 263768
+Sligo|63723 60384 38317 3 386636 200196
+Tipperary|141015 137835 85681 7 1051292 702150
+Waterford|87743 86295 53836 4 491238 396415
+Wexford|101793 99904 62837 5 632554 426504
+Wicklow|61496 62203 38345 3 533654 332405
 # 1936|religion|Volume 3 Table 10|20|Electoral (Revision of Constituencies) Act 1935|Persons Catholics Other_religions Protestant_Episcopalians Presbyterians Methodists Jews Baptists Others|
 Cork|93204 88509 4695 3366 363 420 202 81 263
 Dublin North East|91548 82712 8836 6798 1071 525 48 45 349
@@ -110,88 +112,88 @@ Tipperary|137835 134139 3696 3111 110 247 2 5 221
 Waterford|86295 83890 2405 1935 117 148 28 23 154
 Wexford|99904 94552 5352 4941 105 157 3 10 136
 Wicklow|62203 52715 9488 8319 358 447 13 26 325
-# 1946|dail|Volume 1 Table 5|8|Electoral (Amendment) Act 1947|Population_1936 Population_1946 Members Area_acres|
-Cork|106288 107268 5 14096
-Dublin North (East)|87703 91398 5 5574
-Dublin North (Central)|95235 85861 3 1200
-Dublin North (West)|35142 45819 3 3293
-Dublin South (East)|58724 60419 3 2723
-Dublin South (West)|62395 105493 5 4105
-Dublin South (Central)|128946 111740 5 2072
-Carlow-Kilkenny|103066 100793 5 730958
-Dun Laoghaire and Rathdown|62228 71620 3 35282
-Dublin|56552 63843 3 173594
-Kildare|57892 64849 3 418646
-Leix-Offaly|101417 103383 5 918528
-Longford-Westmeath|92553 91167 5 693540
-Louth|64339 66194 3 202842
-Meath|61405 66232 3 577819
-Wexford|94245 91855 5 581059
-Wicklow|58569 60451 3 500251
-Clare|89879 85064 4 787755
-Cork West|64872 58620 3 543677
-Cork East|62587 59904 3 385252
-Cork North|61255 59323 3 487684
-Cork South|60955 58553 3 412690
-North Kerry|81487 81257 4 498863
-South Kerry|58347 52636 3 662840
-West Limerick|58425 58080 3 406550
-East Limerick|82728 84479 4 257101
-North Tipperary|59551 58103 3 493253
-South Tipperary|78284 77911 4 558035
-Waterford|77614 76108 4 454278
-West Galway|55903 56945 3 493505
-South Galway|54886 52900 3 537025
-North Galway|57409 55356 3 437131
-South Mayo|98114 88490 4 664737
-North Mayo|63235 59630 3 669207
-Roscommon|77566 72510 4 608540
-Sligo-Leitrim|118355 106966 5 820679
-Cavan|76670 70355 4 467160
-West Donegal|61523 57154 3 564060
-East Donegal|80787 79163 4 629524
-Monaghan|61289 57215 3 318988
-# 1951|dail|Volume 1 Table 5|8|Electoral (Amendment) Act 1947|Population_1946 Population_1951 Members Area_acres|
-Cork|107268 111099 5 14095
-Dublin North (East)|91398 103813 5 5575
-Dublin North (Central)|85861 80514 3 1200
-Dublin North (West)|45819 50433 3 3293
-Dublin South (East)|60419 60503 3 2723
-Dublin South (West)|105493 118509 5 4105
-Dublin South (Central)|111740 105803 5 2072
-Carlow-Kilkenny|100793 99397 5 730955
-Dún Laoghaire and Rathdown|71620 83590 3 35280
-Dublin|63843 89857 3 173595
-Kildare|64849 66437 3 418644
-Leix-Offaly|103383 100974 5 918528
-Longford-Westmeath|91167 89016 5 693542
-Louth|66194 68771 3 202806
-Meath|66232 66337 3 577824
-Wexford|91855 90032 5 581061
-Wicklow|60451 62590 3 500250
-Clare|85064 81329 4 787704
-Cork West|58620 54981 3 543684
-Cork East|59904 59033 3 385253
-Cork North|59323 57936 3 487687
-Cork South|58553 58235 3 412689
-North Kerry|78425 74339 4 498860
-South Kerry|55468 52305 3 662846
-West Limerick|58080 56214 3 406550
-East Limerick|84479 85025 4 257104
-North Tipperary|58103 57009 3 493258
-South Tipperary|77911 76304 4 558034
-Waterford|76108 75061 4 454281
-West Galway|56945 56192 3 493504
-South Galway|52900 51249 3 537027
-North Galway|55356 52763 3 437134
-South Mayo|88490 83652 4 664732
-North Mayo|59630 58215 3 669208
-Roscommon|72510 68102 4 608540
-Sligo-Leitrim|106966 101722 5 820681
-Cavan|70355 66377 4 467162
-West Donegal|57154 55044 3 564056
-East Donegal|79163 76486 4 629565
-Monaghan|57215 55345 3 318985
+# 1946|dail|Volume 1 Table 5|8|Electoral (Amendment) Act 1947|Population_1936 Population_1946 Members Area_acres Valuation_pounds|
+Cork|106288 107268 5 14096 323769
+Dublin North (East)|87703 91398 5 5574 329274
+Dublin North (Central)|95235 85861 3 1200 394803
+Dublin North (West)|35142 45819 3 3293 123713
+Dublin South (East)|58724 60419 3 2723 295066
+Dublin South (West)|62395 105493 5 4105 306158
+Dublin South (Central)|128946 111740 5 2072 698152
+Carlow-Kilkenny|103066 100793 5 730958 540536
+Dun Laoghaire and Rathdown|62228 71620 3 35282 345560
+Dublin|56552 63843 3 173594 302098
+Kildare|57892 64849 3 418646 323315
+Leix-Offaly|101417 103383 5 918528 501909
+Longford-Westmeath|92553 91167 5 693540 477082
+Louth|64339 66194 3 202842 276429
+Meath|61405 66232 3 577819 556652
+Wexford|94245 91855 5 581059 402426
+Wicklow|58569 60451 3 500251 306452
+Clare|89879 85064 4 787755 338204
+Cork West|64872 58620 3 543677 184461
+Cork East|62587 59904 3 385252 330240
+Cork North|61255 59323 3 487684 253541
+Cork South|60955 58553 3 412690 296150
+North Kerry|81487 81257 4 498863 201750
+South Kerry|58347 52636 3 662840 132067
+West Limerick|58425 58080 3 406550 272210
+East Limerick|82728 84479 4 257101 321162
+North Tipperary|59551 58103 3 493253 285279
+South Tipperary|78284 77911 4 558035 414392
+Waterford|77614 76108 4 454278 362031
+West Galway|55903 56945 3 493505 108955
+South Galway|54886 52900 3 537025 240670
+North Galway|57409 55356 3 437131 176908
+South Mayo|98114 88490 4 664737 239966
+North Mayo|63235 59630 3 669207 126222
+Roscommon|77566 72510 4 608540 309954
+Sligo-Leitrim|118355 106966 5 820679 370234
+Cavan|76670 70355 4 467160 282637
+West Donegal|61523 57154 3 564060 102597
+East Donegal|80787 79163 4 629524 231914
+Monaghan|61289 57215 3 318988 273784
+# 1951|dail|Volume 1 Table 5|8|Electoral (Amendment) Act 1947|Population_1946 Population_1951 Members Area_acres Valuation_pounds|
+Cork|107268 111099 5 14095 357063
+Dublin North (East)|91398 103813 5 5575 389028
+Dublin North (Central)|85861 80514 3 1200 424668
+Dublin North (West)|45819 50433 3 3293 138718
+Dublin South (East)|60419 60503 3 2723 316059
+Dublin South (West)|105493 118509 5 4105 351950
+Dublin South (Central)|111740 105803 5 2072 802068
+Carlow-Kilkenny|100793 99397 5 730955 547998
+Dún Laoghaire and Rathdown|71620 83590 3 35280 443518
+Dublin|63843 89857 3 173595 395470
+Kildare|64849 66437 3 418644 333138
+Leix-Offaly|103383 100974 5 918528 512375
+Longford-Westmeath|91167 89016 5 693542 486591
+Louth|66194 68771 3 202806 292584
+Meath|66232 66337 3 577824 567146
+Wexford|91855 90032 5 581061 412762
+Wicklow|60451 62590 3 500250 319993
+Clare|85064 81329 4 787704 350459
+Cork West|58620 54981 3 543684 192186
+Cork East|59904 59033 3 385253 337209
+Cork North|59323 57936 3 487687 260655
+Cork South|58553 58235 3 412689 304545
+North Kerry|78425 74339 4 498860 208780
+South Kerry|55468 52305 3 662846 137522
+West Limerick|58080 56214 3 406550 275650
+East Limerick|84479 85025 4 257104 352164
+North Tipperary|58103 57009 3 493258 290439
+South Tipperary|77911 76304 4 558034 421098
+Waterford|76108 75061 4 454281 378805
+West Galway|56945 56192 3 493504 137022
+South Galway|52900 51249 3 537027 249288
+North Galway|55356 52763 3 437134 181366
+South Mayo|88490 83652 4 664732 245279
+North Mayo|59630 58215 3 669208 130360
+Roscommon|72510 68102 4 608540 313478
+Sligo-Leitrim|106966 101722 5 820681 380109
+Cavan|70355 66377 4 467162 286259
+West Donegal|57154 55044 3 564056 107467
+East Donegal|79163 76486 4 629565 241298
+Monaghan|57215 55345 3 318985 278603
 # 1956|dail|Volume 1 Table 5|8|Electoral (Amendment) Act 1947|Population_1956 Males_1956 Females_1956 Members Population_per_member|
 Cork|112098 52373 59725 5 22420
 Dublin North (Central)|42361 18895 23466 3 14120
@@ -600,6 +602,18 @@ Fermanagh and Tyrone Parliamentary Co.|182155 94534 87621 116264 60466 55798 114
 Londonderry Parliamentary Co.|143409 70548 72861 86670 42084 44586 85932 599 5 1
 Queen's University of Belfast|- - - 4008 3346 662 - - - 1
 = Northern Ireland|1279745 623154 656591 823914 397106 426808 806007 630 14 13
+# 1937|over-21|County Reports Table IV|xi (xii in the Belfast and Londonderry reports)|Government of Ireland Act 1920|Persons_21_and_over Electors_residence Electors_residence_pct|1937 register
+East Belfast|60078 59774 99.5
+North Belfast|71452 70523 98.7
+South Belfast|64883 63183 97.4
+West Belfast|75890 74385 98.0
++ Belfast County Borough|272303 267865 98.4
+Antrim Parliamentary County|124761 133197 106.8
+Armagh Parliamentary County|67828 68889 101.6
+Down Parliamentary County|135258 135656 100.3
+Fermanagh and Tyrone Parliamentary County (part of), Fermanagh report|34609 33388 96.5
+Fermanagh and Tyrone Parliamentary County (part of), Tyrone report|79241 81080 102.3
+Londonderry Parliamentary County|86382 85932 99.5
 # 1951|stormont|General Report Table 11|14|House of Commons (Method of Voting and Redistribution of Seats) Act (Northern Ireland) 1929|Persons Males Females Electors Electors_males Electors_females Electors_residence Residence_per_1000 Other_per_1000 Members|Register of 1 April 1949
 Antrim|36032 17935 18097 21189 10208 10981 21035 584 4 1
 Bannside|25965 13045 12920 16893 8400 8493 16779 646 4 1

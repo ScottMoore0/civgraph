@@ -88,10 +88,13 @@ export function measureLabel(name, statistic) {
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
+/** An area's name inside a sentence: "small area", but "Stormont constituency", "Garda division". @param {string} area */
+const areaInText = (area) => (/^(Dáil|Garda|Stormont|Westminster)\b/.test(area) ? area : area.charAt(0).toLowerCase() + area.slice(1));
+
 /** "ROI change 2016–2022, by county or city". @param {Statistic} e @param {string} area @param {boolean} country whether the card has more than one place */
 function labelOf(e, area, country) {
   const change = isChange(e) ? (country ? 'change ' : 'Change ') : '';
-  return `${country ? `${SHORT.get(e.jurisdiction)} ` : ''}${change}${when(e)}${e.estimate ? ' (estimate)' : ''}, by ${area.charAt(0).toLowerCase()}${area.slice(1)}`;
+  return `${country ? `${SHORT.get(e.jurisdiction)} ` : ''}${change}${when(e)}${e.estimate ? ' (estimate)' : ''}, by ${areaInText(area)}`;
 }
 
 /** @typedef {{ subjects: Subject[], series: Row[], hidden?: { id: string }[], seriesRedirects?: Record<string, string>, statisticProblems?: string[], statisticsUnplanned?: string[] }} Arrangement */
