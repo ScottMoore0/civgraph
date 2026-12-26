@@ -10,8 +10,8 @@
  *   - a Census 2021 Flexible Table Builder table by the variable it was made for;
  *   - a deprivation measure's published results once for each measure (NIMDM2005, 2010 and 2017);
  *   - the census figures the Belfast and Ulster street directories repeat, once for every year they are drawn;
- *   - a printed census volume's table by its census, volume and number (1936 Volume 1 Table 11);
- *   - a table of the Northern Ireland censuses' general volume by its census and number (1951 General Report Table 11),
+ *   - a printed census volume's table by its census, volume and number (1936 Volume 1 Table 11; 1936 Volume 3 Part 1 Table 12);
+ *   - a table of the Northern Ireland censuses' general volume by its census and number (1951 General Report Table 11; 1981 Summary Report Table 4),
  *     and one the six county reports share by its census and number (1926 County Reports Table 5);
  *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413), or a
  *     paper that is one table throughout by its session and number (HC 1824 (577), the census of 1821; Return 126 of
@@ -71,10 +71,10 @@ export function sourceTables(entry) {
     else if (/^HC \d{4} (vol\. [IVXLC]+ p\. \d+|\(\d+\))$/.test(code)) tables.push(code);
     else if (/^\d{4} Return \d+ of \d{4}$/.test(code)) tables.push(code.slice(5)); // one return, whichever year's column is drawn
     // A table of a printed census volume (the CSO's scanned reports of 1936 to 1981).
-    else if (/^\d{4} Volume \d+ Table \d+$/.test(code)) tables.push(code);
+    else if (/^\d{4} Volume \d+( Part \d+)? Table \d+$/.test(code)) tables.push(code);
     // A table of the Registrar General for Northern Ireland's general volume (the constituencies of 1926 to 1966).
     // or of its county reports, the same table in each (the county electoral divisions of 1926 and 1937).
-    else if (/^\d{4} (County Reports|General (Report|Summary)) Table (\d+|[IVXLC]+)$/.test(code)) tables.push(code);
+    else if (/^\d{4} (County Reports|Summary Report|General (Report|Summary)) Table (\d+|[IVXLC]+)$/.test(code)) tables.push(code);
     // The Local Government Boundaries Commissioner's report of 1972, by the page its table starts on.
     else if (/^Harrison 1972 p\. [ivxlc]+$/.test(code)) tables.push(code);
     // The town figures of the censuses of 1851 to 1891, as the street directories repeat them (history_town_populations.py).

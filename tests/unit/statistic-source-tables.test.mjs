@@ -48,6 +48,7 @@ test('a table of the Northern Ireland censuses\' general volume is one table, wh
   const table = (id) => ({ id, table: '1951 General Report Table 11', source: { title: 'Registrar General for Northern Ireland' } });
   assert.deepEqual(countSourceTables([table('stormont'), table('westminster'), { ...table('x'), table: '1937 General Summary Table 12' }]), { count: 2, problems: [] });
   assert.deepEqual(countSourceTables([{ ...table('ced'), table: '1926 County Reports Table 5' }]), { count: 1, problems: [] });
+  assert.deepEqual(countSourceTables([{ ...table('ded'), table: '1936 Volume 3 Part 1 Table 12' }, { ...table('ward'), table: '1981 Summary Report Table 4' }]), { count: 2, problems: [] });
 });
 
 test('the household returns of 1901 and 1911 are forms, not a table (w64-returns); an entry of no table from anywhere else is still reported', () => {

@@ -1,0 +1,134 @@
+{
+ "dataEntries": [
+  {
+   "id": "ni-1981-household-size-ward1972",
+   "type": "data-entry",
+   "name": "Average household size (Census 1981, by 1972 Ward)",
+   "slug": "ni-1981-household-size-ward1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-1972",
+   "csv": "data/census/derived/ni-1981-housing-ward1972.csv",
+   "joinKey": "W72_ID",
+   "csvKeyColumn": "W72_ID",
+   "valueColumn": "People_per_household",
+   "ramp": "viridis",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "District",
+    "Households",
+    "People_in_households",
+    "Page",
+    "People_per_household"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "1981",
+    "data",
+    "average household size",
+    "ward",
+    "1972"
+   ],
+   "source": {
+    "title": "The Northern Ireland Census 1981, Summary Report, Table 4 (Registrar General Northern Ireland, HMSO, 1983)",
+    "url": "https://www.nisra.gov.uk/publications/1981-census-reports",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
+   "year": 1981,
+   "areaType": "Ward 1972",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1981 Summary Report Table 4",
+   "unit": "ratio",
+   "legendNote": "Counted households only: an estimated 5,971 were not counted.",
+   "topic": "household-size",
+   "topicLabel": "Average household size",
+   "theme": "households",
+   "domain": [
+    1.5,
+    5
+   ],
+   "breaks": [
+    2.5,
+    2.75,
+    3,
+    3.25,
+    3.5,
+    4
+   ]
+  },
+  {
+   "id": "ni-1981-rooms-per-person-ward1972",
+   "type": "data-entry",
+   "name": "Rooms per person (Census 1981, by 1972 Ward)",
+   "slug": "ni-1981-rooms-per-person-ward1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-1972",
+   "csv": "data/census/derived/ni-1981-housing-ward1972.csv",
+   "joinKey": "W72_ID",
+   "csvKeyColumn": "W72_ID",
+   "valueColumn": "Rooms_per_person",
+   "ramp": "viridis",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "District",
+    "People_in_households",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "1981",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ward",
+    "1972"
+   ],
+   "source": {
+    "title": "The Northern Ireland Census 1981, Summary Report, Table 4 (Registrar General Northern Ireland, HMSO, 1983)",
+    "url": "https://www.nisra.gov.uk/publications/1981-census-reports",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
+   "year": 1981,
+   "areaType": "Ward 1972",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1981 Summary Report Table 4",
+   "unit": "ratio",
+   "legendNote": "Counted households only: an estimated 5,971 were not counted.",
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "domain": [
+    0.9,
+    3
+   ],
+   "breaks": [
+    1.25,
+    1.4,
+    1.5,
+    1.6,
+    1.75,
+    2
+   ]
+  }
+ ]
+}
