@@ -67,6 +67,7 @@ def entries():
         if year != 1926:
             note += f' {not_drawn(year)}'
         one.pop('legendNote', None)
+        one.pop('hidden', None)
         if note:
             one['legendNote'] = note
         out.append(one)

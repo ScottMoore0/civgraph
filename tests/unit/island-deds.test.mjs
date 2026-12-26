@@ -6,6 +6,10 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { overlayParts, parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
+import { ISLAND_STATISTIC_IDS } from '@civgraph/core/layer-renames.mjs';
+import { isPublicStatistic } from '@civgraph/map/public-map.mjs';
+import { resolveLegacyLayerId } from '@civgraph/map/src/app/url-compat.mjs';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
 const entriesOf = (name) => JSON.parse(read(`data/database/data-entries/${name}.json`)).dataEntries;
@@ -63,10 +67,27 @@ test('the figures are those of Northern Ireland’s own tables', () => {
   }
 });
 
-test('the Republic’s own maps keep their addresses and names', () => {
-  const held = new Map([...entriesOf('history'), ...entriesOf('history-1926'), ...entriesOf('history-deds')].map((e) => [e.id, e.name]));
-  for (const id of ['roi-1926-population-density-ded', 'roi-1951-population-density-ded', 'roi-1961-population-density-ded', 'roi-1966-population-density-ded', 'roi-1971-population-density-ded',
-    'roi-1926-female-share-ded', 'roi-1911-1926-population-change-ded', 'roi-1961-1966-population-change-ded', 'roi-1966-1971-population-change-ded']) {
-    assert.match(held.get(id) || '', /^[A-Z][a-z ]+ [\d a-z]+ \(by District Electoral Division\)$/, id);
+// The Republic's nine maps of the same figures gave way to these (owner, 26 December 2026: keep the fuller map, send the old address to it).
+test('an old link to a map of the Republic alone opens the island’s: on the map, its details page, the catalogue and its Browse page', async () => {
+  const joined = new Map(JSON.parse(read('data/database/data-entries.json')).dataEntries.map((e) => [e.id, e]));
+  const placed = new Map(JSON.parse(read('data/catalogue/catalogue.source.json')).hidden.map((h) => [h.id, h.to]));
+  assert.equal(ISLAND_STATISTIC_IDS.length, 9);
+  for (const [from, to] of ISLAND_STATISTIC_IDS) {
+    assert.equal(to, from.replace(/^roi-/, 'ireland-'));
+    const [own, island] = [joined.get(from), joined.get(to)];
+    assert.ok(own && island, from);
+    assert.deepEqual([isPublicStatistic(own, () => true), isPublicStatistic(island, () => true)], [false, true], from);
+    // Nothing the old map had is lost: the same figures on the same boundary maps, and one more.
+    assert.deepEqual([island.csv, island.valueColumn, island.parts.slice(0, 4)], [own.csv, own.valueColumn, own.parts], from);
+    assert.equal(resolveLegacyLayerId(from), to, 'layers=, detail= and source= in a map link');
+    assert.equal(placed.get(from), to, 'the catalogue’s row');
+    const page = await browsePageHandler('maps')(/** @type {any} */ ({ request: new Request(`https://civgraph.net/browse/maps/${from}`), env: {} }));
+    assert.deepEqual([page.status, page.headers.get('Location')], [301, `https://civgraph.net/browse/maps/${to}`]);
   }
+  // No other statistic's address begins with one of these.
+  for (const id of joined.keys()) if (!ISLAND_STATISTIC_IDS.some(([from]) => from === id)) assert.equal(resolveLegacyLayerId(id), id);
+  // The map asks for a link's statistic, and opens its details page, by the id it has now.
+  const link = read('packages/map/src/app/url-state.js');
+  assert.match(link, /detailId = resolveLegacyLayerId\(params\.get\('detail'\)\)/);
+  assert.match(link, /ensureStatistics\(\.\.\.layers, featureMapId, detailId, sourceId\)/);
 });

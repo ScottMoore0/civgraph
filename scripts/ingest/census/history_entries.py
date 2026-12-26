@@ -9,11 +9,17 @@ CC_BY = {'name': 'Creative Commons Attribution 4.0 International', 'short': 'CC 
 FEMALE_SHARE = 'Female population share (early censuses)'  # one series, 1926 to 1991
 
 
+# The Republic's statistics that the whole island's took in (island-deds.json, which is built from them): kept as its parts
+# but not shown, and their old addresses open the island's (ISLAND_STATISTIC_IDS, packages/core/src/layer-renames.mjs).
+IN_THE_ISLANDS = {*(f'roi-{years}-population-change-ded' for years in ('1911-1926', '1961-1966', '1966-1971')),
+                  *(f'roi-{year}-population-density-ded' for year in (1926, 1951, 1961, 1966, 1971)), 'roi-1926-female-share-ded'}
+
+
 def entry(id, name, *, value, label, columns, keywords, source, **rest):
     return {
         'id': id, 'type': 'data-entry', 'name': name, 'slug': id, 'category': 'data-population', 'description': '',
         'valueColumn': value, 'valueLabel': label, 'logarithmic': False, 'tableColumns': columns,
-        'keywords': ['census', 'historic', 'data', *keywords], 'source': source, **rest}
+        'keywords': ['census', 'historic', 'data', *keywords], 'source': source, **({'hidden': True} if id in IN_THE_ISLANDS else {}), **rest}
 
 
 # ---- Counties, 1841 to 2021/2022 -----------------------------------------------------------------------------

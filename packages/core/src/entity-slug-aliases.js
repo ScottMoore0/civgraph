@@ -14,7 +14,7 @@
  * under the layer id's new spelling (abbey-tailte-centres-of-population-vector-1557; launch
  * decision D6, renameNumberedFeatureId in layer-renames.mjs, which the records build uses too).
  */
-import { renameNumberedFeatureId } from './layer-renames.mjs';
+import { ISLAND_STATISTIC_IDS, renameNumberedFeatureId } from './layer-renames.mjs';
 
 export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The publisher page of the OpenDataNI account went when system-account publishers were dropped
@@ -42,6 +42,8 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // both redirects on 22 Dec 2026 ("Re the two publisher pages, I approve").
   ['publishers', 'iho', 'vliz'],
   ['publishers', 'ibc-ni-1967', 'paddy-matthews'],
+  // The Republic's statistics the whole island's took in (owner, 26 Dec 2026).
+  ...ISLAND_STATISTIC_IDS.map(([from, to]) => /** @type {const} */ (['maps', from, to])),
 ]);
 
 /**

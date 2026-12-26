@@ -6,6 +6,7 @@
  * And the names a map's Details page takes from the catalogue, not the old layer list (Phelim
  * Birch's review, owner-approved 20 Nov 2026): its name, the headings above its row, its parts.
  */
+import { ISLAND_STATISTIC_IDS } from '@civgraph/core/layer-renames.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -169,7 +170,11 @@ test('on the catalogue: a hidden copy, version or part opens the map it links to
   ];
   for (const [id, to] of kept) assert.equal(h.get(id), to, id);
   // Every map in no row that a link sends elsewhere: 38 followed (14 of them retired on 20 Dec 2026, w60-catalogue), the 5 referendums not.
-  const linked = Object.entries(doc.mapLinks || {}).filter(([id, l]) => l.map && l.map !== id && !doc.series.some((s) => [...s.members, ...(s.local || [])].some((m) => m.id === id)));
+  // Beside them, the Republic's nine statistics the whole island's took in (owner, 26 Dec 2026).
+  const island = new Map(ISLAND_STATISTIC_IDS);
+  const all = Object.entries(doc.mapLinks || {}).filter(([id, l]) => l.map && l.map !== id && !doc.series.some((s) => [...s.members, ...(s.local || [])].some((m) => m.id === id)));
+  for (const [id, l] of all) if (island.has(id)) assert.deepEqual([l.map, h.get(id)], [island.get(id), island.get(id)], id);
+  const linked = all.filter(([id]) => !island.has(id));
   assert.equal(linked.length, 43);
   assert.equal(linked.filter(([id]) => h.has(id)).length, 38);
 });
