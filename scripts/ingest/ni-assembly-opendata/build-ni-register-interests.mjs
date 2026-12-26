@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
 import { decodePage } from '../../lib/decode-page.mjs';
+import { titleCaseName } from '../../lib/title-case-name.mjs';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -1580,16 +1581,6 @@ function decodeEntities(value) {
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, number) => String.fromCodePoint(Number(number)))
     .replace(/&([a-z]+);/gi, (match, name) => Object.hasOwn(named, name.toLowerCase()) ? /** @type {string} hasOwn checked it */ (named[name.toLowerCase()]) : match);
-}
-
-/** @param {unknown} value */
-function titleCaseName(value) {
-  return cleanText(value)
-    .toLowerCase()
-    .replace(/\b([a-z])/g, (match) => match.toUpperCase())
-    .replace(/\bMc([a-z])/g, (_, char) => `Mc${char.toUpperCase()}`)
-    .replace(/\bO'([a-z])/g, (_, char) => `O'${char.toUpperCase()}`)
-    .replace(/\b(Mla|Mp|Obe|Mbe|Qpm|Kc|Pc)\b/g, (match) => match.toUpperCase());
 }
 
 /** @param {unknown} value */
