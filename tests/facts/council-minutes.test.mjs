@@ -236,3 +236,9 @@ test('Limerick County from 1934, read by the indexes: a member or secretary with
   assert.equal(later.length, 90);
   for (const t of later) assert.ok(!t.end, t.id);
 });
+
+test('Louth County Council: a member whose death the minutes report in 1923 is not in post after it, though the directory of 1925 still prints him', () => {
+  const murphy = json('data/offices/tenures/council-directories.json').tenures.find((/** @type {any} */ t) => t.id.startsWith('councillor-louth:918418:'));
+  assert.deepEqual([murphy.start, murphy.began, murphy.stillInPostOn], ['1913-07-24', 'co-opted', '1923']);
+  assert.match(murphy.note, /Reported dead: 3 December 1923$/);
+});

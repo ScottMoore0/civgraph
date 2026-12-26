@@ -183,6 +183,8 @@ def add_to_directories(tenures):
         merge_into(h, t)
         if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4] <= (dead[1] if dead else last)[:4]:   # the directories show him later than the minutes read, and not after his death was reported: the book was in print by then
             h['stillInPostOn'] = last
+        elif dead and (h.get('stillInPostOn') or '')[:4] > dead[1]:   # the directories went on printing him: the last of them that is not after his death was reported
+            h['stillInPostOn'] = max([t.get('stillInPostOn') or ''] + [y for c in h['citations'] for y in re.findall(r', (\d{4}) \(', c['title']) if y <= dead[1] and not c['fact'].endswith(TAG)])
         if note and h.get('note'):   # the ward the directories give already
             note = '; '.join(n for n in note.split('; ') if n != f'Elected for: {h["note"].split("; ")[0]}')
         if note and note not in (h.get('note') or ''):
