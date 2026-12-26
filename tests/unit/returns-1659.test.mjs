@@ -30,7 +30,7 @@ test('each statistic reads columns its table has, says what it cannot, and is bl
     if (entry.unit === 'density') assert.match(entry.legendNote, /^“the Tax .+” \(R\. C\. Simington, p\. iii\) “My own .+” \(S\. Pender, p\. v\)$/, entry.id);
     else assert.equal(entry.legendNote, QUOTATION_1659, entry.id);
     assert.match(entry.noFigureNote, /^Blank: no return/);
-    assert.match(statisticNoteFactsHtml(entry, String), entry.areaType === 'Barony' ? /Combined figure<.*122 of 256 baronies.*Not on the map<.*Kinsale/ : /Combined figure<.*54 of 807 parishes/);
+    assert.match(statisticNoteFactsHtml(entry, String), entry.areaType === 'Barony' ? /Combined figure<.*122 of 256 baronies.*Not on the map<.*Kinsale/ : /Combined figure<.*54 of 808 parishes/);
     // A return of nobody is not a figure the book has: a missing return is no row, or an empty cell.
     assert.ok(rows.every((row) => row.People === '' || Number(row.People) > 0), entry.id);
   }
@@ -100,8 +100,8 @@ test('a return is on the parish its barony and its places say, not on another of
   assert.deepEqual(['900', '899', '672', '673', '530', '529'].map(people), ['58', '32', '238', '54', '46', '164']);
   // Killinchy, returned in two baronies, once with Killyleagh; Killaney has no return.
   assert.deepEqual(['44', '45', '43'].map(people), ['888', '888', undefined]);
-  // St. Kevin's of Dublin is not St. John's, and the liberties of Kinsale do not reach Killowen.
-  assert.deepEqual(['1927', '1101'].map(people), ['904', undefined]);
+  // St. Kevin's of Dublin is not St. John's, and the liberties of Kinsale do not reach Killowen; Killea in Ikerrin keeps its own return.
+  assert.deepEqual(['1927', '1101', '1377'].map(people), ['904', undefined, '143']);
   // Most of Arboe and Derryloran is in Tyrone, whose returns are lost.
   assert.deepEqual(['150', '163'].map(people), [undefined, undefined]);
 });
