@@ -13,7 +13,7 @@ import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registr
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
-  backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, recordHeader, recordLayout, recordSection,
+  backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, quotations, recordHeader, recordLayout, recordSection,
   refList, refMarks,
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
@@ -448,13 +448,13 @@ export function electionBody(page, { canonical, links } = {}) {
         body: card.descriptionBy ? html`<blockquote class="cg-citation-block"><p>${card.description}</p></blockquote>` : html`<p>${card.description}</p>`,
       })
       : '';
-    // Why the election was called and what followed, in its author's words; no heading without one.
+    // Why the election was called and what followed, in its author's words, then in quotations; no heading without either.
     const context = card?.context
       ? recordSection({
         id: 'context',
         title: 'Context',
-        note: `By ${card.context.by}`,
-        body: html`<blockquote class="cg-citation-block">${card.context.text.map((p) => html`<p>${p}</p>`)}</blockquote>`,
+        note: card.context.by ? `By ${card.context.by}` : undefined,
+        body: html`${card.context.text?.length ? html`<blockquote class="cg-citation-block">${card.context.text.map((p) => html`<p>${p}</p>`)}</blockquote>` : ''}${quotations(card.context.quotations)}`,
       })
       : '';
     body = recordLayout({

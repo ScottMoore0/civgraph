@@ -12,7 +12,7 @@
   "counts": {
     "publish": 5918,
     "variants": 761,
-    "total": 37333,
+    "total": 37388,
     "excluded": {},
     "initiallyExcludedBeforeRemainingApproval": {
       "hold": 20,
@@ -114,6 +114,16 @@
       "publish": 2,
       "tranche": "cat1-nisra-portal-2026-12-16",
       "note": "Category-1 census tranche. Distinct provenance from the June Category-3 pack; cat-3 publish/variants counts unchanged."
+    },
+    "csoPxstat20261226": {
+      "publish": 26,
+      "tranche": "cat1-cso-pxstat-2026-12-26",
+      "note": "Category-1 census tranche. Distinct provenance from the June Category-3 pack; cat-3 publish/variants counts unchanged."
+    },
+    "nisraPortal20261226": {
+      "publish": 29,
+      "tranche": "cat1-nisra-portal-2026-12-26",
+      "note": "Category-1 census tranche. Distinct provenance from the June Category-3 pack; cat-3 publish/variants counts unchanged."
     }
   },
   "indexLayout": "sharded",
@@ -169,7 +179,7 @@
     },
     {
       "url": "data/database/approved-publication-sources-shards/sources-012.json",
-      "count": 1333
+      "count": 1388
     }
   ]
 }

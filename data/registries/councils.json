@@ -17,6 +17,13 @@
   "Published sources for the research of 7 Nov 2026 (refactor round 2): citations, cited as cite:<id>"
  ],
  "citations": {
+  "census-1926-armagh": {
+   "title": "Census of Northern Ireland 1926: County of Armagh",
+   "published": "Belfast: HMSO, 1928",
+   "cites": "p. vi, Administrative Divisions, changes since 1911: (a) Crossmaglen Rural District abolished and its area added to Newry No. 2 Rural District (1 April 1921).",
+   "url": "https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF",
+   "accessed": "2026-12-26"
+  },
   "census-1926-fermanagh": {
    "title": "Census of Northern Ireland 1926: County of Fermanagh",
    "published": "Belfast: HMSO, 1928",
@@ -185,6 +192,13 @@
    "cites": "Part of Lurgan Rural District transferred to Lurgan Municipal Borough (1 April 1967); part of East Down Rural District to Downpatrick Urban District (1 April 1967); part of North Down Rural District to Bangor Municipal Borough (1 April 1967) and to Newtownards Municipal Borough (1 April 1968); part of Antrim Rural District to Newtownabbey Urban District (1 April 1968); part of Strabane Rural District to Strabane Urban District (1 April 1969).",
    "url": "https://www.nisra.gov.uk/files/nisra/publications/1971-census-preliminary-report.pdf",
    "accessed": "2026-12-04"
+  },
+  "wikipedia-irish-areas-1898-1921": {
+   "title": "List of Irish local government areas 1898–1921",
+   "published": "Wikipedia",
+   "cites": "Crossmaglen Rural District, note: originally known as Castleblayney No. 2 Rural District, renamed in June 1899 (citing the Belfast News-Letter, 13 June 1899, p. 6, and the Census of Ireland 1901, County of Armagh, p. vii).",
+   "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921",
+   "accessed": "2026-12-26"
   }
  },
  "types": {
@@ -289,7 +303,8 @@
     "pre1973Council": true,
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
-   }
+   },
+   "officesInstitution": "council-antrim-county-council"
   },
   {
    "id": "antrim-rural-district-council",
@@ -870,6 +885,7 @@
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
    },
+   "officesInstitution": "council-ballymoney-udc",
    "successors": [
     {
      "id": "ni-1973-ballymoney",
@@ -911,6 +927,7 @@
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
    },
+   "officesInstitution": "council-banbridge-rdc",
    "successors": [
     {
      "id": "ni-1973-banbridge",
@@ -1258,7 +1275,23 @@
     "niLocalGroup": true,
     "pre1973Council": true,
     "armaghPilot": true
-   }
+   },
+   "findings": [
+    {
+     "about": "name",
+     "text": "Renamed: Crossmaglen Rural District Council, June 1899",
+     "sources": [
+      "cite:wikipedia-irish-areas-1898-1921"
+     ]
+    },
+    {
+     "about": "abolished",
+     "text": "Abolished: 1 April 1921 · Area added to: Newry No. 2 Rural District",
+     "sources": [
+      "cite:census-1926-armagh"
+     ]
+    }
+   ]
   },
   {
    "id": "castlederg-rural-district-council",
@@ -2069,7 +2102,8 @@
     "pre1973Council": true,
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
-   }
+   },
+   "officesInstitution": "council-fermanagh-county-council"
   },
   {
    "id": "gilford-town-commissioners",

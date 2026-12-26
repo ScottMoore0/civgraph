@@ -11,22 +11,23 @@
  *   - a deprivation measure's published results once for each measure (NIMDM2005, 2010 and 2017);
  *   - the census figures the Belfast and Ulster street directories repeat, once for every year they are drawn;
  *   - a printed census volume's table by its census, volume and number (1936 Volume 1 Table 11);
- *   - a table of the Northern Ireland censuses' general volume by its census and number (1951 General Report Table 11);
+ *   - a table of the Northern Ireland censuses' general volume by its census and number (1951 General Report Table 11),
+ *     and one the six county reports share by its census and number (1926 County Reports Table 5);
  *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413);
  *   - a report's table by its author, year and first page (Harrison 1972 p. xvi);
  *   - a table of the census county books of 1851 to 1911 by its census, which the source's title
  *     names: the townland table (1851 townland table) or a numbered one (Table XXIX of 1901).
  * A spreadsheet that is not a publisher's table (irish.xlsx, Phelim Birch's own from the census
  * reports) is not one, nor are the census household returns of 1901 and 1911, which Civgraph
- * totalled from the forms (w64-returns). Anything else is a problem the catalogue check reports, never a guess. Pure.
+ * totalled from the forms (w64-returns), nor the returns of about 1659, printed place by place. Anything else is a problem the catalogue check reports, never a guess. Pure.
  */
 
 /** @typedef {{ id: string, table?: string, source?: { title?: string, url?: string } }} SourcedEntry */
 
 /** Sources that are a file of figures gathered from tables, not a table. */
 const NOT_TABLES = new Set(['irish.xlsx']);
-/** Sources, by address, that are forms rather than tables: the National Archives' 1901 and 1911 household returns. */
-const NOT_TABLE_SOURCES = new Set(['https://nationalarchives.ie/collections/search-the-census/']);
+/** Sources, by address, that are returns rather than tables: the National Archives' 1901 and 1911 household returns, and the returns of about 1659. */
+const NOT_TABLE_SOURCES = new Set(['https://nationalarchives.ie/collections/search-the-census/', 'https://archive.org/details/censusofirelandc0000seam']);
 /** The censuses a county-book source names: "Census of Ireland, 1851 and 1911, county books: ...". */
 const COUNTY_BOOK_YEARS = /^Census of Ireland, (\d{4})(?: and (\d{4}))?, county books/;
 /** The builder's variables an all-island entry gives by name (scripts/ingest/census/build_island_stats.py). @type {Record<string, string>} */
@@ -69,7 +70,8 @@ export function sourceTables(entry) {
     // A table of a printed census volume (the CSO's scanned reports of 1936 to 1981).
     else if (/^\d{4} Volume \d+ Table \d+$/.test(code)) tables.push(code);
     // A table of the Registrar General for Northern Ireland's general volume (the constituencies of 1926 to 1966).
-    else if (/^\d{4} General (Report|Summary) Table (\d+|[IVXLC]+)$/.test(code)) tables.push(code);
+    // or of its county reports, the same table in each (the county electoral divisions of 1926 and 1937).
+    else if (/^\d{4} (County Reports|General (Report|Summary)) Table (\d+|[IVXLC]+)$/.test(code)) tables.push(code);
     // The Local Government Boundaries Commissioner's report of 1972, by the page its table starts on.
     else if (/^Harrison 1972 p\. [ivxlc]+$/.test(code)) tables.push(code);
     // The town figures of the censuses of 1851 to 1891, as the street directories repeat them (history_town_populations.py).

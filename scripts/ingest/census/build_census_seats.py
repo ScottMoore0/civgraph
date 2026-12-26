@@ -27,6 +27,8 @@ import re
 import sys
 from pathlib import Path
 
+from build_census_electoral_areas import JOINT_VALUE, read as read_electoral_areas
+
 REPO = Path(__file__).resolve().parents[3]
 SOURCE = Path(__file__).with_name('census-seats.txt')
 DERIVED = 'data/census/derived/'
@@ -116,10 +118,23 @@ def check(table):
                 assert r[men] + r[women] == whole, (where, name, men)
         if kind == 'religion':
             assert r['Catholics'] + r['Other_religions'] == r['Persons'] and sum(r[c] or 0 for c in table['columns'][3:]) == r['Other_religions'], (where, name)
+        if kind == 'over-21':
+            assert abs(r['Electors_residence_pct'] - 100 * r['Electors_residence'] / r['Persons_21_and_over']) < 0.051, (where, name)
         if 'Population_per_member' in r:
             assert abs(r['Population_per_member'] - people / r['Members']) < 1, (where, name)
         if r.get('Residence_per_1000') is not None and (year, kind, name) not in RATE_ERRORS:
             assert abs(r['Residence_per_1000'] - 1000 * r['Electors_residence'] / people) <= 1, (where, name)
+
+
+def check_over_21(tables):
+    """The county reports' electors are the General Summary's, Fermanagh and Tyrone's in two parts."""
+    by_kind = {t['kind']: t for t in tables if t['year'] == 1937}
+    parts = {}
+    for name, r in by_kind['over-21']['rows']:
+        name = letters(name.split(' (part of)')[0])
+        parts[name] = parts.get(name, 0) + r['Electors_residence']
+    summary = {letters(name.replace('Parliamentary Co.', 'Parliamentary County')): r['Electors_residence'] for name, r in by_kind['westminster']['rows'] if r['Persons']}
+    assert parts == summary, (parts, summary)
 
 
 def letters(name):
@@ -145,7 +160,28 @@ def names_on_map(geography):
     return out
 
 
-JURISDICTION = {'dail': 'roi', 'religion': 'roi', 'stormont': 'ni', 'westminster': 'ni'}
+# The footnotes of Table 5, as printed: Dublin's borough constituencies, and in 1936 County Dublin's.
+MAINS_NOTE = 'Excludes Valuation of Gas, Water and Electric Mains, etc.'
+COUNTY_DUBLIN_NOTE = f'{MAINS_NOTE}, for the portion of Dublin County Borough included in this Constituency.'
+
+
+def valuation_note(year, name):
+    if year == 1936 and name == 'Dublin':
+        return COUNTY_DUBLIN_NOTE
+    return MAINS_NOTE if name.startswith(('Dublin North', 'Dublin South', 'Dublin Townships')) else ''
+
+
+def check_valuations(tables):
+    """The constituencies' valuations and the council electoral areas' are two printed tables of the same land."""
+    areas = {t['year']: t for t in read_electoral_areas()}
+    for table in tables:
+        if 'Valuation_pounds' in table['columns']:
+            year = table['year']
+            land = sum(a['Valuation_pounds'] or 0 for _, rows in areas[year]['councils'] for a in rows) + (JOINT_VALUE if year == 1936 else 0)
+            assert add(table['rows'], 'Valuation_pounds') == land, (year, 'valuation', land)
+
+
+JURISDICTION = {'dail': 'roi', 'religion': 'roi', 'stormont': 'ni', 'westminster': 'ni', 'over-21': 'ni'}
 UNIVERSITY = ("Queen's University", "The Queen's University")
 
 
@@ -155,8 +191,9 @@ def rows_of(table):
     dail = table['kind'] in ('dail', 'religion')
     add_people = dail and table['kind'] == 'dail' and 'Population_per_member' not in table['columns']
     add_people = add_people or (table['kind'] == 'westminster' and table['year'] == 1937)
+    valued = 'Valuation_pounds' in table['columns']
     add_electors = 'Electors' not in table['columns'] and 'Electors_males' in table['columns']
-    header = [*(['Constituency'] if geography else []), 'Geography', *table['columns'], *(['Electors_calculated'] if add_electors else []),
+    header = [*(['Constituency'] if geography else []), 'Geography', *table['columns'], *(['Valuation_note'] if valued else []), *(['Electors_calculated'] if add_electors else []),
               *(['People_per_seat_calculated'] if add_people else []), 'Act', *(['Register'] if table['register'] else []), 'Table', 'Page']
     out = [header]
     for name, r in table['rows']:
@@ -165,6 +202,7 @@ def rows_of(table):
             key = [''] if name.startswith(UNIVERSITY) else [left.pop(letters(OTHER_NAMES.get(name, name)))]
         people = r.get(f'Population_{table["year"]}', r.get('Persons'))
         out.append([*key, name, *('' if v is None else v for v in r.values()),
+                    *([valuation_note(table['year'], name)] if valued else []),
                     *([r['Electors_males'] + r['Electors_females']] if add_electors else []),
                     *([round(people / r['Members']) if people else ''] if add_people else []),
                     table['act'], *([table['register']] if table['register'] else []), table['table'], table['page']])
@@ -182,11 +220,18 @@ ELECTOR_BREAKS = {'stormont': [10000, 13000, 16000, 19000, 22000, 30000], 'westm
 # The same classes at every census, so that a colour means one thing.
 DOMAINS = {('people-per-seat', 'dail'): [14000, 46000], ('people-per-seat', 'stormont'): [11000, 75000], ('people-per-seat', 'westminster'): [83000, 201000],
            ('parliamentary-electors', 'stormont'): [7000, 44000], ('parliamentary-electors', 'westminster'): [43000, 137000]}
-# Drafts for the owner (data/owner-wording.json); every other note is made of his approved patterns by owner-notes.mjs.
-DRAFT_NOTES = {
-    'ni-1961-parliamentary-electors-stormont': 'The boundaries are those of 1929. The printed rates per 1,000 people for Antrim and Oldpark do not match their electors.',
-    'ni-1966-parliamentary-electors-stormont': 'The boundaries are those of 1929. The electors printed for South Tyrone and West Tyrone may have been exchanged.'}
+# Printed figures that look wrong, beside the ones to compare them with (packages/map/src/views/statistic-notes.mjs); every other
+# note is made of the owner's approved patterns by owner-notes.mjs. 1961: the rate worked out from the printed electors by
+# residence and people. 1966: the census of 1961 and the electorate of the Stormont election of November 1965 (West Tyrone's is not held).
+NOTE_FACTS = {
+    'ni-1961-parliamentary-electors-stormont': {
+        'noteFields': [['boundaries', '1929']],
+        'noteTable': {'of': 'Electors by residence per 1,000 people', 'columns': ['asPrinted', 'calculated'], 'rows': [['Antrim', '554', '544'], ['Oldpark', '590', '596']]}},
+    'ni-1966-parliamentary-electors-stormont': {
+        'noteFields': [['boundaries', '1929']],
+        'noteTable': {'of': 'Electors', 'columns': ['1961', 'November 1965', '1966'], 'rows': [['South Tyrone', '17,518', '17,807', '15,646'], ['West Tyrone', '15,209', '', '17,408']]}}}
 LABELS = {
+    'Valuation_pounds': 'Rateable valuation (£)', 'Valuation_note': 'Note on the valuation',
     'Population_per_member': 'People per seat', 'People_per_seat_calculated': 'People per seat (calculated by Civgraph)', 'Members': 'Seats',
     'Members_NI': 'Seats at Stormont', 'Members_UK': 'Seats at Westminster', 'Persons': 'People', 'Area_acres': 'Area (acres)',
     'Electors_males': 'Electors, men', 'Electors_females': 'Electors, women', 'Electors_residence': 'Electors by residence',
@@ -229,7 +274,7 @@ def entries_of(table, rows):
         id = f'{JURISDICTION[kind]}-{year}-{topic}-{kind}'
         return {'id': id, 'name': f'{name} {year} (by {where} constituency)', 'slug': id, **base, 'valueColumn': value, 'valueLabel': label,
                 'tableColumns': shown, 'columnLabels': {c: LABELS[c] for c in shown if c in LABELS}, 'keywords': ['census', 'historic', 'data', 'constituency', where.lower(), *words, str(year)],
-                'topic': topic, 'topicLabel': name, 'domain': DOMAINS[topic, kind], 'breaks': breaks, **({'legendNote': DRAFT_NOTES[id]} if id in DRAFT_NOTES else {})}
+                'topic': topic, 'topicLabel': name, 'domain': DOMAINS[topic, kind], 'breaks': breaks, **NOTE_FACTS.get(id, {})}
     out = []
     value = next((c for c in ('Population_per_member', 'People_per_seat_calculated') if c in header), 'Persons' if 'Persons' in header else None)
     if value:
@@ -244,13 +289,16 @@ def entries_of(table, rows):
 
 
 def file_of(table):
-    kind = 'dail-constituency-religion' if table['kind'] == 'religion' else f'{table["kind"]}-constituency'
+    kind = {'religion': 'dail-constituency-religion', 'over-21': 'westminster-constituency-over-21'}.get(table['kind'], f'{table["kind"]}-constituency')
     return f'{JURISDICTION[table["kind"]]}-{table["year"]}-{kind}.csv'
 
 
 def main():
     files, entries = {}, []
-    for table in read():
+    tables = read()
+    check_valuations(tables)
+    check_over_21(tables)
+    for table in tables:
         check(table)
         rows = rows_of(table)
         out = io.StringIO()
@@ -261,7 +309,7 @@ def main():
     # The notes scripts/build/owner-notes.mjs wrote stay.
     held = {e['id']: e.get('legendNote') for e in json.loads(ENTRIES.read_text(encoding='utf8'))['dataEntries']} if ENTRIES.exists() else {}
     for entry in entries:
-        if held.get(entry['id']) and entry['id'] not in DRAFT_NOTES:
+        if held.get(entry['id']) and entry['id'] not in NOTE_FACTS:
             entry['legendNote'] = held[entry['id']]
     files[ENTRIES] = json.dumps({'dataEntries': entries}, ensure_ascii=False, indent=1) + '\n'
     for path, text in files.items():

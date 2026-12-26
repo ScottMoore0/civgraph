@@ -37,7 +37,7 @@ test('each county has one Lord Lieutenant at a time, and Antrim none in the dire
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 912001', () => {
-  assert.equal(persons.length, 729);
+  assert.equal(persons.length, 727);   // of 729 registered, 912593 is the member for Crossmaglen (135348) and 912273 the member for Armagh (125259)
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   for (const t of tenures) {

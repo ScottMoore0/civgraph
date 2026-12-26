@@ -92,7 +92,7 @@ function gridHtml(grid, id) {
   const inner = (cell) => {
     const url = personAppUrl(cell.member);
     const who = url ? `<a href="${esc(url)}">${esc(cell.member.name)}</a>` : esc(cell.member.name);
-    return `${who}${cell.isNew ? ` <span class="cg-badge">${esc(TEXT.areaMembersNew)}</span>` : ''}<br>${partyChip(cell.member.party, cell.member.colour)}${asPrintedHtml(cell.member.party, cell.member.printed, esc)}`;
+    return `${who}${cell.isNew ? ` <span class="cg-badge">${esc(TEXT.areaMembersNew)}</span>` : ''}<br>${partyChip(cell.member.party, cell.member.colour, cell.member.partyKey)}${asPrintedHtml(cell.member.party, cell.member.printed, esc)}`;
   };
   /** @param {{ member: Member, isNew: boolean } | null} cell */
   const cellHtml = (cell) => (cell ? `<td class="el-member${cell.isNew ? ' el-member--new' : ''}">${inner(cell)}</td>` : '<td class="el-member el-member--empty">—</td>');

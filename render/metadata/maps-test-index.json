@@ -64384,7 +64384,7 @@
       "category": "Health and Social Care Trusts",
       "group": "Public Services",
       "provider": [
-        "Land & Property Services (OSNI)"
+        "Department of Health (NI)"
       ],
       "date": 2007,
       "dateAdded": null,
@@ -94093,7 +94093,8 @@
       "category": "Counties",
       "group": "History",
       "provider": [
-        "Tailte Éireann"
+        "Tailte Éireann",
+        "Land & Property Services (OSNI)"
       ],
       "date": "1955-04-01",
       "dateAdded": null,
@@ -96101,30 +96102,30 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/roi-1938.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/roi-1938-2026-12-25.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
       "status": "converted",
       "bounds": [
         [
-          51.4199027,
-          -10.5803779
+          51.4198973,
+          -10.6812354
         ],
         [
-          55.3829318,
-          -5.9945041
+          55.4469322,
+          -5.9962778
         ]
       ],
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_1938",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
       "tiles": "/render/tiles/generated/roi-1938/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/roi-1938/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/roi-1938-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/roi-1938/metadata.json",
       "style": {
@@ -96151,10 +96152,10 @@
       },
       "promoteId": "Name",
       "idProperty": "Name",
-      "sourceFile": "render/source-cache/vector-intake/roi-1938.fgb",
-      "sourceDatasetLayer": "roi-1938",
+      "sourceFile": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb",
+      "sourceDatasetLayer": "RepublicOfIreland",
       "featureIndexUrl": "/render/metadata/feature-indexes/roi-1938-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-areas-2026-12-15.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-2026-12-25.labels.geojson",
       "numericProperties": [
         "Date"
       ],
@@ -96167,7 +96168,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/roi-1938.fgb",
+        "sourceFile": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb",
         "bytes": 2062805,
         "files": 3294,
         "pbfFiles": 3293,
@@ -98267,7 +98268,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1930.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1930-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98285,12 +98286,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1930",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1930-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1930-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1930/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1930/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1930-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1930-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1930/metadata.json",
       "style": {
@@ -98320,9 +98321,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1930.fgb",
-      "sourceDatasetLayer": "local-authorities-1930",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1930-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1930-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1930-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1930-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98336,7 +98337,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1930.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1930-2026-12-26.fgb",
         "bytes": 2411173,
         "files": 3327,
         "pbfFiles": 3326,
@@ -98372,7 +98373,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1931.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1931-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98390,12 +98391,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1931",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1931-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1931-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1931/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1931/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1931-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1931-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1931/metadata.json",
       "style": {
@@ -98425,9 +98426,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1931.fgb",
-      "sourceDatasetLayer": "local-authorities-1931",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1931-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1931-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1931-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1931-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98441,7 +98442,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1931.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1931-2026-12-26.fgb",
         "bytes": 2414383,
         "files": 3327,
         "pbfFiles": 3326,
@@ -98477,7 +98478,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1941.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1941-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98495,12 +98496,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1941",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1941-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1941-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1941/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1941/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1941-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1941-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1941/metadata.json",
       "style": {
@@ -98530,9 +98531,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1941.fgb",
-      "sourceDatasetLayer": "local-authorities-1941",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1941-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1941-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1941-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1941-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98546,7 +98547,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1941.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1941-2026-12-26.fgb",
         "bytes": 2414143,
         "files": 3327,
         "pbfFiles": 3326,
@@ -98582,7 +98583,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1942.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1942-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98600,12 +98601,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1942",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1942-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1942-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1942/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1942/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1942-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1942-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1942/metadata.json",
       "style": {
@@ -98635,9 +98636,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1942.fgb",
-      "sourceDatasetLayer": "local-authorities-1942",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1942-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1942-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1942-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1942-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98651,7 +98652,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1942.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1942-2026-12-26.fgb",
         "bytes": 2415688,
         "files": 3327,
         "pbfFiles": 3326,
@@ -98687,7 +98688,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1944.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1944-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98705,12 +98706,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1944",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1944-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1944-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1944/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1944/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1944-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1944-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1944/metadata.json",
       "style": {
@@ -98740,10 +98741,10 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1944.fgb",
-      "sourceDatasetLayer": "local-authorities-1944",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1944-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1944-2026-12-26",
       "featureIndexUrl": "/render/metadata/feature-indexes/local-authorities-1944-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1944-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1944-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98757,7 +98758,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1944.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1944-2026-12-26.fgb",
         "bytes": 2415347,
         "files": 3327,
         "pbfFiles": 3326,
@@ -98796,7 +98797,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1950.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1950-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98814,12 +98815,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1950",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1950-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1950-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1950/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1950/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1950-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1950-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1950/metadata.json",
       "style": {
@@ -98849,9 +98850,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1950.fgb",
-      "sourceDatasetLayer": "local-authorities-1950",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1950-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1950-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1950-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1950-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98865,7 +98866,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1950.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1950-2026-12-26.fgb",
         "bytes": 2416421,
         "files": 3327,
         "pbfFiles": 3326,
@@ -98901,7 +98902,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1953.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1953-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -98919,12 +98920,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1953",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1953-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1953-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1953/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1953/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1953-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1953-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1953/metadata.json",
       "style": {
@@ -98954,9 +98955,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1953.fgb",
-      "sourceDatasetLayer": "local-authorities-1953",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1953-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1953-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1953-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1953-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -98970,7 +98971,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1953.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1953-2026-12-26.fgb",
         "bytes": 2420176,
         "files": 3327,
         "pbfFiles": 3326,
@@ -99006,7 +99007,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1955.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1955-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -99024,12 +99025,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1955",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1955-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1955-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1955/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1955/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1955-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1955-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1955/metadata.json",
       "style": {
@@ -99059,9 +99060,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1955.fgb",
-      "sourceDatasetLayer": "local-authorities-1955",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1955-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1955-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1955-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1955-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -99075,7 +99076,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1955.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1955-2026-12-26.fgb",
         "bytes": 2425459,
         "files": 3327,
         "pbfFiles": 3326,
@@ -99111,7 +99112,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1957.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1957-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -99129,12 +99130,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1957",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1957-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1957-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1957/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1957/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1957-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1957-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1957/metadata.json",
       "style": {
@@ -99164,9 +99165,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1957.fgb",
-      "sourceDatasetLayer": "local-authorities-1957",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1957-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1957-2026-12-26.fgb",
+      "sourceDatasetLayer": "local-authorities-1957-2026-12-26",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1957-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -99180,7 +99181,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1957.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1957-2026-12-26.fgb",
         "bytes": 2424646,
         "files": 3327,
         "pbfFiles": 3326,
@@ -99216,7 +99217,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1965.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1965-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -99234,12 +99235,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1965",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1965-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1965-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1965/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1965/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1965-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1965-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1965/metadata.json",
       "style": {
@@ -99269,9 +99270,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1965.fgb",
-      "sourceDatasetLayer": "local-authorities-1965",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1965-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1965-2026-12-26.fgb",
+      "sourceDatasetLayer": "1965",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1965-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -99285,7 +99286,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1965.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1965-2026-12-26.fgb",
         "bytes": 2422214,
         "files": 3327,
         "pbfFiles": 3326,
@@ -99321,7 +99322,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1966.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1966-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -99339,12 +99340,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1966",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1966-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1966-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1966/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1966/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1966-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1966-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1966/metadata.json",
       "style": {
@@ -99374,9 +99375,9 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1966.fgb",
-      "sourceDatasetLayer": "local-authorities-1966",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1966-vector.labels.geojson",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1966-2026-12-26.fgb",
+      "sourceDatasetLayer": "1966",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1966-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -99390,7 +99391,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1966.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1966-2026-12-26.fgb",
         "bytes": 2424068,
         "files": 3327,
         "pbfFiles": 3326,
@@ -99426,7 +99427,7 @@
       "dateAdded": null,
       "dateEffective": "1977-01-01",
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1977.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1977-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -99444,12 +99445,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1977",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1977-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1977-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1977/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1977/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1977-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1977-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1977/metadata.json",
       "style": {
@@ -99479,10 +99480,10 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1977.fgb",
-      "sourceDatasetLayer": "local-authorities-1977",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1977-2026-12-26.fgb",
+      "sourceDatasetLayer": "1977",
       "featureIndexUrl": "/render/metadata/feature-indexes/local-authorities-1977-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1977-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1977-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -99496,7 +99497,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1977.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1977-2026-12-26.fgb",
         "bytes": 2425805,
         "files": 3327,
         "pbfFiles": 3326,
@@ -99535,7 +99536,7 @@
       "dateAdded": null,
       "dateEffective": "1980-01-01",
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1980.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/local-authorities-1980-2026-12-26.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -99553,12 +99554,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "roi_local_authorities_1980",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1980-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1980-vector-2026-12-26.pmtiles",
       "tiles": "/render/tiles/generated/local-authorities-1980/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/local-authorities-1980/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/local-authorities-1980-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/local-authorities-1980-vector-2026-12-26.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/local-authorities-1980/metadata.json",
       "style": {
@@ -99588,10 +99589,10 @@
       },
       "promoteId": "ENGLISH",
       "idProperty": "ENGLISH",
-      "sourceFile": "render/source-cache/vector-intake/local-authorities-1980.fgb",
-      "sourceDatasetLayer": "local-authorities-1980",
+      "sourceFile": "render/source-cache/vector-intake/local-authorities-1980-2026-12-26.fgb",
+      "sourceDatasetLayer": "1980",
       "featureIndexUrl": "/render/metadata/feature-indexes/local-authorities-1980-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1980-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/local-authorities-1980-vector-2026-12-26.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -99605,7 +99606,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/local-authorities-1980.fgb",
+        "sourceFile": "render/source-cache/vector-intake/local-authorities-1980-2026-12-26.fgb",
         "bytes": 2422556,
         "files": 3327,
         "pbfFiles": 3326,

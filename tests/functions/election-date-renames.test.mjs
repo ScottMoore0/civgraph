@@ -85,6 +85,8 @@ test('the Browse addresses of the round, its contests and its source, and the gr
   assert.equal(resolveElectionSourceSlugAlias('election-source-ireland-local-1999-06-10'), 'election-source-ireland-local-1999-06-11');
   const ledger = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections', 'published-graph-ids.json'), 'utf8')).ids;
   const areas = new Set(JSON.parse(readFileSync(path.join(SOURCE, 'ireland-local', '1999-06-11', '_index.json'), 'utf8')).map((/** @type {any} */ a) => a.file.replace(/\.json$/, '')));
+  // An area since renamed (Muinebeag, Skibbereen) is known by its address of now.
+  for (const area of [...areas]) areas.add(resolveElectionSlugAlias(`ireland-local-1999-06-11-${area}`).slice('ireland-local-1999-06-11-'.length));
   // Every published slug of the round is the round, its overall results or one of its areas now.
   const slugs = Object.entries({ ...ledger.contest, ...ledger.election }).map(([id, slug]) => String(slug === '=' ? id : slug)).filter((slug) => slug.startsWith('ireland-local-1999-06-10'));
   assert.ok(slugs.length > 180, `${slugs.length} published slugs`);

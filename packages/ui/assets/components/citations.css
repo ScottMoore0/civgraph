@@ -20,3 +20,34 @@
   background: var(--surface-raised);
   font-size: var(--text-sm);
 }
+
+/* A quotation and the source line under it (quotations() in templates/components/index.js). */
+.cg-quotation {
+  margin: 0 0 var(--space-5);
+}
+
+.cg-quotation .cg-citation-block {
+  margin: 0;
+  line-height: var(--leading-normal);
+}
+
+.cg-quotation .cg-citation-block p {
+  margin: 0;
+}
+
+.cg-quotation__source {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.cg-quotation__source a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cg-quotation__licence {
+  white-space: nowrap;
+}

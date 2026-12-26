@@ -64,6 +64,9 @@ for (const [abbreviation, fullName, ...spellings] of /** @type {[string, string,
   }
 }
 
+/** @type {Map<string, string>} a spelling's key -> the date from which it is another record's own label */
+const UNTIL = new Map(/** @type {[string, string][]} */ (parties.spellingsUntil).map(([spelling, date]) => [key(spelling), date]));
+
 const NOT_PARTY_KEYS = new Set(NOT_PARTIES.map(key));
 
 /**
@@ -77,12 +80,20 @@ export function isNonParty(value) {
 
 /**
  * {abbreviation, fullName} for a party as spelled in the data, or null if unlisted.
+ *
+ * `date` is the election's (ISO), where the caller knows it: "Protestant Unionist" was the party
+ * of that name until 1971 and is a label of its own from then on (the 1985-97 councillors), so it
+ * is not spelled out as the party's name (the registry's spellingsUntil, the dates of the party
+ * resolver's aliases). Anything but a date is ignored: these are also given to Array.map.
  * @param {unknown} value
+ * @param {unknown} [date]
  * @returns {PartyInfo | null}
  */
-export function partyInfo(value) {
+export function partyInfo(value, date) {
   const text = String(value ?? '').trim();
   if (!text) return null;
+  const until = typeof date === 'string' && UNTIL.get(key(text));
+  if (until && date >= until) return null;
   const direct = BY_KEY.get(key(text));
   if (direct) return direct;
   // "Independent (Alan Chambers)", "Nationalist Party (Northern Ireland)"
@@ -93,19 +104,21 @@ export function partyInfo(value) {
 /**
  * The abbreviation a results table shows; the label itself when the party is unlisted.
  * @param {unknown} value
+ * @param {unknown} [date]  the election's (partyInfo)
  * @returns {string}
  */
-export function partyAbbreviation(value) {
-  return partyInfo(value)?.abbreviation || String(value ?? '').trim();
+export function partyAbbreviation(value, date) {
+  return partyInfo(value, date)?.abbreviation || String(value ?? '').trim();
 }
 
 /**
  * The full name shown on hover; the label itself when the party is unlisted.
  * @param {unknown} value
+ * @param {unknown} [date]  the election's (partyInfo)
  * @returns {string}
  */
-export function partyFullName(value) {
-  return partyInfo(value)?.fullName || String(value ?? '').trim();
+export function partyFullName(value, date) {
+  return partyInfo(value, date)?.fullName || String(value ?? '').trim();
 }
 
 /** A wording's letters and digits alone: accents, case, stops and spaces folded away. @param {unknown} value */
@@ -163,11 +176,12 @@ export function partyAsPrintedLabel(candidate) {
  * `escape` is the caller's HTML escaper.
  * @param {unknown} value
  * @param {(text: string) => string} escape
+ * @param {unknown} [date]  the election's (partyInfo)
  * @returns {string}
  */
-export function partyLabelHtml(value, escape) {
+export function partyLabelHtml(value, escape, date) {
   const text = String(value ?? '').trim();
-  const info = partyInfo(text);
+  const info = partyInfo(text, date);
   if (!info || info.abbreviation === info.fullName) return escape(text);
   return `<abbr class="party-abbr" title="${escape(info.fullName)}">${escape(info.abbreviation)}</abbr>`;
 }
@@ -179,11 +193,12 @@ export function partyLabelHtml(value, escape) {
  * name, escaped. `escape` is the caller's HTML escaper.
  * @param {unknown} value
  * @param {(text: string) => string} escape
+ * @param {unknown} [date]  the election's (partyInfo)
  * @returns {string}
  */
-export function partyAbbrHtml(value, escape) {
+export function partyAbbrHtml(value, escape, date) {
   const text = String(value ?? '').trim();
-  const info = partyInfo(text);
+  const info = partyInfo(text, date);
   if (!info || info.abbreviation === info.fullName) return escape(text);
   return `<abbr class="party-abbr" title="${escape(info.fullName)}"><span aria-hidden="true">${escape(info.abbreviation)}</span><span class="visually-hidden">${escape(info.fullName)}</span></abbr>`;
 }

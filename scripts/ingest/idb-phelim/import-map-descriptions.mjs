@@ -139,7 +139,7 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[], details?: import('./map-description-match.mjs').KeptDetails[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
-/** @type {{ apply?: boolean, matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string }, groups?: import('./map-description-match.mjs').VersionGroup[] }} */
+/** @type {{ apply?: boolean, matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string }, mapTextsTheirs?: { rows: string[], why: string }, groups?: import('./map-description-match.mjs').VersionGroup[] }} */
 const hand = JSON.parse(readFileSync(HAND, 'utf8'));
 /** Whether the hand list's matches are imported, or wait for Phelim's confirmation (its `apply`). */
 const handApplied = hand.apply === true;
@@ -155,6 +155,9 @@ const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue)
 /** A row whose description another author wrote: its maps' texts wait for the owner's word, unless
  * their details list for the map says whose its description is ("Description: Phelim Birch"). */
 const heldRow = (/** @type {string | null} */ id) => !!id && byAnother(descriptions.rows[id], author);
+/** Rows of another author whose maps' texts and sources are his all the same (the hand list's `mapTextsTheirs`; owner, 26 Dec 2026). */
+const mapsTheirs = new Set(hand.mapTextsTheirs?.rows || []);
+const heldMaps = (/** @type {string | null} */ id) => heldRow(id) && !mapsTheirs.has(String(id));
 
 /** Who their details lists say wrote the description above them. @param {{ details: import('./descriptions-docx.mjs').DetailList[] }} body */
 const writerOf = (body) => body.details.map((d) => d.fields.find((f) => f.name === 'description')).map((f) => (f ? plain(f.segments).trim() : '')).find(Boolean) || '';
@@ -241,7 +244,7 @@ for (const row of rows) {
     if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '' });
     else if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
     else if (row.red.length) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `red (${row.red.join(', ')})` });
-    else if (heldRow(rm.id) && writerOf(row) !== descriptions.rows[rm.id]?.by) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
+    else if (heldMaps(rm.id) && writerOf(row) !== descriptions.rows[rm.id]?.by) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
     else if (!descriptions.rows[rm.id]) {
       // A row of one map with no description on the site: its sources are that map's.
       const s = catalogue.series.find((x) => x.id === rm.id);
@@ -279,7 +282,7 @@ for (const row of rows) {
       if (byHand.id && handApplied) { mm = byHand; rowId = byHand.rowId || rowId; }
       else if (byHand.id) awaiting = { id: byHand.id, rowId: byHand.rowId || rowId, how: byHand.how };
     }
-    if (heldRow(rm.id) && !(writerOf(dm) === author || (writerOf(dm) === 'N/A' && !dm.paragraphs.length))) { account.held.push({ ...where, rowId, by: String(descriptions.rows[rowId]?.by), id: mm.id || null }); continue; }
+    if (heldMaps(rm.id) && !(writerOf(dm) === author || (writerOf(dm) === 'N/A' && !dm.paragraphs.length))) { account.held.push({ ...where, rowId, by: String(descriptions.rows[rowId]?.by), id: mm.id || null }); continue; }
     if (dm.red.length) { account.red.push({ ...where, colours: dm.red }); continue; }
     if (awaiting) { account.awaitingConfirmation.push({ ...where, ...awaiting }); continue; }
     if (!mm.id) {

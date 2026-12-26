@@ -23,15 +23,15 @@
  */
 
 /**
- * @typedef {{ personId: string | null, name: string, party: string | null, elected: boolean, slug?: string | null, colour?: string | null, ids?: readonly string[] }} Candidate
+ * @typedef {{ personId: string | null, name: string, party: string | null, elected: boolean, slug?: string | null, partyId?: string | null, colour?: string | null, ids?: readonly string[] }} Candidate
  *   ids: the person's ids in other systems ("ei:4423", "oireachtas:...")
  * @typedef {{ name: string, slug: string, seats: number | null, keys?: readonly string[], cause?: string | null, candidates: readonly Candidate[] }} Contest
  *   keys: the seat's identities besides its name (its slug, the map area it matched)
  * @typedef {{ date: string, contests: readonly Contest[] }} Poll
  * @typedef {{ personId: string, left: string }} Departure
- * @typedef {{ left: readonly string[], joined: ReadonlyArray<{ personId: string | null, name: string, party: string | null, seat: string, slug?: string | null, colour?: string | null, ids?: readonly string[] }> }} Replaced
+ * @typedef {{ left: readonly string[], joined: ReadonlyArray<{ personId: string | null, name: string, party: string | null, seat: string, slug?: string | null, partyId?: string | null, colour?: string | null, ids?: readonly string[] }> }} Replaced
  *   left: person ids; joined: who came in, by the seat's name; a member who changed seats is in both
- * @typedef {{ personId: string | null, personSlug: string | null, name: string, party: string | null, colour: string | null, seat: string, seatSlug: string, byElection: string | null, replacement?: boolean }} Member
+ * @typedef {{ personId: string | null, personSlug: string | null, name: string, party: string | null, partyId: string | null, colour: string | null, seat: string, seatSlug: string, byElection: string | null, replacement?: boolean }} Member
  *   byElection: the date of the by-election the member came in at, else null; replacement: came in between elections without one
  * @typedef {Member & { stoodIn: string, stoodInSlug: string }} Loser
  * @typedef {{ lost: Loser[], notStanding: Member[], unknown: string[], unsure: string[], sitting: number, vacant: number }} Outgoing
@@ -99,7 +99,7 @@ export function outgoingMembers({ previous, between, current, departures = [], r
   const byKey = new Map();
   /** @param {Contest} c @param {string | null} since @returns {Member[]} */
   const returned = (c, since) => c.candidates.filter((x) => x.elected).map((x) => ({
-    personId: x.personId, personSlug: x.slug || null, name: x.name, party: x.party, colour: x.colour || null, seat: c.name, seatSlug: c.slug, byElection: since,
+    personId: x.personId, personSlug: x.slug || null, name: x.name, party: x.party, partyId: x.partyId || null, colour: x.colour || null, seat: c.name, seatSlug: c.slug, byElection: since,
   }));
   for (const c of previous.contests) {
     const members = returned(c, null);
@@ -142,7 +142,7 @@ export function outgoingMembers({ previous, between, current, departures = [], r
       const contest = previous.contests.find((c) => foldWords(c.name) === foldWords(j.seat));
       const seat = contest && byKey.get(`name:${foldWords(contest.name)}`);
       if (!seat) { unplaced.push(j.seat); continue; }
-      seat.members = [...seat.members, { personId: j.personId, personSlug: j.slug || null, name: j.name, party: j.party, colour: j.colour || null, seat: contest.name, seatSlug: contest.slug, byElection: null, replacement: true }];
+      seat.members = [...seat.members, { personId: j.personId, personSlug: j.slug || null, name: j.name, party: j.party, partyId: j.partyId || null, colour: j.colour || null, seat: contest.name, seatSlug: contest.slug, byElection: null, replacement: true }];
       if (seat.members.length > seat.size) seat.known = false;
       idsOf.set(j.personId || `${j.name}|${contest.name}`, j.ids || []);
     }

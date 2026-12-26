@@ -19,7 +19,7 @@ import { foldSearchText } from '@civgraph/core/format.js';
  * sources.json, ...), as scripts/build/build-browse-indexes.mjs writes it: open JSON. The fields
  * the column specs and the loader read are named; any other field is carried verbatim.
  * @typedef {{ id?: string | number, slug?: string, name?: string, title?: string, memberName?: string,
- *   previousSlugs?: string[], detailUrl?: string, elections?: { year?: unknown }[],
+ *   previousSlugs?: string[], detailUrl?: string, elections?: { year?: unknown, partySlug?: string }[],
  *   totals?: { elected?: unknown, stood?: unknown }, license?: Licence, [field: string]: unknown }} BrowseItem
  */
 /**

@@ -215,6 +215,34 @@ Added 23 December 2026 (owner approval, stream w64-directories). `scripts/ingest
 - **Not taken**: addresses, magistrates, other officials, and private residents. No scan and no text is held.
 - **Town populations** the same directories repeat from the censuses are statistics, not facts of this model: `scripts/ingest/census/history_town_populations.py`.
 
+## Councils, boards of guardians and county offices from the directories of 1820 to 1925 (26 December 2026)
+
+Added 26 December 2026 (owner instruction, stream w67-council-directories). `scripts/ingest/facts/import_council_directories.py` (the `council-directories` step of the `facts` plugin) loads the council members, mayors, chairmen, town clerks and high sheriffs named in Tempest's Annual (Dundalk; 1916, 1919-1921, 1923-1925), Kilgannon's Almanac (Sligo, 1906), Thom's Directories of 1857 and 1884 (the corporations, the town commissioners, the poor law unions, the lieutenants and the high sheriffs of all Ireland), Guy's Directory (Cork, its towns and its boards of guardians, 1875-76), the Newry directory of 1868 and Pigot's Directory of 1820 (the heads, clerks and, for Waterford, the whole council of the old corporations). It follows the street directories above: the same dates (`startBy`, `stillInPostOn`), the same rule for joining people and the same things left out. Its people are registered from 918001 to 919999, then from 923001 to 926999.
+
+- **Not an election.** The lists are council membership at a date. One of them is also an election: the minute book of Dundalk Urban District Council (Louth County Archives, p. 121) holds the returning officer's return of 15 January 1920, with every candidate and the order of election but no votes, and it is filed as `ireland-local/1920-01-15`. The people elected there are candidates; once the person registry holds them the importer gives their terms the candidate's id (`candidacy` in the rows) and registers nobody for them. So the persons step runs before this step, and this step's second run settles the ids.
+- **Boards of guardians** are institutions of kind `board-of-guardians` (owner, 26 December 2026). Their members are guardians (kind `member`), their chairmen of kind `chair`, their clerks `official`. The councillors of a rural district were its union's guardians by law and stay councillors; only those a directory lists as guardians are given the office.
+- **Castleblayney's two rural districts** were never joined: No. 2 (Armagh) became Crossmaglen Rural District in June 1899 and was added to Newry No. 2 on 1 April 1921; No. 1 (Monaghan) had dropped its number by 1902. `RENAMED` in `import_ulster_directories.py` holds the names and dates for both importers; the ids keep the names of 1899.
+- **Shared offices.** The county councils of Louth and Sligo, the councils of Newry and the county offices were on the site already. Both importers leave alone what another tenure file uses, and write their own rows where they stand, so either can be run again without changing the other's.
+- **Town clerks**, the clerks of rural councils and unions and the secretaries of county councils are of kind `official`; a commissioner who replaced a dissolved council is of kind `commissioner`.
+- **Two lists far apart.** A man found in 1857 and again in 1868 to 1884 is one person only where a second name or initial agrees too, or where the same full name holds the same post of the same body. His term is then two rows, for nothing is known of the years between: a run of lists breaks where two of them lie more than fifteen years apart.
+- **The old corporations** (before 1841) are institutions of their own where no later corporation carries the name. Their heads keep the name the town used (`sovereign-armagh`, `provost-sligo`), the ids `import_books_offices.py --set old-mayors` uses. Terms its town histories hold for the same man, office and year are not written here.
+- **Not taken**: harbour boards, committees, recorders and magistrates; peers printed only by a title that the site cannot put a man to.
+
+## Bishops, sheriffs and life dates from the reference books (26 December 2026)
+
+Added 26 December 2026 (owner approvals of that day, stream w68-offices). Steps of the `facts` plugin; each second run writes the same files.
+
+- **`import_books_offices.py --set directories | dib | limerick`**: bishops and county high sheriffs from *Ireland: A Directory 1981* and *Who's Who, What's What and Where in Ireland* (1973); bishops from the *Dictionary of Irish Biography* (2009); the high sheriffs, sheriffs and bailiffs of Limerick from Potter (2007). Limerick city and county are two offices, and a bailiff is not a sheriff.
+- **Before 1536** a see is an office of its own that names no church: "Bishop of Meath (before 1536)" (owner, 26 Dec 2026: "I approve the terms of bishops").
+- **A see is an office of one church.** A bishop is loaded only where the entry names the see, the church and a date. Sees outside Ireland and entries that do not name the church are left out. A date of consecration is noted as one.
+- **`import_reference_dates.py --set dib | whos-who | officials`**, in that order: `data/elections/persons/reference-dates.json`. A date that a second work adds to an entry stands under `also`, with its own citation.
+- **Whose date of birth is shown** (`birth_date_rule.py`; owner, "Show dates of birth"): in full for every office-holder and elected member, living or not. A candidate never elected who held no office keeps the earlier rule.
+- **Where two works disagree**, only the part both give is held (1895, or April 1699), or no date where they share nothing.
+- **A more exact date** (`exact` in the rows): the Dictionary's day for a year already shown. The date and its citation become the Dictionary's; the first work's own reading stays in the entry (`also.<field>.first`), and `preferOver` and `hopGives` name what was shown before.
+- **`oneSource`** marks a date of someone who may be living that rests on Wikipedia or Wikidata alone (owner, "Include them, don't leave them out").
+- **`DECIDED_ENDS`** (`import_irish_parliament.py`): seats that an article ends with the parliament, though the member died in it, or leaves without an end.
+- **`DECIDED_HOLDERS`** (the same script) and **`SETTLED_PERSONS`** (`import_books_offices.py`): terms filed under a man who was dead, or a child, when they began. Each is given to the man a source names, or to a person of his own. The new people are 927001 to 927006.
+
 ## The heads of government, and the papers of stage 6 (23 December 2026)
 
 Added 23 December 2026 (owner approvals of that day, stream w64-papers). Three steps of the `facts` plugin, in this order, after every step that writes a tenure file.

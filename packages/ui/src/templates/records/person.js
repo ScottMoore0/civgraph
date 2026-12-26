@@ -385,7 +385,7 @@ export function personBody(record, { canonical, links } = {}) {
     const noPoll = candidateReturnWithoutPoll(row);
     const outcome = candidacyOutcome(row);
     // The party's abbreviation, its full name on hover and for screen readers (partyAbbrHtml).
-    const partyName = row.party ? raw(partyAbbrHtml(row.party, escapeHtml)) : '';
+    const partyName = row.party ? raw(partyAbbrHtml(row.party, escapeHtml, row.date)) : '';
     const printedParty = printedPartyWording(row.partyAsPrinted, row.party);
     const party = printedParty
       ? html`${partyName} <span class="cg-muted">(printed: ${printedParty})</span>`

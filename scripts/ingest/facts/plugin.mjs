@@ -18,8 +18,15 @@ export default definePlugin({
     { id: 'ni-yearbooks', title: 'Northern Ireland Yearbook 2003, 2004 and 2008 (Lagan Consulting / bmf Publishing, Moira)', publisher: 'bmf Publishing', rights: 'facts-with-citation', note: 'The owner approved taking facts (23 Dec 2026); names, posts, parties and dates only, each cited to its edition and page; no text is copied and no scan is published.' },
     { id: 'ulster-year-books', title: 'Ulster Year Book 1960-62 and 1973 (HMSO, Belfast)', publisher: 'HMSO', rights: 'OGL', note: 'Crown copyright; the owner reads them under the Open Government Licence (23 Dec 2026).' },
     { id: 'irish-almanacs', title: 'Irish Almanac and Yearbook of Facts 1997, 1998 and 1999 (Artcam)', publisher: 'Artcam Ireland', rights: 'facts-with-citation', note: 'The owner approved taking facts and data (23 Dec 2026); no text is copied and no scan is published.' },
+    { id: 'ireland-a-directory-1981', title: 'Ireland: A Directory 1981 (Institute of Public Administration, Dublin)', publisher: 'Institute of Public Administration', rights: 'facts-with-citation', note: 'The owner approved taking facts (23 Dec 2026); names, posts, parties and dates only, each cited to its page; no text is copied and no scan is published.' },
+    { id: 'whos-who-ireland-1973', title: 'Who\'s Who, What\'s What and Where in Ireland (Geoffrey Chapman, in association with The Irish Times, 1973)', publisher: 'Geoffrey Chapman', rights: 'facts-with-citation', note: 'The owner approved taking facts (23 Dec 2026); names, posts, dates of office and dates of birth only, each cited to its page (dates of birth of office-holders: owner, 26 Dec 2026); no address, family detail or text is taken.' },
     { id: 'ulster-street-directories', title: 'Belfast and Ulster street directories, 1843-1900 (Henderson; the Belfast and Province of Ulster Directory)', publisher: 'Public Record Office of Northern Ireland', url: 'https://www.nidirect.gov.uk/services/search-street-directories', rights: 'facts-with-citation', note: 'Names, offices and dates of office-holders only; no scan, no text, no address and no ordinary resident.' },
+    { id: 'council-directories', title: "Directories of Louth, Sligo, Cork, Newry and all Ireland, 1820-1925 (Tempest's Annual, Dundalk; Kilgannon's Almanac, Sligo; Thom's Directories 1857 and 1884; Guy's Cork Directory 1875-76; the Newry directory of 1868; Pigot's Directory 1820)", rights: 'facts-with-citation', note: 'Names, offices, wards and years only, each cited to its book and page; no scan, no text and no address is published. Tempest\'s Annual was read from the scans of Louth County Archives, the rest from the Internet Archive.' },
     { id: 'academic-papers-stage6', title: 'Journal articles and chapters on Irish elections, parties, offices and census figures (the journal-articles extraction, stage 6)', rights: 'facts-with-citation', note: 'Facts and references only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 23 Dec 2026).' },
+    { id: 'dib-2009', title: 'James McGuire and James Quinn (eds), Dictionary of Irish Biography (9 volumes, Cambridge University Press for the Royal Irish Academy, 2009)', publisher: 'Cambridge University Press for the Royal Irish Academy', rights: 'facts-with-citation', note: 'Dates of birth and death only, each cited to its volume and page (owner, 26 Dec 2026); no text is copied.' },
+    { id: 'potter-limerick-mayors', title: 'Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick City Council, 2007)', rights: 'facts-with-citation', note: 'Names, terms, dates of birth and death and occupations only, each cited to its page; no text is copied. Dates of birth of holders who may be living are given in full (owner, 26 Dec 2026).' },
+    { id: 'dublin-calendar-ancient-records', title: 'Calendar of Ancient Records of Dublin, vols. 1-4, 6-13, 16 and 18 (J. T. Gilbert, R. M. Gilbert and J. F. Weldrick, eds., Dublin, 1889-1922)', rights: 'public-domain', note: 'Names, offices and years only, each cited to its volume and page; the volumes held are texts read by machine.' },
+    { id: 'irish-municipal-council-books', title: 'The council books of Cork (1876) and Youghal (1878), ed. Richard Caulfield, and the Town Book of Belfast (1892), ed. Robert M. Young', rights: 'public-domain', note: 'Names, offices and years only, each cited to its page.' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -56,6 +63,17 @@ export default definePlugin({
     niYearbooks: { env: 'CIVGRAPH_NI_YEARBOOKS', description: 'the rows of the Northern Ireland Yearbooks as w64-yearbooks prepared them (yearbooks-import.csv: one a printed fact, its person matched by council, party and seat)' },
     booksOffices: { env: 'CIVGRAPH_BOOKS_OFFICES', description: 'the office holders of the Northern Ireland Yearbooks (all but the councils), the Ulster Year Books and the Irish Almanacs as w64-yearbooks prepared them (books-offices-import.json: institutions, offices, persons, tenures)' },
     ulsterDirectories: { env: 'CIVGRAPH_ULSTER_DIRECTORIES', description: 'the office-holders of the Belfast and Ulster street directories as w64-directories prepared them (import.json: people, tenures and councils, read by eye)' },
+    councilDirectories: { env: 'CIVGRAPH_COUNCIL_DIRECTORIES', description: 'the council members, guardians and office-holders of the Louth, Sligo, Cork, Newry and all-Ireland directories of 1820 to 1925 as w67-council-directories prepared them (import.json: people, tenures and councils, read by eye)' },
+    directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
+    limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
+    oldMayors: { env: 'CIVGRAPH_OLD_MAYORS', description: 'the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 as w68-old-mayors prepared them (old-mayors-import.json: institutions, offices, persons, tenures)' },
+    countyHistories: { env: 'CIVGRAPH_COUNTY_HISTORIES', description: 'the yearly officers of Galway, Drogheda, Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of five counties as w68-old-mayors read them in county and town histories (county-histories-import.json: institutions, offices, persons, tenures)' },
+    limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
+    limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
+    dibDates: { env: 'CIVGRAPH_DIB_DATES', description: 'the dates of birth and death of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-dates.json: people, also)' },
+    dibBishops: { env: 'CIVGRAPH_DIB_BISHOPS', description: 'the bishops of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-bishops.json: offices, persons, tenures)' },
+    whosWhoBirths: { env: 'CIVGRAPH_WHOS_WHO_BIRTHS', description: 'the dates of birth of office-holders and elected members in the 1973 Who\'s Who as w68-offices prepared them (w68-whos-who-births.json: people)' },
+    officialsDates: { env: 'CIVGRAPH_OFFICIALS_DATES', description: 'dates of birth and death of office-holders from works published online, as w68-offices prepared them from the birth-dates stream (w68-officials-dates.json: sources, people, also)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -171,12 +189,23 @@ export default definePlugin({
       title: 'Load the office holders of six reference books (data/offices/tenures/books-office-holders.json, offices.json, persons from 910001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--rows', '{input:booksOffices}', '--write'],
     },
+    // The same importer, its second set of books. After books-offices, whose offices it uses and whose registered people it keeps.
+    'directory-whoswho-offices': {
+      title: 'Load the office holders of Ireland: A Directory 1981 and Who\'s Who ... in Ireland 1973 (data/offices/tenures/directory-1981-whos-who-1973.json: with the bishops and the High Sheriffs of Northern Ireland counties, owner, 26 Dec 2026; offices.json, persons from 916001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'directories', '--rows', '{input:directoryWhosWho}', '--write'],
+    },
     // The owner's approval of 23 Dec 2026 (w64-directories): Belfast's council 1843-1900, the lieutenants and high sheriffs of the
     // nine Ulster counties and the district councils of 1899-1900, from PRONI's street directories. After every other step that writes
     // the offices and the registered persons.
     'ulster-directories': {
       title: 'Load the office-holders of the Belfast and Ulster street directories (data/offices/tenures/ulster-directories.json, 96 offices, persons from 912001)',
       argv: ['python', 'scripts/ingest/facts/import_ulster_directories.py', '--rows', '{input:ulsterDirectories}', '--write'],
+    },
+    // The owner's instruction of 25 Dec 2026 (w67-council-directories): the councils of Louth 1916-1925, Sligo 1906, the corporations,
+    // towns, unions and county offices of all Ireland in 1857 and 1884, Cork's towns and unions in 1875 and the old corporations of 1820. After ulster-directories, whose institutions (the councils of Newry, the county offices) it uses.
+    'council-directories': {
+      title: 'Load the council members, guardians and office-holders of the Louth, Sligo, Cork, Newry and all-Ireland directories (data/offices/tenures/council-directories.json, 1,156 offices, persons from 918001 to 919999 and from 923001)',
+      argv: ['python', 'scripts/ingest/facts/import_council_directories.py', '--rows', '{input:councilDirectories}', '--write'],
     },
     // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
     // complete from the start, each term on two sources read for this step (the table is in the importer). After every
@@ -193,6 +222,51 @@ export default definePlugin({
     'papers-new-facts': {
       title: 'Load the new facts of the stage-6 papers (data/offices/tenures/academic-papers.json, party events, dates of birth and death)',
       argv: ['python', 'scripts/ingest/facts/import_papers_new_facts.py', '--stage6', '{input:stage6Papers}', '--images', '{input:stage6Images}', '--write'],
+    },
+    // The mayors of Limerick (owner, 23 Dec 2026; w65-potter-boundary). After the steps above, whose offices and
+    // persons it leaves alone.
+    'limerick-mayors': {
+      title: 'Load the mayors of Limerick 1842-2008 (data/offices/tenures/books-limerick-mayors.json, two offices, persons 915001-915063, dates and occupations)',
+      argv: ['python', 'scripts/ingest/facts/import_limerick_mayors.py', '--people', '{input:limerickMayorsPeople}', '--terms', '{input:limerickMayorsTerms}', '--write'],
+    },
+    // The owner's approval of 26 Dec 2026 (w68-offices): the same book's list of bailiffs and sheriffs. After limerick-mayors, whose
+    // people some of the later sheriffs are, and after council-directories, whose Thom entry for 1883 it takes over.
+    'limerick-sheriffs': {
+      title: 'Load the bailiffs, sheriffs and high sheriffs of the city of Limerick 1197-1921 (data/offices/tenures/books-limerick-sheriffs.json, three offices, persons from 921001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'limerick', '--rows', '{input:limerickSheriffs}', '--write'],
+    },
+    // The owner's approval of 26 Dec 2026 (w68-old-mayors): the yearly officers of four towns before 1842. After council-directories
+    // and ulster-directories, whose corporations and mayors' offices it uses.
+    'old-mayors': {
+      title: 'Load the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 (data/offices/tenures/books-old-mayors.json, eight new offices, persons from 930001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'old-mayors', '--rows', '{input:oldMayors}', '--write'],
+    },
+    // The same approval: the lists of nine county and town histories. After old-mayors, and after council-directories, whose terms of
+    // 1883 and 1884 it does not enter again.
+    'county-histories': {
+      title: 'Load the yearly officers and High Sheriffs in the county and town histories (data/offices/tenures/books-county-histories.json, fourteen new offices, persons from 934001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'county-histories', '--rows', '{input:countyHistories}', '--write'],
+    },
+    // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
+    // whose people and offices it shares.
+    'dib-bishops': {
+      title: 'Load the bishops of the Dictionary of Irish Biography (data/offices/tenures/dictionary-of-irish-biography-2009.json, persons from 920001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dib', '--rows', '{input:dibBishops}', '--write'],
+    },
+    // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
+    // living needs an office or an election (birth_date_rule.py).
+    'dib-dates': {
+      title: 'Load the dates of birth and death of the Dictionary of Irish Biography (data/elections/persons/reference-dates.json, source dib-2009)',
+      argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'dib', '--rows', '{input:dibDates}', '--write'],
+    },
+    'whos-who-births': {
+      title: 'Load the dates of birth of office-holders and members in the 1973 Who\'s Who (data/elections/persons/reference-dates.json, source whos-who-ireland-1973)',
+      argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'whos-who', '--rows', '{input:whosWhoBirths}', '--write'],
+    },
+    // After dib-dates and whos-who-births: a date joins an entry one of them wrote (owner, 26 Dec 2026: "Show dates of birth").
+    'officials-dates': {
+      title: 'Load the dates of birth and death of office-holders from works published online (data/elections/persons/reference-dates.json, each date with its own source)',
+      argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'officials', '--rows', '{input:officialsDates}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
@@ -220,5 +294,5 @@ export default definePlugin({
       network: true,
     },
   },
-  helpers: ['ef_offices.py', 'journal_offices_evidence.py', 'journal_offices_national.py', 'polite-fetch.mjs'],
+  helpers: ['birth_date_rule.py', 'ef_offices.py', 'journal_offices_evidence.py', 'journal_offices_national.py', 'polite-fetch.mjs'],
 });

@@ -109,7 +109,7 @@ export class SeatCircleMethods {
       seatGroup.dataset['lat'] = String(center[1]);
       seatGroup.dataset['nonGeographic'] = result.syntheticNonGeographic ? 'true' : 'false';
       // The seats in words too, for a screen reader: what the dots show by colour.
-      const seatWords = seats.filter((seat) => seat.name || seat.party).map((seat) => [seat.name, seat.party ? `(${partyFullName(seat.party) || seat.party})` : ''].filter(Boolean).join(' ')).join(', ');
+      const seatWords = seats.filter((seat) => seat.name || seat.party).map((seat) => [seat.name, seat.party ? `(${partyFullName(seat.party, this.activeBundle?.date) || seat.party})` : ''].filter(Boolean).join(' ')).join(', ');
       const area = result.constituency || result.matchName;
       let label = area ? `Show election result for ${area}` : 'Show election result for selected constituency';
       if (seatWords) label = area ? `Show election result for ${area}: ${seatWords}` : `Show election result for selected constituency: ${seatWords}`;

@@ -397,7 +397,7 @@ function renderRelatedPanel(type, item) {
     return renderPersonNotes(item) + renderSimpleTable('Contests', headers, byDate(item['elections']), (row) => [
       formatDate(row['date']),
       row['key'] ? `<a href="#/elections/${encodeURIComponent(electionSlug(row['key']))}" data-browse-link>${escapeHtml(row['title'])}</a>` : escapeHtml(row['title']),
-      (row['party'] && row['party'] !== NO_LABEL ? partyLinkHtml(row['party']) : noLabelHtml()) + partyInferredHtml(row),
+      (row['party'] && row['party'] !== NO_LABEL ? partyLinkHtml(row['party'], undefined, row) : noLabelHtml()) + partyInferredHtml(row),
       escapeHtml(printedLabelText(row)),
       (row['key'] && row['constituency']
         ? `<a href="#/elections/${encodeURIComponent(contestSlug(row['key'], row['constituency']))}" data-browse-link>${escapeHtml(row['constituency'])}</a>`

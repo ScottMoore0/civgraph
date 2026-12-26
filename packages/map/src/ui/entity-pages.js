@@ -245,15 +245,17 @@ export class EntityPageMethods {
         const renderEntityLink = (kind, key, label) => (key
             ? `<a href="#" class="catalogue-detail__entity-link catalogue-detail__entity-link--text" data-election-entity-detail-kind="${esc(kind)}" data-election-entity-detail-key="${esc(key)}">${esc(label)}</a>`
             : esc(label || dash));
-        /** @param {string | null | undefined} key */
-        const renderPartyLink = (key) => (key
-            ? `<a href="#" class="catalogue-detail__entity-link catalogue-detail__entity-link--text" data-election-entity-detail-kind="party" data-election-entity-detail-key="${esc(key)}">${partyLabelHtml(key, esc)}</a>`
+        // A party's name, linked to its page: `opens` where the row names the party's record, else
+        // the wording; `date` the election's, for a wording that was one party's until a date.
+        /** @param {string | null | undefined} key @param {string | null | undefined} [opens] @param {string} [date] */
+        const renderPartyLink = (key, opens, date) => (key
+            ? `<a href="#" class="catalogue-detail__entity-link catalogue-detail__entity-link--text" data-election-entity-detail-kind="party" data-election-entity-detail-key="${esc(opens || key)}">${partyLabelHtml(key, esc, date)}</a>`
             : dash);
         /** @param {EntityRow} row */
         const renderLeadingParty = (row) => {
             if (!row?.winnerParty) return dash;
             const colour = esc(row.winnerColour || MAP_COLOURS.noResult);
-            return `<span class="catalogue-detail__leading-party"><span class="catalogue-detail__leading-party-tab" style="background:${colour}"></span>${renderPartyLink(row.winnerParty)}</span>`;
+            return `<span class="catalogue-detail__leading-party"><span class="catalogue-detail__leading-party-tab" style="background:${colour}"></span>${renderPartyLink(row.winnerParty, row.winnerPartyId, row.date)}</span>`;
         };
         /** @param {EntityRow} row */
         const renderDeaList = (row) => {
@@ -443,6 +445,7 @@ export class EntityPageMethods {
         const isCandidate = entry.kind === 'candidate';
         const isParty = entry.kind === 'party';
         const isArea = entry.kind === 'constituency' || entry.kind === 'dea' || entry.kind === 'lgd';
+        const appearanceOf = (/** @type {string} */ party) => (entry.appearances || []).filter((row) => row.party === party).at(-1);
         const years = yearRange(entry.firstYear ?? entry.metrics?.firstYear, entry.lastYear ?? entry.metrics?.lastYear);
 
         // ---------------------------------------------------------------- heading
@@ -452,7 +455,7 @@ export class EntityPageMethods {
         // the same, follow-up of 28 Nov 2026), unless they stood for several.
         const subtitleParts = isCandidate
             ? [entry.latestParty
-                ? `<a href="#" class="catalogue-detail__entity-link catalogue-detail__entity-link--text" data-election-entity-detail-kind="party" data-election-entity-detail-key="${esc(entry.latestParty)}">${esc(partyFullName(entry.latestParty))}</a>`
+                ? `<a href="#" class="catalogue-detail__entity-link catalogue-detail__entity-link--text" data-election-entity-detail-kind="party" data-election-entity-detail-key="${esc(entry.latestPartyKey || entry.latestParty)}">${esc(partyFullName(entry.latestParty, appearanceOf(entry.latestParty)?.date))}</a>`
                 : 'Independent', esc(years)]
             : (isParty
                 ? [entry.shortName && entry.shortName !== entry.name ? entry.shortName : '', 'Political party', years]
@@ -490,7 +493,7 @@ export class EntityPageMethods {
             card('Contested', years || null);
             if (entry.kind === 'lgd') card('DEAs', fmt(m.deas), 'at the latest election');
             if (entry.kind === 'dea') card('Councils', fmt(m.districts));
-            card('Latest leading party', m.latestLeadingParty ? partyFullName(m.latestLeadingParty) : null, m.latestDate ? formatElectionDate(m.latestDate) : '');
+            card('Latest leading party', m.latestLeadingParty || null, m.latestDate ? formatElectionDate(m.latestDate) : '');
         }
         const figuresHtml = metrics.length ? `<dl class="catalogue-detail__figures">${metrics.map((m) => `
             <div class="catalogue-detail__figure"><dt>${esc(m.label)}</dt><dd>${esc(m.value)}${m.subtext ? ` <span class="catalogue-detail__muted">(${esc(m.subtext)})</span>` : ''}</dd></div>`).join('')}</dl>` : '';
@@ -513,7 +516,7 @@ export class EntityPageMethods {
                 const text = `${link} <span class="catalogue-detail__muted">${esc(group.years)}</span>`;
                 return `<li>${group.elected ? `<strong>${text}</strong>` : text}</li>`;
             }).join('');
-            const parties = (entry.parties || []).map((party) => r.renderPartyLink(party)).join(', ');
+            const parties = (entry.parties || []).map((party) => r.renderPartyLink(party, appearanceOf(party)?.partySlug, appearanceOf(party)?.date)).join(', ');
             const profiles = (entry.officialProfiles || []).map((profile) => `<li><a href="${esc(profile.url)}" target="_blank" rel="noopener noreferrer">${esc(profile.source || profile.label || profile.url)}</a></li>`).join('');
             cardFactsHtml = `<dl class="catalogue-detail__facts catalogue-detail__facts--card">
                 ${(entry.parties?.length ?? 0) > 1 || !entry.latestParty ? fact((entry.parties?.length ?? 0) > 1 ? 'Parties' : 'Party', parties) : ''}
@@ -661,8 +664,8 @@ export class EntityPageMethods {
                     kind: 'text',
                     cellClass: 'election-party-cell',
                     cellStyle: (row) => `--party-colour:${row.partyColour || MAP_COLOURS.swatch}`,
-                    getValue: (row) => (row.party ? partyFullName(row.party) : 'Independent'),
-                    render: (row) => (row.party ? r.renderPartyLink(row.party) : partyLabelHtml('Independent', esc))
+                    getValue: (row) => (row.party ? partyFullName(row.party, row.date) : 'Independent'),
+                    render: (row) => (row.party ? r.renderPartyLink(row.party, row.partySlug, row.date) : partyLabelHtml('Independent', esc))
                 },
                 { key: 'status', label: 'Result', kind: 'text', getValue: (row) => row.status || null, render: resultHtml },
                 votesColumn('firstPref'),

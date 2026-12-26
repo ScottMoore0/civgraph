@@ -252,13 +252,13 @@ export function partyHeadlineCards(rows = [], { max = 4 } = {}) {
  * @param {{ normalise?: (value: unknown) => string }} [options]
  */
 export function leadingPartyOf(result = {}, { normalise = (v) => String(v || '').toLowerCase() } = {}) {
-  /** @type {Map<string, { party: unknown, votes: number, colour: unknown, counted: boolean }>} */
+  /** @type {Map<string, { party: unknown, partyId: unknown, votes: number, colour: unknown, counted: boolean }>} */
   const totals = new Map();
   for (const candidate of result.candidates || []) {
     // Nothing printed and nothing inferred is "No label" (packages/core/src/election-domain.mjs NO_LABEL), never Independent.
     const party = candidate.party || 'No label';
     const key = normalise(party);
-    const current = totals.get(key) || { party, votes: 0, colour: candidate.colour || null, counted: false };
+    const current = totals.get(key) || { party, partyId: candidate['partyId'] || null, votes: 0, colour: candidate.colour || null, counted: false };
     const votes = candidate.firstPrefs ?? candidate.votes;
     if (hasNumber(votes)) { current.votes += Number(votes); current.counted = true; }
     if (!current.colour && candidate.colour) current.colour = candidate.colour;
@@ -274,11 +274,13 @@ export function leadingPartyOf(result = {}, { normalise = (v) => String(v || '')
   if (!ranked.length) {
     // No votes recorded (an unopposed return): the winner's party, and no figures.
     const party = result.winnerParty || result.leadingParty || elected[0]?.party || '';
-    return { party, colour: result['winnerColour'] || result.leadingColour || result.colour || null, votes: null, pct: null, valid, elected };
+    const partyId = (result.candidates || []).find((c) => c.party === party)?.['partyId'] || null;
+    return { party, partyId, colour: result['winnerColour'] || result.leadingColour || result.colour || null, votes: null, pct: null, valid, elected };
   }
   const top = /** @type {(typeof ranked)[number]} */ (ranked[0]);
   return {
     party: top.party,
+    partyId: top.partyId,
     colour: top.colour || result.leadingColour || result.colour || null,
     votes: top.votes,
     pct: valid ? top.votes / valid * 100 : null,

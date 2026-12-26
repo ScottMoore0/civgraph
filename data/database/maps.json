@@ -465,51 +465,14 @@
       ]
     },
     {
-      "id": "referendums",
-      "name": "Referendum Counting Areas",
-      "segments": [
-        {
-          "classIds": [
-            "ni-referendum-areas"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "osni-50k-transport",
-      "name": "OSNI 1:50,000 Transport",
-      "scope": "Northern Ireland",
-      "category": "transport",
-      "segments": [
-        {
-          "mapIds": [
-            "osni-transport-text-labels",
-            "osni-transport-points"
-          ]
-        }
-      ]
-    },
-    {
       "id": "osni-ortho-coverage",
       "name": "Coastline from OSNI Orthophotos",
       "scope": "Northern Ireland",
       "category": "osni-reference",
       "segments": [
         {
-          "mapIds": [
-            "osni-ortho-coverage-2003",
-            "osni-ortho-coverage-2004",
-            "osni-ortho-coverage-2005",
-            "osni-ortho-coverage-2006",
-            "osni-ortho-coverage-2007",
-            "osni-ortho-coverage-2008",
-            "osni-ortho-coverage-2009",
-            "osni-ortho-coverage-2012",
-            "osni-ortho-coverage-2014",
-            "osni-ortho-coverage-2016",
-            "osni-ortho-coverage-2017",
-            "osni-ortho-coverage-2019",
-            "osni-ortho-coverage-2020"
+          "classIds": [
+            "ni-coastline-orthophotos"
           ]
         }
       ]
@@ -568,6 +531,27 @@
         "lgd-1993",
         "lgd-1984",
         "lgd-1972"
+      ]
+    },
+    {
+      "id": "ni-coastline-orthophotos",
+      "name": "Coastline from OSNI Orthophotos",
+      "scope": "Northern Ireland",
+      "category": "osni-reference",
+      "maps": [
+        "osni-ortho-coverage-2020",
+        "osni-ortho-coverage-2019",
+        "osni-ortho-coverage-2017",
+        "osni-ortho-coverage-2016",
+        "osni-ortho-coverage-2014",
+        "osni-ortho-coverage-2012",
+        "osni-ortho-coverage-2009",
+        "osni-ortho-coverage-2008",
+        "osni-ortho-coverage-2007",
+        "osni-ortho-coverage-2006",
+        "osni-ortho-coverage-2005",
+        "osni-ortho-coverage-2004",
+        "osni-ortho-coverage-2003"
       ]
     },
     {
@@ -14200,8 +14184,7 @@
         "division",
         "ED",
         "1944",
-        "Dublin",
-        "placeholder"
+        "Dublin"
       ],
       "style": {
         "color": "#1B5E20",
@@ -16448,7 +16431,7 @@
         "Tailte Éireann"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland_2026-12-25.fgb"
       },
       "style": {
         "color": "#169B62",
@@ -16461,7 +16444,16 @@
         "1921"
       ],
       "labelProperty": "Name",
-      "date": "1921-05-03"
+      "date": "1921-05-03",
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "eu-referendum-2016",

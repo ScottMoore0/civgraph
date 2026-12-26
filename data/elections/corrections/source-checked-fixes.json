@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
+    "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
     "roi-local-2026-10-18": "Irish local elections checked against IrelandElection.com (the independent check) and ElectionsIreland.org (the site Civgraph's figures were first taken from): winners not marked as elected, seat counts, quotas, and contests imported with no candidates or no votes, filled only where every candidate has a first preference that adds up to the page's valid poll and the winners equal the seats. Fills for 1974, 1979 and 1985 apply when those years are published.",
     "dail-byelections-2026-10-18": "D\u00e1il by-elections 2009-2021 imported with second-count figures as first preferences, missing candidates or a stray row, checked against ElectionsIreland.org and Wikipedia.",
@@ -115,7 +116,11 @@
     "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so.",
     "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers).",
     "byelection-party-2026-12-24": "The party of one candidate at the Galway West by-election of 22 May 2026, from the official results book (reported by the owner, 24 Dec 2026).",
-    "w67-ballot-names-2026-12-25": "Names that Civgraph had wrong, found in comparing the Statements of Persons Nominated printed in newspapers from 1965 to 1989 and settled by the official result booklets: Gerard McGettrick (Laganbank, 1985 and 1989), Samuel Miller (Limavady Town, 1985), and Joseph O'Hagan and Alister Black (Armagh, 1982). The other names on those notices are in data/elections/ballot-names.json."
+    "w67-ballot-names-2026-12-25": "Names that Civgraph had wrong, found in comparing the Statements of Persons Nominated printed in newspapers from 1965 to 1989 and settled by the official result booklets: Gerard McGettrick (Laganbank, 1985 and 1989), Samuel Miller (Limavady Town, 1985), and Joseph O'Hagan and Alister Black (Armagh, 1982). The other names on those notices are in data/elections/ballot-names.json.",
+    "area-names-2026-12-26": "Two electoral areas of the Irish council elections whose names the import misspelt, as the Department's results books of 1974 to 1999 head them (Skibbereen; Muinebheag in 1974, Muinebeag from 1979) and, for 1960 and 1967, as the census tables of 1961 and 1971 print them. Spellings the books themselves used in a given year (Castleblaney 1979, Ennistymon 1974 to 1985) are left.",
+    "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
+    "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
+    "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026)."
   },
   "records": [
     {
@@ -18027,6 +18032,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "area-names-2026-12-26"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/muinebhheag.json",
       "source": {
         "title": "Carlow County Council: (Mhuinebeag) 1974 Local Election Results, Counts, Transfers",
@@ -18037,6 +18045,11 @@
       "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 3203, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebheag"
+        },
         {
           "op": "replaceCandidates",
           "candidates": [
@@ -19888,6 +19901,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "area-names-2026-12-26"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/skibereen.json",
       "source": {
         "title": "Cork County Council: (Skibbereen) 1974 Local Election Results, Counts, Transfers",
@@ -19898,6 +19914,11 @@
       "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 15323, and 7 elected for 7 seats.",
       "category": "gap-fill",
       "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Skibbereen"
+        },
         {
           "op": "replaceCandidates",
           "candidates": [
@@ -33655,6 +33676,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "area-names-2026-12-26"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/muinebhheag.json",
       "source": {
         "title": "Carlow County Council: (Mhuinebeag) 1979 Local Election Results, Counts, Transfers",
@@ -33665,6 +33689,11 @@
       "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 3596, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 4), which gives Tony O'Brien's label as F.F., Fianna F\u00e1il (not Independent).",
       "category": "gap-fill",
       "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebeag"
+        },
         {
           "op": "replaceCandidates",
           "candidates": [
@@ -33816,7 +33845,7 @@
       "additionalSources": [
         {
           "publisher": "Department of the Environment",
-          "title": "Local Elections, 1979, p. 4 (Muinebhheag LEA, Carlow County Council)",
+          "title": "Local Elections, 1979, p. 4 (Muinebeag LEA, Carlow County Council)",
           "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=12",
           "accessed": "2026-12-07"
         }
@@ -35524,6 +35553,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "area-names-2026-12-26"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/skibereen.json",
       "source": {
         "title": "Cork County Council: (Skibbereen) 1979 Local Election Results, Counts, Transfers",
@@ -35534,6 +35566,11 @@
       "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 16441, and 7 elected for 7 seats.",
       "category": "gap-fill",
       "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Skibbereen"
+        },
         {
           "op": "replaceCandidates",
           "candidates": [
@@ -53060,6 +53097,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "area-names-2026-12-26"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/muinebhheag.json",
       "source": {
         "title": "Carlow County Council: (Mhuinebeag) 1985 Local Election Results, Counts, Transfers",
@@ -53070,6 +53110,11 @@
       "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 4513, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebeag"
+        },
         {
           "op": "replaceCandidates",
           "candidates": [
@@ -55680,6 +55725,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "area-names-2026-12-26"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/skibereen.json",
       "source": {
         "title": "Cork County Council: (Skibbereen) 1985 Local Election Results, Counts, Transfers",
@@ -55690,6 +55738,11 @@
       "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 15662, and 7 elected for 7 seats.",
       "category": "gap-fill",
       "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Skibbereen"
+        },
         {
           "op": "replaceCandidates",
           "candidates": [
@@ -92793,6 +92846,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 24",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1954, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 15th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 9 candidates, first preferences adding up to the valid poll of 40,509, and 4 elected for 4 seats.",
@@ -92970,8 +93029,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 10128
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -92997,6 +93074,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 25",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1957, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 16th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 36,093, and 4 elected for 4 seats.",
@@ -93135,8 +93218,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 9024
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -93162,6 +93263,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 17",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1961, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 17th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 33,618, and 4 elected for 4 seats.",
@@ -93300,8 +93407,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 8405
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -93327,6 +93452,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (April, 1965) for Eighteenth Dáil and Bye-Elections to Seventeenth Dáil (1961-1965), pp. 3 and 17",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1966)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/18thDail_April1965_ByeElections17th_1961_1965.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1965, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 18th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 34,399, and 4 elected for 4 seats.",
@@ -93465,8 +93596,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 8600
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -240046,6 +240195,26 @@
         "url": "https://electionsireland.org/result.cfm?election=1961&cons=103",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 12",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Dictionary of Irish Biography, 'O'Riordan, Michael (Micheál; Mick)'",
+          "publisher": "Royal Irish Academy",
+          "url": "https://www.dib.ie/biography/oriordan-michael-micheal-mick-a9433",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Liam Weeks, 'We Don't Like (to) Party. A Typology of Independents in Irish Political Life, 1922-2007', vol. 24, no. 1 (2009), p. 26",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907180802551068",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 13 candidates, first preferences adding up to the valid poll of 32,124, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -240242,8 +240411,24 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5355
+        },
+        {
+          "op": "candidate",
+          "name": "Michael O'Riordan",
+          "set": {
+            "party": "Irish Workers' League",
+            "Party_As_Printed": "W.L."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@Michael O'Riordan": 3
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The volume prints W.L. and expands it as Workers' League. It is the Irish Workers' League: O'Riordan was its general secretary, and Weeks, from the newspapers of the day, lists the League's one candidate of 1961. The biography uses the name it took in March 1962, the Irish Workers' Party. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -240254,6 +240439,14 @@
         "url": "https://electionsireland.org/result.cfm?election=1961&cons=105",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 14",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 14 candidates, first preferences adding up to the valid poll of 33,572, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -240463,8 +240656,24 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5596
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Christle",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@Joseph Christle": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -241529,6 +241738,14 @@
         "url": "https://electionsireland.org/result.cfm?election=1957&cons=103",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 14",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 11 candidates, first preferences adding up to the valid poll of 31,927, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -241699,8 +241916,24 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5322
+        },
+        {
+          "op": "candidate",
+          "name": "John Murphy",
+          "set": {
+            "party": "Independent Unemployed Worker",
+            "Party_As_Printed": "Ind. U.W."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@John Murphy": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -242900,6 +243133,32 @@
         "url": "https://electionsireland.org/result.cfm?election=1954&cons=105",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 12",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Nationalist and Leinster Times, 15 May 1954, p. 3 (Mr O'Riordan, candidate of the Irish Workers' League)",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CNT19540515.1.3",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Dictionary of Irish Biography, 'O'Riordan, Michael (Micheál; Mick)'",
+          "publisher": "Royal Irish Academy",
+          "url": "https://www.dib.ie/biography/oriordan-michael-micheal-mick-a9433",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Irish Independent, 28 April 1954, p. 8 (a meeting of the new party, Cine Gael; Myles Heffernan its candidate), and 10 May 1954, p. 10 (Cine Gael candidate for Dublin South-West); Evening Herald, 2 April 1954, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19540510.1.10",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 13 candidates, first preferences adding up to the valid poll of 43,651, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -243096,8 +243355,33 @@
           "op": "set",
           "path": "meta.quota",
           "value": 7276
+        },
+        {
+          "op": "candidate",
+          "name": "Michael O'Riordan",
+          "set": {
+            "party": "Irish Workers' League",
+            "Party_As_Printed": "I.W.L."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Myles Heffernan",
+          "set": {
+            "party": "Cine Gael",
+            "Party_As_Printed": "C.G."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@Michael O'Riordan": 3,
+        "party@Myles Heffernan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The newspaper was read in the search extracts of the Irish Newspaper Archives, not on the page. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961. The newspapers were read in the search extracts of the Irish Newspaper Archives, not on the page. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -274726,11 +275010,54 @@
             "Status": "Elected",
             "Occurred_On_Count": "11"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Sheena Conn",
+          "set": {
+            "Name_Display": "Shena Conn",
+            "Name_Parts": {
+              "first": "Shena",
+              "last": "Conn"
+            }
+          }
         }
       ],
-      "reason": "Londonderry elected 7 members in 1973, not 6: Glenn Barr, Michael Canavan and Sheena Conn were elected at the last count with John Hume, Hugh Logue, Leslie Morrell and William Douglas, as the Chief Electoral Officer's result sheet gives (quota 8,308 on a valid poll of 66,463).",
+      "reason": "Londonderry elected 7 members in 1973, not 6: Glenn Barr, Michael Canavan and Shena Conn were elected at the last count with John Hume, Hugh Logue, Leslie Morrell and William Douglas, as the Chief Electoral Officer's result sheet gives (quota 8,308 on a valid poll of 66,463).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Sheena Conn is Shena Elizabeth Conn: Walker's volume (1973 and 1975), the 1975 result booklet and the notice of April 1975 agree on Shena; the 1973 booklet, p. 29, prints \"Sheena E.\" Owner's \"Yes\", 26 Dec 2026. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "additionalSources": [
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 86",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        },
+        {
+          "title": "Northern Ireland Convention Election results, 1975 (PDF p. 23: \"CONN, Shena E.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112712/http://www.eoni.org.uk/getmedia/b760cf3f-1f17-4de7-9596-229fde33f4bb/ni_convention_election_results_1975-3",
+          "kind": "official",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Belfast News Letter, 16 April 1975, p. 13 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Irish News, 16 April 1975, p. 8 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "alsoBatches": [
+        "w67-ballot-names-3-2026-12-26"
+      ],
+      "figureSources": {
+        "all": 1,
+        "candidates@Sheena Conn": 2
+      }
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -277232,11 +277559,54 @@
             "Status": "Elected",
             "Occurred_On_Count": "12"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Sheena Conn",
+          "set": {
+            "Name_Display": "Shena Conn",
+            "Name_Parts": {
+              "first": "Shena",
+              "last": "Conn"
+            }
+          }
         }
       ],
       "reason": "Michael Canavan and James McClure were also elected for Londonderry at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheena Conn is Shena Elizabeth Conn: the notice, the result booklet and Walker's volume agree on Shena. Owner's \"Yes\", 26 Dec 2026. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "additionalSources": [
+        {
+          "title": "Northern Ireland Convention Election results, 1975 (PDF p. 23: \"CONN, Shena E.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112712/http://www.eoni.org.uk/getmedia/b760cf3f-1f17-4de7-9596-229fde33f4bb/ni_convention_election_results_1975-3",
+          "kind": "official",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Belfast News Letter, 16 April 1975, p. 13 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Irish News, 16 April 1975, p. 8 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 90",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "alsoBatches": [
+        "w67-ballot-names-3-2026-12-26"
+      ],
+      "figureSources": {
+        "all": 1,
+        "candidates@Sheena Conn": 2
+      }
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -291200,6 +291570,12 @@
           "publisher": "Irish Republican Digital Archive (archive.org)",
           "url": "https://archive.org/details/march-9fb9313bc7",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil and Bye-Elections to Twentieth Dáil (1973-1977), pp. 3 and 58",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so.",
@@ -291215,8 +291591,24 @@
             "partyBasis": "printed Sinn F\u00e9in; the registered Sinn F\u00e9in of 1971-77 was the Official organisation (Walker, Parliamentary Election Results in Ireland 1918-92, p. 100)",
             "Party_Name": "Sinn F\u00e9in (Official)"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Ite Ni Chionnaith",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@Tomas MacGiolla": 1,
+        "party@Ite Ni Chionnaith": 4
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -291347,7 +291739,14 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "additionalSources": [],
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil, pp. 3 and 22",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
       "category": "party-labels",
       "operations": [
@@ -291359,8 +291758,24 @@
             "Party_As_Printed": "SFWP",
             "Party_Name": "Sinn F\u00e9in The Workers' Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@Tomas MacGiolla": 1,
+        "party@John Montgomery": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -291587,7 +292002,14 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "additionalSources": [],
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil, pp. 3 and 49",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
       "category": "party-labels",
       "operations": [
@@ -291599,8 +292021,24 @@
             "Party_As_Printed": "SFWP",
             "Party_Name": "Sinn F\u00e9in The Workers' Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Seamus Costello",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@John McManus": 1,
+        "party@Seamus Costello": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -292029,6 +292467,12 @@
           "publisher": "Royal Irish Academy",
           "url": null,
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 11",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Sinn F\u00e9in (the Provisional party) stood seven candidates, none elected, 16,894 first preferences (An Phoblacht/Republican News, 25 February 1982): McElwaine, O'Connell, Lynch, Burke, McGirl, Browne and Doyle. Sinn F\u00e9in was not a registered party, so the ballot showed no description (official results). Sinn F\u00e9in is shown as an inferred label.",
@@ -292044,8 +292488,24 @@
             "partyBasis": "Sinn F\u00e9in candidate (An Phoblacht/Republican News, 25 February 1982, p. 6); unregistered, so the ballot showed no description",
             "Party_Name": "Sinn F\u00e9in"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Brigid Makowski",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@Joseph O'Connell": 2,
+        "party@Brigid Makowski": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -294417,11 +294877,35 @@
           "publisher": "History of Parliament Trust",
           "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/wigram-sir-robert-1773-1843",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 13",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
         }
       ],
-      "operations": [],
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "168"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 29 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 13)"
+        }
+      ],
       "internalNote": "HoP (Fisher 2009), Wexford 1820-32: 7 Aug 1830 WILLIAM WIGRAM 31, Sir Edward Cholmeley Dering 28; Dering seated on petition 21 Feb 1831. William Wigram's entry gives Wexford 1830 - 21 Feb 1831; Sir Robert Wigram's ends at 15 Mar 1830 (he won the 3 Jun 1829 by-election and was unseated on petition). Our Walker transcription (p. 61, page flagged as skewed) reads 'Sir Robert Wigram' here, probably carried from the 1829 entry; check the printed page. The row already carries sourcePersonId wikipedia:William Wigram. 2026-11-03: printed Walker page checked (PDF page 62, printed p. 45, By-elections/General election 1830 continuation): it prints 'Sir Robert Wigram'. Rename NOT applied; both readings recorded in sourceNote.",
-      "sourceNote": "Walker (Parliamentary Election Results in Ireland, 1801-1922, p. 45) prints the member returned on 7 August 1830 as Sir Robert Wigram, 31 votes to Sir Edward Cholmondeley Dering's 28, unseated on petition with Dering declared elected on 21 February 1831. The History of Parliament (1820-1832, Wexford, and its entries for both brothers) gives the 1830 member as William Wigram (1780-1858); Sir Robert had sat for Wexford only from June 1829 to March 1830. The name is left as Walker prints it."
+      "sourceNote": "Walker (Parliamentary Election Results in Ireland, 1801-1922, p. 45) prints the member returned on 7 August 1830 as Sir Robert Wigram, 31 votes to Sir Edward Cholmondeley Dering's 28, unseated on petition with Dering declared elected on 21 February 1831. The History of Parliament (1820-1832, Wexford, and its entries for both brothers) gives the 1830 member as William Wigram (1780-1858); Sir Robert had sat for Wexford only from June 1829 to March 1830. The name is left as Walker prints it.",
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "figureSources": {
+        "electorate": 4
+      }
     },
     {
       "batch": "result-corrections-2026-11-02",
@@ -373536,7 +374020,7 @@
       "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/tobercurry.json",
       "source": {
         "publisher": "Department of the Environment",
-        "title": "Local Elections, 1985, p. 156 (Tobercurry* LEA, Sligo County Council)",
+        "title": "Local Elections, 1985, p. 156 (Tobercurry LEA, Sligo County Council)",
         "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=166",
         "accessed": "2026-12-07"
       },
@@ -471119,16 +471603,6 @@
       "category": "figures",
       "operations": [
         {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
-        },
-        {
-          "op": "set",
-          "path": "electorateSource",
-          "value": ""
-        },
-        {
           "op": "candidate",
           "name": "John Henry North",
           "set": {
@@ -471140,10 +471614,21 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "79"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "96"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 10)"
         }
       ],
       "alsoBatches": [
-        "w59-papers-owner-2026-12-18"
+        "w59-papers-owner-2026-12-18",
+        "parliamentary-returns-2026-12-25"
       ],
       "additionalSources": [
         {
@@ -471158,8 +471643,20 @@
           "publisher": "Royal Irish Academy",
           "kind": "academic",
           "accessed": "2026-12-18"
+        },
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 10",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
         }
-      ]
+      ],
+      "figureSources": {
+        "votes@John Henry North": 1,
+        "totalPoll": 1,
+        "electorate": 4
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471231,25 +471728,41 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 351 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 351 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "351"
+        },
+        {
+          "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "650"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Poll",
-          "value": "351"
+          "value": "Persons entitled to vote, as returned on 29 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 11)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "additionalSources": [
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 11",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "totalPoll": 1,
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471261,25 +471774,41 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 69 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 69 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "69"
+        },
+        {
+          "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "242"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Poll",
-          "value": "69"
+          "value": "Persons entitled to vote, as returned on 26 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 13)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "additionalSources": [
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 13",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "totalPoll": 1,
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -473642,8 +474171,34 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "2062"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2139"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832 (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 16)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "additionalSources": [
+        {
+          "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 16",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244941-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "totalPoll": 1,
+        "electorate": 2
+      }
     },
     {
       "batch": "w59-stooks-smith-voted-2026-12-18",
@@ -482058,6 +482613,12 @@
           "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
           "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
           "accessed": "2026-12-23"
+        },
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', vol. 25, no. 4 (2010), entry 'Socialist Party of Ireland III'",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "The ballot read Sinn Féin The Workers' Party: the registered name changed from Sinn Féin on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn Féin' read as the Provisional party. Matt Merrigan and Billy Keegan stood for the Socialist Labour Party, not as Independents: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
@@ -482098,11 +482659,28 @@
             "Party_As_Printed": "S.L.P.",
             "Party_Name": "Socialist Labour Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Eamonn Farrell",
+          "set": {
+            "party": "Socialist Party of Ireland",
+            "Party_As_Printed": "S.P."
+          }
         }
       ],
       "alsoBatches": [
-        "w64-papers-2026-12-23"
-      ]
+        "w64-papers-2026-12-23",
+        "w68-party-labels-2026-12-26"
+      ],
+      "figureSources": {
+        "party@Proinsias de Rossa": 1,
+        "party@Michael Kenny": 1,
+        "party@Matthew Merrigan": 3,
+        "party@William Keegan": 3,
+        "party@Eamonn Farrell": 3
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. S.P. is the Socialist Party of Ireland founded in January 1971, registered 1978 to 1982, which stood in 1981 (Coakley); not the later Socialist Party."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -482168,11 +482746,27 @@
             "Party_As_Printed": "S.L.P.",
             "Party_Name": "Socialist Labour Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
       ],
       "alsoBatches": [
-        "w64-papers-2026-12-23"
-      ]
+        "w64-papers-2026-12-23",
+        "w68-party-labels-2026-12-26"
+      ],
+      "figureSources": {
+        "party@Mick Finnegan": 1,
+        "party@Tomas MacGiolla": 1,
+        "party@Ivor Nolan": 3,
+        "party@John Montgomery": 3
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "arith-audit-2026-11-11",
@@ -482355,9 +482949,24 @@
             "Party_Name": "Independent Labour",
             "Party_Colour": ""
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard McIntyre",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
       ],
-      "internalNote": "Official volume read on the page images (pp. 21, 50, 54); the newspapers seen in search extracts of the Irish Newspaper Archives. The book prints press figures, so its Labour total is 186,412. Owner approval of 23 Dec 2026, on a second source."
+      "internalNote": "Official volume read on the page images (pp. 21, 50, 54); the newspapers seen in search extracts of the Irish Newspaper Archives. The book prints press figures, so its Labour total is 186,412. Owner approval of 23 Dec 2026, on a second source. Read on the page image. Owner's \"I approve\", 26 Dec 2026.",
+      "figureSources": {
+        "party@Noel C Browne": 4,
+        "party@Gerard McIntyre": 1
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ]
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482402,9 +483011,24 @@
             "Party_As_Printed": "S.L.P.",
             "Party_Name": "Socialist Labour Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Curley",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
       ],
-      "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026."
+      "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026. Read on the page image. Owner's \"I approve\", 26 Dec 2026.",
+      "figureSources": {
+        "party@Noel C Browne": 1,
+        "party@John Curley": 1
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ]
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482450,6 +483074,2387 @@
         }
       ],
       "internalNote": "Noel Thomas stood for Independent Ireland: the official book prints \"Thomas, Noel (IndI)\" and gives IndI as Independent Ireland. The import had Identity Ireland, another party. Reported by the owner, 24 Dec 2026; the other 16 candidates' parties agree with the book."
+    },
+    {
+      "batch": "area-names-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/muinebhheag.json",
+      "source": {
+        "title": "Local Elections, 1991, p. 4",
+        "publisher": "Department of the Environment"
+      },
+      "category": "name",
+      "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebeag"
+        }
+      ],
+      "internalNote": "The results book heads this area MUINEBEAG."
+    },
+    {
+      "batch": "area-names-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/skibereen.json",
+      "source": {
+        "title": "Local Elections, 1991, p. 30",
+        "publisher": "Department of the Environment"
+      },
+      "category": "name",
+      "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Skibbereen"
+        }
+      ],
+      "internalNote": "The results book heads this area SKIBBEREEN."
+    },
+    {
+      "batch": "area-names-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-11/muinebhheag.json",
+      "source": {
+        "title": "Local Elections, 1999",
+        "publisher": "Department of the Environment and Local Government"
+      },
+      "category": "name",
+      "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebeag"
+        }
+      ],
+      "internalNote": "The results book heads this area MUINEBEAG."
+    },
+    {
+      "batch": "area-names-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-11/skibereen.json",
+      "source": {
+        "title": "Local Elections, 1999",
+        "publisher": "Department of the Environment and Local Government"
+      },
+      "category": "name",
+      "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Skibbereen"
+        }
+      ],
+      "internalNote": "The results book heads this area SKIBBEREEN."
+    },
+    {
+      "batch": "area-names-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-23/mhuinebeag.json",
+      "source": {
+        "title": "Census of Population of Ireland 1961, Volume I, Table 6: population of each county electoral area",
+        "publisher": "Central Statistics Office"
+      },
+      "category": "name",
+      "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebeag"
+        }
+      ],
+      "internalNote": "The table prints Muinebeag for the area of this election."
+    },
+    {
+      "batch": "area-names-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1967-06-28/mhuinebeag.json",
+      "source": {
+        "title": "Census of Population of Ireland 1971, Volume I, Table 15: population of each county electoral area",
+        "publisher": "Central Statistics Office"
+      },
+      "category": "name",
+      "operations": [
+        {
+          "op": "set",
+          "path": "constituency",
+          "value": "Muinebeag"
+        }
+      ],
+      "internalNote": "The table prints Muinebeag for the area of this election."
+    },
+    {
+      "batch": "w67-ballot-names-2-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/local-government/1986-05-21/erne-east.json",
+      "source": {
+        "title": "Statement of Persons Nominated and Notice of Poll, Erne East by-election to Fermanagh District Council, 21 May 1986, read from the page image",
+        "publisher": "Fermanagh Herald, 26 April 1986, p. 9 (page supplied by Phelim Birch)",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Erne East (District Electoral Area)",
+          "publisher": "Wikipedia (citing The Impartial Reporter)",
+          "url": "https://en.wikipedia.org/w/index.php?title=Erne_East_(District_Electoral_Area)&oldid=1390992081",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "names",
+      "figureSources": {
+        "candidates@Sheila Reihill": 1,
+        "candidates@Thomas Johnston": 1,
+        "candidates@Brian McCaffrey": 1
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Reihill",
+          "set": {
+            "candidateName": "Sheila Reihill",
+            "Firstname": "Sheila",
+            "Surname": "Reihill"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Johnston",
+          "set": {
+            "candidateName": "Thomas Johnston",
+            "Firstname": "Thomas",
+            "Surname": "Johnston"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "McCaffrey",
+          "set": {
+            "candidateName": "Brian McCaffrey",
+            "Firstname": "Brian",
+            "Surname": "McCaffrey"
+          }
+        }
+      ],
+      "internalNote": "The Electoral Office's result sheet prints only REIHILL, JOHNSTON and McCAFFREY. The notice gives Sheila Mary Reihill, Thomas Johnston and Brian McCaffrey, and Wikipedia's table of the by-election has the same three names with the sheet's votes (3,210, 3,082 and 1,269). John Reihill, SDLP, stood in Erne East in 1985. Wikipedia dates the poll 28 May 1986; the notice and the sheet give 21 May. The Impartial Reporter page it cites was not seen."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/carlow-kilkenny.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 14",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Nolan",
+          "set": {
+            "party": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/cavan.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 43",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick O'Reilly",
+          "votes": 3597,
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The candidate of 3,597 first preferences; the other Patrick O'Reilly, of Fine Gael, had 4,280."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/cork-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 27",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Biggane",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/donegal-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 45",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John J Nugent",
+          "set": {
+            "party": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/kerry-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 29",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Finucane",
+          "set": {
+            "party": "Clann na Talmhan",
+            "Party_As_Printed": "C.-T."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/meath.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 21",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Election notice of Matt Cullen, 'Young Ireland, Independent', Meath, general election of 18 May 1954 (image)",
+          "publisher": "Irish Election Literature",
+          "url": "https://irishelectionliterature.com/2011/09/22/matt-cullen-young-ireland-1954-general-election-meath/",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Matthew Cullen",
+          "set": {
+            "party": "Young Ireland",
+            "Party_As_Printed": "Y.I."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Matthew Cullen": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His own notice calls him 'Young Ireland, Independent'. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/monaghan.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 46",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Haslett",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/cork-south.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 29",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Dineen",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/cork-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 26",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Florence Wycherley",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/donegal-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 46",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Frank Morris",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/kerry-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 30",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Finucane",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/limerick-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 32",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Martin Ward",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/monaghan.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 47",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Houston",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/roscommon.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 42",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Jack McQuillan",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/dublin-county.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 23",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Seán Dunne",
+          "set": {
+            "party": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/dublin-north-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 10",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', vol. 25, no. 4 (2010), entry 'Christian Democratic Party'",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Seán Loftus",
+          "set": {
+            "party": "Christian Democrat",
+            "Party_As_Printed": "C.D."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Seán Loftus": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. Coakley: Loftus stood under this label in 1961, before he founded the party in January 1962. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/dublin-south-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Election advertisement of Noël Browne, National Progressive Democrats, Dublin South-East, general election of 1961",
+          "publisher": "Irish Election Literature",
+          "url": "https://irishelectionliterature.com/2018/08/23/keep-the-doctor-in-the-house-noel-browne-national-progressive-democrats-1961-general-election-dublin-south-east/",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Dictionary of Irish Biography (2009), vol. 1, 'Browne, Noël'",
+          "publisher": "Royal Irish Academy and Cambridge University Press",
+          "url": null,
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel C Browne",
+          "set": {
+            "party": "National Progressive Democrat",
+            "Party_As_Printed": "N.P.D."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Noel C Browne": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. He and Jack McQuillan founded the party in May 1958 and left it for Labour in November 1963. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/kerry-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 27",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Finucane",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/roscommon.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 39",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Dictionary of Irish Biography (2009), vol. 6, 'McQuillan, John (Jack)'",
+          "publisher": "Royal Irish Academy and Cambridge University Press",
+          "url": null,
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Jack McQuillan",
+          "set": {
+            "party": "National Progressive Democrat",
+            "Party_As_Printed": "N.P.D."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Jack McQuillan": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. He and Noël Browne founded the party in May 1958 and left it for Labour in November 1963. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-south.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3 and 24",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', vol. 25, no. 4 (2010), entry 'Socialist Party of Ireland III'",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Denis O'Connor",
+          "set": {
+            "party": "Socialist Party of Ireland",
+            "Party_As_Printed": "S.P."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Denis O'Connor": 1
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. S.P. is the Socialist Party of Ireland founded in January 1971, registered 1978 to 1982, which stood in 1981 (Coakley); not the later Socialist Party."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/cork-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Lane",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/dublin-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 21",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Curley",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Anthony O'Hara",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/dn-laoghaire.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 29",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Marion Kennedy",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Osgur Breathnach",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/limerick-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 36",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Gilligan",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-05-25/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (November, 1982) for Twenty-Fourth Dáil and Bye-Elections to Twenty-Third Dáil (March-November 1982), pp. 3 and 57",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1983)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Tomas MacGiolla",
+          "set": {
+            "party": "Workers' Party",
+            "Party_As_Printed": "W.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The volume says the name changed from Sinn Féin The Workers' Party on 30 April 1982."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-11-24/cork-south-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (November, 1982) for Twenty-Fourth Dáil, pp. 3 and 15",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1983)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Lane",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-11-24/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (November, 1982) for Twenty-Fourth Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1983)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/cork-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel Murphy",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dublin-north-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 23",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Alison Larkin",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dublin-south-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 25",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Deirdre Buggle",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Wall",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Bridin O'Connor",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jean Roche",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dn-laoghaire.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 30",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Ann McGoldrick",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/kerry-south.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 34",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Marcus Counihan",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/limerick-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 37",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Declan O'Lehane",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/wicklow.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 50",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Liam de Siuin",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1989-06-15/cork-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1989) for Twenty-Sixth Dáil, pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1990)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/26thDail_June1989.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel Murphy",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1989-06-15/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1989) for Twenty-Sixth Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1990)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/26thDail_June1989.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/cork-north-central.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Gerry Duffy",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/donegal-north-east.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 17",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Doherty",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/dublin-north-west.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 23",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joe MacDonough",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/wicklow.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 49",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Hartnett",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1994-11-10/cork-south-central.json",
+      "source": {
+        "title": "28th Dáil General Election, June, 1997: Election Results and Transfer of Votes, pp. 5 and 72",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1998)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Brian McEnery",
+          "set": {
+            "party": "Natural Law Party",
+            "Party_As_Printed": "N.L.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1997-06-06/kerry-south.json",
+      "source": {
+        "title": "28th Dáil General Election, June, 1997: Election Results and Transfer of Votes, pp. 5 and 33",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1998)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Gleeson",
+          "set": {
+            "party": "South Kerry Independent Alliance",
+            "Party_As_Printed": "S.K.I.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w67-ballot-names-3-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/fermanagh-and-south-tyrone.json",
+      "source": {
+        "title": "UK Parliamentary election, 1979: results (PDF p. 17: \"Currie, Joseph Austin\", \"Independent S.D.L.P.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112621/http://www.eoni.org.uk/getmedia/23c06d0b-e88b-40be-a44b-9965be02ed0a/parliamentary_election_results_1979",
+        "kind": "official",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, UK Parliamentary election of 3 May 1979, read from the page image",
+          "publisher": "Irish News, 23 April 1979, p. 6 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 32: \"Ind SDLP\"",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Austin Currie",
+          "set": {
+            "Party_Name": "Independent SDLP",
+            "Party_As_Printed": "Independent S.D.L.P.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "internalNote": "Imported as Independent Nationalist. The result booklet, the notice and Walker's volume agree; read on the page images. Owner's \"Yes\", 26 Dec 2026."
+    },
+    {
+      "batch": "w67-ballot-names-3-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1987-06-11/belfast-north.json",
+      "source": {
+        "title": "UK Parliamentary election, 1987: results (PDF p. 20: \"Seawright, George\", \"Protestant Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112334/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987",
+        "kind": "official",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, UK Parliamentary election of 11 June 1987, read from the page image",
+          "publisher": "Belfast Telegraph, 29 May 1987, p. 19 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 37: \"Prot U\"",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "George Seawright",
+          "set": {
+            "Party_Name": "Protestant Unionist",
+            "Party_As_Printed": "Protestant Unionist",
+            "Party_Colour": "#d46a4c"
+          }
+        }
+      ],
+      "internalNote": "Imported as Independent Unionist. The result booklet, the notice and Walker's volume agree; read on the page images. A description on the ballot of 1985 to 1997, not the Protestant Unionist Party that became the Democratic Unionist Party in 1971 (party_registry.json protestant-unionist-1985). Owner's \"Yes\", 26 Dec 2026."
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-04-14/antrim.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2157"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1842-02-14/bandon.json",
+      "source": {
+        "title": "Returns of parliamentary electors in Ireland, 1842-3 (Parliamentary Papers 1844, xliii, 323), p. 34",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246130-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "478"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register in January 1842 who could vote then or within six months (House of Commons return, Parliamentary Papers 1844, xliii, 323, p. 34)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1843-02-17/cavan.json",
+      "source": {
+        "title": "Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843 (H.C. 1843 (203), l, 259), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246004-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2056"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1843 (House of Commons return, H.C. 1843 (203), l, 259, p. 7)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1843-02-17/monaghan.json",
+      "source": {
+        "title": "Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843 (H.C. 1843 (203), l, 259), p. 21",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246004-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2140"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1843 (House of Commons return, H.C. 1843 (203), l, 259, p. 21)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1844-02-10/tipperary.json",
+      "source": {
+        "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246131-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2602"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1844 (House of Commons return, H.C. 1844 (435), xliii, 503, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1845-02-21/tipperary.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 33",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2447"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 33)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-03-02/mayo.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 32",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1381"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 32)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-05-30/newry.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "517"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-08-01/limerick-city.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1144"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-08-08/downpatrick.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "236"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-02-20/ennis.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "191"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 7)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-03-26/roscommon.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3774"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-07-17/donegal.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4307"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1873-02-15/armagh.json",
+      "source": {
+        "title": "Returns from the parliamentary boroughs and counties of Ireland of area, valuation, population and number of electors (H.C. 1874 (45), liii, 557), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1250128-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "7044"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register in force in 1873 (House of Commons return, H.C. 1874 (45), liii, 557, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-06-27/fermanagh.json",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244941-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1429"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832; no total is printed, and the classes printed add to it (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-07-03/county-wexford.json",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 21",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244941-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2907"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832 (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 21)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-12-24/county-louth.json",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244941-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "863"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832 (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 15)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-20/lisburn.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "203"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-23/tyrone.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 16",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2493"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 16)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-27/portarlington.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 14",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "188"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 14)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-28/county-sligo.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1093"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 15)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-30/cavan.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2050"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-01-31/cork-city.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4472"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-07-10/dungarvan.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "429"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-07-31/dundalk.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "503"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-09-12/clonmel.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "539"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1847-12-18/kilkenny-city.json",
+      "source": {
+        "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246664-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "448"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-01-05/lisburn.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "188"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-02-12/kinsale.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "139"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-12/tyrone.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "5692"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-13/kildare.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2774"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-13/londonderry.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4305"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-24/dungannon.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "158"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1885-01-12/tipperary.json",
+      "source": {
+        "title": "Return of the population, valuation and registered voters of each county, city and borough in Ireland (H.C. 1884 (164), lxii, 221), p. 2",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1251800-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "8829"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Registered voters, returned in 1884 (House of Commons return, H.C. 1884 (164), lxii, 221, p. 2)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/armagh.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 25 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/athlone.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "71"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 1 April 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/belfast.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/clonmel.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "105"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 25 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/dundalk.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "32"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 10)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/kinsale.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "64"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 28 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/new-ross.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "32"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/waterford-city.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1286"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned in 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/belfast.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "additionalSources": [
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 69",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "The electorate was shown as 5,907 (from Wikipedia's election box). The House of Commons return of electors who could vote before 1 May 1841 (p. 4) and Walker (p. 69) both print 4,234.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4234"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1847-07-29/cork-city.json",
+      "source": {
+        "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246664-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "additionalSources": [
+        {
+          "title": "Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203), p. 9",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1246518-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "The electorate was shown as 3,574 (Wikipedia; Walker, p. 76, prints the same). The House of Commons return of 1848 (p. 9) gives that number for 1 February 1848, after the election. For 1 February 1847, the register in force, it and the return of 1847 (p. 5) both print 4,965.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4965"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
+        }
+      ]
     }
   ]
 }
