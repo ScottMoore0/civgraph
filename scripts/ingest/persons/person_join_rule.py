@@ -234,14 +234,20 @@ def read_rows(path):
         return list(csv.DictReader(fh))
 
 
+def pair_of(a, b):
+    """The two candidacies of a listed join, whichever comes first. The asterisk ElectionsIreland.org sets after some
+    areas is no part of the name: the results leave it off since 26 Dec 2026, and the list of 23 Dec 2026 has it."""
+    return frozenset(x.rstrip('*') for x in (a, b))
+
+
 def allowance(persons_dir):
     """allowed(person, a, b): the join was there before the rule, or someone has checked it."""
     from kept_apart import split_keys
-    before = {(r['person_id'], frozenset((r['a'], r['b']))) for r in read_rows(os.path.join(persons_dir, 'joins-before-the-rule.csv'))}
+    before = {(r['person_id'], pair_of(r['a'], r['b'])) for r in read_rows(os.path.join(persons_dir, 'joins-before-the-rule.csv'))}
     by_places = collections.defaultdict(set)
     for pid, pair in before:
         by_places[pair].add(int(pid))
-    reviewed = {frozenset((r['a'], r['b'])) for r in read_rows(os.path.join(persons_dir, 'person_joins_reviewed.csv')) if (r.get('evidence') or '').strip()}
+    reviewed = {pair_of(r['a'], r['b']) for r in read_rows(os.path.join(persons_dir, 'person_joins_reviewed.csv')) if (r.get('evidence') or '').strip()}
     confirmed = [(split_keys(r.get('keep_keys')), split_keys(r.get('drop_keys')))
                  for r in read_rows(os.path.join(persons_dir, 'person_id_confirmed_merges.csv'))]
     by_key = collections.defaultdict(list)
@@ -270,7 +276,7 @@ def allowance(persons_dir):
         return {q for k in x['keys'] for q in prior.get(k, ())}
 
     def allowed(pid, a, b):
-        pair = frozenset((a['place'], b['place']))
+        pair = pair_of(a['place'], b['place'])
         was = before_split(a) & before_split(b)
         if pair in reviewed or any(p == pid or now(p) == pid or p in was for p in by_places.get(pair, ())):
             return True

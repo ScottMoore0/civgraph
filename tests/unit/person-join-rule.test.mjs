@@ -121,6 +121,16 @@ print(json.dumps([al(10, r('e1|A'), r('e5|B')), al(20, r('e5|B'), r('e1|A')), al
   if (out) assert.deepEqual(out, [true, true, false, true, false, true, false, true, false, false]);
 });
 
+test('PJR-06a a listed join holds when the area has lost the asterisk ElectionsIreland.org set after its name', (t) => {
+  const out = runPython(t, `${PRELUDE}
+import tempfile, os
+d = tempfile.mkdtemp()
+open(os.path.join(d, 'joins-before-the-rule.csv'), 'w', encoding='utf-8').write('person_id,name,reason,facts,gap,a,b\\n10,X,name only,,4,e1|A,e5|Celbridge*\\n')
+al = p.allowance(d)
+print(json.dumps([al(10, c(1950, place='e1|A', keys=''), c(1950, place='e5|' + x, keys='')) for x in ('Celbridge', 'Celbridge*', 'Naas')]))`);
+  if (out) assert.deepEqual(out, [true, true, false]);
+});
+
 test('PJR-07 the list of joins from before the rule only shrinks, and every checked join has its evidence', () => {
   const lines = readFileSync(new URL('data/elections/persons/joins-before-the-rule.csv', REPO), 'utf8').trim().split('\n');
   assert.equal(lines[0], 'person_id,name,reason,facts,gap,a,b');

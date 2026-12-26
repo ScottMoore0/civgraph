@@ -289,7 +289,10 @@ test('every ballot-paper label with an occupation, a slip or a doubled party is 
 test('the Republic and the Dail keep their labels', () => {
   // Sinn Féin Workers' was folded into the Workers' Party before batch 4c, by the owner's ruling
   // of 2 November 2026 (one party under its names of the time), Dail candidacies with it.
-  const earlier = new Set(["Sinn Féin Workers'"]);
+  // "Irish Republican Socialist Party" is the label the owner approved on 26 December 2026 for the nine Dáil
+  // candidacies the official volumes print as I.R.S.P. (the 60 party labels, item 19: "I approve"); Browse
+  // lists it under IRSP, the same party.
+  const earlier = new Set(["Sinn Féin Workers'", 'Irish Republican Socialist Party']);
   const touched = candidates.filter((c) => isNotNi(c.file)
     && ((foldedTo.has(c.party) && !earlier.has(c.party)) || (foldedTo.has(c.printed) && !earlier.has(c.printed))));
   assert.deepEqual(touched.map((c) => `${c.file}: ${c.name} ${c.party}`), [], 'no Dail or Republic candidacy reads or prints a folded label');
