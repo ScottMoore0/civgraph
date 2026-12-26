@@ -278,5 +278,5 @@ export default definePlugin({
       network: true,
     },
   },
-  helpers: ['ef_offices.py', 'journal_offices_evidence.py', 'journal_offices_national.py', 'polite-fetch.mjs'],
+  helpers: ['birth_date_rule.py', 'ef_offices.py', 'journal_offices_evidence.py', 'journal_offices_national.py', 'polite-fetch.mjs'],
 });
