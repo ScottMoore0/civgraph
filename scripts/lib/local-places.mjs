@@ -1,9 +1,9 @@
 // @ts-check
 /**
- * Whether a text names a place on somebody's own computer: a drive letter (before a
- * folder, or the word "drive"), a drive audit, a user's folder or a synced folder. No public record may (owner, 25 Dec
- * 2026: "ensure that no records are put publicly which mention a D: drive audit"). Web addresses,
- * labels that end in a colon ("Atlas: ...") and a letter before a line break are not places.
+ * Whether a text names a place on somebody's own computer: a drive letter (before a folder or the
+ * word "drive"), an audit of a drive, a user's folder or a synced folder. No public record may
+ * (owner, 25 Dec 2026). Web addresses, labels that end in a colon ("Atlas: ...") and a letter before
+ * a line break are not places.
  */
 
 /** @typedef {{ what: string, at: number, text: string }} LocalPlace */

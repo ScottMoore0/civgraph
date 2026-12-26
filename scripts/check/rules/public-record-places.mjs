@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { REPO_ROOT, recordPaths } from '@civgraph/config/node';
 import { localPlacesIn } from '../../lib/local-places.mjs';
 
-export const ROOTS = ['data', 'render/metadata', 'site', 'packages/registries/src/browser', 'tests/records/fixtures'];
+export const ROOTS = ['data', 'render/metadata', 'site', 'packages/registries/src/browser', 'tests'];
 const TEXT = /\.(?:json|jsonl|ndjson|geojson|csv|tsv|txt|md|html|xml|svg)$/;
 const JSON_TEXT = /\.(?:json|jsonl|ndjson|geojson)$/;
 
