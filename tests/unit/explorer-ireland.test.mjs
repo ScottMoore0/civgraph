@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { baronyTable, countyTable, differenceRows, figure, placeTable } from '../../scripts/ingest/census/explorer-ireland.mjs';
-import { baronyLabel, baronyLines, parishLines } from '../../scripts/ingest/census/density-1821-1831.mjs';
+import { baronyLabel, baronyLines, corrected, parishLines } from '../../scripts/ingest/census/density-1821-1831.mjs';
 
 const file = (name) => parseCsv(readFileSync(`scripts/ingest/census/explorer/ireland-1821-1831-${name}.csv`, 'utf8')).rows;
 const readings = file('counties');
@@ -92,15 +92,39 @@ test('the density tables: each area once, its people those of the printed rows, 
     const { header, rows: lines } = parseCsv(readFileSync(entry.csv, 'utf8'));
     for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
     assert.equal(new Set(lines.map((r) => r[entry.csvKeyColumn])).size, lines.length, entry.id);
-    const made = level === 'barony' ? baronyLines(areas.barony, baronies, rows, year) : parishLines(areas.parish, rows, year);
+    const made = level === 'barony' ? baronyLines(areas.barony, baronies, rows, year) : parishLines(areas.parish, corrected(rows, file('corrections')), year);
     assert.deepEqual(lines.map((r) => header.map((h) => r[h])), made.slice(1).map((l) => l.map(String)));
     const used = areas[level].filter((a) => a.census === String(year)).flatMap((a) => (level === 'barony' ? a.baronies.split(';') : a.rows.split(' ')));
     assert.equal(new Set(used).size, used.length, entry.id);
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-2.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-3.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
+});
+
+test('a slip of the press is corrected only where the males and females add to the figure used', () => {
+  for (const c of file('corrections')) {
+    const row = rows.find((r) => r.census === c.census && r.row === c.row);
+    assert.equal(row.persons, c.printed);
+    assert.equal(Number(row.males) + Number(row.females), Number(c.used));
+  }
+  assert.throws(() => corrected(rows, [{ census: '1831', row: '4.32', measure: 'persons', printed: '1', used: '2' }]), /the reading is not 1/);
+});
+
+test('no parish is shown on its name alone, each printed row is used once, and parishes counted together share a figure', () => {
+  for (const year of ['1821', '1831']) {
+    const lines = areas.parish.filter((a) => a.census === year);
+    for (const key of ['rows', 'area_id']) {
+      const ids = lines.flatMap((a) => a[key].split(key === 'rows' ? ' ' : ';'));
+      assert.equal(new Set(ids).size, ids.length, `${year} ${key}`);
+    }
+    assert.deepEqual(lines.filter((a) => a.shown === 'yes' && /name/.test(a.matched_by)), []);
+    assert.ok(lines.filter((a) => a.shown === 'yes').flatMap((a) => a.area_id.split(';')).length > (year === '1821' ? 2100 : 2200));
+  }
+  // The census counted Barnane, Killoskehan and Burrisnafarney (775, 601 and 501 people in the books after it) as Barnane.
+  const barnane = areas.parish.find((a) => a.census === '1831' && a.map_names.startsWith('Barnane'));
+  assert.equal(barnane.map_names, 'Barnane-Ely;Killoskehan;Borrisnafarney');
 });
 
 test('a parish that changed barony is counted with its ground: out of one barony, into one other at most', () => {
