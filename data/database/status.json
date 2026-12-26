@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T16:25:51.187Z",
+  "generatedAt": "2026-12-26T19:08:58.429Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2162,11 +2162,11 @@
         "id": "land-divisions",
         "name": "Historic Geographies",
         "totals": {
-          "known": 11,
-          "complete": 11,
+          "known": 16,
+          "complete": 16,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 7
+          "versions": 6
         },
         "series": [
           {
@@ -2185,6 +2185,30 @@
             "versions": 0
           },
           {
+            "id": "civil-parishes-baronies",
+            "name": "Baronies",
+            "scope": "Ireland",
+            "shelf": "land-divisions",
+            "years": null,
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "civil-parishes-civil-parishes",
+            "name": "Civil Parishes",
+            "scope": "Ireland",
+            "shelf": "land-divisions",
+            "years": null,
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "counties-provinces",
             "name": "Provinces",
             "scope": "Ireland",
@@ -2198,30 +2222,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
-          },
-          {
-            "id": "civil-parishes-baronies",
-            "name": "Baronies",
-            "scope": "Ireland",
-            "shelf": "land-divisions",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
-            "id": "civil-parishes-civil-parishes",
-            "name": "Civil Parishes",
-            "scope": "Ireland",
-            "shelf": "land-divisions",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "townlands-townlands",
@@ -3707,7 +3707,7 @@
           "complete": 90,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 3
+          "versions": 4
         },
         "series": [
           {
@@ -3861,7 +3861,7 @@
             "complete": 3,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 1
+            "versions": 2
           },
           {
             "id": "cycling-and-walking-cycle-network",
@@ -4508,8 +4508,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 58,
-          "complete": 58,
+          "known": 59,
+          "complete": 59,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4560,8 +4560,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 4,
-            "complete": 4,
+            "known": 5,
+            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
