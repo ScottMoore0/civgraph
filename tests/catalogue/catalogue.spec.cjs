@@ -1278,7 +1278,7 @@ test('N25 descriptions: an opened row, an election and a map Details page say wh
   const byElections = new Set(catalogue.elections.filter((e) => e.kind === 'by-election').map((e) => e.key));
   const memberOf = new Map(GROUPED.flatMap((g) => g.members.map((m) => [m.election, g.id])));
   // A Context text alone also makes the fold (the European elections in Northern Ireland).
-  const contexts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/election-contexts.json'), 'utf8'));
+  const contexts = { elections: Object.assign({}, ...['election-contexts', 'election-context-quotations'].map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, `data/catalogue/${file}.json`), 'utf8')).elections)) };
   const described = new Set([...Object.keys(desc.elections), ...Object.keys(texts.elections), ...Object.keys(contexts.elections)].filter((key) => !byElections.has(key)).map((key) => memberOf.get(key) || key));
   for (const g of GROUPED) if (g.about) described.add(g.id);
   await expect.poll(() => pane(page).locator('.cn-erow:has(.cn-erow__about)').evaluateAll((rows) => new Set(rows.map((r) => r.getAttribute('data-cn-election'))).size)).toBe(described.size);

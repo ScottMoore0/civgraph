@@ -11,6 +11,7 @@
  *   apart; the controller passes itself, which the check holds to this interface.
  * - CatalogueApp: what it reads of the map app (window.__civgraphTest2.app, packages/map/app/app.js).
  */
+import type { Quotation } from '../../../ui/src/templates/components/index.js';
 import type { Book } from '../data-service.js';
 import type { MapRecord } from '../ui-controller-types.d.ts';
 import type { Catalogue, CatalogueElection, CatalogueMapRecord, CatalogueMember, CatalogueSeries, PersonRow } from './search.js';
@@ -110,8 +111,8 @@ export interface CatalogueAbout {
   by?: string;
   /** in place of `by` under a text the program wrote: "Generated from Civgraph's records" */
   credit?: string;
-  /** an election's Context section, in its author's words */
-  context?: { text: string[]; by: string };
+  /** an election's Context section: its author's words, quotations with their sources, or both */
+  context?: { text?: string[]; by?: string; quotations?: Quotation[] };
 }
 
 /** A map of the catalogue as its row draws it (the document's `maps`, by id). */
