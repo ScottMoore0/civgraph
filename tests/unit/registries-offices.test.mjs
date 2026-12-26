@@ -78,10 +78,10 @@ test('offices: dated jurisdictions: a tenure must fall within a period of its of
   assert.equal(president?.institution, 'party-sinn-fein');
   assert.ok(tenuresOfOffice(registry, 'sinn-fein-president').some((t) => (t.start || '').startsWith('1917')));
   const spokes = registry.offices.offices.filter((o) => o.id.startsWith('sinn-fein-spokesperson-'));
-  assert.equal(spokes.length, 38);   // 35, Taoiseach and Whip from the yearbooks (w59-academic), and Brexit from the 2018 front bench (w60-data)
+  assert.equal(spokes.length, 49);   // 35, Taoiseach and Whip from the yearbooks (w59-academic), Brexit from the 2018 front bench (w60-data), and 11 from the 2002 list (w65-nealon)
   assert.ok(spokes.every((o) => o.institution === 'party-sinn-fein' && o.jurisdiction === 'ireland'));
-  // 46, 12 from the 2013 front bench a second source settled (w58-facts) and 35 yearbook tenures (w59-academic), one of them the same term as a 2013 one, and two more confirmed on the page images (w60-data: Brexit 2018, transport 2011)
-  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 94);
+  // 46, 12 from the 2013 front bench a second source settled (w58-facts) and 35 yearbook tenures (w59-academic), one of them the same term as a 2013 one, and two more confirmed on the page images (w60-data: Brexit 2018, transport 2011), and 14 of June 2002 (w65-nealon)
+  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 108);
   assert.ok(spokes.some((o) => tenuresOfOffice(registry, o.id).some((t) => t.startBy === '2012-12-31')));
   // a 2013 Dáil spokesperson tenure passes the checker
   const in2013 = clone();

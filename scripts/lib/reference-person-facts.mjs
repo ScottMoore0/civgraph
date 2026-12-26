@@ -3,15 +3,17 @@
  * person id in data/elections/persons/reference-offices.json, reference-occupations.json and
  * reference-relations.json.
  *
- * Today the one work is Henry Boylan's Dictionary of Irish Biography (3rd edition, 1998),
- * which is in copyright: the files hold FACTS ONLY (an office, its years, a relation),
- * each cited to the work and page, never the work's text.
+ * The works (Henry Boylan's Dictionary of Irish Biography, How Ireland Voted, Nealon's Guides
+ * and journal articles) are in copyright: the files hold FACTS ONLY (an office, its years, a
+ * relation), each cited to the work and page, never the work's text.
  *
  * Same rule as reference-dates.json: a reference work fills in what Civgraph's better
  * sources do not show and never replaces them. The data files already leave out seats
  * Civgraph's own election results show; here a Commons seat is also dropped when the
  * person has a History of Parliament biography, whose seat list is the better source.
  */
+
+import { formatSpan } from './facts-model.mjs';
 
 const COMMONS = 'House of Commons of the United Kingdom';
 
@@ -52,10 +54,21 @@ export function referenceOffices(doc, personId, { hasHop = false } = {}) {
       office: row.value,
       ...(row.start ? { start: String(row.start) } : {}),
       ...(row.end ? { end: String(row.end) } : {}),
+      ...heldSpan(row),
       ...(row.body ? { body: row.body } : {}),
       ...(row.constituency ? { constituency: row.constituency } : {}),
       source: referenceCitation(row.source),
     }));
+}
+
+/**
+ * The years as the page shows them, where one end is not known: "from 1979", "until 1985", as a
+ * tenure's are. Without it an office held since 1979 read as held in 1979.
+ * @param {ReferenceRow} row
+ * @returns {{ held?: string }}
+ */
+function heldSpan({ start, end }) {
+  return Boolean(start) === Boolean(end) ? {} : { held: formatSpan(start ? String(start) : null, end ? String(end) : null) };
 }
 
 /**
