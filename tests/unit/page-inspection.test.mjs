@@ -13,6 +13,7 @@ test('a sound page has no faults, and its links are handed back', () => {
 
 test('each fault a reader would meet is named', () => {
   assert.deepEqual(rules('<p>Born undefined</p>'), ['code-words']);
+  assert.deepEqual(rules('<p>Boundaries where the entity is undefined.</p>'), [], 'the word itself, in a sentence');
   assert.deepEqual(rules('<p>{count} seats</p>'), ['code-words']);
   assert.deepEqual(rules('<p>F\ufffdile</p>'), ['mojibake']);
   assert.deepEqual(rules('<p>x</p>', ''), ['title']);

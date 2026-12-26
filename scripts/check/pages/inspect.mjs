@@ -10,7 +10,7 @@ const HEADING = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g;
 /** What counts as something under a heading besides words: a picture, a control, or a box a script fills. */
 const MEDIA = /<(?:img|svg|canvas|iframe|video|audio|input|select|textarea|button|object)\b|\bdata-(?:island|lazy|src|fill|mount)\b|aria-live=|aria-busy=/;
 /** Code's words, which no reader should see. */
-const CODE_WORDS = /\bundefined\b|\bNaN\b|\[object \w+\]|Invalid Date|\bInfinity\b|&(?:amp|lt|gt|quot|#39);|\$\{|\{\{|(?<![\w/])\{[a-z][\w.]*\}/;
+const CODE_WORDS = /(?<!\b(?:is|are|was|were|be|left) )\bundefined\b|\bNaN\b|\[object \w+\]|Invalid Date|\bInfinity\b|&(?:amp|lt|gt|quot|#39);|\$\{|\{\{|(?<![\w/])\{[a-z][\w.]*\}/;
 /** UTF-8 read as Windows-1252 ("Ã©", "â€™"), and the replacement character. */
 const MOJIBAKE = /Ã[\u0080-\u00bf]|â€|Â[\u00a0-\u00bf]|\ufffd/;
 

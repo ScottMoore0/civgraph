@@ -12,7 +12,7 @@
  *   node scripts/check/pages.mjs --jobs 4            workers
  *
  * The report, with every fault and its address, is tmp/pages-report.json. What the pages' scripts do
- * is not seen here: tests/browser/ does that.
+ * is not seen here: the browser tests do that.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
