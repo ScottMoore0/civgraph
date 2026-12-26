@@ -46,9 +46,10 @@ REGISTER_FROM = BLOCKS[0][0]
 OWN = lambda i: any(a <= int(i) <= b for a, b in BLOCKS)
 TAG = '@w67-council-directories'
 DESCRIPTION = (
-    "Council members, poor law guardians and office-holders named in directories of 1868 to 1925: Tempest's Annual (Louth, with the chairmen of the councils of south "
-    "Monaghan, south Armagh and Newry) 1916-1925, Kilgannon's Almanac (Sligo) 1906, Thom's Directory (the corporations and the high sheriffs) 1884, Guy's "
-    'Directory (Cork and its towns) 1875-76 and the Newry directory of 1868. A directory shows who was in post when it was compiled, not who was elected: '
+    "Council members, town commissioners, poor law guardians and office-holders named in directories of 1820 to 1925: Tempest's Annual (Louth, with the chairmen of the councils of south "
+    "Monaghan, south Armagh and Newry) 1916-1925, Kilgannon's Almanac (Sligo) 1906, Thom's Directory (corporations, town commissioners, poor law "
+    "unions, lieutenants and high sheriffs of all Ireland) 1857 and 1884, Guy's Directory (Cork, its towns and its boards of guardians) 1875-76, the Newry directory of 1868 "
+    "and Pigot's Directory (the heads and clerks of the old corporations) 1820. A directory shows who was in post when it was compiled, not who was elected: "
     'startBy is the first that names the person, stillInPostOn the last of an unbroken run of the directories read; no start or end is known. '
     'Written by scripts/ingest/facts/import_council_directories.py (w67-council-directories, owner instruction of 25 Dec 2026).')
 LOUTH = 'https://apps.louthcoco.ie/'
@@ -61,6 +62,8 @@ BOOKS = {
     'sligo1906a': ("Kilgannon's Almanac for North Connaught, 1906", 'Internet Archive', 'https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown'),
     'thom1884': ("Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884", 'Internet Archive', 'https://archive.org/details/vol1884thomsoffi00unse'),
     'guy1875': ("Francis Guy's County and City of Cork Directory, 1875-76", 'Internet Archive', 'https://archive.org/details/francisguyscount00guycuoft'),
+    'thom1857': ("Thom's Irish Almanac and Official Directory, 1857", 'Internet Archive', 'https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857'),
+    'pigot1820': ("Pigot's Commercial Directory of Ireland, Scotland, and the Four most Northern Counties of England, 1820", 'Internet Archive', 'https://archive.org/details/commercialdirect1820dire'),
     'newry1868': ('Directory and Hand-book for Newry, 1868', 'Internet Archive', 'https://archive.org/details/directoryhandboo00unse'),
 }
 # the county councils Civgraph has already, by the id their offices use
@@ -78,6 +81,9 @@ SEATS = {'alderman': ('Alderman of', 'councillor'), 'councillor': ('Member of', 
 BOARD = '-board-of-guardians'
 BOARD_KINDS = {'council-chair': 'chair', 'council-vice-chair': 'chair'}
 LORD_MAYORS = {'dublin-corporation'}
+# the head of an old corporation by the name the town used (one office of a town, w68-old-mayors has the same ids): office id = stem-town;
+# a deputy mayor's is stem-town-corporation, for a council of today may have the plain one
+TOWN_HEADS = {'sovereign': 'Sovereign of', 'vice-sovereign': 'Vice-Sovereign of', 'provost': 'Provost of', 'deputy-mayor': 'Deputy Mayor of'}
 
 
 CANDIDATE = "name, ward and date: elected to the council on 15 January 1920 (its minute book, p. 121)"
@@ -104,6 +110,12 @@ def office_of(oid, councils, on_site=()):
     for stem, (label, kind) in COUNTY_OFFICES.items():
         if oid.startswith(stem + '-'):
             return f'{label} of {place(oid[len(stem) + 1:])}', COUNTIES['id'], kind
+    if oid.startswith('sheriff-'):   # the sheriffs of a city before 1841, two a year
+        return f'Sheriff of {place(oid[8:])}', COUNTIES['id'], 'high-sheriff'
+    for stem, label in TOWN_HEADS.items():
+        town = oid[len(stem) + 1:].removesuffix('-corporation')
+        if oid.startswith(stem + '-') and f'{town}-corporation' in councils:
+            return f'{label} {councils[f"{town}-corporation"].split(" Corporation")[0]}', f'{town}-corporation', 'mayor'
     for stem, (label, kind) in SEATS.items():
         cid = oid[len(stem) + 1:]
         if oid.startswith(stem + '-') and cid in HELD_COUNCILS:

@@ -10,12 +10,12 @@ const tenures = json('data/offices/tenures/council-directories.json').tenures;
 const offices = json('data/offices/offices.json');
 const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => (+p.personId >= 918001 && +p.personId <= 919999) || (+p.personId >= 923001 && +p.personId <= 926999));
 const nameOf = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
-const YEARS = ['1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
+const YEARS = ['1820', '1856', '1857', '1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
 /** The names on one council's list in one directory. @param {string} officeId @param {string} year */
 const listed = (officeId, year) => tenures.filter((t) => t.officeId === officeId && t.startBy <= year && (t.stillInPostOn || t.startBy) >= year);
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
-  assert.equal(tenures.length, 3979);
+  assert.equal(tenures.length, 5520);
   for (const t of tenures) {
     assert.ok(t.start === null && t.end === null, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
@@ -46,7 +46,7 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length, 3651);
+  assert.equal(persons.length, 4999);
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
@@ -54,20 +54,21 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
     if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size, 94);
+  assert.equal(joined.size, 147);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });
 
+// Lodge and Place are the surnames of two men.
 test('no address, no occupation and no title of courtesy reaches the site', () => {
-  for (const p of persons) for (const n of [p.displayName, ...p.aliases]) assert.ok(!/\b(street|road|house|esq|lodge|terrace|place)\b|\(/i.test(n), n);
+  for (const p of persons) for (const n of [p.displayName, ...p.aliases]) assert.ok(['Richard F. Lodge', 'George G. Place'].includes(n) || !/\b(street|road|house|esq|lodge|terrace|place)\b|\(/i.test(n), n);
   for (const t of tenures) assert.ok(!/\b(street|road|terrace|lodge|house)\b/i.test((t.note || '').replace(/[\w' .-]+ Ward/g, '')), `${t.id}: ${t.note}`);
 });
 
 test('every office is Irish and in an institution the site has', () => {
   const ids = new Set(tenures.map((t) => t.officeId));
   const mine = offices.offices.filter((/** @type {any} */ o) => ids.has(o.id));
-  assert.equal(mine.length, 1098);
+  assert.equal(mine.length, 1148);
   for (const o of mine) {
     assert.ok(offices.institutions.some((/** @type {any} */ i) => i.id === o.institution), o.id);
     if (/^(town-)?clerk-|^secretary-/.test(o.id)) assert.equal(o.kind, 'official', o.id);
@@ -121,5 +122,22 @@ test("Dundalk's election of 15 January 1920: the return's candidates and members
     const surnames = (/** @type {string[]} */ names) => names.map((n) => (n.split(' ').at(-1) || '').toLowerCase().replace(/^m[ac']*/, 'm')).sort();
     const printed = members.filter((t) => (t.note || '').includes(c.constituency.replace('Dundalk ', '')));
     assert.deepEqual(surnames(printed.map((t) => String(nameOf.get(t.personId) || (t.personId === '100501' ? 'Peter Hughes' : '')))), surnames(elected.map((/** @type {any} */ x) => x.name)), c.constituency);
+  }
+});
+
+test('the corporations of 1857 and Waterford in 1820, whole as printed', () => {
+  // Dublin: 15 wards of an alderman and three councillors; Cork: 14 aldermen
+  assert.deepEqual(['alderman', 'councillor'].map((r) => listed(`${r}-dublin-corporation`, '1857').length), [15, 45]);
+  assert.equal(listed('alderman-cork-corporation', '1857').length, 14);
+  // the old corporation of Waterford: 18 aldermen and 19 common councilmen
+  assert.deepEqual(['alderman', 'councillor'].map((r) => listed(`${r}-waterford-corporation`, '1820').length), [18, 19]);
+  // the heads of the old towns by the names they had
+  for (const id of ['sovereign-armagh', 'sovereign-athlone', 'sovereign-kinsale', 'provost-bandon', 'provost-sligo']) assert.equal(listed(id, '1820').length, 1, id);
+});
+
+test('nothing is said of the years between two lists more than fifteen years apart', () => {
+  for (const t of tenures) if (t.stillInPostOn) {
+    const years = [...new Set(t.citations.map((c) => /, (\d{4})(-\d\d)?[ (]/.exec(c.title)?.[1]))].map(Number).sort();
+    for (let i = 1; i < years.length; i++) assert.ok(years[i] - years[i - 1] <= 16, t.id);
   }
 });
