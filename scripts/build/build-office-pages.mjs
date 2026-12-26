@@ -51,6 +51,8 @@ const KIND_LABELS = {
   viceroy: 'Viceroy', judge: 'Judge', official: 'Office of state', 'department-head': 'Head of a department',
   'chief-executive': 'Chief executive', 'church-leader': 'Church leader', 'party-officer': 'Party officer',
 };
+/** @type {Record<string, string>} an official by the body he served */
+const OFFICERS_OF = { council: 'Council officer', 'board-of-guardians': 'Officer of a board of guardians' };
 /** @type {Record<string, string>} */
 const JURISDICTIONS = { 'northern-ireland': 'Northern Ireland', ireland: 'Ireland', 'united-kingdom': 'United Kingdom', europe: 'Europe' };
 /** @type {Record<string, string>} */
@@ -110,8 +112,8 @@ function main() {
       // a council's committees wait behind a button of the offices list (site/browse/lists.js)
       councilCommittee: office.kind === 'council-committee' || undefined,
       jurisdiction: JURISDICTIONS[office.jurisdiction] || office.jurisdiction,
-      // a town clerk is an official of a council, not of the state
-      kind: office.kind === 'official' && institution.kind === 'council' ? 'Council officer' : KIND_LABELS[office.kind] || office.kind,
+      // a town clerk is an official of a council, not of the state, and a clerk of a union one of its guardians
+      kind: (office.kind === 'official' && OFFICERS_OF[String(institution.kind)]) || KIND_LABELS[office.kind] || office.kind,
       party: partySlug ? partyTitle(partySlug) : undefined,
       partySlug: partySlug || undefined,
       holderCount: holders.length,

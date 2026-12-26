@@ -13,7 +13,7 @@ export interface OfficesDocument {
   institutions: Array<{
     id: Slug;
     name: string;
-    kind: "government" | "legislature" | "council" | "party" | "civil-service" | "public-body" | "head-of-state" | "church";
+    kind: "government" | "legislature" | "council" | "board-of-guardians" | "party" | "civil-service" | "public-body" | "head-of-state" | "church";
     /** The institution's own jurisdiction, and the one its offices take unless they name another; for an institution with jurisdictions, one of theirs. */
     jurisdiction: Jurisdiction;
     /** Where an institution (a party organised on both sides of the border) acts in more than one jurisdiction: the periods, each dated and cited. An office's tenures must fall within a period of the office's jurisdiction (checkOffices). A northern-ireland period starts no earlier than partition, 3 May 1921. Without it, the institution's offices share its one jurisdiction. */
