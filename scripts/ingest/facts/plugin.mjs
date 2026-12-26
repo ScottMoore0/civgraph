@@ -19,6 +19,7 @@ export default definePlugin({
     { id: 'ulster-year-books', title: 'Ulster Year Book 1960-62 and 1973 (HMSO, Belfast)', publisher: 'HMSO', rights: 'OGL', note: 'Crown copyright; the owner reads them under the Open Government Licence (23 Dec 2026).' },
     { id: 'irish-almanacs', title: 'Irish Almanac and Yearbook of Facts 1997, 1998 and 1999 (Artcam)', publisher: 'Artcam Ireland', rights: 'facts-with-citation', note: 'The owner approved taking facts and data (23 Dec 2026); no text is copied and no scan is published.' },
     { id: 'ulster-street-directories', title: 'Belfast and Ulster street directories, 1843-1900 (Henderson; the Belfast and Province of Ulster Directory)', publisher: 'Public Record Office of Northern Ireland', url: 'https://www.nidirect.gov.uk/services/search-street-directories', rights: 'facts-with-citation', note: 'Names, offices and dates of office-holders only; no scan, no text, no address and no ordinary resident.' },
+    { id: 'council-directories', title: "Directories of Louth, Sligo, Cork, Dublin and Newry, 1868-1925 (Tempest's Annual, Dundalk; Kilgannon's Almanac, Sligo; Thom's Official Directory 1884; Guy's Cork Directory 1875-76; the Newry directory of 1868)", rights: 'facts-with-citation', note: 'Names, offices, wards and years only, each cited to its book and page; no scan, no text and no address is published. Tempest\'s Annual was read from the scans of Louth County Archives, the rest from the Internet Archive.' },
     { id: 'academic-papers-stage6', title: 'Journal articles and chapters on Irish elections, parties, offices and census figures (the core-PDFs extraction, stage 6)', rights: 'facts-with-citation', note: 'Held privately by the owner; facts and references only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 23 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
@@ -56,6 +57,7 @@ export default definePlugin({
     niYearbooks: { env: 'CIVGRAPH_NI_YEARBOOKS', description: 'the rows of the Northern Ireland Yearbooks as w64-yearbooks prepared them (yearbooks-import.csv: one a printed fact, its person matched by council, party and seat)' },
     booksOffices: { env: 'CIVGRAPH_BOOKS_OFFICES', description: 'the office holders of the Northern Ireland Yearbooks (all but the councils), the Ulster Year Books and the Irish Almanacs as w64-yearbooks prepared them (books-offices-import.json: institutions, offices, persons, tenures)' },
     ulsterDirectories: { env: 'CIVGRAPH_ULSTER_DIRECTORIES', description: 'the office-holders of the Belfast and Ulster street directories as w64-directories prepared them (import.json: people, tenures and councils, read by eye)' },
+    councilDirectories: { env: 'CIVGRAPH_COUNCIL_DIRECTORIES', description: 'the council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories as w67-council-directories prepared them (import.json: people, tenures and councils, read by eye)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -177,6 +179,12 @@ export default definePlugin({
     'ulster-directories': {
       title: 'Load the office-holders of the Belfast and Ulster street directories (data/offices/tenures/ulster-directories.json, 96 offices, persons from 912001)',
       argv: ['python', 'scripts/ingest/facts/import_ulster_directories.py', '--rows', '{input:ulsterDirectories}', '--write'],
+    },
+    // The owner's instruction of 25 Dec 2026 (w67-council-directories): the councils of Louth 1916-1925, Sligo 1906, the corporations
+    // of 1884 and Cork's towns in 1875. After ulster-directories, whose institutions (the councils of Newry, the county offices) it uses.
+    'council-directories': {
+      title: 'Load the council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories (data/offices/tenures/council-directories.json, 144 offices, persons from 918001)',
+      argv: ['python', 'scripts/ingest/facts/import_council_directories.py', '--rows', '{input:councilDirectories}', '--write'],
     },
     // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
     // complete from the start, each term on two sources read for this step (the table is in the importer). After every
