@@ -189895,12 +189895,12 @@
       "maxzoom": 12,
       "bounds": [
         [
-          51.4199027,
-          -10.5803779
+          51.4198973,
+          -10.6812354
         ],
         [
-          55.3829318,
-          -5.9945041
+          55.4469322,
+          -5.9962778
         ]
       ],
       "style": {
@@ -189909,11 +189909,17 @@
         "fillOpacity": 0.18,
         "weight": 3
       },
-      "references": [],
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/roi-1938.fgb"
+          "file": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb"
         }
       ],
       "sourceCredits": [
@@ -189946,8 +189952,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/roi-1938.fgb",
-      "sourceDatasetLayer": "roi-1938",
+      "sourceFile": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb",
+      "sourceDatasetLayer": "RepublicOfIreland",
       "popupProperties": [
         "Name",
         "Date"
@@ -189964,36 +189970,35 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/roi-1938.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/roi-1938-2026-12-25.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/roi-1938.fgb",
+        "sourceFile": "render/source-cache/vector-intake/roi-1938-2026-12-25.fgb",
         "bytes": 2062805,
         "files": 3294,
         "pbfFiles": 3293,
         "maxTileBytes": 21964
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
       "tilesFallback": "/render/tiles/generated/roi-1938/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/roi-1938-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/roi-1938-vector-test.pmtiles",
-        "bytes": 1450699,
+        "localPath": "render/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
+        "url": "/render/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
+        "bytes": 3061906,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-08-23T00:43:28.687Z",
+        "generatedAt": "2026-12-25T23:11:00.000Z",
         "fallback": "/render/tiles/generated/roi-1938/{z}/{x}/{y}.pbf",
-        "sourceSha256": "2b31eda48d44e523e21231da196d4181c119640d0182514eb73f3f4c87a588d9",
+        "sourceSha256": "aa36a3e2e9c40475b2424fc98f5062b3c8f488bbd5a4755f1acfecc709a1a37e",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/roi-1938-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/roi-1938-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-23T00:45:11.808Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
+        "localUrl": "/render/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles"
       },
       "promoteId": "Name",
       "idProperty": "Name",
       "featureIndexUrl": "/render/metadata/feature-indexes/roi-1938-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-areas-2026-12-15.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-2026-12-25.labels.geojson"
     },
     {
       "id": "roi-baronies-vector",
