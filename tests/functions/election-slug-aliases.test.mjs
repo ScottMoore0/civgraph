@@ -342,7 +342,7 @@ test('the double-spelled divisions take their official DED names: every round re
 // The contest files the November 2026 council rounds deleted, renamed or refiled (12cd5ac496,
 // 22c749eecb): their published addresses answer 301 to where the content lives now.
 const RETIRED = new Map([
-  // Skibbereen and Muinebeag, misspelt in twelve council contests (owner, 25 Dec 2026)
+  // Skibbereen and Muinebeag, misspelt in twelve council contests, as the Department and the census print them
   ['ireland-local-1960-06-23-mhuinebeag', 'ireland-local-1960-06-23-muinebeag'],
   ['ireland-local-1967-06-28-mhuinebeag', 'ireland-local-1967-06-28-muinebeag'],
   ['ireland-local-1974-06-18-muinebhheag', 'ireland-local-1974-06-18-muinebheag'],
