@@ -99,15 +99,19 @@ test('the density tables: each area once, its people those of the printed rows, 
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-3.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-4.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
 });
 
-test('a slip of the press is corrected only where the males and females add to the figure used', () => {
+test('a slip of the press is corrected only where the males and females, and the total of the barony, prove the figure used', () => {
   for (const c of file('corrections')) {
     const row = rows.find((r) => r.census === c.census && r.row === c.row);
     assert.equal(row.persons, c.printed);
     assert.equal(Number(row.males) + Number(row.females), Number(c.used));
+    const same = (r) => r.census === row.census && r.county === row.county && r.barony === row.barony;
+    const others = rows.filter((r) => same(r) && r.row !== row.row).reduce((sum, r) => sum + Number(r.persons), 0);
+    assert.equal(Number(baronies.find(same).persons) - others, Number(c.used));
+    assert.deepEqual([c.males_and_females, c.barony_total_less_other_rows], [c.used, c.used]);
   }
   assert.throws(() => corrected(rows, [{ census: '1831', row: '4.32', measure: 'persons', printed: '1', used: '2' }]), /the reading is not 1/);
 });

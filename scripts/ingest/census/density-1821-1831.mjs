@@ -13,7 +13,9 @@
  * A parish is shown only where its ground is confirmed (matched_by): the 1831 figure printed again for the same area by
  * Lewis (1837) or the Parliamentary Gazetteer (1844-46), or near the parish's 1841 figure. Where the census counted
  * parishes together, and their figures in those books add up to it, they share it. The figures with a slip of the
- * press are as corrected in -corrections.csv.
+ * press are as corrected in -corrections.csv, which gives the printed figure, the one used and its three proofs: the
+ * males and females, the printed total of the barony less its other rows, and the Comparative Abstract of both censuses.
+ * The table of the parishes prints both figures.
  *
  *   node scripts/ingest/census/density-1821-1831.mjs      then npm run build:owner-notes and build:data-entries
  */
@@ -30,7 +32,7 @@ import { MEASURES, baronyName, csvOf, figure, placeName } from './explorer-irela
 /** @typedef {{ census: string, rows: string, area_id: string, map_names: string, land_km2: string, shown: string, matched_by: string }} ParishArea */
 
 const YEARS = [1821, 1831];
-const EDITION = { barony: '2026-12-26-2', parish: '2026-12-26-3' };
+const EDITION = { barony: '2026-12-26-2', parish: '2026-12-26-4' };
 const SHOWN = ['persons', 'males', 'females', 'families', 'houses_inhabited', 'houses_uninhabited', 'houses_building'];
 const ABSTRACTS = /** @type {Record<number, { title: string, url: string }>} */ ({
   1821: { title: 'Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
@@ -49,7 +51,7 @@ export function corrected(rows, corrections) {
     if (!c) return row;
     const measure = String(c.measure);
     if (/** @type {Record<string, string>} */ (/** @type {unknown} */ (row))[measure] !== c.printed) throw new Error(`${c.census} row ${c.row}: the reading is not ${c.printed}`);
-    return { ...row, [measure]: String(c.used) };
+    return { ...row, [measure]: String(c.used), misprint: `${placeName(row).split(',')[0]}: ${Number(c.printed).toLocaleString('en-GB')} printed, ${Number(c.used).toLocaleString('en-GB')} used` };
   });
 }
 
@@ -107,7 +109,9 @@ export function baronyLines(areas, baronies, rows, year) {
 /** One line for each parish boundary. @param {ParishArea[]} areas @param {PrintedRow[]} rows @param {number} year */
 export function parishLines(areas, rows, year) {
   const by = new Map(rows.filter((r) => Number(r.census) === year).map((r) => [r.row, r]));
-  const lines = [['area_id', 'Geography', 'County', `Returned_as_${year}`, 'Counted_with', ...measureColumns(year), `People_per_km2_${year}`, 'Area_km2', 'Pages']];
+  const misprintOf = (/** @type {PrintedRow} */ r) => /** @type {{ misprint?: string }} */ (r).misprint;
+  const misprints = [...by.values()].some(misprintOf);
+  const lines = [['area_id', 'Geography', 'County', `Returned_as_${year}`, 'Counted_with', ...measureColumns(year), `People_per_km2_${year}`, 'Area_km2', 'Pages', ...(misprints ? ['Misprint'] : [])]];
   for (const area of areas.filter((a) => Number(a.census) === year && a.shown === 'yes')) {
     const parts = area.rows.split(' ').map((id) => {
       const row = by.get(id);
@@ -116,7 +120,7 @@ export function parishLines(areas, rows, year) {
     });
     const names = area.map_names.split(';');
     area.area_id.split(';').forEach((id, i) => lines.push([id, String(names[i]), together(parts.map((p) => p.county)), parts.map(placeName).join('; '), names.filter((_, j) => j !== i).join(', '),
-      ...SHOWN.map((m) => total(parts, m)), density(total(parts, 'persons'), area.land_km2), Number(area.land_km2).toFixed(2), together(parts.map((p) => p.page))]));
+      ...SHOWN.map((m) => total(parts, m)), density(total(parts, 'persons'), area.land_km2), Number(area.land_km2).toFixed(2), together(parts.map((p) => p.page)), ...(misprints ? [parts.map(misprintOf).filter(Boolean).join('; ')] : [])]));
   }
   return lines;
 }
@@ -130,18 +134,19 @@ function combined(areas, key, year, places) {
 /** @param {number} year @param {'barony' | 'parish'} level @param {string} csv @param {[string, string][]} noteFields */
 function statistic(year, level, csv, noteFields) {
   const barony = level === 'barony';
+  const misprint = !barony && read('corrections').some((c) => Number(c.census) === year);
   const id = `ireland-${year}-population-density-${level}`;
   const own = barony ? `Barony_${year}` : `Returned_as_${year}`;
   return {
     id, type: 'data-entry', name: `Population density ${year} (by ${barony ? 'barony' : 'civil parish'})`, slug: id, category: 'data-population', description: '',
     valueColumn: `People_per_km2_${year}`, valueLabel: 'People per km²', logarithmic: false,
-    tableColumns: ['County', own, ...(barony ? [] : ['Counted_with']), ...measureColumns(year), 'Area_km2', 'Pages'],
+    tableColumns: ['County', own, ...(barony ? [] : ['Counted_with']), ...measureColumns(year), 'Area_km2', 'Pages', ...(misprint ? ['Misprint'] : [])],
     keywords: ['census', 'historic', 'data', 'population', 'population density', barony ? 'barony' : 'civil parish', 'all-island', String(year)],
     table: PAPERS[year],
     source: { ...ABSTRACTS[year], licence: { name: 'Public domain', short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' } },
     geography: barony ? 'baronies-all-ireland-ungeneralised' : 'civil-parishes-by-province', csv,
     joinKey: barony ? 'civ_fid' : 'area_id', csvKeyColumn: barony ? 'civ_fid' : 'area_id', areaType: barony ? 'Barony' : 'Civil parish', jurisdiction: 'ireland', provider: 'Census of Ireland',
-    columnLabels: { [own]: 'As returned', ...(barony ? {} : { Counted_with: 'Combined figure' }), Area_km2: 'Area (km²)' },
+    columnLabels: { [own]: 'As returned', ...(barony ? {} : { Counted_with: 'Combined figure' }), ...(misprint ? { Misprint: 'Misprint corrected' } : {}), Area_km2: 'Area (km²)' },
     ...(barony ? {} : { parts: [{ geography: 'civil-parishes-connacht' }, { geography: 'civil-parishes-leinster', joinKey: 'id' }, { geography: 'civil-parishes-munster', joinKey: 'id' }, { geography: 'civil-parishes-ulster' }] }),
     year, topic: 'population-density-historic', topicLabel: 'Population density per km² (early censuses)', theme: 'population', unit: 'density', ramp: 'viridis', domain: [1, 110000], breaks: [25, 50, 65, 80, 100, 150, 500],
     noFigureNote: '', noteFields,
