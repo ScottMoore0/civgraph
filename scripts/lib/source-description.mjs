@@ -21,14 +21,19 @@
  *     (build-browse-indexes.mjs buildSources)   the map is Phelim Birch's (data/database/maps.json
  *                                              `provider`), verbatim
  *
- * Every other origin (the data.gov.ie, CSO, NISRA, census, medium-priority, raw-source, Peatland
- * Geoportal, election-source, DoBIH, Wikipedia and register records, and the other map-source
- * records) shows no description. Book and table records (books.json, data-entries.json) keep the
- * description their curated file gives.
+ *   medium-priority:*                         Civgraph's one sentence, approved by the owner on 26
+ *     (scripts/lib/listed-sources.mjs)         Dec 2026, on the sources it has no map of; nothing else
+ *
+ * Every other origin (the data.gov.ie, CSO, NISRA, census, raw-source, Peatland Geoportal,
+ * election-source, DoBIH, Wikipedia and register records, and the other map-source records) shows
+ * no description. Book and table records (books.json, data-entries.json) keep the description
+ * their curated file gives.
  *
  * Publisher notes are HTML on OpenDataNI: they are read as text (tags dropped, entities decoded)
  * and, where the catalogue record cut them off mid-sentence, cut back to their last full sentence.
  */
+
+import { NO_MAP_SENTENCE } from './listed-sources.mjs';
 
 /** Origins whose description is the curated file's own text, kept as it is. */
 const CURATED = /^(book|table):/;
@@ -100,6 +105,7 @@ export function publisherDescription(source, mapOf = () => undefined) {
     if (!IA_RASTER_LEAD.test(description)) return '';
     return text(description.replace(IA_RASTER_LEAD, '').replace(IA_RASTER_TAIL, ''));
   }
+  if (id.startsWith('medium-priority:')) return description === NO_MAP_SENTENCE ? description : '';
   if (id.startsWith('map-source:')) {
     const map = mapOf(text(source.sourceMapId) || id.slice('map-source:'.length));
     const providers = Array.isArray(map?.provider) ? map.provider : [map?.provider];

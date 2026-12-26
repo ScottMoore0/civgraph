@@ -172,7 +172,8 @@
  *   duplicateCount?: number, license?: unknown, approval?: Approval | null, publicationStatus?: string, proposedBrowsePath?: string,
  *   variantOf?: { id?: string } | null, parentId?: string, parentTitle?: string, relationship?: string,
  *   availability?: unknown, parentSlug?: string, dateDisplay?: string, temporalCoverage?: string, archiveItemUrl?: string,
- *   facts?: { label: string, value: string }[], permission?: string | null
+ *   facts?: { label: string, value: string }[], permission?: string | null,
+ *   civgraphMap?: { held: 'yes' | 'unsure' | 'no', by?: string, maps?: string[] }
  * }} RawExternalSource
  * @typedef {{
  *   id?: string, slug?: string, key?: string, type?: string, title?: string, subtitle?: string, category?: string, date?: unknown,
