@@ -1,4 +1,4 @@
-# w68-offices-2: the held officials' dates, the Dictionary's exact dates, and terms given to the right men
+# w68-offices-2: the held officials' dates, the Dictionary's exact dates, terms given to the right men, and the bishops before 1536
 
 Owner answers of 26 December 2026: "Include them, don't leave them out" (24 officials who may be living), and "I approve" (the Dictionary of Irish Biography's dates that do not disagree). Splits: the owner's approval of 23 December 2026 to split weak joins. Follows w68-offices, which is joined.
 
@@ -20,16 +20,20 @@ Owner answers of 26 December 2026: "Include them, don't leave them out" (24 offi
 | Thomas F. O'Higgins 100194 (died 1953) | Minister for Health 1954-57 | 100105 Tom O'Higgins, his son | his Fine Gael seat in 1954, Laois-Offaly |
 | Richard Dawson 125550 (born 1762) | Monaghan 1761 | 927006, a separate person | not settled: 901002 may be the same man |
 
+## Bishops before 1536
+- Owner, 26 December 2026: "I approve the terms of bishops". 16 terms of 15 men (920145 to 920159) in 10 offices, named like "Bishop of Meath (before 1536)". All 16 were checked against the page images.
+- The offices need a body to stand under. It is called "Bishops (before 1536)"; the owner has not seen that name.
+
 ## Found, not changed
 - Terms that begin too early: Lord George Sackville, Portarlington 1727, aged 11 (History of Parliament: a member from 1733; in the disagreement log); the 19th Earl of Kildare, privy counsellor 1710 (the birth year held, 1698, is the likely error: Wikipedia gives 1675); Theophilus Butler, joint clerk of the pells 1678, aged 9.
 - Terms that end after the death: Henry Tenison (County Louth to 1710, died 1709), Michael Tisdall (Ardee to 1727, died 1726), Liam Naughten (Cathaoirleach to 18 November 1996, died 16 November).
 - Seanad elections won after the date of death held: James Martin (November 1969, died 3 October 1969) and Jack Garrett (October 1977, died 11 September 1977).
 - Walter Carey's seat begins in 1727 in Hughes and in 1731 in History of Parliament.
-- Bishops before 1536: proposed in the report, not imported.
+- Thaddeus MacCarthy's appointment to Cork and Cloyne (1490) is not loaded: the Dictionary says he seems never to have had possession of it for long. Nor is Thomas Barrett, who never gained his see.
 - Re-running `facts/heads-of-government` drops the citations that `facts/papers-agreements` adds, so run the two together.
 
 ## At landing
-- Rebuild the person registry, as for w68-offices: six people are new and two ids redirect.
+- Rebuild the person registry, as for w68-offices: 21 people are new and two ids redirect.
 
 ## Architecture rules
 - Rules touched: R12 (importer extended, with tests), R13 (two ids redirected)

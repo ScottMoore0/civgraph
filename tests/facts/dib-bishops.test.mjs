@@ -8,18 +8,20 @@ import { fileURLToPath } from 'node:url';
 // scripts/ingest/facts/import_books_offices.py --set dib.
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJson = (file) => JSON.parse(readFileSync(path.join(ROOT, file), 'utf8'));
-const { tenures } = readJson('data/offices/tenures/dictionary-of-irish-biography-2009.json');
+const all = readJson('data/offices/tenures/dictionary-of-irish-biography-2009.json').tenures;
+const early = all.filter((t) => t.officeId.endsWith('-before-1536'));
+const tenures = all.filter((t) => !early.includes(t));
 const officeById = new Map(readJson('data/offices/offices.json').offices.map((o) => [o.id, o]));
 const { texts } = readJson('data/facts/books-offices-wording.json');
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 920001 && +p.personId <= 920999);
 const of = (name) => {
   const id = persons.find((p) => p.displayName === name)?.personId;
-  return tenures.filter((t) => t.personId === id).sort((a, b) => (a.start || a.startBy).localeCompare(b.start || b.startBy)).map((t) => [t.officeId, t.start || `by ${t.startBy}`, t.end]);
+  return all.filter((t) => t.personId === id).sort((a, b) => (a.start || a.startBy).localeCompare(b.start || b.startBy)).map((t) => [t.officeId, t.start || `by ${t.startBy}`, t.end]);
 };
 
 test('bishops of Irish sees from the Reformation on, each with a printed date and its page, the church in the name of the office', () => {
   assert.equal(tenures.length, 239);
-  assert.equal(persons.length, 144);
+  assert.equal(persons.length, 159);   // 15 of them before 1536
   for (const t of tenures) {
     const office = officeById.get(t.officeId);
     assert.equal(office.kind, 'church-leader', t.id);
@@ -29,6 +31,20 @@ test('bishops of Irish sees from the Reformation on, each with a printed date an
     if (t.end) assert.ok(t.end >= (t.start || t.startBy).slice(0, t.end.length), t.id);
     assert.match(t.citations[0].title, /^Dictionary of Irish Biography \(2009\), vol\. [1-9], p\. \d+/, t.id);
   }
+});
+
+test('the bishops before 1536: the office names no church (owner, 26 Dec 2026: "I approve the terms of bishops")', () => {
+  assert.deepEqual([early.length, new Set(early.map((t) => t.personId)).size, new Set(early.map((t) => t.officeId)).size], [16, 15, 10]);
+  for (const t of early) {
+    const office = officeById.get(t.officeId);
+    assert.match(office.name, /^(Archbishop|Bishop) of [A-Z][a-z]+ \(before 1536\)$/, t.id);
+    assert.deepEqual([office.kind, office.institution], ['church-leader', 'bishops-before-1536'], t.id);
+    assert.ok((t.end || t.start || t.startBy) < '1536' && (!t.end || t.end >= (t.start || t.startBy).slice(0, t.end.length)), t.id);
+    // only Flann Mac Flainn's date is of a consecration
+    assert.equal(t.citations[0].readerNote, t.startBy === '1250-12-25' ? texts.source_dib2009 : undefined, t.id);
+  }
+  assert.deepEqual(of('William Sherwood'), [['bishop-meath-before-1536', '1460-03-26', '1482-12']]);
+  assert.deepEqual(of('William Rokeby'), [['bishop-meath-before-1536', '1507-05', '1512-01'], ['archbishop-dublin-before-1536', '1512-01', '1521-11-29']]);
 });
 
 test('where the entry gives only the consecration, the term says "in post by" and the citation says why', () => {

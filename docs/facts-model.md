@@ -229,6 +229,7 @@ Added 26 December 2026 (owner instruction, stream w67-council-directories). `scr
 Added 26 December 2026 (owner approvals of that day, stream w68-offices). Steps of the `facts` plugin; each second run writes the same files.
 
 - **`import_books_offices.py --set directories | dib | limerick`**: bishops and county high sheriffs from *Ireland: A Directory 1981* and *Who's Who, What's What and Where in Ireland* (1973); bishops from the *Dictionary of Irish Biography* (2009); the high sheriffs, sheriffs and bailiffs of Limerick from Potter (2007). Limerick city and county are two offices, and a bailiff is not a sheriff.
+- **Before 1536** a see is an office of its own that names no church: "Bishop of Meath (before 1536)" (owner, 26 Dec 2026: "I approve the terms of bishops").
 - **A see is an office of one church.** A bishop is loaded only where the entry names the see, the church and a date. Sees outside Ireland and entries that do not name the church are left out. A date of consecration is noted as one.
 - **`import_reference_dates.py --set dib | whos-who | officials`**, in that order: `data/elections/persons/reference-dates.json`. A date that a second work adds to an entry stands under `also`, with its own citation.
 - **Whose date of birth is shown** (`birth_date_rule.py`; owner, "Show dates of birth"): in full for every office-holder and elected member, living or not. A candidate never elected who held no office keeps the earlier rule.

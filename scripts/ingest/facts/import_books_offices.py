@@ -90,10 +90,11 @@ SETS = {
         'ids': (920001, 920999),
         'tag': '@w68-dib-bishops',
         'description': (
-            'Bishops and archbishops of Irish sees, Catholic Church and Church of Ireland, from the Reformation on, from the Dictionary of '
+            'Bishops and archbishops of Irish sees, before 1536 and, for the Catholic Church and the Church of Ireland, after it, from the Dictionary of '
             'Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or '
             'provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it '
-            'or the move to the next see does. Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
+            'or the move to the next see does. The 16 terms before 1536 are of offices that name no church, "Bishop of Meath (before 1536)" '
+            '(owner, 26 Dec 2026: "I approve the terms of bishops"). Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
     },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
