@@ -30,7 +30,7 @@ export const TEXT_1659 = Object.freeze({
   settlers: 'English',
   either: 'English or Scots',
   irish: 'Irish',
-  none: 'Return: not matched',
+  none: 'No figure',
   none_for: 'Return: none for {county}',
   part: 'Return: part lost',
   one_figure: 'Combined figure: {places}',

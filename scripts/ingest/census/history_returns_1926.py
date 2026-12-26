@@ -106,7 +106,7 @@ def statistics():
               topic='female-share-historic', topicLabel='Female population share (1926)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
               numeratorColumn='Females_1926', denominator={'column': 'Population_1926', 'label': 'people'}),
         aged('under-15', 'People aged under 15', 'Under_15', 'Under_15_or_not_1926', 'people known to be under 15 or not', ['age', 'children'], 'under-15-historic', [23, 26, 28, 30, 32, 35],
-             legendNote='Divisions are blank where the returns do not match the printed population, and some share one figure. Where no age can be read, the other answers on the form show whether someone is under 15.'),
+             legendNote='Divisions are blank where the returns do not match the printed population, and some share one figure.'),
         aged('aged-65', 'People aged 65 and over', 'Aged_65_and_over', 'Age_answered_1926', 'people whose age is known', ['age', 'older people'], 'aged-65-historic', [4, 6, 8, 10, 12, 15]),
     ]
 
