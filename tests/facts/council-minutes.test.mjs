@@ -13,12 +13,12 @@ const names = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displ
 /** The people of one office a date falls in. @param {string} officeId @param {string} date */
 const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeId && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date);
 
-test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting', () => {
+test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick before 1899 reports its polls', () => {
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
-    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, 'co-opted', t.id);
+    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.officeId.endsWith('-limerick-corporation') && t.start < '1899' ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^https:\/\//, t.id);
@@ -84,7 +84,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman): \d+ \w+ \d{4})$/;
+  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4})$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 
@@ -106,10 +106,24 @@ test('no term is held by a number an accepted join retired', () => {
 });
 
 test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1899 aldermen, and one John Cronin in each of two wards', () => {
-  const council = (/** @type {string} */ date) => [...sitting('alderman-limerick-corporation', date), ...sitting('councillor-limerick-corporation', date)];
+  // the old council's terms end on the day the new one first met
+  const council = (/** @type {string} */ date) => [...sitting('alderman-limerick-corporation', date), ...sitting('councillor-limerick-corporation', date)].filter((t) => t.end !== date || t.ended !== 'term-ended');
   for (const date of ['1899-01-23', '1920-01-30', '1925-06-30']) assert.equal(new Set(council(date).map((t) => t.personId)).size, 40, date);
-  assert.equal(sitting('alderman-limerick-corporation', '1899-01-23').length, 8);
+  assert.equal(council('1899-01-23').filter((t) => t.officeId.startsWith('alderman-')).length, 8);
   assert.equal(council('1925-06-30').filter((t) => names.get(t.personId) === 'John Cronin').length, 2);
+});
+
+test('Limerick Corporation, 1854 to 1898: eight aldermen and thirty-two councillors every December, but for seats empty that day', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+  const months = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+  /** The day he left, or the day the council heard he was dead. @param {typeof tenures[number]} t */
+  const until = (t) => {
+    const dead = /Reported dead: (\d+) (\w{3})\w* (\d{4})/.exec(t.note || '');
+    return t.end || (dead ? `${dead[3]}-${String(months.indexOf(dead[2]) / 3 + 1).padStart(2, '0')}-${dead[1].padStart(2, '0')}` : t.stillInPostOn || t.startBy || t.start || '');
+  };
+  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-limerick-corporation` && (t.start || t.startBy || '9') <= date && until(t) > date).length;
+  const empty = /** @type {Record<number, number>} */ ({ 1869: 31, 1877: 30, 1889: 30 });
+  for (let year = 1854; year < 1899; year += 1) assert.deepEqual([on('alderman', `${year}-12-02`), on('councillor', `${year}-12-02`)], [8, empty[year] || 32], String(year));
 });
 
 // The numbers of the candidates are given by the persons step, so both hold from the first landing on: until then neither man is a candidate.

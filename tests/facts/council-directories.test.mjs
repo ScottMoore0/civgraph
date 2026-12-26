@@ -28,7 +28,7 @@ const listed = (officeId, year) => tenures.filter((t) => {
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
   assert.equal(tenures.length, 5531);
-  assert.equal(tenures.length - directoryOnly.length, 94);
+  assert.equal(tenures.length - directoryOnly.length, 176);
   for (const t of directoryOnly) {
     assert.ok(t.start === null && t.end === null && t.startBy, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
