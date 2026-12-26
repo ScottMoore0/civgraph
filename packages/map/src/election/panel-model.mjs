@@ -8,6 +8,7 @@
  * changing behaviour. Pure: no DOM, no network; each function takes the facts it needs.
  */
 import { normalizeName } from '../../../core/src/election-domain.mjs';
+import { contestKey } from '../../../core/src/contest-match.mjs';
 import { defineMachine } from '../../../core/src/state-machine.mjs';
 import { defineChoice } from '../state-helpers.mjs';
 
@@ -164,7 +165,7 @@ export function clearedSelection() {
  * @param {{ matchName?: unknown, constituency?: unknown } | null | undefined} result
  */
 export function selectedResultKey(result) {
-  return result ? normalizeName(result.matchName || result.constituency || '') : null;
+  return result ? contestKey(result) : null;
 }
 
 /**

@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { fetchConstituencyDetail, useElectionsApi } from './transport.mjs';
-import { contestIndex, normalizeName } from './result-match.mjs';
+import { contestIndex, contestKey } from './result-match.mjs';
 import { planAnimationFit } from './animation-fit.mjs';
 import { transfersEngine } from './transfers-engine.mjs';
 import { withMethods } from './manager-this.mjs';
@@ -136,7 +136,7 @@ export class AnimationMethods {
     if (!result || result.animationPayload) return result?.animationPayload || null;
     if (!useElectionsApi()) return null;
     const key = bundle?.key;
-    const rows = bundle?.results || [];
+    const rows = bundle?.allResults || bundle?.results || [];
     // currentResults() hands out copies merged with the previous election, so a selection
     // restored from a link is not the bundle's own object and indexOf alone missed it: the
     // request went unmade and Transfers sat on "Loading" for ever.
@@ -194,7 +194,7 @@ export class AnimationMethods {
     if (!pending.length) return;
     await Promise.all(pending);
     const stillSelected = this.activeSelectedResultKey
-      === normalizeName(selectedResult.matchName || selectedResult.constituency || '');
+      === contestKey(selectedResult);
     if (stillSelected && !this.activeEntityKind) this.renderPanel(selectedResult, this.activePanelView);
   }
 

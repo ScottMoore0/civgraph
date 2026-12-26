@@ -15,7 +15,8 @@ import {
   qualifiedAreaKeys,
   resultAreaKeys,
   resultForFeature,
-  resultMatchExpression
+  resultMatchExpression,
+  sharedAreaKeys
 } from '@civgraph/map/election/area-join.mjs';
 import { mergeMatchExpressions } from '@civgraph/map/election-groups.mjs';
 
@@ -189,4 +190,22 @@ test('the year files: no two areas of a level share a key, and every area of an 
       }
     }
   }
+});
+
+test('areas whose labels differ only in their brackets: a click opens its own, and a trend follows its own', () => {
+  // The Dail map of 1947: "Dublin North (East)" opened Dublin North Central (found 26 Dec 2026).
+  const normalize = (/** @type {unknown} */ value) => String(value ?? '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const area = (/** @type {string} */ constituency, /** @type {string} */ matchName, /** @type {string} */ featureId) => ({ constituency, matchName, featureName: matchName, featureId });
+  const dublin = [area('Dublin North Central', 'Dublin North (Central)', '3'), area('Dublin North East', 'Dublin North (East)', '2'), area('Cork', 'Cork (Borough)', '9')];
+  const clicked = (/** @type {string} */ name) => resultForFeature(dublin, { names: [name], normalize })?.constituency;
+  assert.equal(clicked('Dublin North (East)'), 'Dublin North East');
+  assert.equal(clicked('Dublin North (Central)'), 'Dublin North Central');
+  assert.equal(clicked('Dublin North'), undefined, 'neither is guessed');
+  assert.equal(clicked('CORK'), 'Cork', 'a label only one has, whatever its brackets');
+  // Waterford County's label is the city's name.
+  const waterford = [area('Waterford', 'Waterford City', 'Waterford City'), area('Waterford County', 'Waterford', 'Waterford')];
+  assert.equal(resultForFeature(waterford, { names: ['Waterford'], normalize })?.constituency, 'Waterford County');
+  const shared = sharedAreaKeys(dublin, normalize);
+  const keys = dublin.map((result) => resultAreaKeys(result, normalize, shared));
+  assert.deepEqual(keys, [['dublin north central'], ['dublin north east'], ['cork borough', 'cork']]);
 });

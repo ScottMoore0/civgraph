@@ -87,7 +87,7 @@ export function electedOrders(candidates, { quota = null } = {}) {
  * A contest's count figures as Browse shows them (owner, 28 Nov 2026): the value of one ballot
  * paper (the Seanad panels, 1,000: the figures show votes, with a switch to the printed values)
  * and the note on the non-transferable row by system.
- * @param {{ bodySlug?: Json, votingSystem?: Json, contest?: Json }} contest  `contest`: the contest's name
+ * @param {{ bodySlug?: Json, votingSystem?: Json, contest?: Json, validPoll?: Json }} contest  `contest`: the contest's name
  */
 export function countFigures(contest) {
   return { paperValue: paperValueFor(contest), ntNote: nonTransferableNoteFor(contest) };

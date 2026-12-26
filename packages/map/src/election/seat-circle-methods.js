@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { normalizeName } from './result-match.mjs';
+import { contestKey, normalizeName } from './result-match.mjs';
 import { partyFullName } from '../../../core/src/party-names.mjs';
 import maplibregl from 'maplibre-gl';
 import { LOCAL_MODE } from './panel-model.mjs';
@@ -96,7 +96,7 @@ export class SeatCircleMethods {
       const dotWidth = maxX - minX + SEAT_CIRCLE_SIZE;
       const dotOffsetX = Math.max(0, (groupWidth - dotWidth) / 2);
       const dotOffsetY = result.syntheticNonGeographic ? SYNTHETIC_ELECTION_LABEL_HEIGHT + 4 : 0;
-      const resultKey = normalizeName(result.matchName || result.constituency || '');
+      const resultKey = contestKey(result);
       const aggregateType = result.aggregateType || '';
       const seatGroup = document.createElement('div');
       seatGroup.className = `election-seat-circle test2-election-seat-circle${result.syntheticNonGeographic ? ' test2-election-seat-circle--synthetic' : ''}`;
@@ -215,7 +215,7 @@ export class SeatCircleMethods {
       this.app.updateURLState();
       return;
     }
-    const result = (this.activeBundle?.results || []).find((item) => normalizeName(item.matchName || item.constituency) === key);
+    const result = (this.activeBundle?.results || []).find((item) => contestKey(item) === key);
     if (result) this.renderPanel(result);
   }
 

@@ -279,7 +279,7 @@ export function electionBody(page, { canonical, links } = {}) {
     }));
     const staged = stv ? stageOutcomes(staging, { quota: contest.quota, bodySlug, contest: name }) : [];
     const orderDerived = stv && electedOrders(staging, { quota: contest.quota }).some((o) => o.order !== null && o.derived);
-    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem, contest: name });
+    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem, contest: name, validPoll: poll });
     /** A figure of the infobox: the votes, with the printed values beside them on a valued count. @param {number} n */
     const infoFigure = (n) => (paperValue > 1 ? `${numberText(Math.round((n / paperValue) * 100) / 100)} (${numberText(n)} as printed)` : numberText(n));
     const constituency = page.constituency

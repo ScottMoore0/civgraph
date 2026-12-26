@@ -7,7 +7,7 @@
  */
 import { cachedLoad, ELECTION_CACHE_LIMITS } from './cache.mjs';
 import { fetchFeatureIndex, fetchResultsBundle } from './transport.mjs';
-import { resultKeys } from './result-match.mjs';
+import { contestMatcher } from './result-match.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').ElectionEntry} ElectionEntry */
@@ -26,14 +26,19 @@ import { resultKeys } from './result-match.mjs';
  */
 function sameAreaPreviousBundle(previous, current) {
   if (!previous || !current) return previous;
-  const keys = new Set((current.results || []).flatMap(resultKeys));
-  const results = (previous.results || []).filter((result) => resultKeys(result).some((key) => keys.has(key)));
+  const before = previous.results || [];
+  const kept = new Set((current.results || []).map(contestMatcher(before, current.results || [])));
+  const results = before.filter((_, index) => kept.has(index));
   if (!results.length) return null;
   if (results.length === (previous.results || []).length) return previous;
   // The summaries are dropped as null, which every reader tests (?.length) before use.
   return /** @type {ElectionEntry} */ (/** @type {unknown} */ ({
     ...previous,
     results,
+    // A contest's detail is asked for by its place among them all (ensureAnimationPayload): by its
+    // place among the ones kept, every by-election's changes were counted from the count of the
+    // general election's first constituency (found 26 Dec 2026).
+    allResults: before,
     partySummary: null,
     mainLikePartySummary: null,
     mainLikeCandidateSummary: null,

@@ -2,7 +2,7 @@
 // (site/apps/elections/lib/format.js, site/browse/list-render.js): a page reaches a package module through a
 // site/pkg/ shim, which is `export *` and so carries no default export (tests/unit/served-pkg.test.mjs).
 import electionTypes from './election-types.mjs';
-import { countWordOf, isPagesOnlyContest, pagesOnlyBodies } from './count-rules.mjs';
+import { countWordOf, isPagesOnlyContest, pagesOnlyBodies, paperValueInFigures } from './count-rules.mjs';
 
 /** Voting system id -> the system in words (the Elections app's systemName). @type {Readonly<Record<string, string>>} */
 export const votingSystemNames = electionTypes.votingSystemNames;
@@ -29,7 +29,7 @@ export function countWordFor(bodySlug, contestName) {
 /** A contest's record name -> how the Elections app writes it, with its hyphen or accent (contestNames). @type {Readonly<Record<string, string>>} */
 export const contestNames = electionTypes.contestNames;
 
-/** @typedef {{ bodySlug?: unknown, votingSystem?: unknown, contest?: unknown }} CountContest */
+/** @typedef {{ bodySlug?: unknown, votingSystem?: unknown, contest?: unknown, validPoll?: unknown }} CountContest */
 
 /**
  * The first rule whose fields all match a contest (its body, voting system and count word): the
@@ -57,12 +57,13 @@ export function nonTransferableNoteFor(contest) {
 
 /**
  * The value of one ballot paper in a contest's printed count figures (the registry's
- * paperValues): 1,000 for a Seanad panel, else 1.
+ * paperValues): 1,000 for a Seanad panel, else 1. With the contest's valid poll, that of its own
+ * figures (paperValueInFigures).
  * @param {CountContest} contest
  * @returns {number}
  */
 export function paperValueFor(contest) {
-  return firstRule(electionTypes.paperValues, contest)?.value ?? 1;
+  return paperValueInFigures(firstRule(electionTypes.paperValues, contest)?.value ?? 1, contest.validPoll);
 }
 
 /**

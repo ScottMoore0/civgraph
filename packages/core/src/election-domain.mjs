@@ -44,7 +44,7 @@ export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, 
 
 /**
  * A raw result with the constituency its file is filed under (the manifest build's input).
- * @typedef {{ raw?: RawResult | null, constituency?: string }} RawResultEntry
+ * @typedef {{ raw?: RawResult | null, constituency?: string, name?: string | null | undefined }} RawResultEntry `name`: the contest's name as its result has it, where a correction changed the source's
  */
 
 /**
@@ -615,7 +615,7 @@ export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
   for (const row of Array.isArray(rows) ? rows : []) {
     const name = candidateDisplayName(row);
     const party = normalizeParty(row['Party_Name'] || row['Party'] || row['party'] || row['party_name']);
-    const key = row['Candidate_Id'] || row['person_id'] || `${name}|${party}`;
+    const key = countRowCandidateId(row);
     if (!String(key || '').trim() || isNonTransferableRow(row, key, name, party)) continue;
     /** @type {ResultCandidate & { counts: CandidateCount[] }} */
     // arch-ok R6: elected and excluded are a candidate row's own fields, not status values
@@ -1415,6 +1415,17 @@ function safeValidPoll(info = {}, countGroup = []) {
 }
 
 /**
+ * The candidate a count row belongs to: its id, else its name and party (the pre-1973 council and
+ * 1801-1922 Westminster files leave Candidate_Id blank). A candidate's own `id` is this (summarizeCandidateRows).
+ * @param {SourceRow} row
+ * @returns {unknown}
+ */
+export function countRowCandidateId(row) {
+  return row['Candidate_Id'] || row['person_id']
+    || `${candidateDisplayName(row)}|${normalizeParty(row['Party_Name'] || row['Party'] || row['party'] || row['party_name'])}`;
+}
+
+/**
  * @param {unknown} name
  * @param {unknown} party
  * @returns {string}
@@ -1472,7 +1483,7 @@ export function buildMainLikeCandidateSummaryFromRawResults(rawEntries = []) {
       const meta = raw.meta || {};
       const inferredValid = (raw.candidates || []).reduce((sum, candidate) => sum + scraperCandidateFirstPref(candidate), 0);
       const constValid = parseNumber(meta['Valid_Poll'] ?? meta['valid_poll'] ?? meta['validPoll']) || inferredValid;
-      const constituency = fixText(raw['constituency'] || entry.constituency || '');
+      const constituency = contestName(entry.name || raw['constituency'] || entry.constituency || '');
       totalValid += constValid;
 
       for (const [index, candidate] of (raw.candidates || []).entries()) {
@@ -1534,7 +1545,7 @@ export function buildMainLikeCandidateSummaryFromRawResults(rawEntries = []) {
 
     const constValid = safeValidPoll(info, cg);
     const seatCount = parseNumber(info['Number_Of_Seats']) || 0;
-    const constituency = contestName(entry.constituency || info['Constituency_Name'] || '');
+    const constituency = contestName(entry.name || entry.constituency || info['Constituency_Name'] || '');
     totalValid += constValid;
 
     /** @type {Map<string, MainLikeCandidateRow & { counts: CountStages }>} */
@@ -2025,63 +2036,6 @@ export function buildEntityIndex(results = []) {
 }
 
 /**
- * The current results with each contest's and candidate's previous result and the change.
- * @param {ContestResult[]} [currentResults]
- * @param {ContestResult[]} [previousResults]
- */
-export function compareResults(currentResults = [], previousResults = []) {
-  const previousByName = new Map(previousResults.map((result) => [normalizeName(result.constituency), result]));
-  return currentResults.map((result) => {
-    const previous = previousByName.get(normalizeName(result.constituency));
-    const previousCandidates = new Map((previous?.candidates || []).map((candidate) => [
-      candidateCompareKey(candidate),
-      candidate
-    ]));
-    const candidates = (result.candidates || []).map((candidate) => {
-      const previousCandidate = previousCandidates.get(candidateCompareKey(candidate));
-      const currentFirstPrefPct = result.validPoll ? numberOrZero(candidate.firstPrefs) / result.validPoll * 100 : null;
-      const previousFirstPrefPct = previous?.validPoll && previousCandidate ? numberOrZero(previousCandidate.firstPrefs) / previous.validPoll * 100 : null;
-      return {
-        ...candidate,
-        previous: previousCandidate ? {
-          firstPrefs: previousCandidate.firstPrefs,
-          firstPrefPct: previousFirstPrefPct,
-          finalVotes: previousCandidate.finalVotes,
-          elected: previousCandidate.elected,
-          status: previousCandidate.status
-        } : null,
-        deltas: previousCandidate ? {
-          firstPrefs: numberOrZero(candidate.firstPrefs) - numberOrZero(previousCandidate.firstPrefs),
-          firstPrefPct: currentFirstPrefPct !== null && previousFirstPrefPct !== null ? round(currentFirstPrefPct - previousFirstPrefPct, 2) : null,
-          finalVotes: numberOrZero(candidate.finalVotes) - numberOrZero(previousCandidate.finalVotes)
-        } : null
-      };
-    });
-    return {
-      ...result,
-      candidates,
-      previous: previous ? {
-        leadingParty: previous.leadingParty,
-        winnerParty: previous.winnerParty,
-        leadingVotes: previous.leadingVotes,
-        leadingPct: previous.leadingPct,
-        turnoutPct: previous.turnoutPct,
-        seatsWon: previous.seatsWon,
-        validPoll: previous.validPoll,
-        candidates: previous.candidates || []
-      } : null,
-      deltas: previous ? {
-        leadingVotes: numberOrZero(result.leadingVotes) - numberOrZero(previous.leadingVotes),
-        leadingPct: result.leadingPct !== null && previous.leadingPct !== null ? round(Number(result.leadingPct) - Number(previous.leadingPct), 2) : null,
-        turnoutPct: result.turnoutPct !== null && previous.turnoutPct !== null ? round(Number(result.turnoutPct) - Number(previous.turnoutPct), 2) : null,
-        seatsWon: numberOrZero(result.seatsWon) - numberOrZero(previous.seatsWon),
-        validPoll: numberOrZero(result.validPoll) - numberOrZero(previous.validPoll)
-      } : null
-    };
-  });
-}
-
-/**
  * Where each of `total` seats is drawn in a seat diagram: a hemicycle past 12 seats, two
  * rows below that.
  * @param {number} total
@@ -2216,7 +2170,7 @@ function unique(values) {
  * @param {string} [party]
  * @returns {boolean}
  */
-function isNonTransferableRow(row = {}, key = '', name = '', party = '') {
+export function isNonTransferableRow(row = {}, key = '', name = '', party = '') {
   return [
     key,
     name,
@@ -2250,12 +2204,4 @@ function summarizeNonTransferableRows(rows = []) {
     });
   }
   return counts.sort((a, b) => a.count - b.count);
-}
-
-/**
- * @param {ResultCandidate} [candidate]
- * @returns {string}
- */
-function candidateCompareKey(candidate = {}) {
-  return normalizeName(candidate.name || candidate.candidateName || candidate['Candidate_Name'] || candidate.id || '');
 }

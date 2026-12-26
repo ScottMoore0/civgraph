@@ -264,7 +264,7 @@ export async function renderContestResultPanel(item) {
   const staged = stv ? stageOutcomes(sorted, { quota: constituency.quota, bodySlug, contest: contestName, countNumbers: constituency.countNumbers }) : [];
   const orderDerived = stv && electedOrders(sorted, { quota: constituency.quota }).some((o) => o.order !== null && o.derived);
   // The Seanad panels value each paper at 1,000: votes by default, the printed values on the switch.
-  const { paperValue } = countFigures({ bodySlug, votingSystem: constituency.votingSystem, contest: contestName });
+  const { paperValue } = countFigures({ bodySlug, votingSystem: constituency.votingSystem, contest: contestName, validPoll: constituency.validPoll || constituency.totalVotes });
   /** @param {number} n */
   const votesOrValues = (n) => (paperValue > 1
     ? `<span class="browse-as-votes">${formatNumber(Math.round((n / paperValue) * 100) / 100)}</span><span class="browse-as-values">${formatNumber(n)}</span>`

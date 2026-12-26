@@ -64,6 +64,7 @@ async function contestWidget(d, cslug) {
   const cites = await contestCitations(d.key, Number(c['seq'])).catch(() => ({ citations: [] }));
   const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), {
     quota: c['quota'], validPoll: c['validPoll'] ?? c['totalVotes'], seatsTotal: c['seatsTotal'], contestStatus: c['contestStatus'] || d.contestStatus,
+    bodySlug: d.bodySlug, name: c['constituency'] ?? c['name'], votingSystem: c['votingSystem'] || d.votingSystem,
   });
   const valid = sheet.validPoll;
   const stv = isStv(d.votingSystem);

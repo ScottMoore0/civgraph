@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { buildEntityIndex, partyColour as electionPartyColour } from '../../../core/src/election-domain.mjs';
-import { normalizeName } from './result-match.mjs';
+import { contestKey, normalizeName } from './result-match.mjs';
 import { escapeHtml, formatElectionDate, formatNumber, formatPercent, shortElectionBody } from './pane-format.mjs';
 import { sumNumbers } from './results-model.mjs';
 
@@ -140,7 +140,7 @@ export class EntityPanelMethods {
             </thead>
             <tbody>
               ${(entity.appearances || []).map((row) => `
-                <tr><td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(normalizeName(row.constituency || ''))}">${escapeHtml(row.constituency)}</button></td><td class="election-num">${formatNumber(row['firstPref'])}</td><td class="election-num">${formatPercent(row['firstPrefPct'])}</td><td class="election-num">${formatNumber(row['finalVotes'])}</td><td>${escapeHtml(row.status || '')}</td></tr>
+                <tr><td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(contestKey({ constituency: row.constituency || '' }))}">${escapeHtml(row.constituency)}</button></td><td class="election-num">${formatNumber(row['firstPref'])}</td><td class="election-num">${formatPercent(row['firstPrefPct'])}</td><td class="election-num">${formatNumber(row['finalVotes'])}</td><td>${escapeHtml(row.status || '')}</td></tr>
               `).join('')}
             </tbody>
           </table>

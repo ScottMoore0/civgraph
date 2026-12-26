@@ -45,7 +45,7 @@ import { num } from './format.js';
  * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown, votingSystem?: unknown, name?: unknown, showValues?: boolean }} contest  the contest row as the API gives it, the election's body, the contest's name (its count word: core contestCountWord) and the contest's system
  */
 export function countSheet(candidates, contest = {}) {
-  const paper = paperValueFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name });
+  const paper = paperValueFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name, validPoll: contest.validPoll });
   const scale = paper > 1 && !contest.showValues ? paper : 1;
   /** @param {number | null} v */
   const scaled = (v) => (v === null || scale === 1 ? v : v / scale);

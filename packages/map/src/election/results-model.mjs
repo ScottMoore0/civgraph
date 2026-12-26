@@ -26,6 +26,7 @@ import {
   normalizeName,
   resolvePartyColour
 } from '../../../core/src/election-domain.mjs';
+import { contestKey } from '../../../core/src/contest-match.mjs';
 import { averageNumbers, sumNumbers } from '../../../core/src/election-view-model.mjs';
 import { papersAreVotes, pollOfResults } from '../../../core/src/election-poll.mjs';
 import { mainPanePartyColour, partyColour } from './palette.mjs';
@@ -569,7 +570,7 @@ export function buildLocalPartySummary(results = []) {
         byParty.set(key, {
           party,
           constituency: result.constituency || result.matchName || '',
-          resultKey: normalizeName(result.matchName || result.constituency || ''),
+          resultKey: contestKey(result),
           colour: resolvePartyColour(party, candidate.colour, '') || partyColour(party),
           stood: 0,
           seats: 0,
@@ -684,7 +685,7 @@ export function shouldDashAfterTerminalTransfer(count, terminalCount) {
 
 /**
  * The row to show for a candidate at a count, inferring the transfer out (an exclusion or a
- * surplus) when the source left it out on the count after the event.
+ * surplus) when the source leaves it out of the counts after the event.
  * @param {StvCandidate} candidate
  * @param {unknown} count
  * @param {Map<number, ResultRow>} counts  the candidate's rows by count number
@@ -707,6 +708,12 @@ export function terminalTransferOutDisplayRow(candidate = {}, count, counts = ne
   const eventRow = counts.get(eventCount);
   const eventTotal = finiteNumber(eventRow?.['total'] ?? eventRow?.['firstPrefs']);
   if (eventTotal === null || eventTotal <= 0.01) return baseRow || null;
+
+  // The source says when the votes went: at a later count, or, for a surplus whose total it goes on
+  // giving unchanged, not at all (it was too small to matter, or the count ended first).
+  if ([...counts].some(([at, row]) => at > numericCount && (finiteNumber(row?.['transfers']) ?? 0) < -0.01)) return baseRow || null;
+  const given = finiteNumber(baseRow?.['total']);
+  if (!candidate.excludedAt && given !== null && given > 0.01) return baseRow || null;
 
   if (candidate.excludedAt && Number(candidate.excludedAt) === eventCount) {
     return {

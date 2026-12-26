@@ -9,7 +9,7 @@ import { buildStvTransferContext, finiteNumber, isStvResult, normalizedCountSequ
 import { escapeHtml, formatFixedPercent, formatNumber, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { COUNT_WORDS_TEXT, countFiguresAsVotes, countWordOfElection, electedOrderText, nonTransferableNote, paperValueOfResult, statusText, transferOutLabel } from './count-words.mjs';
 import { candidateReturnWithoutPoll } from '../../../core/src/unopposed.mjs';
-import { normalizeName } from './result-match.mjs';
+import { contestKey, normalizeName } from './result-match.mjs';
 import { contestStages, electionOrder } from '../../../core/src/stv-stages.mjs';
 import { knownChange, shareOf, turnoutFigures } from './pane-figures.mjs';
 import { siteNumber } from '../../../core/src/format.js';
@@ -226,7 +226,7 @@ export class CountTableMethods {
                   <td${this.partyCellAttrs(this.mainPanePartyColour(candidate.party, candidate['colour']))}>${this.renderElectionEntityButton('party', candidate.party, this.partyLabel(candidate.party), 'election-cell-wrap')}${this.ballotDescriptionHtml(candidate)}</td>
                   ${this.printedLabelCell(candidate)}
                   ${isLocal ? `<td><span class="election-cell-wrap">${escapeHtml(localBody)}</span></td>` : ''}
-                  <td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(normalizeName(candidate['constituency'] || ''))}">${escapeHtml(candidate['constituency'] || '')}</button></td>
+                  <td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(contestKey({ constituency: candidate['constituency'] }))}">${escapeHtml(candidate['constituency'] || '')}</button></td>
                   ${isWestminster ? `<td class="election-col-elected">${this.electedMark(candidate['elected'])}</td>` : `<td><span class="election-cell-wrap">${status === 'Elected' ? '<strong>Elected</strong>' : escapeHtml(status)}</span></td>
                   <td class="election-num election-col-status-count"><span class="election-cell-wrap">${escapeHtml(countValue)}</span></td>`}
                   <td class="election-num election-cell-strong election-col-votes">${noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : valueWithChange(formatNumber(firstPrefs), candidate.deltas?.['firstPrefs'] ?? null)}</td>
@@ -303,7 +303,7 @@ export class CountTableMethods {
   renderCountTable(result, candidates) {
     // The Seanad panels value each paper at 1,000: shown as votes unless the reader asks for the values.
     const election = /** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {});
-    const paperValue = paperValueOfResult(election, /** @type {{ votingSystem?: unknown }} */ (result));
+    const paperValue = paperValueOfResult(election, /** @type {{ votingSystem?: unknown, validPoll?: unknown }} */ (result));
     const valuesSwitch = paperValue > 1
       ? `<label class="election-values-switch"><input type="checkbox" data-election-paper-values${this.paperValues.on ? ' checked' : ''}> ${escapeHtml(COUNT_WORDS_TEXT.showValues.replace('{n}', formatNumber(paperValue)))}</label>`
       : '';

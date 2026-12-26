@@ -55,3 +55,16 @@ export function isPagesOnlyContest(registry, bodySlug, contestName) {
 
 /** The bodies with contests out of the tools (pagesOnly). @param {{ pagesOnly?: { rules: ReadonlyArray<{ body: string }> } }} registry */
 export const pagesOnlyBodies = (registry) => [...new Set((registry.pagesOnly?.rules || []).map((r) => r.body))];
+
+/**
+ * The value of a paper in one contest's figures: the rule's, unless the contest's valid poll shows
+ * that its source printed papers. Papers worth 1,000 each add up to whole thousands: the by-election
+ * of 2014 (193) and the popular election of 1925 (305,701) are votes, and were shown as thousandths.
+ * @param {number} value  the rule's value
+ * @param {unknown} validPoll  the contest's valid poll, where the records have one
+ * @returns {number}
+ */
+export function paperValueInFigures(value, validPoll) {
+  const valid = Number(validPoll) || 0;
+  return value > 1 && valid % value !== 0 ? 1 : value;
+}

@@ -94,3 +94,40 @@ test('NI councils view: a contest without printed votes is unopposed only with n
   assert.equal(contestPoll({ contested: false, seats: 2, cands: [cand(null, 1), cand(null, 1)] }), 'unopposed');
   assert.equal(contestPoll({ contested: false, seats: 2, cands: [cand(null, 1), cand(null, 1), cand(null, 0)] }), 'not-recorded');
 });
+
+test('the party table counts the candidates of a file without ids, and a winner only the candidate record names', () => {
+  // The 1920 county council files leave Candidate_Id blank: the table was empty, "Winners not recorded".
+  const row = (name, votes, status) => ({ Candidate_Id: '', candidateName: name, Count_Number: '1', Party_Name: '', Total_Votes: votes, Status: status });
+  const candidate = (name, firstPrefs, elected) => ({ id: `${name}|`, name, party: 'No party recorded', firstPrefs, elected });
+  const table = manager.buildMainStyleConstituencyPartyRows({
+    countInfo: { Number_Of_Seats: '2', Valid_Poll: '900' },
+    // The 2022 Assembly's count rows never call the last members elected; the candidate records do.
+    countGroup: [row('Hugh Minford', 500, 'Elected'), row('John Adrain', 300, ''), row('Non transferable', 100, '')],
+    candidates: [candidate('Hugh Minford', 500, true), candidate('John Adrain', 300, true)],
+  });
+  assert.deepEqual(table.rows.map((r) => [r.party, r.stood, r.seats, r.firstPrefs]), [['No label', 2, 2, 800]]);
+});
+
+test('a Seanad panel\'s party table gives votes, not the value of 1,000 each paper has', () => {
+  const candidates = [{ id: '1', name: 'Tony Bromell', party: 'Fianna Fáil', firstPrefs: 113000, elected: true }];
+  const table = manager.buildMainStyleConstituencyPartyRows.call(Object.assign(Object.create(manager), { activeBundle: { key: 'seanad-eireann__1988-12-19', results: [] } }), {
+    votingSystem: 'stv-gregory', validPoll: 113000, countInfo: {}, candidates,
+  }, candidates);
+  assert.deepEqual([table.rows[0].firstPrefs, table.validPoll], [113, 113]);
+});
+
+test('a by-election is compared with its own area\'s contest last time, asked for by its place in that election', async () => {
+  const before = { key: 'dail-eireann__2011-02-25', results: ['Carlow-Kilkenny', 'Dublin West', 'Wicklow'].map((constituency) => ({ constituency })) };
+  const byElection = { key: 'dail-eireann__2011-10-27', isByElection: true, results: [{ constituency: 'Dublin West' }] };
+  const asked = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => { asked.push(String(url)); return new Response('{}', { status: 404 }); };
+  globalThis.location ??= new URL('https://civgraph.net/maps/');
+  try {
+    const kept = manager.previousBundleFor(byElection, before, byElection);
+    assert.deepEqual(kept.results.map((row) => row.constituency), ['Dublin West']);
+    await manager.ensureAnimationPayload(kept.results[0], kept);
+  } finally { globalThis.fetch = original; }
+  // Its place among the ones kept is 0, which is Carlow-Kilkenny's: every by-election's changes were counted from it.
+  assert.deepEqual(asked.filter((url) => /[?&]constituency=/.test(url)), ['/_api/elections?key=dail-eireann__2011-02-25&constituency=1']);
+});
