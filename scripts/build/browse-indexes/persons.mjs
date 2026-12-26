@@ -7,7 +7,7 @@ import { personSlug } from '@civgraph/core/format.js';
 import { lifeCitationText, wikidataLifeCitation } from '@civgraph/core/life-dates.mjs';
 import { canonicalElectionTitle } from '../../lib/election-names.mjs';
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../../lib/person-name-artefacts.mjs';
-import { referenceOccupations, referenceOffices, referenceRelatives } from '../../lib/reference-person-facts.mjs';
+import { referenceDate as referenceDateOf, referenceOccupations, referenceOffices, referenceRelatives } from '../../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../../lib/wikidata-persons.mjs';
 import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../../lib/person-gender.mjs';
 import { recordPortrait } from '../../lib/person-portraits.mjs';
@@ -455,32 +455,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   // Dates from published reference works (Boylan's Dictionary of Irish Biography), cited by
   // page, for people neither History of Parliament nor Wikidata dates.
   const referenceDates = readJson('data/elections/persons/reference-dates.json', { sources: {}, people: {} });
-  const referenceDate = (/** @type {string} */ personId, /** @type {string} */ field) => {
-    const r = referenceDates.people?.[personId];
-    const work = r && referenceDates.sources?.[r.source];
-    if (!r?.[field] || !work) return null;
-    const page = String(r.pages?.[field] || r.page || '');
-    // a journal article's work names its DOI (the journal-person-facts import); an online work
-    // without pages (History of Parliament's biographies) names the entry and its address instead
-    const at = page ? (/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`) : [r.entry, r.url].filter(Boolean).join(', ');
-    const edition = [work.edition, work.year].filter(Boolean).join(', ');
-    const book = `${work.title}${edition ? ` (${edition})` : ''}${at ? `, ${at}` : ''}${work.doi ? `, doi:${work.doi}` : ''}`;
-    // Elliott & Flackes dates are added only where a second source gives the same date
-    // (checkedAgainst); where the book is wrong (bookGives), the second sources are the
-    // citation and the book's reading is named beside them.
-    const checked = (r.checkedAgainst?.[field] || []).map((/** @type {{ title: string }} */ c) => c.title);
-    const cited = r.bookGives?.[field]
-      ? `${checked.join('; ')} (${book}, gives ${r.bookGives[field]})`
-      : [book, ...checked].join('; ');
-    // A date the owner settled against History of Parliament (hopGives, with preferOver) is shown in
-    // place of HoP's, and HoP's reading is named beside it (Duigenan: HoP "?1737", owner 12 Dec 2026).
-    const overHop = Boolean(r.preferOver?.[field] && r.hopGives?.[field]);
-    const source = overHop ? `${cited} (History of Parliament gives ${r.hopGives[field]})` : cited;
-    // A date the sources give only roughly (approx: Jackie Cahill's "c. 1963") is shown with "c.";
-    // an approx that names a year is the last year of a span (Anne Rabbitte's "c. 1970–73").
-    const approxTo = /^\d{4}$/.test(String(r.approx?.[field] ?? '')) ? String(r.approx[field]) : undefined;
-    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), overHop, approx: Boolean(r.approx?.[field]), approxTo, source };
-  };
+  const referenceDate = (/** @type {string} */ personId, /** @type {string} */ field) => referenceDateOf(referenceDates, personId, field);
   const officialProfiles = (/** @type {Set<string>} */ ids, /** @type {string} */ personId) => {
     const out = [];
     const seen = new Set();

@@ -57,6 +57,12 @@ BOOKS = {
 }
 # the county councils Civgraph has already, by the id their offices use
 HELD_COUNCILS = {'louth': ('council-louth', 'Louth County Council'), 'sligo': ('council-sligo', 'Sligo County Council')}
+# Terms another step loads from a fuller source: Thom prints for 1884 the man Potter's lives and list give for those years
+# (one office, one man, one term; w68-offices, 26 Dec 2026). The people keep their place in the register's count.
+ELSEWHERE = {
+    ('mayor-limerick-corporation', '1884'): 'Maurice Lenihan: mayor-limerick-city 1884, books-limerick-mayors.json',
+    ('high-sheriff-limerick-city', '1883'): 'William Boyd: high-sheriff-limerick-city 1882 and 1883, books-limerick-sheriffs.json',
+}
 SEATS = {'alderman': ('Alderman of', 'councillor'), 'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'mayor': ('Mayor of', 'mayor'), 'town-clerk': ('Town Clerk,', 'official'), 'commissioner': ('Commissioner in place of', 'commissioner')}
 LORD_MAYORS = {'dublin-corporation'}
@@ -119,6 +125,8 @@ def main():
             others |= {t['officeId'] for t in held}
     tenures = []
     for r in rows['tenures']:
+        if (r['office'], r['startBy']) in ELSEWHERE:
+            continue
         p = people[r['person']]
         t = {'id': None, 'personId': ids[r['person']], 'officeId': r['office'], 'start': None, 'startPrecision': None, 'end': None, 'endPrecision': None,
              'began': None, 'ended': None, 'startBy': r['startBy']}
@@ -158,11 +166,13 @@ def main():
         if p['id']:
             continue
         own = [t for t in tenures if t['personId'] == ids[p['key']]]
+        if not own:   # his one term is loaded by another step (ELSEWHERE)
+            continue
         plain = p['name'][4:] if p['name'].startswith('Sir ') else p['name']
         persons.append({'personId': ids[p['key']], 'key': plain.lower(), 'displayName': plain, 'aliases': list(dict.fromkeys([plain, *p['aliases']])), 'officialPersonIds': [],
                         'basis': sorted({t['officeId'] for t in own}), 'citations': [min(own, key=lambda t: t['startBy'])['citations'][0]]})
     print(f'{len(tenures)} tenures in {len(keep)} offices ({len(offices)} written by this step), {len(councils)} councils, {len(persons)} persons registered, '
-          f'{len(people) - len(persons)} joined to persons held')
+          f'{sum(1 for p in rows['people'] if p['id'])} joined to persons held')
     if not a.write:
         return
     dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
