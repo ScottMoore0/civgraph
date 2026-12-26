@@ -98,6 +98,7 @@ function statistic(year, level, csv, noteFields) {
     valueColumn: `People_per_km2_${year}`, valueLabel: 'People per km²', logarithmic: false,
     tableColumns: ['County', own, ...(barony ? [] : ['Counted_with']), ...measureColumns(year), 'Area_km2', 'Pages'],
     keywords: ['census', 'historic', 'data', 'population', 'population density', barony ? 'barony' : 'civil parish', 'all-island', String(year)],
+    table: (/HC \d{4} \(\d+\)/.exec(ABSTRACTS[year].title) || [''])[0],
     source: { ...ABSTRACTS[year], licence: { name: 'Public domain', short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' } },
     geography: barony ? 'baronies-all-ireland-ungeneralised' : 'civil-parishes-by-province', csv,
     joinKey: barony ? 'civ_fid' : 'area_id', csvKeyColumn: barony ? 'civ_fid' : 'area_id', areaType: barony ? 'Barony' : 'Civil parish', jurisdiction: 'ireland', provider: 'Census of Ireland',
