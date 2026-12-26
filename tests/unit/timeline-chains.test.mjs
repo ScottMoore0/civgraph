@@ -14,9 +14,35 @@ const chains = new Map(maps.timeSeriesChains.map((/** @type {{ id: string, segme
 
 test('no timeline offers a map the catalogue has taken off', () => {
   const hidden = new Set(read('data/catalogue/catalogue.source.json').hidden.map((/** @type {{ id: string }} */ h) => h.id));
-  // A referendum's own maps are hidden (they are drawn as elections), all but one.
-  const bad = [...chains].filter(([id]) => id !== 'referendums').flatMap(([id, ids]) => ids.filter((x) => hidden.has(x)).map((x) => `${id}: ${x}`));
+  const bad = [...chains].flatMap(([id, ids]) => ids.filter((x) => hidden.has(x)).map((x) => `${id}: ${x}`));
   assert.deepEqual(bad, []);
+});
+
+test('every map on a timeline is in a row of the catalogue, as a map or as one to be added', () => {
+  /** @type {{ members: { id: string }[], todo?: { id: string }[] }[]} */
+  const series = read('data/catalogue/catalogue.json').series;
+  const listed = new Set(series.flatMap((s) => [...s.members, ...(s.todo || [])].map((m) => m.id)));
+  const bad = [...chains].flatMap(([id, ids]) => ids.filter((x) => !listed.has(x)).map((x) => `${id}: ${x}`));
+  assert.deepEqual(bad, []);
+});
+
+test('the timeline does not pass over a map the catalogue draws', () => {
+  // The slider leaves out a map by its placeholder flag or by a search word. The 1 Apr 1944 electoral
+  // divisions kept the word "placeholder" after they were drawn, and were never a stop.
+  /** @type {Record<string, { status?: string }>} */
+  const drawn = read('data/catalogue/catalogue.json').maps;
+  const words = ['placeholder', 'to-be-added', 'to be added'];
+  const bad = maps.maps
+    .filter((/** @type {{ id: string }} */ m) => drawn[m.id] && drawn[m.id]?.status !== 'placeholder')
+    .filter((/** @type {{ placeholder?: unknown, keywords?: unknown[] }} */ m) => m.placeholder || (m.keywords || []).some((k) => words.includes(String(k).trim().toLowerCase())))
+    .map((/** @type {{ id: string }} */ m) => m.id);
+  assert.deepEqual(bad, []);
+  assert.ok(chains.get('roi-electoral-divisions')?.includes('eds-roi-1944'));
+});
+
+test('a timeline has two dates or more', () => {
+  const dates = new Map(maps.maps.map((/** @type {{ id: string, date?: string }} */ m) => [m.id, m.date]));
+  assert.deepEqual([...chains].filter(([, ids]) => new Set(ids.map((x) => dates.get(x)).filter(Boolean)).size < 2).map(([id]) => id), []);
 });
 
 test('a map is on one timeline at most', () => {
@@ -29,4 +55,17 @@ test('the 1915 counties are not joined to the Administrative Areas, nor the CSO 
   assert.ok(!chains.get('roi-electoral-divisions')?.some((id) => ['eds-2006', 'eds-2022'].includes(id)));
   assert.deepEqual(chains.get('cso-electoral-divisions'), ['eds-2022', 'eds-2006']);
   assert.deepEqual(chains.get('ni-elbs'), ['elb-1993', 'elb-1984']);
+});
+
+test('the coastline from the OSNI orthophotos is a timeline of 13 years, on the slider and in the render copy', () => {
+  // The chain named its maps by `mapIds`, which the slider does not read, so it was never offered
+  // (approved by the owner, 26 Dec 2026).
+  const years = [2003, 2004, 2005, 2006, 2007, 2008, 2009, 2012, 2014, 2016, 2017, 2019, 2020];
+  const ids = years.map((year) => `osni-ortho-coverage-${year}`);
+  assert.deepEqual([...(chains.get('osni-ortho-coverage') || [])].sort(), ids);
+  assert.deepEqual(maps.timeSeriesChains.flatMap((/** @type {{ id: string, segments: { mapIds?: string[] }[] }} */ c) => c.segments.filter((s) => s.mapIds).map(() => c.id)), []);
+  const render = read('render/metadata/maps-test.json').timeSeriesChains.find((/** @type {{ id: string }} */ c) => c.id === 'osni-ortho-coverage');
+  assert.deepEqual(ids.filter((id) => !JSON.stringify(render).includes(id)), []);
+  // Lines have no areas to compare, so none of its steps is in the change index.
+  assert.deepEqual(Object.keys(read('data/timeline-changes/index.json').pairs).filter((id) => id.includes('ortho-coverage')), []);
 });
