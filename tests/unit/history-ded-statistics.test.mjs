@@ -23,7 +23,7 @@ const once = (rows) => [...new Map(rows.map((r) => [JSON.stringify({ ...r, ...Ob
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
 
 test('every statistic names columns its CSV has, and says how boundaries were treated', () => {
-  assert.equal(entries.length, 35);
+  assert.equal(entries.length, 32);
   for (const entry of entries) {
     const { header } = parseCsv(read(entry.csv));
     for (const column of [entry.valueColumn, ...entry.tableColumns, ...entry.parts.map((p) => p.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
@@ -55,7 +55,9 @@ for (const [year, [drawn, off]] of Object.entries(DRAWN)) {
 }
 
 test('the share of women is one series, 1936 to 1991, from the printed men and women of the same divisions', () => {
-  const own = entries.filter((e) => e.topic === 'female-share-historic');
+  // Those of 1951, 1961 and 1971 are on the maps of the whole island.
+  const island = JSON.parse(read('data/database/data-entries/island-deds.json')).dataEntries;
+  const own = [...entries, ...island].filter((e) => e.topic === 'female-share-historic' && e.year > 1926).sort((a, b) => a.year - b.year);
   assert.deepEqual(own.map((e) => e.year), Object.keys(DRAWN).map(Number));
   assert.equal(new Set(own.map((e) => JSON.stringify([e.topicLabel, e.breaks, e.domain]))).size, 1);
   for (const { csv, year } of own) {

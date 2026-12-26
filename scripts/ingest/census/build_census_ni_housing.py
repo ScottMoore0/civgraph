@@ -228,28 +228,40 @@ FEMALE = dict(topic='female-share-historic', topicLabel='Female population share
 ROOMS = dict(topic='rooms-per-person', topicLabel='Rooms per person', theme='housing', unit='ratio', ramp='viridis', domain=[0.4, 3], breaks=[0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5])
 
 
+def not_drawn(year):
+    """What a reader is told of the divisions the map lacks (a draft: data/owner-wording.json): how many, and how much of the people."""
+    book = 1971 if year == 1966 else year
+    rows = list(csv.DictReader(io.StringIO(divisions_later(book))))
+    people = {(r['District'] if r['District'].endswith(' together') else i): int(r[f'Population_{year}']) for i, r in enumerate(rows)}
+    left = [int(r[f'Population_{year}']) for r in rows if not r['civ_fid']]
+    return f'In Northern Ireland, {len(left)} divisions, where {round(100 * sum(left) / sum(people.values()))}% of people lived, are not on the map; their figures are in the table only.'
+
+
 def later_entries(year):
-    layer, shapes, populations, homes = LATER[year]
-    lacking = sum(1 for line in lines(f'census-ni-deds-{year}.txt') if not line.startswith('# ') and line.split('|')[1] == '')
-    undrawn = f'{lacking} divisions the map does not draw are in the table only.'
+    """The statistics only Northern Ireland has: those both sides have are in build_census_island_deds.py."""
+    layer, _, populations, homes = LATER[year]
     area = 'Hectares' if year == 1971 else 'Acres'
+    by = '(by District Electoral Division)'
+    undrawn = not_drawn(year)
 
     def entry(id, name, value, label, columns, keywords, **rest):
-        made = division_entry(id, f'{name} (by District Electoral Division)', value, label, columns, keywords, **{'legendNote': undrawn, **rest})
+        made = division_entry(id, name, value, label, columns, keywords, **{'legendNote': undrawn, **rest})
         source = {'title': f'Registrar General for Northern Ireland, Census of Population of Northern Ireland {year}, the report of each county and county borough, Table 4', 'licence': OGL}
         return {**made, 'geography': layer, 'csv': f'data/census/derived/ni-{year}-ded.csv', 'source': source, 'areaType': f'DED {year}', 'table': f'{year} County Reports Table 4',
                 'tableColumns': ['District', 'Borough_or_district', *made['tableColumns'][1:]], 'keywords': [*made['keywords'][:-1], str(year)]}
 
     made = []
-    for y in populations[1:]:
-        made.append(entry(f'ni-{y}-population-density-ded', f'Population density {y}', 'People_per_km2' if y == year else f'People_per_km2_{y}', 'People per km²',
-                          [f'Population_{y}', area], ['population density'], year=y, **DENSITY))
-    for a, b in zip(populations, populations[1:]):
-        made.append(entry(f'ni-{a}-{b}-population-change-ded', f'Population change {a} to {b}', f'Change_{a}_{b}_pct', f'Change {a} to {b} (%)', [f'Population_{a}', f'Population_{b}'],
-                          ['population change', str(a)], period=f'{a}–{b}', **CHANGE, legendNote=f'Both figures are from the {year} census, for the same boundaries. {undrawn}'))
-    made.append(entry(f'ni-{year}-female-share-ded', f'Female population share {year}', 'Female_pct', 'Female (%)', ['Males', 'Females', f'Population_{year}'],
-                      ['female population share', 'women', 'sex'], year=year, **FEMALE, denominator={'column': f'Population_{year}', 'label': 'people'}))
-    made.append(entry(f'ni-{year}-rooms-per-person-ded', f'Rooms per person {year}', 'Rooms_per_person', 'Rooms per person', [f'Private_{homes}', f'People_in_private_{homes}', 'Rooms'],
+    if year == 1937:
+        made.append(entry('ni-1937-population-density-ded', f'Population density 1937 {by}', 'People_per_km2', 'People per km²', ['Population_1937', area], ['population density'], year=year, **DENSITY))
+    if year < 1971:  # the Republic's census before was in another year, so the name says whose change this is
+        a = populations[0]
+        made.append(entry(f'ni-{a}-{year}-population-change-ded', f'Population change {a} to {year} (Northern Ireland, by District Electoral Division)', f'Change_{a}_{year}_pct', f'Change {a} to {year} (%)',
+                          [f'Population_{a}', f'Population_{year}'], ['population change', str(a)], period=f'{a}–{year}', **CHANGE,
+                          legendNote=f'Both figures are from the {year} census, for the same boundaries. {undrawn}'))
+    if year == 1937:
+        made.append(entry('ni-1937-female-share-ded', f'Female population share 1937 {by}', 'Female_pct', 'Female (%)', ['Males', 'Females', 'Population_1937'],
+                          ['female population share', 'women', 'sex'], year=year, **FEMALE, denominator={'column': 'Population_1937', 'label': 'people'}))
+    made.append(entry(f'ni-{year}-rooms-per-person-ded', f'Rooms per person {year} {by}', 'Rooms_per_person', 'Rooms per person', [f'Private_{homes}', f'People_in_private_{homes}', 'Rooms'],
                       ['rooms', 'housing', 'overcrowding'], year=year, **ROOMS))
     return made
 
@@ -266,14 +278,6 @@ def division_entry(id, name, value, label, columns, keywords, **rest):
 
 def entries():
     return [
-        division_entry('ni-1926-population-density-ded', 'Population density 1926 (by District Electoral Division)', 'People_per_km2', 'People per km²',
-                       ['Population_1926', 'Acres'], ['population density'], year=1926, **DENSITY),
-        division_entry('ni-1911-1926-population-change-ded', 'Population change 1911 to 1926 (by District Electoral Division)', 'Change_1911_1926_pct', 'Change 1911 to 1926 (%)',
-                       ['Population_1911', 'Population_1926'], ['population change', '1911'], period='1911–1926', **CHANGE,
-                       legendNote='Both figures are from the 1926 census, for the same boundaries.'),
-        division_entry('ni-1926-female-share-ded', 'Female population share 1926 (by District Electoral Division)', 'Female_pct', 'Female (%)',
-                       ['Males', 'Females', 'Population_1926'], ['female population share', 'women', 'sex'], year=1926, **FEMALE,
-                       denominator={'column': 'Population_1926', 'label': 'people'}),
         division_entry('ni-1926-rooms-per-person-ded', 'Rooms per person 1926 (by District Electoral Division)', 'Rooms_per_person', 'Rooms per person',
                        ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, **ROOMS),
         *(entry for year in LATER for entry in later_entries(year)),

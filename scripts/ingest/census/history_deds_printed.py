@@ -130,6 +130,7 @@ def change(before, after, year, drawn, printed):
 
 
 if __name__ == '__main__':
-    made = entries() + religions_1936() + sexes()
+    # The women of 1951, 1961 and 1971 are on the maps of the whole island (build_census_island_deds.py).
+    made = entries() + religions_1936() + [e for e in sexes() if e['year'] not in (1951, 1961, 1971)]
     OUT.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT.name}: {len(made)} entries')

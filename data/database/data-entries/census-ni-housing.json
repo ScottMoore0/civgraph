@@ -1,200 +1,6 @@
 {
  "dataEntries": [
   {
-   "id": "ni-1926-population-density-ded",
-   "type": "data-entry",
-   "name": "Population density 1926 (by District Electoral Division)",
-   "slug": "ni-1926-population-density-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1925-06-24",
-   "csv": "data/census/derived/ni-1926-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "People_per_km2",
-   "valueLabel": "People per km²",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "County",
-    "Population_1926",
-    "Acres",
-    "Page",
-    "People_per_km2"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population density",
-    "ded",
-    "1926"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1926",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1926 County Reports Table 5",
-   "year": 1926,
-   "topic": "population-density-historic",
-   "topicLabel": "Population density per km² (early censuses)",
-   "theme": "population",
-   "unit": "density",
-   "ramp": "viridis",
-   "domain": [
-    0.5,
-    50000
-   ],
-   "breaks": [
-    15,
-    25,
-    35,
-    50,
-    100,
-    1000,
-    10000
-   ]
-  },
-  {
-   "id": "ni-1911-1926-population-change-ded",
-   "type": "data-entry",
-   "name": "Population change 1911 to 1926 (by District Electoral Division)",
-   "slug": "ni-1911-1926-population-change-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1925-06-24",
-   "csv": "data/census/derived/ni-1926-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Change_1911_1926_pct",
-   "valueLabel": "Change 1911 to 1926 (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "County",
-    "Population_1911",
-    "Population_1926",
-    "Page",
-    "Change_1911_1926_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population change",
-    "1911",
-    "ded",
-    "1926"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1926",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1926 County Reports Table 5",
-   "period": "1911–1926",
-   "topic": "population-present-change",
-   "topicLabel": "Change in population present on census night",
-   "theme": "population",
-   "unit": "change",
-   "ramp": "change",
-   "domain": [
-    -50,
-    250
-   ],
-   "breaks": [
-    -30,
-    -20,
-    -10,
-    0,
-    10,
-    30
-   ],
-   "legendNote": "Both figures are from the 1926 census, for the same boundaries."
-  },
-  {
-   "id": "ni-1926-female-share-ded",
-   "type": "data-entry",
-   "name": "Female population share 1926 (by District Electoral Division)",
-   "slug": "ni-1926-female-share-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1925-06-24",
-   "csv": "data/census/derived/ni-1926-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Female_pct",
-   "valueLabel": "Female (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "County",
-    "Males",
-    "Females",
-    "Population_1926",
-    "Page",
-    "Female_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "female population share",
-    "women",
-    "sex",
-    "ded",
-    "1926"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1926",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1926 County Reports Table 5",
-   "year": 1926,
-   "topic": "female-share-historic",
-   "topicLabel": "Female population share (early censuses)",
-   "theme": "population",
-   "unit": "percent",
-   "ramp": "viridis",
-   "domain": [
-    20,
-    65
-   ],
-   "breaks": [
-    44,
-    46,
-    47.5,
-    49,
-    50,
-    52
-   ],
-   "numeratorColumn": "Females",
-   "denominator": {
-    "column": "Population_1926",
-    "label": "people"
-   }
-  },
-  {
    "id": "ni-1926-rooms-per-person-ded",
    "type": "data-entry",
    "name": "Rooms per person 1926 (by District Electoral Division)",
@@ -302,7 +108,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "12 divisions the map does not draw are in the table only.",
+   "legendNote": "In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "year": 1937,
    "topic": "population-density-historic",
    "topicLabel": "Population density per km² (early censuses)",
@@ -326,7 +132,7 @@
   {
    "id": "ni-1926-1937-population-change-ded",
    "type": "data-entry",
-   "name": "Population change 1926 to 1937 (by District Electoral Division)",
+   "name": "Population change 1926 to 1937 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1926-1937-population-change-ded",
    "category": "data-population",
    "description": "",
@@ -367,7 +173,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "Both figures are from the 1937 census, for the same boundaries. 12 divisions the map does not draw are in the table only.",
+   "legendNote": "Both figures are from the 1937 census, for the same boundaries. In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "period": "1926–1937",
    "topic": "population-present-change",
    "topicLabel": "Change in population present on census night",
@@ -433,7 +239,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "12 divisions the map does not draw are in the table only.",
+   "legendNote": "In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "year": 1937,
    "topic": "female-share-historic",
    "topicLabel": "Female population share (early censuses)",
@@ -504,7 +310,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "12 divisions the map does not draw are in the table only.",
+   "legendNote": "In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "year": 1937,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -526,73 +332,9 @@
    ]
   },
   {
-   "id": "ni-1951-population-density-ded",
-   "type": "data-entry",
-   "name": "Population density 1951 (by District Electoral Division)",
-   "slug": "ni-1951-population-density-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1950-04-01",
-   "csv": "data/census/derived/ni-1951-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "People_per_km2",
-   "valueLabel": "People per km²",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Population_1951",
-    "Acres",
-    "Page",
-    "People_per_km2"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population density",
-    "ded",
-    "1951"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1951",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1951 County Reports Table 4",
-   "legendNote": "77 divisions the map does not draw are in the table only.",
-   "year": 1951,
-   "topic": "population-density-historic",
-   "topicLabel": "Population density per km² (early censuses)",
-   "theme": "population",
-   "unit": "density",
-   "ramp": "viridis",
-   "domain": [
-    0.5,
-    50000
-   ],
-   "breaks": [
-    15,
-    25,
-    35,
-    50,
-    100,
-    1000,
-    10000
-   ]
-  },
-  {
    "id": "ni-1937-1951-population-change-ded",
    "type": "data-entry",
-   "name": "Population change 1937 to 1951 (by District Electoral Division)",
+   "name": "Population change 1937 to 1951 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1937-1951-population-change-ded",
    "category": "data-population",
    "description": "",
@@ -633,7 +375,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1951 County Reports Table 4",
-   "legendNote": "Both figures are from the 1951 census, for the same boundaries. 77 divisions the map does not draw are in the table only.",
+   "legendNote": "Both figures are from the 1951 census, for the same boundaries. In Northern Ireland, 77 divisions, where 17% of people lived, are not on the map; their figures are in the table only.",
    "period": "1937–1951",
    "topic": "population-present-change",
    "topicLabel": "Change in population present on census night",
@@ -652,77 +394,6 @@
     10,
     30
    ]
-  },
-  {
-   "id": "ni-1951-female-share-ded",
-   "type": "data-entry",
-   "name": "Female population share 1951 (by District Electoral Division)",
-   "slug": "ni-1951-female-share-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1950-04-01",
-   "csv": "data/census/derived/ni-1951-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Female_pct",
-   "valueLabel": "Female (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Males",
-    "Females",
-    "Population_1951",
-    "Page",
-    "Female_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "female population share",
-    "women",
-    "sex",
-    "ded",
-    "1951"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1951",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1951 County Reports Table 4",
-   "legendNote": "77 divisions the map does not draw are in the table only.",
-   "year": 1951,
-   "topic": "female-share-historic",
-   "topicLabel": "Female population share (early censuses)",
-   "theme": "population",
-   "unit": "percent",
-   "ramp": "viridis",
-   "domain": [
-    20,
-    65
-   ],
-   "breaks": [
-    44,
-    46,
-    47.5,
-    49,
-    50,
-    52
-   ],
-   "numeratorColumn": "Females",
-   "denominator": {
-    "column": "Population_1951",
-    "label": "people"
-   }
   },
   {
    "id": "ni-1951-rooms-per-person-ded",
@@ -770,7 +441,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1951 County Reports Table 4",
-   "legendNote": "77 divisions the map does not draw are in the table only.",
+   "legendNote": "In Northern Ireland, 77 divisions, where 17% of people lived, are not on the map; their figures are in the table only.",
    "year": 1951,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -792,73 +463,9 @@
    ]
   },
   {
-   "id": "ni-1961-population-density-ded",
-   "type": "data-entry",
-   "name": "Population density 1961 (by District Electoral Division)",
-   "slug": "ni-1961-population-density-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1958-04-01",
-   "csv": "data/census/derived/ni-1961-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "People_per_km2",
-   "valueLabel": "People per km²",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Population_1961",
-    "Acres",
-    "Page",
-    "People_per_km2"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population density",
-    "ded",
-    "1961"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1961",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1961 County Reports Table 4",
-   "legendNote": "94 divisions the map does not draw are in the table only.",
-   "year": 1961,
-   "topic": "population-density-historic",
-   "topicLabel": "Population density per km² (early censuses)",
-   "theme": "population",
-   "unit": "density",
-   "ramp": "viridis",
-   "domain": [
-    0.5,
-    50000
-   ],
-   "breaks": [
-    15,
-    25,
-    35,
-    50,
-    100,
-    1000,
-    10000
-   ]
-  },
-  {
    "id": "ni-1951-1961-population-change-ded",
    "type": "data-entry",
-   "name": "Population change 1951 to 1961 (by District Electoral Division)",
+   "name": "Population change 1951 to 1961 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1951-1961-population-change-ded",
    "category": "data-population",
    "description": "",
@@ -899,7 +506,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1961 County Reports Table 4",
-   "legendNote": "Both figures are from the 1961 census, for the same boundaries. 94 divisions the map does not draw are in the table only.",
+   "legendNote": "Both figures are from the 1961 census, for the same boundaries. In Northern Ireland, 94 divisions, where 28% of people lived, are not on the map; their figures are in the table only.",
    "period": "1951–1961",
    "topic": "population-present-change",
    "topicLabel": "Change in population present on census night",
@@ -918,77 +525,6 @@
     10,
     30
    ]
-  },
-  {
-   "id": "ni-1961-female-share-ded",
-   "type": "data-entry",
-   "name": "Female population share 1961 (by District Electoral Division)",
-   "slug": "ni-1961-female-share-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1958-04-01",
-   "csv": "data/census/derived/ni-1961-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Female_pct",
-   "valueLabel": "Female (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Males",
-    "Females",
-    "Population_1961",
-    "Page",
-    "Female_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "female population share",
-    "women",
-    "sex",
-    "ded",
-    "1961"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1961",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1961 County Reports Table 4",
-   "legendNote": "94 divisions the map does not draw are in the table only.",
-   "year": 1961,
-   "topic": "female-share-historic",
-   "topicLabel": "Female population share (early censuses)",
-   "theme": "population",
-   "unit": "percent",
-   "ramp": "viridis",
-   "domain": [
-    20,
-    65
-   ],
-   "breaks": [
-    44,
-    46,
-    47.5,
-    49,
-    50,
-    52
-   ],
-   "numeratorColumn": "Females",
-   "denominator": {
-    "column": "Population_1961",
-    "label": "people"
-   }
   },
   {
    "id": "ni-1961-rooms-per-person-ded",
@@ -1036,7 +572,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1961 County Reports Table 4",
-   "legendNote": "94 divisions the map does not draw are in the table only.",
+   "legendNote": "In Northern Ireland, 94 divisions, where 28% of people lived, are not on the map; their figures are in the table only.",
    "year": 1961,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -1056,333 +592,6 @@
     1.25,
     1.5
    ]
-  },
-  {
-   "id": "ni-1966-population-density-ded",
-   "type": "data-entry",
-   "name": "Population density 1966 (by District Electoral Division)",
-   "slug": "ni-1966-population-density-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1969-04-02",
-   "csv": "data/census/derived/ni-1971-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "People_per_km2_1966",
-   "valueLabel": "People per km²",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Population_1966",
-    "Hectares",
-    "Page",
-    "People_per_km2_1966"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population density",
-    "ded",
-    "1971"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1971",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1971 County Reports Table 4",
-   "legendNote": "123 divisions the map does not draw are in the table only.",
-   "year": 1966,
-   "topic": "population-density-historic",
-   "topicLabel": "Population density per km² (early censuses)",
-   "theme": "population",
-   "unit": "density",
-   "ramp": "viridis",
-   "domain": [
-    0.5,
-    50000
-   ],
-   "breaks": [
-    15,
-    25,
-    35,
-    50,
-    100,
-    1000,
-    10000
-   ]
-  },
-  {
-   "id": "ni-1971-population-density-ded",
-   "type": "data-entry",
-   "name": "Population density 1971 (by District Electoral Division)",
-   "slug": "ni-1971-population-density-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1969-04-02",
-   "csv": "data/census/derived/ni-1971-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "People_per_km2",
-   "valueLabel": "People per km²",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Population_1971",
-    "Hectares",
-    "Page",
-    "People_per_km2"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population density",
-    "ded",
-    "1971"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1971",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1971 County Reports Table 4",
-   "legendNote": "123 divisions the map does not draw are in the table only.",
-   "year": 1971,
-   "topic": "population-density-historic",
-   "topicLabel": "Population density per km² (early censuses)",
-   "theme": "population",
-   "unit": "density",
-   "ramp": "viridis",
-   "domain": [
-    0.5,
-    50000
-   ],
-   "breaks": [
-    15,
-    25,
-    35,
-    50,
-    100,
-    1000,
-    10000
-   ]
-  },
-  {
-   "id": "ni-1961-1966-population-change-ded",
-   "type": "data-entry",
-   "name": "Population change 1961 to 1966 (by District Electoral Division)",
-   "slug": "ni-1961-1966-population-change-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1969-04-02",
-   "csv": "data/census/derived/ni-1971-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Change_1961_1966_pct",
-   "valueLabel": "Change 1961 to 1966 (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Population_1961",
-    "Population_1966",
-    "Page",
-    "Change_1961_1966_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population change",
-    "1961",
-    "ded",
-    "1971"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1971",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1971 County Reports Table 4",
-   "legendNote": "Both figures are from the 1971 census, for the same boundaries. 123 divisions the map does not draw are in the table only.",
-   "period": "1961–1966",
-   "topic": "population-present-change",
-   "topicLabel": "Change in population present on census night",
-   "theme": "population",
-   "unit": "change",
-   "ramp": "change",
-   "domain": [
-    -50,
-    250
-   ],
-   "breaks": [
-    -30,
-    -20,
-    -10,
-    0,
-    10,
-    30
-   ]
-  },
-  {
-   "id": "ni-1966-1971-population-change-ded",
-   "type": "data-entry",
-   "name": "Population change 1966 to 1971 (by District Electoral Division)",
-   "slug": "ni-1966-1971-population-change-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1969-04-02",
-   "csv": "data/census/derived/ni-1971-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Change_1966_1971_pct",
-   "valueLabel": "Change 1966 to 1971 (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Population_1966",
-    "Population_1971",
-    "Page",
-    "Change_1966_1971_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "population change",
-    "1966",
-    "ded",
-    "1971"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1971",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1971 County Reports Table 4",
-   "legendNote": "Both figures are from the 1971 census, for the same boundaries. 123 divisions the map does not draw are in the table only.",
-   "period": "1966–1971",
-   "topic": "population-present-change",
-   "topicLabel": "Change in population present on census night",
-   "theme": "population",
-   "unit": "change",
-   "ramp": "change",
-   "domain": [
-    -50,
-    250
-   ],
-   "breaks": [
-    -30,
-    -20,
-    -10,
-    0,
-    10,
-    30
-   ]
-  },
-  {
-   "id": "ni-1971-female-share-ded",
-   "type": "data-entry",
-   "name": "Female population share 1971 (by District Electoral Division)",
-   "slug": "ni-1971-female-share-ded",
-   "category": "data-population",
-   "description": "",
-   "geography": "ded-1969-04-02",
-   "csv": "data/census/derived/ni-1971-ded.csv",
-   "joinKey": "civ_fid",
-   "csvKeyColumn": "civ_fid",
-   "valueColumn": "Female_pct",
-   "valueLabel": "Female (%)",
-   "logarithmic": false,
-   "tableColumns": [
-    "District",
-    "Borough_or_district",
-    "County",
-    "Males",
-    "Females",
-    "Population_1971",
-    "Page",
-    "Female_pct"
-   ],
-   "keywords": [
-    "census",
-    "historic",
-    "data",
-    "female population share",
-    "women",
-    "sex",
-    "ded",
-    "1971"
-   ],
-   "source": {
-    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4",
-    "licence": {
-     "name": "Open Government Licence v3.0",
-     "short": "OGL v3.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-    }
-   },
-   "areaType": "DED 1971",
-   "jurisdiction": "ni",
-   "provider": "Registrar General for Northern Ireland",
-   "table": "1971 County Reports Table 4",
-   "legendNote": "123 divisions the map does not draw are in the table only.",
-   "year": 1971,
-   "topic": "female-share-historic",
-   "topicLabel": "Female population share (early censuses)",
-   "theme": "population",
-   "unit": "percent",
-   "ramp": "viridis",
-   "domain": [
-    20,
-    65
-   ],
-   "breaks": [
-    44,
-    46,
-    47.5,
-    49,
-    50,
-    52
-   ],
-   "numeratorColumn": "Females",
-   "denominator": {
-    "column": "Population_1971",
-    "label": "people"
-   }
   },
   {
    "id": "ni-1971-rooms-per-person-ded",
@@ -1430,7 +639,7 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1971 County Reports Table 4",
-   "legendNote": "123 divisions the map does not draw are in the table only.",
+   "legendNote": "In Northern Ireland, 123 divisions, where 40% of people lived, are not on the map; their figures are in the table only.",
    "year": 1971,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",

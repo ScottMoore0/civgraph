@@ -13,12 +13,8 @@ const entries = JSON.parse(read('data/database/data-entries/census-ni-housing.js
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
 
 test('every statistic names columns its table has', () => {
-  assert.deepEqual(entries.map((e) => e.id), ['ni-1926-population-density-ded', 'ni-1911-1926-population-change-ded', 'ni-1926-female-share-ded', 'ni-1926-rooms-per-person-ded',
-    'ni-1937-population-density-ded', 'ni-1926-1937-population-change-ded', 'ni-1937-female-share-ded', 'ni-1937-rooms-per-person-ded',
-    'ni-1951-population-density-ded', 'ni-1937-1951-population-change-ded', 'ni-1951-female-share-ded', 'ni-1951-rooms-per-person-ded',
-    'ni-1961-population-density-ded', 'ni-1951-1961-population-change-ded', 'ni-1961-female-share-ded', 'ni-1961-rooms-per-person-ded',
-    'ni-1966-population-density-ded', 'ni-1971-population-density-ded', 'ni-1961-1966-population-change-ded', 'ni-1966-1971-population-change-ded',
-    'ni-1971-female-share-ded', 'ni-1971-rooms-per-person-ded',
+  assert.deepEqual(entries.map((e) => e.id), ['ni-1926-rooms-per-person-ded', 'ni-1937-population-density-ded', 'ni-1926-1937-population-change-ded', 'ni-1937-female-share-ded', 'ni-1937-rooms-per-person-ded',
+    'ni-1937-1951-population-change-ded', 'ni-1951-rooms-per-person-ded', 'ni-1951-1961-population-change-ded', 'ni-1961-rooms-per-person-ded', 'ni-1971-rooms-per-person-ded',
     'ni-1981-household-size-ward1972', 'ni-1981-rooms-per-person-ward1972']);
   for (const entry of entries) {
     const { header } = parseCsv(read(entry.csv));
@@ -76,7 +72,9 @@ test('the divisions of 1937 to 1971 add to the people printed for Northern Irela
     const once = [...new Map(rows.map((r, i) => [r.District.endsWith(' together') ? r.District : i, r])).values()];
     assert.equal(once.length, divisions - 1, year);
     assert.deepEqual([`Population_${year}`, 'Males', 'Females'].map((c) => sum(once, c)), people, year);
-    for (const entry of entries.filter((e) => e.csv.includes(`ni-${year}-ded`))) assert.ok(entry.legendNote?.includes(`${divisions - areas} divisions the map does not draw`), entry.id);
+const left = sum(rows.filter((r) => r.civ_fid === ''), `Population_${year}`);
+    const said = `${divisions - areas} divisions, where ${Math.round(100 * left / people[0])}% of people lived, are not on the map`;
+    for (const entry of entries.filter((e) => e.csv.includes(`ni-${year}-ded`))) assert.ok(entry.legendNote?.includes(said), `${entry.id}: ${said}`);
   }
 });
 
