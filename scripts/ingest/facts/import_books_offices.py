@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
-"""Load who held office in Ireland, north and south, from six reference books.
+"""Load who held office in Ireland, north and south, from reference books, in sets.
 
-The Northern Ireland Yearbook 2003, 2004 and 2008 (all but their council pages, which import_ni_yearbooks.py reads), the
+--set yearbooks (w64-yearbooks): the Northern Ireland Yearbook 2003, 2004 and 2008 (all but their council pages, which import_ni_yearbooks.py reads), the
 Ulster Year Book 1960-62 and 1973 and the Irish Almanac and Yearbook of Facts 1997, 1998 and 1999: ministers, permanent
 secretaries and secretaries general, judges, church leaders, the heads of public bodies, party officers, heads of councils,
 and the members of the Assembly's committees, the Civic Forum and the Policing Board. The owner's approvals of 23 Dec 2026
 (stream w64-yearbooks). Facts only: no text of the books is held.
 
-The rows are prepared outside the repository, one file for all the books, so a person named in two of them is one person.
+--set directories (w65-directory-whoswho): Ireland: A Directory 1981 (Institute of Public Administration) and Who's Who, What's
+What and Where in Ireland (1973): ministers and parliamentary secretaries, judges of the higher courts, heads of departments,
+heads and managers of councils, mayors, party officers and front benches, and (w68-offices, owner, 26 Dec 2026) Catholic and Church
+of Ireland bishops and county High Sheriffs. Run it after --set yearbooks, whose offices it uses.
+
+--set limerick (w68-offices): the bailiffs, sheriffs and high sheriffs of the city of Limerick, 1197 to 1921, in Matthew Potter's First
+Citizens of the Treaty City (2007). A name in the list joins nobody on the name alone: the same name in the next year is one man, and a
+mayor of 1842 or later is joined where his life in the book gives the year he was sheriff. Run it after limerick-mayors.
+
+The rows are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
-appointment, and an end found as its note says, are dates of the term itself.
+appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
+the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from 910001. The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end).
 
 Inputs (outside the repository):
-  --rows     books-offices-import.json: institutions, offices, persons and tenures
-Reads:       data/facts/books-offices-wording.json, data/facts/books-office-holders-register.json
+  --rows     books-offices-import.json w68-directories-import.json or w68-limerick-import.json: institutions, offices, persons and tenures
+Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
-  data/offices/tenures/books-office-holders.json, data/offices/offices.json,
-  data/elections/persons/non-candidate-persons.json (910001-910999)
+  data/offices/tenures/<set's file>.json, data/offices/offices.json,
+  data/elections/persons/non-candidate-persons.json (the set's block of ids)
 
 A second run writes every file byte for byte.
 """
@@ -34,17 +44,58 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 OFFICES_FILE = os.path.join(REPO, 'data', 'offices', 'offices.json')
 TENURES_DIR = os.path.join(REPO, 'data', 'offices', 'tenures')
-OUT_FILE = os.path.join(TENURES_DIR, 'books-office-holders.json')
 NONCAND_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'non-candidate-persons.json')
-WORDING_FILE = os.path.join(REPO, 'data', 'facts', 'books-offices-wording.json')
-REGISTER_FILE = os.path.join(REPO, 'data', 'facts', 'books-office-holders-register.json')
-REGISTER_FROM, REGISTER_TO = 910001, 910999   # this step's block of registered ids
-TAG = '@w64-yearbooks'
-DESCRIPTION = (
-    'Tenures of offices in Ireland, north and south, from the Northern Ireland Yearbook 2003, 2004 and 2008 (all but the '
-    'councils), the Ulster Year Book 1960-62 and 1973 and the Irish Almanac and Yearbook of Facts 1997, 1998 and 1999. A '
-    'book shows who was in post; only ministers have a year of appointment, and an end only where the note says how it was '
-    'found. Written by scripts/ingest/facts/import_books_offices.py (w64-yearbooks, owner approvals of 23 Dec 2026).')
+FACTS_DIR = os.path.join(REPO, 'data', 'facts')
+WORDING_FILE = os.path.join(FACTS_DIR, 'books-offices-wording.json')
+# A set of books: its files, its block of registered ids (never shared, moved or used again) and what its file says of itself.
+SETS = {
+    'yearbooks': {
+        'out': os.path.join(TENURES_DIR, 'books-office-holders.json'),
+        'register': os.path.join(FACTS_DIR, 'books-office-holders-register.json'),
+        'ids': (910001, 910999),
+        'tag': '@w64-yearbooks',
+        'description': (
+            'Tenures of offices in Ireland, north and south, from the Northern Ireland Yearbook 2003, 2004 and 2008 (all but the '
+            'councils), the Ulster Year Book 1960-62 and 1973 and the Irish Almanac and Yearbook of Facts 1997, 1998 and 1999. A '
+            'book shows who was in post; only ministers have a year of appointment, and an end only where the note says how it was '
+            'found. Written by scripts/ingest/facts/import_books_offices.py (w64-yearbooks, owner approvals of 23 Dec 2026).'),
+    },
+    'directories': {
+        'out': os.path.join(TENURES_DIR, 'directory-1981-whos-who-1973.json'),
+        'register': os.path.join(FACTS_DIR, 'directory-whoswho-register.json'),
+        'ids': (916001, 916999),
+        'tag': '@w65-directory-whoswho',
+        'description': (
+            "Tenures of offices in Ireland from Ireland: A Directory 1981 and Who's Who, What's What and Where in Ireland (1973). "
+            'The lists of both books show who was in post; the lives of 1973 give the years printed with a post. The bishops of the '
+            'Catholic Church and the Church of Ireland and the county High Sheriffs are loaded (owner, 26 Dec 2026); District '
+            'Justices are not: the owner has not decided on them. Written by scripts/ingest/facts/import_books_offices.py '
+            '--set directories (w65-directory-whoswho, owner, 23 Dec 2026).'),
+    },
+    'limerick': {
+        'out': os.path.join(TENURES_DIR, 'books-limerick-sheriffs.json'),
+        'register': os.path.join(FACTS_DIR, 'limerick-sheriffs-register.json'),
+        'ids': (921001, 922999),
+        'tag': '@w68-limerick-sheriffs',
+        'description': (
+            "The bailiffs (1197 to 1608), sheriffs (1609 to 1841) and high sheriffs (1842 to 1921) of the city of Limerick, from the list in "
+            'Matthew Potter, First Citizens of the Treaty City (Limerick City Council, 2007), pp. 250-267. The list gives a year, not a day: '
+            'startBy is that year and the note says it. For some years the manuscripts the list rests on name different men; all are kept, '
+            'each with its manuscript. The county had sheriffs of its own (high-sheriff-county-limerick). Written by '
+            'scripts/ingest/facts/import_books_offices.py --set limerick (w68-offices, owner, 26 Dec 2026).'),
+    },
+    'dib': {
+        'out': os.path.join(TENURES_DIR, 'dictionary-of-irish-biography-2009.json'),
+        'register': os.path.join(FACTS_DIR, 'dib-bishops-register.json'),
+        'ids': (920001, 920999),
+        'tag': '@w68-dib-bishops',
+        'description': (
+            'Bishops and archbishops of Irish sees, Catholic Church and Church of Ireland, from the Reformation on, from the Dictionary of '
+            'Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or '
+            'provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it '
+            'or the move to the next see does. Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
+    },
+}
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
     'rows. Ids are never moved or used again; new people are added at the end (--register).')
@@ -65,23 +116,29 @@ def fail(message):
     sys.exit('FAIL: ' + message)
 
 
-def register(persons, add):
-    """The id of each person of the rows, from the committed register."""
-    ids = load(REGISTER_FILE)['persons'] if os.path.exists(REGISTER_FILE) else {}
+def held_ids(books):
+    """key -> id of everyone the other sets have registered."""
+    return {k: v for other in SETS.values() if other is not books and os.path.exists(other['register']) for k, v in load(other['register'])['persons'].items()}
+
+
+def register(persons, add, books):
+    """The id of each person of the rows, from the committed register of the set."""
+    path, (first, last) = books['register'], books['ids']
+    ids = load(path)['persons'] if os.path.exists(path) else {}
     new = [p['key'] for p in persons if p['key'] not in ids]
     if new and not add:
         fail(f'{len(new)} people are not in the register, the first {new[0]!r}: run with --register')
     for key in new:
-        ids[key] = str(REGISTER_FROM + len(ids))
-    if ids and int(max(ids.values(), key=int)) > REGISTER_TO:
+        ids[key] = str(first + len(ids))
+    if ids and int(max(ids.values(), key=int)) > last:
         fail('the block of registered ids is full')
     if new:
-        dump(REGISTER_FILE, {'schemaVersion': 1, 'about': REGISTER_ABOUT, 'persons': ids})
+        dump(path, {'schemaVersion': 1, 'about': REGISTER_ABOUT, 'persons': ids})
     return ids
 
 
-def citation(c, words, dated):
-    fact = c['fact'] + TAG
+def citation(c, words, dated, tag):
+    fact = c['fact'] + tag
     note = None if dated or not c.get('edition') else words[f"source_{c['edition']}"]
     out = {k: v for k, v in c.items() if k not in ('edition', 'fact')}
     out['fact'] = fact
@@ -93,12 +150,19 @@ def citation(c, words, dated):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--rows', required=True)
+    ap.add_argument('--set', choices=sorted(SETS), default='yearbooks')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--register', action='store_true', help='add the people the register does not have, at its end')
     a = ap.parse_args()
+    books = SETS[a.set]
+    tag, (first, last) = books['tag'], books['ids']
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
     from import_journal_offices import tenure_id   # noqa: E402
-    ids = register(rows['persons'], a.register and a.write)
+    from import_ulster_directories import in_place   # noqa: E402
+    # A person another set of books registered (registerKey) keeps that id and is not registered again.
+    held = held_ids(books)
+    here = [p for p in rows['persons'] if not p.get('registerKey')]
+    ids = {**register(here, a.register and a.write, books), **{p['key']: held[p['registerKey']] for p in rows['persons'] if p.get('registerKey')}}
 
     off = load(OFFICES_FILE)
     have_i, have_o = {i['id']: i for i in off['institutions']}, {o['id']: o for o in off['offices']}
@@ -125,7 +189,7 @@ def main():
 
     taken = set()
     for f in sorted(os.listdir(TENURES_DIR)):
-        if f.endswith('.json') and f != os.path.basename(OUT_FILE):
+        if f.endswith('.json') and f != os.path.basename(books['out']):
             taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
     tenures = []
     for r in rows['tenures']:
@@ -142,24 +206,27 @@ def main():
         labels = [words[n] for n in r['notes'] if n != 'start_year']
         if labels:
             t['note'] = ' · '.join(labels)
+        elif r.get('title'):   # the post by its own name, where the office covers several ("Parliamentary Secretary to the Minister for Lands")
+            t['note'] = r['title']
         t['matchedBy'] = r['matchedBy']
-        t['citations'] = [citation(c, words, bool(r.get('start'))) for c in r['citations']]
+        t['citations'] = [citation(c, words, bool(r.get('start')), tag) for c in r['citations']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['startBy'], t['id']))
 
     persons = []
-    for p in rows['persons']:
+    for p in here:
         persons.append({'personId': ids[p['key']], 'key': p['name'].lower(), 'displayName': p['name'], 'aliases': [p['name']] + p['aliases'],
-                        'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + TAG)]})
+                        'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + tag)]})
     persons.sort(key=lambda p: int(p['personId']))
     print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered")
     if not a.write:
         return
-    dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
+    dump(books['out'], {'schemaVersion': 1, 'description': books['description'], 'tenures': tenures})
     dump(OFFICES_FILE, off)
     nc = load(NONCAND_FILE)
-    nc['persons'] = [p for p in nc['persons'] if not REGISTER_FROM <= int(p['personId']) <= REGISTER_TO] + persons
+    mine = {p['personId']: p for p in persons}
+    nc['persons'] = in_place([p for p in nc['persons'] if p['personId'] in mine or not first <= int(p['personId']) <= last], mine, 'personId')
     dump(NONCAND_FILE, nc)
 
 
