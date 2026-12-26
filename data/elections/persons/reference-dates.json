@@ -243,6 +243,9 @@
   },
   "dictionary-of-ulster-biography": {
    "title": "Dictionary of Ulster Biography"
+  },
+  "wikidata": {
+   "title": "Wikidata"
   }
  },
  "people": {
@@ -563,10 +566,27 @@
   },
   "8355": {
    "source": "boylan-1998",
-   "born": "1914",
-   "died": "1986-03-28",
+   "entry": "Edward McAteer",
    "page": "232",
-   "entry": "Edward McAteer"
+   "born": "1914-06",
+   "died": "1986-03-28",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Edward Gerard McAteer",
+     "volume": 5,
+     "page": "716",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1914"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1914"
+   }
   },
   "8599": {
    "source": "elliott-flackes-1999",
@@ -3679,10 +3699,27 @@
   },
   "100053": {
    "source": "boylan-1998",
-   "born": "1900",
-   "died": "1963-12",
+   "entry": "William Norton",
    "page": "295",
-   "entry": "William Norton"
+   "born": "1900-11-02",
+   "died": "1963-12",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "William Joseph Norton",
+     "volume": 6,
+     "page": "958",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1900"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1900"
+   }
   },
   "100062": {
    "source": "boylan-1998",
@@ -4626,10 +4663,40 @@
   },
   "102084": {
    "source": "boylan-1998",
-   "born": "1875",
-   "died": "1950-07",
+   "entry": "Arthur William Conway",
    "page": "78-79",
-   "entry": "Arthur William Conway"
+   "born": "1875-10-02",
+   "died": "1950-07-11",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Arthur William Conway",
+     "volume": 2,
+     "page": "788",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1875"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Arthur William Conway",
+     "volume": 2,
+     "page": "789",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1950-07"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1875",
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1950-07"
+   }
   },
   "102088": {
    "source": "hiv-2020",
@@ -5982,10 +6049,27 @@
   },
   "104106": {
    "source": "boylan-1998",
-   "born": "1871-01-08",
-   "died": "1940",
+   "entry": "James Craig",
    "page": "86",
-   "entry": "James Craig"
+   "born": "1871-01-08",
+   "died": "1940-11-24",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "James Craig",
+     "volume": 2,
+     "page": "957",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1940"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1940"
+   }
   },
   "104108": {
    "source": "dib-2009",
@@ -6052,25 +6136,39 @@
   "104163": {
    "source": "elliott-flackes-1999",
    "entry": "Robert Simpson",
-   "born": "1923-07-03",
-   "died": "1997-04",
    "page": "436",
+   "born": "1923-07-03",
+   "died": "1997-04-07",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Robert Simpson",
+     "volume": 8,
+     "page": "957",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1997-04",
+      "checkedAgainst": [
+       {
+        "title": "Wikipedia, \"Robert Simpson (Northern Ireland politician)\"",
+        "url": "https://en.wikipedia.org/wiki/Robert_Simpson_(Northern_Ireland_politician)"
+       },
+       {
+        "title": "Wikidata, Q7349804",
+        "url": "https://www.wikidata.org/wiki/Q7349804"
+       },
+       {
+        "title": "Irish News, 10 April 1997, p. 6",
+        "url": "https://irishnewsarchive.com/?a=d&d=INW19970410.1.6"
+       }
+      ]
+     }
+    }
+   },
    "checkedAgainst": {
     "born": [
-     {
-      "title": "Wikipedia, \"Robert Simpson (Northern Ireland politician)\"",
-      "url": "https://en.wikipedia.org/wiki/Robert_Simpson_(Northern_Ireland_politician)"
-     },
-     {
-      "title": "Wikidata, Q7349804",
-      "url": "https://www.wikidata.org/wiki/Q7349804"
-     },
-     {
-      "title": "Irish News, 10 April 1997, p. 6",
-      "url": "https://irishnewsarchive.com/?a=d&d=INW19970410.1.6"
-     }
-    ],
-    "died": [
      {
       "title": "Wikipedia, \"Robert Simpson (Northern Ireland politician)\"",
       "url": "https://en.wikipedia.org/wiki/Robert_Simpson_(Northern_Ireland_politician)"
@@ -6087,7 +6185,10 @@
    },
    "facts": [
     "dE-0099"
-   ]
+   ],
+   "preferOver": {
+    "died": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 gives 1997-04"
+   }
   },
   "104194": {
    "source": "dib-2009",
@@ -6103,21 +6204,35 @@
   "104202": {
    "source": "elliott-flackes-1999",
    "entry": "Gerry Lennon",
-   "born": "1907",
-   "died": "1976-02",
    "page": "314",
+   "born": "1907",
+   "died": "1976-02-23",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "James Gerard Lennon",
+     "volume": 5,
+     "page": "452",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1976-02",
+      "checkedAgainst": [
+       {
+        "title": "Wikipedia, \"Gerry Lennon\"",
+        "url": "https://en.wikipedia.org/wiki/Gerry_Lennon"
+       },
+       {
+        "title": "Wikidata, Q5552839",
+        "url": "https://www.wikidata.org/wiki/Q5552839"
+       }
+      ]
+     }
+    }
+   },
    "checkedAgainst": {
     "born": [
-     {
-      "title": "Wikipedia, \"Gerry Lennon\"",
-      "url": "https://en.wikipedia.org/wiki/Gerry_Lennon"
-     },
-     {
-      "title": "Wikidata, Q5552839",
-      "url": "https://www.wikidata.org/wiki/Q5552839"
-     }
-    ],
-    "died": [
      {
       "title": "Wikipedia, \"Gerry Lennon\"",
       "url": "https://en.wikipedia.org/wiki/Gerry_Lennon"
@@ -6130,7 +6245,10 @@
    },
    "facts": [
     "dC-0168"
-   ]
+   ],
+   "preferOver": {
+    "died": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 gives 1976-02"
+   }
   },
   "104209": {
    "source": "dib-2009",
@@ -6185,21 +6303,35 @@
   "104264": {
    "source": "elliott-flackes-1999",
    "entry": "John Carron",
-   "born": "1909",
-   "died": "1998",
    "page": "201",
+   "born": "1909",
+   "died": "1998-10-07",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "John Carron",
+     "volume": 2,
+     "page": "380",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1998",
+      "checkedAgainst": [
+       {
+        "title": "Wikipedia, \"John Carron\"",
+        "url": "https://en.wikipedia.org/wiki/John_Carron"
+       },
+       {
+        "title": "Wikidata, Q16014029",
+        "url": "https://www.wikidata.org/wiki/Q16014029"
+       }
+      ]
+     }
+    }
+   },
    "checkedAgainst": {
     "born": [
-     {
-      "title": "Wikipedia, \"John Carron\"",
-      "url": "https://en.wikipedia.org/wiki/John_Carron"
-     },
-     {
-      "title": "Wikidata, Q16014029",
-      "url": "https://www.wikidata.org/wiki/Q16014029"
-     }
-    ],
-    "died": [
      {
       "title": "Wikipedia, \"John Carron\"",
       "url": "https://en.wikipedia.org/wiki/John_Carron"
@@ -6212,7 +6344,10 @@
    },
    "facts": [
     "dA-0320"
-   ]
+   ],
+   "preferOver": {
+    "died": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 gives 1998"
+   }
   },
   "104288": {
    "source": "dib-2009",
@@ -6405,15 +6540,45 @@
   "104509": {
    "source": "journal:10.1093/tcbh/hwm006",
    "entry": "Hugh Pollock",
-   "born": "1852",
-   "died": "1937",
    "page": "151",
-   "matchedBy": "the seat or part the article gives: M.P. for Belfast South and Windsor; Minister of Finance",
+   "born": "1852-11-16",
+   "died": "1937-04-15",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Hugh McDowell Pollock",
+     "volume": 8,
+     "page": "201",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1852"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Hugh McDowell Pollock",
+     "volume": 8,
+     "page": "201",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1937"
+     }
+    }
+   },
+   "batch": "w64-papers",
    "facts": [
     "tcbh%2Fhwm006#22",
     "tcbh%2Fhwm006#23"
    ],
-   "batch": "w64-papers"
+   "matchedBy": "the seat or part the article gives: M.P. for Belfast South and Windsor; Minister of Finance",
+   "preferOver": {
+    "born": "Fleming, N. C., 'The First Government of Northern Ireland, Education Reform and the Failure of Anti-populist Unionism, 1921-1925', Twentieth Century British History 18(2) gives 1852",
+    "died": "Fleming, N. C., 'The First Government of Northern Ireland, Education Reform and the Failure of Anti-populist Unionism, 1921-1925', Twentieth Century British History 18(2) gives 1937"
+   }
   },
   "104524": {
    "source": "dib-2009",
@@ -7029,15 +7194,58 @@
   "109379": {
    "source": "journal:10.1111/1750-0206.12550",
    "entry": "Hanna Sheehy-Skeffington",
-   "born": "1877",
-   "died": "1946",
    "page": "193",
-   "matchedBy": "the seat or part the article gives: candidate for Dublin South in 1943; daughter of David Sheehy",
+   "born": "1877-05-24",
+   "died": "1946-04-20",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Hanna Sheehy-Skeffington",
+     "volume": 8,
+     "page": "983",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1877"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Hanna Sheehy-Skeffington",
+     "volume": 8,
+     "page": "983",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1946"
+     }
+    }
+   },
+   "batch": "w64-papers",
    "facts": [
     "1750-0206.12550#5",
     "1750-0206.12550#6"
    ],
-   "batch": "w64-papers"
+   "matchedBy": "the seat or part the article gives: candidate for Dublin South in 1943; daughter of David Sheehy",
+   "preferOver": {
+    "born": "Bull, Philip, 'An Irish Party and the British Parliament: Conor Cruise O'Brien's Parnell and His Party', Parliamentary History 40(1) gives 1877",
+    "died": "Bull, Philip, 'An Irish Party and the British Parliament: Conor Cruise O'Brien's Parnell and His Party', Parliamentary History 40(1) gives 1946"
+   }
+  },
+  "109453": {
+   "source": "dib-2009",
+   "entry": "James Michael Burke",
+   "volume": 2,
+   "page": "36",
+   "born": "1873-11-04",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1873"
+   }
   },
   "109534": {
    "source": "dib-2009",
@@ -7630,10 +7838,40 @@
   },
   "122728": {
    "source": "boylan-1998",
-   "born": "1861",
-   "died": "1917",
+   "entry": "William Hoey Kearney Redmond",
    "page": "377",
-   "entry": "William Hoey Kearney Redmond"
+   "born": "1861-04-13",
+   "died": "1917-06-07",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "William Hoey Kearney Redmond",
+     "volume": 8,
+     "page": "422",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1861"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "William Hoey Kearney Redmond",
+     "volume": 8,
+     "page": "422",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1917"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1861",
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1917"
+   }
   },
   "122729": {
    "source": "boylan-1998",
@@ -7655,10 +7893,27 @@
   },
   "122732": {
    "source": "boylan-1998",
-   "born": "1856-09-01",
-   "died": "1918",
+   "entry": "John Edward Redmond",
    "page": "376",
-   "entry": "John Edward Redmond"
+   "born": "1856-09-01",
+   "died": "1918-03-06",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "John Edward Redmond",
+     "volume": 8,
+     "page": "418",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1918"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1918"
+   }
   },
   "122741": {
    "source": "journal:10.1017/ihs.2018.5",
@@ -7674,15 +7929,45 @@
   "122745": {
    "source": "journal:10.1111/1750-0206.12550",
    "entry": "David Sheehy",
-   "born": "1844",
-   "died": "1932",
    "page": "193",
-   "matchedBy": "the seat or part the article gives: M.P. for South Galway and South Meath",
+   "born": "1844-10-14",
+   "died": "1932-12-17",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "David Sheehy",
+     "volume": 8,
+     "page": "886",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1844"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "David Sheehy",
+     "volume": 8,
+     "page": "886",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1932"
+     }
+    }
+   },
+   "batch": "w64-papers",
    "facts": [
     "1750-0206.12550#1",
     "1750-0206.12550#2"
    ],
-   "batch": "w64-papers"
+   "matchedBy": "the seat or part the article gives: M.P. for South Galway and South Meath",
+   "preferOver": {
+    "born": "Bull, Philip, 'An Irish Party and the British Parliament: Conor Cruise O'Brien's Parnell and His Party', Parliamentary History 40(1) gives 1844",
+    "died": "Bull, Philip, 'An Irish Party and the British Parliament: Conor Cruise O'Brien's Parnell and His Party', Parliamentary History 40(1) gives 1932"
+   }
   },
   "122747": {
    "source": "dib-2009",
@@ -7760,10 +8045,24 @@
   },
   "122784": {
    "source": "boylan-1998",
-   "born": "1870-09",
-   "died": "1958-03-17",
-   "page": "30-31",
    "entry": "John Pius Boland",
+   "page": "30-31",
+   "born": "1870-09-16",
+   "died": "1958-03-17",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "John Mary Pius Boland",
+     "volume": 1,
+     "page": "640",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1870-09"
+     }
+    }
+   },
    "bookGives": {
     "died": "1955-03-17"
    },
@@ -7773,6 +8072,9 @@
       "title": "Irish Weekly, 22 Mar 1958, p. 7 (died 17 Mar 1958 aged 87) (research-K2 MG-H, 13 Nov 2026, owner-approved)"
      }
     ]
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1870-09"
    }
   },
   "122785": {
@@ -7835,10 +8137,27 @@
   },
   "122803": {
    "source": "boylan-1998",
-   "born": "1848",
-   "died": "1932",
+   "entry": "Thomas Sexton",
    "page": "393",
-   "entry": "Thomas Sexton"
+   "born": "1848",
+   "died": "1932-10-31",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Thomas Sexton",
+     "volume": 8,
+     "page": "835",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1932"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1932"
+   }
   },
   "122812": {
    "source": "journal:10.1017/s0021121400004077",
@@ -8254,10 +8573,27 @@
   },
   "123003": {
    "source": "boylan-1998",
-   "born": "1828",
-   "died": "1890-02-19",
+   "entry": "Joseph Gillis Biggar",
    "page": "26-27",
-   "entry": "Joseph Gillis Biggar"
+   "born": "1828-08-10",
+   "died": "1890-02-19",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Joseph Gillis Biggar",
+     "volume": 1,
+     "page": "524",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1828"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1828"
+   }
   },
   "123009": {
    "source": "dib-2009",
@@ -8410,10 +8746,27 @@
   },
   "123096": {
    "source": "boylan-1998",
-   "born": "1844-11-21",
-   "died": "1919",
+   "entry": "William Martin Murphy",
    "page": "290",
-   "entry": "William Martin Murphy"
+   "born": "1844-11-21",
+   "died": "1919-06-26",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "William Martin Murphy",
+     "volume": 6,
+     "page": "827",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1919"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1919"
+   }
   },
   "123116": {
    "source": "potter-2007",
@@ -8672,10 +9025,40 @@
   },
   "123505": {
    "source": "boylan-1998",
-   "born": "1880",
-   "died": "1916-09",
+   "entry": "Thomas Kettle",
    "page": "208",
-   "entry": "Thomas Kettle"
+   "born": "1880-02-09",
+   "died": "1916-09-09",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Thomas Michael Kettle",
+     "volume": 5,
+     "page": "164",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1880"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Thomas Michael Kettle",
+     "volume": 5,
+     "page": "166",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1916-09"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1880",
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1916-09"
+   }
   },
   "123516": {
    "source": "dib-2009",
@@ -9040,10 +9423,27 @@
   },
   "123935": {
    "source": "boylan-1998",
-   "born": "1815",
-   "died": "1872-11-01",
+   "entry": "John Francis Maguire",
    "page": "265",
-   "entry": "John Francis Maguire"
+   "born": "1815-02-20",
+   "died": "1872-11-01",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "John Francis Maguire",
+     "volume": 6,
+     "page": "274",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1815"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1815"
+   }
   },
   "123937": {
    "source": "dib-2009",
@@ -9080,10 +9480,24 @@
   },
   "123957": {
    "source": "boylan-1998",
-   "born": "1823",
-   "died": "1885",
-   "page": "406",
    "entry": "Patrick James Smyth",
+   "page": "406",
+   "born": "1823",
+   "died": "1885-01-12",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Patrick James Smyth",
+     "volume": 8,
+     "page": "1058",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1885"
+     }
+    }
+   },
    "bookGives": {
     "born": "1826"
    },
@@ -9099,6 +9513,9 @@
       "title": "Freeman's Journal, 13 Jan 1885, p. 5 (born in Dublin about 60 years before) (research-ina-b IB-10, 14 Nov 2026, owner-approved)"
      }
     ]
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1885"
    }
   },
   "123960": {
@@ -9169,10 +9586,27 @@
   },
   "123988": {
    "source": "boylan-1998",
-   "born": "1817-12-07",
-   "died": "1878",
+   "entry": "William Nicholas Keogh",
    "page": "207",
-   "entry": "William Nicholas Keogh"
+   "born": "1817-12-07",
+   "died": "1878-09-30",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "William Nicholas Keogh",
+     "volume": 5,
+     "page": "151",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1878"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1878"
+   }
   },
   "123991": {
    "source": "boylan-1998",
@@ -9308,13 +9742,9 @@
   "124085": {
    "source": "journal:10.1017/s0021121400025335",
    "entry": "George Henry Moore",
-   "died": "1870-04",
    "page": "48",
-   "matchedBy": "seat the article gives: house-of-commons-of-the-united-kingdom 1868 Mayo",
-   "facts": [
-    "s0021121400025335#2"
-   ],
    "born": "1810-03-01",
+   "died": "1870-04-19",
    "also": {
     "born": {
      "source": "dib-2009",
@@ -9324,7 +9754,26 @@
      "facts": [
       "dib-dates@w68-offices"
      ]
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "George Henry Moore",
+     "volume": 6,
+     "page": "641",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1870-04"
+     }
     }
+   },
+   "facts": [
+    "s0021121400025335#2"
+   ],
+   "matchedBy": "seat the article gives: house-of-commons-of-the-united-kingdom 1868 Mayo",
+   "preferOver": {
+    "died": "Donald Jordan, 'John O’Connor Power, Charles Stewart Parnell and the centralisation of popular politics in Ireland', Irish Historical Studies 25(97) gives 1870-04"
    }
   },
   "124108": {
@@ -9408,10 +9857,27 @@
   },
   "124142": {
    "source": "boylan-1998",
-   "born": "1815",
-   "died": "1875-03-20",
+   "entry": "John Mitchel",
    "page": "279",
-   "entry": "John Mitchel"
+   "born": "1815-11-03",
+   "died": "1875-03-20",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "John Mitchel",
+     "volume": 6,
+     "page": "523",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1815"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1815"
+   }
   },
   "124144": {
    "source": "dib-2009",
@@ -9426,10 +9892,27 @@
   },
   "124146": {
    "source": "boylan-1998",
-   "born": "1814",
-   "died": "1856",
+   "entry": "John Sadleir",
    "page": "389",
-   "entry": "John Sadleir"
+   "born": "1814",
+   "died": "1856-02-17",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "John Sadleir",
+     "volume": 8,
+     "page": "717",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1856"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1856"
+   }
   },
   "124147": {
    "source": "dib-2009",
@@ -9825,10 +10308,27 @@
   },
   "124681": {
    "source": "boylan-1998",
-   "born": "1809",
-   "died": "1847",
+   "entry": "James McCullagh",
    "page": "239",
-   "entry": "James McCullagh"
+   "born": "1809",
+   "died": "1847-10-24",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "James MacCullagh",
+     "volume": 5,
+     "page": "893",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1847"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Henry Boylan, A Dictionary of Irish Biography gives 1847"
+   }
   },
   "124709": {
    "source": "dib-2009",
@@ -9873,14 +10373,22 @@
   "124773": {
    "source": "journal:10.2307/27699243",
    "entry": "Sir John Lentaigne",
-   "born": "1803",
    "page": "296",
-   "matchedBy": "research of 12 Dec 2026 (probable), accepted 13 Dec 2026 (w53-persons-resolve): Wikipedia \"County Dublin (UK Parliament constituency)\" 1852 and \"John Lentaigne\"; Wikidata Q16062866",
-   "facts": [
-    "27699243#73"
-   ],
+   "born": "1803-06-21",
    "died": "1886-11-12",
    "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "John Francis O’Neill Lentaigne",
+     "volume": 5,
+     "page": "453",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1803"
+     }
+    },
     "died": {
      "source": "dib-2009",
      "entry": "John Francis O’Neill Lentaigne",
@@ -9890,6 +10398,13 @@
       "dib-dates@w68-offices"
      ]
     }
+   },
+   "facts": [
+    "27699243#73"
+   ],
+   "matchedBy": "research of 12 Dec 2026 (probable), accepted 13 Dec 2026 (w53-persons-resolve): Wikipedia \"County Dublin (UK Parliament constituency)\" 1852 and \"John Lentaigne\"; Wikidata Q16062866",
+   "preferOver": {
+    "born": "James H. Murnane, 'Dr James Donnelly, Bishop of Clogher (1865-1893) and the Ascendancy in Monaghan', Clogher Record 12(3) gives 1803"
    }
   },
   "124788": {
@@ -10058,6 +10573,40 @@
    "page": "276",
    "entry": "Thomas Francis Meagher"
   },
+  "125093": {
+   "source": "wikipedia-en",
+   "entry": "George Howard, 7th Earl of Carlisle",
+   "url": "https://en.wikipedia.org/wiki/George_Howard,_7th_Earl_of_Carlisle",
+   "revision": 1389722611,
+   "born": "1802-04-18",
+   "died": "1864-12-05",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Wikidata, Q2079517",
+      "url": "https://www.wikidata.org/wiki/Q2079517"
+     },
+     {
+      "title": "History of Parliament 1820-1832, \"HOWARD, George William Frederick, Visct. Morpeth (1802-1864), of Howthorpe Manor, Yorks.\"",
+      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/howard-george-1802-1864"
+     }
+    ],
+    "died": [
+     {
+      "title": "Wikidata, Q2079517",
+      "url": "https://www.wikidata.org/wiki/Q2079517"
+     },
+     {
+      "title": "History of Parliament 1820-1832, \"HOWARD, George William Frederick, Visct. Morpeth (1802-1864), of Howthorpe Manor, Yorks.\"",
+      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/howard-george-1802-1864"
+     }
+    ]
+   },
+   "matchedBy": "the office the source gives: Chief Secretary for Ireland",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "125095": {
    "source": "boylan-1998",
    "born": "1880-06-06",
@@ -10172,10 +10721,30 @@
   },
   "125428": {
    "source": "boylan-1998",
-   "born": "1754-02",
-   "died": "1834-01-06",
+   "entry": "Richard Martin",
    "page": "273",
-   "entry": "Richard Martin"
+   "born": "1754-02-06",
+   "died": "1834-01-06",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Richard Martin",
+     "volume": 6,
+     "page": "398",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1754-02"
+     }
+    }
+   },
+   "hopGives": {
+    "born": "Feb. 1754"
+   },
+   "preferOver": {
+    "born": "History of Parliament (the date of its heading) gives 1754-02"
+   }
   },
   "125431": {
    "source": "boylan-1998",
@@ -10183,6 +10752,86 @@
    "died": "1870-03-20",
    "page": "192-193",
    "entry": "Robert Jocelyn"
+  },
+  "125468": {
+   "source": "dib-2009",
+   "entry": "Francis Jack Needham",
+   "volume": 6,
+   "page": "867",
+   "died": "1832-11-21",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "21 Nov 1832"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1832"
+   }
+  },
+  "125469": {
+   "source": "dib-2009",
+   "entry": "George Canning",
+   "volume": 2,
+   "page": "309",
+   "died": "1840-08-20",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "20 Aug 1840"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1840"
+   }
+  },
+  "125471": {
+   "source": "dib-2009",
+   "entry": "George Knox",
+   "volume": 5,
+   "page": "247",
+   "died": "1827-06-13",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "13 June 1827"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1827"
+   }
+  },
+  "125480": {
+   "source": "dib-2009",
+   "entry": "John Claudius Beresford",
+   "volume": 1,
+   "page": "468",
+   "died": "1846-07-20",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "20 July 1846"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1846"
+   }
+  },
+  "125486": {
+   "source": "dib-2009",
+   "entry": "Sir Edward May",
+   "volume": 6,
+   "page": "449",
+   "died": "1814-07-23",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "23 July 1814"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1814"
+   }
   },
   "125545": {
    "source": "wikipedia-en",
@@ -10252,6 +10901,38 @@
     "born": "?1737"
    }
   },
+  "125555": {
+   "source": "dib-2009",
+   "entry": "Thomas Knox",
+   "volume": 5,
+   "page": "253",
+   "died": "1840-04-26",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "26 Apr 1840"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1840"
+   }
+  },
+  "125559": {
+   "source": "dib-2009",
+   "entry": "William Brownlow",
+   "volume": 1,
+   "page": "940",
+   "died": "1815-07-10",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "10 July 1815"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1815"
+   }
+  },
   "125564": {
    "source": "journal:10.1017/s0021121400004296",
    "entry": "Charles Stewart Hawthorne",
@@ -10274,6 +10955,54 @@
     "s0021121400004296#359"
    ]
   },
+  "125633": {
+   "source": "dib-2009",
+   "entry": "Archibald Acheson",
+   "volume": 1,
+   "page": "12",
+   "died": "1849-03-27",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "27 Mar 1849"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1849"
+   }
+  },
+  "125636": {
+   "source": "dib-2009",
+   "entry": "Caesar Colclough",
+   "volume": 2,
+   "page": "649",
+   "died": "1842-08-23",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "23 Aug 1842"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1842"
+   }
+  },
+  "125639": {
+   "source": "dib-2009",
+   "entry": "Edward King",
+   "volume": 5,
+   "page": "201",
+   "died": "1837-02-27",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "27 Feb 1837"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1837"
+   }
+  },
   "125640": {
    "source": "journal:10.2307/27695553",
    "entry": "Evelyn John Shirley",
@@ -10287,12 +11016,116 @@
    ],
    "batch": "w64-papers"
   },
+  "125643": {
+   "source": "dib-2009",
+   "entry": "George Ponsonby",
+   "volume": 8,
+   "page": "210",
+   "born": "1755-03",
+   "died": "1817-07-08",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "born": "Mar 1755",
+    "died": "8 July 1817"
+   },
+   "pages": {
+    "died": "212",
+    "born": "210"
+   },
+   "preferOver": {
+    "born": "History of Parliament (the date of its heading) gives 1755",
+    "died": "History of Parliament (the date of its heading) gives 1817"
+   }
+  },
+  "125647": {
+   "source": "dib-2009",
+   "entry": "Henry Vaughan Brooke",
+   "volume": 1,
+   "page": "876",
+   "died": "1807-11-27",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "27 Nov 1807"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1807"
+   }
+  },
+  "125649": {
+   "source": "dib-2009",
+   "entry": "Isaac Corry",
+   "volume": 2,
+   "page": "867",
+   "died": "1813-05-15",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "15 May 1813"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1813"
+   }
+  },
+  "125655": {
+   "source": "dib-2009",
+   "entry": "John Beresford",
+   "volume": 1,
+   "page": "466",
+   "died": "1805-11-05",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "5 Nov 1805"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1805"
+   }
+  },
+  "125679": {
+   "source": "dib-2009",
+   "entry": "William Congreve Alcock",
+   "volume": 1,
+   "page": "66",
+   "died": "1813-09-04",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "4 Sept 1813"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1813"
+   }
+  },
   "125802": {
    "source": "boylan-1998",
-   "born": "1750",
-   "died": "1817-10-14",
+   "entry": "John Philpot Curran",
    "page": "90-91",
-   "entry": "John Philpot Curran"
+   "born": "1750-07-24",
+   "died": "1817-10-14",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "John Philpot Curran",
+     "volume": 2,
+     "page": "1105",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1750"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Henry Boylan, A Dictionary of Irish Biography gives 1750"
+   }
   },
   "125807": {
    "source": "dib-2009",
@@ -10307,6 +11140,22 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "125824": {
+   "source": "dib-2009",
+   "entry": "Sir Brent Spencer",
+   "volume": 8,
+   "page": "1087",
+   "died": "1828-12-29",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "29 Dec 1828"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1828"
+   }
   },
   "125835": {
    "source": "academic:10.2307/27729806",
@@ -10332,6 +11181,38 @@
     "dib-dates@w68-offices"
    ]
   },
+  "125884": {
+   "source": "dib-2009",
+   "entry": "Sir Richard Butler",
+   "volume": 2,
+   "page": "174",
+   "died": "1817-01-16",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "16 Jan 1817"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1817"
+   }
+  },
+  "125922": {
+   "source": "dib-2009",
+   "entry": "William Henry Burton",
+   "volume": 2,
+   "page": "91",
+   "died": "1818-01-07",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "7 Jan 1818"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1818"
+   }
+  },
   "125930": {
    "source": "boylan-1998",
    "born": "1781-09-03",
@@ -10345,6 +11226,38 @@
    "died": "1852-09-14",
    "page": "442",
    "entry": "Arthur Wellesley"
+  },
+  "126031": {
+   "source": "dib-2009",
+   "entry": "John Hobart Caradoc",
+   "volume": 2,
+   "page": "322",
+   "born": "1799-10-11",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "born": "1799"
+   },
+   "preferOver": {
+    "born": "History of Parliament (the date of its heading) gives 1799"
+   }
+  },
+  "126086": {
+   "source": "dib-2009",
+   "entry": "William Carr Beresford",
+   "volume": 1,
+   "page": "472",
+   "died": "1854-01-08",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "8 Jan 1854"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1854"
+   }
   },
   "126087": {
    "source": "wikipedia-en",
@@ -10440,6 +11353,41 @@
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
+  },
+  "126095": {
+   "source": "dib-2009",
+   "entry": "Sir William Ponsonby",
+   "volume": 8,
+   "page": "219",
+   "born": "1772-10-13",
+   "died": "1815-06-18",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "born": "1772",
+    "died": "18 June 1815"
+   },
+   "preferOver": {
+    "born": "History of Parliament (the date of its heading) gives 1772",
+    "died": "History of Parliament (the date of its heading) gives 1815"
+   }
+  },
+  "126096": {
+   "source": "dib-2009",
+   "entry": "William Brabazon Ponsonby",
+   "volume": 8,
+   "page": "221",
+   "died": "1806-11-05",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "5 Nov 1806"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1806"
+   }
   },
   "126099": {
    "source": "wikipedia-en",
@@ -10545,6 +11493,25 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "126668": {
+   "source": "dib-2009",
+   "entry": "Sir Eyre Coote",
+   "volume": 2,
+   "page": "834",
+   "born": "1759-05",
+   "died": "1823-12-10",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "born": "May 1759",
+    "died": "10 Dec 1823"
+   },
+   "preferOver": {
+    "born": "History of Parliament (the date of its heading) gives 1759",
+    "died": "History of Parliament (the date of its heading) gives 1823"
+   }
   },
   "126966": {
    "source": "dib-2009",
@@ -11065,6 +12032,41 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "159282": {
+   "source": "dib-2009",
+   "entry": "John David La Touche",
+   "volume": 5,
+   "page": "334",
+   "born": "1732-08-21",
+   "died": "1810-02-03",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "born": "c. 1732",
+    "died": "3 Feb 1810"
+   },
+   "preferOver": {
+    "born": "History of Parliament (the date of its heading) gives 1732",
+    "died": "History of Parliament (the date of its heading) gives 1810"
+   }
+  },
+  "159285": {
+   "source": "dib-2009",
+   "entry": "Somerset Lowry Corry",
+   "volume": 2,
+   "page": "872",
+   "died": "1841-04-18",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "hopGives": {
+    "died": "18 Apr 1841"
+   },
+   "preferOver": {
+    "died": "History of Parliament (the date of its heading) gives 1841"
+   }
   },
   "169881": {
    "source": "dib-2009",
@@ -11854,6 +12856,18 @@
     ]
    },
    "matchedBy": "the office the source gives: Northern Ireland Office minister responsible for Finance",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "900047": {
+   "source": "wikipedia-en",
+   "entry": "John Cope, Baron Cope of Berkeley",
+   "url": "https://en.wikipedia.org/wiki/John_Cope,_Baron_Cope_of_Berkeley",
+   "revision": 1382308082,
+   "born": "1937-05-13",
+   "matchedBy": "the office the source gives: Northern Ireland Office minister responsible for Finance",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -12901,6 +13915,28 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900107": {
+   "source": "wikidata",
+   "entry": "Q16190384",
+   "url": "https://www.wikidata.org/wiki/Q16190384",
+   "born": "1959-02",
+   "matchedBy": "the office the source gives: Senator nominated by the Taoiseach",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "900108": {
+   "source": "wikidata",
+   "entry": "Q16191456",
+   "url": "https://www.wikidata.org/wiki/Q16191456",
+   "born": "1949-10-10",
+   "matchedBy": "the office the source gives: Senator nominated by the Taoiseach",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "900109": {
    "source": "wikipedia-en",
    "entry": "Christy Kirwan",
@@ -12971,6 +14007,18 @@
     ]
    },
    "matchedBy": "the office the source gives: Senator nominated by the Taoiseach",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "900112": {
+   "source": "wikipedia-en",
+   "entry": "John Magnier",
+   "url": "https://en.wikipedia.org/wiki/John_Magnier",
+   "revision": 1385571271,
+   "born": "1948-02-10",
+   "matchedBy": "the office the source gives: Senator nominated by the Taoiseach",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -14107,6 +15155,18 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900167": {
+   "source": "wikipedia-en",
+   "entry": "John Rogers (Irish lawyer)",
+   "url": "https://en.wikipedia.org/wiki/John_Rogers_(Irish_lawyer)",
+   "revision": 1366411245,
+   "born": "1947-09-11",
+   "matchedBy": "the office the source gives: Attorney General",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "900173": {
    "source": "dib-2009",
    "entry": "Adam Loftus",
@@ -14131,12 +15191,49 @@
    "volume": 1,
    "page": "850",
    "born": "1655",
+   "died": "1728-08-29",
    "approx": {
     "born": true
    },
    "facts": [
     "dib-dates@w68-offices"
-   ]
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1728"
+   }
+  },
+  "900181": {
+   "source": "dib-2009",
+   "entry": "Sir Alan Brodrick",
+   "volume": 1,
+   "page": "849",
+   "born": "1623-07-28",
+   "died": "1680-11-25",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1660-1690, ed. B. D. Henning (1983), member biography: BRODRICK, Allen (1623-80), of Wandsworth, Surr.",
+      "url": "https://www.historyofparliamentonline.org/volume/1660-1690/member/brodrick-allen-1623-80"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1660-1690, ed. B. D. Henning (1983), member biography: BRODRICK, Allen (1623-80), of Wandsworth, Surr.",
+      "url": "https://www.historyofparliamentonline.org/volume/1660-1690/member/brodrick-allen-1623-80"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "849",
+    "died": "850"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1623",
+    "died": "A source cited for the person gives 1680"
+   }
   },
   "900183": {
    "source": "wikipedia-en",
@@ -14235,6 +15332,21 @@
     "1750-0206.12533#2",
     "1750-0206.12533#3"
    ]
+  },
+  "900207": {
+   "source": "dib-2009",
+   "entry": "Arthur Brownlow",
+   "volume": 1,
+   "page": "938",
+   "born": "1645-03-20",
+   "died": "1711-03-20",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "A source cited for the person gives 1645",
+    "died": "A source cited for the person gives 1711"
+   }
   },
   "900217": {
    "source": "wikipedia-en",
@@ -14359,6 +15471,19 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900252": {
+   "source": "dib-2009",
+   "entry": "Benjamin Burton",
+   "volume": 2,
+   "page": "89",
+   "died": "1728-05-13",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1728"
+   }
+  },
   "900280": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
    "entry": "DuPre Alexander, 2nd earl of Caledon",
@@ -14384,14 +15509,44 @@
   "900286": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
    "entry": "Hugh Carleton, Viscount Carleton",
-   "born": "1739",
-   "died": "1826",
    "page": "65",
-   "matchedBy": "research of 15 Dec 2026 (w55-persons, proved): held tenure irish-representative-peer as 'Carleton, 1st Viscount', ending 1826-02-25 on his death (Parliamentary History Yearbook Trust list), the year the article gives",
+   "born": "1739-09-11",
+   "died": "1826-02-25",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Hugh Carleton",
+     "volume": 2,
+     "page": "347",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1739"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Hugh Carleton",
+     "volume": 2,
+     "page": "347",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1826"
+     }
+    }
+   },
    "facts": [
     "j.1750-0206.2009.00078.x#7",
     "j.1750-0206.2009.00078.x#8"
-   ]
+   ],
+   "matchedBy": "research of 15 Dec 2026 (w55-persons, proved): held tenure irish-representative-peer as 'Carleton, 1st Viscount', ending 1826-02-25 on his death (Parliamentary History Yearbook Trust list), the year the article gives",
+   "preferOver": {
+    "born": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1739",
+    "died": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1826"
+   }
   },
   "900292": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
@@ -14427,6 +15582,35 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "900295": {
+   "source": "dib-2009",
+   "entry": "Sir Charles Bingham",
+   "volume": 1,
+   "page": "537",
+   "born": "1735-09-22",
+   "died": "1799-03-29",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1754-1790, ed. L. Namier and J. Brooke (1964), member biography: BINGHAM, Charles, 1st Baron Lucan [I] (1735-1799), of Castlebar, co. Mayo",
+      "url": "http://www.historyofparliamentonline.org/volume/1754-1790/member/bingham-charles-1735-1799"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1754-1790, ed. L. Namier and J. Brooke (1964), member biography: BINGHAM, Charles, 1st Baron Lucan [I] (1735-1799), of Castlebar, co. Mayo",
+      "url": "http://www.historyofparliamentonline.org/volume/1754-1790/member/bingham-charles-1735-1799"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "A source cited for the person gives 1735",
+    "died": "A source cited for the person gives 1799"
+   }
   },
   "900298": {
    "source": "journal:10.1111/1750-0206.12533",
@@ -14555,14 +15739,44 @@
   "900328": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
    "entry": "Charles William Bury, earl of Charleville",
-   "born": "1764",
-   "died": "1835",
    "page": "62",
-   "matchedBy": "registered person who cites this article under this name",
+   "born": "1764-06-30",
+   "died": "1835-10-31",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Charles William Bury",
+     "volume": 2,
+     "page": "92",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1764"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Charles William Bury",
+     "volume": 2,
+     "page": "92",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1835"
+     }
+    }
+   },
    "facts": [
     "j.1750-0206.2009.00078.x#4",
     "j.1750-0206.2009.00078.x#5"
-   ]
+   ],
+   "matchedBy": "registered person who cites this article under this name",
+   "preferOver": {
+    "born": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1764",
+    "died": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1835"
+   }
   },
   "900341": {
    "source": "wikipedia-en",
@@ -14833,14 +16047,50 @@
   "900436": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "Edward Smyth",
-   "born": "1662",
-   "died": "1720",
    "page": "442",
-   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "born": "1662",
+   "died": "1720-10-16",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Edward Smyth",
+     "volume": 8,
+     "page": "1050",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1720"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#349",
     "1750-0206.12533#350"
-   ]
+   ],
+   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "preferOver": {
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1720"
+   }
+  },
+  "900438": {
+   "source": "dib-2009",
+   "entry": "Edward Southwell",
+   "volume": 8,
+   "page": "1080",
+   "born": "1671-09-04",
+   "died": "1730-12-04",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "1080",
+    "died": "1081"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1671",
+    "died": "A source cited for the person gives 1730"
+   }
   },
   "900441": {
    "source": "journal:10.1111/1750-0206.12533",
@@ -14965,6 +16215,33 @@
     "dib-dates@w68-offices"
    ]
   },
+  "900470": {
+   "source": "dib-2009",
+   "entry": "Francis Annesley",
+   "volume": 1,
+   "page": "128",
+   "born": "1663-10-14",
+   "died": "1750-04-07",
+   "checkedAgainst": {
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: ANNESLEY, Francis (1663-1750), of Castlewellan, co. Down and Thorganby, Yorks.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/annesley-francis-1663-1750"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "128",
+    "died": "129"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1663",
+    "died": "A source cited for the person gives 1750"
+   }
+  },
   "900472": {
    "source": "dib-2009",
    "entry": "Francis Annesley",
@@ -15063,6 +16340,35 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900490": {
+   "source": "dib-2009",
+   "entry": "Francis Seymour-Conway",
+   "volume": 2,
+   "page": "796",
+   "born": "1743-02-12",
+   "died": "1822-06-17",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: SEYMOUR CONWAY, Francis, Visct. Beauchamp (1743-1822).",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/seymour-conway-francis-1743-1822"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: SEYMOUR CONWAY, Francis, Visct. Beauchamp (1743-1822).",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/seymour-conway-francis-1743-1822"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "A source cited for the person gives 1743",
+    "died": "A source cited for the person gives 1822"
+   }
+  },
   "900494": {
    "source": "dib-2009",
    "entry": "Fynes Moryson",
@@ -15117,6 +16423,39 @@
     "1750-0206.12533#102"
    ]
   },
+  "900519": {
+   "source": "dib-2009",
+   "entry": "Sir George Nugent",
+   "volume": 6,
+   "page": "968",
+   "born": "1757-06-10",
+   "died": "1849-03-11",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: NUGENT, Sir George, 1st bt. (1757-1849), of Westhorpe House, Little Marlow, Bucks.",
+      "url": "http://www.historyofparliamentonline.org/volume/1820-1832/member/nugent-sir-george-1757-1849"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: NUGENT, Sir George, 1st bt. (1757-1849), of Westhorpe House, Little Marlow, Bucks.",
+      "url": "http://www.historyofparliamentonline.org/volume/1820-1832/member/nugent-sir-george-1757-1849"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "968",
+    "died": "969"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1757",
+    "died": "A source cited for the person gives 1849"
+   }
+  },
   "900522": {
    "source": "wikipedia-en",
    "entry": "Sir George Trevelyan, 2nd Baronet",
@@ -15154,40 +16493,6 @@
     "dib-dates@w68-offices"
    ]
   },
-  "900529": {
-   "source": "wikipedia-en",
-   "entry": "George Howard, 7th Earl of Carlisle",
-   "url": "https://en.wikipedia.org/wiki/George_Howard,_7th_Earl_of_Carlisle",
-   "revision": 1389722611,
-   "born": "1802-04-18",
-   "died": "1864-12-05",
-   "checkedAgainst": {
-    "born": [
-     {
-      "title": "Wikidata, Q2079517",
-      "url": "https://www.wikidata.org/wiki/Q2079517"
-     },
-     {
-      "title": "History of Parliament 1820-1832, \"HOWARD, George William Frederick, Visct. Morpeth (1802-1864), of Howthorpe Manor, Yorks.\"",
-      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/howard-george-1802-1864"
-     }
-    ],
-    "died": [
-     {
-      "title": "Wikidata, Q2079517",
-      "url": "https://www.wikidata.org/wiki/Q2079517"
-     },
-     {
-      "title": "History of Parliament 1820-1832, \"HOWARD, George William Frederick, Visct. Morpeth (1802-1864), of Howthorpe Manor, Yorks.\"",
-      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/howard-george-1802-1864"
-     }
-    ]
-   },
-   "matchedBy": "the office the source gives: Chief Secretary for Ireland",
-   "facts": [
-    "officials-dates@w68-birth-dates"
-   ]
-  },
   "900530": {
    "source": "wikipedia-en",
    "entry": "George Wyndham",
@@ -15222,6 +16527,33 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900533": {
+   "source": "dib-2009",
+   "entry": "Gerard Lake",
+   "volume": 5,
+   "page": "271",
+   "born": "1744-07-27",
+   "died": "1808-02",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: LAKE, Gerard (1744-1808), of Aston Clinton, Bucks.",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/lake-gerard-1744-1808"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "271",
+    "died": "272"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1744",
+    "died": "A source cited for the person gives 1808"
+   }
+  },
   "900534": {
    "source": "dib-2009",
    "entry": "Gerald William Balfour",
@@ -15236,14 +16568,31 @@
   "900535": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
    "entry": "John Crosbie, 2nd earl of Glandore",
-   "born": "1752",
-   "died": "1815",
    "page": "64",
-   "matchedBy": "research of 15 Dec 2026 (w55-persons, proved): held tenure irish-representative-peer as 'Glandore, 2nd Earl', ending 1815-10-23 on his death (Parliamentary History Yearbook Trust list), the year the article gives",
+   "born": "1752",
+   "died": "1815-10-23",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "John Crosbie",
+     "volume": 2,
+     "page": "1035",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1815"
+     }
+    }
+   },
    "facts": [
     "j.1750-0206.2009.00078.x#54",
     "j.1750-0206.2009.00078.x#55"
-   ]
+   ],
+   "matchedBy": "research of 15 Dec 2026 (w55-persons, proved): held tenure irish-representative-peer as 'Glandore, 2nd Earl', ending 1815-10-23 on his death (Parliamentary History Yearbook Trust list), the year the article gives",
+   "preferOver": {
+    "died": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1815"
+   }
   },
   "900537": {
    "source": "journal:10.1111/j.1750-0206.2009.00098.x",
@@ -15321,6 +16670,19 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900560": {
+   "source": "dib-2009",
+   "entry": "Henry Boyle",
+   "volume": 1,
+   "page": "720",
+   "died": "1764-12-27",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1764"
+   }
+  },
   "900564": {
    "source": "dib-2009",
    "entry": "Sir Henry Campbell-Bannerman",
@@ -15331,6 +16693,19 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "900570": {
+   "source": "dib-2009",
+   "entry": "Henry Conyngham",
+   "volume": 2,
+   "page": "806",
+   "died": "1781-04",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1781"
+   }
   },
   "900576": {
    "source": "wikipedia-en",
@@ -15377,6 +16752,52 @@
     "dib-dates@w68-offices"
    ]
   },
+  "900581": {
+   "source": "dib-2009",
+   "entry": "Henry Lawes Luttrell",
+   "volume": 5,
+   "page": "606",
+   "born": "1737-08-07",
+   "died": "1821-04-25",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: LUTTRELL, Henry Lawes, 2nd earl of Carhampton [I] (1737-1821), of Painshill, Surr.",
+      "url": "http://www.historyofparliamentonline.org/volume/1820-1832/member/luttrell-henry-1737-1821"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009), member biography: LUTTRELL, Henry Lawes, 2nd earl of Carhampton [I] (1737-1821), of Painshill, Surr.",
+      "url": "http://www.historyofparliamentonline.org/volume/1820-1832/member/luttrell-henry-1737-1821"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "606",
+    "died": "607"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1737",
+    "died": "A source cited for the person gives 1821"
+   }
+  },
+  "900585": {
+   "source": "dib-2009",
+   "entry": "Henry Maxwell",
+   "volume": 6,
+   "page": "444",
+   "died": "1730-02-12",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1730"
+   }
+  },
   "900589": {
    "source": "dib-2009",
    "entry": "Henry Pelham Fiennes Pelham-Clinton",
@@ -15410,6 +16831,19 @@
     "dib-dates@w68-offices"
    ]
   },
+  "900598": {
+   "source": "dib-2009",
+   "entry": "Henry Singleton",
+   "volume": 8,
+   "page": "966",
+   "died": "1759-11-09",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1759"
+   }
+  },
   "900602": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "Sir Henry Tichborne, Baron Ferrard",
@@ -15421,6 +16855,40 @@
     "1750-0206.12533#82",
     "1750-0206.12533#83"
    ]
+  },
+  "900614": {
+   "source": "dib-2009",
+   "entry": "Henry Boyle",
+   "volume": 1,
+   "page": "717",
+   "died": "1725-03-14",
+   "checkedAgainst": {
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1690-1715, ed. D. Hayton, E. Cruickshanks and S. Handley (2002), member biography: BOYLE, Hon. Henry (1669-1725), of Carleton House, Pall Mall, Westminster",
+      "url": "https://www.historyofparliamentonline.org/volume/1690-1715/member/boyle-hon-henry-1669-1725"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1725"
+   }
+  },
+  "900626": {
+   "source": "dib-2009",
+   "entry": "Richard Molesworth",
+   "volume": 6,
+   "page": "548",
+   "died": "1758-10-12",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1758"
+   }
   },
   "900636": {
    "source": "wikipedia-en",
@@ -15481,14 +16949,44 @@
   "900641": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "Hugh Montgomery, 2nd earl of Mount-Alexander",
-   "born": "1651",
-   "died": "1717",
    "page": "440",
-   "matchedBy": "research of 12 Dec 2026 (proved), accepted 13 Dec 2026 (w53-persons-resolve): held tenures cite Appendix 3 p.440",
+   "born": "1651-02-24",
+   "died": "1717-02-12",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Hugh Montgomery",
+     "volume": 6,
+     "page": "594",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1651"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Hugh Montgomery",
+     "volume": 6,
+     "page": "595",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1717"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#174",
     "1750-0206.12533#175"
-   ]
+   ],
+   "matchedBy": "research of 12 Dec 2026 (proved), accepted 13 Dec 2026 (w53-persons-resolve): held tenures cite Appendix 3 p.440",
+   "preferOver": {
+    "born": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1651",
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1717"
+   }
   },
   "900642": {
    "source": "dib-2009",
@@ -15510,6 +17008,19 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "900658": {
+   "source": "dib-2009",
+   "entry": "James Barry",
+   "volume": 1,
+   "page": "326",
+   "died": "1748-01-05",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1748"
+   }
   },
   "900661": {
    "source": "dib-2009",
@@ -15709,6 +17220,19 @@
     "dib-dates@w68-offices"
    ]
   },
+  "900781": {
+   "source": "dib-2009",
+   "entry": "John Pratt",
+   "volume": 8,
+   "page": "279",
+   "died": "1741-03-24",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1741"
+   }
+  },
   "900789": {
    "source": "academic:10.2307/27729790",
    "entry": "Captain John Ruxton",
@@ -15780,17 +17304,93 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "900807": {
+   "source": "dib-2009",
+   "entry": "Joseph Addison",
+   "volume": 1,
+   "page": "24",
+   "born": "1672-05-01",
+   "died": "1719-06-17",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1690-1715, ed. D. Hayton, E. Cruickshanks and S. Handley (2002), member biography: ADDISON, Joseph (1672-1719), of Sandy End, Fulham, Mdx.; St. Margaret’s, Westminster, and Bilton Hall, Warws.",
+      "url": "https://www.historyofparliamentonline.org/volume/1690-1715/member/addison-joseph-1672-1719"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1690-1715, ed. D. Hayton, E. Cruickshanks and S. Handley (2002), member biography: ADDISON, Joseph (1672-1719), of Sandy End, Fulham, Mdx.; St. Margaret’s, Westminster, and Bilton Hall, Warws.",
+      "url": "https://www.historyofparliamentonline.org/volume/1690-1715/member/addison-joseph-1672-1719"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "24",
+    "died": "25"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1672",
+    "died": "A source cited for the person gives 1719"
+   }
+  },
+  "900809": {
+   "source": "dib-2009",
+   "entry": "Joseph Coghlan",
+   "volume": 2,
+   "page": "637",
+   "died": "1697-11",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1697"
+   }
+  },
   "900828": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
    "entry": "George King, 3rd earl of Kingston",
-   "born": "1771",
-   "died": "1839",
    "page": "65",
-   "matchedBy": "registered person who cites this article under this name",
+   "born": "1771-04-28",
+   "died": "1839-10-18",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "George King",
+     "volume": 5,
+     "page": "202",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1771"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "George King",
+     "volume": 5,
+     "page": "203",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1839"
+     }
+    }
+   },
    "facts": [
     "j.1750-0206.2009.00078.x#39",
     "j.1750-0206.2009.00078.x#40"
-   ]
+   ],
+   "matchedBy": "registered person who cites this article under this name",
+   "preferOver": {
+    "born": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1771",
+    "died": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1839"
+   }
   },
   "900831": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
@@ -15849,6 +17449,39 @@
     "j.1750-0206.2009.00078.x#30",
     "j.1750-0206.2009.00078.x#31"
    ]
+  },
+  "900848": {
+   "source": "dib-2009",
+   "entry": "Lord Frederick Campbell",
+   "volume": 2,
+   "page": "285",
+   "born": "1729-06-20",
+   "died": "1816-06-08",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: CAMPBELL, Lord Frederick (1729-1816), of Coombe Bank, Sevenoaks, Kent.",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/campbell-frederick-1729-1816"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: CAMPBELL, Lord Frederick (1729-1816), of Coombe Bank, Sevenoaks, Kent.",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/campbell-frederick-1729-1816"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "285",
+    "died": "286"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1729",
+    "died": "A source cited for the person gives 1816"
+   }
   },
   "900849": {
    "source": "journal:10.1017/s0021121400027231",
@@ -15915,6 +17548,25 @@
    "facts": [
     "j.1750-0206.2009.00098.x#36"
    ]
+  },
+  "900866": {
+   "source": "dib-2009",
+   "entry": "Marmaduke Coghill",
+   "volume": 2,
+   "page": "634",
+   "born": "1673-12-28",
+   "died": "1739-03-09",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "634",
+    "died": "635"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1673",
+    "died": "A source cited for the person gives 1739"
+   }
   },
   "900885": {
    "source": "dib-2009",
@@ -16108,14 +17760,63 @@
   "900952": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "Peter Browne",
-   "born": "1665",
-   "died": "1735",
    "page": "442",
-   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "born": "1665",
+   "died": "1735-08-25",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Peter Browne",
+     "volume": 1,
+     "page": "927",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1735"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#277",
     "1750-0206.12533#278"
-   ]
+   ],
+   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "preferOver": {
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1735"
+   }
+  },
+  "900960": {
+   "source": "dib-2009",
+   "entry": "Sir Philip Mainwaring",
+   "volume": 6,
+   "page": "306",
+   "died": "1661-08-02",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1661"
+   }
+  },
+  "900962": {
+   "source": "dib-2009",
+   "entry": "Philip Savage",
+   "volume": 8,
+   "page": "787",
+   "born": "1644-02",
+   "died": "1717-07",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "787",
+    "died": "788"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1644",
+    "died": "A source cited for the person gives 1717"
+   }
   },
   "900963": {
    "source": "wikipedia-en",
@@ -16433,6 +18134,52 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "901082": {
+   "source": "dib-2009",
+   "entry": "Robert Molesworth",
+   "volume": 6,
+   "page": "549",
+   "born": "1656-09-07",
+   "died": "1725-05-22",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: MOLESWORTH, Robert (1656-1725), of Brackenstown, nr. Swords, co. Dublin and Edlington, nr. Doncaster, Yorks.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/molesworth-robert-1656-1725"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: MOLESWORTH, Robert (1656-1725), of Brackenstown, nr. Swords, co. Dublin and Edlington, nr. Doncaster, Yorks.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/molesworth-robert-1656-1725"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "died": "552",
+    "born": "549"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1656",
+    "died": "A source cited for the person gives 1725"
+   }
+  },
+  "901092": {
+   "source": "dib-2009",
+   "entry": "Robert Rochfort",
+   "volume": 8,
+   "page": "578",
+   "died": "1727-10-10",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1727"
+   }
+  },
   "901096": {
    "source": "dib-2009",
    "entry": "Robert Ross",
@@ -16479,6 +18226,29 @@
     "j.1750-0206.2009.00098.x#46"
    ]
   },
+  "901140": {
+   "source": "dib-2009",
+   "entry": "Samuel Molyneux",
+   "volume": 6,
+   "page": "564",
+   "born": "1689-07",
+   "died": "1728-04-13",
+   "checkedAgainst": {
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: MOLYNEUX, Samuel (1689-1728), of Dublin and St. Martin-in-the-Fields, London.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/molyneux-samuel-1689-1728"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "A source cited for the person gives 1689",
+    "died": "A source cited for the person gives 1728"
+   }
+  },
   "901146": {
    "source": "wikipedia-en",
    "entry": "Sewallis Shirley (1709–1765)",
@@ -16504,6 +18274,19 @@
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
+  },
+  "901151": {
+   "source": "dib-2009",
+   "entry": "Sir Alexander Cairnes",
+   "volume": 2,
+   "page": "250",
+   "died": "1732-10-30",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1732"
+   }
   },
   "901160": {
    "source": "wikipedia-en",
@@ -16568,12 +18351,16 @@
    "volume": 2,
    "page": "996",
    "born": "1662",
+   "died": "1729-11-11",
    "approx": {
     "born": true
    },
    "facts": [
     "dib-dates@w68-offices"
-   ]
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1729"
+   }
   },
   "901172": {
    "source": "wikipedia-en",
@@ -16661,6 +18448,39 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "901179": {
+   "source": "dib-2009",
+   "entry": "George Macartney",
+   "volume": 5,
+   "page": "709",
+   "born": "1737-05-03",
+   "died": "1806-03-31",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1754-1790, ed. L. Namier and J. Brooke (1964), member biography: MACARTNEY, Sir George (1737-1806), of Lissanoure Castle, co. Antrim.",
+      "url": "http://www.historyofparliamentonline.org/volume/1754-1790/member/macartney-sir-george-1737-1806"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1754-1790, ed. L. Namier and J. Brooke (1964), member biography: MACARTNEY, Sir George (1737-1806), of Lissanoure Castle, co. Antrim.",
+      "url": "http://www.historyofparliamentonline.org/volume/1754-1790/member/macartney-sir-george-1737-1806"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "709",
+    "died": "714"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1737",
+    "died": "A source cited for the person gives 1806"
+   }
   },
   "901180": {
    "source": "dib-2009",
@@ -16965,6 +18785,52 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "901206": {
+   "source": "dib-2009",
+   "entry": "Sir John Meade",
+   "volume": 6,
+   "page": "456",
+   "died": "1707-01-12",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1707"
+   }
+  },
+  "901207": {
+   "source": "dib-2009",
+   "entry": "Sir John Perceval",
+   "volume": 8,
+   "page": "54",
+   "born": "1683-07-12",
+   "died": "1748-05-01",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: PERCEVAL, John, Visct. Perceval [I] (1683-1748).",
+      "url": "https://www.historyofparliamentonline.org/volume/1715-1754/member/perceval-john-1683-1748"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: PERCEVAL, John, Visct. Perceval [I] (1683-1748).",
+      "url": "https://www.historyofparliamentonline.org/volume/1715-1754/member/perceval-john-1683-1748"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "54",
+    "died": "55"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1683",
+    "died": "A source cited for the person gives 1748"
+   }
+  },
   "901211": {
    "source": "wikipedia-en",
    "entry": "John Temple (Irish politician)",
@@ -17173,6 +19039,21 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "901237": {
+   "source": "dib-2009",
+   "entry": "Sir Richard Levinge",
+   "volume": 5,
+   "page": "479",
+   "born": "1656-05-02",
+   "died": "1724-07-13",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "A source cited for the person gives 1656",
+    "died": "A source cited for the person gives 1724"
+   }
+  },
   "901240": {
    "source": "dib-2009",
    "entry": "Sir Richard Nagle",
@@ -17261,6 +19142,40 @@
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
+  },
+  "901251": {
+   "source": "dib-2009",
+   "entry": "Sir Thomas Prendergast",
+   "volume": 8,
+   "page": "284",
+   "died": "1760-09-23",
+   "checkedAgainst": {
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: PRENDERGAST, Sir Thomas, 2nd Bt. (c.1700-60), of Gort, co. Galway.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/prendergast-sir-thomas-1700-60"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1760"
+   }
+  },
+  "901253": {
+   "source": "dib-2009",
+   "entry": "Sir Thomas Southwell",
+   "volume": 8,
+   "page": "1084",
+   "died": "1720-08-04",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1720"
+   }
   },
   "901256": {
    "source": "journal:10.1111/1750-0206.12533",
@@ -17372,14 +19287,31 @@
   "901273": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "St George Ashe",
-   "born": "1658",
-   "died": "1718",
    "page": "442",
-   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "born": "1658",
+   "died": "1718-02-27",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "St George Ashe",
+     "volume": 1,
+     "page": "177",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1718"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#271",
     "1750-0206.12533#272"
-   ]
+   ],
+   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "preferOver": {
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1718"
+   }
   },
   "901295": {
    "source": "wikipedia-en",
@@ -17414,6 +19346,19 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "901300": {
+   "source": "dib-2009",
+   "entry": "Thomas Bellingham",
+   "volume": 1,
+   "page": "440",
+   "died": "1721-09-15",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1721"
+   }
+  },
   "901303": {
    "source": "dib-2009",
    "entry": "Thomas Bligh",
@@ -17424,6 +19369,92 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "901305": {
+   "source": "dib-2009",
+   "entry": "Thomas Brodrick",
+   "volume": 1,
+   "page": "858",
+   "born": "1654-08-04",
+   "died": "1730-10-03",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1690-1715, ed. D. Hayton, E. Cruickshanks and S. Handley (2002), member biography: BRODRICK, Thomas (1654-1730), of Wandsworth, Surr. and Ballyannan, Midleton, co. Cork",
+      "url": "https://www.historyofparliamentonline.org/volume/1690-1715/member/brodrick-thomas-1654-1730"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1690-1715, ed. D. Hayton, E. Cruickshanks and S. Handley (2002), member biography: BRODRICK, Thomas (1654-1730), of Wandsworth, Surr. and Ballyannan, Midleton, co. Cork",
+      "url": "https://www.historyofparliamentonline.org/volume/1690-1715/member/brodrick-thomas-1654-1730"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "858",
+    "died": "859"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1654",
+    "died": "A source cited for the person gives 1730"
+   }
+  },
+  "901307": {
+   "source": "dib-2009",
+   "entry": "Thomas Burgh",
+   "volume": 2,
+   "page": "11",
+   "died": "1730-12-10",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1730"
+   }
+  },
+  "901309": {
+   "source": "dib-2009",
+   "entry": "Thomas Butler",
+   "volume": 2,
+   "page": "186",
+   "born": "1634-07",
+   "died": "1680-07-30",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1660-1690, ed. B. D. Henning (1983), member biography: BUTLER, Thomas, Earl of Ossory (1634-80), of Moor Park, Herts. and Dover House, Whitehall.",
+      "url": "https://www.historyofparliamentonline.org/volume/1660-1690/member/butler-thomas-1634-80"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "died": "187",
+    "born": "186"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1634",
+    "died": "A source cited for the person gives 1680"
+   }
+  },
+  "901311": {
+   "source": "dib-2009",
+   "entry": "Thomas Carter",
+   "volume": 2,
+   "page": "392",
+   "died": "1726-08-19",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1726"
+   }
   },
   "901312": {
    "source": "dib-2009",
@@ -17470,6 +19501,27 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "901317": {
+   "source": "dib-2009",
+   "entry": "Thomas Conolly",
+   "volume": 2,
+   "page": "775",
+   "died": "1803-04-27",
+   "checkedAgainst": {
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1754-1790, ed. L. Namier and J. Brooke (1964), member biography: CONOLLY, Thomas (?1737-1803), of Stretton Hall, Staffs., and Castletown, co. Kildare",
+      "url": "http://www.historyofparliamentonline.org/volume/1754-1790/member/conolly-thomas-1737-1803"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1803"
+   }
+  },
   "901329": {
    "source": "academic:10.2307/27729806",
    "entry": "Thomas Fortescue (1682-1769)",
@@ -17480,6 +19532,19 @@
    "facts": [
     "r29-0014@w59-pre1801"
    ]
+  },
+  "901335": {
+   "source": "dib-2009",
+   "entry": "Thomas Keightley",
+   "volume": 5,
+   "page": "60",
+   "died": "1719-01-19",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1719"
+   }
   },
   "901340": {
    "source": "dib-2009",
@@ -17498,26 +19563,73 @@
   "901341": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "Thomas Lindsay",
-   "born": "1656",
-   "died": "1724",
    "page": "442",
-   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "born": "1656",
+   "died": "1724-07-13",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Thomas Lindsay",
+     "volume": 5,
+     "page": "509",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1724"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#339",
     "1750-0206.12533#340"
-   ]
+   ],
+   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "preferOver": {
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1724"
+   }
   },
   "901350": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "Thomas Milles",
-   "born": "1671",
-   "died": "1740",
    "page": "442",
-   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "born": "1671-07-19",
+   "died": "1740-05-13",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Thomas Milles",
+     "volume": 6,
+     "page": "510",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1671"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "Thomas Milles",
+     "volume": 6,
+     "page": "511",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1740"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#345",
     "1750-0206.12533#346"
-   ]
+   ],
+   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "preferOver": {
+    "born": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1671",
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1740"
+   }
   },
   "901357": {
    "source": "wikipedia-en",
@@ -17552,6 +19664,39 @@
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
+  },
+  "901360": {
+   "source": "dib-2009",
+   "entry": "Thomas Pelham",
+   "volume": 8,
+   "page": "39",
+   "born": "1756-04-28",
+   "died": "1826-07-04",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: PELHAM, Hon. Thomas (1756-1826), of Stanmer, nr. Lewes, Suss.",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/pelham-hon-thomas-1756-1826"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: PELHAM, Hon. Thomas (1756-1826), of Stanmer, nr. Lewes, Suss.",
+      "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/pelham-hon-thomas-1756-1826"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "pages": {
+    "born": "39",
+    "died": "40"
+   },
+   "preferOver": {
+    "born": "A source cited for the person gives 1756",
+    "died": "A source cited for the person gives 1826"
+   }
   },
   "901365": {
    "source": "dib-2009",
@@ -17660,14 +19805,31 @@
   "901384": {
    "source": "journal:10.1111/j.1750-0206.2009.00078.x",
    "entry": "James Cuffe, Baron Tyrawley",
-   "born": "1748",
-   "died": "1821",
    "page": "64",
-   "matchedBy": "research of 12 Dec 2026 (proved), accepted 13 Dec 2026 (w53-persons-resolve): held tenure irish-representative-peer (Parliamentary History Yearbook Trust, Chapter 3, A list of representative peers)",
+   "born": "1748",
+   "died": "1821-06-15",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "James Cuffe",
+     "volume": 2,
+     "page": "1065",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1821"
+     }
+    }
+   },
    "facts": [
     "j.1750-0206.2009.00078.x#18",
     "j.1750-0206.2009.00078.x#19"
-   ]
+   ],
+   "matchedBy": "research of 12 Dec 2026 (proved), accepted 13 Dec 2026 (w53-persons-resolve): held tenure irish-representative-peer (Parliamentary History Yearbook Trust, Chapter 3, A list of representative peers)",
+   "preferOver": {
+    "died": "'Chapter 2. The Representative Peers of Scotland and Ireland', Parliamentary History 28(s1) gives 1821"
+   }
   },
   "901385": {
    "source": "dib-2009",
@@ -17685,6 +19847,35 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "901387": {
+   "source": "dib-2009",
+   "entry": "Walter Carey",
+   "volume": 2,
+   "page": "343",
+   "born": "1685-10-17",
+   "died": "1757-04-27",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: CAREY, Walter (1685-1757), of West Sheen, Surr.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/carey-walter-1685-1757"
+     }
+    ],
+    "died": [
+     {
+      "title": "The History of Parliament: the House of Commons 1715-1754, ed. R. Sedgwick (1970), member biography: CAREY, Walter (1685-1757), of West Sheen, Surr.",
+      "url": "http://www.historyofparliamentonline.org/volume/1715-1754/member/carey-walter-1685-1757"
+     }
+    ]
+   },
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "born": "A source cited for the person gives 1685",
+    "died": "A source cited for the person gives 1757"
+   }
   },
   "901389": {
    "source": "wikipedia-en",
@@ -17814,6 +20005,32 @@
     "dib-dates@w68-offices"
    ]
   },
+  "901423": {
+   "source": "dib-2009",
+   "entry": "William Caulfeild",
+   "volume": 2,
+   "page": "433",
+   "died": "1737-08-24",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1737"
+   }
+  },
+  "901425": {
+   "source": "dib-2009",
+   "entry": "William Conolly",
+   "volume": 2,
+   "page": "779",
+   "died": "1729-10-30",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1729"
+   }
+  },
   "901427": {
    "source": "dib-2009",
    "entry": "William Burton Conyngham",
@@ -17902,14 +20119,44 @@
   "901457": {
    "source": "journal:10.1111/1750-0206.12533",
    "entry": "William King",
-   "born": "1650",
-   "died": "1729",
    "page": "442",
-   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "born": "1650-05-01",
+   "died": "1729-05-08",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "William King",
+     "volume": 5,
+     "page": "218",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "born": "1650"
+     }
+    },
+    "died": {
+     "source": "dib-2009",
+     "entry": "William King",
+     "volume": 5,
+     "page": "220",
+     "facts": [
+      "dib-dates@w68-offices"
+     ],
+     "first": {
+      "died": "1729"
+     }
+    }
+   },
    "facts": [
     "1750-0206.12533#329",
     "1750-0206.12533#330"
-   ]
+   ],
+   "matchedBy": "the one namesake registered as a member of the body the article lists (irish-lords-member)",
+   "preferOver": {
+    "born": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1650",
+    "died": "'Appendix 3: Members of the Irish House of Lords Mentioned in the Text', Parliamentary History 39(S1) gives 1729"
+   }
   },
   "901460": {
    "source": "wikipedia-en",
@@ -17968,6 +20215,19 @@
    "facts": [
     "dib-dates@w68-offices"
    ]
+  },
+  "901483": {
+   "source": "dib-2009",
+   "entry": "Sir William Robinson",
+   "volume": 8,
+   "page": "553",
+   "died": "1712-10",
+   "facts": [
+    "dib-dates@w68-offices"
+   ],
+   "preferOver": {
+    "died": "A source cited for the person gives 1712"
+   }
   },
   "901484": {
    "source": "academic:10.2307/27729790",
@@ -19971,6 +22231,18 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "905043": {
+   "source": "wikipedia-en",
+   "entry": "Madeleine Alessandri",
+   "url": "https://en.wikipedia.org/wiki/Madeleine_Alessandri",
+   "revision": 1385336178,
+   "born": "1965",
+   "matchedBy": "the office the source gives: Permanent Secretary, Northern Ireland Office",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "905044": {
    "source": "wikipedia-en",
    "entry": "Maria Eagle",
@@ -19986,6 +22258,18 @@
     ]
    },
    "matchedBy": "the office the source gives: Parliamentary Under-Secretary of State, Northern Ireland Office",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "905049": {
+   "source": "wikipedia-en",
+   "entry": "Mike Penning",
+   "url": "https://en.wikipedia.org/wiki/Mike_Penning",
+   "revision": 1390892061,
+   "born": "1957-09-28",
+   "matchedBy": "the office the source gives: Minister of State, Northern Ireland Office",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -20123,6 +22407,18 @@
     ]
    },
    "matchedBy": "the office the source gives: Secretary of State for Northern Ireland",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "905064": {
+   "source": "wikipedia-en",
+   "entry": "Simon Hoare",
+   "url": "https://en.wikipedia.org/wiki/Simon_Hoare",
+   "revision": 1382382778,
+   "born": "1969-06-28",
+   "matchedBy": "the office the source gives: Chairman of the Northern Ireland Affairs Select Committee",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -20391,6 +22687,18 @@
     "dib-dates@w68-offices"
    ]
   },
+  "910003": {
+   "source": "wikipedia-en",
+   "entry": "Sinclair Mayne",
+   "url": "https://en.wikipedia.org/wiki/Sinclair_Mayne",
+   "revision": 1352841040,
+   "born": "1957",
+   "matchedBy": "the office the source gives: Director, Agricultural Research Institute of Northern Ireland",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "910037": {
    "source": "wikipedia-en",
    "entry": "Joan Harbison",
@@ -20516,6 +22824,18 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "910149": {
+   "source": "wikipedia-en",
+   "entry": "David Sterling",
+   "url": "https://en.wikipedia.org/wiki/David_Sterling",
+   "revision": 1317673647,
+   "born": "1958-03-07",
+   "matchedBy": "the office the source gives: Permanent Secretary, Department for Regional Development",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "910161": {
    "source": "wikipedia-en",
    "entry": "Nigel Hamilton (civil servant)",
@@ -20569,6 +22889,18 @@
     ]
    },
    "matchedBy": "the office the source gives: President and Vice-Chancellor, Queen's University Belfast",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910181": {
+   "source": "wikipedia-en",
+   "entry": "Gerry McKenna",
+   "url": "https://en.wikipedia.org/wiki/Gerry_McKenna",
+   "revision": 1390004295,
+   "born": "1953-12-10",
+   "matchedBy": "the office the source gives: President and Vice-Chancellor, University of Ulster",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -20640,6 +22972,18 @@
     ]
    },
    "matchedBy": "the name, title and period: Police Ombudsman for Northern Ireland",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910278": {
+   "source": "wikipedia-en",
+   "entry": "Hugh Orde",
+   "url": "https://en.wikipedia.org/wiki/Hugh_Orde",
+   "revision": 1369238927,
+   "born": "1958-08-27",
+   "matchedBy": "the office the source gives: Chief Constable, Police Service of Northern Ireland",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -20928,6 +23272,30 @@
     ]
    },
    "matchedBy": "the office the source gives: Bishop of Meath (Catholic Church)",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910352": {
+   "source": "wikipedia-en",
+   "entry": "Colm O'Reilly",
+   "url": "https://en.wikipedia.org/wiki/Colm_O'Reilly",
+   "revision": 1379277573,
+   "born": "1935-01-11",
+   "matchedBy": "the office the source gives: Bishop of Ardagh and Clonmacnois",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910353": {
+   "source": "wikipedia-en",
+   "entry": "Joseph Duffy (bishop)",
+   "url": "https://en.wikipedia.org/wiki/Joseph_Duffy_(bishop)",
+   "revision": 1379189696,
+   "born": "1934-02-03",
+   "matchedBy": "the office the source gives: Bishop of Clogher",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -21724,6 +24092,41 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "910390": {
+   "source": "wikidata",
+   "entry": "Q7326380",
+   "url": "https://www.wikidata.org/wiki/Q7326380",
+   "born": "1957-03-27",
+   "matchedBy": "the office the source gives: Bishop of Tuam, Killala and Achonry",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910391": {
+   "source": "wikipedia-en",
+   "entry": "Richard Clarke (bishop)",
+   "url": "https://en.wikipedia.org/wiki/Richard_Clarke_(bishop)",
+   "revision": 1379718180,
+   "born": "1949-06-25",
+   "matchedBy": "the office the source gives: Bishop of Meath and Kildare",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910392": {
+   "source": "wikipedia-en",
+   "entry": "John Neill (archbishop of Dublin)",
+   "url": "https://en.wikipedia.org/wiki/John_Neill_(archbishop_of_Dublin)",
+   "revision": 1357669975,
+   "born": "1945-12-17",
+   "matchedBy": "the office the source gives: Bishop of Cashel and Ossory",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "910393": {
    "source": "wikipedia-en",
    "entry": "Robert Warke",
@@ -22194,6 +24597,19 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "910440": {
+   "source": "wikipedia-en",
+   "entry": "Brian McCracken",
+   "url": "https://en.wikipedia.org/wiki/Brian_McCracken",
+   "revision": 1366417553,
+   "born": "1934",
+   "matchedBy": "the office the source gives: Judge of the High Court, Ireland",
+   "note": "born: wikipedia 1934-07-13; wikipedia-infobox 1934-08-13; wikidata 1934-07-13: the part they share is held.",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "910441": {
    "source": "wikipedia-en",
    "entry": "Mary Laffoy",
@@ -22209,6 +24625,31 @@
     ]
    },
    "matchedBy": "the office the source gives: Judge of the High Court, Ireland",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910442": {
+   "source": "wikipedia-en",
+   "entry": "Michael Moriarty (judge)",
+   "url": "https://en.wikipedia.org/wiki/Michael_Moriarty_(judge)",
+   "revision": 1366416050,
+   "born": "1946",
+   "matchedBy": "the office the source gives: Judge of the High Court, Ireland",
+   "note": "born: wikipedia 1946-08-10; wikidata 1946-06-15: the part they share is held.",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910444": {
+   "source": "wikipedia-en",
+   "entry": "John Quirke (rugby union)",
+   "url": "https://en.wikipedia.org/wiki/John_Quirke_(rugby_union)",
+   "revision": 1385491730,
+   "born": "1944-06-26",
+   "matchedBy": "the office the source gives: Judge of the High Court, Ireland",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -22292,6 +24733,19 @@
     ]
    },
    "matchedBy": "the office the source gives: Judge of the Circuit Court, Ireland",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910457": {
+   "source": "wikipedia-en",
+   "entry": "Carroll Moran",
+   "url": "https://en.wikipedia.org/wiki/Carroll_Moran",
+   "revision": 1366416022,
+   "born": "1945-02",
+   "matchedBy": "the office the source gives: Judge of the Circuit Court, Ireland",
+   "note": "born: wikipedia 1945-02-02; wikipedia-infobox 1945-02-05; wikidata 1945: the part they share is held.",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
@@ -22412,6 +24866,18 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "910468": {
+   "source": "wikipedia-en",
+   "entry": "Anthony Campbell (judge)",
+   "url": "https://en.wikipedia.org/wiki/Anthony_Campbell_(judge)",
+   "revision": 1354336116,
+   "born": "1936-10-30",
+   "matchedBy": "the office the source gives: Lord Justice of Appeal, Court of Appeal in Northern Ireland",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "910469": {
    "source": "wikipedia-en",
    "entry": "John Sheil",
@@ -22431,6 +24897,18 @@
     "officials-dates@w68-birth-dates"
    ]
   },
+  "910471": {
+   "source": "wikipedia-en",
+   "entry": "Malachy Higgins",
+   "url": "https://en.wikipedia.org/wiki/Malachy_Higgins",
+   "revision": 1269971715,
+   "born": "1944-10-30",
+   "matchedBy": "the office the source gives: Judge of the High Court of Justice in Northern Ireland",
+   "oneSource": true,
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
   "910472": {
    "source": "wikipedia-en",
    "entry": "Paul Girvan (judge)",
@@ -22446,6 +24924,18 @@
     ]
    },
    "matchedBy": "the office the source gives: Judge of the High Court of Justice in Northern Ireland",
+   "facts": [
+    "officials-dates@w68-birth-dates"
+   ]
+  },
+  "910473": {
+   "source": "wikipedia-en",
+   "entry": "Patrick Coghlin",
+   "url": "https://en.wikipedia.org/wiki/Patrick_Coghlin",
+   "revision": 1186283086,
+   "born": "1945-11-07",
+   "matchedBy": "the office the source gives: Judge of the High Court of Justice in Northern Ireland",
+   "oneSource": true,
    "facts": [
     "officials-dates@w68-birth-dates"
    ]
