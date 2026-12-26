@@ -4132,6 +4132,94 @@
    "at": [
     "i18n:map.returns_1659.all_places"
    ]
+  },
+  {
+   "id": "density-1821-barony-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1821-population-density-barony:name"
+   ]
+  },
+  {
+   "id": "density-1821-parish-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1821-population-density-parish:name"
+   ]
+  },
+  {
+   "id": "density-1831-barony-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1831-population-density-barony:name"
+   ]
+  },
+  {
+   "id": "density-1831-parish-name",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1831-population-density-parish:name"
+   ]
+  },
+  {
+   "id": "density-1821-1831-as-returned-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1821-population-density-barony:columnLabels.Barony_1821",
+    "data-entry:ireland-1821-population-density-parish:columnLabels.Returned_as_1821",
+    "data-entry:ireland-1831-population-density-barony:columnLabels.Barony_1831",
+    "data-entry:ireland-1831-population-density-parish:columnLabels.Returned_as_1831"
+   ]
+  },
+  {
+   "id": "density-1821-1831-combined-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1821-population-density-parish:columnLabels.Counted_with",
+    "data-entry:ireland-1831-population-density-parish:columnLabels.Counted_with"
+   ]
+  },
+  {
+   "id": "density-1821-1831-area-label",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1821-population-density-barony:columnLabels.Area_km2",
+    "data-entry:ireland-1821-population-density-parish:columnLabels.Area_km2",
+    "data-entry:ireland-1831-population-density-barony:columnLabels.Area_km2",
+    "data-entry:ireland-1831-population-density-parish:columnLabels.Area_km2"
+   ]
+  },
+  {
+   "id": "density-1821-1831-barony-unclear-note",
+   "status": "generated",
+   "at": [
+    "data-entry:ireland-1821-population-density-barony:noFigureNote",
+    "data-entry:ireland-1831-population-density-barony:noFigureNote"
+   ],
+   "parts": [
+    {
+     "pattern": "G",
+     "facts": {
+      "places": "baronies"
+     }
+    }
+   ]
+  },
+  {
+   "id": "density-1821-1831-parish-unclear-note",
+   "status": "generated",
+   "at": [
+    "data-entry:ireland-1821-population-density-parish:noFigureNote",
+    "data-entry:ireland-1831-population-density-parish:noFigureNote"
+   ],
+   "parts": [
+    {
+     "pattern": "G",
+     "facts": {
+      "places": "parishes"
+     }
+    }
+   ]
   }
  ]
 }

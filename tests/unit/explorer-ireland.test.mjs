@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { countyTable } from '../../scripts/ingest/census/explorer-ireland.mjs';
+import { parseCsv } from '@civgraph/map/census-overlay.mjs';
+import { baronyTable, countyTable, differenceRows, figure, placeTable } from '../../scripts/ingest/census/explorer-ireland.mjs';
+import { baronyLabel, baronyLines, parishLines } from '../../scripts/ingest/census/density-1821-1831.mjs';
 
-const [head, ...lines] = readFileSync('scripts/ingest/census/explorer/ireland-1821-1831-counties.csv', 'utf8').trim().split('\n');
-const names = head.split(',');
-const readings = lines.map((l) => {
-  const cells = l.split(','); // no cell of this file holds a comma or a quote but reading_b_from
-  const last = cells.pop();
-  return Object.fromEntries(names.map((n, i) => [n, i < 8 ? cells[i] : i === 8 ? cells.slice(8).join(',').replace(/"/g, '') : last]));
-});
+const file = (name) => parseCsv(readFileSync(`scripts/ingest/census/explorer/ireland-1821-1831-${name}.csv`, 'utf8')).rows;
+const readings = file('counties');
+const baronies = file('baronies');
+const rows = file('rows');
+const printed = file('printed-differences');
+const areas = { barony: file('barony-areas'), parish: file('parish-areas') };
+const entries = JSON.parse(readFileSync('data/database/data-entries/history-1821-1831.json', 'utf8')).dataEntries;
 
 test('1821 and 1831: 40 counties, 4 provinces and Ireland, adding up as printed', () => {
   for (const [year, measures, ireland] of [[1821, 7, '6801827'], [1831, 10, '7767401']]) {
@@ -20,10 +22,15 @@ test('1821 and 1831: 40 counties, 4 provinces and Ireland, adding up as printed'
   }
 });
 
-test('the six figures a county page prints differently are listed, not changed', () => {
+test('the five figures a county page prints differently are listed, not changed', () => {
   assert.deepEqual([1821, 1831].flatMap((y) => countyTable(readings, y).differences.map((d) => [d.year, d.area, d.used, d.countyPage])), [
-    [1821, 'Dublin City', 792, 796], [1821, 'Antrim', 1625, 1515], [1821, 'Antrim', 43, 153],
+    [1821, 'Antrim', 1625, 1515], [1821, 'Antrim', 43, 153],
     [1821, 'Down', 63621, 63631], [1821, 'Down', 24, 23], [1831, "Queen's County", 23783, 23873]]);
+});
+
+test('the errata page of the 1821 abstract is followed: with it the provinces make Ireland exactly', () => {
+  const at = (area, measure) => readings.find((r) => r.census === '1821' && r.area === area && r.measure === measure).reading_a;
+  assert.deepEqual([at('Dublin City', 'houses_uninhabited'), at('Leinster', 'houses_uninhabited'), at('Cork', 'houses_inhabited'), at('Munster', 'houses_inhabited')], ['796', '9080', '103279', '306995']);
 });
 
 test('a reading that differs, a missing figure or a missed total stops the build', () => {
@@ -31,4 +38,71 @@ test('a reading that differs, a missing figure or a missed total stops the build
   assert.throws(() => countyTable(change({ reading_b: '289148' }), 1831), /two readings differ/);
   assert.throws(() => countyTable(change({ reading_a: '289148', reading_b: '289148' }), 1831), /add up to/);
   assert.throws(() => countyTable(readings.filter((r) => !(r.area === 'Donegal' && r.measure === 'persons')), 1831), /missing/);
+});
+
+test('the baronies: 303 and 302, each the sum of its rows and all of them the sum of its county, but for the listed figures', () => {
+  assert.deepEqual([1821, 1831].map((y) => baronyTable(baronies, rows, readings, printed, y).areas.length), [303, 302]);
+  assert.throws(() => baronyTable(baronies, rows, readings, [], 1831), /the parts add up to/);
+  const wrong = baronies.map((b) => (b.census === '1831' && b.barony === 'Kilmacrenan' ? { ...b, persons: '66673' } : b));
+  assert.throws(() => baronyTable(wrong, rows, readings, printed, 1831), /Kilmacrenan persons/);
+  // Every other figure listed is one the book has and the table has not.
+  assert.ok(printed.every((d) => d.used !== d.printed));
+  assert.ok(differenceRows(printed, 1831, 'barony').some((r) => r[0] === 'Athlone, Roscommon' && r[3] === 52865));
+});
+
+test('no two baronies of a county share their people, males and females, as 36 pairs did in the first reading', () => {
+  const seen = new Map();
+  for (const b of baronies) {
+    const key = [b.census, b.county, b.persons, b.males, b.females].join('|');
+    assert.ok(!seen.has(key), `${b.census} ${b.county}: ${seen.get(key)} and ${b.barony}`);
+    seen.set(key, b.barony);
+  }
+  const people = (y, name) => baronies.find((b) => b.census === y && b.barony === name).persons;
+  assert.deepEqual([people('1831', 'Kilmacrenan'), people('1831', 'Raphoe')], ['71598', '66673']);
+});
+
+test('the right-hand pages: the occupations of each barony add up as printed', () => {
+  const off = [];
+  for (const b of baronies) {
+    const n = (m) => Number(b[m]);
+    if (b.census === '1821') {
+      assert.equal(n('persons_agriculture') + n('persons_trade_manufactures_handicraft') + n('persons_other'), n('persons_occupied'), b.barony);
+      assert.equal(n('pupils_male') + n('pupils_female'), n('pupils'), b.barony);
+    } else {
+      const sum = ['occupiers_employing', 'occupiers_not_employing', 'agricultural_labourers', 'manufacture', 'retail_trade_handicraft', 'capitalists_professional', 'other_labourers', 'other'].reduce((t, m) => t + n(`men_20_${m}`), 0) + n('servants_male_20');
+      if (sum !== n('men_20')) off.push([b.barony, n('men_20'), sum]);
+    }
+  }
+  assert.deepEqual(off, [['Kells Upper', 4280, 5280], ['Slane Lower', 2406, 1406]]); // misprints of the book, printed twice
+});
+
+test('the parishes and towns: every row of the book once, and a figure that could not be read is blank', () => {
+  for (const [year, count] of [[1821, 3233], [1831, 3793]]) {
+    const t = placeTable(rows, year);
+    assert.equal(t.areas.length, count);
+    assert.equal(new Set(t.areas).size, count);
+  }
+  const blank = rows.flatMap((r) => ['persons', 'males', 'females', 'families', 'houses_inhabited', 'houses_uninhabited', 'houses_building'].filter((m) => figure(r[m]) === null).map((m) => [r.census, r.name, m]));
+  assert.deepEqual(blank, [['1831', 'Myross', 'houses_building'], ['1831', 'Trory', 'houses_uninhabited'], ['1831', 'Abbey', 'males']]);
+});
+
+test('the density tables: each area once, its people those of the printed rows, and no row in two areas', () => {
+  for (const entry of entries) {
+    const [level, year] = [entry.areaType === 'Barony' ? 'barony' : 'parish', entry.year];
+    const { header, rows: lines } = parseCsv(readFileSync(entry.csv, 'utf8'));
+    for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
+    assert.equal(new Set(lines.map((r) => r[entry.csvKeyColumn])).size, lines.length, entry.id);
+    const made = level === 'barony' ? baronyLines(areas.barony, baronies, year) : parishLines(areas.parish, rows, year);
+    assert.deepEqual(lines.map((r) => header.map((h) => r[h])), made.slice(1).map((l) => l.map(String)));
+    const used = areas[level].filter((a) => a.census === String(year)).flatMap((a) => (level === 'barony' ? a.baronies.split(';') : a.rows.split(' ')));
+    assert.equal(new Set(used).size, used.length, entry.id);
+    assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
+  }
+  // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
+});
+
+test('a barony named in capitals on the map reads as a name', () => {
+  assert.deepEqual(['DECIES without DRUM', 'Belfast Upper', 'NORTH LIBERTIES'].map(baronyLabel), ['Decies without Drum', 'Belfast Upper', 'North Liberties']);
 });

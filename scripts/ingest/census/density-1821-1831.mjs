@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/**
+ * People per km² by barony and by civil parish in 1821 and 1831: four tables and four statistics.
+ *
+ * Reads the printed rows and baronies of the two abstracts (explorer/ireland-1821-1831-rows.csv and
+ * -baronies.csv, made from the page images) and which of our boundaries each is
+ * (-barony-areas.csv and -parish-areas.csv: km2 is the ground of the boundary, without Lough Neagh).
+ * A parish or barony whose bounds were not then what our map draws is in the areas files with shown "no" and has
+ * no figure here; its people are in the Census Explorer's tables. Areas returned together share one figure.
+ *
+ *   node scripts/ingest/census/density-1821-1831.mjs      then npm run build:owner-notes and build:data-entries
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseCsv } from '@civgraph/map/census-overlay.mjs';
+import { REPO_ROOT } from '@civgraph/config/node';
+import { MEASURES, baronyName, csvOf, figure, placeName } from './explorer-ireland.mjs';
+
+/** @typedef {import('./explorer-ireland.mjs').PrintedRow} PrintedRow */
+/** @typedef {import('./explorer-ireland.mjs').BaronyRow} BaronyRow */
+/** @typedef {{ census: string, baronies: string, civ_fid: string, map_names: string, km2: string, shown: string, why: string }} BaronyArea */
+/** @typedef {{ census: string, rows: string, area_id: string, map_names: string, land_km2: string, shown: string, matched_by: string }} ParishArea */
+
+const YEARS = [1821, 1831];
+const EDITION = '2026-12-26';
+const SHOWN = ['persons', 'males', 'females', 'families', 'houses_inhabited', 'houses_uninhabited', 'houses_building'];
+const ABSTRACTS = /** @type {Record<number, { title: string, url: string }>} */ ({
+  1821: { title: 'Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
+  1831: { title: 'Abstract of answers and returns under the Population Acts: enumeration 1831, Ireland (HC 1833 (634) xxxix)', url: 'https://archive.org/details/op1245030-1001' },
+});
+/** @param {string} name */
+const read = (name) => /** @type {Record<string, string>[]} */ (parseCsv(readFileSync(path.join(REPO_ROOT, `scripts/ingest/census/explorer/ireland-1821-1831-${name}.csv`), 'utf8')).rows);
+
+/** The boundary file has most baronies in capitals. @param {string} name */
+export const baronyLabel = (name) => (/[a-z]{3}/.test(name.replace(/\b(without|within|and|or|of|the)\b/g, '')) ? name
+  : name.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (_, before, letter) => before + letter.toUpperCase()).replace(/\b(Without|Within|And|Or|Of|The)\b/g, (word) => word.toLowerCase()));
+
+/** @param {Record<string, string>[]} parts @param {string} measure the parts added up; blank if one could not be read */
+const total = (parts, measure) => {
+  const figures = parts.map((part) => figure(part[measure]));
+  return figures.includes(null) ? '' : String(figures.reduce((/** @type {number} */ sum, n) => sum + Number(n), 0));
+};
+/** @param {string} people @param {string} km2 */
+const density = (people, km2) => (people === '' ? '' : (Number(people) / Number(km2)).toFixed(1));
+/** @param {string[]} values */
+const together = (values) => [...new Set(values)].join(', ');
+/** @param {number} year */
+const measureColumns = (year) => SHOWN.map((measure) => `${{ persons: 'Population' }[measure] ?? /** @type {string} */ (MEASURES[measure]).replace(/ /g, '_')}_${year}`);
+
+/** One line for each barony boundary. @param {BaronyArea[]} areas @param {BaronyRow[]} baronies @param {number} year */
+export function baronyLines(areas, baronies, year) {
+  const by = new Map(baronies.filter((b) => Number(b.census) === year).map((b) => [`${b.county}|${b.barony}`, b]));
+  const lines = [['civ_fid', 'Geography', 'County', `Barony_${year}`, ...measureColumns(year), `People_per_km2_${year}`, 'Area_km2', 'Pages']];
+  for (const area of areas.filter((a) => Number(a.census) === year && a.shown === 'yes')) {
+    const parts = area.baronies.split(';').map((key) => {
+      const barony = by.get(key);
+      if (!barony) throw new Error(`${year} ${key}: no such barony in the readings`);
+      return barony;
+    });
+    const names = area.map_names.split(';');
+    area.civ_fid.split(';').forEach((fid, i) => lines.push([fid, baronyLabel(String(names[i])), together(parts.map((p) => p.county)), parts.map((p) => (parts.every((q) => q.county === p.county) ? p.barony : baronyName(p))).join(', '),
+      ...SHOWN.map((m) => total(parts, m)), density(total(parts, 'persons'), area.km2), area.km2, together(parts.map((p) => p.pages))]));
+  }
+  return lines;
+}
+
+/** One line for each parish boundary. @param {ParishArea[]} areas @param {PrintedRow[]} rows @param {number} year */
+export function parishLines(areas, rows, year) {
+  const by = new Map(rows.filter((r) => Number(r.census) === year).map((r) => [r.row, r]));
+  const lines = [['area_id', 'Geography', 'County', `Returned_as_${year}`, 'Counted_with', ...measureColumns(year), `People_per_km2_${year}`, 'Area_km2', 'Pages']];
+  for (const area of areas.filter((a) => Number(a.census) === year && a.shown === 'yes')) {
+    const parts = area.rows.split(' ').map((id) => {
+      const row = by.get(id);
+      if (!row) throw new Error(`${year} row ${id}: not in the readings`);
+      return row;
+    });
+    const names = area.map_names.split(';');
+    area.area_id.split(';').forEach((id, i) => lines.push([id, String(names[i]), together(parts.map((p) => p.county)), parts.map(placeName).join('; '), names.filter((_, j) => j !== i).join(', '),
+      ...SHOWN.map((m) => total(parts, m)), density(total(parts, 'persons'), area.land_km2), Number(area.land_km2).toFixed(2), together(parts.map((p) => p.page))]));
+  }
+  return lines;
+}
+
+/** The areas drawn with one figure between them, as "61 of 278 baronies". @param {{ census: string, shown: string }[]} areas @param {'civ_fid' | 'area_id'} key @param {number} year @param {string} places */
+function combined(areas, key, year, places) {
+  const counts = areas.filter((a) => Number(a.census) === year && a.shown === 'yes').map((a) => String(/** @type {Record<string, string>} */ (a)[key]).split(';').length);
+  return `${counts.filter((n) => n > 1).reduce((sum, n) => sum + n, 0)} of ${counts.reduce((sum, n) => sum + n, 0).toLocaleString('en-GB')} ${places}`;
+}
+
+/** @param {number} year @param {'barony' | 'parish'} level @param {string} csv @param {[string, string][]} noteFields */
+function statistic(year, level, csv, noteFields) {
+  const barony = level === 'barony';
+  const id = `ireland-${year}-population-density-${level}`;
+  const own = barony ? `Barony_${year}` : `Returned_as_${year}`;
+  return {
+    id, type: 'data-entry', name: `Population density ${year} (by ${barony ? 'barony' : 'civil parish'})`, slug: id, category: 'data-population', description: '',
+    valueColumn: `People_per_km2_${year}`, valueLabel: 'People per km²', logarithmic: false,
+    tableColumns: ['County', own, ...(barony ? [] : ['Counted_with']), ...measureColumns(year), 'Area_km2', 'Pages'],
+    keywords: ['census', 'historic', 'data', 'population', 'population density', barony ? 'barony' : 'civil parish', 'all-island', String(year)],
+    source: { ...ABSTRACTS[year], licence: { name: 'Public domain', short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' } },
+    geography: barony ? 'baronies-all-ireland-ungeneralised' : 'civil-parishes-by-province', csv,
+    joinKey: barony ? 'civ_fid' : 'area_id', csvKeyColumn: barony ? 'civ_fid' : 'area_id', areaType: barony ? 'Barony' : 'Civil parish', jurisdiction: 'ireland', provider: 'Census of Ireland',
+    columnLabels: { [own]: 'As returned', ...(barony ? {} : { Counted_with: 'Combined figure' }), Area_km2: 'Area (km²)' },
+    ...(barony ? {} : { parts: [{ geography: 'civil-parishes-connacht' }, { geography: 'civil-parishes-leinster', joinKey: 'id' }, { geography: 'civil-parishes-munster', joinKey: 'id' }, { geography: 'civil-parishes-ulster' }] }),
+    year, topic: 'population-density-historic', topicLabel: 'Population density per km² (early censuses)', theme: 'population', unit: 'density', ramp: 'viridis', domain: [1, 110000], breaks: [25, 50, 65, 80, 100, 150, 500],
+    noFigureNote: '', noteFields,
+  };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const rows = /** @type {PrintedRow[]} */ (/** @type {unknown} */ (read('rows')));
+  const baronies = /** @type {BaronyRow[]} */ (/** @type {unknown} */ (read('baronies')));
+  const baronyAreas = /** @type {BaronyArea[]} */ (/** @type {unknown} */ (read('barony-areas')));
+  const parishAreas = /** @type {ParishArea[]} */ (/** @type {unknown} */ (read('parish-areas')));
+  const entries = [];
+  for (const year of YEARS) {
+    for (const level of /** @type {const} */ (['barony', 'parish'])) {
+      const csv = `data/census/derived/ireland-${year}-${level}-${EDITION}.csv`;
+      const lines = level === 'barony' ? baronyLines(baronyAreas, baronies, year) : parishLines(parishAreas, rows, year);
+      writeFileSync(path.join(REPO_ROOT, csv), csvOf(lines));
+      const missing = baronyAreas.filter((a) => Number(a.census) === year && a.shown !== 'yes').flatMap((a) => a.baronies.split(';')).map((key) => { const [county = '', barony = ''] = key.split('|'); return baronyName({ county, barony }); });
+      entries.push(statistic(year, level, csv, level === 'barony'
+        ? [['combined', combined(baronyAreas, 'civ_fid', year, 'baronies')], ['notOnMap', missing.join('; ')]]
+        : [['combined', combined(parishAreas, 'area_id', year, 'parishes')]]));
+      console.log(`${csv}: ${lines.length - 1} areas`);
+    }
+  }
+  writeFileSync(path.join(REPO_ROOT, 'data/database/data-entries/history-1821-1831.json'), `${JSON.stringify({ dataEntries: entries }, null, 2)}\n`);
+}
