@@ -63,6 +63,7 @@ COUNCILS = {
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
     'dundalk-town-commissioners': ('Dundalk Town Commissioners', 'dundalk-town-commissioners', 'Louth County Archives', 943701),
+    'ardee-town-commissioners': ('Ardee Town Commissioners', 'ardee-town-commissioners', 'Louth County Archives', 943801),
     'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
     'limerick-corporation': ('Limerick Corporation', 'limerick-corporation', 'Limerick Archives', 944201),
     'ballinasloe-no-1-rural-district-council': ('Ballinasloe No. 1 Rural District Council', 'ballinasloe-no-1-rural-district-council', 'Galway County Council Archives', 944701),
@@ -159,8 +160,9 @@ def add_to_directories(tenures):
         pairs += [(same[0], t)] if same else []
     for h, t in pairs:
         note, how, last = t.pop('note', None), t['matchedBy'], h.get('stillInPostOn') or h.get('startBy') or ''
+        dead = re.search(r'Reported dead: [^;]*(\d{4})', note or '')
         merge_into(h, t)
-        if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4]:   # the directories show him later than the minutes read
+        if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4] <= (dead[1] if dead else last)[:4]:   # the directories show him later than the minutes read, and not after his death was reported: the book was in print by then
             h['stillInPostOn'] = last
         if note and h.get('note'):   # the ward the directories give already
             note = '; '.join(n for n in note.split('; ') if n != f'Elected for: {h["note"].split("; ")[0]}')
