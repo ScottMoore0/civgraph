@@ -4300,12 +4300,14 @@
    "members": [
     "env-noise-major-roads-lden",
     "env-noise-agglomeration-lden",
+    "env-noise-belfast-international-airport-lden",
     "env-noise-major-rail-lden",
     "dcc-noise-maps-from-traffic-sources-in-dublin-city-council"
    ],
    "labels": {
     "dcc-noise-maps-from-traffic-sources-in-dublin-city-council": "Traffic Noise (County Dublin)",
-    "env-noise-major-rail-lden": "Major Rail Sources (Belfast)"
+    "env-noise-major-rail-lden": "Major Rail Sources (Belfast)",
+    "env-noise-belfast-international-airport-lden": "Belfast International Airport"
    },
    "kind": "Boundary",
    "unit": "Environmental Noise Areas"
@@ -5862,25 +5864,36 @@
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
+    "translink-bus-stops-2026-11",
     "translink-bus-stops-2024",
     "translink-bus-stops-2026",
     "translink-metro-glider-routes",
     "translink-ulsterbus-goldliner-routes"
    ],
    "labels": {
-    "translink-bus-stops-2024": "Bus Stops (Northern Ireland)",
     "translink-metro-glider-routes": "Bus Routes (Belfast)",
     "translink-ulsterbus-goldliner-routes": "Bus Routes (Northern Ireland)",
-    "translink-bus-stops-2026": "April 2026"
+    "translink-bus-stops-2026": "April 2026",
+    "translink-bus-stops-2026-11": "Bus Stops (Northern Ireland)",
+    "translink-bus-stops-2024": "January 2018"
    },
    "kind": "Places",
    "unitFromLabel": true,
    "variantOf": {
-    "translink-bus-stops-2026": "translink-bus-stops-2024"
+    "translink-bus-stops-2026": "translink-bus-stops-2026-11",
+    "translink-bus-stops-2024": "translink-bus-stops-2026-11"
    },
    "versionLabels": {
-    "translink-bus-stops-2024": "January 2018"
-   }
+    "translink-bus-stops-2026-11": "November 2026"
+   },
+   "units": {
+    "translink-bus-stops-2024": "Bus Stops",
+    "translink-bus-stops-2026": "Bus Stops"
+   },
+   "range": [
+    2018,
+    2026
+   ]
   },
   {
    "id": "civil-parishes-civil-parishes",
@@ -5889,8 +5902,15 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
-    "civil-parishes-by-province"
-   ]
+    "civil-parishes-all-island",
+    "civil-parishes-roi",
+    "civil-parishes-ni"
+   ],
+   "labels": {
+    "civil-parishes-all-island": "All-island",
+    "civil-parishes-roi": "Republic of Ireland",
+    "civil-parishes-ni": "Northern Ireland"
+   }
   },
   {
    "id": "civil-parishes-baronies",
@@ -5899,18 +5919,16 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
-    "baronies-all-ireland-ungeneralised",
-    "baronies-all-ireland"
+    "baronies-all-island",
+    "baronies-roi",
+    "baronies-roi-20m",
+    "baronies-ni"
    ],
-   "variantOf": {
-    "baronies-all-ireland": "baronies-all-ireland-ungeneralised"
-   },
    "labels": {
-    "baronies-all-ireland": "Generalised 20m",
-    "baronies-all-ireland-ungeneralised": "Ireland"
-   },
-   "versionLabels": {
-    "baronies-all-ireland-ungeneralised": "Tailte Éireann Ungeneralised/OSM"
+    "baronies-all-island": "All-island",
+    "baronies-roi": "Republic of Ireland (Ungeneralised)",
+    "baronies-roi-20m": "Republic of Ireland (Generalised 20m)",
+    "baronies-ni": "Northern Ireland"
    }
   },
   {
@@ -6974,7 +6992,8 @@
  "hidden": [
   {
    "id": "civil-parishes",
-   "why": "Phelim Birch's review, 2026-10-06: the Civil Parishes \"Northern Ireland\" part covers the whole island; the province parts cover it."
+   "why": "Phelim Birch's review, 2026-10-06: the Civil Parishes \"Northern Ireland\" part covers the whole island; the province parts cover it.",
+   "to": "civil-parishes-all-island"
   },
   {
    "id": "provinces",
@@ -7320,6 +7339,51 @@
    "id": "dcc-moby-bikes",
    "why": "Phelim Birch's comment of 4 Dec 2026, approved by the owner on 21 Dec 2026: live location data, where bikes stood when the file was made. Dublinbikes Stations, whose stations are fixed, stays.",
    "to": "cycling-and-walking-bicycle-parking-stands"
+  },
+  {
+   "id": "baronies-all-ireland-ungeneralised",
+   "why": "Phelim Birch's email of 24 Dec 2026, approved by the owner on 26 Dec 2026: the barony maps are arranged as All-island, Republic of Ireland and Northern Ireland, each from one source. The map stays at its address, and figures drawn on it stay.",
+   "to": "baronies-all-island"
+  },
+  {
+   "id": "baronies-all-ireland",
+   "why": "Phelim Birch's email of 24 Dec 2026, approved by the owner on 26 Dec 2026: the barony maps are arranged as All-island, Republic of Ireland and Northern Ireland, each from one source. The map stays at its address, and figures drawn on it stay.",
+   "to": "baronies-all-island"
+  },
+  {
+   "id": "civil-parishes-by-province",
+   "why": "Phelim Birch's email of 24 Dec 2026, approved by the owner on 26 Dec 2026: the civil parish maps are arranged as All-island, Republic of Ireland and Northern Ireland, each from one source. The map stays at its address, and figures drawn on it stay.",
+   "to": "civil-parishes-all-island"
+  },
+  {
+   "id": "baronies",
+   "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
+   "to": "baronies-all-island"
+  },
+  {
+   "id": "roi-baronies",
+   "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
+   "to": "baronies-roi-20m"
+  },
+  {
+   "id": "civil-parishes-connacht",
+   "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
+   "to": "civil-parishes-all-island"
+  },
+  {
+   "id": "civil-parishes-leinster",
+   "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
+   "to": "civil-parishes-all-island"
+  },
+  {
+   "id": "civil-parishes-munster",
+   "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
+   "to": "civil-parishes-all-island"
+  },
+  {
+   "id": "civil-parishes-ulster",
+   "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
+   "to": "civil-parishes-all-island"
   }
  ],
  "signedOff": [
@@ -9079,6 +9143,51 @@
   {
    "id": "ireland-1891-people-per-seat-westminster",
    "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "baronies-all-island",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "baronies-roi",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "baronies-roi-20m",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "baronies-ni",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\" On the rights: \"I've checked and they're fine to put on Civgraph publicly.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "civil-parishes-all-island",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "civil-parishes-roi",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "civil-parishes-ni",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\" On the rights: \"I've checked and they're fine to put on Civgraph publicly.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "env-noise-belfast-international-airport-lden",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "translink-bus-stops-2026-11",
+   "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
    "date": "2026-12-26"
   }
  ],

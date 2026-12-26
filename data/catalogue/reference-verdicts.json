@@ -6622,53 +6622,88 @@
    "reason": "the same address"
   },
   {
-   "map": "civil-parishes-by-province",
-   "label": "Civil Parishes of Ireland -- OSNI provenance",
+   "map": "civil-parishes-all-island",
+   "url": "https://www.townlands.ie/page/download/",
+   "label": "Townlands.ie",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "civil-parishes-all-island",
+   "url": "https://www.openstreetmap.org/copyright",
+   "label": "OpenStreetMap contributors",
+   "verdict": "keep",
+   "reason": "whose data it is, and its licence; theirs names the site only"
+  },
+  {
+   "map": "civil-parishes-roi",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/386455e9fd144225bc359addcd44caee/about",
+   "label": "Tailte Éireann Surveying Open Data Portal - Civil Parishes -National Statutory Boundaries - Ungeneralised 2026",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "civil-parishes-ni",
+   "label": "Ordnance Survey of Northern Ireland",
    "verdict": "repeat",
    "of": "1",
    "reason": "the same email, quoted by both"
   },
   {
-   "map": "civil-parishes-by-province",
+   "map": "baronies-all-island",
    "url": "https://www.townlands.ie/page/download/",
-   "label": "OpenStreetMap contributors, via Townlands.ie (ODbL)",
-   "verdict": "keep",
-   "reason": "the source of part of the lines, with its licence"
+   "label": "Townlands.ie",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   },
   {
-   "map": "baronies-all-ireland-ungeneralised",
-   "url": "https://data-osi.opendata.arcgis.com/datasets/3c002f38637f45b7b7e064aed33a2bd5",
-   "label": "Tailte Éireann — Baronies - National Statutory Boundaries - 2019 (ungeneralised)",
-   "verdict": "keep",
-   "reason": "a source their list does not name"
-  },
-  {
-   "map": "baronies-all-ireland-ungeneralised",
+   "map": "baronies-all-island",
    "url": "https://www.openstreetmap.org/copyright",
    "label": "OpenStreetMap contributors",
    "verdict": "keep",
-   "reason": "says which part is from OpenStreetMap, and its licence; theirs names it only"
+   "reason": "whose data it is, and its licence; theirs names the site only"
   },
   {
-   "map": "baronies-all-ireland",
-   "url": "https://data.civgraph.net/data/maps/baronies-parishes/OSNI_Baronies_Largescale.fgb",
-   "label": "OSNI Largescale Baronies — FlatGeobuf download",
-   "verdict": "download",
-   "reason": "a file of the data, not a source"
+   "map": "baronies-roi",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/abd753a719c84846b7ccb52e0d919554/about",
+   "label": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - Ungeneralised 2026",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   },
   {
-   "map": "baronies-all-ireland",
-   "url": "https://data-osi.opendata.arcgis.com/datasets/osi::baronies-national-statutory-boundaries-2019-generalised-20m/about",
-   "label": "Baronies - National Statutory Boundaries - 2019 - Generalised 20m (Tailte Éireann)",
-   "verdict": "keep",
-   "reason": "a source their list does not name"
+   "map": "baronies-roi-20m",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/baronies-national-statutory-boundaries-2019-generalised-20m/about",
+   "label": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - 2019 - Generalised 20m",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   },
   {
-   "map": "baronies-all-ireland",
-   "url": "https://www.townlands.ie/page/download/",
-   "label": "OpenStreetMap contributors, via Townlands.ie (ODbL)",
-   "verdict": "keep",
-   "reason": "the source of part of the lines, with its licence"
+   "map": "baronies-ni",
+   "label": "Ordnance Survey of Northern Ireland",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same email, quoted by both"
+  },
+  {
+   "map": "env-noise-belfast-international-airport-lden",
+   "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping",
+   "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "translink-bus-stops-2026-11",
+   "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list",
+   "label": "admin.opendatani.gov.uk — Translink Bus Stop List",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   },
   {
    "map": "place-names-gazetteer",

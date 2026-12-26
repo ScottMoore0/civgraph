@@ -16,7 +16,10 @@ import { backlinkGroups } from './links.js';
  * @property {string} [slug]
  * @property {string} [title]
  * @property {string} [kind]            the catalogue subject's name (Counties, Townlands, ...)
- * @property {string[]} [aliases]       the feature index's other names (Irish names among them)
+ * @property {string[]} [aliases]       the feature's other names (Irish names, other spellings)
+ * @property {string} [barony]          the barony, county and province it lies in, where its map's
+ * @property {string} [county]          own data gives them (packages/core/src/place-fields.mjs)
+ * @property {string} [province]
  * @property {string | null} [mapSlug]
  * @property {string | null} [mapTitle]
  * @property {string | null} [layerId]
@@ -87,6 +90,9 @@ export function placeBody(record, { canonical, links } = {}) {
     label: 'Place',
     rows: [
       { label: 'Kind', value: record.kind || '' },
+      { label: 'Barony', value: record.barony || '' },
+      { label: 'County', value: record.county || '' },
+      { label: 'Province', value: record.province || '' },
       { label: 'Map', value: record.mapSlug ? link(recordPagePath('maps', record.mapSlug), record.mapTitle || record.mapSlug) : '' },
       { label: 'Feature id', value: record.featureId ?? '' },
       { label: 'Centre', value: centreText(centre) },

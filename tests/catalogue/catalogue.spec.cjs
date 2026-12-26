@@ -1459,25 +1459,25 @@ test('N42 the Details page: its actions, and no Style, Data File or Keywords', a
 
 test('N43 load-order colours, the legend\'s names in the loaded-layers panel, and a colour of the reader\'s own', async ({ page }) => {
   await page.addInitScript(() => { try { for (const k of Object.keys(localStorage)) if (k.startsWith('civgraph:test:controls:')) localStorage.removeItem(k); } catch { /* private */ } });
-  await open(page, 'layers=counties-ireland-1922,civil-parishes-by-province,baronies-all-ireland');
+  await open(page, 'layers=counties-ireland-1922,civil-parishes-all-island,baronies-roi-20m');
   await expect.poll(() => loaded(page)).toHaveLength(3);
   const palette = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registries/colours.json'), 'utf8')).palettes.map.colours.loadOrder.values;
-  const colours = await page.evaluate(() => ['counties-ireland-1922', 'civil-parishes-by-province', 'baronies-all-ireland'].map((id) => window.mapController.getLayerColour(id)));
+  const colours = await page.evaluate(() => ['counties-ireland-1922', 'civil-parishes-all-island', 'baronies-roi-20m'].map((id) => window.mapController.getLayerColour(id)));
   expect(colours.map((c) => c.toLowerCase())).toEqual(palette.slice(0, 3).map((c) => c.toLowerCase()));
   // The panel names each layer as the legend does.
   const names = await page.locator('#activeLayersList .active-layer-item__name').allTextContents();
-  expect(names.sort()).toEqual(['Baronies, Generalised 20m', 'Civil Parishes', 'Counties, 1922'].sort());
+  expect(names.sort()).toEqual(['Baronies, Republic of Ireland (Generalised 20m)', 'Civil Parishes, All-island', 'Counties, 1922'].sort());
   // A reader's colour, kept with the layer's preferences; Reset brings back the load-order colour.
   await page.evaluate(() => document.getElementById('activeLayers')?.classList.remove('hidden'));
-  await page.locator('#activeLayersList .opacity-toggle-btn[data-map-id="baronies-all-ireland"]').click();
-  const input = page.locator('#activeLayersList .layer-colour-input[data-map-id="baronies-all-ireland"]');
-  await expect(input).toHaveAttribute('aria-label', 'Colour, Baronies, Generalised 20m');
+  await page.locator('#activeLayersList .opacity-toggle-btn[data-map-id="baronies-roi-20m"]').click();
+  const input = page.locator('#activeLayersList .layer-colour-input[data-map-id="baronies-roi-20m"]');
+  await expect(input).toHaveAttribute('aria-label', 'Colour, Baronies, Republic of Ireland (Generalised 20m)');
   await input.evaluate((el) => { el.value = '#123456'; el.dispatchEvent(new Event('change', { bubbles: true })); });
-  await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('baronies-all-ireland'))).toBe('#123456');
-  await page.locator('#activeLayersList .layer-colour-reset[data-map-id="baronies-all-ireland"]').click();
-  await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('baronies-all-ireland').toLowerCase())).toBe(palette[2].toLowerCase());
+  await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('baronies-roi-20m'))).toBe('#123456');
+  await page.locator('#activeLayersList .layer-colour-reset[data-map-id="baronies-roi-20m"]').click();
+  await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('baronies-roi-20m').toLowerCase())).toBe(palette[2].toLowerCase());
   // A map taken off frees its colour for the next.
-  await page.evaluate(() => window.uiController.onMapUnload('civil-parishes-by-province'));
+  await page.evaluate(() => window.uiController.onMapUnload('civil-parishes-all-island'));
   await page.evaluate(() => window.uiController.onMapLoad('provinces-1955'));
   await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('provinces-1955').toLowerCase())).toBe(palette[1].toLowerCase());
 });

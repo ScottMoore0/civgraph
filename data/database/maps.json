@@ -15348,6 +15348,116 @@
       "licenceNote": "The OpenStreetMap data is © OpenStreetMap contributors, available under the Open Database Licence (ODbL): https://www.openstreetmap.org/copyright."
     },
     {
+      "id": "civil-parishes-all-island",
+      "name": "Civil Parishes",
+      "slug": "civil-parishes-all-island",
+      "category": "civil-parishes",
+      "provider": [
+        "OSM"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/civil-parishes-all-island-2022-04-24.fgb"
+      },
+      "style": {
+        "color": "#9932CC",
+        "weight": 2
+      },
+      "labelProperty": "NAME_EN",
+      "keywords": [
+        "civil parish",
+        "civil parishes",
+        "parish",
+        "historic",
+        "administrative",
+        "all island"
+      ],
+      "references": [
+        {
+          "label": "Townlands.ie",
+          "url": "https://www.townlands.ie/page/download/",
+          "note": "Licensed under the Open Data Commons Open Database License."
+        },
+        {
+          "label": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "irishLabelProperty": "NAME_GA",
+      "labelPropertyFallbacks": [
+        "NAME_TAG"
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL.",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "id": "civil-parishes-roi",
+      "name": "Civil Parishes (Republic of Ireland)",
+      "slug": "civil-parishes-roi",
+      "category": "civil-parishes",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/civil-parishes-roi-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#9932CC",
+        "weight": 2
+      },
+      "labelProperty": "ENG_NAME_VALUE",
+      "keywords": [
+        "civil parish",
+        "civil parishes",
+        "parish",
+        "historic",
+        "administrative",
+        "republic of ireland"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann Surveying Open Data Portal - Civil Parishes -National Statutory Boundaries - Ungeneralised 2026",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/386455e9fd144225bc359addcd44caee/about",
+          "note": "Licensed under Creative Commons Attribution 4.0 International."
+        }
+      ],
+      "irishLabelProperty": "GLE_NAME_VALUE",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "civil-parishes-ni",
+      "name": "Civil Parishes (Northern Ireland)",
+      "slug": "civil-parishes-ni",
+      "category": "civil-parishes",
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/civil-parishes-ni-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#9932CC",
+        "weight": 2
+      },
+      "labelProperty": "PARISH",
+      "keywords": [
+        "civil parish",
+        "civil parishes",
+        "parish",
+        "historic",
+        "administrative",
+        "northern ireland"
+      ],
+      "references": [
+        {
+          "label": "Ordnance Survey of Northern Ireland",
+          "note": "OSNI Baronies and Parishes maps obtained via FOI request to Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\""
+        }
+      ],
+      "licenceReview": "OSNI named no licence when it released the data (FOI reply), so the map shows none. Published by the owner's decision of 26 Dec 2026."
+    },
+    {
       "id": "mep-1979",
       "name": "European Parliament Constituencies 1979",
       "slug": "mep-1979",
@@ -31110,6 +31220,147 @@
       "licenceNote": "The OpenStreetMap data is © OpenStreetMap contributors, available under the Open Database Licence (ODbL): https://www.openstreetmap.org/copyright."
     },
     {
+      "id": "baronies-all-island",
+      "name": "Baronies",
+      "slug": "baronies-all-island",
+      "category": "baronies",
+      "provider": [
+        "OSM"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-all-island-2022-04-24.fgb"
+      },
+      "style": {
+        "color": "#6475A9",
+        "weight": 2
+      },
+      "labelProperty": "NAME_EN",
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "all island"
+      ],
+      "references": [
+        {
+          "label": "Townlands.ie",
+          "url": "https://www.townlands.ie/page/download/",
+          "note": "Licensed under the Open Data Commons Open Database License."
+        },
+        {
+          "label": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "irishLabelProperty": "NAME_GA",
+      "labelPropertyFallbacks": [
+        "NAME_TAG"
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL.",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "id": "baronies-roi",
+      "name": "Baronies (Republic of Ireland) (Ungeneralised)",
+      "slug": "baronies-roi",
+      "category": "baronies",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-roi-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#6475A9",
+        "weight": 2
+      },
+      "labelProperty": "ENG_NAME_VALUE",
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "republic of ireland"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - Ungeneralised 2026",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/abd753a719c84846b7ccb52e0d919554/about",
+          "note": "Licensed under Creative Commons Attribution 4.0 International."
+        }
+      ],
+      "irishLabelProperty": "GLE_NAME_VALUE",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "baronies-roi-20m",
+      "name": "Baronies (Republic of Ireland) (Generalised 20m)",
+      "slug": "baronies-roi-20m",
+      "category": "baronies",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-roi-20m-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#6475A9",
+        "weight": 2
+      },
+      "labelProperty": "ENGLISH",
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "republic of ireland"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - 2019 - Generalised 20m",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/baronies-national-statutory-boundaries-2019-generalised-20m/about",
+          "note": "Licensed under Creative Commons Attribution 4.0 International."
+        }
+      ],
+      "irishLabelProperty": "GAEILGE",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "baronies-ni",
+      "name": "Baronies (Northern Ireland)",
+      "slug": "baronies-ni",
+      "category": "baronies",
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/baronies-ni-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#6475A9",
+        "weight": 2
+      },
+      "labelProperty": "BAR_NAME",
+      "keywords": [
+        "barony",
+        "baronies",
+        "historic",
+        "administrative",
+        "northern ireland"
+      ],
+      "references": [
+        {
+          "label": "Ordnance Survey of Northern Ireland",
+          "note": "OSNI Baronies and Parishes maps obtained via FOI request to Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\""
+        }
+      ],
+      "licenceReview": "OSNI named no licence when it released the data (FOI reply), so the map shows none. Published by the owner's decision of 26 Dec 2026."
+    },
+    {
       "id": "gsni-bedrock-geology-polygons-250k",
       "name": "Bedrock Geology 1:250,000 (Polygons)",
       "slug": "gsni-bedrock-geology-polygons-250k",
@@ -34207,6 +34458,44 @@
           "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping"
         }
       ]
+    },
+    {
+      "id": "env-noise-belfast-international-airport-lden",
+      "name": "Environmental Noise — Belfast International Airport Lden (Round 3)",
+      "slug": "env-noise-belfast-international-airport-lden",
+      "category": "environment",
+      "provider": [
+        "DAERA"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/environment/env-noise-belfast-international-airport-lden-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#9E0142",
+        "weight": 0.5
+      },
+      "keywords": [
+        "noise",
+        "environmental noise",
+        "lden",
+        "belfast international airport",
+        "airport",
+        "daera",
+        "round 3",
+        "end"
+      ],
+      "references": [
+        {
+          "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+          "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping"
+        }
+      ],
+      "date": 2017,
+      "colorMap": {
+        "property": "gridcode",
+        "palette": "noise_lden",
+        "default": "#cccccc"
+      }
     },
     {
       "id": "env-noise-major-roads-lden",
@@ -37687,6 +37976,39 @@
       ],
       "labelProperty": "CommonName",
       "date": "2026-04-03"
+    },
+    {
+      "id": "translink-bus-stops-2026-11",
+      "name": "Translink Bus Stops (November 2026)",
+      "slug": "translink-bus-stops-2026-11",
+      "category": "transport",
+      "provider": [
+        "Translink"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/transport-translink/translink-bus-stops-2026-11-2026-12-26.fgb"
+      },
+      "style": {
+        "color": "#E65100",
+        "weight": 1,
+        "fillOpacity": 0.4
+      },
+      "labelProperty": "CommonName",
+      "keywords": [
+        "translink",
+        "public transport",
+        "transit",
+        "bus stops",
+        "northern ireland"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Translink Bus Stop List",
+          "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list",
+          "note": "OpenDataNI resource bus-stop-export-20261014.xls (17,275 stops), dated 12 November 2026 there, the file this map was built from."
+        }
+      ],
+      "date": "2026-11-12"
     },
     {
       "id": "translink-rail-stations",

@@ -1,20 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T15:03:59.169Z",
+  "generatedAt": "2026-12-26T19:18:28.322Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 989,
-    "ok": 989,
+    "assets": 998,
+    "ok": 998,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "eds-munster-1986-vector",
-      "eds-munster-1994-vector",
-      "eds-munster-1997-vector"
+      "baronies-all-island-vector",
+      "baronies-roi-vector",
+      "baronies-roi-20m-vector",
+      "baronies-ni-vector",
+      "civil-parishes-all-island-vector",
+      "civil-parishes-roi-vector",
+      "civil-parishes-ni-vector",
+      "env-noise-belfast-international-airport-lden-vector",
+      "translink-bus-stops-2026-11-vector"
     ],
-    "checked": 3
+    "checked": 9
   },
   "results": [
     {
@@ -13096,6 +13102,132 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-23T10:51:46.074Z"
+    },
+    {
+      "layerId": "baronies-all-island-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-all-island-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/7283018",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:26.574Z"
+    },
+    {
+      "layerId": "baronies-roi-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-roi-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/7641097",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:26.889Z"
+    },
+    {
+      "layerId": "baronies-roi-20m-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-roi-20m-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/4074606",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:27.131Z"
+    },
+    {
+      "layerId": "civil-parishes-all-island-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-all-island-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/16479648",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:27.313Z"
+    },
+    {
+      "layerId": "civil-parishes-roi-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-roi-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/16983613",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:27.497Z"
+    },
+    {
+      "layerId": "env-noise-belfast-international-airport-lden-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-belfast-international-airport-lden-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/15866",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:27.662Z"
+    },
+    {
+      "layerId": "translink-bus-stops-2026-11-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-11-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/10708331",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:27.835Z"
+    },
+    {
+      "layerId": "baronies-ni-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-ni-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1860695",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:27.997Z"
+    },
+    {
+      "layerId": "civil-parishes-ni-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ni-vector-2026-12-26.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/3374074",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-26T19:18:28.152Z"
     }
   ]
 }

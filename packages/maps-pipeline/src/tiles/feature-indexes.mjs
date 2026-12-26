@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { indexNames } from '@civgraph/core/place-fields.mjs';
 import { centreInIreland, featureCentreColumns } from '../label-data.mjs';
 
 const ROOT = resolve(process.cwd());
@@ -58,7 +59,7 @@ for (const layer of layers) {
     layer.labelProperty,
     ...(layer.labelPropertyFallbacks || []),
     ...guessNameProperties(layer.popupProperties || [])
-  ]).filter((key) => sourceFields.has(/** @type {string} */ (key)));
+  ]).filter((key) => sourceFields.has(/** @type {string} */ (key))).map(String);
   const effectiveIdProperty = sourceFields.has(idProperty) ? idProperty : chooseIdProperty(sourceFields);
   if (!nameProperties.length) {
     console.warn(`${layer.id}: skipped because no label/name property is configured`);
@@ -114,7 +115,7 @@ for (const layer of layers) {
       return {
         id: fidId ? Number(props['civ_fid']) : (cleanIndexValue(repairedProps[effectiveIdProperty]) || `${layer.id}-${index}`),
         name,
-        aliases: nameProperties.map((key) => cleanIndexValue(repairedProps[key])).filter(Boolean),
+        ...indexNames(nameProperties, (key) => cleanIndexValue(repairedProps[key])),
         center: Number.isFinite(lon) && Number.isFinite(lat) ? [Number(lon.toFixed(6)), Number(lat.toFixed(6))] : null,
         ...(areaM2 > 0 ? { areaM2: Math.round(areaM2) } : {}),
         ...(perimeterM > 0 ? { perimeterM: Math.round(perimeterM) } : {})
@@ -140,6 +141,7 @@ for (const layer of layers) {
     itemLimit: MAX_INDEX_ITEMS,
     totalItems: items.length,
     truncated: items.length > cappedItems.length,
+    nameFields: nameProperties,
     items: cappedItems
   })}\n`);
   console.log(`${layer.id}: ${cappedItems.length}${items.length > cappedItems.length ? ` of ${items.length}` : ''} searchable features`);

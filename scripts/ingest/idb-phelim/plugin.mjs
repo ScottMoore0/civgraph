@@ -16,6 +16,21 @@ const LOD_TARGETS = [
   'data/maps/local-government/ROI_Local_Authorities_1950',
 ];
 
+const REQUEST = 'scripts/ingest/idb-phelim/phelim_map_requests.py';
+// The maps of Phelim's request of 24 December 2026: map id, what it is, the input that holds its source, the file's date.
+/** @type {Array<[mapId: string, title: string, input: string, date: string]>} */
+const REQUESTED_MAPS = [
+  ['baronies-all-island', 'baronies of Ireland, Townlands.ie 24 April 2022', 'townlandsBaronies', '2022-04-24'],
+  ['baronies-roi', 'baronies of the Republic, Tailte Éireann 2026 ungeneralised, one row an area', 'tailteBaronies2026', '2026-12-26'],
+  ['baronies-roi-20m', 'baronies of the Republic, Tailte Éireann 2019 generalised 20m', 'tailteBaronies20m', '2026-12-26'],
+  ['baronies-ni', 'baronies of Northern Ireland, OSNI by FOI request', 'osniBaronies', '2026-12-26'],
+  ['civil-parishes-all-island', 'civil parishes of Ireland, Townlands.ie 24 April 2022', 'townlandsParishes', '2022-04-24'],
+  ['civil-parishes-roi', 'civil parishes of the Republic, Tailte Éireann 2026 ungeneralised, one row an area', 'tailteParishes2026', '2026-12-26'],
+  ['civil-parishes-ni', 'civil parishes of Northern Ireland, OSNI by FOI request', 'osniParishes', '2026-12-26'],
+  ['env-noise-belfast-international-airport-lden', 'noise around Belfast International Airport, DAERA Round 3 Lden', 'noiseRound3', '2026-12-26'],
+  ['translink-bus-stops-2026-11', "Translink's bus stops, 12 November 2026", 'busStops202611', '2026-12-26'],
+];
+
 export default definePlugin({
   id: 'idb-phelim',
   title: "Phelim Birch's Irish boundary deliveries",
@@ -24,6 +39,10 @@ export default definePlugin({
   sources: [
     { id: 'phelim-birch-deliveries', title: "Phelim Birch's Irish administrative boundary files and ED build-spec notes", rights: 'owner-permission', note: 'Delivered to the owner for publication on Civgraph.' },
     { id: 'tailte-townlands-dublin', title: 'Townlands of County Dublin (Tailte Eireann), the townland lines used to move whole townlands between DEDs', rights: 'CC-BY', licence: 'CC BY 4.0' },
+    { id: 'openstreetmap', title: 'Townlands.ie downloads of baronies and civil parishes, 24 April 2022', publisher: 'OpenStreetMap contributors, via Townlands.ie', url: 'https://web.archive.org/web/20240430103905/https://www.townlands.ie/static/downloads/baronies.zip', licence: 'Open Data Commons Open Database License (ODbL)' },
+    { id: 'tailte-cso-boundaries', title: 'Baronies (2026 and 2019) and Civil Parishes (2026) - National Statutory Boundaries', publisher: 'Tailte Éireann', url: 'https://data-osi.opendata.arcgis.com/', rights: 'CC-BY', licence: 'CC BY 4.0' },
+    { id: 'osni-baronies-parishes-foi', title: 'OSNI baronies and parishes, 2007, by FOI request', publisher: 'Ordnance Survey of Northern Ireland (Land & Property Services)', rights: 'owner-permission', note: 'Released on request; not an official OSNI product. OSNI named no licence, so none is shown. Owner, 26 Dec 2026: fine to publish.' },
+    { id: 'opendatani', title: "OpenDataNI: DAERA's Environmental Noise Directive - Noise Mapping (Round 3) and Translink's Bus Stop List", publisher: 'Department of Agriculture, Environment and Rural Affairs; Translink', url: 'https://admin.opendatani.gov.uk/', rights: 'OGL', licence: 'Open Government Licence v3.0' },
   ],
   inputs: {
     notesDir: { description: "the folder of Phelim's per-year ED notes from a delivery's media" },
@@ -37,6 +56,15 @@ export default definePlugin({
     councilsJuly2026: { description: "the folder of Phelim's council maps of 25 July 2026 as he sent them, 1930.fgb to 1980.fgb (delivery of 26 July 2026, 'Civgraph/Local Authorities')" },
     munsterDownload: { description: "Phelim's EDs_Munster_pre_2019.fgb (the Munster EDs 1986-97 download, one row a piece)" },
     munsterIds: { description: 'CSV of civ_fid, ENGLISH, GAEILGE, CONTAE, COUNTY, PROVINCE read from the published Munster EDs archive (one list serves the three years)' },
+    townlandsBaronies: { description: "Townlands.ie's baronies.zip of 24 April 2022" },
+    townlandsParishes: { description: "Townlands.ie's civil_parishes.zip of 24 April 2022" },
+    tailteBaronies2026: { description: "Tailte Éireann's Baronies Ungeneralised 2026, as GeoJSON" },
+    tailteParishes2026: { description: "Tailte Éireann's Civil Parishes Ungeneralised 2026, as GeoJSON" },
+    tailteBaronies20m: { description: "Tailte Éireann's Baronies 2019 Generalised 20m, as GeoPackage" },
+    osniBaronies: { description: 'OSNI_Baronies_Largescale.fgb, as on the data host' },
+    osniParishes: { description: 'OSNI_Civil_Parishes.fgb, as on the data host' },
+    noiseRound3: { description: "DAERA's end_noisedata_round3.zip" },
+    busStops202611: { description: "Translink's bus-stop-export-20261014.xls" },
   },
   helpers: ['descriptions-docx.mjs', 'map-description-match.mjs', 'source-credits.mjs', 'source-links.mjs'],
   steps: {
@@ -87,5 +115,9 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/idb-phelim/council_maps_1930_80_sources.py', '--july', '{input:councilsJuly2026}', '--out-dir', 'render/source-cache/vector-intake'],
       outputs: COUNCIL_YEARS.map((year) => `render/source-cache/vector-intake/local-authorities-${year}-2026-12-26.fgb`),
     },
+    ...Object.fromEntries(REQUESTED_MAPS.map(([mapId, title, input, date]) => [`request-${mapId}`, {
+      title: `Write the map ${mapId}: ${title}`,
+      argv: ['python', REQUEST, '--map', mapId, '--source', `{input:${input}}`, '--out', `{out:render/source-cache/vector-intake/${mapId}-${date}.fgb}`],
+    }])),
   },
 });

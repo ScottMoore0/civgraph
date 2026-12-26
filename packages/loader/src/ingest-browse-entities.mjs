@@ -34,6 +34,7 @@ import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { foldSearchText, slugify } from '@civgraph/core/format.js';
 import { renameNumberedFeatureId } from '@civgraph/core/layer-renames.mjs';
+import { placeFacts } from '@civgraph/core/place-fields.mjs';
 import { isSystemAccount, runTogetherKey } from '@civgraph/core/publisher-accounts.mjs';
 import { electionBody, electionScope } from '@civgraph/registries/election-bodies.mjs';
 import { councilForBodySlug } from '@civgraph/registries/councils.mjs';
@@ -61,8 +62,8 @@ import { REPO_ROOT } from './paths.mjs';
  *   primary: the series' first member; mapId and layerId: the map the places came from (the primary,
  *   or with `fallback` the first other member or local map with a feature index); `missing`: what
  *   the primary lacks when no map of the series has an index.
- * @typedef {{ id?: unknown, name?: unknown, aliases?: unknown, center?: unknown }} FeatureIndexItem
- * @typedef {{ items?: FeatureIndexItem[], truncated?: boolean }} FeatureIndex
+ * @typedef {{ id?: unknown, name?: unknown, aliases?: unknown, nameFields?: number[], center?: unknown }} FeatureIndexItem
+ * @typedef {{ items?: FeatureIndexItem[], truncated?: boolean, nameFields?: string[] }} FeatureIndex
  * @typedef {{ shelves?: unknown[], subjects?: { id: string, name: string, series?: string[] }[],
  *   series?: { id: string, subject?: string, members?: { id: string }[], local?: { id: string }[] }[] }} Catalogue
  */
@@ -535,7 +536,7 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
   }
   /** @type {PlaceSeriesCount[]} */
   const placeCounts = [];
-  /** @type {{ slug: string, title: string, kind: string, aliases: string[], map: { slug: string, title: string } | undefined, layerId: string, featureId: string, center: unknown }[]} */
+  /** @type {{ slug: string, title: string, kind: string, aliases: string[], within: { barony?: string, county?: string, province?: string }, map: { slug: string, title: string } | undefined, layerId: string, featureId: string, center: unknown }[]} */
   const places = [];
   const seriesById = new Map((cat.series || []).map((s) => [s.id, s]));
   for (const subjectId of PLACE_SUBJECTS) {
@@ -573,13 +574,15 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
         const title = clean(item.name);
         if (!title || item.id === undefined || item.id === null) continue;
         const featureId = String(item.id);
-        const aliases = [...new Set(strings(item.aliases).map(clean))].filter((a) => fold(a) !== fold(title));
+        // The county or barony a place lies in is a fact about it, never another name for it.
+        const facts = placeFacts(mapId, index, item);
+        const aliases = [...new Set(facts.names.map(clean))].filter((a) => fold(a) !== fold(title));
         // A feature numbered under its layer's old id (<map>-vector-test-<n>) keeps that id, but
         // its slug takes the new spelling (launch decision D6); the old slug answers 301.
         let slug = `${slugify(title)}-${slugify(renameNumberedFeatureId(featureId))}`;
         if (usedSlugs.has(`places\u0000${slug}`)) { slug = `${slugify(title)}-${slugify(found.layer.layer_id)}-${slugify(renameNumberedFeatureId(featureId))}`; slugCollisions += 1; }
         slug = unique('places', slug);
-        places.push({ slug, title, kind: subject.name, aliases, map, layerId: found.layer.layer_id, featureId, center: Array.isArray(item.center) ? item.center : null });
+        places.push({ slug, title, kind: subject.name, aliases, within: facts.within, map, layerId: found.layer.layer_id, featureId, center: Array.isArray(item.center) ? item.center : null });
         count.places += 1;
       }
     }
@@ -594,7 +597,7 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
   for (const p of places) {
     const sameName = (placesByName.get(fold(p.title)) || []).filter((o) => o !== p).slice(0, CAPS.placeSameName).map((o) => ({ slug: o.slug, title: o.title, kind: o.kind }));
     const detail = {
-      slug: p.slug, title: p.title, kind: p.kind, aliases: p.aliases, mapSlug: p.map?.slug || null, mapTitle: p.map?.title || null,
+      slug: p.slug, title: p.title, kind: p.kind, aliases: p.aliases, ...p.within, mapSlug: p.map?.slug || null, mapTitle: p.map?.title || null,
       layerId: p.layerId, featureId: p.featureId, center: p.center, sameName,
     };
     if (p.map) links.add('maps', p.map.slug, 'place', { fromType: 'places', fromSlug: p.slug, fromLabel: p.title, year: null });

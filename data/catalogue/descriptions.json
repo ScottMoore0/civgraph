@@ -346,15 +346,17 @@
    ],
    "details": [
     {
+     "label": "All-island",
+     "map": "civil-parishes-all-island",
      "fields": {
       "name": "Civil Parishes",
       "date": "N/A",
       "description": "Phelim Birch",
-      "creator": "Ordnance Survey of Northern Ireland (NI), ? (ROI)",
+      "creator": "OpenStreetMap contributors",
       "section": "Boundaries -> Historic Geographies",
       "extent": "All-island",
-      "labelEnglish": "name_en",
-      "labelIrish": "name_ga",
+      "labelEnglish": "NAME_EN",
+      "labelIrish": "NAME_GA",
       "labelUlsterScots": "N/A",
       "featureCount": "X Civil Parishes",
       "id": "civil-parishes",
@@ -371,16 +373,116 @@
         "url": "https://en.wikipedia.org/wiki/List_of_civil_parishes_of_Ireland"
        }
       ],
-      "licence": "No licence specified (NI), ? (ROI)"
+      "licence": "ODbL"
+     }
+    },
+    {
+     "label": "Republic of Ireland",
+     "map": "civil-parishes-roi",
+     "fields": {
+      "name": "Civil Parishes (Republic of Ireland)",
+      "date": "N/A",
+      "description": "Phelim Birch",
+      "creator": "Tailte Éireann",
+      "section": "Boundaries -> Historic Geographies",
+      "extent": "Republic of Ireland",
+      "labelEnglish": "ENG_NAME_VALUE",
+      "labelIrish": "GLE_NAME_VALUE",
+      "labelUlsterScots": "N/A",
+      "featureCount": "X Civil Parishes",
+      "id": "civil-parishes-roi",
+      "further": [
+       {
+        "text": "https://en.wikipedia.org/wiki/Civil_parishes_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/Civil_parishes_of_Ireland"
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "https://en.wikipedia.org/wiki/List_of_civil_parishes_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/List_of_civil_parishes_of_Ireland"
+       }
+      ],
+      "licence": "CC BY 4.0"
+     }
+    },
+    {
+     "label": "Northern Ireland",
+     "map": "civil-parishes-ni",
+     "fields": {
+      "name": "Civil Parishes (Northern Ireland)",
+      "date": "N/A",
+      "description": "Phelim Birch",
+      "creator": "Ordnance Survey of Northern Ireland (NI)",
+      "section": "Boundaries -> Historic Geographies",
+      "extent": "Northern Ireland",
+      "labelEnglish": "?",
+      "labelIrish": "N/A",
+      "labelUlsterScots": "N/A",
+      "featureCount": "X Civil Parishes",
+      "id": "civil-parishes-ni",
+      "further": [
+       {
+        "text": "https://en.wikipedia.org/wiki/Civil_parishes_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/Civil_parishes_of_Ireland"
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "https://en.wikipedia.org/wiki/List_of_civil_parishes_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/List_of_civil_parishes_of_Ireland"
+       }
+      ],
+      "licence": "No licence specified"
      }
     }
    ],
    "sources": [
     {
+     "label": "All-island",
+     "map": "civil-parishes-all-island",
      "items": [
       {
        "n": "1",
-       "text": "Northern Ireland civil parishes obtained via FOI request to Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\""
+       "text": [
+        {
+         "text": "Townlands.ie",
+         "url": "https://www.townlands.ie/page/download/"
+        },
+        {
+         "text": " (Civil Parishes): Licensed under the Open Data Commons Open Database License."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Republic of Ireland",
+     "map": "civil-parishes-roi",
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Tailte Éireann Surveying Open Data Portal - Civil Parishes -National Statutory Boundaries - Ungeneralised 2026",
+         "url": "https://data-osi.opendata.arcgis.com/datasets/386455e9fd144225bc359addcd44caee/about"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Northern Ireland",
+     "map": "civil-parishes-ni",
+     "items": [
+      {
+       "n": "1",
+       "text": "Obtained via FOI request to Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\""
       }
      ]
     }
@@ -402,15 +504,17 @@
    ],
    "details": [
     {
+     "label": "All-island",
+     "map": "baronies-all-island",
      "fields": {
       "name": "Baronies",
       "date": "N/A",
       "description": "Phelim Birch",
-      "creator": "OpenStreetMap",
+      "creator": "OpenStreetMap contributors",
       "section": "Boundaries -> Historic Geographies",
       "extent": "All-island",
-      "labelEnglish": "?",
-      "labelIrish": "N/A",
+      "labelEnglish": "NAME_EN",
+      "labelIrish": "NAME_GA",
       "labelUlsterScots": "N/A",
       "featureCount": "X Baronies",
       "id": "baronies",
@@ -427,16 +531,165 @@
         "url": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland"
        }
       ],
-      "licence": "?"
+      "licence": "ODbL"
+     }
+    },
+    {
+     "label": "Republic of Ireland (Ungeneralised)",
+     "map": "baronies-roi",
+     "fields": {
+      "name": "Baronies (Republic of Ireland) (Ungeneralised)",
+      "date": "N/A",
+      "description": "Phelim Birch",
+      "creator": "Tailte Éireann",
+      "section": "Boundaries -> Historic Geographies",
+      "extent": "Republic of Ireland",
+      "labelEnglish": "ENG_NAME_VALUE",
+      "labelIrish": "GLE_NAME_VALUE",
+      "labelUlsterScots": "N/A",
+      "featureCount": "X Baronies",
+      "id": "baronies-roi",
+      "further": [
+       {
+        "text": "https://en.wikipedia.org/wiki/Barony_(Ireland)",
+        "url": "https://en.wikipedia.org/wiki/Barony_(Ireland)"
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland"
+       }
+      ],
+      "licence": "CC BY 4.0"
+     }
+    },
+    {
+     "label": "Republic of Ireland (Generalised 20m)",
+     "map": "baronies-roi-20m",
+     "fields": {
+      "name": "Baronies (Republic of Ireland) (Generalised 20m)",
+      "date": "N/A",
+      "description": "Phelim Birch",
+      "creator": "Tailte Éireann",
+      "section": "Boundaries -> Historic Geographies",
+      "extent": "Republic of Ireland",
+      "labelEnglish": "ENGLISH",
+      "labelIrish": "GAEILGE",
+      "labelUlsterScots": "N/A",
+      "featureCount": "X Baronies",
+      "id": "baronies-roi-20m",
+      "further": [
+       {
+        "text": "https://en.wikipedia.org/wiki/Barony_(Ireland)",
+        "url": "https://en.wikipedia.org/wiki/Barony_(Ireland)"
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland"
+       }
+      ],
+      "licence": "CC BY 4.0"
+     }
+    },
+    {
+     "label": "Northern Ireland",
+     "map": "baronies-ni",
+     "fields": {
+      "name": "Baronies (Northern Ireland)",
+      "date": "N/A",
+      "description": "Phelim Birch",
+      "creator": "Ordnance Survey of Northern Ireland",
+      "section": "Boundaries -> Historic Geographies",
+      "extent": "Northern Ireland",
+      "labelEnglish": "?",
+      "labelIrish": "N/A",
+      "labelUlsterScots": "N/A",
+      "featureCount": "X Baronies",
+      "id": "baronies-ni",
+      "further": [
+       {
+        "text": "https://en.wikipedia.org/wiki/Barony_(Ireland)",
+        "url": "https://en.wikipedia.org/wiki/Barony_(Ireland)"
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland",
+        "url": "https://en.wikipedia.org/wiki/List_of_baronies_of_Ireland"
+       }
+      ],
+      "licence": "No licence specified"
      }
     }
    ],
    "sources": [
     {
+     "label": "All-island",
+     "map": "baronies-all-island",
      "items": [
       {
        "n": "1",
-       "text": "OpenStreetMap"
+       "text": [
+        {
+         "text": "Townlands.ie",
+         "url": "https://www.townlands.ie/page/download/"
+        },
+        {
+         "text": " (Baronies): Licensed under the Open Data Commons Open Database License."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Republic of Ireland (Ungeneralised)",
+     "map": "baronies-roi",
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - Ungeneralised 2026",
+         "url": "https://data-osi.opendata.arcgis.com/datasets/abd753a719c84846b7ccb52e0d919554/about"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Republic of Ireland (Generalised 20m)",
+     "map": "baronies-roi-20m",
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Tailte Éireann Surveying Open Data Portal - Baronies - National Statutory Boundaries - 2019 - Generalised 20m",
+         "url": "https://data-osi.opendata.arcgis.com/datasets/baronies-national-statutory-boundaries-2019-generalised-20m/about"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Northern Ireland",
+     "map": "baronies-ni",
+     "items": [
+      {
+       "n": "1",
+       "text": "Obtained via FOI request to Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\"."
       }
      ]
     }
@@ -13988,9 +14241,9 @@
   },
   "translink-bus-stops-2024": {
    "row": "Bus Routes & Stops",
-   "heading": "Bus Stops (Northern Ireland)",
+   "heading": "Bus Stops (Northern Ireland) (2018)",
    "text": [
-    "A map of Metro and Ulsterbus bus stops in Northern Ireland and surrounding areas."
+    "A map of Metro and Ulsterbus bus stops in Northern Ireland and surrounding areas as of January 2018."
    ],
    "sources": [
     {
@@ -14003,7 +14256,7 @@
          "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list"
         },
         {
-         "text": ": Contains public sector information licensed under the Open Government License v3.0."
+         "text": ": Contains public sector information licensed under the Open Government Licence v3.0."
         }
        ]
       }
@@ -24070,6 +24323,65 @@
       "id": "education-and-library-boards-1984",
       "licence": "CC BY-SA 4.0"
      }
+    }
+   ]
+  },
+  "env-noise-belfast-international-airport-lden": {
+   "row": "Environmental Noise",
+   "heading": "Belfast International Airport",
+   "text": [
+    "Noise mapping of Belfast International Airport undertaken as part of Round 3 of the EU Environmental Noise Directive and the Environmental Noise Regulations (Northern Ireland) 2006.",
+    [
+     {
+      "text": "OpenDataNI page: "
+     },
+     {
+      "text": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping",
+      "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping"
+     }
+    ]
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Department of Agriculture, Environment and Rural Affairs - Air and Environmental Quality Unit - Open Data NI - Environmental Noise Directive - Noise Mapping - Dataset",
+         "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping"
+        },
+        {
+         "text": ": Contains public sector information licensed under the Open Government Licence v3.0."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "translink-bus-stops-2026-11": {
+   "row": "Bus Routes & Stops",
+   "heading": "Bus Stops (Northern Ireland) (2026)",
+   "text": [
+    "A map of Metro and Ulsterbus bus stops in Northern Ireland and surrounding areas as of November 12th 2026."
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Translink - Open Data NI - Translink Bus Stop List - Dataset",
+         "url": "https://admin.opendatani.gov.uk/dataset/translink-bus-stop-list"
+        },
+        {
+         "text": ": Contains public sector information licensed under the Open Government Licence v3.0."
+        }
+       ]
+      }
+     ]
     }
    ]
   }
