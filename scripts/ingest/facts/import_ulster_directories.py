@@ -62,7 +62,7 @@ WIKIPEDIA_AREAS = {'kind': 'web', 'title': 'Wikipedia, List of Irish local gover
 # The rural districts of the Castleblayney union: the ids carry the names of 1899, and each council changed its name while it stood (they were never
 # joined). A renamed office keeps its id (docs/facts-model.md). council id -> its later name, the name before with its last date, its end, the sources.
 RENAMED = {
-    'castleblayney-no-1-rural-district-council': ('Castleblayney Rural District Council', {'name': 'Castleblayney No. 1 Rural District Council', 'until': '1902', 'note': 'renamed by 1902'}, None, [WIKIPEDIA_AREAS]),
+    'castleblayney-no-1-rural-district-council': ('Castleblayney Rural District Council', {'name': 'Castleblayney No. 1 Rural District Council', 'until': '1902', 'note': 'Renamed: by 1902'}, None, [WIKIPEDIA_AREAS]),
     'castleblayney-no-2-rural-district-council': ('Crossmaglen Rural District Council', {'name': 'Castleblayney No. 2 Rural District Council', 'until': '1899-06'}, '1921-04-01', [
         {**WIKIPEDIA_AREAS, 'note': 'Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it'},
         {'kind': 'book', 'title': 'Census of Northern Ireland 1926: County of Armagh, p. vi', 'publisher': 'HMSO', 'page': 'vi',

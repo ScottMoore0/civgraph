@@ -119,6 +119,9 @@ test("Dundalk's election of 15 January 1920: the return's candidates and members
     assert.equal(elected.length, wards[i].seats, c.constituency);
     assert.equal(c.candidates.length, wards[i].candidates, c.constituency);
     for (const x of c.candidates) assert.ok(x.party === '' && !('first_pref' in x), x.name);
+    // fields, not sentences (owner, 26 Dec 2026)
+    assert.equal(c.note, `Order of election: ${elected.map((/** @type {any} */ x) => x.name).join(', ')}`);
+    assert.equal(c.source.check, 'Members elected: All match · Votes: not given · Party: not given');
     const surnames = (/** @type {string[]} */ names) => names.map((n) => (n.split(' ').at(-1) || '').toLowerCase().replace(/^m[ac']*/, 'm')).sort();
     const printed = members.filter((t) => (t.note || '').includes(c.constituency.replace('Dundalk ', '')));
     assert.deepEqual(surnames(printed.map((t) => String(nameOf.get(t.personId) || (t.personId === '100501' ? 'Peter Hughes' : '')))), surnames(elected.map((/** @type {any} */ x) => x.name)), c.constituency);
