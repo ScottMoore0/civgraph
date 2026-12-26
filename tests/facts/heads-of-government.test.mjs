@@ -28,7 +28,7 @@ test('ten Presidents of Ireland and six Prime Ministers of Northern Ireland, in 
   const presidents = of('president-of-ireland');
   assert.equal(presidents.length, 10);
   presidents.slice(1).forEach((t, i) => assert.ok(String(t.start) > String(presidents[i]?.end), t.id));
-  assert.deepEqual(of('ni-prime-minister').map((t) => [t.start, t.end]), [['1921-06-07', '1940-11-24'], ['1940-11', '1943-05-01'], ['1943-05-01', '1963-03-25'],
+  assert.deepEqual(of('ni-prime-minister').map((t) => [t.start, t.end]), [['1921-06-07', '1940-11-24'], ['1940-11-25', '1943-05-01'], ['1943-05-01', '1963-03-25'],
     ['1963-03-25', '1969-05-01'], ['1969-05-01', '1971-03-23'], ['1971-03-23', '1972-03-30']]);
 });
 

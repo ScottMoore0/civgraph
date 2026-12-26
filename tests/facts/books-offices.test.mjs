@@ -14,12 +14,14 @@ const { texts } = readJson('data/facts/books-offices-wording.json');
 const register = readJson('data/facts/books-office-holders-register.json').persons;
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 910001 && +p.personId <= 910999);
 const officeById = new Map(offices.map((o) => [o.id, o]));
+// The Belfast Gazette's notices give some of these terms their day (tests/facts/belfast-gazette.test.mjs).
+const byGazette = (t) => t.citations.some((c) => (c.fact || '').endsWith('@w68-gazette'));
 
 test('an undated book gives no start or end; a start is a minister\'s, a year or a date the book prints', () => {
   for (const t of tenures) {
     assert.notEqual(!!t.start, !!t.startBy, `${t.id}: a start or an in-post date, one of them`);
     if (t.startBy) assert.ok(!t.end, `${t.id}: an end with no start`);
-    if (t.start) assert.ok(['minister', 'head-of-government', 'deputy-head-of-government', 'law-officer', 'deputy-speaker', 'minister-of-state'].includes(officeById.get(t.officeId).kind), `${t.id}: a start for a ${officeById.get(t.officeId).kind}`);
+    if (t.start && !byGazette(t)) assert.ok(['minister', 'head-of-government', 'deputy-head-of-government', 'law-officer', 'deputy-speaker', 'minister-of-state'].includes(officeById.get(t.officeId).kind), `${t.id}: a start for a ${officeById.get(t.officeId).kind}`);
   }
 });
 
@@ -29,7 +31,7 @@ test('a minister\'s start given only to the year carries no note (its date says 
     // Owner, 24 Dec 2026 (the structured-labels table, 70-74): the year alone; an end says what it is from.
     assert.equal(texts.start_year, undefined);
     for (const s of (t.note || '').split(' · ').filter(Boolean)) assert.ok(known.has(s) && s.startsWith('End date from: '), `${t.id}: ${s}`);
-    for (const c of t.citations) if (c.readerNote) assert.ok(known.has(c.readerNote) && t.startBy, `${t.id}: ${c.readerNote}`);
+    for (const c of t.citations) if (c.readerNote) assert.ok(known.has(c.readerNote) && (t.startBy || byGazette(t)), `${t.id}: ${c.readerNote}`);
   }
 });
 
