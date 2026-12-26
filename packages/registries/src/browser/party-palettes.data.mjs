@@ -2136,6 +2136,7 @@ export default {
   "Loyalist",
   "National Party",
   "Nationalist Party",
+  "Protestant Unionist",
   "Republican",
   "United Unionist Coalition",
   "United Unionist",
@@ -2966,6 +2967,10 @@ export default {
   ],
   [
    "protestant-unionist",
+   "#d46a4c"
+  ],
+  [
+   "protestant-unionist-1985",
    "#d46a4c"
   ],
   [
