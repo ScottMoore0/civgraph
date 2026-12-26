@@ -40,6 +40,12 @@ test('Limerick County Council as its first meeting of 22 April 1899 lists it', (
   assert.deepEqual(sitting('chair-limerick-county', '1899-04-22').map((t) => names.get(t.personId)), ['Thomas B. Mitchell']);
 });
 
+test('Wicklow County Council: a full council in 1934; a member of Parliament is the person held', () => {
+  assert.equal(sitting('councillor-wicklow', '1934-07-10').length, 28);
+  assert.deepEqual(sitting('chair-wicklow', '1925-07-06').filter((t) => t.end !== '1925-07-06').map((t) => names.get(t.personId)), ['David Frame']);
+  assert.ok(tenures.some((t) => t.personId === '100021' && t.officeId === 'vice-chair-wicklow'), 'James Everett, T.D.');
+});
+
 test('people: joined on two facts besides the name; the rest registered, none by a title alone or with a place in the name', () => {
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) {
