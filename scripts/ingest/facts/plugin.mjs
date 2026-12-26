@@ -69,6 +69,7 @@ export default definePlugin({
     dibDates: { env: 'CIVGRAPH_DIB_DATES', description: 'the dates of birth and death of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-dates.json: people, also)' },
     dibBishops: { env: 'CIVGRAPH_DIB_BISHOPS', description: 'the bishops of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-bishops.json: offices, persons, tenures)' },
     whosWhoBirths: { env: 'CIVGRAPH_WHOS_WHO_BIRTHS', description: 'the dates of birth of office-holders and elected members in the 1973 Who\'s Who as w68-offices prepared them (w68-whos-who-births.json: people)' },
+    officialsDates: { env: 'CIVGRAPH_OFFICIALS_DATES', description: 'dates of birth and death of office-holders from works published online, as w68-offices prepared them from the birth-dates stream (w68-officials-dates.json: sources, people, also)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -245,6 +246,11 @@ export default definePlugin({
     'whos-who-births': {
       title: 'Load the dates of birth of office-holders and members in the 1973 Who\'s Who (data/elections/persons/reference-dates.json, source whos-who-ireland-1973)',
       argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'whos-who', '--rows', '{input:whosWhoBirths}', '--write'],
+    },
+    // After dib-dates and whos-who-births: a date joins an entry one of them wrote (owner, 26 Dec 2026: "Show dates of birth").
+    'officials-dates': {
+      title: 'Load the dates of birth and death of office-holders from works published online (data/elections/persons/reference-dates.json, each date with its own source)',
+      argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'officials', '--rows', '{input:officialsDates}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
