@@ -33,8 +33,10 @@ out("wanted-works-in-scope.csv", H, (row(i, r) for i, r in enumerate((r for r in
 def deep(n):
     if re.match(r"(?:CAB|HO|CO|WO|FO|CJ|T|PREM|SP|DEFE|FCO|HA|COM|LA|CUST|D|T|MIC|FIN|P)/\d+$", n) or re.match(r"P\d+[a-z]?$|MS \d{1,2}$|CSORP/\d{4}$", n): return False          # a whole class or collection
     return n.count("/") >= 2 or bool(re.search(r"^(?:MS|Add MS)\b", n)) or bool(re.match(r"(?:DT|CAB|HO|CO|CSORP|DFA|JUS)/\w*\d", n))
-A = q("select a.repo,a.norm,count(distinct a.grp),count(*),sum(a.found_in<>'running text'),min(a.printed),group_concat(distinct a.certainty),p.result,p.proni_ref,p.title,p.dates,p.level,group_concat(distinct a.grp) from archive_refs a left join proni_check p on p.norm=a.norm and a.repo='PRONI' where a.cls='archive' group by 1,2 having count(distinct a.grp)>=2 order by 3 desc,4 desc").fetchall()
-AH = ["rank", "archive", "reference", "papers_citing", "times_cited", "of_which_in_notes", "example_as_printed", "certainty", "proni_catalogue_check", "proni_reference", "proni_title", "proni_dates", "proni_level", "papers"]
+def whole(repo, n): return re.sub(r"^(DT/S\d+)[A-Z]\w*$", r"\1", n) if repo == "NAI" and n else n          # S 1234A, S 1234B: the parts of one file, ranked together
+c.create_function("whole", 2, whole)
+A = q("select a.repo,whole(a.repo,a.norm) file_norm,count(distinct a.grp),count(*),sum(a.found_in<>'running text'),min(a.printed),group_concat(distinct a.certainty),p.result,p.proni_ref,p.title,p.dates,p.level,case when a.repo='NAI' then group_concat(distinct nullif(a.norm,whole(a.repo,a.norm))) end,group_concat(distinct a.grp) from archive_refs a left join proni_check p on p.norm=a.norm and a.repo='PRONI' where a.cls='archive' group by a.repo,file_norm having count(distinct a.grp)>=2 order by 3 desc,4 desc").fetchall()
+AH = ["rank", "archive", "reference", "papers_citing", "times_cited", "of_which_in_notes", "example_as_printed", "certainty", "proni_catalogue_check", "proni_reference", "proni_title", "proni_dates", "proni_level", "parts_cited_apart", "papers"]
 out("archive-files-cited-by-several.csv", AH, ((i, *r[:-1], r[-1][:300].replace(",", "; ")) for i, r in enumerate(A, 1)))
 out("proni-files-cited-by-several.csv", AH, ((i, *r[:-1], r[-1][:300].replace(",", "; ")) for i, r in enumerate((r for r in A if r[0] == "PRONI"), 1)))
 MOD = {"PRONI", "NAI", "TNA", "NLI", "UCDA", "Military Archives", "Bureau of Military History", "Parliamentary Archives"}
@@ -65,7 +67,7 @@ for r in W:
         if r[15]: pre += 1; continue
         a = (r[0].split(" | ")[-1]).replace("?", "").strip(); L.append(lead("title", slug(r[1] + " " + a), r[7], r[7], r[1], r[2], 0, r[14].split("; "), [f"Cited in {r[7]} of our papers (our reading of their notes and lists); author as read: {r[2] or 'not read'}; years seen: {r[3] or 'none'}; kind: {r[4]}" + (f"; in {r[5]}" if r[5] else ""), f"Scope rule: {r[13]}", f"Library catalogues we hold list it: {r[10]}" if r[10] else None]))
 for r in A:
-    if r[2] >= 2 and f"{r[0]} {r[1]}" not in LEAVE and deep(r[1]) and r[7] != "not found" and "certain" in (r[6] or "").split(","): L.append(lead("archive-file", f"{r[0]}:{r[1]}", r[2], r[3], f"{r[0]} {r[1]}" + (f": {r[9]}" if r[9] and r[7] == "exact" else ""), r[0], 0, r[-1].split(",")[:5], [f"Cited in {r[2]} of our papers", f"PRONI catalogue: {r[7]}" + (f" ({r[10]})" if r[10] else "") if r[7] else None]))
+    if r[2] >= 2 and f"{r[0]} {r[1]}" not in LEAVE and deep(r[1]) and r[7] != "not found" and "certain" in (r[6] or "").split(","): L.append(lead("archive-file", f"{r[0]}:{r[1]}", r[2], r[3], f"{r[0]} {r[1]}" + (f": {r[9]}" if r[9] and r[7] == "exact" else ""), r[0], 0, r[-1].split(",")[:5], [f"Cited in {r[2]} of our papers", f"PRONI catalogue: {r[7]}" + (f" ({r[10]})" if r[10] else "") if r[7] else None, "Parts cited apart: " + ", ".join(sorted(r[12].split(","))) if r[12] else None]))
 for r in q("select norm,citing_papers,open_scan,open_scan_title,example from parl_papers where held_item is null and held_note is null and session is not null and volume is not null and citing_papers>=2"):
     L.append(lead("parl-paper", r[0], r[1], r[1], r[3] or r[0], "House of Commons", 0, [], [f"Cited in {r[1]} of our papers", f"Open scan: archive.org/details/{r[2]}" if r[2] else None], ))
 for h, n, m, e, a in sites:

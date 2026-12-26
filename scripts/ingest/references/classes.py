@@ -71,7 +71,7 @@ T0 = re.compile(r"(?<![A-Za-z0-9/.])((?:CAB|HO|CO|WO|PREM|FO|FCO|DO|CJ|DEFE|ADM|
 JF = re.compile(r"(?:Department|Dept\.?) of (Justice|Foreign Affairs|External Affairs|Finance|Defence|Education|Health|Local Government|Industry and Commerce)(?:\s(?:files?|papers|records))?,?\s(?:file\s)?((?:(?:19|20)\d\d/)?\d{1,3}/\d{1,4}(?:/\d{1,4})?|[A-Z]{1,2}\s?\d{1,3}/\d{1,4})(?![\d/])", re.I)
 OR = re.compile(r"\b(?:O\.?\s?R\.?|Outrage (?:Reports?|Papers?))[,.]?\s?(18\d\d)[,/]\s?(\d{1,2}/\d{1,5}(?:/\d{1,4})?)")
 T1 = re.compile(r"(?<![A-Za-z0-9/.])(" + "|".join(r"\.".join(c) + r"\.?" for c in TNA_CODES.split("|") if 1 < len(c) < 5) + "|" + TNA_CODES + r")(\.?\s?/\s?|\.\s?|\s)(\d{1,4})(" + TAIL + r")(?![\d])")
-N1 = re.compile(r"(?<![A-Za-z])(?:(?:D\.?\s?/?\s?T\.?|Department of (?:the )?Taoiseach|Dept\.? of (?:the )?Taoiseach|Taoiseach'?s? Dept\.?|TAOIS(?:EACH)?|TSCH)(?:[^A-Za-z0-9]{0,6}|\s?/\s?)(?:files?,?\s)?(?:TAOIS/|TSCH/3/)?)?(?<![A-Za-z])S\.?\s?/?\s?(\d{2},\d{3}(?!\d)|\d{2,5})(?:(?:\s?/\s?)?([A-Z](?:\s?/?\s?\d{1,2})?(?![A-Za-z]))|\s([A-Z])(?=[,;:)/]|\.?$|\.\s?[^A-Za-z\s]))?")
+N1 = re.compile(r"(?<![A-Za-z])(?:(?:D\.?\s?/?\s?T\.?|Department of (?:the )?Taoiseach|Dept\.? of (?:the )?Taoiseach|Taoiseach'?s? Dept\.?|TAOIS(?:EACH)?|TSCH)(?:[^A-Za-z0-9]{0,6}|\s?/\s?)(?:files?,?\s)?(?:TAOIS/|TSCH/3/)?)?(?:(?<![A-Za-z])|(?<=(?<![A-Za-z])DT)|(?<=(?<![A-Za-z])D/T))S\.?\s?/?\s?(\d{2},\d{3}(?!\d)|\d{2,5})(?:(?:\s?/\s?)?([A-Z](?:\s?/?\s?\d{1,2})?(?![A-Za-z]))|\s([A-Z])(?=[,;:)/]|\.?$|\.\s?[^A-Za-z\s]))?")
 N1C = re.compile(r"D\.?\s?/?\s?T\b|Taoiseach|TAOIS|TSCH|\bS\.?P\.?O\b|\bN\.?A\.?I\b|Cabinet|\bcab(?:inet)? (?:files?|minutes)", 0)
 N2 = re.compile(r"\b(TAOIS|TSCH|DFA|DJ|JUS|DE|DO|DH|DHLG|DELG|DLG|DEA|OPW|CSO|CSORP|CSO/RP|C\.?S\.?O\.?\s?R\.?P\.?|CBS|ICR|FIN|D/?FA|D/?J|DT|D/T|D\.\s?T\.|D\.?F\.?A\.?|IND|AGF|ENV|HLTH|2/ROSC|TRE|CAB|G|BR|OP|PRES|LGB|VOL|QRO|M|FIN COMP)[,.]?\s?/?\s?((?:\d{4}|\d{1,4})(?:\s?/\s?[0-9A-Z]{1,7}){1,6}|(?:[A-Z]{1,3}\s?)?\d{1,6}(?:\s?/\s?[0-9A-Z]{1,7}){0,6})")
 N3 = re.compile(r"(?:Chief Secretary['’]?s? Office,? )?(?:C\.?\s?S\.?\s?O\.?,?\s*R(?:egistered)?\.?\s?P(?:apers?)?\.?|CSORP|R\.\s?P\.(?=,? 1[89]\d\d)|Registered Papers)[,.\s/]*(?:(1[789]\d\d)[\s/,]+(\d[\d,]*)|(\d[\d,]*)\s?/\s?(1[789]\d\d))?", 0)
@@ -154,12 +154,13 @@ def archives(t, doc):
         if c == "NAI": cert = "certain"
         elif c is None and "NAI" in doc and code in ("TAOIS", "TSCH", "DFA", "D/FA", "DT", "D/T", "D/J", "JUS", "DE", "CSORP", "CBS", "D/F", "OPW") and "/" in m.group(0): cert = "likely"
         else: continue
-        if code in ("DT", "D/T", "TSCH", "TAOIS") and re.match(r"S\d", ref): continue       # the S files are read below, with their letter
+        if code in ("DT", "D/T", "TSCH", "TAOIS") and re.match(r"S\d{2,5}(?!\d|/\d)", ref): continue       # the S files are read below, with their letter
         code = {"D/FA": "DFA", "D/J": "DJ", "D/T": "DT", "CSO/RP": "CSORP"}.get(code, code)
         if code in ("G", "M", "VOL", "BR", "OP", "PRES", "DO", "FIN", "IND") and "/" not in m.group(0): continue
         add("archive", "NAI", f"{code}/{ref}", m, cert)
     for m in N1.finditer(t):
         c = ctx(rp, m.start()); own = N1C.search(m.group(0))
+        if re.match(r"D\.?\s?/?\s?T|TAOIS|TSCH", m.group(0)) and re.match(r"\s?/\s?\d", t[m.end():]): continue          # 'DT S99/7/310' was read above
         near = N1C.search(t[max(0, m.start() - 80):m.start()])
         if own or (c == "NAI" and (near or len(m.group(1)) >= 4)) or (near and "NAI" in doc and len(m.group(1)) >= 4):
             add("archive", "NAI", "DT/S" + m.group(1).replace(",", "") + sq(m.group(2) or m.group(3)).replace("/", ""), m, "certain" if c == "NAI" or own else "likely")

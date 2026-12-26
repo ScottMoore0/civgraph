@@ -19,6 +19,7 @@ class ArchiveNumbers(unittest.TestCase):
 
     def test_the_usual_forms(self):
         self.one("PRONI, D/9999/14", "PRONI", "D/9999/14"); self.one("PRONI CAB 9C/22/1", "PRONI", "CAB/9/C/22/1")
+        self.one("NAI, DTS9876.", "NAI", "DT/S9876"); self.one("NAI, D/TS 9876B", "NAI", "DT/S9876B"); self.one("NAI, DT S99/7/310", "NAI", "DT/S99/7/310")
         self.one("NAI, DT, S 9876A", "NAI", "DT/S9876A"); self.one("NAI, S 9876 A. Name to B. Name", "NAI", "DT/S9876"); self.one("NAI, DT S9876/A/2", "NAI", "DT/S9876A2"); self.one("P.R.O., C.O. 904/23", "TNA", "CO/904/23")
 
     def test_a_manuscript_number_is_read_whole(self):
