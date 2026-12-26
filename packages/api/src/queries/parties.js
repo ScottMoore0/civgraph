@@ -18,6 +18,8 @@ export const PARTIES = Object.freeze({
   record: 'SELECT card, detail FROM party_cards WHERE slug = ?1',
   /** [] -> { card } every party in list order */
   cards: 'SELECT card FROM party_cards ORDER BY ord, slug',
+  /** [] -> { party } if the people are listed by party record too (`id:<slug>`): an index seek, one row */
+  membersByRecord: "SELECT party FROM person_card_parties WHERE party >= 'id:' AND party < 'id;' LIMIT 1",
   /**
    * [...party names] -> { n }: how many people's cards list any of these party names. Read from
    * person_card_parties' primary key (party, slug): the index entries of these names, no card.

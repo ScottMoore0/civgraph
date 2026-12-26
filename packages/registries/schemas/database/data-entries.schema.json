@@ -78,6 +78,12 @@
         },
         "references": { "type": "array", "items": { "type": "object" } },
         "legendNote": { "$ref": "#/$defs/text" },
+        "noteFields": { "type": "array", "minItems": 1, "description": "What a reader needs to know, as fields: [label key of packages/map/src/views/statistic-notes.mjs, value].", "items": { "type": "array", "items": { "$ref": "#/$defs/text" } } },
+        "noteTable": {
+          "type": "object", "required": ["of", "columns", "rows"], "additionalProperties": false,
+          "description": "Printed figures beside the ones to compare them with: a column is a label key or a year, a row its area's name and a value a column ('' where there is none).",
+          "properties": { "of": { "$ref": "#/$defs/text" }, "columns": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } } }
+        },
         "noFigureNote": { "$ref": "#/$defs/text" },
         "columnLabels": { "type": "object", "description": "The details pane's label for a table column, where the column's own name is not for readers (w62-1901-cork).", "additionalProperties": { "$ref": "#/$defs/text" } },
         "cellText": { "type": "object", "description": "The details pane's text for a column's coded value: column -> value -> text, where {Column} is another cell of the row and [ ... ] is left out when a cell in it is blank (w62-1901-cork).", "additionalProperties": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } } },

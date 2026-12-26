@@ -2,6 +2,7 @@
 // bar; moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
+import { personPartyPages } from '../pkg/core/src/party-browse-slugs.mjs';
 import { PERSON_FACETS_URL } from './browse-api.js';
 import { announce, els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson } from './data.js';
@@ -114,11 +115,10 @@ function personDecades(item) {
     .filter((year) => year > 0).map((year) => `${Math.floor(year / 10) * 10}s`))];
 }
 
-/** A person's parties as party slugs, through the spellings persons-facets.json lists. @param {BrowseItem} item */
+/** A person's parties as party slugs: each contest's record, else its wording. @param {BrowseItem} item */
 function personPartySlugs(item) {
-  const bySpelling = state.personFacets?.partyBySpelling;
-  if (!bySpelling) return [];
-  return [...new Set(normalizeArray(item['parties']).map((party) => bySpelling.get(party?.name || party)).filter(Boolean))];
+  // The names once loaded, not the promise of them.
+  return personPartyPages(item, state.partyNames instanceof Promise ? null : state.partyNames);
 }
 
 /** The People filter options (/_api/persons?facets=1, from D1; was data/browse/persons-facets.json), loaded once. */
@@ -129,13 +129,12 @@ export async function loadPersonFacets() {
   try {
     facets = (await loadJson(PERSON_FACETS_URL)).facets || {};
   } catch { /* the list still shows, without its filters */ }
-  const partyBySpelling = new Map();
   const partyNames = new Map();
   for (const party of facets['party'] || []) {
-    partyNames.set(party.value, party.names || []);
-    for (const name of party.names || []) partyBySpelling.set(name, party.value);
+    // The party's record; its spellings, from a records load before 26 Dec 2026.
+    partyNames.set(party.value, party.key ? [party.key] : party.names || []);
   }
-  state.personFacets = { facets, partyBySpelling, partyNames };
+  state.personFacets = { facets, partyNames };
   return state.personFacets;
 }
 

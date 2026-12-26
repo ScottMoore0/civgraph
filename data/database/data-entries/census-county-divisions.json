@@ -156,7 +156,16 @@
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 7",
    "unit": "count",
-   "legendNote": "The boundaries are those of 1935. Glenarm, Larne and Omagh Urban are not on this map."
+   "noteFields": [
+    [
+     "boundaries",
+     "1935"
+    ],
+    [
+     "notOnMap",
+     "Glenarm, Larne, Omagh Urban"
+    ]
+   ]
   }
  ]
 }

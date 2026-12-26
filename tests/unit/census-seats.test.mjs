@@ -51,7 +51,7 @@ test('the county electoral division maps of 1926 and 1937 join every division th
     const keys = rows.map((r) => r[entry.csvKeyColumn]).filter(Boolean);
     assert.deepEqual([rows.length, keys.length, new Set(keys).size], [129, joined, joined], entry.id);
   }
-  assert.match(divisions[1].legendNote, /Glenarm, Larne and Omagh Urban are not on this map\./);
+  assert.deepEqual(divisions[1].noteFields, [['boundaries', '1935'], ['notOnMap', 'Glenarm, Larne, Omagh Urban']]);
 });
 
 test('a ward lies in a borough area of its census, and a valuation not printed for it says why', () => {
@@ -76,6 +76,6 @@ test('a figure worked out here says so, and a printed one does not', () => {
 test('the boundaries are named where they are not of the census year', () => {
   for (const entry of entries) {
     const scheme = entry.geography.slice(-4);
-    if (scheme !== String(entry.year)) assert.match(entry.legendNote, new RegExp(`The boundaries are those of ${scheme}\\.`), entry.id);
+    if (scheme !== String(entry.year)) assert.ok(entry.noteFields ? entry.noteFields.some(([field, value]) => field === 'boundaries' && value === scheme) : entry.legendNote.includes(`The boundaries are those of ${scheme}.`), entry.id);
   }
 });

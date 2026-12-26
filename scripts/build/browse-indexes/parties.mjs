@@ -7,6 +7,7 @@ import { abbreviationIndex, partyInfoFrom } from '@civgraph/registries/parties.m
 import { PARTY_RELATED_LIMIT, BALLOT_LABEL_MAX_OCCURRENCES } from './context.mjs';
 import { cleanText, normalizeArray, formatYearRange, compactJoin, compactObject, slugify, normalizeName, mainElectionLayerId, interactiveLayerUrl } from './records.mjs';
 import { readJson } from './json-io.mjs';
+import { partyPageSlug, partyRecordKey } from '@civgraph/core/party-browse-slugs.mjs';
 /** @typedef {import('./types.mjs').ElectionDetail} ElectionDetail */
 /** @typedef {import('./types.mjs').PartyIdRecord} PartyIdRecord */
 /** @typedef {import('./types.mjs').PartyIdsFile} PartyIdsFile */
@@ -246,8 +247,8 @@ export function buildParties(partyIds, electionDetails) {
  * Each party gets the bodies it contested and the decades it contested them in, from its
  * election party tables and from its candidates' candidacies (a ballot-paper label is in no
  * party table). The People filter options are returned: the bodies, decades and parties with
- * how many people each holds, and for each party every spelling of it in the person records,
- * which is what /_api/persons?party= matches.
+ * how many people each holds; each party has its record's key, which is what /_api/persons?party=
+ * matches, and every spelling of it in the person records.
  * @param {(PartyItem & { bodies?: string[], decades?: string[] })[]} parties
  * @param {Record<string, { slug: string, relatedElections?: { key: string, date?: string }[] }>} partyDetails
  * @param {PersonItem[]} persons
@@ -286,7 +287,8 @@ export function addListFacets(parties, partyDetails, persons, electionDetails, p
       if (body) bodies.add(body);
       if (decade) decades.add(decade);
       const name = cleanText(row.party || '');
-      const slug = name ? partyNames[normalizeName(name)] : null;
+      // By the record where the contest carries it: "Protestant Unionist" of 1985 is not the party of 1966-71.
+      const slug = name ? partyPageSlug(partyNames, name, row) : null;
       if (!slug) continue;
       partySlugs.add(slug);
       const facts = factsFor(slug);
@@ -316,7 +318,7 @@ export function addListFacets(parties, partyDetails, persons, electionDetails, p
     // A party a single person stood for is left out of the menu (their record still finds it).
     party: [...personParties.entries()]
       .filter(([, entry]) => entry.people.size >= 2)
-      .map(([slug, entry]) => ({ value: slug, label: titleOf.get(slug) || slug, count: entry.people.size, names: [...entry.names].sort() }))
+      .map(([slug, entry]) => ({ value: slug, label: titleOf.get(slug) || slug, count: entry.people.size, key: partyRecordKey(slug), names: [...entry.names].sort() }))
       .sort((a, b) => a.label.localeCompare(b.label))
   };
 }

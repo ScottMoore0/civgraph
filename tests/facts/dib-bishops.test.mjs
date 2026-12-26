@@ -14,6 +14,8 @@ const tenures = all.filter((t) => !early.includes(t));
 const officeById = new Map(readJson('data/offices/offices.json').offices.map((o) => [o.id, o]));
 const { texts } = readJson('data/facts/books-offices-wording.json');
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 920001 && +p.personId <= 920999);
+/** "1669-12-01" as the citation prints it: "1 December 1669"; a month or a year alone likewise. */
+const dateWords = (date) => new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', year: 'numeric', ...(date.length > 4 ? { month: 'long' } : {}), ...(date.length > 7 ? { day: 'numeric' } : {}) });
 const of = (name) => {
   const id = persons.find((p) => p.displayName === name)?.personId;
   return all.filter((t) => t.personId === id).sort((a, b) => (a.start || a.startBy).localeCompare(b.start || b.startBy)).map((t) => [t.officeId, t.start || `by ${t.startBy}`, t.end]);
@@ -41,14 +43,14 @@ test('the bishops before 1536: the office names no church (owner, 26 Dec 2026: "
     assert.deepEqual([office.kind, office.institution], ['church-leader', 'bishops-before-1536'], t.id);
     assert.ok((t.end || t.start || t.startBy) < '1536' && (!t.end || t.end >= (t.start || t.startBy).slice(0, t.end.length)), t.id);
     // only Flann Mac Flainn's date is of a consecration
-    assert.equal(t.citations[0].readerNote, t.startBy === '1250-12-25' ? texts.source_dib2009 : undefined, t.id);
+    assert.equal(t.citations[0].readerNote, t.startBy === '1250-12-25' ? 'Consecrated: 25 December 1250' : undefined, t.id);
   }
   assert.deepEqual(of('William Sherwood'), [['bishop-meath-before-1536', '1460-03-26', '1482-12']]);
   assert.deepEqual(of('William Rokeby'), [['bishop-meath-before-1536', '1507-05', '1512-01'], ['archbishop-dublin-before-1536', '1512-01', '1521-11-29']]);
 });
 
-test('where the entry gives only the consecration, the term says "in post by" and the citation says why', () => {
-  for (const t of tenures) assert.equal(t.citations[0].readerNote, t.startBy ? texts.source_dib2009 : undefined, t.id);
+test('where the entry gives only the consecration, the term says "in post by" and the citation gives it as "Consecrated: 1 December 1669"', () => {
+  for (const t of tenures) assert.equal(t.citations[0].readerNote, t.startBy ? texts.source_dib2009.replace('{date}', dateWords(t.startBy)) : undefined, t.id);
 });
 
 test('a move from see to see, a change of church, and three sees held at once', () => {

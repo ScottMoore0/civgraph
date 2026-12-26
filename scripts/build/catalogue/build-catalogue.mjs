@@ -46,6 +46,7 @@ import { withStatistics } from './statistics.mjs';
 import { settleCategory, settleDetails } from './map-details.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
 import { MONTH_NAMES } from '@civgraph/core/format.js';
+import { approvedRowFacts } from '@civgraph/core/row-facts.mjs';
 import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
@@ -185,6 +186,9 @@ const describedBy = (about) => {
   const by = (typeof own === 'string' && own.trim()) || descriptionAuthor;
   return by ? { ...about, by } : about;
 };
+// What a row is as a short table, with a sentence or a quotation where it needs one (row-facts.json):
+// only the rows the owner has approved as they stand (data/owner-wording.json; owner, 26 Dec 2026).
+const rowFacts = approvedRowFacts(read('data/catalogue/row-facts.json'), read('data/owner-wording.json'));
 // An election's description, or the results text written from the records where it has none, and its
 // Context section (scripts/lib/election-about.mjs, as Browse).
 const electionAbout = readElectionAbouts(ROOT);
@@ -681,6 +685,8 @@ for (const s of source.series) {
     const { sources: _sources, details: _lists, ...shown } = /** @type {{ sources?: unknown, details?: unknown }} */ (rowAbout);
     if (Object.keys(shown).length) entry.about = describedBy(shown);
   }
+  // Its table; the credit is the row's own (`by`), never the descriptions' author by default.
+  if (rowFacts[s.id]) entry.about = rowFacts[s.id];
   seriesOut.push(entry);
 }
 /** The tab a kind's rows are under (data/registries/catalogue-kinds.json). @param {string} kind */

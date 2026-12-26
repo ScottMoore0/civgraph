@@ -17,7 +17,8 @@
  * The response's `applied` names the filters and sort it used.
  *
  * Party filtering is not a column here: a person stands for several parties, and the client
- * sends every name a party is known by (?party= repeated, ORed). Since 11 Nov 2026 it reads
+ * sends the party's record (?party=id:<slug>, 26 Dec 2026: one wording can be two parties'); a
+ * name as printed still finds every card with it (?party= repeated, ORed). Since 11 Nov 2026 it reads
  * person_card_parties, one (party, slug) row per party name a card lists (migration 0006), so
  * the filter is an index range per name instead of a json_each over every card; it combines
  * with the other filters, the search and the sort as before. A database without that table

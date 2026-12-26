@@ -47,6 +47,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ stage: SourceStage, date: string, by: 'owner' | 'session' | 'publish' | 'copy-tool', proof: string }} Move */
 /** @typedef {{ date: string, sample: number, errors: number, how: string }} Quality */
 /** @typedef {import('@civgraph/intake/source-watch.mjs').Watch} Watch */
+/** @typedef {{ why: 'finished' | 'ours' | 'cited-only' | 'not-held' | 'always-changing' | 'private' | 'covered', note?: string, ids: string[] }} Settled  sources that need no watch */
 /** @typedef {{ who: 'owner' | 'rights' | 'work' | 'outside', since: string, why: string }} BlockedBy */
 /** A source the site cites and Civgraph has no copy of. @typedef {{ kind: 'website' | 'newspaper' | 'book' | 'paper' | 'publisher' | 'record', noted: string }} CitedOnly */
 /** Whether we may say we hold a source, which is not whether it may be published. @typedef {'named' | 'cite-only' | 'never'} Disclosure */
@@ -66,7 +67,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ path: string, class: string, note: string, bytes?: number | null, files?: number | null }} Folder */
 /**
  * @typedef {{
- *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string, copyRoot?: string, leadsFile?: string,
+ *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string, copyRoot?: string, leadsFile?: string, settled?: Settled[],
  *   ledger?: { asOf: string, description: string, policy: string, liveStores: Record<string, unknown> },
  *   roots: Root[], folders: Folder[], snapshots?: Snapshot[], sources: Source[]
  * }} Master
@@ -174,13 +175,33 @@ export function masterErrors(master) {
       for (const p of l.copyOf ?? []) if (!s.locations.some((o) => o !== l && o.path === p)) errors.push(`${s.id}: ${l.path} is a copy of ${p}, which the row does not list`);
     }
   }
-  errors.push(...threadErrors(sound.sources));
+  errors.push(...threadErrors(sound.sources), ...settledErrors(sound, ids));
   const publicBroken = new Set(broken.filter((b) => b.public).map((b) => b.id));
   for (const s of sound.sources) {
     const owner = s.coveredBy && sound.sources.find((x) => x.id === s.coveredBy);
     if (s.coveredBy && !(owner && owner.public) && !publicBroken.has(s.coveredBy)) errors.push(`${s.id}: coveredBy ${s.coveredBy} is not a row with a public entry`);
   }
   return errors;
+}
+
+/** Whether a source is watched for new versions, needs no watch, or has had no decision. @param {Pick<Master, 'sources' | 'settled'>} master */
+export function watchDecisions({ sources, settled = [] }) {
+  const done = new Set(settled.flatMap((g) => g.ids));
+  const asked = sources.filter((s) => s.watch && s.watch.how !== 'by-hand');
+  const byHand = sources.filter((s) => s.watch?.how === 'by-hand');
+  const rest = sources.filter((s) => !s.watch);
+  return { asked, byHand, settled: rest.filter((s) => done.has(s.id)), undecided: rest.filter((s) => !done.has(s.id)) };
+}
+
+/** @param {Master} master @param {Set<string>} ids every row's id, broken ones too @returns {string[]} */
+function settledErrors({ sources, settled = [] }, ids) {
+  const watched = new Set(sources.filter((s) => s.watch).map((s) => s.id));
+  const all = settled.flatMap((g) => g.ids);
+  return all.flatMap((id, i) => [
+    ...(ids.has(id) ? [] : [`settled: ${id} is not a row`]),
+    ...(watched.has(id) ? [`${id}: has a watch and is also under settled`] : []),
+    ...(all.indexOf(id) === i ? [] : [`settled: ${id} is there twice`]),
+  ]);
 }
 
 /** The kinds of name a source has elsewhere. */
@@ -207,6 +228,7 @@ function threadErrors(sources) {
     }
     if (s.match?.none && Object.keys(s.match).length > 1) errors.push(`${s.id}: match.none says there is nothing to look for, beside a rule`);
     if (s.watch && s.watch.how !== 'by-hand' && !s.watch.url) errors.push(`${s.id}: watch has no url`);
+    if (s.watch && ['json', 'page'].includes(s.watch.how) && !s.watch.key) errors.push(`${s.id}: a watch of the kind ${s.watch.how} needs a key`);
     const moves = s.history ?? [];
     moves.forEach((m, i) => { if (i && m.date < /** @type {Move} */ (moves[i - 1]).date) errors.push(`${s.id}: history is out of order at ${m.date}`); });
     const last = moves[moves.length - 1];

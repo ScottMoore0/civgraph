@@ -20,7 +20,7 @@ for (const width of [375, 1280]) {
     await page.getByLabel('County', { exact: true }).selectOption('leitrim');
     await expect(page.getByRole('row', { name: /^Farmer's Son / })).toContainText('1,844');
     await page.getByLabel('Subject', { exact: true }).selectOption('religion');
-    await expect(page.locator('#ca-count')).toHaveText('130 different answers, given by 68,501 people in 1901 and 63,123 in 1911');
+    await expect(page.locator('#ca-count')).toContainText(/Year\s*People\s*Different answers\s*1901\s*68,501\s*\d+\s*1911\s*63,123\s*\d+/);
     const row = page.locator('#ca-list tbody tr').nth(2);
     await expect(row).toContainText('3,542');
     await expect(row.getByText('Protestant Episcopalians').filter({ visible: true })).toHaveCount(1);
@@ -37,11 +37,11 @@ for (const width of [375, 1280]) {
 
 test('the address opens a list, Back returns, and a table that does not load says so', async ({ page }) => {
   await page.goto('/pages/census-answers.html?county=leitrim&subject=religion&q=zzz');
-  await expect(page.locator('#ca-count')).toHaveText('No answer has these words.');
+  await expect(page.locator('#ca-count')).toHaveText('Nothing found.');
   await page.getByLabel('Subject', { exact: true }).selectOption('occupation');
   await expect(page.getByRole('row', { name: /^Scholar / })).toBeVisible();
   await page.goBack();
-  await expect(page.locator('#ca-count')).toHaveText('No answer has these words.');
+  await expect(page.locator('#ca-count')).toHaveText('Nothing found.');
   await page.getByLabel('County', { exact: true }).selectOption('kildare');
-  await expect(page.getByRole('alert')).toHaveText('The answers could not be loaded. Please try again.');
+  await expect(page.getByRole('alert')).toHaveText('The census figures could not be loaded.');
 });

@@ -35,6 +35,29 @@ export function partyPageSlug(names, label, row) {
 }
 
 /**
+ * A party's record in person_card_parties, beside the names the cards print: no printed name has
+ * this form. `/_api/persons?party=id:<slug>` finds the people counted under it, whatever their
+ * labels say.
+ * @param {string} slug
+ */
+export const partyRecordKey = (slug) => `id:${slug}`;
+
+/**
+ * The party pages a person's contests are counted under, each once: by the record where a contest
+ * carries it, else by its wording; and any name the card lists that no contest of it has.
+ * @param {{ elections?: unknown, parties?: unknown }} card
+ * @param {Record<string, string> | null | undefined} names  folded label -> Browse slug
+ * @returns {string[]}
+ */
+export function personPartyPages(card, names) {
+  const rows = /** @type {{ party?: unknown, partySlug?: unknown }[]} */ (Array.isArray(card.elections) ? card.elections : []).filter((row) => row?.party);
+  const shown = new Set(rows.map((row) => row.party));
+  const others = /** @type {{ name?: unknown }[]} */ (Array.isArray(card.parties) ? card.parties : []).map((party) => party?.name).filter((name) => name && !shown.has(name));
+  const pages = [...rows.map((row) => partyPageSlug(names, row.party, row)), ...others.map((name) => partyPageSlug(names, name))];
+  return [...new Set(pages.filter((slug) => slug !== null))];
+}
+
+/**
  * party_registry.json id -> the Browse party slug (data/browse/parties.json), or null. Browse
  * keys parties by label, the registry by identity, and the two coincide for most parties
  * (uup, alliance, fianna-fail); otherwise the registry entity's name and aliases are looked up
