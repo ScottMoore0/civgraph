@@ -125,7 +125,7 @@ const GENERAL_REPORT = 'mc1835-report';
 /** What a fact says: its figure as the source qualifies it, whom it counts or what it covers, and its quotation. @param {BodyFact} f @param {Words} w */
 export function bodyFactText(f, w) {
   if (f.kind === 'corporators') {
-    const parts = /** @type {[string, number | undefined][]} */ ([['definite', f.definite], ['indefinite', f.indefinite], ['total', f.total]]);
+    const parts = /** @type {[string, number | undefined][]} */ ([['fixed_number', f.definite], ['no_fixed_number', f.indefinite], ['total', f.total]]);
     return parts.filter(([, n]) => n !== undefined).map(([key, n]) => w(key, { n: num(n) })).join(', ');
   }
   const irish = f.money?.currency === 'irish' && !/Irish|late currency/.test(f.money.printed) ? ` ${w('irish')}` : '';
@@ -137,6 +137,19 @@ export function bodyFactText(f, w) {
   return [whole, f.quote && `“${f.quote.replace(/“/g, '‘').replace(/”/g, '’')}”`].filter(Boolean).join('. ');
 }
 
+/**
+ * The rows of a borough, each of one fact or two: a sum the First Report repeats, to the letter, from the report on the borough is one row
+ * with both sources. A sum that one of them qualifies (about, more than), prints in another way or gives in another currency is a row of its own.
+ * @param {BodyFact[]} facts @returns {BodyFact[][]}
+ */
+export function bodyFactRows(facts) {
+  const sum = (/** @type {BodyFact} */ f) => (f.money && !f.measure ? [f.body, f.kind, f.money.printed, f.money.currency || ''].join('|') : undefined);
+  const general = facts.filter((f) => f.source === GENERAL_REPORT && !f.quote);
+  const pairs = new Map(general.map((f) => [f, facts.find((x) => x.source !== GENERAL_REPORT && sum(x) !== undefined && sum(x) === sum(f))]));
+  const repeated = new Set(pairs.values());
+  return facts.filter((f) => !repeated.has(f)).map((f) => { const local = pairs.get(f); return local ? [f, local] : [f]; });
+}
+
 /** @param {Boroughs1835} data @param {Words} w */
 export function boroughs1835Html(data, w) {
   const of = (/** @type {Borough} */ b) => data.bodyFacts.facts.filter((f) => f.body === b.body);
@@ -144,12 +157,16 @@ export function boroughs1835Html(data, w) {
   const when = (/** @type {BodyFact} */ f) => (f.date ? dateText(f.date) : w(`when_${f.when}`));
   const cell = (/** @type {BodyFact[]} */ facts, /** @type {string} */ kind) => {
     const f = facts.find((x) => x.kind === kind && x.source === GENERAL_REPORT);
-    return `<td>${f ? esc(bodyFactText(f, w)) : ''}</td>`;
+    return `<td>${f ? esc(f.total === undefined ? bodyFactText(f, w) : num(f.total)) : ''}</td>`;
   };
+  const cite = (/** @type {BodyFact} */ f) => w('source_page', { source: w(`source_${f.source.replace(/-/g, '_')}`), page: f.page });
   const index = data.boroughs.map((b) => `<tr><th scope="row"><a href="#${slugify(b.town)}">${esc(b.town)}</a></th><td>${esc(b.county)}</td>${['corporators', 'revenue', 'expenditure', 'debt'].map((k) => cell(of(b), k)).join('')}</tr>`);
   const sections = data.boroughs.map((b) => {
-    const rows = of(b).sort((x, y) => BODY_FACT_KINDS.indexOf(x.kind) - BODY_FACT_KINDS.indexOf(y.kind))
-      .map((f) => ({ kind: f.kind, what: label(f), when: when(f), text: bodyFactText(f, w), source: w('source_page', { source: w(`source_${f.source.replace(/-/g, '_')}`), page: f.page }) }));
+    const rows = bodyFactRows(of(b)).sort(([x], [y]) => BODY_FACT_KINDS.indexOf(x.kind) - BODY_FACT_KINDS.indexOf(y.kind)).map(([f, local]) => ({
+      kind: f.kind, what: label(f), when: when(f),
+      text: bodyFactText(local ? { ...f, period: local.period || f.period, quote: local.quote } : f, w),
+      source: [cite(f), local && (local.quote ? w('source_quotation', { source: cite(local) }) : cite(local))].filter(Boolean).join('; '),
+    }));
     const later = data.electors.find((r) => r['Geography'] === b.electors1835);
     if (later) {
       const last = rows.map((r) => r.kind).lastIndexOf('electors');
@@ -161,7 +178,7 @@ export function boroughs1835Html(data, w) {
   return [
     `<h1>${esc(w('title'))}</h1>`,
     facts([
-      [w('key_source'), w('source')], [w('key_corporators'), w('corporators')], [w('key_definite'), w('definite_meaning')], [w('key_indefinite'), w('indefinite_meaning')],
+      [w('col_source'), w('source')], [w('kind_corporators'), w('corporators')],
       [w('when_inquiry'), w('inquiry_meaning')], [w('when_earlier'), w('earlier_meaning')], [w('key_blank'), w('blank')],
     ]),
     table(w('title'), [w('col_borough'), w('col_county'), w('kind_corporators'), w('kind_average_revenue'), w('kind_average_expenditure'), w('kind_debt')], [], index),

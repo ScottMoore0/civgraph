@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { pageWords } from '../../scripts/build/build-table-pages.mjs';
 import { bodyFactErrors } from '../../scripts/lib/facts-model.mjs';
-import { bodyFactText, boroughs1835Html } from '../../scripts/lib/table-pages-html.mjs';
+import { bodyFactRows, bodyFactText, boroughs1835Html } from '../../scripts/lib/table-pages-html.mjs';
 
 /** @typedef {import('../../scripts/lib/table-pages-html.mjs').BodyFact} BodyFact */
 const json = (/** @type {string} */ f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -23,8 +23,8 @@ test('a figure is shown as the source qualifies it', () => {
   assert.equal(text({ numberPrinted: '33 or 34' }), '33 or 34');
   assert.equal(text({ number: 0, quote: 'There are no Freemen' }), '0. “There are no Freemen”');
   assert.equal(text({ kind: 'electors', number: 239, who: '£10 householders' }), '239 (£10 householders)');
-  assert.equal(text({ kind: 'corporators', definite: 0, indefinite: 16, total: 16 }), '0 definite, 16 indefinite, 16 in all');
-  assert.equal(text({ kind: 'corporators', indefinite: 227, total: 243 }), '227 indefinite, 243 in all', 'a figure the table leaves out stays out');
+  assert.equal(text({ kind: 'corporators', definite: 0, indefinite: 16, total: 16 }), '0 with a fixed number, 16 with no fixed number, 16 in all');
+  assert.equal(text({ kind: 'corporators', indefinite: 227, total: 243 }), '227 with no fixed number, 243 in all', 'a figure the table leaves out stays out');
 });
 
 test('money is shown as printed, with what it covers; the currency only where the source gives one', () => {
@@ -34,6 +34,25 @@ test('money is shown as printed, with what it covers; the currency only where th
   assert.equal(text({ kind: 'revenue', money: { printed: '£60', pounds: 60, currency: 'irish' } }), '£60 Irish currency');
   assert.equal(text({ kind: 'debt', money: { printed: '£300 Irish', pounds: 300, currency: 'irish' } }), '£300 Irish');
   assert.equal(text({ kind: 'patron', quote: 'Lambart, the “patron”' }), '“Lambart, the ‘patron’”', 'a quotation inside a quotation');
+});
+
+test('a sum the First Report repeats is one row with both sources; one that differs in any way keeps its own', () => {
+  const report = (/** @type {Partial<BodyFact>} */ f) => fact({ kind: 'debt', source: 'mc1835-report', ...f });
+  const local = (/** @type {Partial<BodyFact>} */ f) => fact({ kind: 'debt', source: 'mc1835-appendix-2', date: null, precision: null, when: 'inquiry', ...f });
+  const sizes = (/** @type {BodyFact[]} */ facts) => bodyFactRows(facts).map((r) => r.length);
+  const money = { printed: '£60', pounds: 60 };
+  assert.deepEqual(sizes([local({ money }), report({ money })]), [2]);
+  assert.deepEqual(sizes([local({ money, measure: 'more-than' }), report({ money })]), [1, 1], 'more than £60 is not £60');
+  assert.deepEqual(sizes([local({ money: { ...money, currency: 'irish' } }), report({ money })]), [1, 1], 'nor is £60 Irish');
+  assert.deepEqual(sizes([local({ money }), report({ money, kind: 'revenue' })]), [1, 1], 'nor revenue debt');
+  assert.deepEqual(sizes([local({ quote: 'some debts' }), report({ money: { printed: 'some debts' } })]), [1, 1], 'words are not a sum');
+  const byBody = new Map(boroughs.map((b) => [b.body, doc.facts.filter((f) => f.body === b.body)]));
+  const folded = [...byBody.values()].flatMap((facts) => { const rows = bodyFactRows(facts); assert.equal(rows.flat().length, facts.length, facts[0].body); return rows.filter((r) => r.length === 2).map(([f]) => `${f.body.replace('-corporation', '')} ${f.kind}`); });
+  assert.deepEqual(folded.sort(), ['baltinglass revenue', 'bandon revenue', 'castlemartyr revenue', 'charleville revenue', 'clonakilty debt', 'cork debt', 'cork expenditure', 'drogheda debt',
+    'dundalk debt', 'dungannon revenue', 'ennis revenue', 'kinsale debt', 'midleton revenue', 'youghal expenditure', 'youghal revenue']);
+  const page = readFileSync('site/pages/boroughs-1835.html', 'utf8');
+  assert.match(page, /Average expenditure<\/th><td>1833<\/td><td>£6,153 13s\. 1d\. \(average of five years\)<\/td><td>First Report, p\. 46; Appendix, Part I, p\. 46<\/td>/);
+  assert.match(page, /<td>none\. “They have no income at present”<\/td><td>First Report, p\. 48; Appendix, Part I, p\. 154 \(quotation\)<\/td>/);
 });
 
 test('pounds, shillings and pence are those of the printed text', () => {
