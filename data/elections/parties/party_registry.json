@@ -3744,7 +3744,15 @@
       "name": "Irish Workers' Party",
       "shortName": "Irish Workers' Party",
       "aliases": [
-        "Irish Workers' Party"
+        "Irish Workers' Party",
+        {
+          "string": "Irish Workers' League",
+          "bodies": [
+            "dail-eireann"
+          ],
+          "from": "1948-11-01",
+          "until": "1970-03-15"
+        }
       ],
       "status": "dissolved",
       "source": "Elliott & Flackes (1999), p. 210; Irish Left Archive, Irish Workers' Party, https://www.leftarchive.ie/organisation/1195/ ; For Unity and Socialism (1970), https://www.leftarchive.ie/document/2115/ (research 2026-11-29)",
@@ -3763,7 +3771,7 @@
       "dissolved": "1970-03-15",
       "dissolvedPrecision": "day",
       "successor": "communist-party-of-ireland",
-      "notes": "The southern communist party after the Second World War split (Elliott & Flackes p. 210): the Irish Workers' League from 1948, the Irish Workers' Party from 1962 (Irish Left Archive). Merged with the Communist Party of Northern Ireland into the reunited Communist Party of Ireland at the special congress in Belfast on 15 March 1970. The Irish Workers' League (irish-workers-league, 1954) and the 1967 'Irish Workers' label (irish-workers) are separate records not yet joined to this one. Founding date not recorded."
+      "notes": "The southern communist party after the Second World War split (Elliott & Flackes p. 210): the Irish Workers' League from 1948, the Irish Workers' Party from 1962 (Irish Left Archive). Merged with the Communist Party of Northern Ireland into the reunited Communist Party of Ireland at the special congress in Belfast on 15 March 1970. Its Dail candidate of 1954 and 1961, Michael O'Riordan, stood as the Irish Workers' League and is counted here: the League was founded in November 1948 and took the name Irish Workers' Party in March 1962 (Coakley, Irish Political Studies 25(4), 2010; Dictionary of Irish Biography, O'Riordan). Not Larkin's Irish Worker League of 1923-32. The 1967 'Irish Workers' label (irish-workers) is a separate record not yet joined to this one. Founding date not recorded."
     },
     {
       "id": "p-d",
@@ -6637,6 +6645,22 @@
       "confidence": "medium",
       "provisional": false,
       "notes": "One candidate, Thomas Campbell, at the Fermanagh council election of 20 May 1981. The id is the sheet's abbreviation (\"Fer. Lab. League\"), kept as the page address."
+    },
+    {
+      "id": "independent-unemployed-worker",
+      "type": "independent-label",
+      "name": "Independent Unemployed Worker",
+      "shortName": "Independent Unemployed Worker",
+      "aliases": [
+        "Independent Unemployed Worker"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil, pp. 3 and 14; label added on the owner's approval of 26 Dec 2026 (w68-party-labels)",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "A description in the official results, not an organisation in the register: John (Jack) Murphy, elected for Dublin South-Central in 1957."
     }
   ]
 }

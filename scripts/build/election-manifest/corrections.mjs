@@ -321,7 +321,7 @@ export function applyWalkerCorrections(resultPath, rawResult) {
 // the source page that shows the right figure, and why; the raw file is left as imported and the
 // fix is laid over it at build time, so every changed figure traces to its source. Operations:
 //   set              { path: 'meta.quota' | 'Constituency.countInfo.Valid_Poll', value }
-//   candidate        { name, set: { field: value } } -- every row of that candidate
+//   candidate        { name, votes?, set: { field: value } } -- every row of that candidate (votes: the first preferences, for two of one name)
 //   candidateById    { candidateId, set } -- every row with that Candidate_Id (unnamed rows)
 //   candidateCount   { name, count, set } -- that candidate's row for one count only
 //   addCandidate     { row } -- a row in the file's own format; skipped if the name is present
@@ -538,7 +538,9 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
       target[/** @type {string} */ (keys.at(-1))] = op.value;
     } else if (op.op === 'candidate') {
       const want = normalizeName(op.name);
-      const matched = rows().filter((row) => fixCandidateName(row) === want);
+      // Two of one name in a contest (Cavan 1954) are told apart by their first preferences.
+      const matched = rows().filter((row) => fixCandidateName(row) === want
+        && (op.votes === undefined || Number(row['Candidate_First_Pref_Votes'] ?? row['first_pref']) === op.votes));
       if (!matched.length && lenient) continue;
       if (!matched.length) throw new Error(`source-checked-fixes: ${record.sourceFile} has no candidate "${op.name}"`);
       for (const row of matched) {
