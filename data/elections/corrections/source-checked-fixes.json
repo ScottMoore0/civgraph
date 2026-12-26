@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
+    "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 11 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
     "roi-local-2026-10-18": "Irish local elections checked against IrelandElection.com (the independent check) and ElectionsIreland.org (the site Civgraph's figures were first taken from): winners not marked as elected, seat counts, quotas, and contests imported with no candidates or no votes, filled only where every candidate has a first preference that adds up to the page's valid poll and the winners equal the seats. Fills for 1974, 1979 and 1985 apply when those years are published.",
     "dail-byelections-2026-10-18": "D\u00e1il by-elections 2009-2021 imported with second-count figures as first preferences, missing candidates or a stray row, checked against ElectionsIreland.org and Wikipedia.",
@@ -294740,11 +294741,35 @@
           "publisher": "History of Parliament Trust",
           "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/wigram-sir-robert-1773-1843",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 13",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
         }
       ],
-      "operations": [],
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "168"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 29 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 13)"
+        }
+      ],
       "internalNote": "HoP (Fisher 2009), Wexford 1820-32: 7 Aug 1830 WILLIAM WIGRAM 31, Sir Edward Cholmeley Dering 28; Dering seated on petition 21 Feb 1831. William Wigram's entry gives Wexford 1830 - 21 Feb 1831; Sir Robert Wigram's ends at 15 Mar 1830 (he won the 3 Jun 1829 by-election and was unseated on petition). Our Walker transcription (p. 61, page flagged as skewed) reads 'Sir Robert Wigram' here, probably carried from the 1829 entry; check the printed page. The row already carries sourcePersonId wikipedia:William Wigram. 2026-11-03: printed Walker page checked (PDF page 62, printed p. 45, By-elections/General election 1830 continuation): it prints 'Sir Robert Wigram'. Rename NOT applied; both readings recorded in sourceNote.",
-      "sourceNote": "Walker (Parliamentary Election Results in Ireland, 1801-1922, p. 45) prints the member returned on 7 August 1830 as Sir Robert Wigram, 31 votes to Sir Edward Cholmondeley Dering's 28, unseated on petition with Dering declared elected on 21 February 1831. The History of Parliament (1820-1832, Wexford, and its entries for both brothers) gives the 1830 member as William Wigram (1780-1858); Sir Robert had sat for Wexford only from June 1829 to March 1830. The name is left as Walker prints it."
+      "sourceNote": "Walker (Parliamentary Election Results in Ireland, 1801-1922, p. 45) prints the member returned on 7 August 1830 as Sir Robert Wigram, 31 votes to Sir Edward Cholmondeley Dering's 28, unseated on petition with Dering declared elected on 21 February 1831. The History of Parliament (1820-1832, Wexford, and its entries for both brothers) gives the 1830 member as William Wigram (1780-1858); Sir Robert had sat for Wexford only from June 1829 to March 1830. The name is left as Walker prints it.",
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "figureSources": {
+        "electorate": 4
+      }
     },
     {
       "batch": "result-corrections-2026-11-02",
@@ -471442,16 +471467,6 @@
       "category": "figures",
       "operations": [
         {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
-        },
-        {
-          "op": "set",
-          "path": "electorateSource",
-          "value": ""
-        },
-        {
           "op": "candidate",
           "name": "John Henry North",
           "set": {
@@ -471463,10 +471478,21 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "79"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "96"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 10)"
         }
       ],
       "alsoBatches": [
-        "w59-papers-owner-2026-12-18"
+        "w59-papers-owner-2026-12-18",
+        "parliamentary-returns-2026-12-25"
       ],
       "additionalSources": [
         {
@@ -471481,8 +471507,20 @@
           "publisher": "Royal Irish Academy",
           "kind": "academic",
           "accessed": "2026-12-18"
+        },
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 10",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
         }
-      ]
+      ],
+      "figureSources": {
+        "votes@John Henry North": 1,
+        "totalPoll": 1,
+        "electorate": 4
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471554,25 +471592,41 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 351 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 351 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "351"
+        },
+        {
+          "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "650"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Poll",
-          "value": "351"
+          "value": "Persons entitled to vote, as returned on 29 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 11)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "additionalSources": [
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 11",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "totalPoll": 1,
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471584,25 +471638,41 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 69 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 69 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "69"
+        },
+        {
+          "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "242"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Poll",
-          "value": "69"
+          "value": "Persons entitled to vote, as returned on 26 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 13)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "additionalSources": [
+        {
+          "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 13",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244687-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "totalPoll": 1,
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -473965,8 +474035,34 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "2062"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2139"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832 (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 16)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "parliamentary-returns-2026-12-25"
+      ],
+      "additionalSources": [
+        {
+          "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 16",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244941-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "totalPoll": 1,
+        "electorate": 2
+      }
     },
     {
       "batch": "w59-stooks-smith-voted-2026-12-18",
@@ -483966,6 +484062,1063 @@
         }
       ],
       "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-04-14/antrim.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2157"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1842-02-14/bandon.json",
+      "source": {
+        "title": "Returns of parliamentary electors in Ireland, 1842-3 (Parliamentary Papers 1844, xliii, 323), p. 34",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246130-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "478"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register in January 1842 who could vote then or within six months (House of Commons return, Parliamentary Papers 1844, xliii, 323, p. 34)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1843-02-17/cavan.json",
+      "source": {
+        "title": "Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843 (H.C. 1843 (203), l, 259), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246004-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2056"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1843 (House of Commons return, H.C. 1843 (203), l, 259, p. 7)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1843-02-17/monaghan.json",
+      "source": {
+        "title": "Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843 (H.C. 1843 (203), l, 259), p. 21",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246004-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2140"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1843 (House of Commons return, H.C. 1843 (203), l, 259, p. 21)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1844-02-10/tipperary.json",
+      "source": {
+        "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246131-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2602"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1844 (House of Commons return, H.C. 1844 (435), xliii, 503, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1845-02-21/tipperary.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 33",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2447"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 33)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-03-02/mayo.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 32",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1381"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 32)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-05-30/newry.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "517"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-08-01/limerick-city.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1144"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-08-08/downpatrick.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "236"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-02-20/ennis.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "191"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 7)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-03-26/roscommon.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3774"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-07-17/donegal.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4307"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1873-02-15/armagh.json",
+      "source": {
+        "title": "Returns from the parliamentary boroughs and counties of Ireland of area, valuation, population and number of electors (H.C. 1874 (45), liii, 557), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1250128-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "7044"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register in force in 1873 (House of Commons return, H.C. 1874 (45), liii, 557, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-06-27/fermanagh.json",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244941-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1429"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832; no total is printed, and the classes printed add to it (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-07-03/county-wexford.json",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 21",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244941-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2907"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832 (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 21)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-12-24/county-louth.json",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244941-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "863"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered at the general election of December 1832 (House of Commons return, H.C. 1833 (177), xxvii, 289, p. 15)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-20/lisburn.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "203"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-23/tyrone.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 16",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2493"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 16)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-27/portarlington.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 14",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "188"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 14)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-28/county-sligo.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1093"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 15)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-09-30/cavan.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2050"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-01-31/cork-city.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4472"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-07-10/dungarvan.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "429"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-07-31/dundalk.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "503"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-09-12/clonmel.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 31",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "539"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 31)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1847-12-18/kilkenny-city.json",
+      "source": {
+        "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246664-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "448"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-01-05/lisburn.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "188"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-02-12/kinsale.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "139"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-12/tyrone.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "5692"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-13/kildare.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2774"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-13/londonderry.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4305"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-24/dungannon.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "158"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1885-01-12/tipperary.json",
+      "source": {
+        "title": "Return of the population, valuation and registered voters of each county, city and borough in Ireland (H.C. 1884 (164), lxii, 221), p. 2",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1251800-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "8829"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Registered voters, returned in 1884 (House of Commons return, H.C. 1884 (164), lxii, 221, p. 2)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/athlone.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "71"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 1 April 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/belfast.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/clonmel.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "105"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 25 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/dundalk.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "32"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 10)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/kinsale.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "64"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 28 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/new-ross.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "32"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 27 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/waterford-city.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1286"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned in 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/belfast.json",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108), xx, 559), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245778-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "additionalSources": [
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 69",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "The electorate was shown as 5,907 (from Wikipedia's election box). The House of Commons return of electors who could vote before 1 May 1841 (p. 4) and Walker (p. 69) both print 4,234.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4234"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors who could vote at any election before 1 May 1841 (House of Commons return, H.C. 1841 (108), xx, 559, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1847-07-29/cork-city.json",
+      "source": {
+        "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246664-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "additionalSources": [
+        {
+          "title": "Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203), p. 9",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1246518-1001",
+          "kind": "official",
+          "accessed": "2026-12-25"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "The electorate was shown as 3,574 (Wikipedia; Walker, p. 76, prints the same). The House of Commons return of 1848 (p. 9) gives that number for 1 February 1848, after the election. For 1 February 1847, the register in force, it and the return of 1847 (p. 5) both print 4,965.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4965"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
+        }
+      ]
     }
   ]
 }

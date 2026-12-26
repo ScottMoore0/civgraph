@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Figures in 1832-1880 contests where Walker's printed page differs from the import, found in the comparison recorded in data/elections/walker-1832-1880-figure-checks.json. 'applied' records are laid over the imported file by the Walker overlay in scripts/build-test2-election-manifest.mjs and noted on the Walker citation; 'held' ones keep the imported figure and note Walker's.",
+ "description": "Figures in 1832-1880 contests where Walker's printed page differs from the import, found in the comparison recorded in data/elections/walker-1832-1880-figure-checks.json. 'applied' records are laid over the imported file by the Walker overlay in scripts/build-test2-election-manifest.mjs and noted on the Walker citation; 'held' ones keep the imported figure and note Walker's; 'settled' ones were held, and a second source has since been found (source-checked-fixes.json).",
  "source": {
   "title": "Parliamentary Election Results in Ireland, 1801-1922",
   "editor": "Brian M. Walker (ed.)",
@@ -10,7 +10,8 @@
  "counts": {
   "records": 8,
   "applied": 7,
-  "held": 1
+  "held": 0,
+  "settled": 1
  },
  "records": [
   {
@@ -57,8 +58,8 @@
    "currentValue": 5907,
    "proposedValue": 4234,
    "page": 69,
-   "status": "held",
-   "decision": "held: no second source to settle it (the History of Parliament 1832-68 needs a login); the figure shown is kept and Walker's is noted"
+   "status": "settled",
+   "decision": "settled: a House of Commons return (H.C. 1841 (108), p. 4) prints Walker's figure; it is applied by source-checked-fixes.json, which names both"
   },
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/dublin-city.json",
