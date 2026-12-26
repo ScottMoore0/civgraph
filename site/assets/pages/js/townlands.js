@@ -8,7 +8,7 @@ import { parseCsv } from '../../../pkg/core/src/csv.mjs';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { html, raw, toHtmlString } from '../../../pkg/core/src/html.js';
 import {
-  TABLES, TOWNLAND_TEXT, bookDifferences, censusLines, change, findTownlands, landLines, readState, sourcePages, stateSearch, townlandKey,
+  TABLES, bookDifferences, censusLines, change, findTownlands, landLines, readState, sourcePages, stateSearch, townlandKey,
 } from './townlands-model.js';
 
 /** The tables are on the data origin, which answers civgraph.net only: a local server passes them through /_r/. */
@@ -80,6 +80,7 @@ function detailHtml(people, data, county) {
   const about = data.about.get(id);
   const lines = censusLines(people, data.houses.get(id), about);
   const land = landLines(data.land.get(id));
+  const differ = bookDifferences(about);
   const unclear = lines.some((l) => l.persons.unclear || l.houses.unclear) || land.some((l) => l.acres.unclear || l.pounds.unclear);
   const place = [people['Parish'] ? `parish of ${people['Parish']}` : '', about?.['Barony'] ? `barony of ${about['Barony']}` : ''].filter(Boolean).join(', ');
   return html`
@@ -98,10 +99,14 @@ function detailHtml(people, data, county) {
         <thead><tr><th scope="col">Census book</th><th scope="col">Acres</th><th scope="col">Valuation (£)</th><th scope="col">£ per acre</th></tr></thead>
         <tbody>${land.map((l) => html`<tr><th scope="row">${l.year}</th>${figure(l.acres, 1)}${figure(l.pounds, 2)}${plain(l.perAcre, 2)}</tr>`)}</tbody>
       </table></div>` : ''}
+    ${differ.length ? html`
+      <div class="tl-scroll" tabindex="0" role="region" aria-label="Census book"><table class="tl-table" data-books-differ>
+        <thead><tr><th scope="col">Census</th><th scope="col">Census book</th><th scope="col">People</th></tr></thead>
+        <tbody>${differ.map(({ year, book, people: count }) => html`<tr><th scope="row">${year}</th><td class="tl-num">${book}</td>${plain(count, 0)}</tr>`)}</tbody>
+      </table></div>` : ''}
     <div class="tl-notes">
       <p>Source: ${raw(sourcePages(about, county, counties).map(({ book, pages }) => toHtmlString(html`Census of Ireland ${book}, ${pages.map(({ page, url }, i) => html`${i ? ', ' : ''}${url ? html`<a href="${url}" rel="noopener">page ${page}</a>` : `page ${page}`}`)}`)).join('; '))}.</p>
       ${unclear ? html`<p>Figures marked “unclear” may be misread, or may cover only part of the townland. We could not confirm them from the printed totals or from another census book.</p>` : ''}
-      ${bookDifferences(about).map(({ year, figures }) => html`<p>${TOWNLAND_TEXT.booksDiffer.replace('{year}', year).replace('{figures}', figures)}</p>`)}
       <p>Towns and villages are often counted on a line of their own, and are then not included here.</p>
     </div>
     <div id="tl-returns"></div>`;

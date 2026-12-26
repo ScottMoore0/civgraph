@@ -6,7 +6,7 @@ import { boroughReligion } from '../lib/api.js';
 import { chartCsv, csvFileName, csvHref, CHART_DATA_TEXT, fill } from '../lib/chart-data.js';
 import { hbars } from '../lib/charts.js';
 import { esc, fmtPct } from '../lib/format.js';
-import { VOTERS_RELIGION_TEXT as T, boroughRows, boroughUrl, denominationRows, shareDigits } from '../lib/voters-religion.js';
+import { HOPPEN_QUOTES, VOTERS_RELIGION_TEXT as T, boroughRows, boroughUrl, denominationRows, shareDigits } from '../lib/voters-religion.js';
 
 /** @typedef {import('../lib/voters-religion.js').VotersReligion} VotersReligion @typedef {import('../lib/voters-religion.js').BoroughRow} BoroughRow */
 
@@ -40,8 +40,8 @@ export function votersReligionHtml(data) {
         <tbody>${denominationRows(data).map((r) => `<tr><th scope="row"><a href="${esc(boroughUrl(r.area))}">${esc(r.borough)}</a></th><td class="num">${r.year}</td><td>${esc(T[r.denomination])}</td><td class="num">${esc(fmtPct(r.share))}</td><td class="num">${esc(r.page)}</td></tr>`).join('')}</tbody>
       </table></div></section>
     <h2>${esc(T.aboutFigures)}</h2>
-    <dl class="cg-facts"><div><dt>${esc(T.hoppenSources)}</dt><dd>${esc(T.sourcesList)}</dd></div></dl>
-    <ul class="el-notes">${[T.noteElectors, T.notePeople, T.noteRegister].map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    <dl class="cg-facts"><div><dt>${esc(T.hoppenSources)}</dt><dd>${esc(T.sourcesList)}</dd></div><div><dt>${esc(T.people)}</dt><dd>${esc(HOPPEN_QUOTES.people)}</dd></div></dl>
+    <ul class="el-notes">${[T.noteElectors, HOPPEN_QUOTES.registers].map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
     <p class="el-muted">${esc(fill(T.source, s))}</p>`;
 }
 

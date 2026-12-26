@@ -137,9 +137,16 @@ def register(persons, add, books):
     return ids
 
 
-def citation(c, words, dated, tag):
+def date_words(date):
+    """1669-12-01, 1867-02 or 1974 as the pages print a date: "1 December 1669", "February 1867", "1974"."""
+    months = ('January February March April May June July August September October November December').split()
+    year, month, day = (date.split('-') + ['', ''])[:3]
+    return ' '.join(p for p in (str(int(day)) if day else '', months[int(month) - 1] if month else '', year) if p)
+
+
+def citation(c, words, start_by, tag):
     fact = c['fact'] + tag
-    note = None if dated or not c.get('edition') else words[f"source_{c['edition']}"]
+    note = None if not start_by or not c.get('edition') else words[f"source_{c['edition']}"].replace('{date}', date_words(start_by))
     out = {k: v for k, v in c.items() if k not in ('edition', 'fact')}
     out['fact'] = fact
     if note:
@@ -209,7 +216,7 @@ def main():
         elif r.get('title'):   # the post by its own name, where the office covers several ("Parliamentary Secretary to the Minister for Lands")
             t['note'] = r['title']
         t['matchedBy'] = r['matchedBy']
-        t['citations'] = [citation(c, words, bool(r.get('start')), tag) for c in r['citations']]
+        t['citations'] = [citation(c, words, r.get('startBy'), tag) for c in r['citations']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['startBy'], t['id']))

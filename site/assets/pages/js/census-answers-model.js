@@ -15,12 +15,16 @@ export const ANSWERS_FOLDER = 'data/census/derived/census-answers-2026-12-26';
 export const SUBJECTS = ['occupation', 'birthplace', 'religion', 'reading-and-writing', 'irish-language'];
 export const PAGE_SIZE = 100;
 
-/** The page's words that its script writes (keys pages.census_answers.* of data/i18n/strings/pages.txt; drafts in data/owner-wording.json). */
+/**
+ * The page's words that its script writes. `different` is pages.census_answers.different of data/i18n/strings/pages.txt; the
+ * others are lines the site already has (Year, People, "Nothing found." and "The census figures could not be loaded.").
+ */
 export const ANSWERS_TEXT = Object.freeze({
-  count: '{answers} different answers, given by {people1901} people in 1901 and {people1911} in 1911',
-  countOne: 'One answer, given by {people1901} people in 1901 and {people1911} in 1911',
-  none: 'No answer has these words.',
-  failed: 'The answers could not be loaded. Please try again.',
+  year: 'Year',
+  people: 'People',
+  different: 'Different answers',
+  none: 'Nothing found.',
+  failed: 'The census figures could not be loaded.',
 });
 
 /** Text folded for matching. @param {string} text */
@@ -57,5 +61,7 @@ export function findAnswers(answers, q) {
   return words.length ? answers.filter(({ folded }) => words.every((word) => folded.includes(word))) : answers;
 }
 
-/** The people who gave these answers, in 1901 and in 1911. @param {Answer[]} answers */
-export const peopleOfAnswers = (answers) => [0, 1].map((at) => answers.reduce((sum, { people }) => sum + (people[at] || 0), 0));
+/** The people who gave these answers in 1901 and in 1911, and how many different answers they gave. @param {Answer[]} answers */
+export const answerCounts = (answers) => [1901, 1911].map((year, at) => ({
+  year, people: answers.reduce((sum, { people }) => sum + (people[at] || 0), 0), different: answers.filter(({ people }) => people[at]).length,
+}));

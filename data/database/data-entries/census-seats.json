@@ -1620,7 +1620,31 @@
     22000,
     30000
    ],
-   "legendNote": "The boundaries are those of 1929. The printed rates per 1,000 people for Antrim and Oldpark do not match their electors."
+   "noteFields": [
+    [
+     "boundaries",
+     "1929"
+    ]
+   ],
+   "noteTable": {
+    "of": "Electors by residence per 1,000 people",
+    "columns": [
+     "asPrinted",
+     "calculated"
+    ],
+    "rows": [
+     [
+      "Antrim",
+      "554",
+      "544"
+     ],
+     [
+      "Oldpark",
+      "590",
+      "596"
+     ]
+    ]
+   }
   },
   {
    "id": "ni-1961-people-per-seat-westminster",
@@ -1929,7 +1953,34 @@
     22000,
     30000
    ],
-   "legendNote": "The boundaries are those of 1929. The electors printed for South Tyrone and West Tyrone seem to have been exchanged: South Tyrone had 17,807 at the election of November 1965."
+   "noteFields": [
+    [
+     "boundaries",
+     "1929"
+    ]
+   ],
+   "noteTable": {
+    "of": "Electors",
+    "columns": [
+     "1961",
+     "November 1965",
+     "1966"
+    ],
+    "rows": [
+     [
+      "South Tyrone",
+      "17,518",
+      "17,807",
+      "15,646"
+     ],
+     [
+      "West Tyrone",
+      "15,209",
+      "",
+      "17,408"
+     ]
+    ]
+   }
   },
   {
    "id": "ni-1966-people-per-seat-westminster",

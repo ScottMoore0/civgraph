@@ -7,7 +7,7 @@ import { SITE } from '../../../pkg/config/src/config.js';
 import { parseCsv } from '../../../pkg/core/src/csv.mjs';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { html, toHtmlString } from '../../../pkg/core/src/html.js';
-import { ANSWERS_FOLDER, ANSWERS_TEXT, PAGE_SIZE, answerSearch, answersOf, findAnswers, peopleOfAnswers, readAnswerState } from './census-answers-model.js';
+import { ANSWERS_FOLDER, ANSWERS_TEXT, PAGE_SIZE, answerCounts, answerSearch, answersOf, findAnswers, readAnswerState } from './census-answers-model.js';
 
 /** The tables are on the data origin, which answers civgraph.net only: a local server passes them through /_r/. */
 const DATA = `${location.hostname === 'localhost' ? '/_r' : SITE.dataOrigin}/${ANSWERS_FOLDER}`;
@@ -55,6 +55,9 @@ const cell = (people) => html`<td class="ca-num">${siteNumber(people || 0)}</td>
 /** @param {Answer} row */
 const rowHtml = ({ answer, census, today, people }) => html`<tr><th scope="row"><span translate="no">${answer}</span><span class="ca-under">${[census, today].filter(Boolean).join(' · ')}</span></th><td class="ca-class">${census}</td><td class="ca-class">${today}</td>${people.map(cell)}</tr>`;
 
+/** A census a row: the people counted and how many different answers they gave. @param {Answer[]} rows */
+const countHtml = (rows) => html`<table class="ca-table ca-table--count"><thead><tr><th scope="col">${ANSWERS_TEXT.year}</th><th scope="col" class="ca-num">${ANSWERS_TEXT.people}</th><th scope="col" class="ca-num">${ANSWERS_TEXT.different}</th></tr></thead><tbody>${answerCounts(rows).map(({ year, people, different }) => html`<tr><th scope="row">${year}</th>${cell(people)}${cell(different)}</tr>`)}</tbody></table>`;
+
 /** The next hundred answers. */
 function addRows() {
   const body = list.querySelector('tbody');
@@ -81,10 +84,7 @@ async function draw() {
     const all = await answers(state.county, state.subject);
     if (mine !== run) return;
     found = findAnswers(all, state.q);
-    const [people1901 = 0, people1911 = 0] = peopleOfAnswers(found);
-    count.textContent = found.length
-      ? (found.length === 1 ? ANSWERS_TEXT.countOne : ANSWERS_TEXT.count).replace('{answers}', siteNumber(found.length)).replace('{people1901}', siteNumber(people1901)).replace('{people1911}', siteNumber(people1911))
-      : ANSWERS_TEXT.none;
+    count.innerHTML = found.length ? toHtmlString(countHtml(found)) : ANSWERS_TEXT.none;
     list.innerHTML = found.length ? toHtmlString(html`<table class="ca-table"><caption class="visually-hidden">${index.counties[state.county]}</caption><thead><tr><th scope="col">Answer</th><th scope="col" class="ca-class">Class in the census</th><th scope="col" class="ca-class">Group today</th><th scope="col" class="ca-num">1901</th><th scope="col" class="ca-num">1911</th></tr></thead><tbody></tbody></table>`) : '';
     addRows();
   } catch {
