@@ -39,7 +39,7 @@ test('money is shown as printed, with what it covers; the currency only where th
 test('a sum the First Report repeats is one row with both sources; one that differs in any way keeps its own', () => {
   const report = (/** @type {Partial<BodyFact>} */ f) => fact({ kind: 'debt', source: 'mc1835-report', ...f });
   const local = (/** @type {Partial<BodyFact>} */ f) => fact({ kind: 'debt', source: 'mc1835-appendix-2', date: null, precision: null, when: 'inquiry', ...f });
-  const sizes = (/** @type {BodyFact[]} */ facts) => bodyFactRows(facts).map((r) => r.length);
+  const sizes = (/** @type {BodyFact[]} */ facts) => bodyFactRows(facts).map((r) => (r.repeats ? 2 : 1));
   const money = { printed: '£60', pounds: 60 };
   assert.deepEqual(sizes([local({ money }), report({ money })]), [2]);
   assert.deepEqual(sizes([local({ money, measure: 'more-than' }), report({ money })]), [1, 1], 'more than £60 is not £60');
@@ -47,7 +47,7 @@ test('a sum the First Report repeats is one row with both sources; one that diff
   assert.deepEqual(sizes([local({ money }), report({ money, kind: 'revenue' })]), [1, 1], 'nor revenue debt');
   assert.deepEqual(sizes([local({ quote: 'some debts' }), report({ money: { printed: 'some debts' } })]), [1, 1], 'words are not a sum');
   const byBody = new Map(boroughs.map((b) => [b.body, doc.facts.filter((f) => f.body === b.body)]));
-  const folded = [...byBody.values()].flatMap((facts) => { const rows = bodyFactRows(facts); assert.equal(rows.flat().length, facts.length, facts[0].body); return rows.filter((r) => r.length === 2).map(([f]) => `${f.body.replace('-corporation', '')} ${f.kind}`); });
+  const folded = [...byBody.values()].flatMap((facts) => { const rows = bodyFactRows(facts); assert.equal(rows.length + rows.filter((r) => r.repeats).length, facts.length, facts[0].body); return rows.filter((r) => r.repeats).map((r) => `${r.fact.body.replace('-corporation', '')} ${r.fact.kind}`); });
   assert.deepEqual(folded.sort(), ['baltinglass revenue', 'bandon revenue', 'castlemartyr revenue', 'charleville revenue', 'clonakilty debt', 'cork debt', 'cork expenditure', 'drogheda debt',
     'dundalk debt', 'dungannon revenue', 'ennis revenue', 'kinsale debt', 'midleton revenue', 'youghal expenditure', 'youghal revenue']);
   const page = readFileSync('site/pages/boroughs-1835.html', 'utf8');

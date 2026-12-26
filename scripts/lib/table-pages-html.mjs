@@ -138,16 +138,16 @@ export function bodyFactText(f, w) {
 }
 
 /**
- * The rows of a borough, each of one fact or two: a sum the First Report repeats, to the letter, from the report on the borough is one row
- * with both sources. A sum that one of them qualifies (about, more than), prints in another way or gives in another currency is a row of its own.
- * @param {BodyFact[]} facts @returns {BodyFact[][]}
+ * The rows of a borough: a sum the First Report repeats, to the letter, from the report on the borough is one row
+ * with both sources (repeats: the borough's own report). A sum that one of them qualifies (about, more than), prints in another way or gives in another currency is a row of its own.
+ * @param {BodyFact[]} facts @returns {{ fact: BodyFact, repeats: BodyFact | undefined }[]}
  */
 export function bodyFactRows(facts) {
   const sum = (/** @type {BodyFact} */ f) => (f.money && !f.measure ? [f.body, f.kind, f.money.printed, f.money.currency || ''].join('|') : undefined);
   const general = facts.filter((f) => f.source === GENERAL_REPORT && !f.quote);
   const pairs = new Map(general.map((f) => [f, facts.find((x) => x.source !== GENERAL_REPORT && sum(x) !== undefined && sum(x) === sum(f))]));
   const repeated = new Set(pairs.values());
-  return facts.filter((f) => !repeated.has(f)).map((f) => { const local = pairs.get(f); return local ? [f, local] : [f]; });
+  return facts.filter((f) => !repeated.has(f)).map((fact) => ({ fact, repeats: pairs.get(fact) }));
 }
 
 /** @param {Boroughs1835} data @param {Words} w */
@@ -162,9 +162,9 @@ export function boroughs1835Html(data, w) {
   const cite = (/** @type {BodyFact} */ f) => w('source_page', { source: w(`source_${f.source.replace(/-/g, '_')}`), page: f.page });
   const index = data.boroughs.map((b) => `<tr><th scope="row"><a href="#${slugify(b.town)}">${esc(b.town)}</a></th><td>${esc(b.county)}</td>${['corporators', 'revenue', 'expenditure', 'debt'].map((k) => cell(of(b), k)).join('')}</tr>`);
   const sections = data.boroughs.map((b) => {
-    const rows = bodyFactRows(of(b)).sort(([x], [y]) => BODY_FACT_KINDS.indexOf(x.kind) - BODY_FACT_KINDS.indexOf(y.kind)).map(([f, local]) => ({
+    const rows = bodyFactRows(of(b)).sort((x, y) => BODY_FACT_KINDS.indexOf(x.fact.kind) - BODY_FACT_KINDS.indexOf(y.fact.kind)).map(({ fact: f, repeats: local }) => ({
       kind: f.kind, what: label(f), when: when(f),
-      text: bodyFactText(local ? { ...f, period: local.period || f.period, quote: local.quote } : f, w),
+      text: bodyFactText({ ...f, ...(local?.period && { period: local.period }), ...(local?.quote && { quote: local.quote }) }, w),
       source: [cite(f), local && (local.quote ? w('source_quotation', { source: cite(local) }) : cite(local))].filter(Boolean).join('; '),
     }));
     const later = data.electors.find((r) => r['Geography'] === b.electors1835);
