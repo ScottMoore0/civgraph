@@ -15,9 +15,9 @@ const persons = readJson('data/elections/persons/non-candidate-persons.json').pe
 const mine = new Set(persons.map((p) => p.personId));
 // office -> first and last year, terms, and the words its notes begin with
 const SPAN = {
-  'mayor-dublin-corporation': ['1447', '1831', 297, /^(Lord )?Mayor (for|in) /],
-  'bailiff-dublin-city': ['1447', '1547', 115, /^Bailiff (for|in) /],
-  'sheriff-dublin-city': ['1548', '1814', 443, /^Sheriff for /],
+  'mayor-dublin-corporation': ['1447', '1831', 304, /^(Lord )?Mayor (for|in) /],
+  'bailiff-dublin-city': ['1447', '1547', 128, /^Bailiff (for|in) /],
+  'sheriff-dublin-city': ['1548', '1822', 458, /^Sheriff for /],
   'high-sheriff-dublin-city': ['1823', '1831', 18, /^High Sheriff for /],
   'mayor-cork-corporation': ['1252', '1801', 500, /^Mayor for /],
   'bailiff-cork-city': ['1293', '1609', 585, /^Bailiff for /],
@@ -54,8 +54,8 @@ test('a year with two holders keeps both, and a year the books lack stays blank'
   assert.equal(of('mayor-cork-corporation', '1611'), 2);   // Dominick Tyrry, then Dominick Gallwey
   assert.equal(of('mayor-youghal-corporation', '1543'), 2); // three months, and the rest of the year
   assert.equal(of('sovereign-belfast', '1666'), 2);
-  assert.equal(of('sheriff-dublin-city', '1606'), 3);
-  for (const year of ['1680', '1795', '1818']) assert.equal(of('mayor-dublin-corporation', year), 0, year);
+  assert.equal(of('sheriff-dublin-city', '1606'), 4); // John Dowd, and two who took over in the spring
+  for (const year of ['1680', '1713', '1795', '1818']) assert.equal(of('mayor-dublin-corporation', year), 0, year);
   assert.equal(of('mayor-cork-corporation', '1650'), 0);
   assert.equal(of('mayor-youghal-corporation', '1540'), 0);
   assert.equal(of('bailiff-youghal-corporation', '1590'), 0);
@@ -77,7 +77,7 @@ test('nobody is joined on the name alone', () => {
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 2888);
+  assert.equal(persons.length, 2922);
   assert.deepEqual([...new Set(tenures.filter((t) => !mine.has(t.personId)).map((t) => t.personId))].sort(),
     ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038']);
 });
