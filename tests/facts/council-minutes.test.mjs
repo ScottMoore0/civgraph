@@ -136,7 +136,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4})$/;
+  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|Incomplete|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4})$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 
@@ -217,4 +217,18 @@ test('a member who is a candidate of the same election is one person: Dundalk 19
   const elected = json('data/elections/persons/person_registry.json').entities.filter((/** @type {any} */ e) => e.sourceIds.some((/** @type {string} */ k) => k.endsWith('||Galway County Council 1934')));
   assert.ok(elected.length === 0 || elected.length === 8, String(elected.length));
   for (const e of elected) assert.ok(tenures.some((t) => t.personId === String(e.personId) && t.officeId === 'councillor-galway-county'), e.displayName);
+});
+
+test('three men with two entries each are one person: Ternan of Drogheda, and Collins and Jones of Limerick County', () => {
+  for (const [keep, drop, body] of [['918675', '923160', 'drogheda-corporation'], ['100457', '156638', 'limerick-county'], ['101105', '155757', 'limerick-county']]) {
+    const all = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+    assert.ok(all.some((/** @type {any} */ t) => t.personId === keep && t.officeId.endsWith(body)), keep);
+    assert.ok(!all.some((/** @type {any} */ t) => t.personId === drop), drop);
+  }
+});
+
+test('Limerick County from 1934, read by the indexes: a member or secretary with no end shown is marked Incomplete', () => {
+  const later = tenures.filter((/** @type {any} */ t) => /^(councillor|secretary)-limerick-county$/.test(t.officeId) && /Incomplete/.test(t.note || ''));
+  assert.equal(later.length, 90);
+  for (const t of later) assert.ok(!t.end, t.id);
 });

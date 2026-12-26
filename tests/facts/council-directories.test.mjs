@@ -64,13 +64,15 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length + Object.keys(candidates).length, 4978);
+  assert.equal(persons.length + Object.keys(candidates).length, 4977);
   assert.ok([0, 17].includes(Object.keys(candidates).length));
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
   for (const t of tenures) {
-    if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
+    // Patrick Ternan of Drogheda: the councillor of 1857 joined to the alderman of 1884, both registered here
+    if (t.personId === '918675') assert.match(t.matchedBy, /^(registered by this step|the person Civgraph holds): \S/, t.id);
+    else if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
   assert.equal(joined.size - new Set(Object.values(candidates)).size, 177);
