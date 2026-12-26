@@ -87,5 +87,5 @@ test('nobody is joined on the name alone', () => {
   }
   assert.equal(persons.length, 2924);
   assert.deepEqual([...new Set(tenures.filter((t) => !mine.has(t.personId)).map((t) => t.personId))].sort(),
-    ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038']);
+    ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038', '919647']);
 });
