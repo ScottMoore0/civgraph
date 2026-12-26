@@ -397,8 +397,8 @@ export class PartyTablesMethods {
       };
     });
     return `
+      ${this.printedLabelsToggle()}
       <div class="test2-fptp-results-layout">
-        ${this.printedLabelsToggle()}
         <div class="test2-fptp-results-layout__table election-party-wrapper election-party-wrapper--pane-inline">
           <table class="election-party-table election-party-table--grouped election-party-table--candidate-sticky3 election-results-table--fixed election-results-table--nonlocal election-results-table--single-seat-fptp">
             <thead>

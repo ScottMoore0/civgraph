@@ -115,3 +115,18 @@ for (const [width, height, device] of [[1280, 850, 'computer'], [390, 844, 'phon
     }
   });
 }
+
+// At 1280 px the sources stood on the chart, and the tick-box was squeezed into a column (26 Dec 2026).
+for (const width of [1280, 1700]) {
+  test(`a plurality result at ${width} px: the chart, the sources and the tick-box each have their own room`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto(`/maps/#${new URLSearchParams({ electionBody: 'Dáil Éireann', electionDate: '1918-12-14', electionSelected: 'waterford county' })}`);
+    await expect(page.locator('#electionPaneTitle')).toContainText('Waterford County', { timeout: 60000 });
+    const box = async (/** @type {string} */ at) => { const b = await page.locator(at).first().boundingBox(); if (!b) throw new Error(at); return b; };
+    const chart = await box('.test2-fptp-vote-graphic'), table = await box('.test2-fptp-results-layout__table table');
+    const sources = await box('.election-contest-aside__summary'), tick = await box('.election-printed-toggle');
+    expect(chart.x + chart.width).toBeLessThanOrEqual(sources.x);
+    expect(tick.height).toBeLessThan(30);
+    if (width === 1700) expect(chart.x).toBeGreaterThan(table.x + table.width); else expect(chart.y).toBeGreaterThanOrEqual(table.y + table.height);
+  });
+}

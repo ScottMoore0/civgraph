@@ -1600,6 +1600,11 @@ body.test2-election-pane-resizing * {
     width: 100%;
   }
 
+  /* Beside its chart the table keeps its own width. */
+  .election-contest-layout--beside .test2-fptp-results-layout__table {
+    width: max-content;
+  }
+
   /* main.css sizes every results table to its values (width: min-content !important); beside
      its sources the table takes its column up to a readable measure, and the party column
      takes the room, so the figures stay together at the right. */
@@ -1658,13 +1663,13 @@ body.test2-election-pane-resizing * {
   margin: 0;
 }
 
+/* The chart stands beside the table where the pane has room, else under it: never over the sources. */
 .test2-fptp-results-layout {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: start;
-  width: max-content;
-  min-width: 100%;
-  max-width: none;
+  width: 100%;
   justify-content: flex-start;
   overflow: visible;
 }
