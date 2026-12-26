@@ -69,13 +69,21 @@ test('DEDs of 1911: the row numbers still name the same DEDs in the map files', 
   assert.deepEqual(larne.map((r) => [r.Geography, r.Population_1911]), [['Larne', '8036'], ['Kilwaughter', '1876']]);
 });
 
-test('DEDs of 1926: one row a CSO_ID, and the totals of the census', () => {
-  const rows = rowsOf('roi-1926-ded.csv');
-  assert.equal(rows.length, 3046);
-  assert.equal(new Set(rows.map((r) => r.CSO_ID)).size, 3046);
-  assert.ok(rows.every((r) => /^\d{5}$/.test(r.CSO_ID)));
-  assert.equal(rows.flatMap((r) => r.DED.split(' ')).length, 3048);
+test('DEDs of 1926: every one on its map, once, and the totals of the census', () => {
+  const rows = rowsOf('roi-1926-ded-2026-12-26.csv');
+  assert.equal(rows.length, 3048);
+  assert.equal(new Set(rows.map((r) => r.DED)).size, 3048);
+  const perProvince = PROVINCES.map((p) => rows.filter((r) => r[`fid_${p}`] !== ''));
+  assert.deepEqual(perProvince.map((own) => own.length), [646, 1017, 1073, 312]);
+  PROVINCES.forEach((p, i) => assert.equal(new Set(perProvince[i].map((r) => r[`fid_${p}`])).size, perProvince[i].length, p));
   assert.deepEqual(['Population_1911', 'Population_1926', 'Catholic', 'ChurchOfIreland', 'Irish_speakers_1926'].map((c) => sum(rows, c)), [3139688, 2971992, 2751269, 164215, 543511]);
-  assert.deepEqual(rows.filter((r) => r.DED.includes(' ')).map((r) => r.Geography).sort(), ['Blackrock and Douglas together', 'Howth Urban and Howth Rural together']);
-  assert.equal(rows.filter((r) => r.Irish_speakers_1911 === '' && r.Irish_speakers_change_points === '').length, 11);
+  assert.equal(rows.filter((r) => r.Irish_speakers_1911 === '' && r.Irish_speakers_change_points === '').length, 12);
+});
+
+test('DEDs of 1926: the four that share two CSO_IDs of the map have the figures the CSO gives each', () => {
+  // HCA25, HCA29 and HCA32. The first edition showed Howth Rural and Howth Urban as one, and Blackrock and Douglas.
+  const rows = rowsOf('roi-1926-ded-2026-12-26.csv').filter((r) => ['03042', '18086'].includes(r.CSO_ID));
+  assert.deepEqual(rows.map((r) => [r.Geography, r.Population_1911, r.Population_1926, r.Catholic, r.Irish_speakers_1926]).sort(), [
+    ['Blackrock', '9338', '9782', '8412', '1158'], ['Douglas', '2374', '2411', '2257', '305'],
+    ['Howth Rural', '631', '781', '661', '63'], ['Howth Urban', '3267', '4029', '3082', '327']]);
 });

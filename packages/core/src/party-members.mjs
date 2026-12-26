@@ -25,25 +25,27 @@
  *   firstPrefs   the row's first-preference votes (firstPref, firstPrefs or votes), or null
  *   title        only on a row whose title names a referendum (the one case where the page's
  *                election type reads the title); absent otherwise
+ *   partySlug    only on a row counted under another party than its wording names (a person
+ *                card's partySlug), after the title (null when it has none); absent otherwise
  * The four text columns repeat across a party's people (one election key, one council, a few
  * statuses), so each value is written once per answer and the rows point at it: the UUP's
  * people, the largest list, came to 1.2 MB with them written out in every row.
  */
 
-export const MEMBER_COLUMNS = Object.freeze(['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title']);
+export const MEMBER_COLUMNS = Object.freeze(['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title', 'partySlug']);
 /** The columns written once per answer (`dictionaries`) and pointed at by index. */
 export const DICTIONARY_COLUMNS = Object.freeze(['key', 'constituency', 'party', 'status']);
 export const MEMBERS_SCHEMA_VERSION = 1;
 
 /**
- * @typedef {{ key?: unknown, date?: unknown, constituency?: unknown, party?: unknown, status?: unknown,
+ * @typedef {{ key?: unknown, date?: unknown, constituency?: unknown, party?: unknown, partySlug?: unknown, status?: unknown,
  *   elected?: unknown, firstPref?: unknown, firstPrefs?: unknown, votes?: unknown, title?: unknown }} CardElection
  * @typedef {{ slug?: unknown, id?: unknown, name?: unknown, title?: unknown, elections?: unknown }} PersonCard
  * @typedef {(string | number | null)[]} MemberRow
  * @typedef {[string, string, MemberRow[], number | null]} Member
  * @typedef {{ key: string[], constituency: string[], party: string[], status: string[] }} MemberDictionaries
  * @typedef {{ key: string, date: string, constituency: string, party: string, status: string,
- *   elected?: boolean, firstPrefs: unknown, title?: string }} MemberElection
+ *   elected?: boolean, firstPrefs: unknown, title?: string, partySlug?: string }} MemberElection
  * @typedef {{ slug: string, id: string, name: string, ord: number | null, elections: MemberElection[] }} DecodedMember
  */
 
@@ -85,6 +87,7 @@ export function memberEncoder() {
       typeof votes === 'number' || typeof votes === 'string' ? votes : null,
     ];
     if (/referendum/i.test(text(row.title))) out.push(text(row.title));
+    if (row.partySlug) { if (out.length < 8) out.push(null); out.push(text(row.partySlug)); }
     return out;
   };
   return {
@@ -126,7 +129,7 @@ export function decodeMembers(payload) {
       name: text(name),
       ord: ord === null || ord === undefined || !Number.isFinite(Number(ord)) ? null : Number(ord),
       elections: (Array.isArray(rows) ? rows : []).map((cells) => {
-        const [key, date, constituency, party, status, elected, firstPrefs, title] = Array.isArray(cells) ? cells : [];
+        const [key, date, constituency, party, status, elected, firstPrefs, title, partySlug] = Array.isArray(cells) ? cells : [];
         const k = look(keys, key);
         /** @type {MemberElection} */
         const row = {
@@ -140,6 +143,7 @@ export function decodeMembers(payload) {
         if (elected === 1) row.elected = true;
         else if (elected === 0) row.elected = false;
         if (title !== undefined && title !== null) row.title = text(title);
+        if (partySlug) row.partySlug = text(partySlug);
         return row;
       }),
     };

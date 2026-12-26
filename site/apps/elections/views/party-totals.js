@@ -79,7 +79,7 @@ export function renderPartyTotals(root, detail, opts = {}) {
     <section aria-labelledby="el-parties"><h2 id="el-parties">Parties</h2>
       <div class="cg-table-wrap"><table class="cg-table el-parties" data-party-totals-table>
         <thead><tr><th scope="col">Party</th><th scope="col" class="num">Seats</th><th scope="col" class="num">Candidates</th><th scope="col" class="num">Votes</th><th scope="col" class="num">Share</th></tr></thead>
-        <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p.party, p.colour)}${asPrintedHtml(p.party, p.labels?.[0], esc)}</th>`
+        <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p.party, p.colour, p.partyId)}${asPrintedHtml(p.party, p.labels?.[0], esc)}</th>`
           + `<td class="num">${fmtInt(p.seats)}</td><td class="num">${fmtInt(p.stood)}</td><td class="num">${fmtInt(p.votes)}</td><td class="num">${fmtPct(p.share)}</td></tr>`).join('')}</tbody>
       </table></div>
       <p class="el-muted" data-party-totals-labels>${esc(T.labelsAsPrinted)}</p>

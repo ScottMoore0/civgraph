@@ -274,6 +274,19 @@ test('election: a results text is credited to the records, and the Context secti
   assert.match(render(electionBody({ ...ELECTION_PAGE, card: { ...card, description: undefined } })), /id="context"/);
 });
 
+test('election: a quotation stands over its source line, Wikipedia credited with its revision and licence', () => {
+  const quotations = [
+    { source: 'wikipedia', text: 'It was held … early.', by: 'Wikipedia contributors', work: 'An election', revision: 7, url: 'https://en.wikipedia.org/w/index.php?title=An_election&oldid=7', licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' } },
+    { source: 'ni-commons', text: 'I say <so>.', by: 'A member', role: 'Nationalist', work: 'House of Commons of Northern Ireland debates', date: '1925-09-02', column: '1039–1040', url: 'https://example.org/d', licence: { name: 'Crown copyright expired' } },
+  ];
+  const body = render(electionBody({ ...ELECTION_PAGE, card: { ...ELECTION_PAGE.card, context: { quotations } } }));
+  const context = body.match(/<details[^>]*id="context"[\s\S]*?<\/details>/)?.[0] || '';
+  assert.doesNotMatch(context, /By undefined|cg-record-section__note/);
+  assert.match(context, /<blockquote class="cg-citation-block" cite="[^"]+oldid=7"><p>It was held … early\.<\/p><\/blockquote><figcaption class="cg-quotation__source">Wikipedia, “<a href="[^"]+oldid=7" rel="noopener">An election<\/a>”, <span>revision<\/span> 7\. <span class="cg-quotation__licence"><a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/" rel="license noopener">CC BY-SA 4\.0<\/a>/);
+  assert.match(context, /I say &lt;so&gt;\./);
+  assert.match(context, /A member \(Nationalist\), <a [^>]+>House of Commons of Northern Ireland debates<\/a>, 2 September 1925, <span>columns<\/span> 1039–1040\. <span class="cg-quotation__licence"><span>Crown copyright expired<\/span>/);
+});
+
 // The 1996 Forum's regional list is the whole electorate again (w55-carried): the infobox showed
 // 2,332,212, twice the 1,166,106 of its 18 constituencies.
 test("election: the 1996 Forum's electorate counts its regional list once", () => {

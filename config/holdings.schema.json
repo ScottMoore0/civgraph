@@ -56,6 +56,20 @@
     }
    }
   },
+  "settled": {
+   "type": "array",
+   "description": "The sources that need no watch, by reason, so that a source with neither a watch nor a place here is one nobody has decided on",
+   "items": {
+    "type": "object",
+    "required": ["why", "ids"],
+    "additionalProperties": false,
+    "properties": {
+     "why": { "enum": ["finished", "ours", "cited-only", "not-held", "always-changing", "private", "covered"], "description": "finished: a book, a scan, a past census or a closed series. always-changing: every look would say yes; it is read again when it is needed. private: nothing public to ask. covered: another row's watch answers for it" },
+     "note": { "type": "string" },
+     "ids": { "type": "array", "items": { "type": "string" } }
+    }
+   }
+  },
   "sources": {
    "type": "array",
    "minItems": 1,
@@ -212,9 +226,10 @@
       "required": ["how", "every"],
       "additionalProperties": false,
       "properties": {
-       "how": { "enum": ["ckan", "arcgis", "http", "pxstat", "version", "by-hand"] },
+       "how": { "enum": ["ckan", "arcgis", "http", "pxstat", "version", "json", "feed", "links", "page", "text", "by-hand"] },
+       "key": { "type": "string", "pattern": "\\S", "description": "json: the key whose value is read. links: what a link must contain. page: the words before the date" },
        "url": { "type": "string", "pattern": "^https://" },
-       "every": { "enum": ["month", "quarter", "year"] },
+       "every": { "enum": ["week", "month", "quarter", "year"] },
        "note": { "type": "string" },
        "seen": {
         "type": "object",

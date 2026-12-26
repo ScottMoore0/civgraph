@@ -82,7 +82,7 @@ export class LegendMethods {
         if (!byKey.has(key)) {
           byKey.set(key, byCandidate && result.leadingName
             ? { party, abbreviation: initials(result.leadingName), name: result.leadingName, colour, count: 0 }
-            : { party, abbreviation: partyAbbreviation(party), name: partyFullName(party), colour, count: 0 });
+            : { party, abbreviation: partyAbbreviation(party, this.activeBundle?.date), name: partyFullName(party, this.activeBundle?.date), colour, count: 0 });
         }
         /** @type {import('../views/legend-view.mjs').LegendItem} */ (byKey.get(key)).count += 1;
       }
@@ -191,8 +191,8 @@ export class LegendMethods {
    */
   partyStripDescribe(party, colour) {
     return {
-      abbreviation: party === NO_LABEL ? NO_LABEL : (partyAbbreviation(party) || party),
-      name: party === NO_LABEL ? NO_LABEL : (partyFullName(party) || party),
+      abbreviation: party === NO_LABEL ? NO_LABEL : (partyAbbreviation(party, this.activeBundle?.date) || party),
+      name: party === NO_LABEL ? NO_LABEL : (partyFullName(party, this.activeBundle?.date) || party),
       colour: colour || this.mainPanePartyColour(party)
     };
   }

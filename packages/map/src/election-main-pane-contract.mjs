@@ -4,7 +4,7 @@ import {
 } from '../../core/src/election-domain.mjs';
 import { escapeHtml } from '../../core/src/html.js';
 import { siteNumber } from '../../core/src/format.js';
-import { OFFICIAL_CHECK_TEXT, officialCheckHtml, officialCheckTable } from '../../core/src/official-check.mjs';
+import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../core/src/official-check.mjs';
 import { citationLinkOrder } from '../../core/src/link-health.mjs';
 import { BESIDE_VIEWS, contestAsideHtml, contestNoteLabels, paneLayoutHtml } from './election/contest-aside.mjs';
 
@@ -385,15 +385,16 @@ function withCorrectedNote(notes, check) {
  * @returns {string | null}
  */
 function officialCheckOf(result = {}) {
-  const check = /** @type {import('../../core/src/official-check.mjs').OfficialCheck | undefined} */ (result['officialCheck']);
+  const check = /** @type {import('../../core/src/official-check.mjs').OfficialCheck | import('../../core/src/official-check.mjs').NoteCheck | undefined} */ (result['officialCheck']);
   if (!check) return null;
   const candidates = Array.isArray(result['candidates']) ? /** @type {Array<Record<string, unknown>>} */ (result['candidates']) : [];
-  return officialCheckHtml(officialCheckTable(check, candidates.map((c) => ({
+  const figure = (/** @type {string} */ field) => (typeof result[field] === 'number' ? result[field] : null);
+  return officialCheckHtml(contestCheckTable(check, candidates.map((c) => ({
     name: String(c['name'] || ''),
     party: String(c['party'] || ''),
     firstPrefs: Number.isFinite(Number(c['firstPrefs'])) && c['firstPrefs'] !== null ? Number(c['firstPrefs']) : null,
     elected: c['elected'] === true || String(c['status'] || '').toLowerCase().startsWith('elected'),
-  })), { formatNumber: (n) => siteNumber(n) }), escapeHtml);
+  })), { formatNumber: (n) => siteNumber(n), figures: { electorate: figure('electorate'), seats: figure('seatsTotal'), quota: figure('quota'), spoiled: figure('spoiled'), totalPoll: figure('totalPoll') } }), escapeHtml);
 }
 
 /** @param {ElectionResult} [result] */

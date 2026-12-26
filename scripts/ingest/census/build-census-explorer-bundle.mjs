@@ -14,6 +14,8 @@
  *                                           dimension names that search reads, and map links
  *   data/census/explorer-dz-series-<EDITION>.json  small-area series on the 2021 Data Zone frame
  *                                           (1971-2021, mostly ESTIMATED; each year says how)
+ *   data/census/derived/ireland-<year>-counties-<BUNDLE_EDITION>.csv  the counties of Ireland in 1821 and 1831
+ *                                           (explorer-ireland.mjs)
  *   data/census/explorer/ftb/*.json         the NISRA 2021 flexible-table index (147,492 tables)
  *                                           split into per-dataset, per-geography, per-variable
  *                                           shards, each small enough for a browser
@@ -39,6 +41,7 @@
  *                                              taken from <bundle> (the published one), unchanged
  *   --dz-only <bundle>                         rebuild only the small-area series and the link to the
  *                                              1991 district table, the rest as in <bundle>
+ *   --ireland-only <bundle>                    add only the 1821 and 1831 county tables, the rest as in <bundle>
  *
  * Every outside request carries the User-Agent "civgraph-research (+https://civgraph.net)" and
  * goes only to data.civgraph.net (Civgraph's own bucket).
@@ -46,12 +49,14 @@
  * Usage:
  *   node scripts/ingest/census/build-census-explorer-bundle.mjs [--cache <dir>] [--pxstat <dir>]
  *        [--pxstat-update <dir>] [--roi-only <bundle>] [--dz-only <bundle>]
+ *        [--ireland-only <bundle>]
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
+import { countyTable } from './explorer-ireland.mjs';
 
 /**
  * @typedef {Record<string, string>} CsvRow
@@ -77,6 +82,7 @@ const PXSTAT = argVal('--pxstat', 'E:/from-D/cso-pxstat');
 const PXSTAT_UPDATE = argVal('--pxstat-update', 'D:/cso-pxstat-2026-12-09');
 const ROI_ONLY = argVal('--roi-only', '');
 const DZ_ONLY = argVal('--dz-only', '');
+const IRELAND_ONLY = argVal('--ireland-only', '');
 const R2 = `${SITE.dataOrigin}/`;
 const UA = SITE.userAgent;
 
@@ -86,8 +92,8 @@ const DERIVED = `${CENSUS}/derived`;
 const INPUTS = 'scripts/ingest/census/explorer';
 // The date in the names of the files this writes (see the header): new R2 keys, never overwritten.
 const EDITION = '2026-12-24';
-// 25 Dec 2026: the bundle was rebuilt with both changes of that week, the 2001 tables KS12c and UV093 and the 1991 Irish speakers
-const BUNDLE_EDITION = '2026-12-25';
+// 26 Dec 2026: the counties of Ireland in 1821 and 1831 were added to the bundle of 25 Dec
+const BUNDLE_EDITION = '2026-12-26';
 /** The ROI list's own date: it is as published on 9 Dec 2026. */
 const ROI_EDITION = '2026-12-09';
 /** The 1991 tables' date (build_1991_sas_dz_frame.py EDITION). */
@@ -963,6 +969,35 @@ async function buildDzSeries() {
   return { file: OUT_DZ, count: Object.keys(rows).length };
 }
 
+// ---------------------------------------------------------------------------------------
+// 7. The counties of Ireland in 1821 and 1831, from the printed abstracts.
+// ---------------------------------------------------------------------------------------
+/** @type {Record<number, { label: string, url: string }>} */
+const IRELAND_ABSTRACTS = {
+  1821: { label: 'Abstract of the answers and returns, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
+  1831: { label: 'Abstract of answers and returns, 1831 (HC 1833 (634) xxxix)', url: 'https://archive.org/details/op1245030-1001' },
+};
+function buildIreland() {
+  const readings = /** @type {import('./explorer-ireland.mjs').Reading[]} its header is that type's fields */ (/** @type {unknown} */ (readCsv(`${INPUTS}/ireland-1821-1831-counties.csv`)));
+  return [1821, 1831].map((year) => {
+    const { csv, areas, measures, pages, differences } = countyTable(readings, year);
+    const file = `${DERIVED}/ireland-${year}-counties-${BUNDLE_EDITION}.csv`;
+    writeFileSync(file, csv);
+    return { year, file, kb: Math.max(1, Math.round(csv.length / 1024)), areas: areas.length, measures: measures.length, source: IRELAND_ABSTRACTS[year], pages, differences };
+  });
+}
+
+if (IRELAND_ONLY) {
+  // Only the 1821 and 1831 tables are added: the rest is the published bundle's.
+  const bundle = /** @type {{ generatedAt: string, earlyCounties?: unknown }} */ (readJson(IRELAND_ONLY));
+  bundle.generatedAt = new Date().toISOString().slice(0, 10);
+  bundle.earlyCounties = buildIreland();
+  writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
+  if (LOCAL.test(readFileSync(OUT_BUNDLE, 'utf8'))) throw new Error(`${OUT_BUNDLE} leaked a local filesystem path`);
+  console.log(`Wrote ${OUT_BUNDLE} (1821 and 1831 added).`);
+  process.exit(0);
+}
+
 if (DZ_ONLY) {
   // Only the small-area series and the 1991 district table's link change: the rest is the published bundle's.
   const bundle = /** @type {{ generatedAt: string, compare: { niTotals: { points: { year: number, src: unknown, flag?: string }[] }[], dzSeries: unknown } }} */ (readJson(DZ_ONLY));
@@ -1043,6 +1078,7 @@ const bundle = {
   ftb: { index: `${OUT_FTB}/index.json`, count: ftb.count, shards: ftb.shards },
   roi: { file: OUT_ROI, count: roi?.count ?? null, multiYear: roi?.multiYear ?? null, years: roi?.years ?? [] },
   compare: { ...compare, dzSeries: { file: OUT_DZ, count: dz.count } },
+  earlyCounties: buildIreland(),
 };
 writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
 console.log(`Wrote ${OUT_BUNDLE} (${(JSON.stringify(bundle).length / 1e3).toFixed(0)} KB): ${concepts.length} concepts, ${tables.length} NI tables ${JSON.stringify(bundle.counts.tablesByYear)}, ${bundle.counts.tablesWithData} with data on R2`);

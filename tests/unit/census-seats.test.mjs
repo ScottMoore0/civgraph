@@ -42,6 +42,28 @@ test('each county electoral division of 1937 has its people, and every one the 1
   assert.deepEqual(rows.filter((r) => !r.Name_on_map).map((r) => r.County_electoral_division), ['Glenarm', 'Larne', 'Omagh Urban']);
 });
 
+test('the county electoral division maps of 1926 and 1937 join every division they draw, and show no other', () => {
+  const divisions = JSON.parse(read('data/database/data-entries/census-county-divisions.json')).dataEntries;
+  assert.deepEqual(divisions.map((e) => [e.id, e.geography]), [['ni-1926-population-county-ed', 'county-ed-1924-06-20'], ['ni-1937-population-county-ed', 'county-ed-1935-06-26']]);
+  for (const [entry, joined] of [[divisions[0], 129], [divisions[1], 126]]) {
+    const { header, rows } = parseCsv(read(entry.csv));
+    for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
+    const keys = rows.map((r) => r[entry.csvKeyColumn]).filter(Boolean);
+    assert.deepEqual([rows.length, keys.length, new Set(keys).size], [129, joined, joined], entry.id);
+  }
+  assert.deepEqual(divisions[1].noteFields, [['boundaries', '1935'], ['notOnMap', 'Glenarm, Larne, Omagh Urban']]);
+});
+
+test('a ward lies in a borough area of its census, and a valuation not printed for it says why', () => {
+  for (const [year, wards] of Object.entries({ 1936: 39, 1946: 33, 1951: 33, 1956: 42, 1961: 42 })) {
+    const areas = new Set(parseCsv(read(`data/census/derived/roi-${year}-council-electoral-area.csv`)).rows.map((r) => `${r.Council}|${r.Electoral_area}`));
+    const { rows } = parseCsv(read(`data/census/derived/roi-${year}-borough-ward.csv`));
+    assert.equal(rows.length, wards, year);
+    assert.ok(rows.every((r) => areas.has(`${r.Council}|${r.Electoral_area}`) && r.Table && r.Page), year);
+    assert.ok(rows.every((r) => r.Valuation_pounds || r.Valuation_note), year);
+  }
+});
+
 test('a figure worked out here says so, and a printed one does not', () => {
   for (const entry of entries) {
     const labels = { ...entry.columnLabels, [entry.valueColumn]: entry.valueLabel };
@@ -54,6 +76,6 @@ test('a figure worked out here says so, and a printed one does not', () => {
 test('the boundaries are named where they are not of the census year', () => {
   for (const entry of entries) {
     const scheme = entry.geography.slice(-4);
-    if (scheme !== String(entry.year)) assert.match(entry.legendNote, new RegExp(`The boundaries are those of ${scheme}\\.`), entry.id);
+    if (scheme !== String(entry.year)) assert.ok(entry.noteFields ? entry.noteFields.some(([field, value]) => field === 'boundaries' && value === scheme) : entry.legendNote.includes(`The boundaries are those of ${scheme}.`), entry.id);
   }
 });

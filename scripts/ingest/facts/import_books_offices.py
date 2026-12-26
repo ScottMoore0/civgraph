@@ -121,6 +121,23 @@ SETS = {
             'A year or name a list lacks or prints wrongly is left out, not filled in. Written by scripts/ingest/facts/import_books_offices.py '
             '--set county-histories (w68-old-mayors, owner, 26 Dec 2026).'),
     },
+    'dib': {
+        'out': os.path.join(TENURES_DIR, 'dictionary-of-irish-biography-2009.json'),
+        'register': os.path.join(FACTS_DIR, 'dib-bishops-register.json'),
+        'ids': (920001, 920999),
+        'tag': '@w68-dib-bishops',
+        'description': (
+            'Bishops and archbishops of Irish sees, before 1536 and, for the Catholic Church and the Church of Ireland, after it, from the Dictionary of '
+            'Irish Biography (2009): a term only where the entry prints the see and a date. A start is the nomination, appointment or '
+            'provision; where the entry gives only the consecration, startBy is its date. An end is given only where the entry prints it '
+            'or the move to the next see does. The 16 terms before 1536 are of offices that name no church, "Bishop of Meath (before 1536)" '
+            '(owner, 26 Dec 2026: "I approve the terms of bishops"). Written by scripts/ingest/facts/import_books_offices.py --set dib (w68-offices, owner, 26 Dec 2026).'),
+    },
+}
+# A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
+SETTLED_PERSONS = {
+    ('100194', 'ie-minister-for-health', '1954'): (
+        '100105', 'name, party (FG) and the seat held in 1954 | the son: his father of the same name, a minister of 1948-51, died in 1953'),
 }
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
@@ -163,9 +180,18 @@ def register(persons, add, books):
     return ids
 
 
-def citation(c, words, dated, tag):
+def date_words(date):
+    """1669-12-01, 1867-02 or 1974 as the pages print a date: "1 December 1669", "February 1867", "1974"."""
+    months = ('January February March April May June July August September October November December').split()
+    year, month, day = (date.split('-') + ['', ''])[:3]
+    return ' '.join(p for p in (str(int(day)) if day else '', months[int(month) - 1] if month else '', year) if p)
+
+
+def citation(c, words, start_by, tag):
     fact = c['fact'] + tag
-    note = None if dated or not c.get('edition') else words[f"source_{c['edition']}"]
+    # Potter calls the list unreliable "for the Medieval, Tudor and Stuart periods": his words go only on terms before 1714.
+    late = c.get('edition') == 'potter-early' and (start_by or '') >= '1714'
+    note = None if not start_by or not c.get('edition') or late else words[f"source_{c['edition']}"].replace('{date}', date_words(start_by))
     out = {k: v for k, v in c.items() if k not in ('edition', 'fact')}
     out['fact'] = fact
     if note:
@@ -184,6 +210,7 @@ def main():
     tag, (first, last) = books['tag'], books['ids']
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
     from import_journal_offices import tenure_id   # noqa: E402
+    from import_ulster_directories import in_place   # noqa: E402
     # A person another set of books registered (registerKey) keeps that id and is not registered again.
     held = held_ids(books)
     here = [p for p in rows['persons'] if not p.get('registerKey')]
@@ -219,6 +246,7 @@ def main():
     tenures = []
     for r in rows['tenures']:
         pid = ids[r['person'][1:]] if r['person'].startswith('+') else r['person']
+        pid, proof = SETTLED_PERSONS.get((pid, r['officeId'], r.get('start')), (pid, None))
         if not re.fullmatch(r'[1-9]\d*', pid) or r['officeId'] not in have_o or bool(r.get('start')) == bool(r.get('startBy')):
             fail(f"{r['officeId']}: person {pid!r}, start {r.get('start')!r}, in post by {r.get('startBy')!r}")
         t = {'id': None, 'personId': pid, 'officeId': r['officeId'], 'start': r.get('start'), 'startPrecision': r.get('startPrecision')}
@@ -233,8 +261,8 @@ def main():
             t['note'] = ' · '.join(labels)
         elif r.get('title'):   # the post by its own name, where the office covers several ("Parliamentary Secretary to the Minister for Lands")
             t['note'] = r['title']
-        t['matchedBy'] = r['matchedBy']
-        t['citations'] = [citation(c, words, bool(r.get('start')), tag) for c in r['citations']]
+        t['matchedBy'] = r['matchedBy'].replace('name, party (FG) and the seats held in the period', proof) if proof else r['matchedBy']
+        t['citations'] = [citation(c, words, r.get('startBy'), tag) for c in r['citations']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['startBy'], t['id']))
@@ -250,7 +278,8 @@ def main():
     dump(books['out'], {'schemaVersion': 1, 'description': books['description'], 'tenures': tenures})
     dump(OFFICES_FILE, off)
     nc = load(NONCAND_FILE)
-    nc['persons'] = [p for p in nc['persons'] if not first <= int(p['personId']) <= last] + persons
+    mine = {p['personId']: p for p in persons}
+    nc['persons'] = in_place([p for p in nc['persons'] if p['personId'] in mine or not first <= int(p['personId']) <= last], mine, 'personId')
     dump(NONCAND_FILE, nc)
 
 

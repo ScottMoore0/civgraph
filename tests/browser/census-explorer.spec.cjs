@@ -8,7 +8,7 @@ const path = require('path');
 // otherwise passed through to the bucket. Without the local bundle the suite is skipped:
 // it needs `node scripts/ingest/census/build-census-explorer-bundle.mjs` to have been run.
 const ROOT = path.join(__dirname, '..', '..');
-const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-25.json');
+const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-26.json');
 const PXSTAT = process.env.CSO_PXSTAT_DIR || 'E:/from-D/cso-pxstat';
 // The fetch of 9 Dec 2026: new/ holds R2 data/cso-pxstat/2026-12-09/, revisions/ data/cso-pxstat/revisions/2026-12-09/.
 const PXSTAT_UPDATE = process.env.CSO_PXSTAT_UPDATE_DIR || 'D:/cso-pxstat-2026-12-09';
@@ -76,7 +76,7 @@ test.describe('Census Explorer', () => {
     await expect(page.locator('#panel-tables')).toBeVisible();
     await expect(page).toHaveURL(/#.*tab=tables/);
     await page.keyboard.press('End');
-    await expect(page.getByRole('tab', { name: 'Compare over time' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tab', { name: 'Ireland, 1821 and 1831' })).toHaveAttribute('aria-selected', 'true');
     await page.goBack();
     await expect(second).toHaveAttribute('aria-selected', 'true');
   });
@@ -184,4 +184,13 @@ test.describe('Census Explorer', () => {
       }
     });
   }
+
+  test('the counties of Ireland in 1821 and 1831 open as a table, with what the county pages print', async ({ page }) => {
+    await page.goto(PAGE + '#tab=ireland');
+    await page.getByRole('button', { name: 'Show the figures for 1821' }).click();
+    const viewer = page.locator('#viewer');
+    await expect(viewer.getByRole('row', { name: /^Ireland/ })).toContainText('6,801,827');
+    await expect(viewer).toContainText('Antrim, houses uninhabited, 1,515');
+    await expect(viewer.getByRole('link', { name: /Abstract of the answers and returns, 1821/ })).toHaveAttribute('href', 'https://archive.org/details/op1244109-1001');
+  });
 });

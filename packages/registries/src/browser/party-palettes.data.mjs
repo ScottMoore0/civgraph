@@ -102,10 +102,6 @@ export default {
    "#8e7cc3"
   ],
   [
-   "Christian Centrist Party",
-   "#8032cc"
-  ],
-  [
    "CISTA",
    "#d2b48c"
   ],
@@ -123,6 +119,18 @@ export default {
   ],
   [
    "Comhar Criostai / Christian Solidarity",
+   "#ffff99"
+  ],
+  [
+   "Christian Solidarity Party",
+   "#ffff99"
+  ],
+  [
+   "Christian Centrist Party",
+   "#ffff99"
+  ],
+  [
+   "Christian Centrist",
    "#ffff99"
   ],
   [
@@ -2136,6 +2144,7 @@ export default {
   "Loyalist",
   "National Party",
   "Nationalist Party",
+  "Protestant Unionist",
   "Republican",
   "United Unionist Coalition",
   "United Unionist",
@@ -2287,10 +2296,6 @@ export default {
   [
    "chamber-of-commerce",
    "#8e7cc3"
-  ],
-  [
-   "christian-centrist",
-   "#8032cc"
   ],
   [
    "christian-democrat",
@@ -2966,6 +2971,10 @@ export default {
   ],
   [
    "protestant-unionist",
+   "#d46a4c"
+  ],
+  [
+   "protestant-unionist-1985",
    "#d46a4c"
   ],
   [

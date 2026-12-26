@@ -1,5 +1,19 @@
 {
- "_note": "Tile sources that are not the byte-for-byte download of their map, and why (owner, 23 Dec 2026). The tile build (packages/maps-pipeline/src/source-download.mjs) refuses any other source, and refuses these if the file changes: `source` is the SHA-256 of the one file accepted. Each was compared with its download, area by area, on 23 Dec 2026. A new entry needs a reason; take one off when its map is drawn from the download.",
+ "_note": "Tile sources that are not the byte-for-byte download of their map, and why (owner, 23 Dec 2026). The tile build (packages/maps-pipeline/src/source-download.mjs) refuses any other source, and refuses these if the file changes: `source` is the SHA-256 of the one file accepted. Each was compared with its download, area by area, on 23 Dec 2026. A new entry needs a reason; take one off when its map is drawn from the download. `stale` lists working copies known not to be their map's download and not accepted: the build refuses them, npm run check:source-cache passes over them, and the list only shrinks.",
+ "stale": {
+  "dcc-dcc-public-bin-locations-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "dcc-enterprise-centres-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "eds-ulster-1986-vector": "The live tiles are built from this file, which calls one division Tantallon, as the census has since 1961; the download calls it Mountcharles. The map needs a download with the later name.",
+  "eds-ulster-1994-vector": "The live tiles are built from this file, which calls one division Tantallon, as the census has since 1961; the download calls it Mountcharles. The map needs a download with the later name.",
+  "eds-ulster-1997-vector": "The live tiles are built from this file, which calls one division Tantallon, as the census has since 1961; the download calls it Mountcharles. The map needs a download with the later name.",
+  "eds-ulster-2019-vector": "The live tiles are built from this file, which calls one division Tantallon, as the census has since 1961; the download calls it Mountcharles. The map needs a download with the later name.",
+  "hed-sites-and-monuments-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "ni-defence-heritage-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "ni-industrial-heritage-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "ni-listed-buildings-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "ni-scheduled-monument-areas-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild.",
+  "translink-rail-stations-vector": "The live tiles were built from another, newer file (Dec 2026); this working copy was never replaced. Take the download before a rebuild."
+ },
  "layers": {
   "admin-areas-1930-04-01-vector": {
    "source": "911f11105cf5ece9ac68671bce5184adfd2139d9c183ed9dadcaba39774a3bf3",
@@ -149,6 +163,42 @@
    "source": "3278b21afbc0854135d7a8882e531a2a75e41b0d895ab1b0c08a1db4456095f0",
    "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
+  "local-authorities-1930-vector": {
+   "source": "45c5f7201b4ef89be55b6eac3d2c33544e2b4917ee50c99237f0c9011db8ef23",
+   "why": "The download's lines, point for point (Phelim Birch's file of 25 July 2026). The words are as the site showed them before, until he is asked: Laoighis for Leix (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1931-vector": {
+   "source": "e2b55f9b608a42e521deaf6c1ee58cf19f1fdfeadfa86ed0fbb766bb30668ee0",
+   "why": "The download's lines, point for point (Phelim Birch's file of 25 July 2026). The words are as the site showed them before, until he is asked: Laoighis for Leix (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1941-vector": {
+   "source": "f06b34a629a19043eab4423132f53b7033620ad5047cc5bc574de0ce0ec6e990",
+   "why": "The download's lines, point for point (Phelim Birch's file of 25 July 2026). The words are as the site showed them before, until he is asked: Laoighis for Leix (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1942-vector": {
+   "source": "21c648ce54c4f1abbe9f79a844df4d7da50c28bb5d8592fa4c0d1433f0805b95",
+   "why": "The download's lines, point for point (Phelim Birch's file of 25 July 2026). The words are as the site showed them before, until he is asked: Laoighis for Leix (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1944-vector": {
+   "source": "4f0ae311a92e2faea9ed91bf4a9aecc287a90f7c9ec11afbb1165f693fef3729",
+   "why": "The download's lines, point for point (Phelim Birch's file of 25 July 2026). The words are as the site showed them before, until he is asked: Laoighis for Leix (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1950-vector": {
+   "source": "2cf43ae179c12a4fbfaf5fc93dfbb39ea400ab99e089afd29fa30cf693a5d06d",
+   "why": "The download's lines, point for point (Phelim Birch's file of 25 July 2026). The words are as the site showed them before, until he is asked: Laoighis for Leix (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1953-vector": {
+   "source": "ff2520390bc67aa7e0297e0223ff2e5b44b087037622eccdfed44430c82155d6",
+   "why": "The download's lines, point for point, and its words (Phelim Birch's file of 25 July 2026), but for Laoighis kept for his Leix until he is asked (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1955-vector": {
+   "source": "0056b0481c3895a45c3d11c47313c1267226c854e887d63d1aea2da6a0bfb272",
+   "why": "The download's lines, point for point, and its words (Phelim Birch's file of 25 July 2026), but for Laoighis kept for his Leix until he is asked (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
+  "local-authorities-1957-vector": {
+   "source": "8b67d2852ae8ec9a59d94915d69e173128b588a98c92cd02420bea56a424420d",
+   "why": "The download's lines, point for point, and its words (Phelim Birch's file of 25 July 2026), but for Laoighis kept for his Leix until he is asked (scripts/ingest/idb-phelim/council_maps_1930_80_sources.py)."
+  },
   "local-authorities-1994-vector": {
    "source": "733abded5d2f25331ced617b7cd54558f2bbc4a8c694e9f0f07adcb4dbb7ebd6",
    "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
@@ -188,10 +238,6 @@
   "pc-1948-vector": {
    "source": "c835b2fc49e3418475f0c5cc6b5ced2bb4451c374c1ee2fdf3ab637ecf8f455f",
    "why": "The same areas and columns as the download; the file was written another time."
-  },
-  "roi-1938-vector": {
-   "source": "aa36a3e2e9c40475b2424fc98f5062b3c8f488bbd5a4755f1acfecc709a1a37e",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (25 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "roi-gaeltacht-areas-vector": {
    "source": "70bb5e03f77288d89926558fa0ba8de3134053deef0eda13307dab3b45389d0f",

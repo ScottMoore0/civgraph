@@ -767,10 +767,58 @@ DECIDED_SEATS = {
     'irish-commons-member:126008:1797': ('irish-commons-drogheda', 'Returned in November 1797; unseated on petition and elected again on 16 March 1798'),
 }
 
+DIB = 'Dictionary of Irish Biography (Cambridge University Press for the Royal Irish Academy, 2009), '
+# Seats an article ends with the last parliament it names, where the member died in it (w68-offices, 26 Dec 2026): Hughes 1952 gives
+# Clutterbuck's seat as 1715-60 and Carey's as 1727-60, the years of the parliaments; they died in 1742 and 1757.
+# Foster's seat of 1783 has no end in the articles. tenure id -> (the end, how it ended, its citation)
+DECIDED_ENDS = {
+    'irish-commons-lisburn:901316:1715': ('1742-11-23', 'died', {
+        'kind': 'academic', 'title': 'The History of Parliament: the House of Commons 1715-1754, CLUTTERBUCK, Thomas (1697-1742)',
+        'url': 'https://www.historyofparliamentonline.org/volume/1715-1754/member/clutterbuck-thomas-1697-1742',
+        'fact': 'clutterbuck-death@w68-offices'}),
+    'irish-commons-clogher:901387:1727': ('1757-04-27', 'died', {
+        'kind': 'academic', 'title': 'The History of Parliament: the House of Commons 1715-1754, CAREY, Walter (1685-1757)',
+        'url': 'https://www.historyofparliamentonline.org/volume/1715-1754/member/carey-walter-1685-1757',
+        'fact': 'carey-death@w68-offices'}),
+    'irish-commons-dunleer:900803:1783': ('1790', None, {
+        'kind': 'book', 'title': DIB + 'vol. 8, PLUNKET, Katharine (1820-1932)', 'page': '160', 'url': None, 'fact': 'foster-of-dunleer@w68-offices'}),
+}
+
+
+# One record that held the seats of several men (w68-offices, 26 Dec 2026; owner, 23 Dec 2026: a weak join is split): a term dated
+# after the death, or in the childhood, of the man it was filed under. tenure id -> (the person, what the citation adds to the
+# term, the citation that names him); None where the term's own citations name him. The people are registered from 927001.
+DECIDED_HOLDERS = {
+    'irish-commons-naas:901307:1731': ('927001', {}, {
+        'kind': 'book', 'title': DIB + 'vol. 1, BOURKE, John (c.1700-1790)', 'page': '676', 'url': None, 'fact': 'burgh-of-oldtown@w68-offices'}),
+    'irish-commons-lanesborough:901307:by-1736-03-18': ('927002', {'start': '1727', 'startPrecision': 'year', 'end': '1758', 'endPrecision': 'year'}, {
+        'kind': 'book', 'title': DIB + 'vol. 2, BURGH, Thomas (1744-1810)', 'page': '11', 'url': None, 'fact': 'burgh-of-bert@w68-offices'}),
+    'irish-commons-drogheda:900435:1717-11-08': ('927003', {'end': '1726', 'endPrecision': 'year', 'ended': 'died'}, None),
+    'irish-commons-dunleer:900803:1790': ('927004', {}, None),
+    'irish-commons-dunleer:900803:by-1782': ('927005', {}, None),
+    'irish-commons-ennis:900803:by-1784': ('927005', {}, None),
+    'irish-commons-monaghan:125550:1761': ('927006', {}, None),
+}
+
 
 def file_decided_seats(tenures):
-    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it."""
+    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it, those of DECIDED_ENDS their end, and
+    those of DECIDED_HOLDERS their person and the id that follows from him."""
     for t in tenures:
+        if t['id'] in DECIDED_HOLDERS:
+            t['personId'], more, cite = DECIDED_HOLDERS[t['id']]
+            t.update(more)
+            if t['start']:
+                t.pop('startBy', None)
+            if cite:
+                t['citations'].append(dict(cite))
+            t['matchedBy'] = 'a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)'
+            t['id'] = f"{t['officeId']}:{t['personId']}:{t['start'] or 'by-' + t['startBy']}"
+        if t['id'] in DECIDED_ENDS:
+            t['end'], t['ended'], cite = DECIDED_ENDS[t['id']]
+            t['endPrecision'] = 'day' if len(t['end']) == 10 else 'year'
+            if cite not in t['citations']:
+                t['citations'].append(dict(cite))
         if t['id'] in DECIDED_SEATS:
             office, note = DECIDED_SEATS[t['id']]
             t['id'] = office + t['id'][len(t['officeId']):]

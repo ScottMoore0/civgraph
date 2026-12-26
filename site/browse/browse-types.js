@@ -64,7 +64,7 @@
  */
 /**
  * The People filter options (loadPersonFacets).
- * @typedef {{ facets: Record<string, Json[]>, partyBySpelling: Map<string, string>, partyNames: Map<string, string[]> }} PersonFacets
+ * @typedef {{ facets: Record<string, Json[]>, partyNames: Map<string, string[]> }} PersonFacets
  */
 /**
  * The graph's statements about one entity grouped by property (groupGraphStatements).

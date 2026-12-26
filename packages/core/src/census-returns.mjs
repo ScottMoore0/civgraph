@@ -23,7 +23,7 @@ export const RETURNS_FOLDER = 'data/census/derived/townlands/returns-2026-12-25'
 export const RETURNS_YEARS = /** @type {const} */ (['1901', '1911']);
 /**
  * The box's words (keys map.census_returns.* of data/i18n/strings/app.txt). The owner approved "No figure" in the cell and a
- * "Source" column (24 Dec 2026, the structured-labels table, 38-41); the two sources are drafts (data/owner-wording.json).
+ * "Source" column (24 Dec 2026, the structured-labels table, 38-41) and the two sources on 26 Dec 2026 (data/owner-wording.json).
  */
 export const RETURNS_TEXT = Object.freeze({
   noFigure: 'No figure',

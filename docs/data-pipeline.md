@@ -27,11 +27,14 @@ source credits on the site lead to no row; a broken row is named and set aside, 
   with after a stop (`scripts/lib/r2-second-copy.mjs`). A prefix that several rows name, such as
   `data/maps/`, is refused.
 - **Has a source changed?** `npm run holdings:watch` asks each source whose row has a `watch` and
-  whose month, quarter or year is up one small question, and writes the answer in `watch.seen`; it
+  whose week, month, quarter or year is up one small question, and writes the answer in `watch.seen`; it
   downloads nothing. `-- --list` shows what it knows without a request. It reads robots.txt first,
   gives no name, and marks a source by-hand at a refusal, a sign-in, a bot check or a robots.txt
   that bars it (`packages/intake/src/source-watch.mjs`). Set `watch.seen.held` to the date or
   version we hold when a new copy is fetched: a later answer than that is a new version.
+  A source that can have no new version (a book, a past census, a page we only cite) has its id
+  under the list's `settled`, by reason, so that a row with neither a watch nor a place there is one
+  nobody has decided on: give a new row one or the other. The usual period is a week.
 
 ### From a lead to the site
 

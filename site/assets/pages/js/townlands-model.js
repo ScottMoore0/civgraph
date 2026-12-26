@@ -15,9 +15,8 @@ export const YEARS = [1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911];
 export const BOOKS = [1851, 1891, 1901, 1911];
 export const TABLES = ['people', 'houses', 'land', 'about'];
 
-/** The page's two newer phrases (keys pages.townlands.* of data/i18n/strings/pages.txt; drafts for the owner in data/owner-wording.json). */
+/** The page's keyed phrase (pages.townlands.other_county of data/i18n/strings/pages.txt). */
 export const TOWNLAND_TEXT = Object.freeze({
-  booksDiffer: 'The census books give different numbers of people for {year}: {figures}.',
   otherCounty: '{book} (County {county})',
 });
 const KEY = /^tl-([a-z]+)-(\d+)$/;
@@ -139,11 +138,11 @@ export function sourcePages(row, county, counties = {}) {
   });
 }
 
-/** The years two books print differently, as the table words them: "8 in the 1891 book, 7 in the 1881 book".
- * @param {Row | undefined} row @returns {Array<{ year: string, figures: string }>} */
+/** The figures of the years two books print differently, one a book: the table has "1861: 8 in the 1891 book, 7 in the 1881 book".
+ * @param {Row | undefined} row @returns {Array<{ year: string, book: string, people: number }>} */
 export function bookDifferences(row) {
-  return String(row?.['Books_differ'] || '').split('; ').filter(Boolean).map((part) => {
+  return String(row?.['Books_differ'] || '').split('; ').filter(Boolean).flatMap((part) => {
     const at = part.indexOf(': ');
-    return { year: part.slice(0, at), figures: part.slice(at + 2) };
+    return [...part.slice(at + 2).matchAll(/([\d,]+) in the (\d{4}) book/g)].map(([, people = '', book = '']) => ({ year: part.slice(0, at), book, people: Number(people.replace(/,/g, '')) }));
   });
 }

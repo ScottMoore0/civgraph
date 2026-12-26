@@ -1,6 +1,7 @@
 // Stage: books, data entries, maps, elections and external sources -> Browse source records.
 import { normalizeLinks } from '../../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../../lib/source-availability.mjs';
+import { isWorkingKeyword, LISTED_SOURCE_TYPE } from '../../lib/listed-sources.mjs';
 import { statisticCsvs } from '@civgraph/map/public-map.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
@@ -80,7 +81,6 @@ function readerLicence(value) {
 function readerSourceCategory(value) {
   if (typeof value !== 'string') return value;
   const text = cleanText(value)
-    .replace(/^Medium-priority:\s*/i, '')
     .replace(/^Approved\s+(?=\S)/i, '');
   if (text === 'data-population') return 'Population data';
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -400,6 +400,33 @@ export function mergeDuplicateSources(sources) {
   }
   // a mergeable record has a title (foldTitle above)
   return merges.sort((a, b) => /** @type {string} */ (a.title).localeCompare(/** @type {string} */ (b.title)));
+}
+
+/**
+ * The listed sources' pages (scripts/lib/listed-sources.mjs): each one Civgraph has a map of links
+ * its maps, none cites its own page, and none shows a catalogue working code among its keywords,
+ * its own or a merged record's. A map that is named and not on the site stops the build. Mutates `sources`.
+ * @param {SourceRecord[]} sources  after mergeDuplicateSources
+ * @param {RawExternalSource[]} listed  data/database/medium-priority-publication-sources.json
+ * @param {MapRecord[]} maps  the public maps, their slugs final
+ */
+export function linkListedSources(sources, listed, maps) {
+  const mapsById = new Map(maps.map((map) => [map.id, map]));
+  const heldById = new Map(listed.map((record) => [record.id, record.civgraphMap?.maps || []]));
+  for (const source of sources) {
+    if (source.type !== LISTED_SOURCE_TYPE) continue;
+    source.keywords = normalizeArray(source.keywords).filter((keyword) => !isWorkingKeyword(keyword));
+    // An enrichment row names the record it was matched to: here that is this very page.
+    source.references = normalizeArray(source.references).filter((ref) => !(/^matched-(?:source|existing)-record$/.test(String(ref.role)) && String(ref.url).startsWith('/browse/sources/')));
+    const held = (heldById.get(source.id) || []).map((id) => {
+      const map = mapsById.get(id);
+      if (!map) throw new Error(`${source.id} names a map that is not on the site: ${id}`);
+      // A map named only by its date ("April 2023") is named with its group.
+      const dateOnly = /^(?:[A-Z][a-z]+ )?\d{4}$/.test(String(map.title));
+      return { kind: 'browse-map', id: map.slug, title: dateOnly && map.category ? `${map.category}, ${map.title}` : map.title };
+    });
+    if (held.length) source.relatedRecords = held;
+  }
 }
 
 /**

@@ -114,6 +114,7 @@ export interface ElectionsOutgoingAnswer {
     personId: string | null;
     personSlug: string | null;
     party: string | null;
+    partyId: string | null;
     colour: string | null;
     contest: string;
     contestSlug: string;
@@ -131,6 +132,7 @@ export interface ElectionsOutgoingAnswer {
     personId: string | null;
     personSlug: string | null;
     party: string | null;
+    partyId: string | null;
     colour: string | null;
     contest: string;
     contestSlug: string;

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { VOTERS_RELIGION_TEXT, boroughRows, boroughUrl, denominationRows, shareDigits } from '../../site/apps/elections/lib/voters-religion.js';
+import { HOPPEN_QUOTES, VOTERS_RELIGION_TEXT, boroughRows, boroughUrl, denominationRows, shareDigits } from '../../site/apps/elections/lib/voters-religion.js';
 import { votersReligionHtml } from '../../site/apps/elections/views/voters-religion.js';
 
 const data = JSON.parse(readFileSync(new URL('../../site/apps/elections/voters/boroughs-religion.json', import.meta.url), 'utf8'));
@@ -43,5 +43,7 @@ test('the page shows every row, every note and the source', () => {
   assert.match(html, /<dt>Hoppen’s sources<\/dt><dd>voters’ lists, newspapers, letters and party reports<\/dd>/);
   assert.match(html, /<td class="num">52\.6% \(52\.8% in his text\)<\/td>/);
   assert.ok(html.includes(VOTERS_RELIGION_TEXT.noteElectors));
+  // What his population column is, and the registers, in his own words with the page (owner, 26 Dec 2026).
+  for (const quote of Object.values(HOPPEN_QUOTES)) assert.ok(html.includes(quote), quote);
   assert.doesNotMatch(html, /These are the only boroughs|For Sligo in 1859/);
 });

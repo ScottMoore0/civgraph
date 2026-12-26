@@ -21,7 +21,7 @@ const card = {
 test('a card encodes to rows of the columns and decodes to the fields the page reads', () => {
   const encoder = memberEncoder();
   const member = encoder.member(card);
-  assert.deepEqual(MEMBER_COLUMNS, ['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title']);
+  assert.deepEqual(MEMBER_COLUMNS, ['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title', 'partySlug']);
   assert.equal(member[0], card.slug);
   assert.equal(member[1], card.name);
   assert.equal(member[3], null);

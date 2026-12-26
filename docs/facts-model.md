@@ -224,6 +224,21 @@ Added 26 December 2026 (owner instruction, stream w67-council-directories). `scr
 - **Town clerks** are of kind `official`; a commissioner who replaced a dissolved council is of kind `commissioner`.
 - **Not taken**: boards of guardians, clerks of the rural districts, harbour boards, committees and magistrates.
 
+## Bishops, sheriffs and life dates from the reference books (26 December 2026)
+
+Added 26 December 2026 (owner approvals of that day, stream w68-offices). Steps of the `facts` plugin; each second run writes the same files.
+
+- **`import_books_offices.py --set directories | dib | limerick`**: bishops and county high sheriffs from *Ireland: A Directory 1981* and *Who's Who, What's What and Where in Ireland* (1973); bishops from the *Dictionary of Irish Biography* (2009); the high sheriffs, sheriffs and bailiffs of Limerick from Potter (2007). Limerick city and county are two offices, and a bailiff is not a sheriff.
+- **Before 1536** a see is an office of its own that names no church: "Bishop of Meath (before 1536)" (owner, 26 Dec 2026: "I approve the terms of bishops").
+- **A see is an office of one church.** A bishop is loaded only where the entry names the see, the church and a date. Sees outside Ireland and entries that do not name the church are left out. A date of consecration is noted as one.
+- **`import_reference_dates.py --set dib | whos-who | officials`**, in that order: `data/elections/persons/reference-dates.json`. A date that a second work adds to an entry stands under `also`, with its own citation.
+- **Whose date of birth is shown** (`birth_date_rule.py`; owner, "Show dates of birth"): in full for every office-holder and elected member, living or not. A candidate never elected who held no office keeps the earlier rule.
+- **Where two works disagree**, only the part both give is held (1895, or April 1699), or no date where they share nothing.
+- **A more exact date** (`exact` in the rows): the Dictionary's day for a year already shown. The date and its citation become the Dictionary's; the first work's own reading stays in the entry (`also.<field>.first`), and `preferOver` and `hopGives` name what was shown before.
+- **`oneSource`** marks a date of someone who may be living that rests on Wikipedia or Wikidata alone (owner, "Include them, don't leave them out").
+- **`DECIDED_ENDS`** (`import_irish_parliament.py`): seats that an article ends with the parliament, though the member died in it, or leaves without an end.
+- **`DECIDED_HOLDERS`** (the same script) and **`SETTLED_PERSONS`** (`import_books_offices.py`): terms filed under a man who was dead, or a child, when they began. Each is given to the man a source names, or to a person of his own. The new people are 927001 to 927006.
+
 ## The heads of government, and the papers of stage 6 (23 December 2026)
 
 Added 23 December 2026 (owner approvals of that day, stream w64-papers). Three steps of the `facts` plugin, in this order, after every step that writes a tenure file.

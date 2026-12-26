@@ -7,9 +7,9 @@ bring onto the website, bring them onto the website"; stream w65-potter-boundary
 book gives one. No sentence of the book is held.
 
 A holder is joined to a person Civgraph holds only on two facts besides the name (HELD gives them for each); the rest
-are registered from 915001, in the book's order. Of a holder alive when the book was printed only the YEAR of birth is
-taken, and no occupation: the prepared rows carry no more, and this step stops if they do. A date is written only where
-the person's page shows none.
+are registered from 915001, in the book's order. A holder alive when the book was printed has the date of birth it
+prints (every one held an office: birth_date_rule.py; owner, 26 Dec 2026), and no occupation: the prepared rows carry none,
+and this step stops if they do. A date is written only where the person's page shows none.
 
 Inputs (outside the repository, prepared from the page images):
   --people   people.csv: name, person_id, born, died, living_in_2007, occupation, page
@@ -157,12 +157,13 @@ def main():
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
     from import_journal_offices import tenure_id   # noqa: E402
+    from import_ulster_directories import in_place   # noqa: E402
     people, terms = read_rows(a.people), read_rows(a.terms)
     if len(people) != 113 or len(terms) != 181 or {p['person_id'] for p in people if p['person_id']} != set(HELD):
         sys.exit(f'FAIL: the rows are not the 113 holders and 181 terms prepared: {len(people)}, {len(terms)}')
     for p in people:
-        if p['living_in_2007'] and (len(p['born']) > 4 or p['died'] or p['occupation']):
-            sys.exit(f"FAIL: {p['name']} was alive when the book was printed: only a year of birth may be given")
+        if p['living_in_2007'] and (p['died'] or p['occupation']):
+            sys.exit(f"FAIL: {p['name']} was alive when the book was printed: only a date of birth may be given")
 
     ids, fresh = {}, 0
     for p in people:
@@ -217,7 +218,7 @@ def main():
     # ---- dates of held persons, where the page shows none (one work per person)
     ref, wikidata = load(DATES_FILE), shown_dates()
     ref['people'] = {k: e for k, e in ref['people'].items() if e['source'] != SOURCE}
-    dated, checks = 0, []
+    dated, checks, fuller = 0, [], []
     for p in people:
         pid = p['person_id']
         if not pid or not (p['born'] or p['died']):
@@ -229,11 +230,16 @@ def main():
             if had and p[f]:
                 n = min(len(had), len(p[f]))
                 checks.append((had[:n] == p[f][:n], pid, p['name'], f, p[f], had))
-        new = {f: p[f] for f in ('born', 'died') if p[f] and not shown.get(f)}
+        # The book's day extends a year Wikidata gives (Tony Bromell; owner, 23 and 26 Dec 2026: full dates of birth of members and
+        # councillors, and the facts of this book).
+        longer = {f: shown[f] for f in ('born', 'died') if shown.get(f) and len(p[f]) > len(shown[f]) and p[f].startswith(shown[f] + '-')}
+        new = {f: p[f] for f in ('born', 'died') if p[f] and (f in longer or not shown.get(f))}
         if not new or other:
             continue
+        fuller += [f'{pid} {f}: {had} -> {p[f]}' for f, had in longer.items()]
         ref['people'][pid] = {'source': SOURCE, 'entry': display(p['name']), **new, 'page': p['page'],
-                              'matchedBy': HELD[pid], 'facts': ['limerick-mayors' + TAG]}
+                              'matchedBy': HELD[pid], 'facts': ['limerick-mayors' + TAG],
+                              **({'preferOver': {f: f'Wikidata gives {had}' for f, had in longer.items()}} if longer else {})}
         dated += 1
     ref['sources'][SOURCE] = {'title': f'{AUTHOR}, {WORK}', 'publisher': PUBLISHER, 'year': YEAR}
     ref['people'] = dict(sorted(ref['people'].items(), key=lambda kv: int(kv[0])))
@@ -251,6 +257,7 @@ def main():
     occ['people'] = dict(sorted(occ['people'].items(), key=lambda kv: int(kv[0])))
 
     print(f'{len(tenures)} tenures, {len(HELD)} held persons, {len(persons)} registered, {dated} date entries, {worked} occupations')
+    print('  extended:', '; '.join(fuller) or 'none')
     for ok, pid, name, f, book, had in checks:
         print(f"  {'agrees' if ok else 'DIFFERS'}: {pid} {name}, {f}: the book {book}, held {had}")
     if not a.write:
@@ -258,7 +265,8 @@ def main():
     dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
     dump(OFFICES_FILE, off)
     nc = load(NONCAND_FILE)
-    nc['persons'] = [q for q in nc['persons'] if not REGISTER_FROM <= int(q['personId']) <= REGISTER_TO] + persons
+    block = {q['personId']: q for q in persons}
+    nc['persons'] = in_place([q for q in nc['persons'] if q['personId'] in block or not REGISTER_FROM <= int(q['personId']) <= REGISTER_TO], block, 'personId')
     dump(NONCAND_FILE, nc)
     dump(DATES_FILE, ref)
     dump(OCC_FILE, occ)
