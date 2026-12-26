@@ -790,13 +790,25 @@ const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map(
 /** @type {Map<string, string>} */
 const groupOfElection = new Map();
 {
-  const rowsByKey = new Map(electionsOut.map((e) => [e.key, e]));
+  // A member's text may be in electionTexts (describeElection): the entry's is built from it all the same.
+  const rowsByKey = new Map(electionsOut.map((e) => [e.key, e.described ? { ...e, about: electionTexts[e.key] } : e]));
   for (const group of ELECTION_GROUPS) {
     const row = catalogueGroupRow(group, /** @type {Map<string, import('@civgraph/map/election-groups.mjs').GroupMemberRow>} */ (/** @type {unknown} */ (rowsByKey)));
     if (!row) continue;
     for (const member of row.members) groupOfElection.set(member.key, row.key);
     const seats = row.members.reduce((n, member) => n + (rowsByKey.get(member.key)?.seats || 0), 0);
-    electionsOut.push({ ...row, seats });
+    /** @type {ElectionOut} */
+    const rec = { ...row, seats };
+    // Where a member's text is read when it is opened, so is the entry's, under the entry's key: the
+    // members are not listed, so nothing would ask for theirs.
+    const later = row.members.filter((member) => rowsByKey.get(member.key)?.described);
+    if (later.length && row.about) {
+      delete rec.about;
+      rec.described = true;
+      electionTexts[row.key] = /** @type {import('../../lib/election-about.mjs').ElectionAbout} */ (row.about);
+      for (const member of later) delete electionTexts[member.key];
+    }
+    electionsOut.push(rec);
   }
   const kept = electionsOut.filter((e) => !groupOfElection.has(e.key)).sort(compareElectionsNewestFirst);
   electionsOut.splice(0, electionsOut.length, ...kept);

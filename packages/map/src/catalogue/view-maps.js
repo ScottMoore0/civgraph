@@ -524,18 +524,25 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
  * What a row or an election is (data/catalogue/descriptions.json): its paragraphs, a quotation and a
  * short table where it has them (data/catalogue/row-facts.json), then its links,
  * then who wrote it ("Description: Phelim Birch"). The source lists under a row's heading are shown
- * where `sources` is asked for: on a map's Details page, not in the opened row.
+ * where `sources` is asked for: on a map's Details page, not in the opened row. A grouped entry's
+ * elections are shown one after another, each under its label.
  * @param {CatalogueAbout | undefined} about
  * @param {{ heading?: string, sources?: boolean }} [options]
+ * @returns {string}
  */
 export function aboutHtml(about, { heading = '', sources = false } = {}) {
+  if (about?.members?.length) {
+    const { members, ...own } = about;
+    return `<div>${aboutHtml(own, { heading, sources })}${members.map((m) => aboutHtml(m, { heading: m.label, sources })).join('')}</div>`;
+  }
+  const title = heading ? `<span class="cn-label">${esc(heading)}</span>` : '';
   const why = about?.context;
   const context = why?.text?.length || why?.quotations?.length ? `<span class="cn-label">Context</span>${(why.text || []).map((p) => `<p>${esc(p)}</p>`).join('')}${why.by ? `<p class="cn-about__by">Context: ${esc(why.by)}</p>` : ''}${quotations(why.quotations)}` : '';
   const facts = about ? rowFactsHtml(about, esc) : '';
-  if (!about?.text?.length && !(about && facts)) return context && `<div class="cn-about">${context}</div>`;
+  if (!about?.text?.length && !(about && facts)) return context && `<div class="cn-about">${title}${context}</div>`;
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${facts}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
+  return `<div class="cn-about">${title}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${facts}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
 }
 
 /**

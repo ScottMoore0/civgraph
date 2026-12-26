@@ -48,10 +48,14 @@ import electionGroupSlice from '../../registries/src/browser/election-groups.mjs
  * A member as the catalogue's row lists it: its key, label and title (for its results page link).
  * @typedef {{ key: string, label: string, title: string, date: string }} CatalogueGroupMember
  */
-/** @typedef {{ text?: string[], links?: { label: string, url: string }[] }} GroupAbout */
+/**
+ * What a member says of itself: a description or a results text, a Context section, or both.
+ * @typedef {{ text?: string[], links?: { label: string, url: string }[], by?: string, credit?: string, context?: object }} MemberAbout
+ */
+/** An entry's: its own or its one member's as it stands, or each member's whole under its label. @typedef {MemberAbout & { members?: (MemberAbout & { label: string })[] }} GroupAbout */
 /**
  * What the catalogue build reads of an election's row.
- * @typedef {{ key: string, title: string, body: string, bodySlug: string, date: string, scope?: string, thumb?: string, about?: GroupAbout }} GroupMemberRow
+ * @typedef {{ key: string, title: string, body: string, bodySlug: string, date: string, scope?: string, thumb?: string, about?: MemberAbout }} GroupMemberRow
  */
 
 /** The body an entry is opened under (with its id as the date): `electionBody=Group&electionDate=<id>`. */
@@ -224,21 +228,24 @@ function fallbackOf(expression) {
 }
 
 /**
- * The description an entry shows: its own, else its members' (one member's as it stands; several
- * each led by its label).
+ * What an entry says: its own description, else its members' (one member's as it stands; several
+ * each whole, with its writer and its Context section, under its label). Under its own description
+ * come the members' Context sections: once where they are the same, else each under its label.
  * @param {ElectionGroup} group
- * @param {{ label: string, about?: GroupAbout | undefined }[]} members
+ * @param {{ label: string, about?: MemberAbout | undefined }[]} members
  * @returns {GroupAbout | null}
  */
 export function groupAbout(group, members) {
-  if (group.about) return group.about;
-  const described = members.filter((member) => member.about?.text?.length);
+  if (group.about) {
+    const contexts = members.flatMap(({ label, about }) => (about?.context ? [{ label, context: about.context }] : []));
+    if (!contexts.length) return group.about;
+    const same = new Set(contexts.map((member) => JSON.stringify(member.context))).size === 1;
+    return same ? { ...group.about, context: /** @type {{ context: object }} */ (contexts[0]).context } : { ...group.about, members: contexts };
+  }
+  const described = members.filter((member) => member.about);
   if (!described.length) return null;
   if (described.length === 1) return /** @type {GroupAbout} */ (described[0]?.about);
-  return {
-    text: described.flatMap((member) => (member.about?.text || []).map((paragraph, i) => (i ? paragraph : `${member.label}: ${paragraph}`))),
-    links: described.flatMap((member) => member.about?.links || [])
-  };
+  return { members: described.map((member) => ({ label: member.label, ...member.about })) };
 }
 
 /**

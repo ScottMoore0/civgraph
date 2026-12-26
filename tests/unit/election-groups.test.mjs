@@ -159,10 +159,17 @@ test('groupAbout and catalogueGroupRow: one row for the members, with their link
   assert.equal(row.scope, undefined, 'held in two places, so no single scope');
   assert.equal(row.thumb, 'map-a');
   assert.deepEqual(row.members.map((m) => [m.key, m.label, m.title]), [['a__2000-05-02', 'A', '2000 A election'], ['b__2000-05-01-x', 'B', '2000 B election']]);
-  // One member described: its text as it stands. Several: each led by its label. Its own: that.
+  // One member described: its text as it stands. Several: each whole under its label, a Context section alone among them. Its own: that.
   assert.deepEqual(row.about, { text: ['About A.'], links: [{ label: 'A', url: 'https://example.org/a' }] });
-  assert.deepEqual(groupAbout(SAMPLE, [{ label: 'A', about: { text: ['One.', 'Two.'] } }, { label: 'B', about: { text: ['Three.'] } }])?.text, ['A: One.', 'Two.', 'B: Three.']);
+  const context = { quotations: [{ text: 'Quoted.' }] };
+  assert.deepEqual(groupAbout(SAMPLE, [{ label: 'A', about: { text: ['One.', 'Two.'], by: 'Phelim Birch', context } }, { label: 'B', about: { context } }]),
+    { members: [{ label: 'A', text: ['One.', 'Two.'], by: 'Phelim Birch', context }, { label: 'B', context }] });
   assert.deepEqual(groupAbout({ ...SAMPLE, about: { text: ['Own.'] } }, [{ label: 'A', about: { text: ['One.'] } }]), { text: ['Own.'] });
+  // Its own description keeps the members' Context sections: once where they are the same.
+  assert.deepEqual(groupAbout({ ...SAMPLE, about: { text: ['Own.'] } }, [{ label: 'A', about: { text: ['One.'], context } }, { label: 'B', about: { context } }]), { text: ['Own.'], context });
+  const other = { quotations: [{ text: 'Another.' }] };
+  assert.deepEqual(groupAbout({ ...SAMPLE, about: { text: ['Own.'] } }, [{ label: 'A', about: { context } }, { label: 'B', about: { context: other } }]),
+    { text: ['Own.'], members: [{ label: 'A', context }, { label: 'B', context: other }] });
   assert.equal(groupAbout(SAMPLE, [{ label: 'A' }]), null);
   assert.equal(catalogueGroupRow(SAMPLE, new Map()), null);
 });
