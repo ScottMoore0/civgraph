@@ -94,7 +94,7 @@ test('the catalogue rows whose maps have different makers carry their groups', (
   const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
   const admin = rowCreditLine(row('local-government-administrative-areas'));
-  assert.match(admin, /^Scott Moore; derived from Paddy Matthews' .* · XrysD \(04 Jul 1966 edition\)$/);
+  assert.match(admin, /^Scott Moore; derived from Paddy Matthews' .*; derived from XrysD's .* · XrysD \(04 Jul 1966 edition\) · Scott Moore; derived from Paddy Matthews' .* \(01 Apr 1930 edition\)$/);
   assert.doesNotMatch(admin, /XrysD; derived/);
   const nuts = row('census-nuts-2-regions');
   assert.ok(nuts.credits.length >= 3, 'the NUTS row: Tailte Éireann and OSNI, Tailte Éireann, the CSO and OSNI');
@@ -158,7 +158,7 @@ test('every catalogue row and map keeps, collapsed, each person its full credit 
   for (const [id, m] of Object.entries(catalogue.maps)) check(/** @type {{ provider?: string[], derivedFrom?: string[] }} */ (m), id);
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
   assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'Birch, TÉ, LPS (OSNI), CSO');
-  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews · XrysD (04 Jul 1966 edition)');
+  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews and XrysD · XrysD (04 Jul 1966 edition) · Moore; derived from Paddy Matthews (01 Apr 1930 edition)');
 });
 
 test("a row's own short credit is its collapsed line; without one the compact credit stands", () => {

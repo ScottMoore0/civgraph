@@ -36,7 +36,7 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "csv": "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
@@ -120,7 +120,7 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "csv": "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
@@ -210,11 +210,11 @@
     {
      "label": "The National Archives, Ireland, permission to reuse the 1926 census",
      "url": "https://nationalarchives.ie/search-the-1926-census-2/permission-to-reuse-census-1926/",
-     "note": "This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+     "note": "This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Please see further: https://nationalarchives.ie/collections/search-the-1926-census/"
     }
    ],
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "csv": "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
@@ -260,8 +260,8 @@
     "column": "Under_15_or_not_1926",
     "label": "people known to be under 15 or not"
    },
-   "noFigureNote": "No figure, or fewer than ten people in the group.",
-   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. Where no age can be read, the other answers on the form show whether someone is under 15."
+   "noFigureNote": "Blank divisions have no confirmed figure.",
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   },
   {
    "id": "roi-1926-aged-65-returns-ded",
@@ -305,11 +305,11 @@
     {
      "label": "The National Archives, Ireland, permission to reuse the 1926 census",
      "url": "https://nationalarchives.ie/search-the-1926-census-2/permission-to-reuse-census-1926/",
-     "note": "This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+     "note": "This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Please see further: https://nationalarchives.ie/collections/search-the-1926-census/"
     }
    ],
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded-ages-2026-12-26.csv",
+   "csv": "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
@@ -355,7 +355,7 @@
     "column": "Age_answered_1926",
     "label": "people whose age is known"
    },
-   "noFigureNote": "No figure, or fewer than ten people in the group.",
+   "noFigureNote": "Blank divisions have no confirmed figure.",
    "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   }
  ]
