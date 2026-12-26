@@ -342,6 +342,21 @@ test('the double-spelled divisions take their official DED names: every round re
 // The contest files the November 2026 council rounds deleted, renamed or refiled (12cd5ac496,
 // 22c749eecb): their published addresses answer 301 to where the content lives now.
 const RETIRED = new Map([
+  // Skibbereen and Muinebeag, misspelt in twelve council contests (owner, 25 Dec 2026)
+  ['ireland-local-1960-06-23-mhuinebeag', 'ireland-local-1960-06-23-muinebeag'],
+  ['ireland-local-1967-06-28-mhuinebeag', 'ireland-local-1967-06-28-muinebeag'],
+  ['ireland-local-1974-06-18-muinebhheag', 'ireland-local-1974-06-18-muinebheag'],
+  ['ireland-local-1974-06-18-skibereen', 'ireland-local-1974-06-18-skibbereen'],
+  ['ireland-local-1979-06-07-muinebhheag', 'ireland-local-1979-06-07-muinebeag'],
+  ['ireland-local-1979-06-07-skibereen', 'ireland-local-1979-06-07-skibbereen'],
+  ['ireland-local-1985-06-20-muinebhheag', 'ireland-local-1985-06-20-muinebeag'],
+  ['ireland-local-1985-06-20-skibereen', 'ireland-local-1985-06-20-skibbereen'],
+  ['ireland-local-1991-06-27-muinebhheag', 'ireland-local-1991-06-27-muinebeag'],
+  ['ireland-local-1991-06-27-skibereen', 'ireland-local-1991-06-27-skibbereen'],
+  ['ireland-local-1999-06-10-muinebhheag', 'ireland-local-1999-06-11-muinebeag'],
+  ['ireland-local-1999-06-10-skibereen', 'ireland-local-1999-06-11-skibbereen'],
+  ['ireland-local-1999-06-11-muinebhheag', 'ireland-local-1999-06-11-muinebeag'],
+  ['ireland-local-1999-06-11-skibereen', 'ireland-local-1999-06-11-skibbereen'],
   ['belfast-rural-district-council-1936-06-04-dundonald', 'castlereagh-rural-district-council-1936-06-04-dundonald'],
   ['dungannon-rural-district-council-1952-06-05-aughnacloy', 'dungannon-rural-district-council-1952-06-05-clonaneese'],
   ['newry-no-1-rural-district-council-1949-06-02-dromore', 'newry-no-1-rural-district-council-1949-06-02-damolly'],
