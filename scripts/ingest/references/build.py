@@ -21,7 +21,7 @@ for i, f in enumerate(sorted(glob.glob(f"{BASE}/{PRE}_[0-9].sqlite"))):
 LAW = re.compile(r"^\W*(?:\[(?:18|19|20)\d\d\]|\((?:18|19|20)\d\d\))\s(?:\d+\s)?(?:EWHC|EWCA|UKHL|UKSC|UKPC|IEHC|IESC|IECA|NICA|NIQB|NICh|All ER|BLR|QB|AC|WLR|IR|ILRM|NI|ECR|CSOH|CSIH)\b")
 db.create_function("law", 1, lambda x: bool(LAW.match(x or "")))
 print("neutral law citations read as books", db.execute("update refs set cls='legal-case', p_type=null, p_authors=null, p_title=null, p_container=null, work_key=null where cls in ('book','article','chapter','unparsed') and law(printed)").rowcount)
-OFF = re.compile(r"^[a-z][^“”‘\"()\d:/]{3,70},? (?:in )?(?:1[5-9]|20)\d\d(?:[-–]\d{1,4})?(?:, (?:1[5-9]|20)\d\d(?:[-–]\d{1,4})?)*\W*$"); db.create_function("office", 1, lambda x: bool(OFF.match(x or "")))
+OFF = re.compile(r"^[a-z][^“”‘\"()/:\d]{3,70},? (?:in )?(?:1[5-9]|20)\d\d(?:[-–]\d{1,4})?(?:, (?:1[5-9]|20)\d\d(?:[-–]\d{1,4})?)*\W*$"); db.create_function("office", 1, lambda x: bool(OFF.match(x or "")))
 db.execute("insert into remarks select paper,block,part,pdf_page,kind,note_no,printed from refs where cls='unparsed' and office(printed)"); print("offices held, not references", db.execute("delete from refs where cls='unparsed' and office(printed)").rowcount)
 NSP = re.compile(r"(?<=[a-z])(?=(?:Journal|News|Times|Independent|Press|Herald|Weekly|Telegraph|Reporter|Examiner|Chronicle|Post|Mail|Express|Champion|Gazette|Leader|People|Star|Sentinel)\b)"); db.create_function("nsp", 1, lambda x: NSP.sub(" ", x) if x else x)
 db.execute("update archive_refs set repo=nsp(repo), norm=nsp(norm) where cls='newspaper'"); db.commit()
