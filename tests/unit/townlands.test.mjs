@@ -91,8 +91,10 @@ test('the statistics: 32 counties each, one table a county, and columns the tabl
   }
 });
 
-test('which printed lines are a townland\'s, and when a figure stands (history_townlands_test.py)', (t) => {
-  const run = spawnSync(process.env.CIVGRAPH_PYTHON || 'python', [path.join(REPO_ROOT, 'scripts/ingest/census/history_townlands_test.py')], { encoding: 'utf8' });
-  if (run.error) return t.skip(`no python (${run.error.message})`);
-  assert.equal(run.status, 0, run.stderr);
-});
+for (const [what, file] of [['which printed lines are a townland\'s, and when a figure stands', 'history_townlands_test.py'], ['the readings made to fill gaps', 'history_townland_gaps_test.py']]) {
+  test(`${what} (${file})`, (t) => {
+    const run = spawnSync(process.env.CIVGRAPH_PYTHON || 'python', [path.join(REPO_ROOT, 'scripts/ingest/census', file)], { encoding: 'utf8' });
+    if (run.error) return t.skip(`no python (${run.error.message})`);
+    assert.equal(run.status, 0, run.stderr);
+  });
+}

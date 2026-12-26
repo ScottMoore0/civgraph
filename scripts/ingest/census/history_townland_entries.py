@@ -1,5 +1,5 @@
 """The statistics of the townland and civil parish tables (history_townlands.py, history_parish_religion.py):
-writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-2/index.json.
+writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-3/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
 import json
@@ -11,7 +11,7 @@ from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
-FOLDER = 'data/census/derived/townland-tables-2'
+FOLDER = 'data/census/derived/townland-tables-3'
 NI = ('antrim', 'armagh', 'down', 'fermanagh', 'londonderry', 'tyrone')
 COUNTIES = sorted((*NI, 'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin', 'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
                    'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan', 'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford',
