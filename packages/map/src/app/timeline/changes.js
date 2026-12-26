@@ -318,7 +318,9 @@ export class TimelineChangeMethods {
     const ha = this.formatHectares(change?.ha);
     /** @param {unknown} names @param {string} fallback */
     const list = (names, fallback) => {
-      const all = [...new Set((Array.isArray(names) ? names : []).map((name) => this.timelineChangeName(name)).filter(Boolean))];
+      const each = (Array.isArray(names) ? names : []).map((name) => this.timelineChangeName(name)).filter(Boolean);
+      // Two units of one name are both named: "KILBARRY divided into KILBARRY and KILBARRY".
+      const all = change?.sameName ? each : [...new Set(each)];
       if (all.length < 2) return all[0] || fallback;
       const others = all.slice(0, -1).join(', ');
       const last = all[all.length - 1];
