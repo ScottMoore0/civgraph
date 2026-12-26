@@ -4274,6 +4274,11 @@ body.test2-election-collapsed .election-pane__peek {
 .census-returns__note { margin: var(--space-2) 0; font-size: var(--text-sm); }
 .census-returns__place > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 44px; cursor: pointer; font-size: var(--text-sm); }
 .census-returns__place > summary > b { white-space: nowrap; }
+/* The returns of about 1659 (packages/map/src/views/returns-1659.mjs) share the box above. */
+[data-returns-1659] .census-returns__table > caption { padding-block-start: var(--space-3); font-weight: var(--weight-semibold); text-align: start; }
+.returns-1659__people { margin: 0; font-size: var(--text-sm); }
+.returns-1659__people > dt { margin-block-start: var(--space-2); font-weight: var(--weight-semibold); }
+.returns-1659__people > dd { margin: 0; overflow-wrap: anywhere; }
 
 #catalogueDetailView .catalogue-detail__meta-value {
   min-width: 0;

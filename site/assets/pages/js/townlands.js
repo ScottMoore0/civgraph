@@ -109,7 +109,8 @@ function detailHtml(people, data, county) {
       ${unclear ? html`<p>Figures marked “unclear” may be misread, or may cover only part of the townland. We could not confirm them from the printed totals or from another census book.</p>` : ''}
       <p>Towns and villages are often counted on a line of their own, and are then not included here.</p>
     </div>
-    <div id="tl-returns"></div>`;
+    <div id="tl-returns"></div>
+    <div id="tl-1659"></div>`;
 }
 
 /** @param {Row[]} rows */

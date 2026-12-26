@@ -640,6 +640,16 @@ export default {
    ]
   ],
   [
+   "irish-manuscripts-commission",
+   "Irish Manuscripts Commission",
+   "IMC",
+   [
+    "Irish Manuscripts Commission"
+   ],
+   "IE",
+   ""
+  ],
+  [
    "nli",
    "National Library of Ireland",
    "NLI",
