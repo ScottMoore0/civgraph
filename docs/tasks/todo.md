@@ -5,7 +5,7 @@
   - Verification plan: prove `node scripts/build-already-on-site-enrichment-records.mjs` reads from a tracked or documented reproducible input without relying on ignored local `tasks/` state.
 - [ ] Make ignored generator inputs reproducible.
   - Task: audit scripts that read git-ignored `tasks/` files and either move sanitized copies into tracked data/review-input locations or add deterministic regeneration from documented external source inputs.
-  - Guardrails: do not commit local filesystem paths, address-granular datasets, or the withheld sensitive review row; keep raw/local artifacts outside public outputs.
+  - Guardrails: do not commit local filesystem paths, private datasets, or the withheld sensitive review row; keep raw/local artifacts outside public outputs.
   - Verification plan: run focused sensitive-term/local-path scans over tracked additions and generated sidecars.
 - [ ] Document the data source chain.
   - Task: add `docs/data-pipeline.md` listing each portable input artifact, its producer, the external source location category, and the consuming generator.
@@ -67,43 +67,43 @@
 # PRONI Full eCatalogue Listing Index Crawl
 
 - [ ] Run the improved PRONI fast indexer across the full Browse tree.
-  - Task: index all PRONI eCatalogue Browse listing records into `D:\PRONI\eCatalogue\...`, continuing until the Browse tree is exhausted rather than stopping at a small probe cap.
+  - Task: index all PRONI eCatalogue Browse listing records into `PRONI\eCatalogue\...`, continuing until the Browse tree is exhausted rather than stopping at a small probe cap.
   - Scope: listing/index rows only, not full record-detail capture; no website publication; no C-drive output for crawl data.
-  - Safety: verify long-run queue termination, use PRONI Browse traversal, stop/report if blocked/throttled/failure responses occur, and write progress/failure/summary artifacts under `D:\PRONI\eCatalogue\full-index\...`.
+  - Safety: verify long-run queue termination, use PRONI Browse traversal, stop/report if blocked/throttled/failure responses occur, and write progress/failure/summary artifacts under `PRONI\eCatalogue\full-index\...`.
   - Verification plan: start the full crawl in an observable session, monitor `records-index.jsonl`, `events.jsonl`, `failures.jsonl`, and summary/progress output, and report throughput and current count.
 
 # PRONI Node Fast Indexer Throughput Expansion
 
 - [x] Implement six further PRONI rows/sec improvements beyond the PowerShell `DiscoverIndex` ceiling.
-  - Task: add a separate high-throughput Node fast-indexing path while preserving Browse-only traversal, D-drive output, bounded probes, and the existing full-detail capture path.
+  - Task: add a separate high-throughput Node fast-indexing path while preserving Browse-only traversal, local output, bounded probes, and the existing full-detail capture path.
   - Scope: implement the six requested improvements: async hot path outside PowerShell, branch discovery vs row indexing separation, snapshot-first/local-parse support, hybrid partitioning, endpoint/page-size probe guardrails, and bounded adaptive throughput/correctness probes.
-  - Constraints: do not run a full 1.5m-record crawl; stop if blocked/throttled/error responses appear; write live outputs under `D:\PRONI\eCatalogue\crawler-probes\...`; do not publish scraped data to the website.
+  - Constraints: do not run a full 1.5m-record crawl; stop if blocked/throttled/error responses appear; write live outputs under `PRONI\eCatalogue\crawler-probes\...`; do not publish scraped data to the website.
   - Verification plan: syntax-check new tooling, run bounded live Browse probes, inspect rows/sec/failures/blocked counts, and commit only scoped crawler/tooling files.
   - Completed: added `scripts/ingest/proni/proni-fast-indexer.mjs`, a Node-based Browse indexer with async HTTP/session handling, separate branch discovery/listing-index/local-parse/probe modes, optional page snapshots, hybrid queue or in-session traversal, endpoint/page-size probing, bounded worker/global rate controls, failure JSONL logging, and detail-sample correctness checks.
-  - Verification evidence: `node --check scripts/ingest/proni/proni-fast-indexer.mjs` passed; probe run `D:\PRONI\eCatalogue\crawler-probes\fast-index-node-20260627-201651` found no Browse page-size control; bounded in-session live run `D:\PRONI\eCatalogue\crawler-probes\fast-index-node-insession-20260627-202028` indexed 3,000 rows in 5.009 seconds = 598.91 rows/sec, with 0 failures and detail samples matching expected PRONI references; snapshot-first/local-parse run `D:\PRONI\eCatalogue\crawler-probes\fast-index-node-snapshot-20260627-202156` plus `...-local` parsed 200 saved rows locally at 7,630 rows/sec.
+  - Verification evidence: `node --check scripts/ingest/proni/proni-fast-indexer.mjs` passed; probe run `PRONI\eCatalogue\crawler-probes\fast-index-node-20260627-201651` found no Browse page-size control; bounded in-session live run `PRONI\eCatalogue\crawler-probes\fast-index-node-insession-20260627-202028` indexed 3,000 rows in 5.009 seconds = 598.91 rows/sec, with 0 failures and detail samples matching expected PRONI references; snapshot-first/local-parse run `PRONI\eCatalogue\crawler-probes\fast-index-node-snapshot-20260627-202156` plus `...-local` parsed 200 saved rows locally at 7,630 rows/sec.
 
 # PRONI DiscoverIndex Throughput Tuning
 
 - [x] Maximise safe record index row throughput for PRONI Browse discovery.
   - Task: run bounded live `DiscoverIndex` probes with higher worker/rate settings, identify the fastest clean aggregate indexed-record throughput, and make code-level tuning changes only where they improve safe throughput.
-  - Constraints: write probe outputs to `D:\PRONI\eCatalogue\crawler-probes\...`; do not run a full corpus crawl; stop/escalate if blocked responses or provider errors appear; keep full record detail capture separate from indexing.
+  - Constraints: write probe outputs to `PRONI\eCatalogue\crawler-probes\...`; do not run a full corpus crawl; stop/escalate if blocked responses or provider errors appear; keep full record detail capture separate from indexing.
   - Verification plan: compare summary JSON files for indexed rows/sec, branch/page discovery rates, failures, and blocked responses; run parser/diff checks if code changes are made.
   - Completed: ran bounded live probes across 4, 8, 12, 16, 18, 20, and 24 worker profiles with progressively higher global/worker request rates and buffered index output.
   - Result: best clean profile was 16 workers, `GlobalRps=120`, `WorkerRps=12`, `MaxGlobalRps=160`, `BufferSize=2500`, `MaxPagesPerBranch=35`, with 4,493 index rows in 44.915 seconds = 100.034 indexed rows/sec.
-  - Verification evidence: the best run at `D:\PRONI\eCatalogue\crawler-probes\discover-index-speed-w16-g120-long\summary.json` reported 0 worker failures and 0 blocked responses. Higher-rate 16-worker and 18/20/24-worker profiles were clean but slower, so the bottleneck is now traversal/job overhead rather than provider blocking.
+  - Verification evidence: the best run at `PRONI\eCatalogue\crawler-probes\discover-index-speed-w16-g120-long\summary.json` reported 0 worker failures and 0 blocked responses. Higher-rate 16-worker and 18/20/24-worker profiles were clean but slower, so the bottleneck is now traversal/job overhead rather than provider blocking.
 
 - [x] Implement PRONI DiscoverIndex architecture improvements 1-6 beyond the current ~100 indexed rows/sec ceiling.
   - Task: research and implement the six agreed improvements: page-size probing, dynamic branch/page work distribution, lower global pacing overhead, two-stage snapshot/index mode, direct endpoint reconstruction research, and bounded throughput/correctness probes.
-  - Constraints: write live probes to `D:\PRONI\eCatalogue\crawler-probes\...`; do not start an unbounded full-corpus crawl; stop if blocked/throttled/error responses appear; keep full detail capture separate from listing-index discovery.
+  - Constraints: write live probes to `PRONI\eCatalogue\crawler-probes\...`; do not start an unbounded full-corpus crawl; stop if blocked/throttled/error responses appear; keep full detail capture separate from listing-index discovery.
   - Verification plan: run bounded live probes before and after code changes, inspect `summary.json` files for indexed rows/sec, failures, blocked responses, and mismatch/error counts; run PowerShell parser checks and scoped diffs for any crawler edits.
   - Completed: inspected saved PRONI Browse page snapshots and found no safe page-size/page-length control. The Browse results grid exposes fixed rows plus First/Previous/Next/Last navigation, so page-size expansion is not a currently available speed lever.
-  - Completed: tested the rate-lock bottleneck by running bounded `DiscoverIndex` probes with `GlobalRps=0`. Best observed clean probe before code edits was 16 workers, `WorkerRps=32`, `BufferSize=2500`, no snapshots, 4,493 requested rows and 224.677 indexed rows/sec, with 0 failures and 0 blocked responses at `D:\PRONI\eCatalogue\crawler-probes\discover-index-speed-w16-noglobal-w32-20260627-192017\summary.json`.
+  - Completed: tested the rate-lock bottleneck by running bounded `DiscoverIndex` probes with `GlobalRps=0`. Best observed clean probe before code edits was 16 workers, `WorkerRps=32`, `BufferSize=2500`, no snapshots, 4,493 requested rows and 224.677 indexed rows/sec, with 0 failures and 0 blocked responses at `PRONI\eCatalogue\crawler-probes\discover-index-speed-w16-noglobal-w32-20260627-192017\summary.json`.
   - Completed: added `-DiscoverIndexStrategy LetterSplit|DynamicQueue`. `LetterSplit` preserves the fastest independent-root path. `DynamicQueue` adds a shared branch queue with active-worker accounting, restartable queue state, dedupe, and bounded branch/record caps for imbalanced full-corpus discovery.
   - Completed: hardened the shared lock helper used by queue/rate files. PowerShell wraps `[IO.File]::Open` lock contention in a method-invocation exception, so the retry now detects wrapped IO exceptions, waits with jitter, and retries for up to 60 seconds.
-  - Completed: tested two-stage `Discover` with page snapshots followed by `Capture` from snapshots. The capture phase produced 250 listing rows in 2.482 seconds, or 100.7 rows/sec, with 0 failures and 0 blocked responses at `D:\PRONI\eCatalogue\crawler-probes\two-stage-discover-capture-20260627-192522\summary.json`; this is useful for restartability/durability, not faster than direct letter-split indexing.
+  - Completed: tested two-stage `Discover` with page snapshots followed by `Capture` from snapshots. The capture phase produced 250 listing rows in 2.482 seconds, or 100.7 rows/sec, with 0 failures and 0 blocked responses at `PRONI\eCatalogue\crawler-probes\two-stage-discover-capture-20260627-192522\summary.json`; this is useful for restartability/durability, not faster than direct letter-split indexing.
   - Completed: tested direct endpoint reconstruction against a fresh Browse session for `AA/1/2/1`. Normal Browse postback confirmed the record, but 12 guessed direct URL/query candidates returned no usable detail endpoint. No direct endpoint should be used unless a later authenticated/service endpoint is discovered.
-  - Verification evidence: PowerShell parser check passed after the code changes. Dynamic queue bounded probe `D:\PRONI\eCatalogue\crawler-probes\discover-index-dynamic-w16-w32-20260627-194712\summary.json` produced 1,496 index rows at 32.004 rows/sec, 0 failures, and 0 blocked responses. This proves correctness/restartability but is slower because it reopens branch paths.
-  - Verification evidence: post-patch fast `LetterSplit` bounded probe `D:\PRONI\eCatalogue\crawler-probes\discover-index-lettersplit-w16-w32-postpatch-20260627-194906\summary.json` produced 3,264 index rows at 206.485 rows/sec, 0 failures, and 0 blocked responses. Recommendation: use `LetterSplit` with `GlobalRps=0`, `WorkerRps=32`, `Workers=16`, `BufferSize=2500`, snapshots disabled for fastest index generation; use `DynamicQueue` only when branch imbalance/resume behavior matters more than raw speed.
+  - Verification evidence: PowerShell parser check passed after the code changes. Dynamic queue bounded probe `PRONI\eCatalogue\crawler-probes\discover-index-dynamic-w16-w32-20260627-194712\summary.json` produced 1,496 index rows at 32.004 rows/sec, 0 failures, and 0 blocked responses. This proves correctness/restartability but is slower because it reopens branch paths.
+  - Verification evidence: post-patch fast `LetterSplit` bounded probe `PRONI\eCatalogue\crawler-probes\discover-index-lettersplit-w16-w32-postpatch-20260627-194906\summary.json` produced 3,264 index rows at 206.485 rows/sec, 0 failures, and 0 blocked responses. Recommendation: use `LetterSplit` with `GlobalRps=0`, `WorkerRps=32`, `Workers=16`, `BufferSize=2500`, snapshots disabled for fastest index generation; use `DynamicQueue` only when branch imbalance/resume behavior matters more than raw speed.
 
 
 # PRONI Full Index Discovery Speed Improvements
@@ -111,22 +111,22 @@
 - [x] Implement improvements 1-6 for fast full-index preparation.
   - Task: add a production-oriented combined discovery/index path for the PRONI Browse crawler so the 1.5m-record listing index can be built as quickly as possible before full detail scraping.
   - Improvements: write listing rows while discovering branches/pages; parallelise independent roots; add adaptive rate/backoff controls; buffer JSONL writes; checkpoint branch/page progress aggressively; keep branch discovery/index separate from full detail capture.
-  - Constraints: do not run the full corpus crawl in this task; run bounded probes only; preserve full dynamic all-field detail capture for `Fetch`; keep output suitable for `D:\PRONI\eCatalogue\...`.
+  - Constraints: do not run the full corpus crawl in this task; run bounded probes only; preserve full dynamic all-field detail capture for `Fetch`; keep output suitable for `PRONI\eCatalogue\...`.
   - Verification plan: PowerShell parser check, diff check, bounded live `DiscoverIndex` probe, bounded parallel-root probe, summary/rate inspection, and scoped commit/push.
   - Completed: added `-Mode DiscoverIndex`, which writes listing index rows while traversing branch/page discovery, preserving `Fetch` as the separate dynamic all-field detail-capture mode.
   - Completed: added buffered JSONL writes for high-volume output files, with flushes at branch/task checkpoints and before derived summary stats.
   - Completed: added adaptive shared global pacing via `global-rate.json`, including clean-streak rate increases and slow/blocked response backoff.
   - Completed: added parallel independent-root discovery/index workers, per-worker shard files, merged discovery/page/index outputs, and worker summary aggregate counters.
   - Completed: normalized comma-separated `Letters` values and made worker letter chunks pass as comma-separated strings to avoid PowerShell array-binding errors.
-  - Verification evidence: PowerShell parser check passed. Single-worker bounded probe at `D:\PRONI\eCatalogue\crawler-probes\discover-index-leaf` produced 4 discovered branches, 6 discovery pages, 30 merged index rows, 0 failures, and 0 blocked responses.
-  - Verification evidence: parallel bounded probe at `D:\PRONI\eCatalogue\crawler-probes\discover-index-parallel-final-leaf` launched 2 workers, merged 2 index shards / 2 discovery shards / 2 discovery-page shards, produced 8 discovered branches, 11 discovery pages, 40 merged index rows, 0 failures, and 0 blocked responses.
+  - Verification evidence: PowerShell parser check passed. Single-worker bounded probe at `PRONI\eCatalogue\crawler-probes\discover-index-leaf` produced 4 discovered branches, 6 discovery pages, 30 merged index rows, 0 failures, and 0 blocked responses.
+  - Verification evidence: parallel bounded probe at `PRONI\eCatalogue\crawler-probes\discover-index-parallel-final-leaf` launched 2 workers, merged 2 index shards / 2 discovery shards / 2 discovery-page shards, produced 8 discovered branches, 11 discovery pages, 40 merged index rows, 0 failures, and 0 blocked responses.
 
 # PRONI Branch Discovery / Record Capture Split
 
 - [x] Split PRONI Browse branch discovery from record data capture.
   - Task: add an explicit branch/page discovery mode and a separate listing-row capture mode so Browse traversal overhead can be measured and optimized independently from quick or full detail capture.
   - Scope: crawler tooling only; do not run an unbounded PRONI crawl. Keep full dynamic all-field detail capture unchanged.
-  - Verification plan: PowerShell parser check, diff check, bounded live discovery probes under `D:\PRONI\eCatalogue\...`, bounded capture-from-discovery probe, and scoped commit/push.
+  - Verification plan: PowerShell parser check, diff check, bounded live discovery probes under `PRONI\eCatalogue\...`, bounded capture-from-discovery probe, and scoped commit/push.
   - Speed goal: maximize discovery throughput by skipping listing-row writes and page snapshots by default in discovery mode, while still writing enough branch/page manifest data for later capture.
   - Completed: added `-Mode Discover` to emit branch/page manifests only, with `branches-discovered.jsonl` and `branch-pages-discovered.jsonl`, and defaulted discovery to avoid page-snapshot writes unless explicitly requested.
   - Completed: added `-Mode Capture` to consume `branch-pages-discovered.jsonl` and emit listing-row/index outputs independently from detail-record capture.
@@ -139,29 +139,29 @@
 - [x] Implement PRONI Quick scan mode.
   - Task: add a shallow high-throughput PRONI Browse inventory mode that indexes listing rows and page snapshots without opening every detail record.
   - Scope: crawler tooling and bounded verification only; Quick records must be explicitly marked as listing-only and must not claim full dynamic attribute capture.
-  - Verification plan: parse/syntax-check the crawler, run a bounded live Quick scan under `D:\PRONI\...`, inspect `records-quick.jsonl`, `records-index.jsonl`, and `summary.json`, then commit/push only scoped files.
+  - Verification plan: parse/syntax-check the crawler, run a bounded live Quick scan under `PRONI\...`, inspect `records-quick.jsonl`, `records-index.jsonl`, and `summary.json`, then commit/push only scoped files.
   - Completed: added `-Mode Quick`, which writes `records-quick.jsonl` alongside the technical Browse index, defaults quick mode to 18 configured aggregate RPS when no explicit rate is supplied, snapshots Browse pages for later full-detail fetches, and marks every quick row as `scanLevel=quick-index`, `attributeCompleteness=listing-only`, `validationStatus=unvalidated-detail`, and `detailFetchAttempted=false`.
   - Completed: fixed a Browse traversal bug exposed by Quick verification where branch paths whose selectable row was on page 2+ could not be reopened; `Click-SelectByRef` now scans paginated Browse results before failing.
-  - Verification evidence: PowerShell scriptblock parse passed; bounded quick scan at `D:\PRONI\eCatalogue\quick-tests\20260627-quick-v2` produced 8 quick rows, 8 index rows, 0 detail rows, 0 failures, and 0 blocked responses.
-  - Verification evidence: broader bounded quick scan at `D:\PRONI\eCatalogue\quick-tests\20260627-quick-100-v2` produced 100 quick rows, 100 index rows, 0 detail rows, 0 failures, 0 blocked responses, and exercised the later-page branch selection guard with `AUS` found on page 2. This broad traversal sample ran at 3.075 quick rows/sec because it included branch discovery overhead, not only dense result-page row extraction.
+  - Verification evidence: PowerShell scriptblock parse passed; bounded quick scan at `PRONI\eCatalogue\quick-tests\20260627-quick-v2` produced 8 quick rows, 8 index rows, 0 detail rows, 0 failures, and 0 blocked responses.
+  - Verification evidence: broader bounded quick scan at `PRONI\eCatalogue\quick-tests\20260627-quick-100-v2` produced 100 quick rows, 100 index rows, 0 detail rows, 0 failures, 0 blocked responses, and exercised the later-page branch selection guard with `AUS` found on page 2. This broad traversal sample ran at 3.075 quick rows/sec because it included branch discovery overhead, not only dense result-page row extraction.
 
 - [x] Implement PRONI per-worker throughput improvements.
   - Task: increase effective per-worker records/second by implementing the seven agreed improvements: page/record-level queueing, reusable page snapshots/postback metadata, per-worker output shards, grouped index lookup structures, `HttpClient` as the default client, an async snapshot-fetch runtime, and direct-record-endpoint discovery tooling.
-  - Constraints: keep Browse traversal as the authoritative crawl path; do not use search boxes as the primary crawl route; save live verification crawl data under `D:\PRONI\...`; keep full-corpus crawling out of this task.
+  - Constraints: keep Browse traversal as the authoritative crawl path; do not use search boxes as the primary crawl route; save live verification crawl data under `PRONI\...`; keep full-corpus crawling out of this task.
   - Completed: updated `scripts/ingest/proni/proni-browse-corpus-crawler.ps1` so `HttpClient` is the default, queue work can be grouped by branch/page/record, Browse results pages are snapshotted with postback metadata, worker outputs are sharded then merged, index rows are pre-grouped for fast lookup, stale snapshot replay is detected before writing bad records, and stale snapshots fall back to reopening the Browse path live.
   - Completed: added `scripts/ingest/proni/proni-browse-async-fetch.mjs`, a bounded async fetch runtime for snapshot-backed indexes. It strips PowerShell JSON BOMs, reuses snapshot metadata/cookies, serializes records within the same ASP.NET snapshot/session to avoid postback races, and still runs independent snapshot groups concurrently.
   - Completed: added `scripts/ingest/proni/proni-direct-endpoint-probe.mjs`, which starts from a Browse-derived index row, confirms the normal Browse postback detail page, probes plausible direct detail URL patterns, and records whether any direct endpoint is safe to use.
   - Verification evidence: `node --check scripts\ingest\proni\proni-browse-async-fetch.mjs`; `node --check scripts\ingest\proni\proni-direct-endpoint-probe.mjs`; PowerShell scriptblock parse of `scripts\ingest\proni\proni-browse-corpus-crawler.ps1`.
-  - Verification evidence: bounded stale-snapshot record queue run at `D:\PRONI\eCatalogue\per-worker-tests\20260626-optimized\record-v2` produced 8 detail rows, 0 failures, 0 mismatches, and explicit `fetch-page-snapshot-stale` followed by `fetch-page-browse-open` events.
-  - Verification evidence: bounded page queue run at `D:\PRONI\eCatalogue\per-worker-tests\20260626-optimized\page-fetch-v1` produced 8 detail rows, 0 failures, 0 mismatches, and queue status 1 done / 0 pending / 0 failed.
-  - Verification evidence: bounded async runtime run at `D:\PRONI\eCatalogue\per-worker-tests\20260626-optimized\aa-async-fresh-v3-async` fetched 8 details with 0 failures and 0 mismatches at 3.678 records/sec for a one-snapshot group.
-  - Verification evidence: direct endpoint probe at `D:\PRONI\eCatalogue\per-worker-tests\20260626-optimized\direct-probe-v3` confirmed the normal Browse postback for `AA/1/2/1`, tested 12 candidate direct URLs, and found no usable direct endpoint.
+  - Verification evidence: bounded stale-snapshot record queue run at `PRONI\eCatalogue\per-worker-tests\20260626-optimized\record-v2` produced 8 detail rows, 0 failures, 0 mismatches, and explicit `fetch-page-snapshot-stale` followed by `fetch-page-browse-open` events.
+  - Verification evidence: bounded page queue run at `PRONI\eCatalogue\per-worker-tests\20260626-optimized\page-fetch-v1` produced 8 detail rows, 0 failures, 0 mismatches, and queue status 1 done / 0 pending / 0 failed.
+  - Verification evidence: bounded async runtime run at `PRONI\eCatalogue\per-worker-tests\20260626-optimized\aa-async-fresh-v3-async` fetched 8 details with 0 failures and 0 mismatches at 3.678 records/sec for a one-snapshot group.
+  - Verification evidence: direct endpoint probe at `PRONI\eCatalogue\per-worker-tests\20260626-optimized\direct-probe-v3` confirmed the normal Browse postback for `AA/1/2/1`, tested 12 candidate direct URLs, and found no usable direct endpoint.
 
 - [x] Test maximum safe PRONI Browse records-per-second rate.
-  - Task: run bounded real Browse crawler samples at increasing rates, saving all generated crawl data directly under `D:\PRONI\eCatalogue\rate-tests`, and stop before a long hang or repeated throttle/block failures.
+  - Task: run bounded real Browse crawler samples at increasing rates, saving all generated crawl data directly under `PRONI\eCatalogue\rate-tests`, and stop before a long hang or repeated throttle/block failures.
   - Verification plan: inspect each run's summary, failures, events, and detail/index row counts; report the maximum stable observed records/second and the first unstable rate if one is found.
-  - Completed: ran bounded Browse/index/fetch samples under `D:\PRONI\eCatalogue\rate-tests\20260626-dynamic-fields`, including 1/2/4/6/8/12/16/24 configured aggregate RPS probes and a final 100-record end-to-end `Mode Both` sample.
-  - Verification evidence: the clean D-drive summary is saved at `D:\PRONI\eCatalogue\rate-tests\20260626-dynamic-fields\rate-test-summary.csv` and `.json`; the best sustained fetch-only sample was 100 detail records in 29.51 seconds at configured 24 RPS / 12 workers (3.388 detail records/sec), and the best end-to-end index+detail sample was 100 indexed plus 100 fetched in 34.114 seconds at configured 16 RPS (2.931 detail records/sec). All completed rate samples had 0 crawler failures, 0 reference mismatches, and 0 blocked responses. No throttle point was observed up to configured 24 aggregate RPS; throughput flattened because branch/page traversal and uneven branch distribution became the bottleneck.
+  - Completed: ran bounded Browse/index/fetch samples under `PRONI\eCatalogue\rate-tests\20260626-dynamic-fields`, including 1/2/4/6/8/12/16/24 configured aggregate RPS probes and a final 100-record end-to-end `Mode Both` sample.
+  - Verification evidence: the clean local summary is saved at `PRONI\eCatalogue\rate-tests\20260626-dynamic-fields\rate-test-summary.csv` and `.json`; the best sustained fetch-only sample was 100 detail records in 29.51 seconds at configured 24 RPS / 12 workers (3.388 detail records/sec), and the best end-to-end index+detail sample was 100 indexed plus 100 fetched in 34.114 seconds at configured 16 RPS (2.931 detail records/sec). All completed rate samples had 0 crawler failures, 0 reference mismatches, and 0 blocked responses. No throttle point was observed up to configured 24 aggregate RPS; throughput flattened because branch/page traversal and uneven branch distribution became the bottleneck.
 
 - [x] Add dynamic all-field capture to PRONI detail records.
   - Task: extend the PRONI detail parser so it keeps the existing normalized convenience fields while also storing every label/value pair found on the detail page, preventing rare future PRONI attributes from being silently dropped.
@@ -206,7 +206,7 @@
 
 # D Drive Full Content Blocker And Duplicate Review
 
-- [x] Publish approved medium-priority D-drive staging rows as website source records.
+- [x] Publish approved medium-priority local staging rows as website source records.
   - Task: take the five cleaned medium-priority publication queues and materialise them on the website as Browse/Books/Tables/Sources source/provenance records.
   - Scope: Irish election source/enrichment data, authoritative boundary variants, Open Data NI boundary/statistical-geography files, transport/roads/infrastructure/public-asset data, and local authority planning/property/open-data layers.
   - Constraints: publish source/provenance/download/reference metadata only; do not fabricate live MapLibre layers, PMTiles, IA mirrors, or R2/CDN assets for rows whose runtime conversion/geography/duplicate review is still pending.
@@ -214,8 +214,8 @@
   - Completed: added a generated medium-priority source sidecar with all 2,347 approved/review-approved rows, wired it into Browse source generation, compacted source index records so heavy references/downloads remain in detail shards, and added a focused validator to guard counts, group totals, materialised source detail records, and local-path scrubbing.
   - Verification evidence: `node --check scripts\build-medium-priority-publication-sources.mjs`; `node --check scripts\check\rules\medium-priority-sources.mjs`; `node --check scripts\build\build-browse-indexes.mjs`; `node scripts\build-medium-priority-publication-sources.mjs`; `node scripts\build\build-browse-indexes.mjs`; `node scripts\check\rules\medium-priority-sources.mjs`; `node scripts\check\rules\raw-source-documents.mjs`; `node scripts\validate-already-on-site-enrichments.mjs`; `node scripts\validate-pages-file-budget.mjs`; `npm run check`.
 
-- [x] Prepare medium-priority D-drive content queues for later website publication.
-  - Task: clean and stage the five approved D-drive queues: Irish election source/enrichment data, authoritative boundary variants, Open Data NI boundary/statistical geographies, transport/roads/infrastructure/public assets, and local authority planning/property/open-data layers.
+- [x] Prepare medium-priority local content queues for later website publication.
+  - Task: clean and stage the five approved local queues: Irish election source/enrichment data, authoritative boundary variants, Open Data NI boundary/statistical geographies, transport/roads/infrastructure/public assets, and local authority planning/property/open-data layers.
   - Constraints: do not publish new public site records, do not upload to IA/R2/CDN, and do not create catalogue/runtime entries until explicitly approved. Staging outputs may propose records, variants, enrichment, conversion plans, source pages, and batch approvals.
   - Required outputs: row-level cleaned staging records, batch review bundles, duplicate/variant/match recommendations, residual blocker classifications, validation report, and a summary explaining what remains gated on approval or source conversion.
   - Completed: added `scripts/build-medium-priority-publication-prep.mjs` and generated a staging-only approval pack under `tasks/medium-priority-publication-prep-2026-06-25/` for all 2,347 rows across the five approved queues.
@@ -225,7 +225,7 @@
 
 - [x] Publish raw source-document corpus as Browse/Books/Tables source records.
   - Task: take the approved 252-row `Raw source-document corpus` review queue and create public Browse source records using the agreed conventions for Books/Tables/Sources placement, canonical provider/Wayback/IA link order, viewport metadata, status chips, citations, and local-path scrubbing.
-  - Constraints: do not upload anything to IA/R2/CDN in this task; do not create duplicate map/election parent records; do not expose local `D:\` or user filesystem paths in public generated data.
+  - Constraints: do not upload anything to IA/R2/CDN in this task; do not create duplicate map/election parent records; do not expose local the local disk or user filesystem paths in public generated data.
   - Verification: generated sidecar must contain exactly 252 raw-source records; Browse source output must include those records; validators must prove no local filesystem paths leak and Pages file-budget/checks remain safe.
   - Completed: added `data/database/raw-source-documents.json` with 252 IA-ready source-only records, wired those records into Browse source generation and detail shards, preserved source hierarchy/viewport/citation/status metadata, and kept IA mirror URLs as pending metadata rather than fabricating links before upload.
   - Guardrail: added `scripts/check/rules/raw-source-documents.mjs` and wired it into `npm run check` as `check:raw-source-documents`.
@@ -246,20 +246,20 @@
   - Verification: `node --check scripts\build-already-on-site-enrichment-review.mjs`; `node scripts\build-already-on-site-enrichment-review.mjs`; native `Import-Csv` checks over safety class and sample target evidence.
   - Outputs: `tasks/already-on-site-enrichment-review-2026-06-24.md`, `tasks/already-on-site-enrichment-review-2026-06-24.csv`, and `tasks/already-on-site-enrichment-summary-2026-06-24.json`.
 
-- [x] Review all D: drive content groups previously ranked 1-10 and identify what blocks site integration.
-  - Task: consolidate D-drive/provider audit outputs, current site manifests, source records, and publication recommendations into a blocker/duplicate/geography/comparability review.
+- [x] Review the content groups previously ranked 1-10 and identify what blocks site integration.
+  - Task: consolidate local/provider audit outputs, current site manifests, source records, and publication recommendations into a blocker/duplicate/geography/comparability review.
   - Constraints: do not publish anything to the website, do not upload to IA/R2/CDN, and do not add public catalogue/runtime records without explicit user approval.
   - Required output: report and review CSVs listing blockers, likely duplicates/already-on-site content, variant candidates, geography matching recommendations, comparability recommendations, source-placement recommendations, and decisions requiring user approval.
   - Completed: added a research-only blocker classifier and generated row-level review, duplicate/variant review, already-on-site review, user-decision, geography/comparability, Markdown summary, and machine-readable summary outputs under `tasks/`.
-  - Verification: `node --check scripts/build-d-drive-blocker-review.mjs`; `node scripts/build-d-drive-blocker-review.mjs`; native `Import-Csv` aggregation checks over the generated review queues.
-  - Outputs: `tasks/d-drive-content-blocker-review-2026-06-24.md`, `tasks/d-drive-content-blocker-review-2026-06-24.csv`, `tasks/d-drive-duplicate-variant-review-2026-06-24.csv`, `tasks/d-drive-already-on-site-review-2026-06-24.csv`, `tasks/d-drive-user-decisions-2026-06-24.csv`, `tasks/d-drive-geography-comparability-review-2026-06-24.csv`, and `tasks/d-drive-content-blocker-summary-2026-06-24.json`.
+  - Verification: `node --check scripts/build-local-blocker-review.mjs`; `node scripts/build-local-blocker-review.mjs`; native `Import-Csv` aggregation checks over the generated review queues.
+  - Outputs: `tasks/local-content-blocker-review-2026-06-24.md`, `tasks/local-content-blocker-review-2026-06-24.csv`, `tasks/local-duplicate-variant-review-2026-06-24.csv`, `tasks/local-already-on-site-review-2026-06-24.csv`, `tasks/local-user-decisions-2026-06-24.csv`, `tasks/local-geography-comparability-review-2026-06-24.csv`, and `tasks/local-content-blocker-summary-2026-06-24.json`.
 
 # D Drive Not-On-Site Content ROI Review
 
-- [x] Explain what content exists on the D: drive but has not yet been put on Civgraph.
-  - Task: use existing D-drive/site-overlap audits plus current catalogue/source manifests to list remaining locally held content in descending ROI for publication.
+- [x] Explain what content has not yet been put on Civgraph.
+  - Task: use existing local/site-overlap audits plus current catalogue/source manifests to list remaining locally held content in descending ROI for publication.
   - Verification: inspect the audit CSV/MD outputs, sample provider mirrors, and current website metadata before reporting.
-  - Completed: reviewed `tasks/d-drive-not-on-site-datasets-2026-06-15.*`, `tasks/d-drive-site-overlap-context-2026-06-15.*`, and `tasks/raw-source-integration-recommendations-2026-06-19.md`; checked D:\ top-level mirrors and grouped remaining candidates by refined status, provider, category, and family.
+  - Completed: reviewed `tasks/local-not-on-site-datasets-2026-06-15.*`, `tasks/local-site-overlap-context-2026-06-15.*`, and `tasks/raw-source-integration-recommendations-2026-06-19.md`; checked the top-level mirrors and grouped remaining candidates by refined status, provider, category, and family.
 
 # Hills and Mountains Catalogue Visibility Regression
 
@@ -308,9 +308,9 @@
   - Constraint: do not delete anything that may be useful; preserve patches or move files to an external archive before removing them from the repository working tree.
   - Completed: classified ED child `cloneOf` metadata, DoBIH Browse feature-index additions, and root cache-bust files as legitimate changes; classified test/CDN/audit report rewrites, thumbnail-manifest timestamp-only churn, and Dail detail timestamp/text regressions as generated/noise.
 - [x] Archive untracked scratch output outside the repository.
-  - Task: move untracked provider-audit/poster/scratch scripts out of `C:\Users\scomo\boundaries-website` into a dated external archive folder.
+  - Task: move untracked provider-audit/poster/scratch scripts out of `the repository` into a dated external archive folder.
   - Constraint: keep the archive outside the repo so Cloudflare Pages and Git are not polluted by large/local-only output.
-  - Completed: moved untracked provider-audit/poster/scratch scripts to `C:\Users\scomo\boundaries-worktree-archives\2026-06-23-worktree-cleanup` and wrote an inventory CSV there.
+  - Completed: moved untracked provider-audit/poster/scratch scripts to `boundaries-worktree-archives\2026-06-23-worktree-cleanup` and wrote an inventory CSV there.
 - [x] Preserve and clean generated tracked churn.
   - Task: save a patch/archive for generated reports, then restore report files that should not stay dirty.
   - Completed: saved `generated-report-churn.patch` in the archive folder, restored generated tracked reports/metadata, restored the Dail 1959/1961/1969 detail regressions, and restored tracked curated provider-audit files that were mixed into the scratch directory.
@@ -448,29 +448,29 @@
 - [x] Verify build and focused behaviour after the changes.
   - Verification: node syntax checks passed for app/src/app.js and js/ui-controller.js; npm run build passed; npm run check passed; focused Playwright smoke confirmed map-section buttons, Census Data consolidation, bold election names, and body-replacing mixed search results.
 - [x] Add a resumable Wayback recovery script
-  - Task: enumerate archived `nisra.gov.uk` / `www.nisra.gov.uk` URLs from the Internet Archive CDX API, select the newest capture per URL, validate it is not a soft-error capture, fall back to older captures where needed, deduplicate against the existing `D:\nisra` mirror, and write provenance/reports.
-  - Constraints: keep recovered Wayback files in a separate local mirror (`D:\nisra-wayback`) until reviewed; do not commit downloaded files; stop if disk space is insufficient or the Internet Archive throttles.
+  - Task: enumerate archived `nisra.gov.uk` / `www.nisra.gov.uk` URLs from the Internet Archive CDX API, select the newest capture per URL, validate it is not a soft-error capture, fall back to older captures where needed, deduplicate against the existing `nisra` mirror, and write provenance/reports.
+  - Constraints: keep recovered Wayback files in a separate local mirror (`nisra-wayback`) until reviewed; do not commit downloaded files; stop if disk space is insufficient or the Internet Archive throttles.
   - Completed: added `scripts/ingest/census/wayback-nisra-recover.mjs` with resumable CDX discovery, capture validation, fallback handling, dedupe tracking, bounded downloads, and local audit reports.
 - [x] Run inventory and bounded download pass
   - Task: build the archived URL inventory, classify already-present/duplicate/new/unavailable rows, download latest-valid missing captures, and preserve attempts for URLs whose latest capture is bad.
-  - Completed: built the Wayback inventory and recovered missing assets into `D:\nisra-wayback`; raw files and audit CSVs remain local/untracked.
+  - Completed: built the Wayback inventory and recovered missing assets into `nisra-wayback`; raw files and audit CSVs remain local/untracked.
 - [x] Verify and report
   - Task: check local files, report counts, failures, deduplication, and any remaining unavailable archived URLs.
   - Completed: final closeout below records the verified counts, no active failed rows, and no stale partial files.
 
 ## CSO manual Downloads import after 20:00
 - [x] Import downloaded CSO/manual review files into repo
-  - Task: copy files in `C:\Users\scomo\Downloads` modified at or after 20:00 on 2026-06-18 into a structured raw-data folder in the repository, preserve the downloaded filenames, and generate a manifest that links each file to its source URL where known.
+  - Task: copy files in `Downloads` modified at or after 20:00 on 2026-06-18 into a structured raw-data folder in the repository, preserve the downloaded filenames, and generate a manifest that links each file to its source URL where known.
   - Constraints: do not delete or move the original files from Downloads; do not overwrite unrelated repo data; if a screenshot-listed URL is not represented by an imported file, download or record it explicitly.
   - Completed: copied 55 files into `data/downloads/cso-historical-reports/2026-06-18-after-2000/`, preserving filenames and leaving the Downloads originals untouched.
   - Completed: generated `download-import-manifest.csv`, `source-url-manifest.csv`, `extra-downloads-manifest.csv`, `source-links.txt`, and `import-summary.json`.
   - Verification: 50 screenshot-listed CSO URLs were recorded and all 50 have a saved local file; 0 screenshot URLs are missing locally. The 5 extra copied files are duplicate re-downloads from after 20:00 plus `CSO and NISRA Link Review.mhtml`.
 
 ## Stalled Chrome download salvage
-- [x] Analyse `C:\Users\scomo\Downloads\Unconfirmed 986866.crdownload`
+- [x] Analyse `Downloads\Unconfirmed 986866.crdownload`
   - Task: inspect the partial Chrome download without modifying it, identify the true file type, and determine whether useful content can be salvaged from a temporary copy.
   - Constraints: do not alter or delete the original `.crdownload`; use read-only inspection and temporary workspace/scratch copies only.
-  - Completed: the exact `.crdownload` no longer exists, but `C:\Users\scomo\Downloads\Table7.4_2010.xls` appeared at 22:00:52 and matches one of the unresolved NISRA files.
+  - Completed: the exact `.crdownload` no longer exists, but `Downloads\Table7.4_2010.xls` appeared at 22:00:52 and matches one of the unresolved NISRA files.
   - Completed: validated the file as a classic OLE `.xls` workbook, SHA-256 `3D18A1D141D562D578E2CF9D68CB187738CE98046DFD71A65EAF6B34FC572455`, size 37,376 bytes.
   - Completed: extracted salvage CSVs to `tmp/nisra-table7-4-salvage/`; workbook contains `Table 7.4` and `Notes` sheets. `Table 7.4` has 82 rows, 14 columns, and 67 non-empty rows.
 
@@ -478,21 +478,21 @@
 - [x] Attempt direct Wayback download
   - Task: download `https://web.archive.org/web/20071023143406/https://www.nisra.gov.uk/Census/Excel/standard_tables_ward_level/s315_coleraine.xls` and validate whether the saved content is a real Excel workbook.
   - Constraints: preserve the requested URL, save into the NISRA Wayback mirror or workspace scratch, and do not overwrite a valid existing file without comparing.
-  - Completed: the exact replay URL downloaded Wayback toolbar HTML, not the workbook; saved HTML was moved aside as `D:\nisra-wayback\www.nisra.gov.uk\Census\Excel\standard_tables_ward_level\s315_coleraine.wayback-replay-html-20071023143406.html`.
-  - Completed: retried the raw `id_` capture URL and saved an OLE `.xls` candidate to `D:\nisra-wayback\www.nisra.gov.uk\Census\Excel\standard_tables_ward_level\s315_coleraine.xls`.
+  - Completed: the exact replay URL downloaded Wayback toolbar HTML, not the workbook; saved HTML was moved aside as `nisra-wayback\www.nisra.gov.uk\Census\Excel\standard_tables_ward_level\s315_coleraine.wayback-replay-html-20071023143406.html`.
+  - Completed: retried the raw `id_` capture URL and saved an OLE `.xls` candidate to `nisra-wayback\www.nisra.gov.uk\Census\Excel\standard_tables_ward_level\s315_coleraine.xls`.
   - Verification: the raw capture is 272,185 bytes, SHA-256 `2DE304EB1E7CB4552B926B0AC96825861AB47AD3190F0F18CC5F17FA35107EB0`, and starts with the Excel/OLE magic bytes `D0 CF 11 E0 A1 B1 1A E1`, but `xlrd` reports the OLE container as truncated/corrupt.
-  - Verification: Wayback CDX returned only one capture for the exact original URL; padding a temporary copy to multiple OLE sector sizes did not recover readable sheets. Attempt details are in `D:\nisra-wayback\www.nisra.gov.uk\Census\Excel\standard_tables_ward_level\s315_coleraine-wayback-attempts.json` and `tmp/s315-coleraine-salvage/pad-salvage-report.json`.
+  - Verification: Wayback CDX returned only one capture for the exact original URL; padding a temporary copy to multiple OLE sector sizes did not recover readable sheets. Attempt details are in `nisra-wayback\www.nisra.gov.uk\Census\Excel\standard_tables_ward_level\s315_coleraine-wayback-attempts.json` and `tmp/s315-coleraine-salvage/pad-salvage-report.json`.
 
 ## Review page: CSO unavailable links and NISRA CDX slice links
 - [x] Produce local HTML review page
   - Task: generate a local HTML page containing links for the CSO unavailable/recovery-review items and direct Internet Archive CDX query links for the NISRA annual slices that still failed after closeout.
   - Constraints: keep the page local under `data/provider-mirror-audit/`; do not commit downloaded/raw provider mirror files; include counts and source audit paths in the page for traceability.
-  - Completed: generated `data/provider-mirror-audit/link-review-cso-nisra.html` with 51 CSO unavailable links, 235 persisted annual NISRA CDX error-row links, 235 annual NISRA slices not marked done in the current done log, and 15 broad/non-annual retry-window links. The page notes that the earlier 242-slice closeout count is no longer exactly reproducible from the current D-drive logs after later retries.
+  - Completed: generated `data/provider-mirror-audit/link-review-cso-nisra.html` with 51 CSO unavailable links, 235 persisted annual NISRA CDX error-row links, 235 annual NISRA slices not marked done in the current done log, and 15 broad/non-annual retry-window links. The page notes that the earlier 242-slice closeout count is no longer exactly reproducible from the current local logs after later retries.
 
 ## Closeout: NISRA Wayback failed rows, CDX gaps, and partials
 - [x] Retry failed asset rows
   - Task: reprocess the 34 failed asset rows from the recovery inventory, classify them as recovered, duplicate, already-present, or still failed, and keep the detailed CSV under `data/provider-mirror-audit/`.
-  - Constraints: do not commit recovered raw files; keep downloads under `D:\nisra-wayback`; stop if Internet Archive throttles or disk space becomes unsafe.
+  - Constraints: do not commit recovered raw files; keep downloads under `nisra-wayback`; stop if Internet Archive throttles or disk space becomes unsafe.
   - Completed: verified the canonical recovery inventory after the final retry. The active inventory has `0` failed recovery rows; the earlier `34` failed count is stale/carry-forward run-report state, not the current recovery inventory.
 - [x] Retry failed CDX windows
   - Task: retry the 11 failed CDX prefix windows using narrower year slices and/or direct focused prefix runs, then merge any newly discovered latest-capture rows into the recovery inventory.
@@ -500,16 +500,16 @@
   - Completed: retried all 11 originally failed prefix windows as annual slices. Annual closeout coverage is now `99` successful annual CDX slices, `242` annual Internet Archive `fetch failed`/timeout slices, and `0` untried annual slices. Latest-capture inventory increased from `715,201` to `716,142` rows. The recovery downloader then processed `31,405` filtered asset rows and recovered `213` additional files.
 - [x] Clean or retry stale partial files
   - Task: inspect the 2 stale `.partial` files, retry their corresponding captures where possible, and remove only confirmed stale partials after verifying no recovery process is active.
-  - Constraints: do not delete completed files; do not touch unrelated D-drive mirrors.
-  - Completed: no recovery process was active. The orphan `s315_coleraine.xls` capture was downloaded directly from Wayback as a complete file, and the two confirmed stale `.partial` files were removed. Final verification: `D:\nisra-wayback` has `24,885` files, `14.16 GB`, `0` `.partial` files, and `0` failed recovery rows.
+  - Constraints: do not delete completed files; do not touch unrelated local mirrors.
+  - Completed: no recovery process was active. The orphan `s315_coleraine.xls` capture was downloaded directly from Wayback as a complete file, and the two confirmed stale `.partial` files were removed. Final verification: `nisra-wayback` has `24,885` files, `14.16 GB`, `0` `.partial` files, and `0` failed recovery rows.
 
 # Provider crawl follow-up: CSO unavailable CSV, deeper NISRA crawl, Tailte alternate exports
 - [x] Produce the CSO unavailable-links CSV and open it on the desktop
   - Task: extract the 51 direct-and-Wayback-unavailable CSO historical report links into a CSV with source URL, source page, link text, and failure status.
-  - Constraints: keep the generated CSV local; do not commit local D-drive report outputs.
+  - Constraints: keep the generated CSV local; do not commit local report outputs.
 - [x] Complete or verify the deeper NISRA crawl
   - Task: inspect the latest deeper NISRA crawl reports, rerun/resume if useful, and identify any remaining failures or rate-limit blockers.
-  - Constraints: download raw assets to `D:\nisra`; stop if free space is insufficient.
+  - Constraints: download raw assets to `nisra`; stop if free space is insufficient.
 - [x] Quantify Tailte alternative export formats
   - Task: report how many Tailte datasets have skipped alternate export formats, how many alternate files that represents, and the total known skipped size.
   - Constraints: do not download redundant alternate exports unless explicitly approved.
@@ -561,18 +561,18 @@
 - [x] Add bounded full-download controls to the NISRA crawler
   - Task: add max-download limits, request timeouts, and fail-fast behavior for `429`, timeout, and 5xx while treating `401`/`403`/`404`/`410` as blocked/stale asset rows.
   - Constraint: avoid another unbounded crawl; keep raw/download reports local and untracked.
-- [x] Run bounded download chunks to `D:\nisra`
+- [x] Run bounded download chunks to `nisra`
   - Task: download outstanding discovered NISRA assets using 10-15s asset delay, checking free space first and stopping if throttled or storage is insufficient.
 - [x] Report downloaded, blocked/stale, failed, and remaining counts
   - Task: summarize the local report outputs and recommend the next chunk settings.
 
 ## Review: resumed outstanding NISRA downloads
 - Added bounded full-download controls to `scripts/complete-nisra-crawl.mjs`: `--skip-pages`, `--skip-head`, `--max-downloads`, `--request-timeout-ms`, fail-fast on `429`/timeout/5xx, and blocked/stale classification for `401`/`403`/`404`/`410`.
-- Ran discovered-asset download chunks to `D:\nisra` with 10-15s asset delay. The chunks downloaded 221 newly missing discovered assets and found 5 already present at the start of the resumed pass.
+- Ran discovered-asset download chunks to `nisra` with 10-15s asset delay. The chunks downloaded 221 newly missing discovered assets and found 5 already present at the start of the resumed pass.
 - Latest final report: `data/provider-mirror-audit/nisra-complete-20260617T234034Z-summary.json`; final asset CSV: `data/provider-mirror-audit/nisra-complete-20260617T234034Z-assets.csv`.
 - Final discovered-asset state after the bounded crawler: 226/227 discovered assets present, with 1 protected/stale asset blocked by `403 Forbidden`: `https://www.nisra.gov.uk/system/files/statistics/census-2021-main-statistics-for-northern-ireland-phase-2-press-release.pdf`.
-- Follow-up recovery: the user supplied the blocked press-release PDF locally. It was copied into the URL-derived mirror path at `D:\nisra\mirror\system\files\statistics\census-2021-main-statistics-for-northern-ireland-phase-2-press-release.pdf`, a `.sha256` sidecar was generated, and the URL was added to `D:\nisra\_inventory.json`.
-- Verification: `D:\nisra\_inventory.json` now contains 2,290 inventory URLs and every inventory output path exists with non-zero size. No `*.partial` files remain under `D:\nisra`. D: free space after the bounded run was 381,798,055,936 bytes.
+- Follow-up recovery: the user supplied the blocked press-release PDF locally. It was copied into the URL-derived mirror path at `nisra\mirror\system\files\statistics\census-2021-main-statistics-for-northern-ireland-phase-2-press-release.pdf`, a `.sha256` sidecar was generated, and the URL was added to `nisra\_inventory.json`.
+- Verification: `nisra\_inventory.json` now contains 2,290 inventory URLs and every inventory output path exists with non-zero size. No `*.partial` files remain under `nisra`. Free space after the bounded run was 381,798,055,936 bytes.
 - Page-discovery verification: NISRA's sitemap endpoint returned `404 Not Found`; the persisted frontier was empty and a bounded page-discovery run found no new pages or assets. There is no active NISRA rate-limit blocker from this pass.
 
 # Merge approved publication branch to production
@@ -679,30 +679,30 @@
 - Provider-audit scratch remains intentionally untracked: `data/provider-mirror-audit/` and `scripts/audit-provider-mirrors.mjs`.
 - Verification run: `node --check scripts/build-remaining-publication-decision-pack.mjs`, `node scripts/build-remaining-publication-decision-pack.mjs`, local path leak scan over the generated pack, `npm run check:approved-publication`, `npm run check:external-sources`, `npm run build:browse`, `npm run build:test2:elections`, and `npm run check:test2`.
 
-# Audit D drive provider mirrors and prepare data-readiness lanes
+# Audit provider mirrors and prepare data-readiness lanes
 - [x] Record scope
-  - Task: audit current `D:\` contents, build provider catalogues for Open Data NI, CSO Ireland, NISRA, and Tailte Eireann, diff those catalogues against `D:\`, download or record missing raw assets where approval/network permits, unpack/checksum, record failures, build staging manifests, and report what is ready for later site integration.
+  - Task: audit current the local disk contents, build provider catalogues for Open Data NI, CSO Ireland, NISRA, and Tailte Eireann, diff those catalogues against the local disk, download or record missing raw assets where approval/network permits, unpack/checksum, record failures, build staging manifests, and report what is ready for later site integration.
   - Parallel task: dispatch subagents for four readiness lanes without publishing to the live site: NI Census post-1926, all-Ireland Census pre-1926, Dail official election data, and ROI Census post-1921.
   - Constraint: preserve raw sources, do not delete user data, do not publish new datasets to the site without explicit later instruction, keep local/private/raw downloads out of git unless explicitly approved.
-- [x] Inspect existing scripts, manifests, and local `D:\` structure
-  - Completed: inspected `D:\opendatani`, `D:\cso-pxstat`, `D:\nisra`, `D:\datagovie`, existing provider mirror scripts, and existing provider manifests/logs.
+- [x] Inspect existing scripts, manifests, and local the local disk structure
+  - Completed: inspected `opendatani`, `cso-pxstat`, `nisra`, `datagovie`, existing provider mirror scripts, and existing provider manifests/logs.
 - [x] Generate or refresh provider catalogues and gap reports
   - Completed: added and ran `scripts/audit-provider-mirrors.mjs`, generating `data/provider-mirror-audit/provider-mirror-audit.json`, `provider-mirror-audit.md`, and per-provider file inventories.
 - [x] Build checksums/extraction manifests for mirrored data
-  - Completed: built metadata inventories for all audited provider roots. Full SHA-256 hashing is intentionally optional via `node scripts/audit-provider-mirrors.mjs --hash` because hashing hundreds of GB on `D:\` is a long-running operation; no raw files were unpacked or mutated in this audit pass.
+  - Completed: built metadata inventories for all audited provider roots. Full SHA-256 hashing is intentionally optional via `node scripts/audit-provider-mirrors.mjs --hash` because hashing hundreds of GB on the local disk is a long-running operation; no raw files were unpacked or mutated in this audit pass.
 - [x] Collect subagent readiness reports
   - Completed: collected all four readiness lanes. Three lanes wrote local reports under `tasks/`; the NI Census lane returned a summary covering 2011/2001/2021 readiness and historical blockers.
 - [x] Summarise ready / blocked / needs-review outputs
   - Completed: recorded the audit outputs and readiness summary below.
 
 ## Review: Provider mirror audit and readiness lanes
-- Open Data NI: partial raw mirror. `D:\opendatani` exists with 4,465 files, 1,014 directories, and 132.98 GB. The repo catalogue has 5,893 resources, 5,517 downloadable. The D manifest has 5,025 rows: 4,514 ok, 400 failed, 111 skipped. There are 492 downloadable catalogue resources missing from the D manifest and 400 failed rows. Missing examples include OSNI Gazetteer Place Names CSV/SHP/KML/GeoJSON. Failed examples include Sophos-wrapped Roads CSV URLs returning HTTP 416 and GSNI ArcGIS endpoints returning 403.
-- CSO PXStat: ready raw mirror. `D:\cso-pxstat` exists with 25,060 files and 2.06 GB. The catalogue has 12,528 matrices and `_done.txt` has 12,528 matrices; missing matrices: 0. This is ready for selective staging/import work, not automatically ready for site publication.
+- Open Data NI: partial raw mirror. `opendatani` exists with 4,465 files, 1,014 directories, and 132.98 GB. The repo catalogue has 5,893 resources, 5,517 downloadable. The D manifest has 5,025 rows: 4,514 ok, 400 failed, 111 skipped. There are 492 downloadable catalogue resources missing from the D manifest and 400 failed rows. Missing examples include OSNI Gazetteer Place Names CSV/SHP/KML/GeoJSON. Failed examples include Sophos-wrapped Roads CSV URLs returning HTTP 416 and GSNI ArcGIS endpoints returning 403.
+- CSO PXStat: ready raw mirror. `cso-pxstat` exists with 25,060 files and 2.06 GB. The catalogue has 12,528 matrices and `_done.txt` has 12,528 matrices; missing matrices: 0. This is ready for selective staging/import work, not automatically ready for site publication.
 - CSO historical reports: partial source cache. `data/downloads/cso-historical-reports` has 1,733 files and 3.24 GB. The CSO scrape found 3,177 assets, directly downloaded 1,733, failed 1,444 direct links; Wayback recovery found/cached 1,404 of those, leaving 40 unavailable.
-- NISRA: partial raw mirror. `D:\nisra` exists with 1,118 files and 675.72 MB; `_inventory.json` records 1,145 asset URLs. The crawl log tail shows the crawler was still expanding pages (`queue=15723`) and some URLs failed, so this is not a complete NISRA mirror.
-- data.gov.ie: partial raw mirror. `D:\datagovie` exists with 30,236 files and 189.62 GB. Manifest rows: 4,960, with 4,947 ok, 11 failed, 2 skipped. Several failed rows are old CSO PXStat CSV endpoints already covered by the complete CSO PXStat JSON mirror.
-- Tailte/OSI/GeoHive candidates: partial candidate mirror from `D:\datagovie`. 610 matching manifest rows, 609 ok and 1 failed. The failed row is an OSI ArcGIS CSV export returning HTTP 500.
-- Download/unpack/checksum note: this audit did not launch large mutating downloads or unpack raw archives on `D:\`. The next safe step is to run provider-specific resumable mirror commands in a controlled storage/network window, then rerun the audit with `--hash` if full checksums are required.
+- NISRA: partial raw mirror. `nisra` exists with 1,118 files and 675.72 MB; `_inventory.json` records 1,145 asset URLs. The crawl log tail shows the crawler was still expanding pages (`queue=15723`) and some URLs failed, so this is not a complete NISRA mirror.
+- data.gov.ie: partial raw mirror. `datagovie` exists with 30,236 files and 189.62 GB. Manifest rows: 4,960, with 4,947 ok, 11 failed, 2 skipped. Several failed rows are old CSO PXStat CSV endpoints already covered by the complete CSO PXStat JSON mirror.
+- Tailte/OSI/GeoHive candidates: partial candidate mirror from `datagovie`. 610 matching manifest rows, 609 ok and 1 failed. The failed row is an OSI ArcGIS CSV export returning HTTP 500.
+- Download/unpack/checksum note: this audit did not launch large mutating downloads or unpack raw archives on the local disk. The next safe step is to run provider-specific resumable mirror commands in a controlled storage/network window, then rerun the audit with `--hash` if full checksums are required.
 - NI Census post-1926 lane: 2011 mostly ready but validation warns 4,792 vs 4,800 expected CSVs; 2001/2021 need normalization; 1991 and 1981 need extraction; 1926-1971 are OCR/geography-normalization projects.
 - All-Ireland Census pre-1926 lane: source inventory is strong, especially 1911, but row-level normalized facts and source-native geography IDs are not ready. See `tasks/civgraph-all-ireland-pre1926-census-readiness.md`.
 - Dail official data lane: modern official sidecar is useful for 2016/2020/2024 plus selected post-2002 by-elections, but historical Oireachtas PDFs need OCR and older by-election coverage remains incomplete. See `tasks/dail-official-data-readiness-lane3.md`.
@@ -710,9 +710,9 @@
 
 # Explain feasibility of remaining Census/Dail cleaning and provider mirror gaps
 - [x] Record scope
-  - Task: explain feasibility, specific work, and blockers for Dail official OCR/table extraction, ROI Census post-1921 normalization, all-Ireland pre-1926 normalization, and NI Census normalization/OCR; answer which CSO/Open Data NI/Tailte/NISRA data is on `D:\` but not on the site and which is neither on `D:\` nor on the site.
-  - Constraint: explanation only; do not mutate `D:\`, do not download raw provider assets, and do not publish site data.
-- [x] Inspect existing D-drive/site inventory scripts and reports
+  - Task: explain feasibility, specific work, and blockers for Dail official OCR/table extraction, ROI Census post-1921 normalization, all-Ireland pre-1926 normalization, and NI Census normalization/OCR; answer which CSO/Open Data NI/Tailte/NISRA data is on the local disk but not on the site and which is neither on the local disk nor on the site.
+  - Constraint: explanation only; do not mutate the local disk, do not download raw provider assets, and do not publish site data.
+- [x] Inspect existing local/site inventory scripts and reports
   - Reviewed `scripts/archive_inventory.py`, `_tmp_archive_inventory/*`, `data/provider-mirror-audit/provider-mirror-audit.md`, and the Census/Dail readiness reports under `tasks/`.
   - `scripts/archive_inventory.py` could not be rerun cleanly because `data/external/datagovie-catalogue.json` is no longer present; existing `_tmp_archive_inventory` CSVs were used as older evidence, with that limitation noted.
 - [x] Summarise feasibility and blockers
@@ -727,40 +727,40 @@
 - NI Census has partial readiness for 2011/2021/2001, but 2011 has a missing-file validation warning, 2001/2021 need full fact normalization, and earlier years need OCR/geography work.
 - Question 5 cannot be answered with perfect freshness until the data.gov.ie catalogue files are regenerated, but the provider audit gives solid current evidence for Open Data NI, CSO PXStat, CSO historical reports, NISRA, data.gov.ie, and Tailte/OSI candidates.
 
-# Exhaustive D-drive datasets not yet on site
+# Exhaustive local datasets not yet on site
 - [x] Record audit scope
-  - Task: provide an exhaustive list of datasets currently mirrored on `D:\` but not yet represented on the site, sorted in descending ROI/feasibility for site integration.
+  - Task: provide an exhaustive list of datasets currently mirrored on the local disk but not yet represented on the site, sorted in descending ROI/feasibility for site integration.
   - Output: a detailed local report/CSV plus a concise summary in chat, because the full list may contain thousands of rows.
-- [x] Inspect D-drive provider manifests and site catalogue references
-  - Used existing Open Data NI/data.gov.ie not-on-site CSVs, D-drive provider manifests, the CSO PXStat catalogue, the NISRA mirror inventory, and standalone D-drive data files.
+- [x] Inspect local provider manifests and site catalogue references
+  - Used existing Open Data NI/data.gov.ie not-on-site CSVs, local provider manifests, the CSO PXStat catalogue, the NISRA mirror inventory, and standalone local data files.
 - [x] Generate sorted inventory
-  - Generated `tasks/d-drive-not-on-site-datasets-2026-06-15.csv` with 35,079 rows sorted by heuristic ROI/feasibility score.
-  - Generated `tasks/d-drive-not-on-site-datasets-2026-06-15.md` with counts, caveats, and the top 200 rows.
+  - Generated `tasks/local-not-on-site-datasets-2026-06-15.csv` with 35,079 rows sorted by heuristic ROI/feasibility score.
+  - Generated `tasks/local-not-on-site-datasets-2026-06-15.md` with counts, caveats, and the top 200 rows.
 - [x] Summarise highest-priority datasets and limitations
 
 ## Review
-- The exhaustive CSV contains 35,079 candidate rows: 20,464 data.gov.ie, 12,528 CSO PXStat, 997 NISRA, 855 Open Data NI, 187 Tailte/OSI/data.gov.ie, 23 Tellus, 20 standalone D-root files, 3 OSNI Fusion, and 2 EONI standalone rows.
+- The exhaustive CSV contains 35,079 candidate rows: 20,464 data.gov.ie, 12,528 CSO PXStat, 997 NISRA, 855 Open Data NI, 187 Tailte/OSI/data.gov.ie, 23 Tellus, and 25 standalone rows.
 - Highest-ROI rows are mostly direct spatial boundary/electoral/census geography datasets, followed by census/statistical cubes, then lower-domain tabular and service-only datasets.
 - The Open Data NI/data.gov.ie comparison uses the existing `_tmp_archive_inventory/*_not_on_site.csv` files because the current `data/external/datagovie-catalogue.json` is missing and the archive inventory script cannot be freshly rerun until that catalogue is regenerated.
 
-# Explain D-drive not-on-site ROI buckets
+# Explain local not-on-site ROI buckets
 - [ ] Record explanation scope
-  - Task: explain the ten highest-ROI/feasibility buckets from the D-drive not-on-site inventory in full.
+  - Task: explain the ten highest-ROI/feasibility buckets from the local not-on-site inventory in full.
 - [ ] Provide expanded explanation in chat
 
-# Refine D-drive inventory against all site surfaces
+# Refine local inventory against all site surfaces
 - [x] Record refined audit criteria
-  - Task: revisit the D-drive not-on-site inventory to distinguish exact duplicates, provider variants/child maps, wholly new maps/data, source/download-only entries, and uncertain cases.
-  - Constraints: explanatory/contextual research only; do not publish new datasets, do not upload assets, and do not mutate `D:\`.
+  - Task: revisit the local not-on-site inventory to distinguish exact duplicates, provider variants/child maps, wholly new maps/data, source/download-only entries, and uncertain cases.
+  - Constraints: explanatory/contextual research only; do not publish new datasets, do not upload assets, and do not mutate the local disk.
   - Matching must consider map catalogue entries, Browse entries, source/reference/download records, Internet Archive hotlinks, and generated layer IDs, not only `data/database/maps.json` provider URLs.
 - [x] Inspect site-side references beyond maps.json
   - Completed: indexed `data/database/maps.json`, `data/browse/maps.json`, `data/browse/features.json`, `data/browse/sources.json`, `data/database/external-sources.json`, `data/database/data-entries.json`, and `data/database/books.json`.
 - [x] Produce refined comparison report
-  - Completed: generated ignored local research outputs `tasks/d-drive-site-overlap-context-2026-06-15.md` and `tasks/d-drive-site-overlap-context-2026-06-15.csv`.
+  - Completed: generated ignored local research outputs `tasks/local-site-overlap-context-2026-06-15.md` and `tasks/local-site-overlap-context-2026-06-15.csv`.
 - [x] Summarise corrected interpretation and next steps
   - Completed: the previous 35,079-row list is now treated as a conservative review queue, not a definitive absence list. The refined report classifies rows by exact/strong site matches, existing-family overlap, variant/child-map candidates, semantic Census/statistical staging, source-only Browse/Books candidates, scrape/service candidates, and genuinely unmatched spatial candidates.
 
-## Review: refined D-drive inventory against all site surfaces
+## Review: refined local inventory against all site surfaces
 - Site evidence indexed: 3,119 records across Browse maps, Browse features, Browse sources, database maps, data entries, books, and external sources.
 - Refined counts: 12,984 unclassified context-review rows; 9,976 Census/statistical staging rows; 6,681 source-only/Browse/Books rows; 3,203 partially represented Census/statistical concepts; 903 rows where the relevant Civgraph family already exists and the row should be reviewed as exact-or-variant, not automatically new; 851 likely variant/child-map candidates; 244 service/scrape candidates; 144 rows overlapping an existing site family; 66 very strong exact matches; 27 genuinely new/unmatched spatial candidates.
 - Corrected interpretation: many rows are already represented on the site in transformed IDs, Browse feature groups, source/download records, Internet Archive hotlinks, election/source bundles, data entries, or book/source entries. Absence from `data/database/maps.json` provider URLs alone is not evidence that a dataset is absent from Civgraph.
@@ -890,12 +890,12 @@
 - The Browse diffs are real generated data changes, mostly `previousKey` / `previousDate` changes caused by the recent comparable-election baseline logic. They should be regenerated once and committed as public runtime metadata if validation passes.
 - The CDN validation report diff is timestamp-only. It should be restored unless intentionally refreshing deployment audit output.
 - `test/metadata/layer-details-test2`, `test/metadata/duplicate-feature-ids`, and `test/metadata/maps-test-index.json` are dirty in status but have no content diff. They should not be committed; restore or normalize them to clear CRLF/LF churn.
-- Safe order: snapshot `git diff` and `git status` to `C:\tmp`, restore the no-content/timestamp-only test metadata churn, run the Browse generator, run route/data checks, then commit only the Browse election/source metadata.
+- Safe order: snapshot `git diff` and `git status` to a temporary folder, restore the no-content/timestamp-only test metadata churn, run the Browse generator, run route/data checks, then commit only the Browse election/source metadata.
 
 # Resolve generated/metadata dirty worktree
 - [x] Snapshot current dirty state
   - Task: preserve a patch and status listing before restoring generated metadata churn.
-  - Completed: saved current patch and status under `%TEMP%` as `civgraph-dirty-worktree-20260610-222811.patch` and `civgraph-status-20260610-222811.txt` after `C:\tmp` rejected fresh writes.
+  - Completed: saved current patch and status under `%TEMP%` as `civgraph-dirty-worktree-20260610-222811.patch` and `civgraph-status-20260610-222811.txt` after a temporary folder rejected fresh writes.
 - [x] Restore non-semantic generated metadata churn
   - Task: clear timestamp-only CDN report changes and line-ending-only test metadata shard changes without deleting data.
   - Completed: restored line-ending-only changes in `test/metadata/layer-details-test2`, `test/metadata/duplicate-feature-ids`, `test/metadata/maps-test-index.json`, `test/metadata/election-anchors-test2`, and timestamp/report-only validation outputs.
@@ -948,12 +948,12 @@
 
 # CSO failed-link report and Dail Elections ZIP review
 - [x] Record scope
-  - Task: generate and open a local HTML report listing every failed CSO historical-report asset link, then review `C:\Users\scomo\Downloads\Dáil Elections.zip` for constituency spoiled/turnout extraction feasibility and any other useful election data.
+  - Task: generate and open a local HTML report listing every failed CSO historical-report asset link, then review `Downloads\Dáil Elections.zip` for constituency spoiled/turnout extraction feasibility and any other useful election data.
   - Constraints: do not mutate or delete the source ZIP; keep any generated review report small and local unless explicitly promoted.
 - [x] Generate failed-link HTML report
   - Completed: added `scripts/ingest/census/build-cso-failed-link-report.mjs` and generated `data/census/source-inventory/cso-failed-links.html` with all 1,444 failed asset links from the CSO manifest.
 - [x] Open the report for user inspection
-  - Completed with caveat: attempted to open the local `file://` report in the in-app browser, but the browser security policy blocked local-file navigation. The report exists at `C:\Users\scomo\boundaries-website\data\census\source-inventory\cso-failed-links.html`.
+  - Completed with caveat: attempted to open the local `file://` report in the in-app browser, but the browser security policy blocked local-file navigation. The report exists at `data\census\source-inventory\cso-failed-links.html`.
 - [x] Inspect Dail Elections ZIP contents without modifying the archive
   - Completed: inspected the ZIP central directory and read CSV/XLSX/PDF samples in memory only. The source archive was not extracted or mutated.
 - [x] Assess extraction feasibility and extra useful fields
@@ -1042,9 +1042,9 @@
 # Execute dirty-worktree cleanup steps 1, 3, and 5
 - [x] Record scope
   - Task: preserve a non-destructive dirty-worktree safety snapshot, ignore local/private scratch material in place, and deliberately regenerate Browse metadata while avoiding broad staging, destructive cleanup, or hiding likely intentional ED/ward metadata.
-  - Expected output: patch/status/untracked inventory files under `C:\tmp`, `.gitignore` guardrails for local scratch/private/generated report artifacts, regenerated Browse metadata, and a clear statement of remaining visible worktree items.
+  - Expected output: patch/status/untracked inventory files under a temporary folder, `.gitignore` guardrails for local scratch/private/generated report artifacts, regenerated Browse metadata, and a clear statement of remaining visible worktree items.
 - [x] Create safety patch and inventories
-  - Completed: wrote `C:\tmp\civgraph-dirty-worktree-20260610.patch`, `C:\tmp\civgraph-untracked-files-20260610.txt`, and `C:\tmp\civgraph-status-20260610.txt`.
+  - Completed: wrote `civgraph-dirty-worktree-20260610.patch`, `civgraph-untracked-files-20260610.txt`, and `civgraph-status-20260610.txt`.
 - [x] Add ignore guardrails without moving files
   - Completed: added precise `.gitignore` rules for `.codex-temp-commit/`, `privaterep_refactored/`, `test2/build/test2-general-parity-report.json`, and the identified local one-off research/integration scripts. No files were moved or deleted.
 - [x] Regenerate Browse metadata deliberately
@@ -1055,7 +1055,7 @@
   - Completed: remaining state is documented below and should be handled with scoped staging/review rather than broad cleanup.
 
 ## Review: dirty-worktree cleanup steps 1, 3, and 5
-- Safety snapshot exists outside the repo in `C:\tmp`; this preserves the pre-cleanup state without staging or committing anything.
+- Safety snapshot exists outside the repo in a temporary folder; this preserves the pre-cleanup state without staging or committing anything.
 - Local/private/scratch material is ignored in place as requested. The ignore rules are exact-path rules so they do not hide likely intentional ED/ward/source/chunk metadata.
 - Browse metadata was regenerated with `npm run build:browse`; the generated output now reflects the current source tree, but it is still a large public metadata changeset that needs scoped review before commit.
 - Remaining visible untracked files are deliberately not ignored: new source-detail JSON for ED/ward material, `wards-2022-final-recommendations` spatial-index metadata, and chunk metadata for ED/environment/small-area maps.
@@ -1091,7 +1091,7 @@
 
 ## Review: dirty worktree and untracked files
 - The dirty tree is not one coherent changeset. It mixes intentional generated Browse metadata, timestamp/line-ending churn, local scratch scripts with private paths, an untracked temporary clone, imported private/refactored election code, and generated reports.
-- Highest-risk untracked material: `privaterep_refactored/` and sensitive address/postcode scratch scripts because they contain imported code, caches/pyc files, and local/private drive paths.
+- Highest-risk untracked material: `privaterep_refactored/` and sensitive scratch scripts because they contain imported code, caches/pyc files, and local/private drive paths.
 - Best next step is non-destructive cleanup: export a patch and untracked inventory, then move scratch/private directories outside the repo or into a quarantine outside tracked paths before staging any intentional public data/metadata.
 
 # Fix election pane count semantics, party deltas, and map colour consistency
@@ -1927,7 +1927,7 @@
   - Scope: inspect captured source, compare with current repo build expectations, identify root cause, and implement a repo fix if the failure is caused by site code.
 - [x] Inspect supplied source captures
   - Check HTML/MHTML/HAR for script/CSS references, inline state, service-worker hints, console/error clues, asset versions, and failed network requests.
-  - User also supplied `C:\Users\scomo\Downloads\civgraph.net.har`.
+  - User also supplied `Downloads\civgraph.net.har`.
 - [x] Compare with current app build/runtime
   - Verify whether the captured source is stale, missing critical scripts, failing module initialization, or blocked by cache/service-worker/deployment cleanup.
 - [x] Diagnose and fix
@@ -2982,7 +2982,7 @@ Bounded /test2 UI parity slice for URL/state/search/detail/source/active panel b
   - Wrapped production catalogue detail/list methods so `/test2` detail navigation updates URL state while still using the production shell renderer.
   - Added a scoped fixed-position source panel fed from converted metadata/main map metadata, plus source buttons on active layer rows.
   - Fixed restore ordering so `base=` waits for MapLibre style readiness before changing the base map.
-  - Kept generated bundles untouched; temporary verification bundles were written only to `C:\tmp`.
+  - Kept generated bundles untouched; temporary verification bundles were written only to a temporary folder.
 - [x] Add browser/static guardrails for restored URL state, source/detail behavior, active panel persistence, and path preservation
   - Added browser coverage for restored hidden layer, search text, catalogue detail, source panel, active layers panel, controls panel, base map, camera, URL path, and closing state.
   - Added static validation for hidden/detail/source URL state, catalogue bridge, hash restore listener, direct panel setters, style-ready base-map restore, and source-panel stacking.
@@ -2991,7 +2991,7 @@ Bounded /test2 UI parity slice for URL/state/search/detail/source/active panel b
   - `node --check tests/browser/test2-app.spec.js` passed.
   - `node --check scripts/check/rules/election-route.mjs` passed.
   - `npm run check:test2` passed.
-  - Temporary esbuild verification to `C:\tmp\test2-parity.bundle.js` and `C:\tmp\test2-parity.bundle.css` passed after approved reruns outside the sandbox due esbuild `spawn EPERM`.
+  - Temporary esbuild verification to `test2-parity.bundle.js` and `test2-parity.bundle.css` passed after approved reruns outside the sandbox due esbuild `spawn EPERM`.
   - Targeted local Playwright smoke with route interception to the temporary bundle passed for restored URL/detail/source/active-panel behavior.
   - Full `npm run test:browser:test2` was not run because the normal test route would load the existing generated bundle, and this slice explicitly avoids modifying generated bundles.
 - [x] Document review results and any remaining limits
@@ -4417,7 +4417,7 @@ Review IDB zip: counties and local-authority maps
 - [x] Compare them against current site map entries and existing local data files
 - [x] Explain feasibility of adding/replacing them on the site
   - What I checked:
-    - Extracted the eight relevant files from `C:\Users\scomo\Downloads\Irish Digitised Boundaries-20260525T185841Z-3-001.zip` into `tasks\idb-review-temp`.
+    - Extracted the eight relevant files from `Downloads\Irish Digitised Boundaries-20260525T185841Z-3-001.zip` into `tasks\idb-review-temp`.
     - Confirmed `1922 Counties.fgb`, `1927 Counties.fgb`, and local-authority `1930`, `1931`, `1941`, `1942`, `1944`, `1950` FGBs are present and readable with GDAL.
     - Confirmed `1927 Counties.fgb` has the same SHA256 as the current `data\maps\baronies-parishes\Counties_Ireland_1922.fgb`, so the old on-site 1922 counties asset is exactly the proposed 1927 counties asset.
     - Confirmed new `1922 Counties.fgb` is a distinct file and should replace the current 1922 counties asset if implemented.
@@ -5089,13 +5089,13 @@ Review remaining /test parity after final non-data polish
   - Verification:
     - `npm run check:test` passed. Existing warning-only findings remain: two large tile-budget layers plus one aggregate warning that 18 PMTiles layers retain local-only directory fallbacks disabled off localhost.
 
-Sensitive postal-address source handling
+Sensitive source handling
 - [x] Record the search request
-- [x] Search the workspace for sensitive address-source references
+- [x] Search the workspace for sensitive source references
 - [x] Check likely local/private storage locations without publishing source details
 - [x] Report handling constraints and follow-up steps
   - Review:
-    - A local sensitive address-coordinate candidate was found outside the workspace and must remain private.
+    - Local-only material must remain private.
     - No public catalogue, Browse source, map layer, source-enrichment row, Internet Archive item, CDN object, or tracked task note should name or describe the private source.
     - Derived aggregate postcode/geography outputs require their own rights and disclosure review before any publication.
   - Verification:
@@ -6249,7 +6249,7 @@ Add election entries to /test2
 - [x] Explain dirty-worktree cleanup strategy
   - Completed: inspected the dirty tree and kept this work scoped to DED/ward catalogue/source metadata only. The tree contains substantial unrelated generated Browse details, `/test` metadata, `/test2` build artifacts, scratch scripts, and local work directories. Those should be handled in a separate cleanup pass: classify intended source changes, generated build outputs, scratch files, and large external data; commit intended source changes in small scoped commits; restore generated verification outputs only after confirming they are not user work; keep large FGB/PDF assets in R2/CDN rather than Git.
 - [x] Inspect the provided archive
-  - Completed: reviewed `C:\Users\scomo\Downloads\Irish Digitised Boundaries-20260609T191037Z-3-001.zip`. Relevant archive files are `Wards_DEDs_Leinster_1957.fgb`, `Wards_DEDs_Munster_1955.fgb`, `Wards_DEDs_Munster_1965.fgb`, `Wards_DEDs_Munster_1966.fgb`, `Wards_DEDs_Munster_1970.fgb`, sidecar text files for 1957/1965/1966/1970, and `Dublin Wards 14-06-1954 (Minutes of Dublin City Council 1954 Item 144).pdf`.
+  - Completed: reviewed `Downloads\Irish Digitised Boundaries-20260609T191037Z-3-001.zip`. Relevant archive files are `Wards_DEDs_Leinster_1957.fgb`, `Wards_DEDs_Munster_1955.fgb`, `Wards_DEDs_Munster_1965.fgb`, `Wards_DEDs_Munster_1966.fgb`, `Wards_DEDs_Munster_1970.fgb`, sidecar text files for 1957/1965/1966/1970, and `Dublin Wards 14-06-1954 (Minutes of Dublin City Council 1954 Item 144).pdf`.
 - [x] Match existing DED/ward catalogue conventions
   - Completed: matched the existing `eds-historic` class and ROI electoral-division metadata pattern. The new years are grouped ROI entries made from region-specific component files, with hidden component map entries for the new Leinster/Munster FGBs and existing Connacht/Ulster files reused as variants.
 - [x] Add the DED/ward map entries
@@ -6551,7 +6551,7 @@ Add election entries to /test2
 
 # Repair newly supplied DED/ward maps and reported catalogue metadata issues
 - [x] Inspect existing map metadata and supplied ZIP
-  - Scope: locate the 1970, 1966, 1965, and 1957 DED/ward files plus the 1954 Dublin ward PDF transcription in `C:\Users\scomo\Downloads\Irish Digitised Boundaries-20260609T191037Z-3-001.zip`, and compare them against existing Republic of Ireland DED/ward map entries.
+  - Scope: locate the 1970, 1966, 1965, and 1957 DED/ward files plus the 1954 Dublin ward PDF transcription in `Downloads\Irish Digitised Boundaries-20260609T191037Z-3-001.zip`, and compare them against existing Republic of Ireland DED/ward map entries.
   - Completed: inspected the ZIP and confirmed the supplied archive contains Connacht 1919, Ulster 1921, Leinster 1957, Munster 1955/1965/1966/1970, the four text definition files, and the 1954 Dublin ward PDF. No later Leinster FGB files are present, so later all-ROI DED groups explicitly reuse the 1957 Leinster layer and label that reuse.
 - [x] Fix the four DED/ward map load failures
   - Scope: ensure Leinster and Munster load for all four new DED/ward maps, and that generated layer/file references match the actual archive contents.
@@ -7017,24 +7017,24 @@ Add election entries to /test2
 
 # Repair Open Data NI and data.gov.ie provider mirrors under 200GB cap
 - [x] Record controlled mirror-repair scope
-  - Task: audit the current `D:\opendatani` and `D:\datagovie` manifests, build provider queues for failed/missing Open Data NI and data.gov.ie resources, download missing raw assets up to a hard 200GB cap, unpack/checksum where safe, record failures/stale links, and report what is ready for later site integration.
-  - Guardrails: do not delete raw files, do not overwrite known-complete files, do not mutate original provider manifests in place, do not publish anything to the site, and keep raw downloaded assets on `D:\` rather than in the repo.
-  - Scope note: CSO PXStat rows already covered by the separate `D:\cso-pxstat` mirror should be classified as covered rather than redownloaded through data.gov.ie.
+  - Task: audit the current `opendatani` and `datagovie` manifests, build provider queues for failed/missing Open Data NI and data.gov.ie resources, download missing raw assets up to a hard 200GB cap, unpack/checksum where safe, record failures/stale links, and report what is ready for later site integration.
+  - Guardrails: do not delete raw files, do not overwrite known-complete files, do not mutate original provider manifests in place, do not publish anything to the site, and keep raw downloaded assets on the local disk rather than in the repo.
+  - Scope note: CSO PXStat rows already covered by the separate `cso-pxstat` mirror should be classified as covered rather than redownloaded through data.gov.ie.
 - [x] Build quota-managed repair queue and downloader
   - Scope: add a narrow repair tool for Open Data NI/data.gov.ie that deduplicates manifest failures and catalogue misses, skips service endpoints, supports resume via HTTP Range, writes `.partial` files before atomic rename, and emits repair manifests/reports.
   - Completed: added `scripts/repair-provider-mirrors.mjs`, a built-in-only Node repair tool with provider-specific queue building, service endpoint filtering, safe path resolution, HTTP Range resume, `.partial` staging, atomic promotion, SHA-256 sidecars for completed repair downloads, and CSV/JSON reports under `data/provider-mirror-audit/`.
 - [x] Dry-run queue and disk/cap validation
-  - Scope: calculate known full/incremental bytes, unknown-size rows, skipped-service rows, and D: free-space status before any large network writes.
-  - Completed: dry-run built 1,340 repair candidates: 1,266 Open Data NI and 74 data.gov.ie. The queue skipped 460 service/web endpoints and confirmed D: had sufficient free space under the 200GB cap before download.
+  - Scope: calculate known full/incremental bytes, unknown-size rows, skipped-service rows, and free-space status before any large network writes.
+  - Completed: dry-run built 1,340 repair candidates: 1,266 Open Data NI and 74 data.gov.ie. The queue skipped 460 service/web endpoints and confirmed the local disk had sufficient free space under the 200GB cap before download.
 - [x] Execute download repair pass
   - Scope: run the repair tool with `--max-gb 200 --download`, stopping cleanly if the cap, disk-space guard, or repeated provider failures are hit.
-  - Completed: ran the repair tool against `D:\opendatani` and `D:\datagovie` with a 200GB cap. The large first pass completed roughly 95GB of additional raw mirror data before the shell timeout; follow-up resume passes completed remaining retryable files, including the OpenDataNI Street Lighting XML after adding complete-XML validation for a stale provider `Content-Length`.
+  - Completed: ran the repair tool against `opendatani` and `datagovie` with a 200GB cap. The large first pass completed roughly 95GB of additional raw mirror data before the shell timeout; follow-up resume passes completed remaining retryable files, including the OpenDataNI Street Lighting XML after adding complete-XML validation for a stale provider `Content-Length`.
 - [x] Verify repair outputs and remaining failures
   - Scope: checksum/download-size check completed assets, summarize stale/blocked/unknown rows, write a final report, and commit/push only repo-side tooling/task documentation if no private raw data is included.
-  - Completed: final verification showed 0 remaining `.partial` files in `D:\opendatani` and `D:\datagovie`, D: free space at about 400.28GB, 946 skipped rows, 6 successful final-run downloads, and 388 remaining provider-side failures. Final failure classes are HTTP 500 (177), HTTP 403 (155), HTTP 404 (30), fetch failures (23), HTTP 503 (2), and HTTP 424 (1). These are blocked/stale/provider-side endpoints rather than disk-cap failures.
+  - Completed: final verification showed 0 remaining `.partial` files in `opendatani` and `datagovie`, free space at about 400.28GB, 946 skipped rows, 6 successful final-run downloads, and 388 remaining provider-side failures. Final failure classes are HTTP 500 (177), HTTP 403 (155), HTTP 404 (30), fetch failures (23), HTTP 503 (2), and HTTP 424 (1). These are blocked/stale/provider-side endpoints rather than disk-cap failures.
 
 ## Review: Open Data NI and data.gov.ie provider mirror repair
-- Raw mirror repair was performed on `D:\` only. No raw provider assets were added to the repo, no original provider manifests were mutated in place, and nothing was published to the website or CDN/R2.
+- Raw mirror repair was performed on the local disk only. No raw provider assets were added to the repo, no original provider manifests were mutated in place, and nothing was published to the website or CDN/R2.
 - The final dry-run report is `data/provider-mirror-audit/provider-mirror-repair-20260616T234453Z-queue.csv`; the final download result report is `data/provider-mirror-audit/provider-mirror-repair-20260616T232631Z-results.csv`.
 - Final dry-run totals: 1,340 candidates, 484 already complete, 460 service/web endpoints skipped, 2 already-present unknown-size files skipped, 394 still listed as downloadable because provider failures remain retryable in principle, and 1.59GB known incremental bytes remain behind blocked/stale endpoints.
 - Completed repair downloads were checksummed with `.sha256` sidecars. I did not blanket-unpack archives because this is a raw mirror repair pass; full extraction would duplicate disk usage and should happen later per dataset during staging/integration, where format, size, and publication treatment can be decided safely.
@@ -7042,61 +7042,61 @@ Add election entries to /test2
 
 # Complete NISRA crawl, CSO historical reports scrape, and Tailte completeness audit
 - [x] Record scope and guardrails
-  - Task: complete the remaining NISRA crawl, scrape CSO historical reports, and run a direct full Tailte completeness audit, with downloaded raw data written to `D:\`.
-  - Guardrails: check D: free space before large downloads; stop and ask if the remaining required data would exceed available space; do not delete existing raw data; do not publish data to the website; do not commit raw D: data or local machine-specific paths beyond summary manifests.
+  - Task: complete the remaining NISRA crawl, scrape CSO historical reports, and run a direct full Tailte completeness audit, with downloaded raw data written to the local disk.
+  - Guardrails: check free space before large downloads; stop and ask if the remaining required data would exceed available space; do not delete existing raw data; do not publish data to the website; do not commit raw the local disk data or local machine-specific paths beyond summary manifests.
 - [x] Inspect existing provider tooling and manifests
-  - Scope: locate current NISRA, CSO historical reports, and Tailte audit/crawl scripts, inventories, reports, and D: mirror layout.
+  - Scope: locate current NISRA, CSO historical reports, and Tailte audit/crawl scripts, inventories, reports, and the local disk mirror layout.
   - Completed: inspected the existing NISRA crawler, CSO historical-report scrape/recovery scripts, Tailte/data.gov.ie audit state, and provider mirror audit reports.
-- [x] Check D: free space and existing mirrors
-  - Scope: report D: free space, relevant existing directories, and initial counts/sizes before downloads.
-  - Completed: confirmed D: had enough space before continuing. D: free space was about 396GB before the final Tailte/CSO/NISRA work and about 383GB after the downloaded data.
+- [x] Check free space and existing mirrors
+  - Scope: report free space, relevant existing directories, and initial counts/sizes before downloads.
+  - Completed: confirmed the local disk had enough space before continuing. Free space was about 396GB before the final Tailte/CSO/NISRA work and about 383GB after the downloaded data.
 - [x] Run remaining NISRA crawl safely
-  - Scope: resume or rebuild the remaining NISRA download queue, download retryable missing assets to D:, checksum outputs, and classify stale/blocked failures.
-  - Completed: verified the known `D:\nisra` inventory had 1,145/1,145 files present and no partials, then ran live-site completion probes. The successful live pass found 165 assets, 115 already present, 30 newly downloaded, and 20 asset failures caused by NISRA HTTP 429 throttling. A later fuller crawl hit provider/runtime throttling before completion, so the known mirror is complete while deeper current-site discovery remains throttled.
+  - Scope: resume or rebuild the remaining NISRA download queue, download retryable missing assets to the local disk, checksum outputs, and classify stale/blocked failures.
+  - Completed: verified the known `nisra` inventory had 1,145/1,145 files present and no partials, then ran live-site completion probes. The successful live pass found 165 assets, 115 already present, 30 newly downloaded, and 20 asset failures caused by NISRA HTTP 429 throttling. A later fuller crawl hit provider/runtime throttling before completion, so the known mirror is complete while deeper current-site discovery remains throttled.
 - [x] Scrape CSO historical reports safely
-  - Scope: scrape the CSO historical reports catalogue, download missing report assets to D:, recover where possible, checksum outputs, and classify stale/blocked failures.
-  - Completed: patched the scraper to write to `D:\cso-historical-reports`, downloaded 1,623 direct assets from 300 CSO pages, then recovered every failed direct-download URL through Wayback where possible. Wayback checked 2,504 failed direct URLs, downloaded or reused 2,453, and left 51 unavailable after archive lookup.
+  - Scope: scrape the CSO historical reports catalogue, download missing report assets to the local disk, recover where possible, checksum outputs, and classify stale/blocked failures.
+  - Completed: patched the scraper to write to `cso-historical-reports`, downloaded 1,623 direct assets from 300 CSO pages, then recovered every failed direct-download URL through Wayback where possible. Wayback checked 2,504 failed direct URLs, downloaded or reused 2,453, and left 51 unavailable after archive lookup.
 - [x] Run direct full Tailte completeness audit
-  - Scope: fetch/derive the Tailte catalogue directly, compare against D: and site/repo coverage, download only if the audit identifies missing raw assets that are safe and within disk limits, and classify unsupported/ambiguous formats.
-  - Completed: added a direct Tailte/data.gov.ie organisation audit. It matched 192 Tailte packages and 1,865 resource rows, confirmed 560 present resources and 382 service/non-downloadable resources, probed all 923 missing downloadable alternate exports, and downloaded the five canonical missing package-level datasets to `D:\datagovie` after detecting and polling ArcGIS pending-export responses. The other 918 missing rows were classified as alternate generated exports where a package-level canonical resource was already present or selected.
+  - Scope: fetch/derive the Tailte catalogue directly, compare against the local disk and site/repo coverage, download only if the audit identifies missing raw assets that are safe and within disk limits, and classify unsupported/ambiguous formats.
+  - Completed: added a direct Tailte/data.gov.ie organisation audit. It matched 192 Tailte packages and 1,865 resource rows, confirmed 560 present resources and 382 service/non-downloadable resources, probed all 923 missing downloadable alternate exports, and downloaded the five canonical missing package-level datasets to `datagovie` after detecting and polling ArcGIS pending-export responses. The other 918 missing rows were classified as alternate generated exports where a package-level canonical resource was already present or selected.
 - [x] Verify and document results
-  - Scope: check for partial files, write result manifests/reports, summarize D: free space before/after, and commit/push only safe repo-side tooling/task documentation.
-  - Completed: checked affected D: mirrors for `.partial` files; `D:\nisra`, `D:\cso-historical-reports`, and `D:\datagovie` all had zero partials. Raw data stayed on D:, with repo-side reports and tooling only.
+  - Scope: check for partial files, write result manifests/reports, summarize free space before/after, and commit/push only safe repo-side tooling/task documentation.
+  - Completed: checked affected the local disk mirrors for `.partial` files; `nisra`, `cso-historical-reports`, and `datagovie` all had zero partials. Raw data stayed on the local disk, with repo-side reports and tooling only.
 
 ## Review: NISRA crawl, CSO historical reports, and Tailte completeness audit
-- Raw data was written to D: only. No downloaded NISRA, CSO, or Tailte raw assets were added to the Git repository or published to the site.
+- Raw data was written to the local disk only. No downloaded NISRA, CSO, or Tailte raw assets were added to the Git repository or published to the site.
 - NISRA result: known mirror inventory is complete at 1,145/1,145 files. The latest successful completion pass added 30 new assets, found 115 already-present assets, and left 20 live asset URLs blocked by 429 rate limiting. NISRA's sitemap currently returns 404, so current-site discovery must proceed by very slow page crawling or later provider retry.
-- CSO result: direct CSO historical-report scrape wrote 1,623 assets to `D:\cso-historical-reports`; Wayback recovery wrote/reused 2,453 additional recovered files under `D:\cso-historical-reports\wayback`; 51 direct failures had no usable Wayback recovery in this pass.
-- Tailte result: direct `tailte-eireann` data.gov.ie audit covered 192 packages and 1,865 resources. Five missing canonical package-level datasets were downloaded to D:, including National Land Cover 2018 and four Small Areas 2015 boundary variants. Generated alternate exports were classified rather than duplicated.
-- Final disk/partial check: D: remained safely above the space guard with about 383GB free. `D:\nisra`, `D:\cso-historical-reports`, and `D:\datagovie` had zero `.partial` files.
+- CSO result: direct CSO historical-report scrape wrote 1,623 assets to `cso-historical-reports`; Wayback recovery wrote/reused 2,453 additional recovered files under `cso-historical-reports\wayback`; 51 direct failures had no usable Wayback recovery in this pass.
+- Tailte result: direct `tailte-eireann` data.gov.ie audit covered 192 packages and 1,865 resources. Five missing canonical package-level datasets were downloaded to the local disk, including National Land Cover 2018 and four Small Areas 2015 boundary variants. Generated alternate exports were classified rather than duplicated.
+- Final disk/partial check: the local disk remained safely above the space guard with about 383GB free. `nisra`, `cso-historical-reports`, and `datagovie` had zero `.partial` files.
 
 # Check named NISRA failed-download files in Downloads and remaining queue
-- [x] Check exact requested filenames in `C:\Users\scomo\Downloads`
+- [x] Check exact requested filenames in `Downloads`
   - Task: verify whether the nine NISRA spreadsheet links listed by the user have completed local downloads.
   - Completed: found eight exact files in Downloads: `Table7.4_2010.xls`, `Tables_2025Q2 Final.ods`, `Tables_2025Q2 Final.xlsx`, `Figure-1-Wk462021.XLSX`, `Figure-10-Wk462021.XLSX`, `Figure-3-Wk112022.XLSX`, `Figure-3-Wk32022.XLSX`, and `Figure-4-Wk12022.XLSX`. `Figure-10-Wk422021.XLSX` was not found in Downloads.
-- [x] Check fixed D: mirror paths for those filenames
-  - Task: avoid broad D: crawling and check the expected `D:\nisra` and `D:\nisra-wayback` paths for each named file.
-  - Completed: none of the nine named files were present at the fixed expected D: mirror paths checked in this pass, so the recovered copies currently appear to be in Downloads rather than integrated into the D: NISRA mirrors.
+- [x] Check fixed the local disk mirror paths for those filenames
+  - Task: avoid broad the local disk crawling and check the expected `nisra` and `nisra-wayback` paths for each named file.
+  - Completed: none of the nine named files were present at the fixed expected the local disk mirror paths checked in this pass, so the recovered copies currently appear to be in Downloads rather than integrated into the the local disk NISRA mirrors.
 - [x] Classify what remains in the latest NISRA Wayback failed queue
   - Task: use `data/provider-mirror-audit/nisra-wayback-recovery-20260618T190739Z.csv` to separate listed files, low-value site assets, and other remaining failed rows.
   - Completed: the 29 failed rows classify as 9 user-listed spreadsheet files, 2 low-value CSS/site assets, 17 National Statistics white paper/work-programme PDFs, and 1 Coleraine ward-level spreadsheet where the only archive capture recovered so far is corrupt.
 
 ## Review: named NISRA failed-download check
 - The Downloads folder now holds eight of the nine requested spreadsheet/workbook files. The only requested file still not found locally in Downloads is `Figure-10-Wk422021.XLSX`.
-- The expected D: mirror paths checked for those nine files are still missing. If these files should be part of the D: mirror, the eight found files should be copied/imported into the mirror path deliberately rather than assumed complete.
+- The expected the local disk mirror paths checked for those nine files are still missing. If these files should be part of the the local disk mirror, the eight found files should be copied/imported into the mirror path deliberately rather than assumed complete.
 - Ignoring the nine listed files and the low-value CSS/site assets, the latest known NISRA Wayback failed queue consists of the 17 National Statistics PDFs and the corrupt-only-capture `s315_coleraine.xls`.
 
-# Import recovered NISRA spreadsheet files into D: mirror
-- [x] Copy the nine recovered NISRA files from Downloads into `D:\nisra`
+# Import recovered NISRA spreadsheet files into the local disk mirror
+- [x] Copy the nine recovered NISRA files from Downloads into `nisra`
   - Task: place the recovered NISRA spreadsheet/workbook files into the current NISRA mirror at paths matching their source URLs.
   - Guardrails: do not delete raw files, do not overwrite a different existing mirror file without checking hashes, and verify copied hashes after import.
-  - Completed: copied all nine recovered files into URL-derived paths under `D:\nisra\www.nisra.gov.uk\...`, including `Figure-10-Wk422021.XLSX`.
+  - Completed: copied all nine recovered files into URL-derived paths under `nisra\www.nisra.gov.uk\...`, including `Figure-10-Wk422021.XLSX`.
 - [x] Verify and record the import
   - Task: hash source and destination files, confirm byte-for-byte matches, and emit a small audit report in `data/provider-mirror-audit/`.
   - Completed: verified all nine destination files by SHA-256 and wrote `data/provider-mirror-audit/nisra-recovered-downloads-import-20260618T232305Z.csv` and `.json`.
 
 ## Review: recovered NISRA spreadsheet mirror import
-- Imported nine files from `C:\Users\scomo\Downloads` into `D:\nisra` at paths matching their NISRA source URLs.
+- Imported nine files from `Downloads` into `nisra` at paths matching their NISRA source URLs.
 - Verification confirmed all nine expected destination paths are present and hash-match the source files.
 - No raw files were added to the repository; only the small CSV/JSON import audit reports were written under `data/provider-mirror-audit/`.
 
@@ -7108,7 +7108,7 @@ Add election entries to /test2
 
 ## Review: remaining NISRA gaps after exclusions
 - Known current-site completion report: no current NISRA asset failures in the latest completion pass.
-- Known Wayback recovery report: all non-excluded failed rows are accounted for by the nine recovered spreadsheet/workbook files now imported into `D:\nisra`.
+- Known Wayback recovery report: all non-excluded failed rows are accounted for by the nine recovered spreadsheet/workbook files now imported into `nisra`.
 - Residual caveat: this proves there are no known remaining gaps in the current audit/recovery reports; it does not prove that every possible NISRA URL ever published has been discovered, because full-site crawling was rate-limited and NISRA's sitemap was unavailable.
 
 # Direct CSO unavailable-link recovery
@@ -7124,9 +7124,9 @@ Add election entries to /test2
 # Build CSO/NISRA Statistical Staging Layer
 - [x] Record staging scope and guardrails
   - Task: implement source registry, validation, and extraction-layer staging for the collected CSO and NISRA corpora.
-  - Guardrails: do not publish to the website, do not copy raw corpora into Git, do not mutate D: mirrors, do not delete source files, and keep outputs as reviewable staging/audit artifacts.
+  - Guardrails: do not publish to the website, do not copy raw corpora into Git, do not mutate the local disk mirrors, do not delete source files, and keep outputs as reviewable staging/audit artifacts.
 - [x] Implement source registry generation
-  - Scope: discover local CSO/NISRA files from D: mirrors and repo-local recovered files, assign stable source IDs, record provider, local path, source/archive URL where inferable, title, file type, byte size, SHA-256, crawl batch/source root, and provenance flags.
+  - Scope: discover local CSO/NISRA files from the local disk mirrors and repo-local recovered files, assign stable source IDs, record provider, local path, source/archive URL where inferable, title, file type, byte size, SHA-256, crawl batch/source root, and provenance flags.
 - [x] Implement validation
   - Scope: detect missing files, empty files, sidecar-only files, duplicate hashes, duplicate URLs, unsupported extraction formats, suspicious extension/signature mismatches, missing provenance fields, and extraction failures.
 - [x] Implement extraction layer
@@ -7137,7 +7137,7 @@ Add election entries to /test2
   - Scope: stage only scripts, reviewable staging outputs, and task notes; leave unrelated provider-audit scratch untracked.
 
 ## Review: CSO/NISRA statistical staging source registry, validation, and extraction
-- Implemented `scripts/build-statistical-staging.mjs` to create a reproducible source registry, validation report, and extraction manifest for the collected CSO/NISRA corpora. The script reads D: mirrors and ignored repo-local recovered CSO files, but does not mutate provider mirrors or publish anything to Civgraph.
+- Implemented `scripts/build-statistical-staging.mjs` to create a reproducible source registry, validation report, and extraction manifest for the collected CSO/NISRA corpora. The script reads the local disk mirrors and ignored repo-local recovered CSO files, but does not mutate provider mirrors or publish anything to Civgraph.
 - Completed a full run over 61,026 discovered files: 32,646 CSO files and 28,380 NISRA files. Corpus coverage was 25,060 CSO PXStat files, 24,889 NISRA Wayback files, 5,743 CSO historical-report files, 3,491 current NISRA files, and 1,843 repo-local recovered CSO files.
 - Generated local staging artifacts under ignored `data/census/statistical-staging/`: source registry CSV/JSONL, validation report/issues, extraction manifest CSV/JSONL, extracted summaries, and README. These artifacts are intentionally ignored because they contain local mirror paths and large source-derived summaries.
 - Extraction classified 53,070 files as extractable. Status counts were: 53,042 extracted/inspected, 5,084 skipped non-statistical assets, 2,804 skipped sidecars, 54 unsupported, 17 extraction failures, 14 skipped mirror-bookkeeping files, and 11 queued large JSON files.
@@ -7147,7 +7147,7 @@ Add election entries to /test2
 # Research decision recommendations for remaining CSO/NISRA statistical staging
 - [x] Dispatch focused research agents
   - Task: use parallel explorer agents to recommend decisions for the remaining OCR/extraction, provenance/duplicate, geography/concept/comparability, validation/site-staging, and user-policy work.
-  - Guardrails: agents must not publish site data, mutate D: mirrors, commit raw outputs, or edit repository files; they should produce decision recommendations and identify what can be automated versus what needs user approval.
+  - Guardrails: agents must not publish site data, mutate the local disk mirrors, commit raw outputs, or edit repository files; they should produce decision recommendations and identify what can be automated versus what needs user approval.
   - Completed: dispatched five read-only explorer agents covering extraction/OCR policy, provenance/duplicates, canonical model/geography/concepts/comparability, validation/site-ready staging, and user decision matrix.
 - [x] Synthesize recommendations
   - Task: combine subagent findings into a decision list, ordered by dependency and risk, with recommended defaults and explicit user-gated choices.
@@ -7155,7 +7155,7 @@ Add election entries to /test2
   - Task: add a review note summarizing the dispatched agents and the decision recommendations produced.
 
 ## Review: CSO/NISRA statistical staging decision recommendations
-- Dispatched five read-only research agents. No agent edited files, mutated D: mirrors, committed data, or published anything.
+- Dispatched five read-only research agents. No agent edited files, mutated the local disk mirrors, committed data, or published anything.
 - Extraction/OCR recommendation: accept the current run as baseline, split remaining issues into OCR, structured automation, spreadsheet recovery, and manual approval queues. Deduplicate OCR candidates by SHA-256 before OCR; process the 11 large PXStat JSON files and 17 spreadsheet failures before broad OCR; keep OCR text/table outputs ignored and staging-only unless explicitly approved for publication.
 - Provenance/duplicate recommendation: use one canonical source record per intellectual dataset/publication, with every local file retained as an artifact/variant. Treat the 25,056 duplicate-source-url flags as expected CSO PXStat `.json`/`.meta.json` pairs. Collapse exact duplicate hashes into source families while preserving aliases; prefer explicit provider provenance over local-only copies.
 - Model/geography/concept recommendation: build a layered statistical model: `source_file`, `dataset/table/cube`, `source_variable`, `observation`, and `derivation/comparability`. Use source-native temporal geography IDs as canonical observation keys; keep map feature IDs separate; record crosswalks and comparability edges explicitly. Default public comparisons should use only exact or lossless harmonised relationships.
@@ -7172,7 +7172,7 @@ Add election entries to /test2
 - Hosting split decision: keep small manifests/indexes/metadata/source records/concept and geography dictionaries in the repo/static build; use R2/CDN for large files that need to be queried, transformed, filtered, mapped, charted, or otherwise used by the site beyond simple hotlinked viewing/downloading.
 - Internet Archive item decision: keep IA items relatively few, grouped by provider/corpus, with multiple files per item. Preserve navigable category/folder structure so the site can show users where individual source files sit inside the corpus.
 - Viewport decision: support raw-file viewports for PDFs, CSVs, TXTs, images, and spreadsheet formats where feasible; leave ZIPs/databases as download-only initially.
-- Shapefile audit note: generated `tasks/shapefile-candidates-2026-06-19.csv` from local provider inventories and latest audit rows. The clean list has 1,189 shapefile candidate rows: 847 local data.gov.ie rows, 194 local Open Data NI rows, 135 latest Open Data NI repair/audit rows, and 13 latest Tailte/data.gov.ie audit rows. The `tailte-file-inventory.json` currently mirrors `D:\datagovie`, so it was not double-counted.
+- Shapefile audit note: generated `tasks/shapefile-candidates-2026-06-19.csv` from local provider inventories and latest audit rows. The clean list has 1,189 shapefile candidate rows: 847 local data.gov.ie rows, 194 local Open Data NI rows, 135 latest Open Data NI repair/audit rows, and 13 latest Tailte/data.gov.ie audit rows. The `tailte-file-inventory.json` currently mirrors `datagovie`, so it was not double-counted.
 
 # AGI NI poster concept recommendation for Civgraph
 - [x] Record scope and constraints
@@ -7326,7 +7326,7 @@ Add election entries to /test2
   - Task: split oversized source indexes/details into runtime shards and update Browse loaders so required data remains available without 25 MiB files or thousands of source-detail files.
   - Completed: replaced thousands of one-file-per-source Browse detail JSON files with `39` fixed-size source detail shards. `data/browse/sources.json` is now a compact index with shard pointers, and Browse source-detail loading resolves those shard pointers at runtime.
 - [x] Keep raw/source storage policy explicit
-  - Task: document that raw/source files stay in repo/D:/IA workflows unless converted to cleaned/queryable runtime bundles suitable for R2/CDN.
+  - Task: document that raw/source files stay in repo/local/IA workflows unless converted to cleaned/queryable runtime bundles suitable for R2/CDN.
   - Completed: excluded the build-time approved-publication source blob from Pages output. No IA/R2/CDN upload was performed; cleaned/queryable R2/CDN promotion remains a separate approval step.
 - [x] Verify
   - Task: run build and Pages budget checks, then run broader checks if feasible.
@@ -7550,9 +7550,9 @@ Review:
 
 # Remaining ROI Review For Pre-PRONI Work
 
-- [x] Rank remaining tasks across peatland Geoportal work, D-drive content integration, and immediate site-facing fixes.
+- [x] Rank remaining tasks across peatland Geoportal work, local content integration, and immediate site-facing fixes.
   - Task: use the inherited context, generated review artifacts, and current validators to list remaining work in descending ROI with caveats/blockers.
-  - Completed: reviewed the attached inherited-context summary, `tasks/peatland-geoportal-duplicate-review-2026-06-25.md`, `tasks/d-drive-content-blocker-summary-2026-06-24.json`, `tasks/medium-priority-publication-prep-2026-06-25/summary.json`, `tasks/already-on-site-enrichment-summary-2026-06-24.json`, and the relevant task-log sections.
+  - Completed: reviewed the attached inherited-context summary, `tasks/peatland-geoportal-duplicate-review-2026-06-25.md`, `tasks/local-content-blocker-summary-2026-06-24.json`, `tasks/medium-priority-publication-prep-2026-06-25/summary.json`, `tasks/already-on-site-enrichment-summary-2026-06-24.json`, and the relevant task-log sections.
   - Verification evidence: `node scripts/check/rules/peatland-geoportal.mjs` passed with 330 source records, 66 enrichment rows, 26 SAC candidates, and 14 variant rows; `node scripts/check/rules/medium-priority-sources.mjs` passed with 2,347 records and no local paths exposed; `node scripts/validate-pages-file-budget.mjs` passed at 8,178/18,500 deployable files; `node scripts/check/rules/maplibre-root-promotion.mjs` passed. `node scripts/check/rules/election-route.mjs` is currently blocked by missing `data/timeline-transition-overlays/wards-1993__wards-2012.geojson`, so route-level UI verification still needs that blocker resolved.
 
 # Restore Route-Level UI Verification
@@ -7563,7 +7563,7 @@ Review:
   - Completed: `scripts/check/rules/election-route.mjs` now reads `data/timeline-transition-overlays/manifest.json`, loads each required Wards transition via `runtimePaths`, and validates shard size, runtime metadata, feature counts, and visible transition types across all shards.
   - Verification evidence: `node --check scripts\check\rules\election-route.mjs`; `node scripts\validate-timeline-transition-overlays.mjs` passed with 136 runtime overlays; `node scripts\check\rules\election-route.mjs` passed.
 - [x] Re-run publication and deployment guardrails.
-  - Task: prove the existing peatland/D-drive source publication state and deploy file budget remain clean after the validator fix.
+  - Task: prove the existing peatland/local source publication state and deploy file budget remain clean after the validator fix.
   - Verification plan: run peatland, medium-priority publication, root route promotion, and Pages file-budget validators.
   - Completed: re-ran the non-browser publication, file-budget, route-promotion, PMTiles CDN metadata, raw-source, external-source, election-audit, performance-dashboard, and full `npm run check` guardrails.
   - Verification evidence: `npm run check` passed end-to-end; `node scripts\publish\verify-pmtiles-cdn-urls.mjs` passed metadata validation with 666 PMTiles layers and 2 warnings for Irish hill-domain PMTiles not directly represented in the CDN upload manifest; `node scripts\check\rules\election-data-audit.mjs --fail-on-blocking` reported 0 blocking issues and 331 non-blocking warnings.
@@ -7650,7 +7650,7 @@ Review:
   - Completed: added and ran a focused scraper under `tmp/ni-assembly-registers/`, capturing the two landing pages, linked dated HTML/PDF editions, and the current NI Assembly XML/JSON/JSONP register API outputs.
   - Verification evidence: final inventory contains 75 records, all HTTP 200, with 38 PDFs, 32 HTML pages, 2 landing HTML pages, 2 JSON/JSONP payloads, 1 XML payload, 17,762,712 downloaded bytes, and 0 duplicate payload groups.
 - [x] Extract Northern Ireland MPs only from the supplied Westminster register CSV.
-  - Task: read `C:\Users\scomo\Downloads\register_of_interests.csv`, identify MP rows for Northern Ireland constituencies only, and write a structured extract/report.
+  - Task: read `Downloads\register_of_interests.csv`, identify MP rows for Northern Ireland constituencies only, and write a structured extract/report.
   - Constraints: exclude England, Scotland, and Wales MPs; preserve enough source columns to make filtering auditable.
   - Verification plan: inspect CSV headers, validate constituency matching against the 18 NI Westminster constituencies, and report included/excluded counts.
   - Completed: derived NI Westminster MPs from local UK House of Commons election result bundles from 1997 onward, matched CSV `member_name` values with audited aliases, and wrote filtered rows plus member-level diagnostics under `tmp/ni-assembly-registers/`.
@@ -7691,10 +7691,10 @@ Review:
 
 # D Drive Safe Publication Current Review
 
-- [x] Audit what safe D-drive publication/enrichment work remains possible without new user approval.
-  - Task: inspect the existing D-drive publication, raw-source, and enrichment artifacts; distinguish already-published approved batches from material still gated by rights, IA mirroring, duplicate/variant, or map-conversion decisions.
-  - Verification plan: rerun the focused D-drive/source validators and file-budget checks, then record what can be done immediately versus what requires user approval.
-  - Completed: confirmed the self-actionable D-drive work is already materialised as metadata/source records: 2,347 medium-priority source records, 252 raw source-document records, and 91 applied already-on-site enrichment rows across 89 targets. No additional public D-drive publication is safe without new approval because the remaining queues are review-only, residual-review, IA-mirroring, duplicate/variant, special-format, or map-conversion gated.
+- [x] Audit what safe local publication/enrichment work remains possible without new user approval.
+  - Task: inspect the existing local publication, raw-source, and enrichment artifacts; distinguish already-published approved batches from material still gated by rights, IA mirroring, duplicate/variant, or map-conversion decisions.
+  - Verification plan: rerun the focused local/source validators and file-budget checks, then record what can be done immediately versus what requires user approval.
+  - Completed: confirmed the self-actionable local work is already materialised as metadata/source records: 2,347 medium-priority source records, 252 raw source-document records, and 91 applied already-on-site enrichment rows across 89 targets. No additional public local publication is safe without new approval because the remaining queues are review-only, residual-review, IA-mirroring, duplicate/variant, special-format, or map-conversion gated.
   - Verification evidence: `node scripts\check\rules\medium-priority-sources.mjs`; `node scripts\check\rules\raw-source-documents.mjs`; `node scripts\validate-already-on-site-enrichments.mjs`; `node scripts\check\rules\approved-publication.mjs`; `node scripts\check\rules\external-sources.mjs`; `node scripts\validate-pages-file-budget.mjs`; `node scripts\check\rules\peatland-geoportal.mjs`; `npm run check`.
 - [x] Record current findings and remaining user-owned decisions.
   - Task: summarize whether any additional local-only implementation is safe now, list validation evidence, and identify the decisions the user still needs to make before further publication.
@@ -7705,22 +7705,22 @@ Review:
 - [x] Rank already-on-site review-only rows.
   - Task: classify the 1,022 review-only already-on-site rows into safe/probable/hold batches with evidence and recommended next action.
   - Constraints: do not apply the rows to public records in this task.
-  - Completed: generated `tasks/d-drive-remaining-decision-packs-2026-06-27/already-on-site-review-rankings.csv` and `.json`; buckets are 59 safe related-source enrichment reviews, 305 probable variant/source enrichments, 510 low-confidence variant holds, 143 context-overlap holds, and 5 weak-match holds.
+  - Completed: generated `tasks/local-remaining-decision-packs-2026-06-27/already-on-site-review-rankings.csv` and `.json`; buckets are 59 safe related-source enrichment reviews, 305 probable variant/source enrichments, 510 low-confidence variant holds, 143 context-overlap holds, and 5 weak-match holds.
 - [x] Rank medium-priority residual-review rows.
   - Task: group residual-review medium-priority rows into approval bundles such as safe download-only, enrichment, variant child, interactive map candidate, and hold.
   - Constraints: do not create runtime/catalogue records, IA uploads, R2/CDN assets, or PMTiles in this task.
-  - Completed: generated `tasks/d-drive-remaining-decision-packs-2026-06-27/medium-priority-residual-bundles.csv` and `.json`; buckets are 44 safe download-only/IA mirror candidates, 39 enrichment approval rows, 38 variant-child map candidates, 43 interactive-map rows still held pending dedupe/rights, 6 variant-child holds pending crosswalk, 2 rights-review download holds, 288 special-format download-only holds, and 766 batch-review holds.
+  - Completed: generated `tasks/local-remaining-decision-packs-2026-06-27/medium-priority-residual-bundles.csv` and `.json`; buckets are 44 safe download-only/IA mirror candidates, 39 enrichment approval rows, 38 variant-child map candidates, 43 interactive-map rows still held pending dedupe/rights, 6 variant-child holds pending crosswalk, 2 rights-review download holds, 288 special-format download-only holds, and 766 batch-review holds.
 - [x] Rank runtime conversion and PMTiles candidates.
   - Task: identify the highest-ROI candidate conversions and explain prerequisite checks before any map-layer promotion.
   - Constraints: no conversion/build/upload until the user approves specific candidates.
-  - Completed: generated `tasks/d-drive-remaining-decision-packs-2026-06-27/runtime-conversion-candidates.csv` and `.json`; 399 conversion-plan rows were ranked, including 22 tier-1 first-pass candidates, 38 tier-2 after-crosswalk candidates, 302 dedupe/versioning holds, 28 general holds, and 9 rights-blocked candidates.
+  - Completed: generated `tasks/local-remaining-decision-packs-2026-06-27/runtime-conversion-candidates.csv` and `.json`; 399 conversion-plan rows were ranked, including 22 tier-1 first-pass candidates, 38 tier-2 after-crosswalk candidates, 302 dedupe/versioning holds, 28 general holds, and 9 rights-blocked candidates.
 - [x] Classify licence and rights risk.
   - Task: attach available provider/licence evidence, flag unclear rows, and block upload/conversion recommendations where rights are weak.
   - Completed: fetched/cached CKAN licence metadata for 1,586 derived provider package URLs in `provider-license-cache.json`, generated `licence-risk-review.csv` and `.json`, confirmed 2,580 rows with standard open licence metadata, and flagged 67 rows that still need rights/provider review before mirroring or conversion.
 - [x] Record findings and remaining user decisions.
   - Task: write generated reports and summarize what the user needs to approve next.
-  - Completed: wrote `summary.json` and `README.md` in `tasks/d-drive-remaining-decision-packs-2026-06-27/`; no public Browse/database records, PMTiles, IA uploads, or R2/CDN assets were changed.
-  - Verification evidence: `node --check scripts\build-d-drive-remaining-decision-packs.mjs`; `node scripts\build-d-drive-remaining-decision-packs.mjs --fetch-licenses`; local-path scan over `tasks/d-drive-remaining-decision-packs-2026-06-27`; `node scripts\validate-pages-file-budget.mjs`; `npm run check`.
+  - Completed: wrote `summary.json` and `README.md` in `tasks/local-remaining-decision-packs-2026-06-27/`; no public Browse/database records, PMTiles, IA uploads, or R2/CDN assets were changed.
+  - Verification evidence: `node --check scripts\build-local-remaining-decision-packs.mjs`; `node scripts\build-local-remaining-decision-packs.mjs --fetch-licenses`; local-path scan over `tasks/local-remaining-decision-packs-2026-06-27`; `node scripts\validate-pages-file-budget.mjs`; `npm run check`.
 
 # Apply Approved Already-On-Site Source Enrichments
 
@@ -7824,7 +7824,7 @@ Review:
 - [x] Research the remaining task-2 items.
   - Task: inspect the four held approved rows, the remaining review-only already-on-site queue, and the current dirty-file/package scope, then recommend what to do next.
   - Verification plan: use structured generated artifacts rather than broad text search; record row counts, blockers, and packaging risks before making recommendations.
-  - Completed: reviewed `data/database/already-on-site-enrichments.json`, `tasks/d-drive-remaining-decision-packs-2026-06-27/already-on-site-review-rankings.json`, the licence-risk decision pack, current map/source records, and live provider metadata for the relevant public data.gov.ie and ArcGIS endpoints.
+  - Completed: reviewed `data/database/already-on-site-enrichments.json`, `tasks/local-remaining-decision-packs-2026-06-27/already-on-site-review-rankings.json`, the licence-risk decision pack, current map/source records, and live provider metadata for the relevant public data.gov.ie and ArcGIS endpoints.
   - Item 1 recommendation: promote row 521 only after correcting/confirming the existing `roi-local-authorities-2024` source metadata, because live data.gov.ie now exposes `local-authorities-national-statutory-boundaries-ungeneralised-20241` under CC-BY 4.0 and the same file is already used by the site; promote or repair row 1005 only as a stale-URL fix from dead `dcc_public_cycle_parking_stands` to live `cycle-parking-dcc` under CC-BY 4.0; keep one sensitive address-source row held and withheld from public outputs; keep row 945 held/remap manually because `Counties_RoI` has no public source URL and the automatic target evidence points to weak feature/source matches rather than a reliable counties map target.
   - Item 2 recommendation: do not bulk-approve the remaining 967 review-only rows. The queue now consists of 4 remaining safe rows, 305 probable variant/source rows, 510 low-confidence holds, 143 context-overlap holds, and 5 weak-match holds. The next ROI batch is not all 305 probable rows; it is a curated source-family pass over the 297 rights-clear probable rows, especially Tailte/OSI statutory-boundary rows, while excluding eight probable rights blockers and avoiding direct attachment of broad Tailte/local-authority rows to unrelated `counties-ireland` or council-topic targets.
   - Item 3 recommendation: do not stage a task-2-only commit from the current dirty tree without splitting/rebuilding. `scripts/build/build-browse-indexes.mjs` now contains both already-on-site provenance changes and later NI register-interest changes, and the generated Browse source shards include mixed source-index changes. A clean package should either group task 2 with the later Browse-source additions intentionally, or rebuild/stage task 2 in a clean worktree with NI register files absent and `build-browse-indexes` patch-split to the already-on-site provenance changes only.
@@ -7834,10 +7834,10 @@ Review:
   - Task: deepen the research enough to remove unresolved ambiguity around the four held rows, the next review-only approval batch, and the clean packaging/staging strategy.
   - Verification plan: use live provider metadata where needed, structured local decision packs, and git-diff inspection; record final decisions and any remaining user-owned approval points.
   - Completed: resolved the remaining row-level ambiguity for rows 521, 945, and 1005 plus one sensitive held row, split the review-only queue into implementable approval buckets, and confirmed the current working tree cannot produce a clean task-2-only staged package without either split/rebuild work or an intentional combined source-index package.
-  - Item 1 final disposition: row 521 is rights/source resolved because the local D-drive GeoJSON hash exactly matches the live Tailte Éireann 2024 local-authorities GeoJSON under `local-authorities-national-statutory-boundaries-ungeneralised-20241`; approve it only after fixing the existing `roi-local-authorities-2024` metadata/references, which still describe 2019/generalised source material. Row 1005 is resolved as a stale URL repair to the live `cycle-parking-dcc` package under CC-BY 4.0. One sensitive address-source row remains held and withheld from public outputs. Row 945 remains held/remap-only because local `Counties_RoI.geojson` is a 26-feature ROI counties component that does not byte-match the live Tailte 2019 or 2024 counties GeoJSON downloads and the automatic target evidence points to weak/wrong feature/source matches rather than an exact current map source.
+  - Item 1 final disposition: row 521 is rights/source resolved because the local GeoJSON hash exactly matches the live Tailte Éireann 2024 local-authorities GeoJSON under `local-authorities-national-statutory-boundaries-ungeneralised-20241`; approve it only after fixing the existing `roi-local-authorities-2024` metadata/references, which still describe 2019/generalised source material. Row 1005 is resolved as a stale URL repair to the live `cycle-parking-dcc` package under CC-BY 4.0. One sensitive address-source row remains held and withheld from public outputs. Row 945 remains held/remap-only because local `Counties_RoI.geojson` is a 26-feature ROI counties component that does not byte-match the live Tailte 2019 or 2024 counties GeoJSON downloads and the automatic target evidence points to weak/wrong feature/source matches rather than an exact current map source.
   - Item 2 final disposition: do not bulk-approve the remaining 967 review-only rows. The next implementable batch should be a curated source-family pass, starting with the rights-clear Tailte/OSI national geospatial rows, then separate OPW/hydro and GSI/geology variant families after manual classifier cleanup. Tailte constituency/Gaeltacht/province/LEA rows need target-family remapping; local-authority topic rows and the mixed other rights-clear rows should stay out of already-on-site direct enrichment until reviewed as source records, map candidates, or council-topic families. The eight probable rows with unresolved rights/provider evidence stay held.
   - Item 3 final disposition: no clean task-2-only staging path exists from the current dirty tree because `scripts/build/build-browse-indexes.mjs` and generated Browse source shards now mix the already-on-site provenance work with later NI register-interest source-index work. The clean options are either an intentional combined source-index package after full validation, or a clean worktree rebuild that excludes NI register inputs and patch-splits `build-browse-indexes` to the already-on-site provenance changes only.
-  - Verification evidence: fetched live data.gov.ie package metadata for DCC cycle parking, Tailte 2024 local authorities, Tailte 2019 counties, and Tailte 2024 counties; fetched live EONI ArcGIS service/layer metadata; hashed the relevant D-drive files; confirmed row 521 is an exact live-source hash match and row 945 is not; parsed local GeoJSON structure for `Counties_RoI`, local authorities, and EONI polling-station files; inspected current review-only ranking counts and relevant git diffs.
+  - Verification evidence: fetched live data.gov.ie package metadata for DCC cycle parking, Tailte 2024 local authorities, Tailte 2019 counties, and Tailte 2024 counties; fetched live EONI ArcGIS service/layer metadata; hashed the relevant local files; confirmed row 521 is an exact live-source hash match and row 945 is not; parsed local GeoJSON structure for `Counties_RoI`, local authorities, and EONI polling-station files; inspected current review-only ranking counts and relevant git diffs.
 
 # Already-On-Site Resolved Rows And Full Review
 
@@ -7868,9 +7868,9 @@ Review:
     - NI register Browse grouping package: keep as a separate package or intentionally combine only with source-index generator changes; includes grouped register Browse shards and register-interest validation/build changes. Focused shortstat is 92 files, 472,117 insertions, and 288,837 deletions.
     - Test2 route/CDN/election-audit package: keep or stage separately after deciding whether to keep regenerated metadata baselines; includes route validators/audits, CDN manifest/report outputs, election audit outputs, and broad `test/metadata/layer-details-test2/` churn. Focused shortstat is 561 files, 4,849 insertions, and 1,451 deletions.
     - UI/build generated package: stage only if this branch is also releasing the Browse/root/build refresh; otherwise revert after the keep packages are protected. Focused shortstat for visible Browse/build files is 7 files, 410 insertions, and 36 deletions.
-    - Untracked/generated sidecars: `data/database/ni-register-browse-records/*.json` should go with the NI register package; `scripts/review-already-on-site-remaining.mjs` should go with already-on-site if the review utility is intended to be tracked; old D-drive decision-pack scripts should be either staged with their earlier research package or left untracked/deleted after backup; DOBIH test metadata sidecars should only be kept with the test2 metadata package.
+    - Untracked/generated sidecars: `data/database/ni-register-browse-records/*.json` should go with the NI register package; `scripts/review-already-on-site-remaining.mjs` should go with already-on-site if the review utility is intended to be tracked; old local decision-pack scripts should be either staged with their earlier research package or left untracked/deleted after backup; DOBIH test metadata sidecars should only be kept with the test2 metadata package.
   - Main cleanup risk: `scripts/build/build-browse-indexes.mjs` is a mixed file with both already-on-site/source provenance changes and NI register Browse changes, so path-level staging would blend packages. Use `git add -p scripts/build/build-browse-indexes.mjs` if splitting commits in place, or intentionally create one combined source-index package.
-  - Sensitive-source verification: targeted scans and validator checks found no private local path, sensitive source filename, sensitive address-level schema markers, or provider-specific sensitive source text in the public already-on-site output or relevant scripts. Preserve this redaction package before any revert.
+  - Sensitive-source verification: targeted scans and validator checks found no private local path, sensitive source filename, sensitive schema markers, or provider-specific sensitive source text in the public already-on-site output or relevant scripts. Preserve this redaction package before any revert.
   - Recommended no-branch order: first stage/verify the sensitive already-on-site package, second the NI register package, third the test2 route/CDN/election package, fourth decide generated build/UI files, then clean selected untracked leftovers with a dry-run first.
 
 - [x] Research remaining dirty-tree keep/revert decisions.
@@ -7882,7 +7882,7 @@ Review:
   - Election audit decision: keep the audit-script changes because they update the audit path for current election detail files, root promotion, and current mobile selectors. The regenerated `tasks/test2-election-data-audit.*` diffs are timestamp-only against the previous baseline, so keep them only if the test2 audit-baseline refresh is intentionally included in the test2 package; otherwise they can be reverted without losing code fixes.
   - Build/UI decision: no content diffs remain in `browse/browse.js` or `browse/browse.css`; they should not be staged as UI changes unless future status shows real diffs. Keep `data/browse/features.json`, `assets/thumbnails/manifest.json`, `data/database/feature-thumbnails/_manifest.json`, and `app/build/performance-dashboard.json` with the data/test2 package because they reflect generated metadata changes, including the two Irish hill domain feature groups and the Local Authorities 2024 title fix. Treat `index.html` as build/release output generated by `scripts/build/shell-assets.mjs`; keep it only in the final build/release package, not in an earlier data-only package.
   - Feature-thumbnail caveat: the manifest refresh changes some fallback rendered-asset base paths to the current script default. Runtime only uses `renderedAssetBasePath` when `renderedAssetIds` contains the feature thumbnail id, so zero-rendered fallback base churn is low risk; the visible `roi-local-authorities-2024` name correction is the stronger reason to keep the generated manifest refresh.
-  - Untracked helper decision: stage `scripts/review-already-on-site-remaining.mjs` with the already-on-site package if the review utility should be reproducible. Leave `scripts/build-d-drive-blocker-review.mjs` and `scripts/build-d-drive-remaining-decision-packs.mjs` untracked by default as research tooling, not runtime website code; the latter has generic `D:\`/local-source handling and should not be swept into a public website package without deliberate review.
+  - Untracked helper decision: stage `scripts/review-already-on-site-remaining.mjs` with the already-on-site package if the review utility should be reproducible. Leave `scripts/build-local-blocker-review.mjs` and `scripts/build-local-remaining-decision-packs.mjs` untracked by default as research tooling, not runtime website code; the latter has generic the local disk/local-source handling and should not be swept into a public website package without deliberate review.
 
 - [x] Write execution-grade dirty-tree cleanup plan.
   - Task: create a Markdown runbook with exact no-branch cleanup order, keep/revert/leave-untracked decisions, staging boundaries, safety constraints, and verification commands.
@@ -7919,13 +7919,13 @@ Review:
   - Task: inspect residual tracked and untracked dirt, snapshot any path-scoped restores first, and move any selected untracked leftovers to an external archive folder rather than deleting them.
   - Verification plan: final `git status`, aggregate check/build/check, file-budget validation, and sensitive-source scan.
   - Execution note: detected unrelated Civgraph semantic-graph work (`package.json`, graph registries/scripts, and generated `data/graph` outputs) during cleanup execution; leave it unstaged and unarchived because it is outside this dirty-tree cleanup plan.
-  - Completed: moved `scripts/build-d-drive-blocker-review.mjs` and `scripts/build-d-drive-remaining-decision-packs.mjs` to the external archive folder with an `archive-manifest.json`; no repo cleanup action deleted private source files or external source directories.
-  - Corrective cleanup: final private-source scans found one tracked local helper plus ignored local helper/review files that referenced a private address-layer location. Moved those repo-local files to the external archive, removed the tracked helper from Git, and added an ignore guard so it is not reintroduced accidentally.
+  - Completed: moved `scripts/build-local-blocker-review.mjs` and `scripts/build-local-remaining-decision-packs.mjs` to the external archive folder with an `archive-manifest.json`; no repo cleanup action deleted private source files or external source directories.
+  - Corrective cleanup: final private-source scans found one tracked local helper plus ignored local helper/review files that referenced a private location. Moved those repo-local files to the external archive, removed the tracked helper from Git, and added an ignore guard so it is not reintroduced accidentally.
 
 # Archived Worktree Incorporation Review
 
 - [x] Review and reincorporate archived worktree files that belong in the repository.
-  - Task: inspect `C:\Users\scomo\civgraph-worktree-archives\dirty-cleanup-20260628-220737`, determine which archived files are source-of-truth or generated public website data, restore only those files, leave generated local deliverables in the archive, and verify the restored state.
+  - Task: inspect `civgraph-worktree-archives\dirty-cleanup-20260628-220737`, determine which archived files are source-of-truth or generated public website data, restore only those files, leave generated local deliverables in the archive, and verify the restored state.
   - Initial decision: reincorporate the raw-source Internet Archive mirror sidecar/tooling and generated public source/Browse/graph data; reincorporate the PRONI/test2 duplicate-result fix, PRONI quick-scan tool hardening, and generated public election/Browse/graph data; do not reincorporate the Jeffrey Donaldson PDF/output deliverables by default.
   - Completed: restored the IA mirror sidecar and raw-source scripts, raw-source public Browse/source outputs, PRONI/test2 duplicate-result fix and scanner hardening, generated election/test2 outputs, and regenerated semantic graph outputs. Left the Donaldson generated PDF/output deliverables and timestamp-only register-interest shard changes in the external archive.
   - Verification: `node --check` passed for restored scripts; `npm run check:raw-source-documents` passed with 252 IA-mirrored records and no local paths exposed; `npm run check:test2` passed with 0 blocking issues; `npm run check:graph` passed with 165,093 entities and 1,110,473 statements; `npm run check:pages-assets` passed with 11,854/18,500 deployable files; final `git diff --check` exited 0 with only LF-to-CRLF warnings; final `npm run check` passed.

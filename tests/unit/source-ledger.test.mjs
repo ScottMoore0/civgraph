@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   LEDGER, LEDGER_MD, PRIVATE_CITATION_HOSTS, coveringEntry, forbiddenIn, privateIdMatch, renderMarkdown, tallyProvenance, validateLedger,
 } from '../../scripts/check/rules/source-ledger.mjs';
+import { privateWord } from '../../scripts/lib/private-words.mjs';
 
 const entry = (over = {}) => ({
   id: 'example-open-source', name: 'Example', category: 'elections', publisher: 'Example body',
@@ -57,7 +58,7 @@ test('a used-with-credit entry needs the dated decision', () => {
 test('local paths and private-material words fail', () => {
   assert.ok(forbiddenIn('held at D:\\data\\x').length);
   assert.ok(forbiddenIn('C:/Users/someone/file').length);
-  assert.ok(forbiddenIn('the Pointer address file').length);
+  assert.ok(forbiddenIn('the plantedword file', [privateWord('plantedword', { whole: true })]).length);
   assert.deepEqual(forbiddenIn('see https://data.civgraph.net/data/downloads/'), []);
   const errors = validateLedger(ledgerOf(entry({ remaining: 'copy in E:\\Archive' })));
   assert.ok(errors.some((e) => e.includes('drive-letter')));

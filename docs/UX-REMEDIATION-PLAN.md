@@ -57,7 +57,7 @@ need a browser check, this plan gives a **minimal inline probe** you can paste i
 
 ```js
 import { createRequire } from 'module';
-const require = createRequire('C:/Users/scomo/boundaries-website/package.json');
+const require = createRequire('<repository>/package.json');
 const { chromium } = require('playwright');
 ```
 

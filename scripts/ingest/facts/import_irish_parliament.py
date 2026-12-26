@@ -4,7 +4,7 @@ Ireland (1566-1922) and the Irish representative peers (1800-1961) into the fact
 
 Inputs (all outside the repository, read only):
   --staging    the staged extraction (facts.csv: one fact per row, each with its printed page and
-               full citation), from journal articles held privately (owner approval 3 Dec 2026).
+               full citation), from journal articles (owner approval 3 Dec 2026).
                Facts only: names, seats, offices and dates; no text of any article is copied.
   --catalogue  the catalogue of those articles (catalogue.sqlite), for each article's DOI.
   --hop        the History of Parliament archive (archive.sqlite): the "MP [I]" years of members'

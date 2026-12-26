@@ -42,6 +42,11 @@ test('the census county books of 1851 to 1911 by the census their title names (w
   assert.deepEqual(tables('Townland tables', 'a page somewhere').unknown, ['Townland tables']);
 });
 
+test('a table of the Northern Ireland censuses\' general volume is one table, whatever is drawn from it', () => {
+  const table = (id) => ({ id, table: '1951 General Report Table 11', source: { title: 'Registrar General for Northern Ireland' } });
+  assert.deepEqual(countSourceTables([table('stormont'), table('westminster'), { ...table('x'), table: '1937 General Summary Table 12' }]), { count: 2, problems: [] });
+});
+
 test('the household returns of 1901 and 1911 are forms, not a table (w64-returns); an entry of no table from anywhere else is still reported', () => {
   const returns = { id: 'r', source: { url: 'https://nationalarchives.ie/collections/search-the-census/' } };
   assert.deepEqual(countSourceTables([returns, { id: 'a', table: 'KS402NI' }]), { count: 1, problems: [] });
