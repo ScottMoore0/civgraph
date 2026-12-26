@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id> or source-kind:<kind>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id>, source-kind:<kind> or contest-source-check:<body>/<date>/<contest file> (the check note of the contest's own source). The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
  "patterns": [
   {
    "id": "A",
@@ -920,6 +920,122 @@
    "status": "generated",
    "at": [
     "data-entry:roi-1971-1979-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1986-population-density-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1986-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "facts": {
+      "town": [
+       "Bray",
+       "Clones",
+       "Dublin",
+       "Enniscorthy",
+       "Galway",
+       "Killarney",
+       "Waterford"
+      ]
+     }
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1981-1986-population-change-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1981-1986-population-change-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "A",
+     "from": "table"
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1991-population-density-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1991-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "facts": {
+      "town": [
+       "Bray",
+       "Clones",
+       "Dublin",
+       "Enniscorthy",
+       "Galway",
+       "Killarney",
+       "Waterford"
+      ]
+     }
+    },
+    {
+     "pattern": "C"
+    },
+    {
+     "pattern": "D",
+     "from": "table"
+    },
+    {
+     "pattern": "E",
+     "from": "table"
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1986-1991-population-change-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1986-1991-population-change-ded:legendNote"
    ],
    "parts": [
     {
@@ -3585,6 +3701,36 @@
    ]
   },
   {
+   "id": "note-ireland-1891-people-per-seat-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ireland-1891-people-per-seat-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1885
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ireland-1893-parliamentary-electors-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ireland-1893-parliamentary-electors-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1885
+     }
+    }
+   ]
+  },
+  {
    "id": "note-ni-1951-people-per-seat-stormont",
    "status": "generated",
    "at": [
@@ -4219,6 +4365,13 @@
       "places": "parishes"
      }
     }
+   ]
+  },
+  {
+   "id": "w68-galway-1934-members-worked-out",
+   "status": "draft",
+   "at": [
+    "contest-source-check:ireland-local/1934-06-26/galway"
    ]
   },
   {

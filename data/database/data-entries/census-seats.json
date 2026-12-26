@@ -1,6 +1,147 @@
 {
  "dataEntries": [
   {
+   "id": "ireland-1891-people-per-seat-westminster",
+   "name": "People per seat 1891 (by Westminster constituency)",
+   "slug": "ireland-1891-people-per-seat-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1891-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "House of Commons",
+   "theme": "population",
+   "table": "1891 Return 126 of 1894",
+   "year": 1891,
+   "source": {
+    "title": "Return of the population, inhabited houses and electors of each parliamentary county and borough in Ireland (House of Commons Papers 1894 (126), vol. LXVIII, p. 315), pp. 2–5",
+    "url": "https://archive.org/details/op1253275-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "valueColumn": "People_per_seat_calculated",
+   "valueLabel": "People per seat (calculated by Civgraph)",
+   "tableColumns": [
+    "Geography",
+    "Population_1891",
+    "Members",
+    "People_per_seat_calculated",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "population",
+    "seats",
+    "representation",
+    "1891"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    10000,
+    90000
+   ],
+   "breaks": [
+    30000,
+    35000,
+    40000,
+    45000,
+    50000,
+    55000,
+    60000
+   ],
+   "legendNote": "The boundaries are those of 1885."
+  },
+  {
+   "id": "ireland-1893-parliamentary-electors-westminster",
+   "name": "Parliamentary electors 1893 (by Westminster constituency)",
+   "slug": "ireland-1893-parliamentary-electors-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1893-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "House of Commons",
+   "theme": "population",
+   "table": "1893 Return 126 of 1894",
+   "year": 1893,
+   "source": {
+    "title": "Return of the population, inhabited houses and electors of each parliamentary county and borough in Ireland (House of Commons Papers 1894 (126), vol. LXVIII, p. 315), pp. 2–5",
+    "url": "https://archive.org/details/op1253275-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 1 January 1893",
+   "tableColumns": [
+    "Geography",
+    "Electors",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1893"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    1000,
+    14000
+   ],
+   "breaks": [
+    3000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000,
+    10000
+   ],
+   "legendNote": "The boundaries are those of 1885."
+  },
+  {
    "id": "roi-1946-people-per-seat-dail",
    "name": "People per seat 1946 (by Dáil constituency)",
    "slug": "roi-1946-people-per-seat-dail",

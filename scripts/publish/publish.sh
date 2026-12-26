@@ -97,6 +97,9 @@ aborted() {
   summary
   echo "$(date -u +%FT%TZ) $(git rev-parse --short HEAD) $(( $(date +%s) - started ))s${DRY:+ dry-run} $ROUTE aborted:$1 verify:${VERIFY%% *}" >> "$WORK/publish.log"
 }
+# Did GitHub's last test run on main pass? A warning only (scripts/check/github-run.mjs; it had failed
+# for a month before anyone knew): the publish goes on whatever the answer, or without one.
+node scripts/check/github-run.mjs || true
 stage start ${DRY:+--dry}
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then

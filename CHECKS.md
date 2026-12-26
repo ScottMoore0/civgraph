@@ -64,6 +64,10 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
   each. `-- --only <election keys>` runs some; the whole list, with the address a reader would use, is
   in `tmp/screen-results.json`. `config/screen-results-known.json` holds the differences left, by
   election: it only falls (`-- --write-known` after a fix).
+- `check:github-run` (`scripts/check/github-run.mjs`, 26 Dec 2026): did GitHub's last test run on main
+  pass, and if not, which jobs failed and for how many pushes? Run it when a working session starts.
+  `publish.sh` runs it first, dry or real, as a warning that stops nothing. It reads GitHub's public API
+  without signing in (exit 0 passed, 1 failed, 2 not known). Network; never part of a gate.
 - `check:pages` (`scripts/check/pages.mjs`, 26 Dec 2026): every address of the sitemaps, and every
   address of ours that those pages link to, answered by the site's own page Functions over
   `tmp/records` in Node. It reports pages that fail, dead links, codes or "undefined" shown as text,

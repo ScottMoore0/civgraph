@@ -1,4 +1,7 @@
 // Dail, Stormont and Westminster constituencies in the census reports of 1926 to 1991, as printed.
+// Westminster constituencies in Ireland, 1891 and 1893: a return to the House of Commons (paper 126 of 1894), made from the census of 1891 and the register of 1893.
+// It prints no number of members: Members is the Act's, two for Cork and one for each other. Dublin University (two members) is not in it.
+// 1893: the printed total of electors is 2 less than its constituencies add to: Carlow's and North Sligo's classes of elector add to 1 less than their totals.
 // See build_census_seats.py. A table: # year|kind|table|page|the Act whose constituencies it uses|its columns|electors' register
 // Kinds: dail; religion (dail, by religion); stormont; westminster; over-21 (people aged 21 and over, by Westminster constituency). "-" is a printed dash. A line "+" is a printed
 // county total and "=" a printed total for the whole area. Valuation_pounds is the rateable valuation, after appeal,
@@ -13,6 +16,210 @@
 // 1961 (Stormont): the printed rate per 1,000 is 554 in Antrim (its figures give 544) and 590 in Oldpark (595).
 // 1966 (Stormont): a digit of Carrick's total is broken in the print, 70,7?0; its males and females and the county total give 70,700.
 // 1966 (Stormont): South Tyrone 15,646 electors and West Tyrone 17,408 look exchanged beside 1961 (17,518 and 15,209); kept as printed.
+# 1891|westminster|Return 126 of 1894|2-5|Redistribution of Seats Act 1885|Population_1891 Members|
+North Antrim|51090 1
+Mid Antrim|50027 1
+East Antrim|52032 1
+South Antrim|51887 1
+North Armagh|49157 1
+Mid Armagh|45264 1
+South Armagh|43219 1
+Carlow|40936 1
+West Cavan|57515 1
+East Cavan|54402 1
+East Clare|61196 1
+West Clare|63287 1
+North Cork|49248 1
+North East Cork|49873 1
+Mid Cork|49462 1
+East Cork|49700 1
+West Cork|48623 1
+South Cork|47215 1
+South East Cork|47030 1
+North Donegal|46248 1
+West Donegal|47346 1
+East Donegal|45417 1
+South Donegal|46624 1
+North Down|54179 1
+East Down|52274 1
+West Down|50890 1
+South Down|51652 1
+North Dublin|75009 1
+South Dublin|74491 1
+North Fermanagh|37799 1
+South Fermanagh|36371 1
+Connemara|50503 1
+North Galway|51924 1
+East Galway|49083 1
+South Galway|46243 1
+North Kerry|43417 1
+West Kerry|45694 1
+South Kerry|45588 1
+East Kerry|44437 1
+North Kildare|32925 1
+South Kildare|37281 1
+North Kilkenny|35645 1
+South Kilkenny|37894 1
+Birr|33992 1
+Tullamore|31571 1
+North Leitrim|39235 1
+South Leitrim|39383 1
+West Limerick|56865 1
+East Limerick|55912 1
+North Derry|59824 1
+South Derry|58985 1
+North Longford|26735 1
+South Longford|25912 1
+North Louth|37571 1
+South Louth|33467 1
+North Mayo|53662 1
+West Mayo|56931 1
+East Mayo|52454 1
+South Mayo|55987 1
+North Meath|38854 1
+South Meath|38133 1
+North Monaghan|43536 1
+South Monaghan|42670 1
+Ossory|32823 1
+Leix|32060 1
+North Roscommon|56706 1
+South Roscommon|57691 1
+North Sligo|48686 1
+South Sligo|49327 1
+North Tipperary|43425 1
+Mid Tipperary|43900 1
+South Tipperary|41125 1
+East Tipperary|44738 1
+North Tyrone|42403 1
+Mid Tyrone|43404 1
+East Tyrone|44760 1
+South Tyrone|40834 1
+West Waterford|37191 1
+East Waterford|33347 1
+North Westmeath|33735 1
+South Westmeath|31374 1
+North Wexford|55357 1
+South Wexford|56421 1
+West Wicklow|30754 1
+East Wicklow|31382 1
+East Belfast|85661 1
+South Belfast|58508 1
+West Belfast|61360 1
+North Belfast|67585 1
+Cork|97281 2
+College Green|67923 1
+Dublin Harbour|71530 1
+St. Stephen's Green|65652 1
+St. Patrick's|64611 1
+Galway|16959 1
+Kilkenny|13722 1
+Limerick|46135 1
+Londonderry|33200 1
+Newry|13691 1
+Waterford|27713 1
+= Ireland|4704750 -
+# 1893|westminster|Return 126 of 1894|2-5|Redistribution of Seats Act 1885|Electors Members|Register of 1 January 1893
+North Antrim|9152 1
+Mid Antrim|8212 1
+East Antrim|8785 1
+South Antrim|10496 1
+North Armagh|10034 1
+Mid Armagh|7407 1
+South Armagh|7278 1
+Carlow|6711 1
+West Cavan|10278 1
+East Cavan|9312 1
+East Clare|11472 1
+West Clare|11222 1
+North Cork|9514 1
+North East Cork|8790 1
+Mid Cork|8854 1
+East Cork|6831 1
+West Cork|5480 1
+South Cork|7527 1
+South East Cork|10543 1
+North Donegal|6911 1
+West Donegal|6283 1
+East Donegal|7125 1
+South Donegal|6658 1
+North Down|9478 1
+East Down|8681 1
+West Down|10279 1
+South Down|8731 1
+North Dublin|12479 1
+South Dublin|10550 1
+North Fermanagh|5729 1
+South Fermanagh|5684 1
+Connemara|6709 1
+North Galway|9287 1
+East Galway|7991 1
+South Galway|6899 1
+North Kerry|5772 1
+West Kerry|5882 1
+South Kerry|3508 1
+East Kerry|5529 1
+North Kildare|5818 1
+South Kildare|6395 1
+North Kilkenny|5767 1
+South Kilkenny|6049 1
+Birr|5205 1
+Tullamore|5165 1
+North Leitrim|6707 1
+South Leitrim|7260 1
+West Limerick|7131 1
+East Limerick|8429 1
+North Derry|10721 1
+South Derry|9104 1
+North Longford|4445 1
+South Longford|4528 1
+North Louth|5624 1
+South Louth|5420 1
+North Mayo|6539 1
+West Mayo|11262 1
+East Mayo|7992 1
+South Mayo|9858 1
+North Meath|5797 1
+South Meath|5963 1
+North Monaghan|6927 1
+South Monaghan|6778 1
+Ossory|6160 1
+Leix|5993 1
+North Roscommon|9894 1
+South Roscommon|9559 1
+North Sligo|8204 1
+South Sligo|7672 1
+North Tipperary|6762 1
+Mid Tipperary|7482 1
+South Tipperary|5873 1
+East Tipperary|7192 1
+North Tyrone|6472 1
+Mid Tyrone|7282 1
+East Tyrone|7136 1
+South Tyrone|6842 1
+West Waterford|6240 1
+East Waterford|6168 1
+North Westmeath|5321 1
+South Westmeath|5596 1
+North Wexford|9476 1
+South Wexford|9550 1
+West Wicklow|4719 1
+East Wicklow|4588 1
+East Belfast|11543 1
+South Belfast|7178 1
+West Belfast|8556 1
+North Belfast|8142 1
+Cork|13660 2
+College Green|6781 1
+Dublin Harbour|11370 1
+St. Stephen's Green|8284 1
+St. Patrick's|7261 1
+Galway|1821 1
+Kilkenny|1825 1
+Limerick|5846 1
+Londonderry|4052 1
+Newry|1927 1
+Waterford|4103 1
+= Ireland|739475 -
 # 1926|religion|Volume 3 Table 10|18|Electoral Act 1923|Persons Catholics Other_religions Protestant_Episcopalians Presbyterians Methodists Jews Baptists Others|
 Cork Borough|118502 110853 7649 5621 570 616 359 80 403
 Dublin North|172196 156693 15503 11964 1804 684 157 97 797
