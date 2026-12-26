@@ -101,6 +101,10 @@ export interface CatalogueSourceGroup {
  */
 export interface CatalogueAbout {
   text?: CatalogueWords[];
+  /** the publisher's own words about it, credited and linked (packages/core/src/row-facts.mjs) */
+  quote?: import('../../../core/src/row-facts.mjs').RowQuote;
+  /** what it is as a short table, each [field, value] (data/catalogue/row-facts.json) */
+  facts?: import('../../../core/src/row-facts.mjs').RowFactsShown['facts'];
   /** a topic's description written for one place and some of its measures: shown only with a statistic of them (row-model.mjs aboutFor) */
   for?: { place?: string; measures?: string[] };
   /** words of the text that name another row of the catalogue, each a link to it; the text stays as written */

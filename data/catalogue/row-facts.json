@@ -1,0 +1,522 @@
+{
+ "schemaVersion": 1,
+ "about": "What a catalogue row is, as a short table with, where it needs one, a sentence or a quotation (owner, 26 Dec 2026). Keyed by catalogue series id. `facts`: each a field (its label is keyed: packages/core/src/row-facts.mjs), its value and where that was checked on 26 Dec 2026 (`source`; not shown on the site). `sentence` is ours, or `by` its author's; `quote` is the publisher's words, credited and linked. Each row is an item of data/owner-wording.json (place row-facts:<id>): scripts/build/catalogue/build-catalogue.mjs puts a row on the site only once the owner has approved that item as it stands.",
+ "rows": {
+  "settlements-settlements--ni": {
+   "quote": {
+    "text": "Settlement Development Limits (SDLs) are a statistical classification and delineation of settlements in Northern Ireland defined by the DOE Planning Service in November 2014.",
+    "source": "NISRA",
+    "url": "https://www.nisra.gov.uk/support/geography/urban-rural-classification"
+   },
+   "facts": [
+    {
+     "field": "number",
+     "value": "527 in 2014; 118 in 2005",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (settlements-2015, settlements-2005)"
+     ]
+    },
+    {
+     "field": "usedFor",
+     "value": "NISRA’s urban-rural classification",
+     "source": [
+      "https://www.nisra.gov.uk/support/geography/urban-rural-classification"
+     ]
+    }
+   ]
+  },
+  "housing-and-regeneration-neighbourhood-renewal-areas": {
+   "quote": {
+    "text": "‘People and Place - a strategy for Neighbourhood Renewal’ 2003 led to 36 deprived areas across Northern Ireland being chosen to receive support.",
+    "source": "Department for Communities",
+    "url": "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
+   },
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Neighbourhoods in the most deprived 10% of wards",
+     "source": [
+      "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
+     ]
+    },
+    {
+     "field": "runBy",
+     "value": "Department for Communities",
+     "source": [
+      "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
+     ]
+    }
+   ]
+  },
+  "archaeology-and-monuments-scheduled-historic-monument-areas": {
+   "quote": {
+    "text": "Monuments may be scheduled for protection under Article 3 of The Historic Monuments and Archaeological Objects (Northern Ireland) Order 1995. It is an offence to carry out changes to such structures without consent from the Department.",
+    "source": "Department for Communities",
+    "url": "https://www.communities-ni.gov.uk/articles/scheduled-historic-monuments"
+   },
+   "facts": [
+    {
+     "field": "number",
+     "value": "2,099 areas",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (ni-scheduled-monument-areas)"
+     ]
+    },
+    {
+     "field": "consentFrom",
+     "value": "The Department’s Historic Environment Division",
+     "source": [
+      "https://www.communities-ni.gov.uk/articles/scheduled-historic-monuments"
+     ]
+    }
+   ]
+  },
+  "water-quality-water-bodies": {
+   "quote": {
+    "text": "Water bodies are the basic management units for monitoring, reporting and assessing compliance with the Water Environment Regulations' environmental objectives.",
+    "source": "DAERA",
+    "url": "https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle"
+   },
+   "facts": [
+    {
+     "field": "number",
+     "value": "450 river, 21 lake, 7 transitional (estuaries) and 75 groundwater, drawn as 89 shapes",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (wq-wfd-river-water-bodies, wq-lake-water-bodies, niea-transitional-water-bodies, wq-groundwater-bodies)",
+      "https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle"
+     ]
+    },
+    {
+     "field": "law",
+     "value": "Water Framework Directive, in six-year cycles",
+     "source": [
+      "https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle"
+     ]
+    }
+   ]
+  },
+  "water-quality-drinking-water-protected-areas": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "66 groundwater, 26 surface",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (wq-groundwater-dwpa, wq-surface-dwpa)"
+     ]
+    },
+    {
+     "field": "includes",
+     "value": "Sources that give more than 10 cubic metres of water a day, or serve more than 50 people",
+     "source": [
+      "https://www.legislation.gov.uk/nisr/2017/81/regulation/8",
+      "https://www.legislation.gov.uk/eudr/2000/60/article/7"
+     ]
+    },
+    {
+     "field": "law",
+     "value": "Water Framework Directive, Article 7",
+     "source": [
+      "https://www.legislation.gov.uk/eudr/2000/60/article/7"
+     ]
+    }
+   ]
+  },
+  "water-quality-wfd-status--boundaries": {
+   "quote": {
+    "text": "For surface waters (rivers, lakes and marine waters), status is assessed against five classes: ‘bad’, ‘poor’, ‘moderate’, ‘good’ and ‘high’.",
+    "source": "DAERA",
+    "url": "https://www.daera-ni.gov.uk/news/northern-ireland-water-framework-directive-statistics-2018-released"
+   },
+   "facts": [
+    {
+     "field": "number",
+     "value": "496: 450 river, 21 lake, 19 coastal and 6 transitional (estuaries)",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (wq-surface-water-bodies-2015)"
+     ]
+    },
+    {
+     "field": "classes",
+     "value": "Artificial and heavily modified waters are graded on ecological potential",
+     "source": [
+      "https://www.legislation.gov.uk/eudr/2000/60/article/4",
+      "Counted from Civgraph's copy of the publisher's data (wq-surface-water-bodies-2015)"
+     ]
+    },
+    {
+     "field": "law",
+     "value": "Water Framework Directive, which set a target of good status by 2015",
+     "source": [
+      "https://www.legislation.gov.uk/eudr/2000/60/article/4"
+     ]
+    }
+   ]
+  },
+  "water-quality-pollution-risk--boundaries": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "172,265 land parcels",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (wq-agricultural-critical-risk)"
+     ]
+    },
+    {
+     "field": "includes",
+     "value": "Arable land, horticulture and improved grassland",
+     "source": [
+      "https://www.data.gov.uk/dataset/391b25c1-5415-4705-842e-3c1b828786ac/agricultural-critical-risk-areas"
+     ]
+    },
+    {
+     "field": "basedOn",
+     "value": "Rainfall, slope, soil, land cover, distance from rivers and river quality",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the fields of wq-agricultural-critical-risk)",
+      "https://www.data.gov.uk/dataset/391b25c1-5415-4705-842e-3c1b828786ac/agricultural-critical-risk-areas"
+     ]
+    },
+    {
+     "field": "classes",
+     "value": "Low, medium and high risk",
+     "source": [
+      "https://www.data.gov.uk/dataset/391b25c1-5415-4705-842e-3c1b828786ac/agricultural-critical-risk-areas"
+     ]
+    }
+   ]
+  },
+  "rivers-lakes-and-catchments-river-basins-group": {
+   "sentence": "A river basin, or catchment, is the land drained by a river and its tributaries.",
+   "by": "Phelim Birch",
+   "sentenceSource": [
+    "Phelim Birch’s version, word for word",
+    "https://www.legislation.gov.uk/eudr/2000/60/article/2"
+   ],
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Three river basin districts: North Eastern, and Neagh Bann and North Western, which are shared with the Republic of Ireland",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (river-basin-districts)",
+      "https://www.legislation.gov.uk/nisr/2017/81/regulation/4"
+     ]
+    }
+   ]
+  },
+  "place-and-street-names-place-names-gazetteer": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "336 towns and villages",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (place-names-gazetteer)",
+      "https://www.data.gov.uk/dataset/9f9e9b77-1c01-48f6-809b-0e0c8dc18e2d/osni-open-data-gazetteer-place-names3"
+     ]
+    },
+    {
+     "field": "basedOn",
+     "value": "OSNI’s 1:250,000 map",
+     "source": [
+      "https://www.data.gov.uk/dataset/9f9e9b77-1c01-48f6-809b-0e0c8dc18e2d/osni-open-data-gazetteer-place-names3"
+     ]
+    },
+    {
+     "field": "position",
+     "value": "Where the name is printed on that map",
+     "source": [
+      "https://www.data.gov.uk/dataset/9f9e9b77-1c01-48f6-809b-0e0c8dc18e2d/osni-open-data-gazetteer-place-names3"
+     ]
+    }
+   ]
+  },
+  "place-and-street-names-street-names-gazetteer": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "25,643 streets",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (streetnames-gazetteer)"
+     ]
+    },
+    {
+     "field": "includes",
+     "value": "Each street’s Unique Street Reference Number (USRN)",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (streetnames-gazetteer)"
+     ]
+    }
+   ]
+  },
+  "cycling-and-walking-pedestrian-crossings": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "1,570: 1,370 with signals, 196 without and 4 not stated",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (dfi-pedestrian-crossings)"
+     ]
+    },
+    {
+     "field": "roads",
+     "value": "Adopted and maintained by DfI Roads",
+     "source": [
+      "The publisher’s dataset note, as held in Civgraph’s record of dfi-pedestrian-crossings"
+     ]
+    }
+   ]
+  },
+  "cycling-and-walking-border-crossings": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "208 in 2018: 194 points and 14 lines",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (dfi-border-crossings-2018-points, dfi-border-crossings-2018-lines)"
+     ]
+    },
+    {
+     "field": "roads",
+     "value": "Public roads only",
+     "source": [
+      "https://www.data.gov.uk/dataset/0d481716-a42d-4a74-8fab-15d268242a02/border-crossings-2018"
+     ]
+    },
+    {
+     "field": "madeBy",
+     "value": "Department for Infrastructure with the Republic’s Department of Transport, Tourism and Sport",
+     "source": [
+      "https://www.data.gov.uk/dataset/0d481716-a42d-4a74-8fab-15d268242a02/border-crossings-2018"
+     ]
+    }
+   ]
+  },
+  "roads-and-traffic-pothole-enquiries": {
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Enquiries and complaints from the public",
+     "source": [
+      "https://www.data.gov.uk/dataset/4551d515-2236-4891-874a-6bd986d961ad/pothole-enquiries"
+     ]
+    },
+    {
+     "field": "roads",
+     "value": "Public roads maintained by DfI Roads",
+     "source": [
+      "https://www.data.gov.uk/dataset/4551d515-2236-4891-874a-6bd986d961ad/pothole-enquiries"
+     ]
+    },
+    {
+     "field": "years",
+     "value": "2014/15 to 2021/22, each from April to March",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the dates in the eight files)"
+     ]
+    }
+   ]
+  },
+  "roads-and-traffic-ni-road-surface-defects": {
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Potholes, ruts, cracks and other carriageway defects",
+     "source": [
+      "https://www.data.gov.uk/dataset/69c309f5-f6a3-4b36-9ff5-f1bea358d151/surface-defects"
+     ]
+    },
+    {
+     "field": "roads",
+     "value": "Public roads maintained by DfI Roads",
+     "source": [
+      "https://www.data.gov.uk/dataset/69c309f5-f6a3-4b36-9ff5-f1bea358d151/surface-defects"
+     ]
+    },
+    {
+     "field": "years",
+     "value": "2008/09 and 2010/11 to 2021/22, each from April to March",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the dates in the thirteen files)"
+     ]
+    }
+   ]
+  },
+  "land-cover-and-land-use-land-use": {
+   "quote": {
+    "text": "a database of sites where, based on their historic land-use, there is potential for contamination to be present",
+    "source": "DAERA",
+    "url": "https://www.daera-ni.gov.uk/articles/planning-and-land-contamination"
+   },
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Former petrol stations, chemical manufacturing and gas works sites",
+     "source": [
+      "https://www.daera-ni.gov.uk/articles/planning-and-land-contamination"
+     ]
+    }
+   ]
+  },
+  "agriculture-and-land-management-livestock-holdings": {
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Herds and flocks of cattle, sheep, pigs, goats and poultry",
+     "source": [
+      "https://www.data.gov.uk/dataset/ddb76163-d2e7-40df-950a-6fbc49108b1f/ni-herd-flock-map-references",
+      "Counted from Civgraph's copy of the publisher's data (the seven maps)"
+     ]
+    },
+    {
+     "field": "number",
+     "value": "In 2019: 24,221 cattle, 16,676 sheep, 996 pig and 763 goat",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (ni-livestock-bovine, -ovine, -porcine, -caprine)"
+     ]
+    },
+    {
+     "field": "position",
+     "value": "The map reference recorded for each herd or flock",
+     "source": [
+      "https://www.data.gov.uk/dataset/ddb76163-d2e7-40df-950a-6fbc49108b1f/ni-herd-flock-map-references"
+     ]
+    }
+   ]
+  },
+  "geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines": {
+   "facts": [
+    {
+     "field": "years",
+     "value": "Flown in 2005 and 2006",
+     "source": [
+      "https://gsni-data.bgs.ac.uk/geonetwork/srv/api/records/43e0d940-c82e-40bb-abc0-a775158500b5"
+     ]
+    },
+    {
+     "field": "lineSpacing",
+     "value": "200 m",
+     "source": [
+      "https://gsni-data.bgs.ac.uk/geonetwork/srv/api/records/43e0d940-c82e-40bb-abc0-a775158500b5"
+     ]
+    },
+    {
+     "field": "flyingHeight",
+     "value": "56 m, or 240 m over built-up areas",
+     "source": [
+      "https://gsni-data.bgs.ac.uk/geonetwork/srv/api/records/43e0d940-c82e-40bb-abc0-a775158500b5"
+     ]
+    }
+   ]
+  },
+  "lidar-point-clouds": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "Five scans of four places",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the five maps)"
+     ]
+    },
+    {
+     "field": "basedOn",
+     "value": "Laser scanning (LiDAR); a drone survey for Newry",
+     "source": [
+      "https://www.data.gov.uk/dataset/d45e0973-4d2a-4324-bb16-e9e799c349f8/newry-city-core-photogrammetry-survey-point-cloud-scan",
+      "https://www.data.gov.uk/dataset/7f827c0c-8c11-4aaf-828b-12299c75014d/a26-dualling-lidar",
+      "https://www.data.gov.uk/dataset/6d4ddfef-2bd8-4e78-8c5f-38cefdc7a9df/york-street-interchange-lidar",
+      "https://www.data.gov.uk/dataset/7dea7221-3170-4dc3-97de-579cde25e679/september-2022-north-coast-post-storm-recovery-survey-lidar-point-cloud"
+     ]
+    },
+    {
+     "field": "usedFor",
+     "value": "Road schemes (A26, York Street), storm damage (North Coast) and city centre plans (Newry)",
+     "source": [
+      "https://www.data.gov.uk/dataset/7f827c0c-8c11-4aaf-828b-12299c75014d/a26-dualling-lidar",
+      "https://www.data.gov.uk/dataset/6d4ddfef-2bd8-4e78-8c5f-38cefdc7a9df/york-street-interchange-lidar",
+      "https://www.data.gov.uk/dataset/7dea7221-3170-4dc3-97de-579cde25e679/september-2022-north-coast-post-storm-recovery-survey-lidar-point-cloud",
+      "https://www.data.gov.uk/dataset/d45e0973-4d2a-4324-bb16-e9e799c349f8/newry-city-core-photogrammetry-survey-point-cloud-scan"
+     ]
+    }
+   ]
+  },
+  "geophysics-and-geochemical-survey-tellus-radiometric": {
+   "quote": {
+    "text": "The project, managed by the Geological Survey of Northern Ireland, comprised detailed geochemical surveys of soils and streams and a low-level airborne geophysical survey.",
+    "source": "Department for the Economy",
+    "url": "https://www.economy-ni.gov.uk/articles/tellus-project-findings-and-legacy"
+   },
+   "facts": [
+    {
+     "field": "includes",
+     "value": "Natural radioactivity (potassium, uranium and thorium), magnetism and electrical conductivity",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the ten maps)"
+     ]
+    },
+    {
+     "field": "years",
+     "value": "Flown in 2005 and 2006",
+     "source": [
+      "https://gsni-data.bgs.ac.uk/geonetwork/srv/api/records/43e0d940-c82e-40bb-abc0-a775158500b5"
+     ]
+    },
+    {
+     "field": "lineSpacing",
+     "value": "200 m",
+     "source": [
+      "https://gsni-data.bgs.ac.uk/geonetwork/srv/api/records/43e0d940-c82e-40bb-abc0-a775158500b5"
+     ]
+    },
+    {
+     "field": "flyingHeight",
+     "value": "56 m, or 240 m over built-up areas",
+     "source": [
+      "https://gsni-data.bgs.ac.uk/geonetwork/srv/api/records/43e0d940-c82e-40bb-abc0-a775158500b5"
+     ]
+    }
+   ]
+  },
+  "water-quality-pollution-risk": {
+   "facts": [
+    {
+     "field": "number",
+     "value": "26 river catchments",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the 26 datasets of wq-network-contribution)"
+     ]
+    },
+    {
+     "field": "basedOn",
+     "value": "Land cover, rainfall and terrain, using the SciMAP model",
+     "source": [
+      "https://www.data.gov.uk/dataset/a6b47d29-db9d-416c-b566-eb12a16a2540/strule-network-contribution"
+     ]
+    }
+   ]
+  },
+  "aerial-imagery-and-elevation-osni-orthophoto-coverage": {
+   "facts": [
+    {
+     "field": "years",
+     "value": "2003 to 2009, 2012, 2014, 2016, 2017, 2019 and 2020",
+     "source": [
+      "Counted from Civgraph's copy of the publisher's data (the photograph dates in the thirteen files)"
+     ]
+    },
+    {
+     "field": "madeBy",
+     "value": "Ulster University",
+     "source": [
+      "https://www.data.gov.uk/dataset/bbf09c0b-0f95-4cf6-ad3c-3b9a6745fb43/2006-ortho-osni"
+     ]
+    },
+    {
+     "field": "usedFor",
+     "value": "A study of how the coastline has changed since the early 1800s",
+     "source": [
+      "https://www.data.gov.uk/dataset/bbf09c0b-0f95-4cf6-ad3c-3b9a6745fb43/2006-ortho-osni"
+     ]
+    }
+   ]
+  }
+ }
+}

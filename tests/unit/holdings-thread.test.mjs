@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { byName, masterErrors, unknownSourceIds } from '../../scripts/lib/holdings.mjs';
+import { byName, masterErrors, unknownSourceIds, watchDecisions } from '../../scripts/lib/holdings.mjs';
 import { updateMaster } from '../../scripts/lib/holdings-write.mjs';
 import { SOURCE_STAGE, checkSourceMove } from '@civgraph/intake/source-stages.mjs';
 
@@ -39,6 +39,7 @@ test('a name elsewhere cannot be another row\'s id; a rule must be a regular exp
   assert.match(masterErrors(list(row('beta', { match: { maps: '(' } }))).join(), /match\.maps is not a regular expression/);
   assert.match(masterErrors(list(row('beta', { match: { none: 'private', maps: 'x' } }))).join(), /nothing to look for/);
   assert.match(masterErrors(list(row('beta', { watch: { how: 'http', every: 'month' } }))).join(), /watch has no url/);
+  assert.match(masterErrors(list(row('beta', { watch: { how: 'json', url: 'https://a.example', every: 'week' } }))).join(), /needs a key/);
 });
 
 test('a history is in order and ends at the stage the row is at', () => {
@@ -105,4 +106,15 @@ test('the writer changes the list whole, keeps the old one, and refuses a change
     assert.throws(() => updateMaster('trial', (m) => { m.sources.pop(); }, options), /being changed by another program/);
     assert.ok(existsSync(`${file}.lock`), 'a lock that is not ours is left alone');
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a source needs no watch, is watched, or is undecided; it cannot be two of them', () => {
+  const watch = { how: 'http', url: 'https://a.example', every: 'week' };
+  const master = { ...list(row('w', { watch }), row('h', { watch: { how: 'by-hand', every: 'year' } }), row('book'), row('new')), settled: [{ why: 'finished', ids: ['book'] }] };
+  const d = watchDecisions(master);
+  for (const [k, ids] of Object.entries({ asked: ['w'], byHand: ['h'], settled: ['book'] })) assert.deepEqual(d[k].map((s) => s.id), ids);
+  assert.ok(d.undecided.some((s) => s.id === 'new'));
+  assert.deepEqual(masterErrors(master), []);
+  const wrong = masterErrors({ ...master, settled: [{ why: 'finished', ids: ['book', 'w', 'gone', 'book'] }] }).join();
+  for (const says of [/w: has a watch and is also under settled/, /gone is not a row/, /book is there twice/]) assert.match(wrong, says);
 });

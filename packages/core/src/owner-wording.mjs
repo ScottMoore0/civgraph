@@ -19,6 +19,8 @@
  *   source-kind:<kind>               a kind of source's label (data/registries/source-kinds.json)
  *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
  *                                    (data/texts/<file>.md), named by its first words
+ *   row-facts:<row>                  what a catalogue row is, as a sentence or quotation and a table
+ *                                    (data/catalogue/row-facts.json; packages/core/src/row-facts.mjs)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.

@@ -21,7 +21,7 @@ import { ELECTIONS_API } from '../../queries/elections.js';
  * @typedef {import('@civgraph/core/outgoing-members.mjs').Member} Member
  * @typedef {{ key: string, date: string, kind: string | null }} ElectionRow
  * @typedef {{ electionKey: string, seq: number, name: string, slug: string, seats: number | null, notes: string | null, area: string | null }} ContestRow
- * @typedef {{ electionKey: string, seq: number, name: string, personId: string | null, personSlug: string | null, party: string | null, colour: string | null,
+ * @typedef {{ electionKey: string, seq: number, name: string, personId: string | null, personSlug: string | null, party: string | null, partyId: string | null, colour: string | null,
  *   elected: number | null, unopposed: number | null, status: string | null, sourceId: string | null, officialIds: string | null }} CandidateRow
  * @typedef {{ body: string, from: string, except?: readonly string[], membership?: string }} Given
  * @typedef {{ asOf: string, left: string[], joined: Array<{ officialId: string, personId?: string, name: string, party: string, seat: string }> }} Replacements
@@ -50,7 +50,7 @@ export function polls(elections, contests, candidates) {
       keys: [`slug:${k.slug}`, ...(k.area ? [k.area] : [])],
       cause: /** @type {Array<{ label?: string, text?: string }>} */ (parseJson(k.notes, []) || []).find((n) => n.label === 'Cause')?.text || null,
       candidates: (byContest.get(`${k.electionKey}#${k.seq}`) || []).map((c) => ({
-        personId: c.personId, slug: c.personSlug, name: c.name, party: c.party, colour: c.colour, elected: returned(c),
+        personId: c.personId, slug: c.personSlug, name: c.name, party: c.party, partyId: c.partyId, colour: c.colour, elected: returned(c),
         ids: [...(c.sourceId ? [c.sourceId] : []), .../** @type {string[]} */ (parseJson(c.officialIds, []) || [])],
       })),
     })),
@@ -59,7 +59,7 @@ export function polls(elections, contests, candidates) {
 
 /** @param {Member} m */
 const member = (m) => ({
-  name: m.name, personId: m.personId, personSlug: m.personSlug, party: m.party, colour: m.colour, contest: m.seat, contestSlug: m.seatSlug, byElection: m.byElection, replacement: m.replacement === true,
+  name: m.name, personId: m.personId, personSlug: m.personSlug, party: m.party, partyId: m.partyId || null, colour: m.colour, contest: m.seat, contestSlug: m.seatSlug, byElection: m.byElection, replacement: m.replacement === true,
 });
 
 /**
@@ -86,7 +86,7 @@ export async function outgoingAnswer(db, key) {
     joined.length ? db.all(ELECTIONS_API.outgoingPersons, [JSON.stringify(joined.flatMap((j) => j.personId || []))]) : [],
   ]);
   const slugOf = new Map(/** @type {Array<{ id: string, slug: string }>} */ (slugs).map((p) => [String(p.id), p.slug]));
-  const colourOf = new Map(/** @type {CandidateRow[]} */ (candidates).map((c) => [c.party, c.colour]));
+  const partyOf = new Map(/** @type {CandidateRow[]} */ (candidates).map((c) => [c.party, c]));
   const read = polls(list, /** @type {ContestRow[]} */ (contests), /** @type {CandidateRow[]} */ (candidates));
   const departures = /** @type {Record<string, string[][]>} */ (sittingMembers.departures)[election.bodySlug] || [];
   const out = outgoingMembers({
@@ -94,7 +94,7 @@ export async function outgoingAnswer(db, key) {
     departures: departures.map(([personId, left]) => ({ personId: String(personId), left: String(left) })),
     replaced: changes && {
       left: changes.left,
-      joined: joined.map((j) => ({ ...j, personId: j.personId || null, slug: slugOf.get(j.personId || '') || null, colour: colourOf.get(j.party) || null, ids: [`niassembly:${j.officialId}`] })),
+      joined: joined.map((j) => ({ ...j, personId: j.personId || null, slug: slugOf.get(j.personId || '') || null, partyId: partyOf.get(j.party)?.partyId || null, colour: partyOf.get(j.party)?.colour || null, ids: [`niassembly:${j.officialId}`] })),
     },
   });
   return {

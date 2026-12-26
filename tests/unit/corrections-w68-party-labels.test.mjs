@@ -119,7 +119,7 @@ const LABELS = [
 ];
 /** The party each label is counted under, where it is not the label's own address. @type {Record<string, string>} */
 const PARTY = {
-  'Irish Republican Socialist Party': 'irsp', 'Green Alliance/Comhaontas Glas': 'green', 'Christian Centrist Party': 'christian-centrist',
+  'Irish Republican Socialist Party': 'irsp', 'Green Alliance/Comhaontas Glas': 'green', 'Christian Centrist Party': 'comhar-criostai-christian-solidarity',
   'Natural Law Party': 'natural-law', "Irish Workers' League": 'irish-workers-party',
 };
 /** @typedef {{ name: string, party: string, votes: number, printed: string, auto: unknown }} Row */

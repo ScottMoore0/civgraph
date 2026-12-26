@@ -74,7 +74,7 @@ const used = beside('used.json', usedFile);
 const today = new Date().toLocaleDateString('sv');
 const away = [...new Set((sound.snapshots ?? []).filter((s) => !existsSync(s.at)).map((s) => s.at))];
 writeFileSync(path.join(dir, `${PAGE}.next`), renderPage(sound, copies, {
-  desk: deskOf({ sources: sound.sources, copies, log, used, today, copyDays: sound.staleAfterDays, away, bodies: bodyShortLabels(loadRegistry('election-bodies')) }),
+  desk: deskOf({ sources: sound.sources, copies, log, used, today, copyDays: sound.staleAfterDays, away, settled: sound.settled ?? [], bodies: bodyShortLabels(loadRegistry('election-bodies')) }),
   threads: threadsOf({ sources: sound.sources, copies, used, log, index: beside(INDEX_FILE, creditIndex) }),
   made: `Page made ${dateText(today)}. List as of ${dateText(sound.asOf)}.`,
   notes: broken.length ? [`${countNoun(broken.length, 'source')} left out because the list has a mistake in ${broken.length === 1 ? 'it' : 'them'}: ${broken.map((b) => b.id).join(', ')}.`] : [],
