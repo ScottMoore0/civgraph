@@ -16,17 +16,21 @@ of Ireland bishops and county High Sheriffs. Run it after --set yearbooks, whose
 Citizens of the Treaty City (2007). A name in the list joins nobody on the name alone: the same name in the next year is one man, and a
 mayor of 1842 or later is joined where his life in the book gives the year he was sheriff. Run it after limerick-mayors.
 
+--set old-mayors (w68-old-mayors): the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842, from
+the Calendar of Ancient Records of Dublin, Caulfield's council books of Cork (1876) and Youghal (1878) and Young's Town Book of Belfast
+(1892). The same rule of names as limerick; a list that prints all a man's years on one line, or says it is his second time, joins them.
+
 The rows are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end).
 
 Inputs (outside the repository):
-  --rows     books-offices-import.json w68-directories-import.json or w68-limerick-import.json: institutions, offices, persons and tenures
+  --rows     books-offices-import.json w68-directories-import.json, w68-limerick-import.json or old-mayors-import.json: institutions, offices, persons and tenures
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -83,6 +87,21 @@ SETS = {
             'startBy is that year and the note says it. For some years the manuscripts the list rests on name different men; all are kept, '
             'each with its manuscript. The county had sheriffs of its own (high-sheriff-county-limerick). Written by '
             'scripts/ingest/facts/import_books_offices.py --set limerick (w68-offices, owner, 26 Dec 2026).'),
+    },
+    'old-mayors': {
+        'out': os.path.join(TENURES_DIR, 'books-old-mayors.json'),
+        'register': os.path.join(FACTS_DIR, 'old-mayors-register.json'),
+        'ids': (930001, 933999),
+        'tag': '@w68-old-mayors',
+        'description': (
+            'The yearly officers of four towns before 1842, from printed records: the mayors, bailiffs and sheriffs of Dublin 1447 to 1831 '
+            '(the heads of the yearly assemblies in the Calendar of Ancient Records of Dublin, vols. 1-4, 6-13, 16 and 18), the mayors, bailiffs and sheriffs of '
+            'Cork 1252 to 1801 (the Pembrock manuscript in Caulfield, The Council Book of the Corporation of the City of Cork, 1876), the '
+            'sovereigns, mayors and bailiffs of Youghal 1393 to 1800 (the Cooke and Hayman manuscripts in Caulfield, The Council Book of '
+            'the Corporation of Youghal, 1878) and the sovereigns of Belfast 1613 to 1842 (Young, The Town Book of the Corporation of '
+            'Belfast, 1892). A book gives a year of office, not a day: startBy is the year it began, or the one year the book prints where '
+            'it does not say which; the note says the year as it is meant. Years the books or the held volumes lack are not filled in. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set old-mayors (w68-old-mayors, owner, 26 Dec 2026).'),
     },
 }
 REGISTER_ABOUT = (

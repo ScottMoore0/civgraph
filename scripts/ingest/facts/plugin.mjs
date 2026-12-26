@@ -24,6 +24,8 @@ export default definePlugin({
     { id: 'council-directories', title: "Directories of Louth, Sligo, Cork, Dublin and Newry, 1868-1925 (Tempest's Annual, Dundalk; Kilgannon's Almanac, Sligo; Thom's Official Directory 1884; Guy's Cork Directory 1875-76; the Newry directory of 1868)", rights: 'facts-with-citation', note: 'Names, offices, wards and years only, each cited to its book and page; no scan, no text and no address is published. Tempest\'s Annual was read from the scans of Louth County Archives, the rest from the Internet Archive.' },
     { id: 'academic-papers-stage6', title: 'Journal articles and chapters on Irish elections, parties, offices and census figures (the journal-articles extraction, stage 6)', rights: 'facts-with-citation', note: 'Facts and references only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 23 Dec 2026).' },
     { id: 'potter-limerick-mayors', title: 'Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick City Council, 2007)', rights: 'facts-with-citation', note: 'Names, terms, dates of birth and death and occupations only, each cited to its page; no text is copied. Dates of birth of holders who may be living are given in full (owner, 26 Dec 2026).' },
+    { id: 'dublin-calendar-ancient-records', title: 'Calendar of Ancient Records of Dublin, vols. 1-4, 6-13, 16 and 18 (J. T. Gilbert, R. M. Gilbert and J. F. Weldrick, eds., Dublin, 1889-1922)', rights: 'public-domain', note: 'Names, offices and years only, each cited to its volume and page; the volumes held are texts read by machine.' },
+    { id: 'irish-municipal-council-books', title: 'The council books of Cork (1876) and Youghal (1878), ed. Richard Caulfield, and the Town Book of Belfast (1892), ed. Robert M. Young', rights: 'public-domain', note: 'Names, offices and years only, each cited to its page.' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -63,6 +65,7 @@ export default definePlugin({
     councilDirectories: { env: 'CIVGRAPH_COUNCIL_DIRECTORIES', description: 'the council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories as w67-council-directories prepared them (import.json: people, tenures and councils, read by eye)' },
     directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
     limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
+    oldMayors: { env: 'CIVGRAPH_OLD_MAYORS', description: 'the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 as w68-old-mayors prepared them (old-mayors-import.json: institutions, offices, persons, tenures)' },
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
@@ -225,6 +228,12 @@ export default definePlugin({
     'limerick-sheriffs': {
       title: 'Load the bailiffs, sheriffs and high sheriffs of the city of Limerick 1197-1921 (data/offices/tenures/books-limerick-sheriffs.json, three offices, persons from 921001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'limerick', '--rows', '{input:limerickSheriffs}', '--write'],
+    },
+    // The owner's approval of 26 Dec 2026 (w68-old-mayors): the yearly officers of four towns before 1842. After council-directories
+    // and ulster-directories, whose corporations and mayors' offices it uses.
+    'old-mayors': {
+      title: 'Load the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 (data/offices/tenures/books-old-mayors.json, eight new offices, persons from 930001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'old-mayors', '--rows', '{input:oldMayors}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
