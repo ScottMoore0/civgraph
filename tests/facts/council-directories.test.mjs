@@ -28,7 +28,7 @@ const listed = (officeId, year) => tenures.filter((t) => {
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
   assert.equal(tenures.length, 5531);
-  assert.equal(tenures.length - directoryOnly.length, 263);
+  assert.equal(tenures.length - directoryOnly.length, 277);
   // the Belfast Gazette gives the days of the four commissioners' terms (belfast-gazette.test.mjs)
   const byGazette = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w68-gazette')));
   assert.deepEqual(byGazette.map((t) => t.id), ['commissioner-newry-board-of-guardians:918585:by-1924', 'commissioner-newry-no-1-rural-district-council:918585:by-1924',
