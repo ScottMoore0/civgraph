@@ -112,8 +112,8 @@
    },
    "geography": "civil-parishes-by-province",
    "csv": "data/census/derived/ireland-1659-parish.csv",
-   "joinKey": "id",
-   "csvKeyColumn": "id",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
    "areaType": "Civil parish",
    "jurisdiction": "ireland",
    "provider": "Irish Manuscripts Commission",
@@ -124,20 +124,18 @@
    },
    "parts": [
     {
-     "geography": "civil-parishes-connacht",
-     "joinKey": "area_id",
-     "csvKeyColumn": "area_id"
+     "geography": "civil-parishes-connacht"
     },
     {
-     "geography": "civil-parishes-leinster"
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
     },
     {
-     "geography": "civil-parishes-munster"
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
     },
     {
-     "geography": "civil-parishes-ulster",
-     "joinKey": "area_id",
-     "csvKeyColumn": "area_id"
+     "geography": "civil-parishes-ulster"
     }
    ],
    "year": 1659,
@@ -283,8 +281,8 @@
    },
    "geography": "civil-parishes-by-province",
    "csv": "data/census/derived/ireland-1659-parish.csv",
-   "joinKey": "id",
-   "csvKeyColumn": "id",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
    "areaType": "Civil parish",
    "jurisdiction": "ireland",
    "provider": "Irish Manuscripts Commission",
@@ -295,20 +293,18 @@
    },
    "parts": [
     {
-     "geography": "civil-parishes-connacht",
-     "joinKey": "area_id",
-     "csvKeyColumn": "area_id"
+     "geography": "civil-parishes-connacht"
     },
     {
-     "geography": "civil-parishes-leinster"
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
     },
     {
-     "geography": "civil-parishes-munster"
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
     },
     {
-     "geography": "civil-parishes-ulster",
-     "joinKey": "area_id",
-     "csvKeyColumn": "area_id"
+     "geography": "civil-parishes-ulster"
     }
    ],
    "year": 1659,

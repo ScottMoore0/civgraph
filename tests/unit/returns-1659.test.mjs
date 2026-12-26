@@ -70,10 +70,19 @@ test('every barony and parish on a map opens to the figure the map colours', () 
   for (const row of baronies) assert.ok(look('baronies-all-ireland', { civ_fid: row.civ_fid })?.entries.length, row.Geography);
   const parishes = table('data/census/derived/ireland-1659-parish.csv').rows;
   for (const row of parishes) {
-    const province = row.Province.toLowerCase();
-    const found = look(`civil-parishes-${province}`, { id: row.id, area_id: row.area_id });
-    assert.equal(found?.entries[0]?.figures[0], Number(row.People), `${row.Geography}, ${row.County}`);
+    for (const province of row.Province.toLowerCase().split(', ')) {
+      const found = look(`civil-parishes-${province}`, { id: row.area_id, area_id: row.area_id });
+      assert.equal(found?.entries[0]?.figures[0], Number(row.People), `${row.Geography}, ${row.County}, ${province}`);
+    }
   }
+});
+
+test('a parish drawn on two provinces’ maps has one row, and its ground is counted once', () => {
+  const { rows } = table('data/census/derived/ireland-1659-parish.csv');
+  assert.equal(new Set(rows.map((row) => row.area_id)).size, rows.length);
+  // Finglas in King's County: 18 people on 2.86 km², drawn by both Leinster and Munster.
+  const finglas = rows.find((row) => row.area_id === '2120');
+  assert.deepEqual([finglas.Province, finglas.People, finglas.People_per_km2], ['Leinster, Munster', '18', '6.3']);
 });
 
 test('a county has its baronies and its commissioners; one with no return says so and keeps the commissioners', () => {

@@ -52,9 +52,10 @@ MEASURES = [
 ]
 PLACES = {
     'barony': dict(geography='baronies-all-ireland-ungeneralised', csv='data/census/derived/ireland-1659-barony.csv', joinKey='civ_fid', csvKeyColumn='civ_fid', areaType='Barony', by='barony', table=['County', 'Barony_1659', 'People', 'English_or_Scots', 'Irish', 'Settlers_headed', 'Pages']),
-    'parish': dict(geography='civil-parishes-by-province', csv='data/census/derived/ireland-1659-parish.csv', joinKey='id', csvKeyColumn='id', areaType='Civil parish', by='civil parish', table=['County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'Counted_with', 'Pages'],
-                   # Four ids name two parishes in Connacht and Ulster, whose maps tell them apart by area_id.
-                   parts=[dict(geography='civil-parishes-connacht', joinKey='area_id', csvKeyColumn='area_id'), dict(geography='civil-parishes-leinster'), dict(geography='civil-parishes-munster'), dict(geography='civil-parishes-ulster', joinKey='area_id', csvKeyColumn='area_id')]),
+    'parish': dict(geography='civil-parishes-by-province', csv='data/census/derived/ireland-1659-parish.csv', joinKey='area_id', csvKeyColumn='area_id', areaType='Civil parish', by='civil parish', table=['County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'Counted_with', 'Pages'],
+                   # Four ids name two parishes in Connacht and Ulster, whose maps tell them apart by area_id. The maps of
+                   # Leinster and Munster have only the id, which there is the same as the area_id.
+                   parts=[dict(geography='civil-parishes-connacht'), dict(geography='civil-parishes-leinster', joinKey='id'), dict(geography='civil-parishes-munster', joinKey='id'), dict(geography='civil-parishes-ulster')]),
 }
 COLUMN_LABELS = {'Barony_1659': 'As returned', 'Parish_1659': 'As returned', 'English_or_Scots': 'English or Scots', 'Settlers_headed': 'Headed in the book', 'Counted_with': 'One figure for'}
 
@@ -201,18 +202,19 @@ def main():
         qs = sorted(qs, key=lambda q: (q['County'], q['Parish_1659']))
         people, settlers, irish = (sum(int(q[c]) for q in qs) for c in ('People', 'English_or_Scots', 'Irish'))
         shapes_ = sorted({f for pid, name in ks for f in areas[pid] if f[1] == name})
-        km2 = sum(f[3] for f in shapes_)
+        km2 = sum({f[0]: f[3] for f in shapes_}.values())  # a parish drawn on two provinces' maps is one piece of ground
         today = ' and '.join(sorted({name for _, name in ks}))
         whose = dict(name=' + '.join(dict.fromkeys(q['Parish_1659'] for q in qs)), today=today, figures=[people, settlers, irish], pages=', '.join(dict.fromkeys(pages(q['Pages']) for q in qs)), county=' and '.join(dict.fromkeys(q['County'] for q in qs)), parts=[(q['County'], b, part) for q in qs for b in q['Baronies_1659'].split(' + ') for part in q['Parish_1659'].split(' + ')], areas=[])
         for pid, name in sorted(ks):
-            for area, _, province, _ in [f for f in areas[pid] if f[1] == name]:
-                whose['areas'].append((province, area if province in ('connacht', 'ulster') else pid))
-                parish_rows.append([area, pid, name, whose['county'], whose['name'], people, settlers, irish, round(100 * settlers / people, 1) if people else None, round(people / km2, 1), today if len(ks) > 1 else '', '; '.join(dict.fromkeys(q['Baronies_1659'] for q in qs)), whose['pages'], province])
+            drawn = sorted({(f[0], f[2]) for f in areas[pid] if f[1] == name})
+            whose['areas'] += [(province, area if province in ('connacht', 'ulster') else pid) for area, province in drawn]
+            for area in sorted({area for area, _ in drawn}):
+                parish_rows.append([area, name, whose['county'], whose['name'], people, settlers, irish, round(100 * settlers / people, 1) if people else None, round(people / km2, 1), today if len(ks) > 1 else '', '; '.join(dict.fromkeys(q['Baronies_1659'] for q in qs)), whose['pages'], ', '.join(province.title() for _, province in drawn)])
         parish_groups[today, whose['county']] = whose
-    parish_rows.sort(key=lambda r: (r[13], int(r[1]), r[0]))
-    if len({(r[13], r[0]) for r in parish_rows}) != len(parish_rows):
+    parish_rows.sort(key=lambda r: (int(r[0].split('-')[0]), r[0]))
+    if len({r[0] for r in parish_rows}) != len(parish_rows):
         raise SystemExit('two figures for one parish')
-    size['ireland-1659-parish.csv'] = write_csv(f'{base}/ireland-1659-parish.csv', ['area_id', 'id', 'Geography', 'County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'English_or_Scots_pct', 'People_per_km2', 'Counted_with', 'Baronies_1659', 'Pages', 'Province'], parish_rows)
+    size['ireland-1659-parish.csv'] = write_csv(f'{base}/ireland-1659-parish.csv', ['area_id', 'Geography', 'County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'English_or_Scots_pct', 'People_per_km2', 'Counted_with', 'Baronies_1659', 'Pages', 'Province'], parish_rows)
 
     # --- a file a county, for a place's box ---
     index = dict(counties={}, baronies={}, parishes={p: {} for p in ('connacht', 'leinster', 'munster', 'ulster')}, townlands={'ni': {}, 'roi': {}}, files=[])
