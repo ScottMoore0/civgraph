@@ -250,6 +250,7 @@
  *   path?: string,
  *   value?: unknown,
  *   name?: string,
+ *   votes?: number,
  *   set?: SourceRow,
  *   count?: unknown,
  *   candidateId?: unknown,
