@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
+import { rowFactsText } from '@civgraph/core/row-facts.mjs';
 import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
@@ -42,10 +43,14 @@ const maps = new Map((/** @type {{ maps: { id: string, references?: { label: str
 /** @type {Map<string, Record<string, unknown>>} the notes on electorates by id */
 const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/electorate-notes.json'), 'utf8'))).notes.map((note) => [String(note['id']), note]));
 
+/** @type {Record<string, import('@civgraph/core/row-facts.mjs').RowFactsRecord>} what a catalogue row is, as a table, by row */
+const rowFacts = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/row-facts.json'), 'utf8')).rows;
+
 /** @param {string} place */
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
   if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
+  if (kind === 'row-facts') return rowFactsText(rowFacts[rest.join(':')]);
   if (kind === 'electorate-note') {
     const value = electorateNotes.get(String(rest[0]))?.[String(rest[1])];
     return typeof value === 'string' ? value : null;

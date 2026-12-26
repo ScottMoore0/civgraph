@@ -19,6 +19,7 @@ import { aboutFor, alternateDatesText, rowActionKind, rowCount, comparable, rowE
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { referenceFieldsHtml } from '../../../core/src/reference-fields.mjs';
+import { rowFactsHtml } from '../../../core/src/row-facts.mjs';
 import { setHidden } from '../state-helpers.mjs';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
@@ -519,7 +520,8 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
 }
 
 /**
- * What a row or an election is (data/catalogue/descriptions.json): its paragraphs, then its links,
+ * What a row or an election is (data/catalogue/descriptions.json): its paragraphs, a quotation and a
+ * short table where it has them (data/catalogue/row-facts.json), then its links,
  * then who wrote it ("Description: Phelim Birch"). The source lists under a row's heading are shown
  * where `sources` is asked for: on a map's Details page, not in the opened row.
  * @param {CatalogueAbout | undefined} about
@@ -527,10 +529,11 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
  */
 export function aboutHtml(about, { heading = '', sources = false } = {}) {
   const context = about?.context?.text?.length ? `<span class="cn-label">Context</span>${about.context.text.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="cn-about__by">Context: ${esc(about.context.by)}</p>` : '';
-  if (!about?.text?.length) return context && `<div class="cn-about">${context}</div>`;
+  const facts = about ? rowFactsHtml(about, esc) : '';
+  if (!about?.text?.length && !(about && facts)) return context && `<div class="cn-about">${context}</div>`;
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
+  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${facts}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
 }
 
 /**
