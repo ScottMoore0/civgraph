@@ -30,7 +30,7 @@ const WEB_CHECKED = path.join(REPO_ROOT, 'data', 'elections', 'web-checked-sourc
 const FIXES = path.join(REPO_ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 const ROWS = path.join(REPO_ROOT, 'scripts', 'ingest', 'parliamentary-papers', 'electors-returns.csv');
 const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1833 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
-const FILLS_NOTE = 'The number of electors at 15 by-elections of 1841 to 1873 that held none, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
+const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
 
 /**
  * The papers. `paper` is the citation in the form the site uses; `counts` is what the figure is a number of.
@@ -60,13 +60,20 @@ const RETURNS = {
   '1884-164': { item: 'op1251800', title: 'Return of the population, valuation and registered voters of each county, city and borough in Ireland', paper: 'H.C. 1884 (164), lxii, 221', counts: 'registered voters, returned in 1884' },
 };
 
+/** What the figure was read from. The scans lose digits: a printed total nobody can make out is not cited as read. @type {Record<string, { note: string }>} */
+const BASES = {
+  total: { note: '' },
+  classes: { note: '; no total is printed, and the classes printed add to it' },
+  'classes-legible': { note: '; the total is not clear in the scan, and the classes printed add to it' },
+};
+
 /** @typedef {{ use: string, ret: string, contest: string, area: string, figure: number, basis: string, page: string }} Row */
 
 /** @param {string} text @returns {Row[]} */
 export function rowsOf(text) {
   return text.trim().split(/\r?\n/).slice(1).map((line) => {
     const [use = '', ret = '', contest = '', area = '', figure = '', basis = '', page = ''] = line.split(',');
-    if (!['agrees', 'fills'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !['total', 'classes'].includes(basis)) throw new Error(`electors-returns.csv: ${line}`);
+    if (!['agrees', 'fills'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !BASES[basis]) throw new Error(`electors-returns.csv: ${line}`);
     return { use, ret, contest, area, figure: Number(figure), basis, page };
   });
 }
@@ -78,7 +85,7 @@ export function sourceOf({ ret, page }) {
 }
 
 /** @param {Row} row */
-const countsOf = (row) => `${RETURNS[row.ret]?.counts}${row.basis === 'classes' ? '; no total is printed, and the classes printed add to it' : ''}`;
+const countsOf = (row) => `${RETURNS[row.ret]?.counts}${BASES[row.basis]?.note}`;
 
 /** @param {Row} row */
 export const agreement = (row) => ({

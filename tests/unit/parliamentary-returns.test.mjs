@@ -1,5 +1,5 @@
 // The House of Commons returns of electors in Ireland, 1833 to 1884 (stream w67-electors-1803-87; owner, 25 Dec 2026):
-// what electors-returns.csv says is what the citations and the 15 filled electorates carry, and nothing else.
+// what electors-returns.csv says is what the citations and the 14 filled electorates carry, and nothing else.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -11,9 +11,9 @@ const FIXES = 'data/elections/corrections/source-checked-fixes.json';
 const rows = rowsOf(read('scripts/ingest/parliamentary-papers/electors-returns.csv'));
 const inBatch = (/** @type {{ records: Array<{ batch: string }> }} */ doc) => doc.records.filter((r) => r.batch === BATCH);
 
-test('PRET-01 405 electorates cite the return they agree with, in the form the site uses for a House of Commons paper', () => {
+test('PRET-01 400 electorates cite the return they agree with, in the form the site uses for a House of Commons paper', () => {
   const agrees = rows.filter((r) => r.use === 'agrees');
-  assert.equal(agrees.length, 405);
+  assert.equal(agrees.length, 400);
   assert.deepEqual(inBatch(JSON.parse(read('data/elections/web-checked-sources.json'))), agrees.map(agreement));
   for (const r of agrees.map(agreement)) {
     assert.match(r.title, /\(H\.C\. 18\d\d(-\d)? \(\d+(-I)?\), [ivxl]+, \d+\), p\. \d+$/, r.file);
@@ -21,9 +21,9 @@ test('PRET-01 405 electorates cite the return they agree with, in the form the s
   }
 });
 
-test('PRET-02 15 by-elections of 1841 to 1873 that held no electorate have the figure of the register in force', () => {
+test('PRET-02 14 by-elections of 1841 to 1873 that held no electorate have the figure of the register in force', () => {
   const fills = rows.filter((r) => r.use === 'fills');
-  assert.equal(fills.length, 15);
+  assert.equal(fills.length, 14);
   assert.deepEqual(inBatch(JSON.parse(read(FIXES))), fills.map(fill));
   for (const r of fills.map(fill)) {
     const contest = JSON.parse(read(r.sourceFile));

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
-    "parliamentary-returns-2026-12-25": "The number of electors at 15 by-elections of 1841 to 1873 that held none, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
+    "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
     "roi-local-2026-10-18": "Irish local elections checked against IrelandElection.com (the independent check) and ElectionsIreland.org (the site Civgraph's figures were first taken from): winners not marked as elected, seat counts, quotas, and contests imported with no candidates or no votes, filled only where every candidate has a first preference that adds up to the page's valid poll and the winners equal the seats. Fills for 1974, 1979 and 1985 apply when those years are published.",
     "dail-byelections-2026-10-18": "D\u00e1il by-elections 2009-2021 imported with second-count figures as first preferences, missing candidates or a stray row, checked against ElectionsIreland.org and Wikipedia.",
@@ -482467,30 +482467,6 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Electors registered on 1 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 32)"
-        }
-      ]
-    },
-    {
-      "batch": "parliamentary-returns-2026-12-25",
-      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-04-23/cork-city.json",
-      "source": {
-        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
-        "publisher": "House of Commons",
-        "url": "https://archive.org/details/op1247203-1001",
-        "kind": "official",
-        "accessed": "2026-12-25"
-      },
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Electorate",
-          "value": "3039"
-        },
-        {
-          "op": "set",
-          "path": "electorateSource",
-          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
         }
       ]
     },
