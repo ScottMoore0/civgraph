@@ -75,3 +75,16 @@ than the length of any one answer.
 
 Suspended: the OpenCode model it used has been withdrawn and its replacement is
 not yet enabled. Don't use it until this note is removed.
+
+# Compact instructions
+
+When a conversation is summarised, keep:
+
+- the owner's exact words for each request, approval, refusal and condition still in force, and the
+  question each one answers; where there was no answer, say so;
+- what the owner said not to do;
+- unfinished work: branch, commit, worktree and next step; running helpers and background commands by id;
+- test and check results with their numbers, and what was not tested;
+- mistakes that were corrected, and the full paths of files needed again.
+
+Leave out tool output already acted on and finished work that the notes or the git history record.
