@@ -121,7 +121,7 @@ export class ActiveLayerMethods {
 
         // The list is asked for again after every camera move and every idle map. Redrawing it
         // when nothing in it changed replaced every node under the reader's pointer, replayed the
-        // hover styles and made the panel shake (Alessio Coci, 2026-10-18): leave it as it is.
+        // hover styles and made the panel shake (2026-10-18): leave it as it is.
         if (html === this._activeLayersHtml && container.querySelector('.active-layer-item')) return;
         this._activeLayersHtml = html;
         container.innerHTML = html;

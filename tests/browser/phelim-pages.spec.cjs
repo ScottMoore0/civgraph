@@ -70,10 +70,9 @@ for (const size of SIZES) {
       await expect(page.locator('main h1')).toHaveText('Contact');
       const main = page.locator('main');
       await expect(main).toContainText('Any queries regarding the site or collaboration offers may be sent to site owner Scott Moore at scott@civgraph.net. Alternatively, he is available to contact on Twitter.');
-      await expect(main).toContainText('Site writer and organiser Phelim Birch is available to contact on Bluesky or Twitter, and site designer Alessio Coci is available to contact via his website.');
+      await expect(main).toContainText('Site writer and organiser Phelim Birch is available to contact on Bluesky or Twitter.');
       await expect(main.getByRole('link', { name: 'scott@civgraph.net' })).toHaveAttribute('href', 'mailto:scott@civgraph.net');
       await expect(main.getByRole('link', { name: 'Bluesky' })).toHaveAttribute('href', 'https://bsky.app/profile/phelimbirch.bsky.social');
-      await expect(main.getByRole('link', { name: 'his website' })).toHaveAttribute('href', 'https://acoci.dev/');
       await expect(page.locator('footer .ftr__nav a[href="/pages/contact"]')).toHaveText('Contact');
       await noSidewaysScroll(page);
     });
@@ -202,7 +201,7 @@ for (const size of SIZES) {
       await expect(page.locator('#about .cta-row a')).toHaveText(['View our maps/data', 'Browse our catalogue', 'Use our apps']);
       await expect(page.locator('#contributing a[href="/pages/submit"]')).toHaveText('here');
       await expect(page.locator('#contributing a[href="/pages/report"]')).toHaveText('here');
-      await expect(page.locator('#credits li')).toHaveCount(4);
+      await expect(page.locator('#credits li')).toHaveCount(3);
       await expect(page.locator('nav.info-toc a')).toHaveText(['About Civgraph', 'Custom maps', 'Place names', 'Contributing', 'Credits', 'Citation', 'Licensing']);
       for (const id of await page.locator('nav.info-toc a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))) await expect(page.locator(id)).toHaveCount(1);
       await expect(page.locator('#custom-maps ol.method-steps > li')).toHaveCount(4);

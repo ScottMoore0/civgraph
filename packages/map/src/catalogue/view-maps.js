@@ -278,7 +278,7 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   if (FLAT_SECTIONS.has(c.section)) {
     return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}">${flatHtml(c, subjects, sh)}</section>`;
   }
-  // A category of the Statistics section (Census, Other), with its icon (Alessio Coci, 17 Dec 2026):
+  // A category of the Statistics section (Census, Other), with its icon (17 Dec 2026):
   // its series are listed under it, as Boundaries lists Counties (Phelim Birch, 21 Dec 2026).
   if (sh.category) {
     return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" aria-labelledby="cn-shelf-h-${esc(sh.id)}"><h3 class="cn-category" id="cn-shelf-h-${esc(sh.id)}" tabindex="-1"><span class="cn-category__icon">${icon(ic)}</span><span>${esc(sh.name)}</span></h3>${flatHtml(c, subjects, sh)}</section>`;

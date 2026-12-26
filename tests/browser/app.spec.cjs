@@ -1491,7 +1491,7 @@ test('mobile map accepts actual touch pan pinch and pitch gestures, and a twist 
     ], 12);
     await page.waitForTimeout(350);
     // A touch screen does not rotate the map: a pinch with a twist in it should only zoom
-    // (Alessio Coci, 2026-10-18). The compass button and a mouse right-drag still rotate it.
+    // (2026-10-18). The compass button and a mouse right-drag still rotate it.
     const afterRotate = await page.evaluate(() => window.__civgraphTest2.mapController.map.getBearing());
     expect(Math.abs(afterRotate)).toBeLessThan(1);
     expect(initial.diagnostics.touchRotationAllowed).toBe(false);

@@ -2145,7 +2145,7 @@ export class CatalogueNext {
       const target = /** @type {HTMLElement | null} */ (el.querySelector('[aria-current="true"]') || el.querySelector('.cn-toc__link') || el.querySelector('[data-cn-drawer-close]'));
       // Scroll only the list to the current section: scrollIntoView would also scroll the drawer
       // itself sideways to reach the panel while it is still sliding in, and the two movements
-      // made the panel shake as it opened (Alessio Coci).
+      // made the panel shake as it opened.
       const toc = el.querySelector('.cn-toc');
       if (target && toc?.contains(target)) {
         const top = target.getBoundingClientRect().top - toc.getBoundingClientRect().top;

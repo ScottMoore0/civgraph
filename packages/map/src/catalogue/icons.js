@@ -72,7 +72,7 @@ const PATHS = {
  * @returns {string}
  */
 export function icon(name, cls = 'cn-icon') {
-  // Alessio Coci's hand-drawn icons (custom-icons.js) are drawn on a 512px grid and filled.
+  // The hand-drawn icons (custom-icons.js) are drawn on a 512px grid and filled.
   if (CUSTOM_ICONS[name]) return `<svg aria-hidden="true" class="${cls}" fill="currentColor" viewBox="0 0 512 512">${CUSTOM_ICONS[name]}</svg>`;
   // His Statistics icons are drawn on the 24px grid with 1.4px strokes.
   if (CUSTOM_ICONS_24[name]) return `<svg aria-hidden="true" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${CUSTOM_ICONS_24[name]}</svg>`;
@@ -117,7 +117,7 @@ export const FLAT_SECTIONS = new Set(['historic']);
 export const categoryShelfId = (category) => `statistics-${category}`;
 
 /**
- * Each series of the Statistics section: Alessio Coci's icon for it (17 Dec 2026, CUSTOM_ICONS_24).
+ * Each series of the Statistics section: the icon for it (17 Dec 2026, CUSTOM_ICONS_24).
  * @type {Record<string, string>} icon name by row id
  */
 export const STATISTICS_ICONS = {

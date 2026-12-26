@@ -3,9 +3,9 @@
  * Generated from the new icon set's thicker SVGs (coordinates rounded to one decimal); icon() in
  * icons.js draws these instead of a Lucide path when the name is listed here.
  *
- * The icons are Alessio Coci's drawings, licensed under Creative Commons Attribution-ShareAlike 4.0
+ * The icons are licensed under Creative Commons Attribution-ShareAlike 4.0
  * (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; the owner, 27 Nov 2026), not
- * under the code's MIT licence. Credit: "Icons by Alessio Coci, CC BY-SA 4.0" (NOTICE).
+ * under the code's MIT licence. Their artist has asked not to be credited (NOTICE).
  */
 /** Icon name -> its paths on the 512px grid. @type {Record<string, string>} */
 export const CUSTOM_ICONS = {
@@ -27,7 +27,7 @@ export const CUSTOM_ICONS = {
 };
 
 /**
- * Alessio Coci's icons for the Statistics section (17 Dec 2026; Phelim Birch: one per subject, and
+ * The icons for the Statistics section (17 Dec 2026; Phelim Birch: one per subject, and
  * one for each of the two categories, Census and Other): drawn on a 24px grid in currentColor with
  * 1.4px round strokes, as he drew them (his SVGs' own children, unchanged). icon() in icons.js
  * draws these on that grid. Same licence and credit as above.
