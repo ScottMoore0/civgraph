@@ -47,7 +47,7 @@ DIRECTORIES_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
-    'Members, chairmen, vice-chairmen and secretaries or town clerks of county and town councils, and chairmen of rural district councils, named in the '
+    'Members, mayors, chairmen, vice-chairmen and secretaries or town clerks of county and town councils, and chairmen of rural district councils, named in the '
     'councils\' own minute books from 1899. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')
@@ -60,9 +60,11 @@ COUNCILS = {
     'galway-county': ('Galway County Council', 'council-galway-county', 'Galway County Council Archives', 942001),
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
+    'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
 }
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
-         'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official')}
+         'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'),
+         'mayor': ('Mayor of', 'mayor'), 'alderman': ('Alderman of', 'councillor')}
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 
 
