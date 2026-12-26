@@ -120,7 +120,7 @@ function toEntry(mapId, seen) {
  * Collect one segment's entries.
  *
  * A segment names its members either by CLASS (`classIds`, the usual case) or by MAP
- * (`mapIds`, for the two OSNI chains that have no class). Both are read here so the
+ * (`mapIds`, which the slider itself does not read, so no chain uses it now). Both are read here so the
  * caller does not branch on which one a chain happens to use -- that branching, spread
  * across four chain shapes, is what let the first version of this generator silently
  * emit 5 of 17 chains.
