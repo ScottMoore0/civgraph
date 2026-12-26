@@ -10,6 +10,10 @@
 export interface TenuresDocument {
   schemaVersion: 1;
   description: string;
+  /** The step's own numbers whose man the person registry holds as a candidate, each with the person id he has now (scripts/ingest/facts/import_council_directories.py). */
+  candidates?: {
+    [key: string]: PersonId;
+  };
   tenures: Array<{
     id: string;
     personId: PersonId;

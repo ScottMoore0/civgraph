@@ -1,10 +1,12 @@
 """Stage 3: the tables for the owner, and the leads proposal. usage: tables.py <references.sqlite> <tables folder> <leads-proposal.jsonl>"""
-import sys, os, re, csv, json, sqlite3; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, re, csv, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_STORAGE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'storage', 'src', 'sqlite.py'))
+open_sqlite_handle = _STORAGE['open_sqlite_handle']
 from collections import defaultdict, Counter
 from urllib.parse import urlsplit
 from refs_norm import norm, main
 from scope import scope
-DB, T, LP = sys.argv[1:4]; c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); q = c.execute
+DB, T, LP = sys.argv[1:4]; c = open_sqlite_handle(DB, read_only=True); q = c.execute
 from settings import setting
 LEADS = setting("leads")
 LEAVE = json.load(open(setting("leaveOut"), encoding="utf8")) if setting("leaveOut") else {}   # {"<archive> <reference>": why}: a modern number that is a copy of something out of our period, judged by hand

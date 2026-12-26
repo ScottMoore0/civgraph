@@ -1,6 +1,8 @@
 """Counts used in the report: accuracy.py <references.sqlite>"""
-import sqlite3, sys
-c = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True); q = lambda s: c.execute(s).fetchall()
+import os, sys
+_STORAGE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'storage', 'src', 'sqlite.py'))
+open_sqlite_handle = _STORAGE['open_sqlite_handle']
+c = open_sqlite_handle(sys.argv[1], read_only=True); q = lambda s: c.execute(s).fetchall()
 p = lambda t, s: print("##", t, *q(s), sep="\n  ")
 p("papers", "select count(*), sum(refs>0), sum(text_from='none'), sum(refs), sum(remarks), sum(same_pages_as is not null) from papers")
 p("papers by document type: papers, with references, references", "select doc_type,count(*),sum(refs>0),sum(refs) from papers group by 1 order by 2 desc")

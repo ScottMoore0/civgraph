@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 
-import { TimelineChangeMethods } from '../../packages/map/src/app/timeline/changes.js';
+import { TimelineChangeMethods } from '@civgraph/map/src/app/timeline/changes.js';
 
 const REPO = new URL('../..', import.meta.url);
 

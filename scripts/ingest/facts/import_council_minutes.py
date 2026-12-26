@@ -39,11 +39,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_journal_offices import known_end, merge_into, tenure_id   # noqa: E402
 from import_ulster_directories import OFFICES_FILE, TENURES_DIR, dump, in_place   # noqa: E402
-from council_facts import current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
+from council_facts import DIRECTORIES_FILE, candidacies, current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
 from import_irish_parliament import precision   # noqa: E402
 
 OUT_FILE = os.path.join(TENURES_DIR, 'council-minute-books.json')
-DIRECTORIES_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
@@ -95,9 +94,16 @@ def office_of(oid, districts):
     sys.exit(f'FAIL: no office {oid}')
 
 
+# The members for the Galway area elected on 26 June 1934 stand in its contest (ireland-local/1934-06-26/galway.json), made from the same
+# minutes: once the person registry holds the candidate, his terms take the candidate's number (coordinator, 26 December 2026).
+ELECTED = {f'galway-county:{name}': f'{candidate or name}||Galway County Council 1934' for name, candidate in {
+    'M. A. Ashe': '', 'Patrick Concannon': '', 'Martin J. Cooke': '', 'T. Flanagan': '', 'Patrick Fury': '', 'Michael Newell': '',
+    'Martin McDonagh (1934)': 'Martin McDonogh', 'T. C. McDonagh (1934)': 'T. C. McDonogh'}.items()}
+
+
 def numbers(people):
-    """key -> person id: the person held, by the number he has now, or the next number of his council's run"""
-    current = current_ids()
+    """key -> person id: the person held, by the number he has now, the candidate he is (ELECTED), or the next number of his council's run"""
+    current, stood = current_ids(), candidacies()
     ids, following = {}, {c: v[3] for c, v in COUNCILS.items()}
     ends = [*sorted(following.values())[1:], REGISTER_TO + 1]
     end_of = dict(zip(sorted(following, key=following.get), ends))
@@ -111,6 +117,9 @@ def numbers(people):
         following[council] += 1
         if following[council] > end_of[council]:
             sys.exit(f'FAIL: more people than the run of {council} holds')
+        if ELECTED.get(p['key']) in stood:   # the number stays his, unused, so no other person's moves
+            p['id'] = ids[p['key']] = current(stood[ELECTED[p['key']]])
+            p['how'] = 'the council, the area and the election of 26 June 1934, in the same minutes'
     return ids
 
 

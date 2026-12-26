@@ -817,6 +817,7 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
   const lastCount = Math.max(1, ...encodedCounts);
   // The source says what later counts decided, not their figures.
   const laterCountsUnfigured = lastCount > 1;
+  const votesUnrecorded = scraperVotesUnrecorded(payload);
   const countGroup = payload.candidates.flatMap((candidate, index) => {
     const autoReturned = scraperCandidateIsAutoReturned(candidate);
     const firstPref = scraperCandidateFirstPref(candidate);
@@ -838,7 +839,7 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
       Candidate_Id: String(index + 1),
       ei_candidate_id: candidate['ei_candidate_id'] ?? candidate['eiCandidateId'] ?? '',
       source_person_id: candidate['sourcePersonId'] || '',
-      Candidate_First_Pref_Votes: String(firstPref),
+      Candidate_First_Pref_Votes: votesUnrecorded ? '' : String(firstPref),
       Constituency_Number: String(payload['constituencyNumber'] || payload.officialDail?.['constituencyNumber'] || meta['Constituency_Number'] || ''),
       Count_Number: '1',
       Dail_Abbreviation: candidate['dailAbbreviation'] || candidate['partyAbbreviation'] || '',
@@ -859,8 +860,8 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
       Status: status,
       Synthetic_Scraper_Row: '1',
       Synthetic_Scraper_Stage_Row: laterCountsUnfigured ? '1' : '',
-      Total_Votes: String(firstPref),
-      Transfers: '0',
+      Total_Votes: votesUnrecorded ? '' : String(firstPref),
+      Transfers: votesUnrecorded ? '' : '0',
       candidateName: name,
       id: index
     }];
@@ -894,7 +895,8 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
         Spoiled: spoiled != null ? String(spoiled) : '',
         Total_Electorate: electorate != null ? String(electorate) : '',
         Total_Poll: totalPoll != null ? String(totalPoll) : '',
-        Valid_Poll: validPoll ? String(validPoll) : ''
+        Valid_Poll: validPoll ? String(validPoll) : '',
+        ...(meta['Candidates_Recorded'] ? { Candidates_Recorded: String(meta['Candidates_Recorded']) } : {})
       },
       countGroup
     },
@@ -996,6 +998,19 @@ function scraperCandidateIsElected(candidate = {}) {
     || candidate['counted_as_elected'] === true
     || scraperCandidateElectedOrder(candidate) !== null
     || scraperCandidateIsAutoReturned(candidate);
+}
+
+/**
+ * True for a contested election whose source prints who was elected but no votes, with those who stood (Dundalk
+ * Urban District, 1920) or marked as the members alone (WINNERS_ONLY): its votes are not known, which is not 0.
+ * @param {RawResult} payload
+ */
+function scraperVotesUnrecorded(payload) {
+  const candidates = payload.candidates || [];
+  const seats = parseNumber(payload['seats']);
+  const contested = payload.meta?.['Candidates_Recorded'] === WINNERS_ONLY || (Boolean(seats) && candidates.length > Number(seats));
+  return contested && candidates.some((candidate) => scraperCandidateIsElected(candidate))
+    && candidates.every((candidate) => candidate['first_pref'] == null && !Array.isArray(candidate['counts']) && !scraperCandidateIsAutoReturned(candidate));
 }
 
 /**

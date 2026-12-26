@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 1, data 224, prose 78, code 106, part 0, later 0.
+# Counts: interface 0, data 224, prose 78, code 106, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -342,7 +342,6 @@ data	app	packages/map/src/ui/flat-view-render.js	Small Census Units (Northern Ir
 data	app	packages/map/src/ui/flat-view-render.js	Small Census Units (Republic of Ireland)
 code	app	packages/map/app/maplibre-main-adapter.js	so unless you generated them locally every tile request will 404. Unset the flag to
 code	browse	site/browse/data.js	Source detail {x} was not found in {x}
-interface	pages	site/pages/census-answers.html	Source: <1>The National Archives, Ireland, 1901 and 1911 censuses</1>, <2>CC BY 4.0</2>. Totals calculated by Civgraph.
 data	app	packages/map/src/ui/flat-view-render.js	South Dublin County Council - Open Data
 data	pages	site/pages/about.html	Spatial NI
 data	browse	site/browse/votes.js	Staon

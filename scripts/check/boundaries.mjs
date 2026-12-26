@@ -143,7 +143,7 @@ export const mayUseEngine = (unit) => unit !== null && ENGINES.units.includes(un
  */
 export const PYTHON_ENGINES = { modules: [], adapter: '', outOfScope: {}, ...(config.engines?.python ?? {}) };
 
-const PY_IMPORT = /^[ \t]*import[ \t]+([\w. \t,]+?)[ \t]*(?:#.*)?$/gm;
+const PY_IMPORT = /^[ \t]*import[ \t]+([\w. \t,]+?)[ \t]*(?:[;#].*)?$/gm;
 const PY_FROM = /^[ \t]*from[ \t]+([\w.]+)[ \t]+import\b/gm;
 const PY_DYNAMIC = /\b(?:__import__|importlib\.import_module)\(\s*(['"])([\w.]+)\1/g;
 

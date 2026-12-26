@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Published graph ids moved to another entity, where no retired Browse slug leads there (scripts/lib/graph-id-ledger.mjs reads it after the retired-slug tables). Each target must be in the graph, or the records check fails.",
+  "description": "Published graph ids moved to another entity, where no retired Browse slug leads there (scripts/lib/graph-id-ledger.mjs reads it after the retired-slug tables). Each target must be in the graph, or the records check fails. The persons are Assembly members whose ids were made from their names in the register of interests before the names got back the letters with accents (26 Dec 2026).",
   "moves": {
     "cg:contest:ireland-local-1912-belfast-county-borough-council-aldermen": "cg:election:belfast-county-borough-council-aldermen-1912-05-03",
     "cg:contest:ireland-local-1914-belfast-county-borough-council-aldermen": "cg:election:belfast-county-borough-council-aldermen-1914-02-19",
@@ -85,7 +85,23 @@
     "cg:election:ni-local-1969": "cg:election:belfast-county-borough-council-1969-02-12",
     "cg:election:ni-local-1970": "cg:election:belfast-county-borough-council-1970-01-21",
     "cg:election:ni-local-1971": "cg:election:antrim-county-council-1971-04-02",
-    "cg:election:ni-local-1972": "cg:election:antrim-rural-district-council-1972-02-02"
+    "cg:election:ni-local-1972": "cg:election:antrim-rural-district-council-1972-02-02",
+    "cg:person:caitr-ona-ruane": "cg:person:caitriona-ruane-74932",
+    "cg:person:car-l-ni-chuilin": "cg:person:caral-ni-chuilin-81734",
+    "cg:person:daith-mckay": "cg:person:daithi-mckay-26120",
+    "cg:person:e-in-tennyson": "cg:person:eoin-tennyson-30879",
+    "cg:person:ine-murphy": "cg:person:aine-murphy-4119",
+    "cg:person:m-ire-hendron": "cg:person:maire-hendron-102743",
+    "cg:person:maol-osa-mchugh": "cg:person:maoliosa-mchugh-15924",
+    "cg:person:p-draig-delargy": "cg:person:padraig-delargy-92619",
+    "cg:person:p-l-callaghan": "cg:person:pol-callaghan-26240",
+    "cg:person:rlaith-flynn": "cg:person:orlaithi-flynn-22189",
+    "cg:person:se-n-lynch": "cg:person:sean-lynch-73893",
+    "cg:person:se-n-neeson": "cg:person:sean-neeson-7577",
+    "cg:person:se-n-rogers": "cg:person:sean-rogers-68172",
+    "cg:person:sin-ad-bradley": "cg:person:sinead-bradley-39612",
+    "cg:person:sin-ad-ennis": "cg:person:sinead-ennis-34145",
+    "cg:person:sin-ad-mclaughlin": "cg:person:sinead-mclaughlin-40156"
   },
   "notes": {
     "2026-12-13": "The pre-1973 council polls filed as by-elections (owner's decision, 13 Dec 2026; data/elections/corrections/council-by-elections.json) left 19 years without a round, and some councils without a poll in their year's round. A council-in-year contest id answers with that council's by-election of the year (the first, where it had several); a year's election id with the year's first council by-election (owner approval of 13 Dec 2026, \"Yes, as proposed\")."

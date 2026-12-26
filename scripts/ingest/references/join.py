@@ -1,8 +1,10 @@
 """Join the printed references to the Crossref/OpenAlex lists of the same paper: two views of one citation. usage: join.py <references.sqlite> <snapshot of the services' tables>"""
-import sys, os, sqlite3, difflib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, difflib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_STORAGE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'storage', 'src', 'sqlite.py'))
+open_sqlite_handle = _STORAGE['open_sqlite_handle']
 from collections import defaultdict, Counter
 from refs_norm import norm, main, surname
-db = sqlite3.connect(sys.argv[1]); sv = sqlite3.connect(f"file:{sys.argv[2]}?mode=ro", uri=True)
+db = open_sqlite_handle(sys.argv[1]); sv = open_sqlite_handle(sys.argv[2], read_only=True)
 db.executescript("pragma synchronous=off; drop table if exists service_match; create table service_match(ref_id int, service text, service_ref_id int, basis text, certainty text)")
 P = {d.lower(): p for p, d in db.execute("select paper,doi from papers where doi is not null")}
 S = defaultdict(list)

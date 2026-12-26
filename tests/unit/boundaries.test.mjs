@@ -129,6 +129,7 @@ test('boundaries: pythonEngineUses finds an engine by import, from-import and __
   ].join('\n');
   assert.deepEqual(pythonEngineUses(src), ['apsw', 'boto3', 'duckdb', 'psycopg2', 'sqlite3']);
   assert.deepEqual(pythonEngineUses("import os\nopen_sqlite_handle = __import__('runpy').run_path('packages/storage/src/sqlite.py')['open_sqlite_handle']\n"), []);
+  assert.deepEqual(pythonEngineUses('import sys, sqlite3; sys.path.insert(0, "x")\n'), ['sqlite3']); // more on the same line
   assert.equal(pythonMayUseEngine('packages/storage/src/sqlite.py'), true);
   assert.equal(pythonMayUseEngine('tests/fixtures/make_db.py'), true);
   assert.equal(pythonMayUseEngine('scripts/records/proni/build-proni-d1.py'), false);

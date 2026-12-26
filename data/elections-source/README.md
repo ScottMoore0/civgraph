@@ -133,6 +133,8 @@ elected, with no votes and no losing candidates, though a poll was held (the Sea
 panels and its by-elections). Such a contest is built as contested with no figures, never as
 "Elected unopposed"; the Elections app says "Only the winners are on record", and
 `check:contest-arithmetic` skips it (`packages/core/src/unopposed.mjs` `isWinnersOnlyRecord`).
+A file of candidates with a `meta` says it there: `"meta": { "Candidates_Recorded": "winners" }`.
+Where a source names the candidates and the winners but no votes, leave `first_pref` out: the votes are blank, not 0.
 
 ## Files
 

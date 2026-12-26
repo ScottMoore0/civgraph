@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Pre-1973 council polls filed as by-elections (kind \"by-election\", isByElection true). The councils are whole-area bodies, so the by-election test by contest count never applies to them (isElectionByElectionScope); each poll listed here is one whose every contest the source notes as a by-election: a Cause (the vacancy) or a Note beginning \"By-election\" or naming a casual vacancy. classifyElection (scripts/build/election-manifest/classify.mjs) reads this list; titles and keys are unchanged.",
-  "provenance": "Owner's decision of 13 Dec 2026 (stream w53-council-rounds): reclassify the pre-1973 council polls that are by-elections on every contest. Selected from the built bundles' contest notes; Enniskillen Rural District Council, 2 June 1949, matched the vacancy wording inside its note but is the triennial election and is not listed.",
+  "provenance": "Owner's decision of 13 Dec 2026 (stream w53-council-rounds): reclassify the pre-1973 council polls that are by-elections on every contest. Selected from the built bundles' contest notes; Enniskillen Rural District Council, 2 June 1949, matched the vacancy wording inside its note but is the triennial election and is not listed. Lisnaskea Rural District Council, 4 August 1964 (Derrysteaton), entered on 23 Dec 2026 without its line here, was added on 26 Dec 2026.",
   "records": [
     {
       "electionKey": "antrim-county-council__1971-04-02",
@@ -586,6 +586,10 @@
     {
       "electionKey": "lisburn-rural-district-council__1972-03-22",
       "contests": 3
+    },
+    {
+      "electionKey": "lisnaskea-rural-district-council__1964-08-04",
+      "contests": 1
     },
     {
       "electionKey": "magherafelt-rural-district-council__1971-04-08",

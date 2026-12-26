@@ -26,14 +26,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { overlayParts, parseCsv } from '@civgraph/map/census-overlay.mjs';
-import { areaNameKey, idClashes } from '../../../packages/maps-pipeline/src/area-ids.mjs';
+import { areaNameKey, idClashes } from '@civgraph/maps-pipeline/area-ids.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 /** @typedef {import('@civgraph/map/census-overlay.mjs').CensusEntry} CensusEntry */
 /** @typedef {import('@civgraph/map/census-overlay.mjs').CsvRow} CsvRow */
 /** A statistic's join to one map. @typedef {ReturnType<typeof overlayParts>[number] & { entry: string }} Join */
-/** @typedef {import('../../../packages/maps-pipeline/src/area-ids.mjs').IdClash} IdClash */
+/** @typedef {import('@civgraph/maps-pipeline/area-ids.mjs').IdClash} IdClash */
 /**
  * What one property of a map was found to be: the file it was read from, its areas, those without
  * the key, and the keys areas of different names share.

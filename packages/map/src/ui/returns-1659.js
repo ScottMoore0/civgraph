@@ -4,6 +4,7 @@
  */
 import { cdnUrl } from '../cdn-url.js';
 import { filesOf, find1659, FOLDER_1659, target1659 } from '../../../core/src/returns-1659.mjs';
+import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 import { returns1659BoxHtml, returns1659FailedHtml, returns1659Html } from '../views/returns-1659.mjs';
 
 /** @typedef {import('../../../core/src/returns-1659.mjs').Target1659} Target1659 */
@@ -24,9 +25,11 @@ async function fill(box, target) {
     const body = /** @type {HTMLElement} */ (box.querySelector('[data-returns-1659-body]'));
     if (body.dataset['filled']) return;
     body.dataset['filled'] = 'true';
+    const styled = loadLazyStylesheet('census-returns');
     try {
         const index = /** @type {Index1659} */ (await fetchJson('index.json'));
         const counties = /** @type {County1659[]} */ (await Promise.all(filesOf(target, index).map((file) => fetchJson(`${index.files[file]}.json`))));
+        await styled;
         body.innerHTML = returns1659Html(find1659(target, index, counties), address('places.csv'));
     } catch {
         // Closing and opening it tries again.

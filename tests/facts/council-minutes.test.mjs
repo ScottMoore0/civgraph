@@ -111,3 +111,16 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
   assert.equal(sitting('alderman-limerick-corporation', '1899-01-23').length, 8);
   assert.equal(council('1925-06-30').filter((t) => names.get(t.personId) === 'John Cronin').length, 2);
 });
+
+// The numbers of the candidates are given by the persons step, so both hold from the first landing on: until then neither man is a candidate.
+test('a member who is a candidate of the same election is one person: Dundalk 1920, Galway 1934', () => {
+  const directories = json('data/offices/tenures/council-directories.json');
+  const registered = new Set(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => p.personId));
+  for (const [number, person] of Object.entries(directories.candidates || {})) {
+    for (const t of [...tenures, ...directories.tenures]) assert.notEqual(t.personId, number, t.id);
+    assert.ok(!registered.has(number) && directories.tenures.some((/** @type {any} */ t) => t.personId === person), number);
+  }
+  const elected = json('data/elections/persons/person_registry.json').entities.filter((/** @type {any} */ e) => e.sourceIds.some((/** @type {string} */ k) => k.endsWith('||Galway County Council 1934')));
+  assert.ok(elected.length === 0 || elected.length === 8, String(elected.length));
+  for (const e of elected) assert.ok(tenures.some((t) => t.personId === String(e.personId) && t.officeId === 'councillor-galway-county'), e.displayName);
+});

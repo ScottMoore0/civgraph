@@ -1,7 +1,9 @@
 """Stage 1: every paper's text -> its notes and lists -> single citations, classed and parsed.
 usage: python -P -X utf8 extract.py <base with text_*.sqlite, catalogue.sqlite, ocr/> <out.sqlite> <shard> <nshards>"""
-import sys, os, re, json, time, zlib, sqlite3
+import sys, os, re, json, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_STORAGE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'storage', 'src', 'sqlite.py'))
+open_sqlite_handle = _STORAGE['open_sqlite_handle']
 from split import refs_blocks, clean, YEAR, join, TERM
 from parse import PERSON, split_note, classify, PAGES, IBID, LEAD, tidy, parse_work, THESIS
 from classes import repos, find_all, MON, isodate
@@ -54,14 +56,14 @@ def rparse(t, rows=None):
     if r and r.get("title") and (re.search(r"Click here|\bPress\b[^a-z]{0,8}\d{4}|^Press\b|^[a-z]", r["title"]) or not r.get("authors")): r["title"] = None        # not a heading we can read: the words stay, unparsed
     return r if r and r.get("title") else None
 def run(base, out, shard, n):
-    cat = sqlite3.connect(f"file:{base}/catalogue.sqlite?mode=ro", uri=True)
+    cat = open_sqlite_handle(f"{base}/catalogue.sqlite", read_only=True)
     P = cat.execute("select fname, doi, title, authors, year, container, doc_type, volume, page_range, doi_verified from catalogue where dup_of is null order by fname").fetchall()
     P = [p for i, p in enumerate(P) if i % n == shard]
     if os.environ.get("ONLY"): want = set(json.load(open(os.environ["ONLY"], encoding="utf8"))); P = [p for p in P if p[0] in want]        # for tests
     if os.environ.get("SLICE"): x, y = map(int, os.environ["SLICE"].split(":")); P = P[x:y]
-    tx = [sqlite3.connect(f"file:{base}/text_{s}.sqlite?mode=ro", uri=True) for s in range(4)]
+    tx = [open_sqlite_handle(f"{base}/text_{s}.sqlite", read_only=True) for s in range(4)]
     if os.path.exists(out): os.remove(out)
-    db = sqlite3.connect(out); db.executescript("""pragma journal_mode=off; pragma synchronous=off;
+    db = open_sqlite_handle(out); db.executescript("""pragma journal_mode=off; pragma synchronous=off;
     create table papers(paper text primary key, doi text, title text, authors text, year int, container text, doc_type text, volume text, page_range text, doi_verified int, text_from text, pdf_pages int, lists int, blocks int, refs int, remarks int, kinds text, repos text, secs real);
     create table refs(id integer primary key, paper text, pos int, block int, part int, kind text, note_no int, note_no_read text, pdf_page int, printed_page int, printed text, cls text, p_style text, p_type text, p_authors text, p_editors text, p_year text, p_title text, p_container text, p_volume text, p_issue text, p_pages text, p_doi text, p_url text, p_place_publisher text, p_short_title text, p_same_author int, cited_page text, refers_to int, refers_basis text, work_key text);
     create table archive_refs(id integer primary key, ref_id int, paper text, pdf_page int, printed_page int, found_in text, cls text, repo text, norm text, printed text, certainty text);

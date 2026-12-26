@@ -29,6 +29,8 @@ const ABSTRACTS = /** @type {Record<number, { title: string, url: string }>} */ 
   1821: { title: 'Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
   1831: { title: 'Abstract of answers and returns under the Population Acts: enumeration 1831, Ireland (HC 1833 (634) xxxix)', url: 'https://archive.org/details/op1245030-1001' },
 });
+/** The paper by its session and number: one table throughout, as the Statistics section counts it. @type {Record<number, string>} */
+const PAPERS = { 1821: 'HC 1824 (577)', 1831: 'HC 1833 (634)' };
 /** @param {string} name */
 const read = (name) => /** @type {Record<string, string>[]} */ (parseCsv(readFileSync(path.join(REPO_ROOT, `scripts/ingest/census/explorer/ireland-1821-1831-${name}.csv`), 'utf8')).rows);
 
@@ -98,6 +100,7 @@ function statistic(year, level, csv, noteFields) {
     valueColumn: `People_per_km2_${year}`, valueLabel: 'People per km²', logarithmic: false,
     tableColumns: ['County', own, ...(barony ? [] : ['Counted_with']), ...measureColumns(year), 'Area_km2', 'Pages'],
     keywords: ['census', 'historic', 'data', 'population', 'population density', barony ? 'barony' : 'civil parish', 'all-island', String(year)],
+    table: PAPERS[year],
     source: { ...ABSTRACTS[year], licence: { name: 'Public domain', short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' } },
     geography: barony ? 'baronies-all-ireland-ungeneralised' : 'civil-parishes-by-province', csv,
     joinKey: barony ? 'civ_fid' : 'area_id', csvKeyColumn: barony ? 'civ_fid' : 'area_id', areaType: barony ? 'Barony' : 'Civil parish', jurisdiction: 'ireland', provider: 'Census of Ireland',
