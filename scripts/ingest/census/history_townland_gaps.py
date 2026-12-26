@@ -10,8 +10,13 @@ volumes print it. For an island, a dot in every column: it cannot be counted wit
 page and y say which line of the program's; a line read by eye has no y, and is found by its sheet and name. `id` is given
 where the line was found to be that townland's by its printed name with its parish or the acres another book prints for the
 townland, never by its name alone; `parts` where the townland is printed in several lines. `readings` are further readings by eye, each made without sight of any other. `in_note`: the
-book prints a letter for the cell and gives one figure with another place's in a note. `new`: the program has no such line.
-`misprint`: the measures read rightly but misprinted, as the other books and the map show: the figure is marked unclear."""
+book prints a letter for the cell and gives one figure with another place's in a note. `new`: the program has no such line;
+`printed_in` names the county in whose book it stands, where that is another.
+`misprint`: the measures read rightly but misprinted, as the other books and the map show: the figure is marked unclear.
+`unsettled`: measures looked at again whose print cannot be made out for certain: marked unclear too.
+`anew`: measures looked at again on a larger picture of the line: these readings take the place of every earlier one.
+`beside_name`: acres or valuation read beside the townland's own printed name, on acres that another book prints or the map
+has: they stand although the program put the line's people in doubt."""
 import json
 from pathlib import Path
 
@@ -80,7 +85,7 @@ def take(folder, slug, books, gaz, n, by_eye):
             n['gaps: lines of the program taken off, cut a row out'] += len(out)
         if x.get('new'):
             r = by_eye(book, 'gap1', i, x['label'], x.get('parish', ''), x['page'], {}, x.get('sheet'))
-            r.reads = {}
+            r.reads, r.printed_in = {}, x.get('printed_in', '')
             rows.append(r)
             n['gaps: lines the program does not have'] += 1
         else:
@@ -96,7 +101,11 @@ def take(folder, slug, books, gaz, n, by_eye):
                 setattr(r, m, None)
             else:
                 r.values.pop(m, None)
-        r.misprint |= {*x.get('misprint', ())}
+        r.misprint |= {*x.get('misprint', ()), *x.get('unsettled', ())}
+        for m in x.get('anew', ()):
+            for cells in r.reads.values():
+                cells.pop(m, None)
+        r.beside_name |= {*x.get('beside_name', ())}
         for k, cells in enumerate(x['readings'], 1):
             r.reads.setdefault(f'gap{k}', {}).update({m: cell(m, v) for m, v in cells.items()})
             n['gaps: readings'] += len(cells)

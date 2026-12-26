@@ -122,6 +122,7 @@ class Row:
         self.printed_in, self.partial, self.sound = '', False, False
         self.nil = set()        # the years whose dot was read by eye as nobody
         self.misprint = set()   # the measures the book itself misprints (history_townland_gaps.py): shown, never sure
+        self.beside_name = set()    # acres or valuation read by eye beside the townland's own printed name (history_townland_gaps.py)
         self.proved = set()     # the columns of a volume's line that the page itself proves (history_townland_gaps.py)
         self.doubt, self.added_up, self.sheets, self.lines = False, {}, {}, {}
         self.id = re.sub(r'\.0$', '', (cross or {}).get('townland_id', ''))
@@ -170,7 +171,8 @@ class Row:
     def settle(self, m):
         """(figure, whether it stands, what it stands on) of one measure: 'two readings', 'total' or ''."""
         v, good, on = self.reading(m)
-        return v, good and not self.doubt and m not in self.misprint, on
+        doubt = self.doubt and (self.partial or m not in self.beside_name)      # its people may be a neighbour's: not these
+        return v, good and not doubt and m not in self.misprint, on
 
     def reading(self, m):
         eye = [c[m] for c in self.reads.values() if m in c]

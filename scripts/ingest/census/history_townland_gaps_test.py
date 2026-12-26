@@ -61,15 +61,29 @@ class Gaps(unittest.TestCase):
             self.take({'1891': [r]}, entry(readings=[{'area': [40, 0, 0]}] * 2, misread=misread))
             self.assertEqual(r.settle('area')[1], stands)
 
-    def test_acres_the_book_misprints_are_shown_as_unclear(self):
-        r = line('1901', '1', 'Rathdrumin', 'Rath', (342, 0, 0), {})
-        self.take({'1901': [r]}, entry(book='1901', readings=[{'area': [342, 0, 0]}] * 2, misprint=['area']))
-        self.assertEqual(r.settle('area')[:2], ((342, 0, 0), False))
+    def test_acres_the_book_misprints_or_nobody_can_make_out_are_shown_as_unclear(self):
+        for mark in ('misprint', 'unsettled'):
+            r = line('1901', '1', 'Rathdrumin', 'Rath', (342, 0, 0), {})
+            self.take({'1901': [r]}, entry(book='1901', readings=[{'area': [342, 0, 0]}] * 2, **{mark: ['area']}))
+            self.assertEqual(r.settle('area')[:2], ((342, 0, 0), False))
 
     def test_only_the_figures_the_program_has_otherwise_are_dropped(self):
         r = line('1891', '1', 'Rathdrumin', 'Rath', (46, 0, 0), {'p1881': 7, 'p1891': 1})
         self.take({'1891': [r]}, entry(readings=[{'p1881': 7, 'p1891': 11}], misread='where unlike'))
         self.assertEqual((r.settle('p1881')[:2], r.settle('p1891')[:2]), ((7, True), (11, False)))
+
+    def test_a_figure_read_beside_its_name_stands_though_the_people_are_in_doubt(self):
+        for partial, stands in ((False, True), (True, False)):
+            r = line('1891', '1', 'Rathdrumin', 'Rath', (40, 0, 0), {'p1891': 7})
+            self.take({'1891': [r]}, entry(readings=[{'val': [12, 5, 0]}] * 2, beside_name=['val']))
+            r.doubt, r.partial = True, partial
+            self.assertEqual((r.settle('val')[1], r.settle('p1891')[1]), (stands, False))
+
+    def test_a_line_looked_at_anew_drops_every_earlier_reading(self):
+        r = line('1891', '1', 'Rathdrumin', 'Rath', (40, 0, 0), {})
+        r.reads['readM'] = r.reads['readM2'] = {'val': ((13, 5, 0), False)}
+        self.take({'1891': [r]}, entry(readings=[{'val': [18, 5, 0]}] * 2, misread=['val'], anew=['val']))
+        self.assertEqual(r.settle('val')[:2], ((18, 5, 0), True))
 
     def test_a_line_not_found_changes_nothing(self):
         r = line('1891', '1', 'Rathdrumin', 'Rath', (40, 0, 0), {})
