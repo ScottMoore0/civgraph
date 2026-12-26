@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Households and rooms in Northern Ireland by ward in 1981, from the printed census report.
+"""People, households and rooms in Northern Ireland from the printed census reports: by ward in 1981 and by
+district electoral division (DED) in 1926.
 
-Source: The Northern Ireland Census 1981, Summary Report (Belfast: HMSO, 1983), Table 4, pages 4 to 10.
+1981. Source: The Northern Ireland Census 1981, Summary Report (Belfast: HMSO, 1983), Table 4, pages 4 to 10.
 scripts/ingest/census/census-ni-wards-1981.txt holds the table as printed, but for the book's estimate of
 the people in households that were not counted, whose wards do not add to their districts.
 
@@ -12,9 +13,19 @@ Checks, all fatal: 526 wards in 26 districts; in every line males and females ar
 in private households no more than the persons; every column of the wards adds to its district, and of the
 districts to Northern Ireland; every ward has its key in the wards-1972 crosswalk, each once.
 
+1926. Source: the report of each county, Table 5, and of each county borough, Table 3, held as printed in
+scripts/ingest/census/census-ni-deds-1926.txt. A division's areas leave out the larger rivers and lakes. Six
+populations of 1911 are the census's own estimates (*): the change from 1911 is not worked out from them.
+Where the map divides two neighbours otherwise than the printed areas do (TOGETHER), both have the figures of the two.
+
+Checks, all fatal: 701 divisions, each one area of the map of 24 June 1925, which draws the divisions of 1926; in
+every line males and females are the persons, and the people in private families no more; every column adds to the
+129 county electoral divisions and the two county boroughs, but that of 1911 where the book leaves a gap.
+
     python scripts/ingest/census/build_census_ni_housing.py [--check]
 
-Outputs (tracked): data/census/derived/ni-1981-housing-ward1972.csv, data/database/data-entries/census-ni-housing.json
+Outputs (tracked): data/census/derived/ni-1981-housing-ward1972.csv, data/census/derived/ni-1926-ded.csv,
+data/database/data-entries/census-ni-housing.json
 """
 import csv, io, json, re, sys
 from pathlib import Path
@@ -69,6 +80,52 @@ def wards_1981():
     return table(['W72_ID', 'Geography', 'District', *WARD_COLUMNS, 'People_per_household', 'Rooms_per_person', 'Page'], rows)
 
 
+# The book gives Portadown South East 190 acres and South West 137, the map 141 and 190; Bessbrook North 211 and South 357,
+# the map 476 and 93. Each two come to the same area in both.
+TOGETHER = [('Portadown South East', 'Portadown South West'), ('Bessbrook North', 'Bessbrook South')]
+ACRE_KM2 = 0.0040468564224
+
+
+def divisions_1926():
+    groups = []
+    for line in lines('census-ni-deds-1926.txt'):
+        *head, figures = line.removeprefix('# ').split('|')
+        acres, roods, perches, *figures = figures.split(' ')
+        estimated = figures[0].endswith('*')
+        figures = [None if f == '-' else int(f.rstrip('*')) for f in figures]
+        area = int(acres) * 160 + int(roods) * 40 + int(perches)
+        assert len(figures) == 7 and figures[2] + figures[3] == figures[1] and figures[5] <= figures[1], line
+        if line.startswith('# '):
+            groups.append((head, [area, *figures], []))
+        else:
+            groups[-1][2].append([*head, area, *figures, estimated])
+    together, rows = {}, []
+    for (county, name), printed, members in groups:
+        for column, total in enumerate(printed):
+            values = [m[3 + column] for m in members]
+            assert None in (total, *values) or sum(values) == total, (county, name, column)
+        for m in members:
+            pair = next((p for p in TOGETHER if m[0] in p), None)
+            row = [m[0], name if name.endswith('Borough') else county, m[2], *m[3:], m[1]]
+            if pair:
+                together.setdefault(pair, []).append(row)
+            else:
+                rows.append(row)
+    for (first, second), (a, b) in together.items():
+        both = [None if None in v else sum(v) for v in zip(a[3:11], b[3:11])]
+        assert a[2] == b[2] and first == a[0]
+        rows += [[f'{first} and {second} together', a[1], a[2], *both, a[11] or b[11], key[12]] for key in (a, b)]
+    out = []
+    for name, county, page, area, before, persons, males, females, families, people, rooms, estimated, key in rows:
+        acres = area / 160
+        change = '' if before is None or estimated else round(100 * (persons / before - 1), 1)
+        out.append([key, name, county, round(acres, 2), '' if before is None else before, persons, males, females, families, people, rooms,
+                    round(persons / (acres * ACRE_KM2), 1), change, round(100 * females / persons, 1), round(rooms / people, 2), page])
+    assert sorted(int(r[0]) for r in out) == list(range(701))
+    return table(['civ_fid', 'District', 'County', 'Acres', 'Population_1911', 'Population_1926', 'Males', 'Females', 'Private_families', 'People_in_private_families',
+                  'Rooms', 'People_per_km2', 'Change_1911_1926_pct', 'Female_pct', 'Rooms_per_person', 'Page'], out)
+
+
 def ward_entry(id, name, value, columns, keywords, **rest):
     return {
         'id': id, 'type': 'data-entry', 'name': name, 'slug': id, 'category': 'data-population', 'description': '',
@@ -82,8 +139,32 @@ def ward_entry(id, name, value, columns, keywords, **rest):
         'legendNote': 'Counted households only: an estimated 5,971 were not counted.', **rest}
 
 
+def division_entry(id, name, value, label, columns, keywords, **rest):
+    return {
+        'id': id, 'type': 'data-entry', 'name': name, 'slug': id, 'category': 'data-population', 'description': '',
+        'geography': 'ded-1925-06-24', 'csv': 'data/census/derived/ni-1926-ded.csv', 'joinKey': 'civ_fid', 'csvKeyColumn': 'civ_fid',
+        'valueColumn': value, 'valueLabel': label, 'logarithmic': False, 'tableColumns': ['District', 'County', *columns, 'Page', value],
+        'keywords': ['census', 'historic', 'data', *keywords, 'ded', '1926'],
+        'source': {'title': 'Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3', 'licence': OGL},
+        'areaType': 'DED 1926', 'jurisdiction': 'ni', 'provider': 'Registrar General for Northern Ireland', 'table': '1926 County Reports Table 5', **rest}
+
+
 def entries():
     return [
+        division_entry('ni-1926-population-density-ded', 'Population density 1926 (by District Electoral Division)', 'People_per_km2', 'People per km²',
+                       ['Population_1926', 'Acres'], ['population density'], year=1926, topic='population-density-historic',
+                       topicLabel='Population density per km² (early censuses)', theme='population', unit='density', ramp='viridis', domain=[0.5, 50000], breaks=[15, 25, 35, 50, 100, 1000, 10000]),
+        division_entry('ni-1911-1926-population-change-ded', 'Population change 1911 to 1926 (by District Electoral Division)', 'Change_1911_1926_pct', 'Change 1911 to 1926 (%)',
+                       ['Population_1911', 'Population_1926'], ['population change', '1911'], period='1911–1926', topic='population-present-change',
+                       topicLabel='Change in population present on census night', theme='population', unit='change', ramp='change', domain=[-50, 250], breaks=[-30, -20, -10, 0, 10, 30],
+                       legendNote='Both figures are from the 1926 census, for the same boundaries.'),
+        division_entry('ni-1926-female-share-ded', 'Female population share 1926 (by District Electoral Division)', 'Female_pct', 'Female (%)',
+                       ['Males', 'Females', 'Population_1926'], ['female population share', 'women', 'sex'], year=1926, topic='female-share-historic',
+                       topicLabel='Female population share (1926)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
+                       numeratorColumn='Females', denominator={'column': 'Population_1926', 'label': 'people'}),
+        division_entry('ni-1926-rooms-per-person-ded', 'Rooms per person 1926 (by District Electoral Division)', 'Rooms_per_person', 'Rooms per person',
+                       ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, topic='rooms-per-person',
+                       topicLabel='Rooms per person', theme='housing', unit='ratio', ramp='viridis', domain=[0.4, 2.2], breaks=[0.7, 0.8, 0.9, 1, 1.1, 1.25]),
         ward_entry('ni-1981-household-size-ward1972', 'Average household size (Census 1981, by 1972 Ward)', 'People_per_household', ['Households', 'People_in_households'],
                    ['average household size'], topic='household-size', topicLabel='Average household size', theme='households', domain=[1.5, 5], breaks=[2.5, 2.75, 3, 3.25, 3.5, 4]),
         ward_entry('ni-1981-rooms-per-person-ward1972', 'Rooms per person (Census 1981, by 1972 Ward)', 'Rooms_per_person', ['People_in_households', 'Rooms'],
@@ -92,7 +173,7 @@ def entries():
 
 
 def main():
-    files = {'data/census/derived/ni-1981-housing-ward1972.csv': wards_1981(),
+    files = {'data/census/derived/ni-1981-housing-ward1972.csv': wards_1981(), 'data/census/derived/ni-1926-ded.csv': divisions_1926(),
              'data/database/data-entries/census-ni-housing.json': json.dumps({'dataEntries': entries()}, ensure_ascii=False, indent=1) + '\n'}
     for name, text in files.items():
         if '--check' in sys.argv:

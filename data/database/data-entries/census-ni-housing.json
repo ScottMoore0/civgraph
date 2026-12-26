@@ -1,6 +1,264 @@
 {
  "dataEntries": [
   {
+   "id": "ni-1926-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1926 (by District Electoral Division)",
+   "slug": "ni-1926-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1925-06-24",
+   "csv": "data/census/derived/ni-1926-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1926",
+    "Acres",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population density",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1926",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1926 County Reports Table 5",
+   "year": 1926,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ]
+  },
+  {
+   "id": "ni-1911-1926-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1911 to 1926 (by District Electoral Division)",
+   "slug": "ni-1911-1926-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1925-06-24",
+   "csv": "data/census/derived/ni-1926-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Change_1911_1926_pct",
+   "valueLabel": "Change 1911 to 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1911",
+    "Population_1926",
+    "Page",
+    "Change_1911_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "1911",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1926",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1926 County Reports Table 5",
+   "period": "1911–1926",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1926 census, for the same boundaries."
+  },
+  {
+   "id": "ni-1926-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1926 (by District Electoral Division)",
+   "slug": "ni-1926-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1925-06-24",
+   "csv": "data/census/derived/ni-1926-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Female_pct",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Males",
+    "Females",
+    "Population_1926",
+    "Page",
+    "Female_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1926",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1926 County Reports Table 5",
+   "year": 1926,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (1926)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   }
+  },
+  {
+   "id": "ni-1926-rooms-per-person-ded",
+   "type": "data-entry",
+   "name": "Rooms per person 1926 (by District Electoral Division)",
+   "slug": "ni-1926-rooms-per-person-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1925-06-24",
+   "csv": "data/census/derived/ni-1926-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Rooms_per_person",
+   "valueLabel": "Rooms per person",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Private_families",
+    "People_in_private_families",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1926",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1926 County Reports Table 5",
+   "year": 1926,
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    2.2
+   ],
+   "breaks": [
+    0.7,
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25
+   ]
+  },
+  {
    "id": "ni-1981-household-size-ward1972",
    "type": "data-entry",
    "name": "Average household size (Census 1981, by 1972 Ward)",
