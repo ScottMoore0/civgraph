@@ -7,6 +7,7 @@ from scope import scope
 DB, T, LP = sys.argv[1:4]; c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); q = c.execute
 from settings import setting
 LEADS = setting("leads")
+LEAVE = json.load(open(setting("leaveOut"), encoding="utf8")) if setting("leaveOut") else {}   # {"<archive> <reference>": why}: a modern number that is a copy of something out of our period, judged by hand
 def out(name, head, rows):
     rows = list(rows)
     with open(os.path.join(T, name), "w", encoding="utf-8-sig", newline="") as f: w = csv.writer(f); w.writerow(head); w.writerows(rows)
@@ -37,7 +38,7 @@ AH = ["rank", "archive", "reference", "papers_citing", "times_cited", "of_which_
 out("archive-files-cited-by-several.csv", AH, ((i, *r[:-1], r[-1][:300].replace(",", "; ")) for i, r in enumerate(A, 1)))
 out("proni-files-cited-by-several.csv", AH, ((i, *r[:-1], r[-1][:300].replace(",", "; ")) for i, r in enumerate((r for r in A if r[0] == "PRONI"), 1)))
 MOD = {"PRONI", "NAI", "TNA", "NLI", "UCDA", "Military Archives", "Bureau of Military History", "Parliamentary Archives"}
-out("archive-files-ireland-since-1700.csv", AH, ((i, *r[:-1], r[-1][:300].replace(",", "; ")) for i, r in enumerate((r for r in A if r[0] in MOD and deep(r[1]) and not re.match(r"SP/|C/\d|E/\d|PRO|MS G|WS ", r[1]) and r[7] != "not found"), 1)))
+out("archive-files-ireland-since-1700.csv", AH, ((i, *r[:-1], r[-1][:300].replace(",", "; ")) for i, r in enumerate((r for r in A if r[0] in MOD and f"{r[0]} {r[1]}" not in LEAVE and deep(r[1]) and not re.match(r"SP/|C/\d|E/\d|PRO|MS G|WS ", r[1]) and r[7] != "not found"), 1)))
 out("proni-every-reference.csv", ["reference", "papers_citing", "check", "proni_reference", "title", "dates", "level"], q("select a.norm,count(distinct a.grp),p.result,p.proni_ref,p.title,p.dates,p.level from archive_refs a join proni_check p on p.norm=a.norm where a.repo='PRONI' group by 1 order by 2 desc,1"))
 IRE = re.compile(r"\b(ireland|irish|dublin|belfast|ulster|cork)\b", re.I)
 out("parliamentary-papers-we-lack.csv", ["rank", "paper", "session", "volume", "page_first_cited", "papers_citing", "times_in_notes", "open_scan_item", "open_scan_title", "how_the_scan_was_matched", "example_as_printed", "note"], ((i, *r) for i, r in enumerate(q("select norm,session,volume,page,citing_papers,in_notes,open_scan,open_scan_title,basis,example,held_note from parl_papers where held_item is null and coalesce(held_note,'') not like 'held:%' order by citing_papers desc, norm"), 1)))
@@ -64,7 +65,7 @@ for r in W:
         if r[15]: pre += 1; continue
         a = (r[0].split(" | ")[-1]).replace("?", "").strip(); L.append(lead("title", slug(r[1] + " " + a), r[7], r[7], r[1], r[2], 0, r[14].split("; "), [f"Cited in {r[7]} of our papers (our reading of their notes and lists); author as read: {r[2] or 'not read'}; years seen: {r[3] or 'none'}; kind: {r[4]}" + (f"; in {r[5]}" if r[5] else ""), f"Scope rule: {r[13]}", f"Library catalogues we hold list it: {r[10]}" if r[10] else None]))
 for r in A:
-    if r[2] >= 2 and deep(r[1]) and r[7] != "not found" and "certain" in (r[6] or "").split(","): L.append(lead("archive-file", f"{r[0]}:{r[1]}", r[2], r[3], f"{r[0]} {r[1]}" + (f": {r[9]}" if r[9] and r[7] == "exact" else ""), r[0], 0, r[-1].split(",")[:5], [f"Cited in {r[2]} of our papers", f"PRONI catalogue: {r[7]}" + (f" ({r[10]})" if r[10] else "") if r[7] else None]))
+    if r[2] >= 2 and f"{r[0]} {r[1]}" not in LEAVE and deep(r[1]) and r[7] != "not found" and "certain" in (r[6] or "").split(","): L.append(lead("archive-file", f"{r[0]}:{r[1]}", r[2], r[3], f"{r[0]} {r[1]}" + (f": {r[9]}" if r[9] and r[7] == "exact" else ""), r[0], 0, r[-1].split(",")[:5], [f"Cited in {r[2]} of our papers", f"PRONI catalogue: {r[7]}" + (f" ({r[10]})" if r[10] else "") if r[7] else None]))
 for r in q("select norm,citing_papers,open_scan,open_scan_title,example from parl_papers where held_item is null and held_note is null and session is not null and volume is not null and citing_papers>=2"):
     L.append(lead("parl-paper", r[0], r[1], r[1], r[3] or r[0], "House of Commons", 0, [], [f"Cited in {r[1]} of our papers", f"Open scan: archive.org/details/{r[2]}" if r[2] else None], ))
 for h, n, m, e, a in sites:
