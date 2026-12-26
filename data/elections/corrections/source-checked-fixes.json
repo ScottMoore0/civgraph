@@ -118,7 +118,8 @@
     "byelection-party-2026-12-24": "The party of one candidate at the Galway West by-election of 22 May 2026, from the official results book (reported by the owner, 24 Dec 2026).",
     "w67-ballot-names-2026-12-25": "Names that Civgraph had wrong, found in comparing the Statements of Persons Nominated printed in newspapers from 1965 to 1989 and settled by the official result booklets: Gerard McGettrick (Laganbank, 1985 and 1989), Samuel Miller (Limavady Town, 1985), and Joseph O'Hagan and Alister Black (Armagh, 1982). The other names on those notices are in data/elections/ballot-names.json.",
     "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
-    "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it."
+    "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
+    "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026)."
   },
   "records": [
     {
@@ -274960,11 +274961,54 @@
             "Status": "Elected",
             "Occurred_On_Count": "11"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Sheena Conn",
+          "set": {
+            "Name_Display": "Shena Conn",
+            "Name_Parts": {
+              "first": "Shena",
+              "last": "Conn"
+            }
+          }
         }
       ],
-      "reason": "Londonderry elected 7 members in 1973, not 6: Glenn Barr, Michael Canavan and Sheena Conn were elected at the last count with John Hume, Hugh Logue, Leslie Morrell and William Douglas, as the Chief Electoral Officer's result sheet gives (quota 8,308 on a valid poll of 66,463).",
+      "reason": "Londonderry elected 7 members in 1973, not 6: Glenn Barr, Michael Canavan and Shena Conn were elected at the last count with John Hume, Hugh Logue, Leslie Morrell and William Douglas, as the Chief Electoral Officer's result sheet gives (quota 8,308 on a valid poll of 66,463).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Sheena Conn is Shena Elizabeth Conn: Walker's volume (1973 and 1975), the 1975 result booklet and the notice of April 1975 agree on Shena; the 1973 booklet, p. 29, prints \"Sheena E.\" Owner's \"Yes\", 26 Dec 2026. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "additionalSources": [
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 86",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        },
+        {
+          "title": "Northern Ireland Convention Election results, 1975 (PDF p. 23: \"CONN, Shena E.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112712/http://www.eoni.org.uk/getmedia/b760cf3f-1f17-4de7-9596-229fde33f4bb/ni_convention_election_results_1975-3",
+          "kind": "official",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Belfast News Letter, 16 April 1975, p. 13 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Irish News, 16 April 1975, p. 8 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "alsoBatches": [
+        "w67-ballot-names-3-2026-12-26"
+      ],
+      "figureSources": {
+        "all": 1,
+        "candidates@Sheena Conn": 2
+      }
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -277466,11 +277510,54 @@
             "Status": "Elected",
             "Occurred_On_Count": "12"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Sheena Conn",
+          "set": {
+            "Name_Display": "Shena Conn",
+            "Name_Parts": {
+              "first": "Shena",
+              "last": "Conn"
+            }
+          }
         }
       ],
       "reason": "Michael Canavan and James McClure were also elected for Londonderry at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheena Conn is Shena Elizabeth Conn: the notice, the result booklet and Walker's volume agree on Shena. Owner's \"Yes\", 26 Dec 2026. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "additionalSources": [
+        {
+          "title": "Northern Ireland Convention Election results, 1975 (PDF p. 23: \"CONN, Shena E.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112712/http://www.eoni.org.uk/getmedia/b760cf3f-1f17-4de7-9596-229fde33f4bb/ni_convention_election_results_1975-3",
+          "kind": "official",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Belfast News Letter, 16 April 1975, p. 13 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Statement of Persons Nominated, Northern Ireland Constitutional Convention election of 1 May 1975, read from the page image",
+          "publisher": "Irish News, 16 April 1975, p. 8 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 90",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "alsoBatches": [
+        "w67-ballot-names-3-2026-12-26"
+      ],
+      "figureSources": {
+        "all": 1,
+        "candidates@Sheena Conn": 2
+      }
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -485119,6 +485206,80 @@
           "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
         }
       ]
+    },
+    {
+      "batch": "w67-ballot-names-3-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/fermanagh-and-south-tyrone.json",
+      "source": {
+        "title": "UK Parliamentary election, 1979: results (PDF p. 17: \"Currie, Joseph Austin\", \"Independent S.D.L.P.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112621/http://www.eoni.org.uk/getmedia/23c06d0b-e88b-40be-a44b-9965be02ed0a/parliamentary_election_results_1979",
+        "kind": "official",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, UK Parliamentary election of 3 May 1979, read from the page image",
+          "publisher": "Irish News, 23 April 1979, p. 6 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 32: \"Ind SDLP\"",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Austin Currie",
+          "set": {
+            "Party_Name": "Independent SDLP",
+            "Party_As_Printed": "Independent S.D.L.P.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "internalNote": "Imported as Independent Nationalist. The result booklet, the notice and Walker's volume agree; read on the page images. Owner's \"Yes\", 26 Dec 2026."
+    },
+    {
+      "batch": "w67-ballot-names-3-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1987-06-11/belfast-north.json",
+      "source": {
+        "title": "UK Parliamentary election, 1987: results (PDF p. 20: \"Seawright, George\", \"Protestant Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112334/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987",
+        "kind": "official",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, UK Parliamentary election of 11 June 1987, read from the page image",
+          "publisher": "Belfast Telegraph, 29 May 1987, p. 19 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 37: \"Prot U\"",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "George Seawright",
+          "set": {
+            "Party_Name": "Protestant Unionist",
+            "Party_As_Printed": "Protestant Unionist",
+            "Party_Colour": "#d46a4c"
+          }
+        }
+      ],
+      "internalNote": "Imported as Independent Unionist. The result booklet, the notice and Walker's volume agree; read on the page images. A description on the ballot of 1985 to 1997, not the Protestant Unionist Party that became the Democratic Unionist Party in 1971 (party_registry.json protestant-unionist-1985). Owner's \"Yes\", 26 Dec 2026."
     }
   ]
 }
