@@ -224,6 +224,15 @@ Added 26 December 2026 (owner instruction, stream w67-council-directories). `scr
 - **Town clerks** are of kind `official`; a commissioner who replaced a dissolved council is of kind `commissioner`.
 - **Not taken**: boards of guardians, clerks of the rural districts, harbour boards, committees and magistrates.
 
+## County councils from their own minute books (26 December 2026)
+
+Added 26 December 2026 (owner instruction, stream w68-minute-books). `scripts/ingest/facts/import_council_minutes.py` (the `council-minutes` step of the `facts` plugin) loads members, chairmen, vice-chairmen and secretaries of county councils, and the chairmen of rural district councils who sat on them by right, from the minute books of 1899 on. Every name was read by eye on the page image. Its people are registered from 940001, with a run of numbers for each council.
+
+- **Dates.** A list of members at a meeting has no start: `startBy` is the first meeting that names the person, `stillInPostOn` the last of an unbroken run of the councils read. A co-option, a chairman's election and a resignation have the date of the meeting. A death has the date the minutes give; otherwise the `note` has the meeting that reported it, and there is no end.
+- **Elected.** `began` is `elected` only where the minutes say the list is of members elected. A list of those present at a first meeting has no `began`. No votes are taken and no election is made from a list: the contests the lists are evidence for are in the stream's report.
+- **Citations** are of kind `official`: the meeting, the volume, the page where the book numbers it, and the image of the scan (`228L` is the left page of image 228).
+- **Not taken**: members named by surname only, unless one man of the name sat before and after; peers named only by title, unless Civgraph holds them; two men of one name whom the minutes do not tell apart; causes of a vacancy; staff other than the secretary; committees.
+
 ## Bishops, sheriffs and life dates from the reference books (26 December 2026)
 
 Added 26 December 2026 (owner approvals of that day, stream w68-offices). Steps of the `facts` plugin; each second run writes the same files.
