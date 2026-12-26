@@ -676,6 +676,14 @@ export default {
    [
     "Census of Ireland"
    ]
+  ],
+  [
+   "house-of-commons",
+   "House of Commons",
+   "House of Commons",
+   [
+    "House of Commons"
+   ]
   ]
  ],
  "people": [
