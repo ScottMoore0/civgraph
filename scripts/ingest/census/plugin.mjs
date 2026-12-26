@@ -87,5 +87,5 @@ export default definePlugin({
     'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
     'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
     'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],
-  data: ['explorer/', 'nisra-portal-checks.json', 'roi-saps-published.json', 'roi-saps-report.json', 'roi-saps-topics.json', 'ded-1911-map-join.csv', 'ded-1926-map-join.csv', 'ni-county-population-1841-1971.csv', 'ni-stats-breaks.json', 'ni-stats-checks.json', 'ni-stats-ward1993.json', 'island-stats-breaks.json', 'island-stats-report.json', 'island-stats-topics.json', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-census-volumes.json'],
+  data: ['explorer/', 'nisra-portal-checks.json', 'roi-saps-published.json', 'roi-saps-report.json', 'roi-saps-topics.json', 'ded-1911-map-join.csv', 'ded-1926-map-join.csv', 'ni-county-population-1841-1971.csv', 'ni-stats-breaks.json', 'ni-stats-checks.json', 'ni-stats-ward1993.json', 'island-stats-breaks.json', 'island-stats-report.json', 'island-stats-topics.json', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-joint-figures.json', 'townland-census-volumes.json'],
 });
