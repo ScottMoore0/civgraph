@@ -57,10 +57,12 @@ export async function partyMembers(db, url, slug) {
   const limit = clamp(url.searchParams.get('limit'));
   const offset = Math.max(0, Math.floor(Number(url.searchParams.get('offset')) || 0));
   const head = { schemaVersion: MEMBERS_SCHEMA_VERSION, slug, names, limit, offset, columns: MEMBER_COLUMNS };
+  // The party's slug besides: the people with a contest counted under it by its record alone.
+  const find = [...names, slug];
   if (!names.length) return { status: 200, body: { ...head, total: 0, count: 0, dictionaries: memberEncoder().dictionaries, members: [] } };
   const [rows, total] = /** @type {[{ slug: string, ord: number, card: string }[], { n: number } | null]} */ (await Promise.all([
-    db.all(PARTIES.membersPage(names.length), [...names, limit, offset]),
-    db.first(PARTIES.membersCount(names.length), names),
+    db.all(PARTIES.membersPage(find.length), [...find, limit, offset]),
+    db.first(PARTIES.membersCount(find.length), find),
   ]));
   const encoder = memberEncoder();
   const members = rows.map((r) => encoder.member({ slug: r.slug, ...(parseJson(r.card) || {}) }, r.ord));

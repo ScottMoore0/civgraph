@@ -62,10 +62,10 @@ import { recordPagePath } from '../../../ui/src/page-types.mjs';
  * the fields read here.
  * @typedef {{ slug?: string, title?: string, canonicalName?: string, shortName?: string, colour?: string, color?: string, partyColour?: string, observedNames?: string[], knownAliases?: string[], relatedElectionCount?: unknown, relatedElections?: PartyElectionRow[], totals?: Record<string, unknown>, firstYear?: string | number, lastYear?: string | number }} PartyItem
  */
-/** The party registry by every spelling (loadPartyIndex). @typedef {{ items: PartyItem[], byAlias: Map<string, PartyItem> }} PartyIndex */
+/** The party registry by every spelling (loadPartyIndex). @typedef {{ items: PartyItem[], byAlias: Map<string, PartyItem>, bySlug?: Map<string, PartyItem> }} PartyIndex */
 /**
  * A contest of a person's record (a card's elections, or a members row), the fields read here.
- * @typedef {{ key?: string, title?: string, date?: string, constituency?: string, party?: string, status?: unknown, elected?: unknown, firstPref?: unknown, firstPrefs?: unknown, votes?: unknown, localBody?: string, bodyLabel?: string, rank?: unknown, firstPrefPct?: unknown, share?: unknown }} PersonElectionRow
+ * @typedef {{ key?: string, title?: string, date?: string, constituency?: string, party?: string, partySlug?: string, status?: unknown, elected?: unknown, firstPref?: unknown, firstPrefs?: unknown, votes?: unknown, localBody?: string, bodyLabel?: string, rank?: unknown, firstPrefPct?: unknown, share?: unknown }} PersonElectionRow
  */
 /**
  * A person as /_api/persons gives them (ApiV1 PersonsRecordAnswer's person, PersonsListAnswer's
@@ -223,7 +223,7 @@ export class EntityBridgeMethods {
               if (k && !byAlias.has(k)) byAlias.set(k, item);
             }
           }
-          return { items, byAlias };
+          return { items, byAlias, bySlug: new Map(items.map((item) => [String(item.slug || ''), item])) };
         })
         .catch((error) => {
           this.partyIndexPromise = null;
@@ -237,7 +237,9 @@ export class EntityBridgeMethods {
   /** @this {EntityBridgeApp} @param {PartyIndex | null | undefined} index @param {unknown} name */
   partyFromIndex(index, name) {
     if (!index?.byAlias || !name) return null;
-    return index.byAlias.get(normalizeEntityName(name))
+    // A party's own slug first: a link by its record must not open another that shares its wording.
+    return index.bySlug?.get(String(name))
+      || index.byAlias.get(normalizeEntityName(name))
       || index.byAlias.get(normalizeEntityName(partyFullName(name)))
       || null;
   }
@@ -501,7 +503,7 @@ export class EntityBridgeMethods {
       firstYear: Number(String(rows[0]?.date || '').slice(0, 4)) || null,
       lastYear: Number(String(rows[rows.length - 1]?.date || '').slice(0, 4)) || null,
       latestDate: latest?.date || null,
-      latestLeadingParty: latest?.winnerParty || '',
+      latestLeadingParty: latest?.winnerParty ? partyFullName(latest.winnerParty, latest.date) : '',
       latestElection: latestElectedRow?.electionDisplayName || '',
       latestElected: latestElectedRow?.electedNames || []
     };
@@ -590,6 +592,7 @@ export class EntityBridgeMethods {
     const appearances = /** @type {AppearanceRow[]} */ (addStandings(elections.map((row) => this.mapPersonAppearanceRow(row, partyIndex))));
     const latest = appearances[appearances.length - 1] || null;
     // A party is listed as an object with its name (a bare name has no .name, and stands for itself).
+    const pageOf = (/** @type {unknown} */ name) => appearances.find((row) => row.party === name)?.partySlug || name;
     const latestParty = latest?.party || /** @type {{ name?: string } | undefined} */ (item.parties?.[0])?.name || '';
     const slug = item.slug || String(item.id || '') || slugifyEntityKey(item.name || item.title);
     const stood = knownCount(item.totals?.stood) ?? appearances.length;
@@ -602,11 +605,12 @@ export class EntityBridgeMethods {
       personId: item.id || '',
       name: item.name || item.title || '',
       latestParty,
+      latestPartyKey: latest?.partySlug || latestParty,
       // The person record has no colour; their latest party's, rather than a grey swatch (M3).
-      colour: this.partyColourFrom(partyIndex, latestParty),
+      colour: this.partyColourFrom(partyIndex, latest?.partySlug || latestParty),
       // Each party once: "Protestant Unionist" and "Protestant Unionist Party" are one party.
       parties: /** @type {string[]} */ ([...new Map((item.parties || []).map((party) => /** @type {{ name?: string }} */ (party).name || party).filter(Boolean)
-        .map((name) => /** @type {[string, unknown]} */ ([this.partyFromIndex(partyIndex, name)?.slug || normalizeEntityName(partyFullName(/** @type {string} */ (name))), name]))).values()]),
+        .map((name) => /** @type {[string, unknown]} */ ([this.partyFromIndex(partyIndex, pageOf(name))?.slug || normalizeEntityName(partyFullName(/** @type {string} */ (name))), name]))).values()]),
       constituencyGroups: groupConstituencies(appearances),
       appearances,
       firstPrefs: votesKnown ? knownCount(item.totals?.firstPrefs, true) : null,
@@ -697,8 +701,10 @@ export class EntityBridgeMethods {
       date: row.date || '',
       constituency: row.constituency || '',
       party: row.party || '',
+      // The page its party opens where the wording would open another's (Browse persons.mjs).
+      partySlug: row.partySlug || '',
       // The party's colour at that contest, as the results pane shows it (owner, 28 Nov 2026).
-      partyColour: this.partyColourFrom(partyIndex, row.party || ''),
+      partyColour: this.partyColourFrom(partyIndex, row.partySlug || row.party || ''),
       status: status.label,
       statusSource: status.raw,
       rank: knownCount(row.rank, true),
@@ -729,9 +735,11 @@ export class EntityBridgeMethods {
       ...(item.knownAliases || [])
     ].map(normalizeEntityName).filter(Boolean));
     const ownSlug = item.slug || '';
-    /** @param {unknown} party */
-    const isOwnParty = (party) => {
-      const key = normalizeEntityName(party);
+    /** @param {PersonElectionRow} row */
+    const isOwnParty = (row) => {
+      // A row counted under another record than its wording's says so.
+      if (row.partySlug) return row.partySlug === ownSlug;
+      const key = normalizeEntityName(row.party);
       if (aliases.has(key)) return true;
       // A spelling the party record does not list but the registry files under it.
       return Boolean(ownSlug && partyIndex?.byAlias?.get(key)?.slug === ownSlug);
@@ -740,7 +748,7 @@ export class EntityBridgeMethods {
     let listEntries = 0;
     for (const person of persons || []) {
       const name = person.name || person.title || '';
-      const rows = (person.elections || []).filter((row) => isOwnParty(row.party));
+      const rows = (person.elections || []).filter(isOwnParty);
       if (!rows.length) continue;
       if (isListPseudoCandidate(name)) { listEntries += 1; continue; }
       const personId = person.slug || person.id || slugifyEntityKey(name);
@@ -795,6 +803,7 @@ export class EntityBridgeMethods {
       localGovernmentDistrict: /** @type {string} */ (result.localBody || result['localGovernmentDistrict'] || ''),
       // The party with the most votes, summed over its candidates (H3), not the poll-topper's.
       winnerParty: /** @type {string} */ (lead.party),
+      winnerPartyId: /** @type {string | null} */ (lead.partyId),
       winnerColour: /** @type {string} */ (lead.colour || MAP_COLOURS.noResult),
       winnerVotes: lead.votes,
       winnerPct: lead.pct,
@@ -813,7 +822,7 @@ export class EntityBridgeMethods {
    * @returns {EntityRow}
    */
   mapCouncilAreaHistoryRow(entry, bundle, name, results) {
-    /** @type {Map<string, { party: unknown, votes: number, colour: unknown }>} */
+    /** @type {Map<string, { party: unknown, partyId: unknown, votes: number, colour: unknown }>} */
     const partyTotals = new Map();
     let validVotes = 0;
     let validKnown = false;
@@ -825,12 +834,12 @@ export class EntityBridgeMethods {
         // A candidate with no label counts as "No label" (NO_LABEL), not as the leading party.
         const party = candidate.party || 'No label';
         const key = normalizeEntityName(party);
-        const current = partyTotals.get(key) || { party, votes: 0, colour: candidate.colour || result.leadingColour || MAP_COLOURS.noResult };
+        const current = partyTotals.get(key) || { party, partyId: candidate['partyId'], votes: 0, colour: candidate.colour || result.leadingColour || MAP_COLOURS.noResult };
         current.votes += Number(candidate.firstPrefs ?? candidate.votes ?? 0) || 0;
         partyTotals.set(key, current);
       }
     }
-    /** @type {{ party?: unknown, votes?: number, colour?: unknown }} */
+    /** @type {{ party?: unknown, partyId?: unknown, votes?: number, colour?: unknown }} */
     const leading = [...partyTotals.values()].sort((a, b) => b.votes - a.votes)[0] || {};
     return {
       electionKey: bundle.key || entry.key || '',
@@ -841,6 +850,7 @@ export class EntityBridgeMethods {
       deaCount: results.length,
       districtElectoralAreas: /** @type {string[]} */ (results.map((result) => result.constituency).filter(Boolean)),
       winnerParty: /** @type {string} */ (leading.party || ''),
+      winnerPartyId: /** @type {string | null} */ (leading.partyId || null),
       winnerColour: /** @type {string} */ (leading.colour || MAP_COLOURS.noResult),
       winnerVotes: leading.votes || null,
       winnerPct: validKnown && leading.votes ? leading.votes / validVotes * 100 : null,

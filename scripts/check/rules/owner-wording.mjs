@@ -17,6 +17,7 @@ import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
+import { NO_MAP_SENTENCE } from '../../lib/listed-sources.mjs';
 import { sourceTextHtml } from '../../lib/source-text-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -78,6 +79,8 @@ function textAt(place) {
   }
   if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
   if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
+  // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
+  if (kind === 'listed-source-note') return NO_MAP_SENTENCE;
   if (kind === 'source-text') {
     // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.
     const [file, ...start] = rest;

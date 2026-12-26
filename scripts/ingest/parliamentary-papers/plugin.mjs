@@ -1,0 +1,26 @@
+// House of Commons returns of electors in Ireland, 1833 to 1884: the figures in electors-returns.csv, each read
+// twice from its page, put on the Westminster contests they belong to.
+import { definePlugin } from '@civgraph/intake/plugins.mjs';
+
+const TERMS = 'The papers are out of copyright; the scans (University of Southampton, CC BY-NC-ND 3.0) are private: figures and citations only.';
+
+export default definePlugin({
+  id: 'parliamentary-papers',
+  title: 'House of Commons returns of electors in Ireland',
+  kinds: ['elections'],
+  personalData: { contains: false, handling: 'none', note: 'Numbers of electors by county and borough; no names.' },
+  sources: [
+    { id: 'uk-pp-ireland-electors', title: 'Parliamentary Papers: returns of electors in Ireland', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
+    { id: 'uk-pp-ireland-eppi', title: 'Parliamentary Papers on Ireland (EPPI series)', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
+    { id: 'uk-pp-ireland-eppi-2', title: 'Parliamentary Papers on Ireland (EPPI series): rest of the worklist', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
+  ],
+  data: ['electors-returns.csv'],
+  inputs: { recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the electorate each contest shows' } },
+  steps: {
+    'electors-1833-84': {
+      title: 'Cite the returns on the contests whose electorate they agree with (data/elections/web-checked-sources.json) and give their figure to the contests that hold none (data/elections/corrections/source-checked-fixes.json)',
+      argv: ['node', 'scripts/ingest/parliamentary-papers/import-electors.mjs', '--records', '{input:recordsDb}', '--write'],
+      note: 'Without --write it only checks. It stops where a contest shows another figure than the file says. Then the records build.',
+    },
+  },
+});

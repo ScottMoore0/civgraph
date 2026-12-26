@@ -1,4 +1,4 @@
-// The council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories, 1868-1925
+// The council members, guardians and office-holders of the Louth, Sligo, Cork, Dublin, Newry and all-Ireland directories
 // (scripts/ingest/facts/import_council_directories.py; owner instruction of 25 Dec 2026, stream w67-council-directories).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,14 +8,14 @@ const json = (/** @type {string} */ f) => JSON.parse(readFileSync(f, 'utf8'));
 /** @type {Array<{ id: string, personId: string, officeId: string, start: string | null, end: string | null, startBy: string, stillInPostOn?: string, note?: string, matchedBy: string, citations: Array<{ title: string, page: string, url: string }> }>} */
 const tenures = json('data/offices/tenures/council-directories.json').tenures;
 const offices = json('data/offices/offices.json');
-const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => +p.personId >= 918001 && +p.personId <= 919999);
+const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => (+p.personId >= 918001 && +p.personId <= 919999) || (+p.personId >= 923001 && +p.personId <= 926999));
 const nameOf = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
 const YEARS = ['1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
 /** The names on one council's list in one directory. @param {string} officeId @param {string} year */
 const listed = (officeId, year) => tenures.filter((t) => t.officeId === officeId && t.startBy <= year && (t.stillInPostOn || t.startBy) >= year);
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
-  assert.equal(tenures.length, 1142);
+  assert.equal(tenures.length, 3979);
   for (const t of tenures) {
     assert.ok(t.start === null && t.end === null, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
@@ -46,7 +46,7 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length, 1024);
+  assert.equal(persons.length, 3651);
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
@@ -54,7 +54,7 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
     if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size, 29);
+  assert.equal(joined.size, 94);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });
@@ -67,7 +67,7 @@ test('no address, no occupation and no title of courtesy reaches the site', () =
 test('every office is Irish and in an institution the site has', () => {
   const ids = new Set(tenures.map((t) => t.officeId));
   const mine = offices.offices.filter((/** @type {any} */ o) => ids.has(o.id));
-  assert.equal(mine.length, 186);
+  assert.equal(mine.length, 1098);
   for (const o of mine) {
     assert.ok(offices.institutions.some((/** @type {any} */ i) => i.id === o.institution), o.id);
     if (/^(town-)?clerk-|^secretary-/.test(o.id)) assert.equal(o.kind, 'official', o.id);
@@ -84,6 +84,14 @@ test('a board of guardians is a body of its own kind, its members guardians and 
   // the Newry guardians of 1868: 25 magistrates who sat ex officio (two peers named only by title are left out) and 31 elected
   const newry = listed('guardian-newry-board-of-guardians', '1868');
   assert.deepEqual([newry.filter((t) => t.note === 'Ex officio').length, newry.filter((t) => t.note === 'Elected').length], [25, 31]);
+  // the Kinsale guardians of 1875 as Guy prints them: 19 ex officio and 23 elected, besides the three chairmen
+  const kinsale = listed('guardian-kinsale-board-of-guardians', '1875');
+  assert.deepEqual([kinsale.filter((t) => t.note === 'Ex officio').length, kinsale.filter((t) => t.note === 'Elected').length], [19, 23]);
+});
+
+test('a peer of one title in two directories nine years apart may be two men: the Earls of Bandon', () => {
+  const chair = (/** @type {string} */ year) => listed('chair-bandon-board-of-guardians', year).map((t) => t.personId);
+  assert.deepEqual([chair('1875'), chair('1884')], [['123832'], ['900233']]);
 });
 
 test('the two rural districts of Castleblayney union changed their names; each is one body with one id', () => {

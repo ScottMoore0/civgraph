@@ -16,9 +16,11 @@ Usage: python history_townland_volumes.py <tables> <areas.json> <out> <rows.json
 """
 import collections
 import csv
+import itertools
 import json
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import townland_census_lib as lib
@@ -170,39 +172,67 @@ def line(book, row):
     return {'page': row['page'], 'label': row['label'], 'first': first, 'second': second}
 
 
+def county_of_each_page(rows, places):
+    """{page: county}: the one most of whose figures are on it."""
+    votes = collections.defaultdict(collections.Counter)
+    for c, those in places.items():
+        for i in by_figures(rows, those, 4):
+            votes[rows[i]['page']][c] += 1
+    return {page: c for page, v in votes.items() for c, n in v.most_common(1) if n >= 3}
+
+
+def without_misplaced_columns(books, places):
+    """{volume: {townland id: line}} without the columns that, on their page, differ from the figures already known on three
+    lines and one in five: the page was cut a column out. What the other volume prints too is no fault of the cutting.
+    Returns the volumes and the columns that went."""
+    alike, other = collections.Counter(), collections.Counter()
+    for b, lines in books.items():
+        for g, x in lines.items():
+            for m, v in x['first'].items():
+                if t := places[g]['figures'].get(m):
+                    if v == t:
+                        alike[b, x['page'], m] += 1
+                    elif not any(those.get(g, {}).get('first', {}).get(m) == v for k, those in books.items() if k != b):
+                        other[b, x['page'], m] += 1
+    bad = {k for k, n in other.items() if n >= 3 and n > .2 * (n + alike[k])}
+    return {b: {g: {**x, **{w: {m: v for m, v in x[w].items() if (b, x['page'], m) not in bad} for w in ('first', 'second')}}
+                for g, x in lines.items()} for b, lines in books.items()}, sorted(bad)
+
+
+def read_volume(path, places):
+    """({county: {townland id: line}}, counts) of one volume's rows."""
+    book, rows = Path(path).name[:4], json.loads(Path(path).read_text(encoding='utf-8'))
+    county = county_of_each_page(rows, places)
+    lines, tally = {}, collections.Counter()
+    for c in sorted(set(county.values())):
+        mine = [r for r in rows if county.get(r['page']) == c]
+        whose = by_figures(mine, places[c])
+        blind, named = by_name(mine, whose, places[c], blind=True), by_name(mine, whose, places[c])
+        tally.update({'by figures': len(whose), 'by name': len(named), 'placed blind': len(blind), 'placed blind, wrong': sum(whose[i] != g for i, g in blind.items())})
+        lines[c] = {g: line(book, mine[i]) for i, g in {**whose, **named}.items()}
+        print(book, c, 'pages', len({r['page'] for r in mine}), 'by figures', len(whose), 'by name', len(named), 'of', len(places[c]), flush=True)
+    return lines, tally
+
+
 def main(tables, areas, out, files):
     areas = json.loads(Path(areas).read_text(encoding='utf-8'))
-    counties = sorted(f.name[:-len('-people.csv')] for f in Path(tables).glob('*-people.csv'))
-    places = {c: known(tables, c) for c in counties}
-    for c in counties:
+    places = {f.name[:-len('-people.csv')]: known(tables, f.name[:-len('-people.csv')]) for f in sorted(Path(tables).glob('*-people.csv'))}
+    for c, those in places.items():
         for i, a in areas.get(FILES.get(c, c.title()), {}).items():
-            if i in places[c]:
-                places[c][i]['map'] = a or 0
-    lines, tally = collections.defaultdict(dict), collections.Counter()
-    for f in files:
-        book, rows = Path(f).name[:4], json.loads(Path(f).read_text(encoding='utf-8'))
-        # each page is the county's most of whose figures are on it
-        votes = collections.defaultdict(collections.Counter)
-        for c in counties:
-            for i in by_figures(rows, places[c], 4):
-                votes[rows[i]['page']][c] += 1
-        for c in sorted({v.most_common(1)[0][0] for v in votes.values()}):
-            pages = {p for p, v in votes.items() if v.most_common(1)[0][0] == c and v[c] >= 3}
-            mine = [r for r in rows if r['page'] in pages]
-            whose = by_figures(mine, places[c])
-            blind = by_name(mine, whose, places[c], blind=True)
-            named = by_name(mine, whose, places[c])
-            tally[book, 'by figures'] += len(whose)
-            tally[book, 'by name'] += len(named)
-            tally[book, 'placed blind'] += len(blind)
-            tally[book, 'placed blind, wrong'] += sum(whose[i] != g for i, g in blind.items())
-            print(book, c, 'pages', len(pages), 'by figures', len(whose), 'by name', len(named), 'of', len(places[c]), flush=True)
-            for i, g in {**whose, **named}.items():
-                lines[c].setdefault(book, {})[g] = line(book, mine[i])
+            if i in those:
+                those[i]['map'] = a or 0
+    found = collections.defaultdict(lambda: collections.defaultdict(dict))
+    with ProcessPoolExecutor(min(6, len(files))) as pool:
+        for f, (lines, tally) in zip(files, pool.map(read_volume, files, itertools.repeat(places))):
+            print(Path(f).name, dict(tally), flush=True)
+            for c, those in lines.items():
+                found[c][Path(f).name[:4]].update(those)
     Path(out).mkdir(parents=True, exist_ok=True)
-    for c, books in lines.items():
+    for c, books in found.items():
+        books, gone = without_misplaced_columns(books, places[c])
+        for k in gone:
+            print(c, 'column left out: volume, page, figure', *k, flush=True)
         (Path(out) / f'{FILES.get(c, c.title())}.json').write_text(json.dumps(books, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='\n')
-    print(dict(tally))
 
 
 if __name__ == '__main__':

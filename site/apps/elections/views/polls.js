@@ -66,7 +66,7 @@ export async function render(root, route, ctx) {
   /** @type {Map<string, string | undefined>} */
   const colourOf = new Map((detail?.partySummary || []).map((p) => [p.partyId || '', partyColour(p.colour)]));
   const name = (/** @type {string} */ k) => nameOf.get(k) || k;
-  const chip = (/** @type {string} */ k) => partyChip(name(k), colourOf.get(k));
+  const chip = (/** @type {string} */ k) => partyChip(name(k), colourOf.get(k), k);
   const contests = projectionContests(rows);
   const weights = table?.elections?.[jur.baseElection];
   const modelShown = !!(weights && table?.bodies?.[jur.body]?.shown);

@@ -102,7 +102,7 @@ export async function render(root, route, ctx) {
     <h2>Parties</h2>
     <div class="cg-table-wrap"><table class="cg-table cg-table--compact">
       <thead><tr><th scope="col">Party</th><th scope="col" class="num">Seats, earlier</th><th scope="col" class="num">Seats, later</th><th scope="col" class="num">±</th>${votesA && votesB ? '<th scope="col" class="num">Share, earlier</th><th scope="col" class="num">Share, later</th><th scope="col" class="num">± pts</th>' : ''}</tr></thead>
-      <tbody>${rows.map((p) => { const q = prev.get(partyKey(p)); return `<tr><th scope="row">${partyChip(p.party, p.colour)}</th><td class="num">${fmtInt(q?.seats ?? 0)}</td><td class="num">${fmtInt(p.seats)}</td><td class="num">${fmtDelta(p.seatChange)}</td>${votesA && votesB ? `<td class="num">${fmtPct(q?.share ?? 0)}</td><td class="num">${fmtPct(p.share)}</td><td class="num">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`; }).join('')}</tbody>
+      <tbody>${rows.map((p) => { const q = prev.get(partyKey(p)); return `<tr><th scope="row">${partyChip(p.party, p.colour, p.partyId)}</th><td class="num">${fmtInt(q?.seats ?? 0)}</td><td class="num">${fmtInt(p.seats)}</td><td class="num">${fmtDelta(p.seatChange)}</td>${votesA && votesB ? `<td class="num">${fmtPct(q?.share ?? 0)}</td><td class="num">${fmtPct(p.share)}</td><td class="num">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`; }).join('')}</tbody>
     </table></div>
     ${!(votesA && votesB) ? '<p class="el-muted">Vote shares are compared only when both elections have recorded votes.</p>' : ''}
     ${methodNote('change', [METHOD_NOTE.compareChange])}
