@@ -32,5 +32,6 @@ test('a source with candidates and winners but no votes: the votes are blank, ne
 test('a source that names the members alone is marked so, and is not a return without a poll (the Galway area, 26 June 1934)', () => {
   const result = local('1934-06-26/galway.json');
   assert.equal(result.candidatesRecorded, 'winners');
+  for (const c of result.candidates) assert.equal(c.firstPrefs, null, c.name);
   assert.equal(contestStatusForResult(result), 'contested');
 });

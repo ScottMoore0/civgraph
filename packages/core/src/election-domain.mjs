@@ -1001,14 +1001,15 @@ function scraperCandidateIsElected(candidate = {}) {
 }
 
 /**
- * True for a contested election whose source prints who stood and who was elected, but no votes (Dundalk
- * Urban District, 1920): its votes are not known, which is not 0.
+ * True for a contested election whose source prints who was elected but no votes, with those who stood (Dundalk
+ * Urban District, 1920) or marked as the members alone (WINNERS_ONLY): its votes are not known, which is not 0.
  * @param {RawResult} payload
  */
 function scraperVotesUnrecorded(payload) {
   const candidates = payload.candidates || [];
   const seats = parseNumber(payload['seats']);
-  return Boolean(seats) && candidates.length > Number(seats) && candidates.some((candidate) => scraperCandidateIsElected(candidate))
+  const contested = payload.meta?.['Candidates_Recorded'] === WINNERS_ONLY || (Boolean(seats) && candidates.length > Number(seats));
+  return contested && candidates.some((candidate) => scraperCandidateIsElected(candidate))
     && candidates.every((candidate) => candidate['first_pref'] == null && !Array.isArray(candidate['counts']) && !scraperCandidateIsAutoReturned(candidate));
 }
 
