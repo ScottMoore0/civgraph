@@ -18,7 +18,9 @@
  *   - an approved wording of a party total whose figure the records no longer give;
  *   - a Context text with no author, or one not in the file's list, or for no election with a page
  *     (the elections described here, and the nine European elections, which get no results text);
- *   - a Context quotation without its source, licence or place, or for no election with a page;
+ *   - a Context quotation without its source, licence or place, or for no election with a page (those
+ *     here, and the Republic's: Dáil general elections, presidential and European elections, and
+ *     referendums), or a third quotation from one book in a section;
  *   - (--check) texts that are not what the records give now: run the build.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -26,6 +28,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validate } from '@civgraph/api/v1/json-schema.js';
 import { describeElections } from '@civgraph/core/election-text/describe.mjs';
+import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { REPO_ROOT, loadRegistry } from '@civgraph/registries/index.mjs';
 import { CONTEXTS_FILE, contextOf, DESCRIPTIONS_FILE, HOLDS_FILE, QUOTATIONS_FILE, RESULTS_TEXTS_FILE } from '../lib/election-about.mjs';
 import { readElectionFacts } from './election-text/facts.mjs';
@@ -98,9 +101,26 @@ export function contextProblems(contexts, keys) {
   });
 }
 
+/** The Republic's elections whose pages may have quotations (owner, 26 December 2026), by their body. */
+export const QUOTED_BODIES = Object.freeze(['dail-eireann', 'ireland-president', 'ireland-european', 'ireland-referendum']);
+
+/**
+ * The elections that may have quotations: those that may have a Context text, and the Republic's. Pure.
+ * @param {ReadonlySet<string>} pages  contextKeys
+ * @param {{ key: string, bodySlug: string, kind: string }[]} entries  the election manifest's
+ * @returns {Set<string>}
+ */
+export function quotationKeys(pages, entries) {
+  return new Set([...pages, ...entries.filter((e) => QUOTED_BODIES.includes(e.bodySlug) && e.kind !== 'by-election').map((e) => e.key)]);
+}
+
 /** The most quotations a section has, and the most words one has: enough to explain, short enough to quote. */
 export const QUOTATIONS_MOST = 3;
 export const QUOTATION_WORDS_MOST = 65;
+/** The most a section quotes from one book in copyright (owner, 26 December 2026). */
+export const QUOTATIONS_OF_A_BOOK_MOST = 2;
+/** The records of debates: a speech needs its speaker's party and its day. */
+const DEBATES = new Set(['uk-commons', 'ni-commons', 'dail']);
 export const QUOTATIONS_SCHEMA = 'data/schemas/election-context-quotations.schema.json';
 
 /**
@@ -116,20 +136,23 @@ export function quotationProblems(file, keys, schema) {
   /** @type {string[]} */
   const problems = [];
   const say = (/** @type {string} */ words) => problems.push(`${QUOTATIONS_FILE}: ${words}`);
-  for (const key of [...Object.keys(file.elections), ...Object.keys(file.none)]) if (!keys.has(key)) say(`${key} is not a Northern Ireland election with a page`);
+  for (const key of [...Object.keys(file.elections), ...Object.keys(file.none)]) if (!keys.has(key)) say(`${key} is not an election with a page that may have quotations`);
   for (const key of Object.keys(file.none)) if (file.elections[key]) say(`${key} has quotations and is also listed as having none`);
   for (const [key, list] of Object.entries(file.elections)) {
     if (list.length > QUOTATIONS_MOST) say(`${key} has ${list.length} quotations; at most ${QUOTATIONS_MOST}`);
     if (new Set(list.map((q) => q.text)).size !== list.length) say(`${key} has the same quotation twice`);
+    for (const book of new Set(list.filter((q) => q.source === 'book').map((q) => q.work))) if (list.filter((q) => q.work === book).length > QUOTATIONS_OF_A_BOOK_MOST) say(`${key} quotes ${book} more than ${QUOTATIONS_OF_A_BOOK_MOST} times`);
     list.forEach((q, i) => {
       const at = `${key}, quotation ${i + 1}`;
       const words = q.text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
       if (words > QUOTATION_WORDS_MOST) say(`${at} has ${words} words; at most ${QUOTATION_WORDS_MOST}`);
       if (/\s{2}|^\s|\s$|<[a-z/]|\[\d+\]|\.\.\./i.test(q.text)) say(`${at} has stray spaces, markup, a footnote number or "..." for "…"`);
       if (!file.licences[q.licence]) say(`${at}: no licence "${q.licence}" in licences`);
-      if (q.source === 'wikipedia' && !(q.licence === 'CC-BY-SA-4.0' && q.revision && q.url.endsWith(`&oldid=${q.revision}`))) say(`${at}: a Wikipedia passage needs its revision, the address of that revision and CC-BY-SA-4.0`);
-      if ((q.source === 'uk-commons' || q.source === 'ni-commons') && !(q.role && q.date && q.date.length === 10)) say(`${at}: a speech needs its day and the speaker's party or office`);
-      if (q.source === 'official-report' && !(q.page && q.date)) say(`${at}: a book needs its page and year`);
+      if (q.source === 'wikipedia' && !(q.licence === 'CC-BY-SA-4.0' && q.revision && q.url?.endsWith(`&oldid=${q.revision}`))) say(`${at}: a Wikipedia passage needs its revision, the address of that revision and CC-BY-SA-4.0`);
+      if (DEBATES.has(q.source) && !(q.role && q.date && q.date.length === 10)) say(`${at}: a speech needs its day and the speaker's party or office`);
+      if ((q.source === 'official-report' || q.source === 'book') && !(q.page && q.date)) say(`${at}: a book needs its page and year`);
+      if (q.source === 'book' && !q.publisher) say(`${at}: a book needs its publisher`);
+      if (q.source !== 'book' && !q.url) say(`${at}: only a book may be without an address`);
     });
   }
   return problems;
@@ -163,7 +186,8 @@ function main(args) {
   const described = describeElections(facts, words, { withheld: holds.partyTotals, wordings: holds.wordings || [], notes });
   const { texts, problems, held, personal } = textsToShow(described, holds, read(DESCRIPTIONS_FILE).elections || {});
   const pages = contextKeys(described, facts.otherPolls);
-  problems.push(...contextProblems(read(CONTEXTS_FILE), pages), ...quotationProblems(read(QUOTATIONS_FILE), pages, read(QUOTATIONS_SCHEMA)));
+  const quotable = quotationKeys(pages, JSON.parse(readFileSync(ELECTION_MANIFEST, 'utf8')).elections);
+  problems.push(...contextProblems(read(CONTEXTS_FILE), pages), ...quotationProblems(read(QUOTATIONS_FILE), quotable, read(QUOTATIONS_SCHEMA)));
 
   const file = path.join(REPO_ROOT, RESULTS_TEXTS_FILE);
   const before = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { elections: {} };

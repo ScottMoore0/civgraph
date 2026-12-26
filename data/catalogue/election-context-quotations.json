@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Quotations shown in the Context section of election pages: what other people have written or said about why an election was held, what was at stake, the system or the franchise, and what it changed (owner, 25 December 2026: \"No need for samples, just do it.\"). Each text is copied exactly; … marks every cut. No words here are Civgraph's. elections: by election key, in the order shown. source: wikipedia (the exact revision, and only passages the article cites a source for), uk-commons (the House of Commons), ni-commons (the House of Commons of Northern Ireland, 1921 to 1945, from a transcription of the printed volumes) and official-report. by: the speaker or author; role: the party or office the speaker held then; column and page: as printed. licence: a key of licences; every copy of a quotation carries its own. none: elections looked at for which nothing suitable was found, and why. Checked by npm run check:election-texts against data/schemas/election-context-quotations.schema.json.",
+ "about": "Quotations shown in the Context section of election pages: what other people have written or said about why an election was held, what was at stake, the system or the franchise, and what it changed (owner, 25 December 2026: \"No need for samples, just do it.\"). Each text is copied exactly; … marks every cut. No words here are Civgraph's. elections: by election key, in the order shown. source: wikipedia (the exact revision, and only passages the article cites a source for), uk-commons (the House of Commons), ni-commons (the House of Commons of Northern Ireland, 1921 to 1945, from a transcription of the printed volumes), dail (Dáil Éireann, from the Houses of the Oireachtas’ open data, held since 1 November 2026), official-report and book (books in copyright: at most two sentences or so, and two quotations of one book a section; owner, 26 December 2026). by: the speaker or author; editor and publisher: of a book; role: the party or office the speaker held then; column and page: as printed. licence: a key of licences; every copy of a quotation carries its own. none: elections looked at for which nothing suitable was found, and why. Checked by npm run check:election-texts against data/schemas/election-context-quotations.schema.json.",
  "licences": {
   "CC-BY-SA-4.0": {
    "name": "CC BY-SA 4.0",
@@ -16,6 +16,13 @@
   },
   "crown-expired": {
    "name": "Crown copyright expired"
+  },
+  "PSI-open": {
+   "name": "Oireachtas (Open Data) PSI Licence",
+   "url": "https://www.oireachtas.ie/en/open-data/license/"
+  },
+  "in-copyright": {
+   "name": "In copyright, quoted briefly"
   }
  },
  "elections": {
@@ -2457,6 +2464,1137 @@
     "revision": 1387914175,
     "url": "https://en.wikipedia.org/w/index.php?title=2019_European_Parliament_election_in_the_United_Kingdom&oldid=1387914175",
     "licence": "CC-BY-SA-4.0"
+   }
+  ],
+  "dail-eireann__1918-12-14": [
+   {
+    "source": "wikipedia",
+    "text": "In the aftermath of the elections, Sinn Féin's elected members refused to attend the British Parliament in Westminster (London), and instead formed a parliament in Dublin, Dáil Éireann (\"Assembly of Ireland\"), which declared Irish independence as a republic.",
+    "by": "Wikipedia contributors",
+    "work": "1918 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1392977882,
+    "url": "https://en.wikipedia.org/w/index.php?title=1918_Irish_general_election&oldid=1392977882",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "Two and a half years ago, as you know, the old Dáil was elected as an expression of the will of the Irish nation in a general Election which was, in effect, a plebiscite. The question was put to the Irish people, what form of Government they wanted … and the answer that the Irish people gave was unmistakeable.",
+    "by": "Éamon de Valera",
+    "role": "Sinn Féin",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1921-08-16",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1921-08-16/4/",
+    "speechId": "dail 1921-08-16 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "uk-commons",
+    "text": "The Irish people only decided to demand independence at the last election, and before you could grant it you would have to find out whether it was really the deliberate purpose of the Irish people …",
+    "by": "Lord Hugh Cecil",
+    "role": "Conservative",
+    "work": "House of Commons debates",
+    "date": "1919-05-14",
+    "column": "1718",
+    "url": "https://api.parliament.uk/historic-hansard/commons/1919/may/14/statement-by-mr-macpherson#S5CV0115P0_19190514_HOC_479",
+    "speechId": "uk.org.publicwhip/debate/1919-05-14a.1718.1",
+    "licence": "OPL-3.0"
+   }
+  ],
+  "dail-eireann__1921-05-24": [
+   {
+    "source": "wikipedia",
+    "text": "These legislatures had been established by the Government of Ireland Act 1920, which granted Home Rule to a partitioned Ireland within the United Kingdom.",
+    "by": "Wikipedia contributors",
+    "work": "1921 Irish elections",
+    "retrieved": "2026-12-26",
+    "revision": 1370018456,
+    "url": "https://en.wikipedia.org/w/index.php?title=1921_Irish_elections&oldid=1370018456",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "wikipedia",
+    "text": "Since no seats were contested in Southern Ireland, all candidates were returned unopposed on 13 May: 124 for Sinn Féin and 4 Independent Unionists.",
+    "by": "Wikipedia contributors",
+    "work": "1921 Irish elections",
+    "retrieved": "2026-12-26",
+    "revision": 1370018456,
+    "url": "https://en.wikipedia.org/w/index.php?title=1921_Irish_elections&oldid=1370018456",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "uk-commons",
+    "text": "I still hope that the Southern Parliament will meet and operate. At any rate, it is our business to give them the opportunity to do so.",
+    "by": "Sir Hamar Greenwood",
+    "role": "Liberal, Chief Secretary for Ireland",
+    "work": "House of Commons debates",
+    "date": "1921-06-01",
+    "column": "1183",
+    "url": "https://api.parliament.uk/historic-hansard/commons/1921/jun/01/military-operations-ireland-1#S5CV0142P0_19210601_HOC_491",
+    "speechId": "uk.org.publicwhip/debate/1921-06-01a.1183.4",
+    "licence": "OPL-3.0"
+   }
+  ],
+  "dail-eireann__1922-06-16": [
+   {
+    "source": "book",
+    "text": "These efforts culminated in the “Collins–de Valera Pact” of 20 May, under which each of the two wings would nominate in each constituency only as many candidates as it then had TDs (members of the Dáil), and a coalition government of the two wings would be formed after the election.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "1",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "It transcends the issue of \"Treaty or No Treaty.\" It is the issue of whether the people have a right, or have no right, to decide on the issues which affect them and the country.",
+    "by": "Arthur Griffith",
+    "role": "Sinn Féin (pro-Treaty)",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1922-05-19",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-05-19/4/",
+    "speechId": "dail 1922-05-19 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "His way of getting the people of Ireland to decide it is by disfranchising the people of six counties in Ireland, and also by having the election fought on a register that everyone, even including the Minister for Local Government admits to be wrong.",
+    "by": "Cathal Brugha",
+    "role": "Sinn Féin (anti-Treaty)",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1922-05-19",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-05-19/4/",
+    "speechId": "dail 1922-05-19 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1923-08-27": [
+   {
+    "source": "book",
+    "text": "Franchise rights were given to women between 21 and 30, bringing about universal adult suffrage, and plural voting was abolished: university graduates were not entitled to remain on the register of both a university and a territorial constituency.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "23",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "book",
+    "text": "The anti-Treaty TDs elected in 1922 refused to recognise the legitimacy of the Dáil, and had not taken their seats. Many of their leaders were in jail or on the run …",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "23",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "Men hold different views regarding the release of the prisoners, and to be quite candid the average man in the country has not had an opportunity of making up his mind on the question.",
+    "by": "Denis Gorey",
+    "role": "Farmers’ Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1923-09-19",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1923-09-19/9/",
+    "speechId": "dail 1923-09-19 dbsect_9",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1927-06-09": [
+   {
+    "source": "book",
+    "text": "The most important was a regrouping of the anti-Treaty forces. In March 1926 the Sinn Féin party had split on the question of whether, as a majority insisted, taking its seats in the Dáil was to be ruled out in all circumstances.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "55",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "… I do not interpret the results of the elections, bearing in mind the extent to which every item of our programme was adopted by one or more of the other parties, as indicating a popular desire for the abandonment of that programme in any particular.",
+    "by": "W. T. Cosgrave",
+    "role": "Cumann na nGaedheal",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1927-06-23",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-06-23/4/",
+    "speechId": "dail 1927-06-23 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "… the manner in which they come to the House asking for support and their refusal to recognise the fact that the country has expressed a verdict upon their conduct, would be sufficient reason for opposing the re-election of Deputy W. T. Cosgrave as President of the Executive Council.",
+    "by": "Thomas Johnson",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1927-06-23",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-06-23/4/",
+    "speechId": "dail 1927-06-23 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1927-09-15": [
+   {
+    "source": "book",
+    "text": "Five days later Fianna Fáil joined with Labour and the National League in a no confidence motion. The government survived, but only on the casting vote of the Ceann Comhairle, and it was obvious that it had no long-term prospects.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "95",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "To plunge the country into the turmoil, trouble and expense of a general election. I say that is evidence, if evidence were necessary, of the extent to which the Deputy and his Party would go to flout the wishes even of the elected representatives of the people.",
+    "by": "T. J. O'Connell",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1927-10-11",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-10-11/3/",
+    "speechId": "dail 1927-10-11 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "In short, in my opinion, Deputy Cosgrave and his Party accepted the will of the majority of the people, and my Party stand for the acceptance of the will of the majority of the people in this country.",
+    "by": "Michael Heffernan",
+    "role": "Farmers’ Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1927-10-11",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-10-11/3/",
+    "speechId": "dail 1927-10-11 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1932-02-16": [
+   {
+    "source": "book",
+    "text": "The 1932 election was called a few months before it was due, at a time of considerable political tension.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "125",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "… I recognise that the Party which Deputy de Valera leads has received the largest number of first preference votes in the recent election, and I take that as meaning that the people have accepted his policy and desire him to do his best for Ireland as President of the Executive Council.",
+    "by": "James Dillon",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1932-03-09",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1932-03-09/7/",
+    "speechId": "dail 1932-03-09 dbsect_7",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "book",
+    "text": "The smooth transfer of power that actually took place further confirmed the legitimacy of the Free State’s political institutions, and testified to the strength of parliamentarianism and constitutionalism in Irish political culture.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "125",
+    "licence": "in-copyright"
+   }
+  ],
+  "dail-eireann__1933-01-24": [
+   {
+    "source": "book",
+    "text": "Éamon de Valera caught his political opponents, and most of his friends, by surprise when he called a “snap” election in January 1933, only eleven months after the last one.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "157",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "On the occasion of President de Valera's nomination last year, we were taunted from the Cumann na nGaedheal Benches that we had no mandate to put Deputy de Valera into office as a President. … I imagine that some of the people who taunted us then are wiser, if sadder, now.",
+    "by": "William Norton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1933-02-08",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1933-02-08/3/",
+    "speechId": "dail 1933-02-08 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "We do not at all subscribe to the doctrine that it is the duty of an Opposition Party after a General Election to drop its own views and principles and accept those of a victorious Government.",
+    "by": "Frank MacDermot",
+    "role": "National Centre Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1933-02-08",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1933-02-08/3/",
+    "speechId": "dail 1933-02-08 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1937-07-01": [
+   {
+    "source": "book",
+    "text": "The six University seats were switched from the Dáil to the Seanad, and the size of the Dáil was reduced from 153 to 138 seats.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "187",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "It only remains for us to implement the decision of the people. The people have set their feet firmly on the road towards a free and united Ireland.",
+    "by": "Richard Walsh",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1937-07-21",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1937-07-21/3/",
+    "speechId": "dail 1937-07-21 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "I single out three main issues, on which … the majority of the votes of the country were decidedly cast against the Government's policy. … I refer to the high cost of living, the necessity for a settlement of the matters in dispute between this country and Great Britain, and to the existence of certain highly objectionable provisions in the Draft Constitution.",
+    "by": "W. T. Cosgrave",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1937-07-21",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1937-07-21/3/",
+    "speechId": "dail 1937-07-21 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1938-06-17": [
+   {
+    "source": "wikipedia",
+    "text": "This snap election was held less than a year after the previous election, caused by the government's loss of an opposition motion recommending use of arbitration to resolve Civil Service labour disputes.",
+    "by": "Wikipedia contributors",
+    "work": "1938 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387558772,
+    "url": "https://en.wikipedia.org/w/index.php?title=1938_Irish_general_election&oldid=1387558772",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "book",
+    "text": "De Valera, in a speech early in the campaign, criticised PR and hinted at a preference for the first past the post method in single-member constituencies. Fine Gael and Labour both spoke out in support of the existing electoral system and accused Fianna Fáil of seeking to entrench itself permanently in power.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "217",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "In the recent election that Party sought a mandate for what is described as a progressive, social and economic policy, unencumbered by the possibility of defeat in this House. It now has a clear majority over all other Parties in this House …",
+    "by": "William Norton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1938-06-30",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1938-06-30/3/",
+    "speechId": "dail 1938-06-30 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1943-06-22": [
+   {
+    "source": "book",
+    "text": "Campaigning in 1943 was difficult because of wartime shortages, especially of paper and fuel.",
+    "by": "Michael Gallagher (ed.)",
+    "work": "Irish Elections 1922–44: Results and Analysis",
+    "publisher": "PSAI Press",
+    "date": "1993",
+    "page": "245",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "I want to remind the House, through you, that we have had an election in which, if there was any decision given, it was a decision against Party Government in the future.",
+    "by": "Seán Mac Eoin",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1943-07-01",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-07-01/3/",
+    "speechId": "dail 1943-07-01 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "In our view, it is the obvious duty of the Fianna Fáil Party, being the largest Party but of course not having a clear majority, to endeavour to form a Government in the situation which now confronts us …",
+    "by": "William Norton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1943-07-01",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-07-01/3/",
+    "speechId": "dail 1943-07-01 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1944-05-30": [
+   {
+    "source": "wikipedia",
+    "text": "On the evening of 9 May 1944, it suffered a defeat in a vote to delay the second reading of its Transport Bill.",
+    "by": "Wikipedia contributors",
+    "work": "1944 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1391952834,
+    "url": "https://en.wikipedia.org/w/index.php?title=1944_Irish_general_election&oldid=1391952834",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "There is one patent fact outstanding in the present situation, and that is that the astutest politician since Machiavelli has won a general election.",
+    "by": "James Dillon",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1944-06-09",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-06-09/3/",
+    "speechId": "dail 1944-06-09 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "… its total vote in the recent election was less than the total vote of all other Opposition Parties.",
+    "by": "William Norton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1944-06-09",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-06-09/3/",
+    "speechId": "dail 1944-06-09 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1948-02-04": [
+   {
+    "source": "book",
+    "text": "The emergence of the smaller parties not only filled a void but also weakened Fianna Fáil sufficiently to allow the formation, after the election of 1948, of a Government supported by five parties and a dozen independents under a Fine Gael prime minister (who, significantly, was not the Fine Gael party leader).",
+    "by": "Maurice Manning",
+    "work": "Ireland at the Polls: The Dáil Elections of 1977",
+    "editor": "Howard R. Penniman (ed.)",
+    "publisher": "American Enterprise Institute",
+    "date": "1978",
+    "page": "74",
+    "url": "https://archive.org/details/irelandatpollsda0000unse",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "In the election which has just concluded, the people … clearly indicated that they wished to terminate the virtual political monopoly which has existed for some 16 years.",
+    "by": "Seán MacBride",
+    "role": "Clann na Poblachta",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1948-02-18",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/5/",
+    "speechId": "dail 1948-02-18 dbsect_5",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "… I could not personally support Deputy Eamon de Valera as representing that régime and that Government. However, I have to bear in mind that a large number of people who sent me here would wish me to support him and, in deference to their wishes, I shall support him.",
+    "by": "John Flynn",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1948-02-18",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/5/",
+    "speechId": "dail 1948-02-18 dbsect_5",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1951-05-30": [
+   {
+    "source": "dail",
+    "text": "In the recent election, the main issue—in fact, the only issue—was whether there should be one-Party Government or inter-Party Government.",
+    "by": "William Norton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1951-06-13",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/4/",
+    "speechId": "dail 1951-06-13 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "A Government supported by the largest Party, a homogeneous Party of 69 members in a House where 74 is a majority, has clearly a better chance, to put it no stronger than that, of realising that stability of internal political conditions which is a prerequiste to the preparation and fulfilment of a comprehensive programme of national development …",
+    "by": "Seán Lemass",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1951-06-13",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/4/",
+    "speechId": "dail 1951-06-13 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1954-05-18": [
+   {
+    "source": "wikipedia",
+    "text": "Shortly after the Minister for Finance, Seán MacEntee, had delivered the 1954 budget, Éamon de Valera called a general election.",
+    "by": "Wikipedia contributors",
+    "work": "1954 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387558206,
+    "url": "https://en.wikipedia.org/w/index.php?title=1954_Irish_general_election&oldid=1387558206",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "In so far as the issue of the recent election was between the concept of a one-Party Government and the concept of a representative inter-Party Government, the people have expressed their wish in unmistakable terms. They have clearly opted for an inter-Party Government.",
+    "by": "Seán MacBride",
+    "role": "Clann na Poblachta",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1954-06-02",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/4/",
+    "speechId": "dail 1954-06-02 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "There is a suggestion that it would be much better if we had an all-Party Government. I think it would not. I think that would mean the stifling of opinion.",
+    "by": "Éamon de Valera",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1954-06-02",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/12/",
+    "speechId": "dail 1954-06-02 dbsect_12",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1957-03-05": [
+   {
+    "source": "wikipedia",
+    "text": "Rather than face defeat in the vote, on 4 February the Taoiseach John A. Costello, sought a dissolution of the Dáil for 12 February.",
+    "by": "Wikipedia contributors",
+    "work": "1957 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387558153,
+    "url": "https://en.wikipedia.org/w/index.php?title=1957_Irish_general_election&oldid=1387558153",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "I am afraid it is also clear that their election programme consisted almost exclusively of a plea to trust that their leadership would deal effectively with the grave economic situation in the country as it is at the moment, as well as to deal with the two great evils of unemployment and emigration.",
+    "by": "Noël Browne",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1957-03-20",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/4/",
+    "speechId": "dail 1957-03-20 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "I feel the electorate have given the Fianna Fáil Party an adequate majority to carry out the changes which this country must have if it is to overcome its present economic and social difficulties.",
+    "by": "George E. Russell",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1957-03-20",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/4/",
+    "speechId": "dail 1957-03-20 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1961-10-04": [
+   {
+    "source": "dail",
+    "text": "I do so in the knowledge that Fianna Fáil have not retained the confidence of the majority of the people.",
+    "by": "Seán Mac Eoin",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1961-10-11",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/3/",
+    "speechId": "dail 1961-10-11 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "It seems to me that at the opening of a new Parliament the two main Parties of this State who were born out of an unhappy event which has long since passed into history might well consider the question of merging their forces …",
+    "by": "William Norton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1961-10-11",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/3/",
+    "speechId": "dail 1961-10-11 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "… I am not voting for Fianna Fáil—I am voting for a Government.",
+    "by": "Frank Sherwin",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1961-10-11",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/3/",
+    "speechId": "dail 1961-10-11 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1965-04-07": [
+   {
+    "source": "book",
+    "text": "The Labour party had seen its strength drop from nineteen seats in 1954 to twelve seats in 1957, and it was in part this decline which moved it to adopt a no-coalition strategy in 1959. This decision was confirmed before the 1961 election when Labour gained four seats and again before the 1965 election when Labour reached twenty-two seats—its highest in forty years.",
+    "by": "Maurice Manning",
+    "work": "Ireland at the Polls: The Dáil Elections of 1977",
+    "editor": "Howard R. Penniman (ed.)",
+    "publisher": "American Enterprise Institute",
+    "date": "1978",
+    "page": "77",
+    "url": "https://archive.org/details/irelandatpollsda0000unse",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "We fought the general election, and, indeed, the general election of 1961, on the basis that we had distinctive policies which were incompatible with several points of the policies and programmes of the other two Parties.",
+    "by": "Seán Casey",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1965-04-21",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1965-04-21/4/",
+    "speechId": "dail 1965-04-21 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1969-06-18": [
+   {
+    "source": "book",
+    "text": "The euphoria was short-lived, and Labour, in spite of running more candidates and getting a higher vote than ever before, actually lost four seats in the 1969 election …",
+    "by": "Maurice Manning",
+    "work": "Ireland at the Polls: The Dáil Elections of 1977",
+    "editor": "Howard R. Penniman (ed.)",
+    "publisher": "American Enterprise Institute",
+    "date": "1978",
+    "page": "77",
+    "url": "https://archive.org/details/irelandatpollsda0000unse",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "There was, unfortunately, a most scurrilous and scandalous campaign waged by both Fianna Fáil and Fine Gael during the course of the election and this calculated campaign of scurrility and scandal resulted in the Labour Party's policy being completely distorted.",
+    "by": "Frank Cluskey",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1969-07-02",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1969-07-02/4/",
+    "speechId": "dail 1969-07-02 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1973-02-28": [
+   {
+    "source": "wikipedia",
+    "text": "This pact, the first of its kind in Ireland in 16 years, was a strategic attempt to challenge Fianna Fáil's dominance.",
+    "by": "Wikipedia contributors",
+    "work": "1973 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387557589,
+    "url": "https://en.wikipedia.org/w/index.php?title=1973_Irish_general_election&oldid=1387557589",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "It is fair to say that on this occasion the people had an alternative. We are now, as we always have been, implacably opposed to a coalition form of Government for this country.",
+    "by": "Jack Lynch",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1973-03-14",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1973-03-14/10/",
+    "speechId": "dail 1973-03-14 dbsect_10",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "book",
+    "text": "It was only in 1973 that the need and desire once again to present an alternative to Fianna Fáil prevailed.",
+    "by": "Basil Chubb",
+    "work": "Ireland at the Polls: The Dáil Elections of 1977",
+    "editor": "Howard R. Penniman (ed.)",
+    "publisher": "American Enterprise Institute",
+    "date": "1978",
+    "page": "26",
+    "url": "https://archive.org/details/irelandatpollsda0000unse",
+    "licence": "in-copyright"
+   }
+  ],
+  "dail-eireann__1977-06-16": [
+   {
+    "source": "book",
+    "text": "The 1977 election was clearly dominated by an economic issue, and the side which was seen as having an advantage on that issue won a resounding victory.",
+    "by": "Richard Sinnott",
+    "work": "Ireland at the Polls: The Dáil Elections of 1977",
+    "editor": "Howard R. Penniman (ed.)",
+    "publisher": "American Enterprise Institute",
+    "date": "1978",
+    "page": "65",
+    "url": "https://archive.org/details/irelandatpollsda0000unse",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "Their sweeping victory was bought at too high a price. They bought the election with grandiose promises which could not be fulfilled and could not be paid for.",
+    "by": "Jim Kemmy",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1981-06-30",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/4/",
+    "speechId": "dail 1981-06-30 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "In seconding this motion that Jack Lynch be our Taoiseach I am only endorsing, as Deputy de Valera said, the verdict of the Irish people …",
+    "by": "Kit Ahern",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1977-07-05",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-07-05/7/",
+    "speechId": "dail 1977-07-05 dbsect_7",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1981-06-11": [
+   {
+    "source": "book",
+    "text": "The elections in June 1981 produced a vulnerable government composed of Fine Gael, Labour, and some independents.",
+    "by": "Howard R. Penniman and Brian Farrell",
+    "work": "Ireland at the Polls, 1981, 1982, and 1987",
+    "editor": "Howard R. Penniman and Brian Farrell (eds)",
+    "publisher": "Duke University Press",
+    "date": "1987",
+    "page": "xiii",
+    "url": "https://archive.org/details/isbn_0822307545",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "Fianna Fáil went to the country in the recent election seeking a mandate but they were not given that mandate. The people voted in their fashion for change, although it may have been in a strange and inconclusive way.",
+    "by": "Jim Kemmy",
+    "role": "Independent",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1981-06-30",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/4/",
+    "speechId": "dail 1981-06-30 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "I do not think that this Coalition, with all the very grave economic problems left to them by the incompetence of the Fianna Fáil Government, can, because of their belief in the monopoly capitalist system, create the kind of society which possibly many of them would like to create within that system.",
+    "by": "Noël Browne",
+    "role": "Socialist Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1981-06-30",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/4/",
+    "speechId": "dail 1981-06-30 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1982-02-18": [
+   {
+    "source": "book",
+    "text": "The February 1982 election, precipitated by the government’s budget defeat, was fought almost entirely on the larger question of the management of the economy …",
+    "by": "Maurice Manning",
+    "work": "Ireland at the Polls, 1981, 1982, and 1987",
+    "editor": "Howard R. Penniman and Brian Farrell (eds)",
+    "publisher": "Duke University Press",
+    "date": "1987",
+    "page": "162",
+    "url": "https://archive.org/details/isbn_0822307545",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "… at this time the country needs continuity of government. Our support is unconditional and we have made no deal or pact.",
+    "by": "Joe Sherlock",
+    "role": "Sinn Féin The Workers’ Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1982-03-09",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-09/4/",
+    "speechId": "dail 1982-03-09 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "I am satisfied, however, that this tight situation in the balance of power will bring about greater public accountability by future Governments and this is surely a good thing.",
+    "by": "Jim Kemmy",
+    "role": "Democratic Socialist Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1982-03-09",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-09/4/",
+    "speechId": "dail 1982-03-09 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1982-11-24": [
+   {
+    "source": "wikipedia",
+    "text": "It was the first time there had been three general elections within eighteen months.",
+    "by": "Wikipedia contributors",
+    "work": "November 1982 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387556969,
+    "url": "https://en.wikipedia.org/w/index.php?title=November_1982_Irish_general_election&oldid=1387556969",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "I believe that the moving of a motion of no confidence in the Government by Fine Gael will be seen by our people as blatant political opportunism.",
+    "by": "Charles Haughey",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1982-11-03",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-11-03/3/",
+    "speechId": "dail 1982-11-03 dbsect_3",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "No situation has ever arisen in the history of this State where over 60 per cent of the Members of the House indicated they lack confidence in the Government and their leadership and for that Government to continue in office.",
+    "by": "Garret FitzGerald",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1982-11-03",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-11-03/3/",
+    "speechId": "dail 1982-11-03 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1987-02-17": [
+   {
+    "source": "book",
+    "text": "On 20 January 1987 the Labour ministers withdrew from government. Fine Gael, as a minority government, announced its proposed budget and promptly sought a dissolution.",
+    "by": "Brian Farrell and David M. Farrell",
+    "work": "Ireland at the Polls, 1981, 1982, and 1987",
+    "editor": "Howard R. Penniman and Brian Farrell (eds)",
+    "publisher": "Duke University Press",
+    "date": "1987",
+    "page": "235",
+    "url": "https://archive.org/details/isbn_0822307545",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "We sought a mandate for new leadership. Alone of all the parties, we told the people we would not support either Deputy FitzGerald or Deputy Haughey for the post of Taoiseach.",
+    "by": "Mary Harney",
+    "role": "Progressive Democrats",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1987-03-10",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-10/4/",
+    "speechId": "dail 1987-03-10 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "The mandate we were given in this election was to defend the interests of workers, whether employed or unemployed, to make job creation the first priority of Government …",
+    "by": "Tomás Mac Giolla",
+    "role": "Workers’ Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1987-03-10",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-10/4/",
+    "speechId": "dail 1987-03-10 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1989-06-15": [
+   {
+    "source": "book",
+    "text": "Charles Haughey insisted from the moment of dissolution that a majority for Fianna Fáil would be the main issue in the campaign.",
+    "by": "Brian Girvin",
+    "work": "How Ireland Voted 1989",
+    "editor": "Michael Gallagher and Richard Sinnott (eds)",
+    "publisher": "Centre for the Study of Irish Elections",
+    "date": "1990",
+    "page": "13",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "His request for single party Government was emphatically denied by the people in the election.",
+    "by": "John Bruton",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1989-06-29",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-06-29/9/",
+    "speechId": "dail 1989-06-29 dbsect_9",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "… as part of our pre-election programme for Government with Fine Gael, we committed ourselves to supporting Deputy Dukes on the vote for Taoiseach.",
+    "by": "Desmond O'Malley",
+    "role": "Progressive Democrats",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1989-06-29",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-06-29/9/",
+    "speechId": "dail 1989-06-29 dbsect_9",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1992-11-25": [
+   {
+    "source": "dail",
+    "text": "The result, which did not give Fianna Fáil the fuller mandate they sought, put the onus on other parties in the first instance to come together to form a Government, but they have not so far succeeded in doing so.",
+    "by": "Bertie Ahern",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1992-12-14",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1992-12-14/4/",
+    "speechId": "dail 1992-12-14 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "The spotlight is now turned on those who have sought a mandate for change. They must breathe life into the words spoken on platforms and doorsteps around the country during the three weeks leading up to election day on 25 November.",
+    "by": "Desmond O'Malley",
+    "role": "Progressive Democrats",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1992-12-14",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1992-12-14/4/",
+    "speechId": "dail 1992-12-14 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__1997-06-06": [
+   {
+    "source": "wikipedia",
+    "text": "The outgoing Rainbow parties campaigned to re-elect the coalition and thus emphasized the working relationship that they had developed, running with the slogan 'Partnership That Works'.",
+    "by": "Wikipedia contributors",
+    "work": "1997 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387556565,
+    "url": "https://en.wikipedia.org/w/index.php?title=1997_Irish_general_election&oldid=1387556565",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "The people have voted for change and we must now choose one of our number to form the Government which will lead the people into the next millennium.",
+    "by": "David Andrews",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1997-06-26",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1997-06-26/4/",
+    "speechId": "dail 1997-06-26 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "The people have cast their vote in the general election and as democrats we accept the outcome without question, but we leave Government with our heads high …",
+    "by": "Proinsias De Rossa",
+    "role": "Democratic Left",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "1997-06-26",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/1997-06-26/4/",
+    "speechId": "dail 1997-06-26 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__2002-05-17": [
+   {
+    "source": "book",
+    "text": "The stability was on the government side; the two parties in power, Fianna Fáil and the PDs, saw only small changes in their vote. The turmoil came on the opposition side, with Fine Gael support plummeting and several smaller groupings making significant gains.",
+    "by": "Michael Gallagher",
+    "work": "How Ireland Voted 2002",
+    "editor": "Michael Gallagher, Michael Marsh and Paul Mitchell (eds)",
+    "publisher": "Palgrave Macmillan",
+    "date": "2003",
+    "page": "88",
+    "licence": "in-copyright"
+   },
+   {
+    "source": "dail",
+    "text": "At the end of five years it also became the first Government in 33 years to receive the people's mandate to continue in office …",
+    "by": "Charlie McCreevy",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2002-06-06",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2002-06-06/4/",
+    "speechId": "dail 2002-06-06 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "It is true to say of the general election that the people did not change the Government, they changed the Opposition.",
+    "by": "Caoimhghín Ó Caoláin",
+    "role": "Sinn Féin",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2002-06-06",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2002-06-06/4/",
+    "speechId": "dail 2002-06-06 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__2007-05-24": [
+   {
+    "source": "wikipedia",
+    "text": "Despite voter fatigue after a decade in office, Fianna Fáil won the general election in May 2007 on a promise to keep the economy strong.",
+    "by": "Wikipedia contributors",
+    "work": "2011 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1391360108,
+    "url": "https://en.wikipedia.org/w/index.php?title=2011_Irish_general_election&oldid=1391360108",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "In the recent election, he did not seek a reward for past achievements, but a mandate to implement an ambitious and positive programme to help keep Ireland moving forward.",
+    "by": "Brian Cowen",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2007-06-14",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2007-06-14/8/",
+    "speechId": "dail 2007-06-14 dbsect_8",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "We set out to create such an alternative because the people have a right to expect that its democracy is capable of offering an alternative Government.",
+    "by": "Pat Rabbitte",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2007-06-14",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2007-06-14/8/",
+    "speechId": "dail 2007-06-14 dbsect_8",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__2011-02-25": [
+   {
+    "source": "dail",
+    "text": "No incoming Government elected by the people has ever faced the scale of the economic challenge now facing our country.",
+    "by": "Enda Kenny",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2011-02-01",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2011-02-01/4/",
+    "speechId": "dail 2011-02-01 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "People can, if they wish, choose a Government driven by the same old ideas that have already failed us. It is clear that Fianna Fáil and Fine Gael are comfortable with each other's policies.",
+    "by": "Eamon Gilmore",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2011-02-01",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2011-02-01/4/",
+    "speechId": "dail 2011-02-01 dbsect_4",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "It is clear that Deputy Enda Kenny has been given a mandate by the people to take up the office of Taoiseach … Fianna Fáil respects Deputy Kenny's mandate and will, therefore, not oppose his nomination today.",
+    "by": "Micheál Martin",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2011-03-09",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2011-03-09/4/",
+    "speechId": "dail 2011-03-09 dbsect_4",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__2016-02-26": [
+   {
+    "source": "wikipedia",
+    "text": "An agreement was finally reached in which Fianna Fáil would tolerate a Fine Gael–led minority government …",
+    "by": "Wikipedia contributors",
+    "work": "2016 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387556227,
+    "url": "https://en.wikipedia.org/w/index.php?title=2016_Irish_general_election&oldid=1387556227",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "In the general election, the Labour Party sought a mandate to continue implementing our policy in government, the job of rebuilding our society and our economy.",
+    "by": "Joan Burton",
+    "role": "Labour Party",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2016-03-10",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2016-03-10/10/",
+    "speechId": "dail 2016-03-10 dbsect_10",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "The formation of a minority Government on the basis of a confidence-and-supply agreement represents one of the most radical changes in our politics since Independence.",
+    "by": "Micheál Martin",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2016-05-06",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2016-05-06/3/",
+    "speechId": "dail 2016-05-06 dbsect_3",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__2020-02-08": [
+   {
+    "source": "wikipedia",
+    "text": "International news outlets have described the result as a historic break from the two-party system …",
+    "by": "Wikipedia contributors",
+    "work": "2020 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1387556098,
+    "url": "https://en.wikipedia.org/w/index.php?title=2020_Irish_general_election&oldid=1387556098",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "We said that it could shape life on the island of Ireland for the next decade and beyond, and that the result of the election could be seismic for the Irish political landscape. It turned out to be seismic.",
+    "by": "Pearse Doherty",
+    "role": "Sinn Féin",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2020-02-20",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2020-02-20/10/",
+    "speechId": "dail 2020-02-20 dbsect_10",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "… I recognise that the reality of the general election and the diverse nature of the House may mean that no Taoiseach will be elected today. No Deputy or leader can claim to speak on behalf of the will of the people.",
+    "by": "Norma Foley",
+    "role": "Fianna Fáil",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2020-02-20",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2020-02-20/10/",
+    "speechId": "dail 2020-02-20 dbsect_10",
+    "licence": "PSI-open"
+   }
+  ],
+  "dail-eireann__2024-11-29": [
+   {
+    "source": "wikipedia",
+    "text": "On 15 January 2025, the formation of a coalition government was agreed between Fianna Fáil, Fine Gael, and nine independents.",
+    "by": "Wikipedia contributors",
+    "work": "2024 Irish general election",
+    "retrieved": "2026-12-26",
+    "revision": 1392110867,
+    "url": "https://en.wikipedia.org/w/index.php?title=2024_Irish_general_election&oldid=1392110867",
+    "licence": "CC-BY-SA-4.0"
+   },
+   {
+    "source": "dail",
+    "text": "In this context and at a time when incumbent governments are losing power around the world, the Irish people delivered a mandate for stability and sensible leadership.",
+    "by": "Simon Harris",
+    "role": "Fine Gael",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2025-01-23",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2025-01-23/7/",
+    "speechId": "dail 2025-01-23 dbsect_7",
+    "licence": "PSI-open"
+   },
+   {
+    "source": "dail",
+    "text": "They voted for Sinn Féin, but not just for us - for other parties, too, who join us in a belief that politics must change and that we need a new Government.",
+    "by": "Mary Lou McDonald",
+    "role": "Sinn Féin",
+    "work": "Dáil Éireann debates (Houses of the Oireachtas)",
+    "date": "2024-12-18",
+    "url": "https://www.oireachtas.ie/en/debates/debate/dail/2024-12-18/8/",
+    "speechId": "dail 2024-12-18 dbsect_8",
+    "licence": "PSI-open"
    }
   ]
  },
