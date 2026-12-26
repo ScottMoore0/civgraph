@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field> or map-reference:<map id>:<start of the reference's label>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id> or source-kind:<kind>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
  "patterns": [
   {
    "id": "A",
@@ -2586,6 +2586,30 @@
    "at": [
     "i18n:pages.townlands.other_county"
    ]
+  },
+  {
+   "id": "catholic-parishes-approximate",
+   "status": "approved",
+   "at": [
+    "map-data-note:catholic-parishes"
+   ],
+   "approved": {
+    "on": "2026-12-25",
+    "text": "Parish boundaries are approximate.",
+    "words": "I approve"
+   }
+  },
+  {
+   "id": "source-kind-academic-article",
+   "status": "approved",
+   "at": [
+    "source-kind:academic-article"
+   ],
+   "approved": {
+    "on": "2026-12-25",
+    "text": "academic article",
+    "words": "I approve"
+   }
   }
  ]
 }
