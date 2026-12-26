@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """People, households and rooms in Northern Ireland from the printed census reports: by ward in 1981 and by
-district electoral division (DED) in 1926.
+district electoral division (DED) in 1926, 1937, 1951, 1961 and 1971.
 
 1981. Source: The Northern Ireland Census 1981, Summary Report (Belfast: HMSO, 1983), Table 4, pages 4 to 10.
 scripts/ingest/census/census-ni-wards-1981.txt holds the table as printed, but for the book's estimate of
@@ -22,10 +22,20 @@ Checks, all fatal: 701 divisions, each one area of the map of 24 June 1925, whic
 every line males and females are the persons, and the people in private families no more; every column adds to the
 129 county electoral divisions and the two county boroughs, but that of 1911 where the book leaves a gap.
 
+1937 to 1971. Source: the report of each county and county borough, Table 4, held as printed in
+scripts/ingest/census/census-ni-deds-<year>.txt. Each book gives the population of the census before (that of 1971
+the two before) on its own boundaries, and every change is worked out from one book. That of 1971 did not do so for
+21 divisions whose area had changed (*): no change, and no density of 1966, is worked out for them. The map of each
+census is that of the divisions in force; it leaves out some, most of them in towns, whose rows have no key.
+
+Checks, all fatal: in every line males and females are the persons, and the people in private households no more (but
+in the lines of PEOPLE_OVER, where the book says so); every column adds to its district's printed total, or misses it
+by what NOT_ADDING says of the book; every area of the map has one line.
+
     python scripts/ingest/census/build_census_ni_housing.py [--check]
 
 Outputs (tracked): data/census/derived/ni-1981-housing-ward1972.csv, data/census/derived/ni-1926-ded.csv,
-data/database/data-entries/census-ni-housing.json
+data/census/derived/ni-<1937, 1951, 1961, 1971>-ded.csv, data/database/data-entries/census-ni-housing.json
 """
 import csv, io, json, re, sys
 from pathlib import Path
@@ -126,6 +136,76 @@ def divisions_1926():
                   'Rooms', 'People_per_km2', 'Change_1911_1926_pct', 'Female_pct', 'Rooms_per_person', 'Page'], out)
 
 
+LATER = {  # census: its map, the areas on it, the columns of population, how the book calls households
+    1937: ('ded-1935-06-26', 687, [1926, 1937], 'families'), 1951: ('ded-1950-04-01', 626, [1937, 1951], 'households'),
+    1961: ('ded-1958-04-01', 609, [1951, 1961], 'households'), 1971: ('ded-1969-04-02', 585, [1961, 1966, 1971], 'households'),
+}
+# Printed total less the sum of the printed lines, where the book itself does not add (area in 1971: hundredths of a hectare).
+# Coleraine Rural's 19,298 of 1961 is its population before its boundary changed; its divisions' are of after.
+NOT_ADDING = {
+    (1951, 'Coleraine Rural District', 'people'): -3, (1961, 'Ballymoney Rural District', 'people'): -20,
+    (1971, 'Larne Municipal Borough', 'area'): 20, (1971, 'Bangor Municipal Borough', 'area'): -1, (1971, 'Magherafelt Rural District', 'area'): -1,
+    (1971, 'Moira Rural District', 'rooms'): 30, (1971, 'Clogher Rural District', 'rooms'): -2, (1971, 'Coleraine Rural District', 1961): 598,
+}
+PEOPLE_OVER = {(1951, 'Drumcroon'), (1961, 'Lisburn South'), (1961, 'Newtownabbey Carnmoney'), (1961, 'Derrylea')}
+
+
+def percent(part, whole):
+    return '' if None in (part, whole) else round(100 * part / whole, 1)
+
+
+def divisions_later(year):
+    layer, shapes, populations, homes = LATER[year]
+    fields = ['area', *populations, 'males', 'females', 'homes', 'people', 'rooms']
+    # Whole acres, and hundredths of a hectare; the map's own divisor for the density.
+    number = lambda f: None if f in '-?' else round(float(f) * 100) if '.' in f else int(f)
+    out, together, seen, districts = [], [], {}, []
+    for line in lines(f'census-ni-deds-{year}.txt'):
+        *head, figures = line.removeprefix('# ').split('|')
+        if line.startswith('# '):
+            districts.append((head, None if figures == 'one' else dict(zip(fields, map(number, figures.split(' ')), strict=True)), []))
+            continue
+        name, key, page = head
+        moved = '*' in figures
+        row = {**dict(zip(fields, map(number, figures.replace('*', '').split(' ')), strict=True)), 'moved': moved}
+        assert row['males'] + row['females'] == row[year], line
+        assert row['people'] is None or row['people'] <= row[year] or (year, name) in PEOPLE_OVER, line
+        assert not key or key not in seen, (key, name)
+        seen[key] = name
+        districts[-1][2].append(row)
+        out.append([key, name, *reversed(districts[-1][0]), row, page])
+    for (county, name), printed, members in districts:
+        assert (printed is None) == (len(members) == 1), name
+        for f in fields if printed else []:
+            values = [m[f] for m in members]
+            if None in (printed[f], *values):
+                continue
+            # The roods and perches left out are less than an acre in each line.
+            short, room = printed[f] - sum(values), len(members) if f == 'area' and year in (1951, 1961) else 0
+            assert 0 <= short <= room or short == NOT_ADDING.get((year, name, f)), (year, name, f, short)
+    assert sorted(int(k) for k in seen if k) == list(range(shapes)), year
+    first, second = TOGETHER[1]
+    pair = [r for r in out if r[1] in (first, second)]
+    both = {**{f: sum(r[4][f] for r in pair) for f in fields}, 'moved': False}
+    for r in pair:
+        r[1], r[4] = f'{first} and {second} together', both
+    change = lambda row, a, b: '' if row['moved'] or None in (row[a], row[b]) else round(100 * (row[b] / row[a] - 1), 1)
+    show = lambda v: '' if v is None else v
+    header = ['civ_fid', 'District', 'Borough_or_district', 'County', 'Hectares' if year == 1971 else 'Acres', *(f'Population_{p}' for p in populations),
+              'Males', 'Females', f'Private_{homes}', f'People_in_private_{homes}', 'Rooms',
+              *(['People_per_km2_1966'] if year == 1971 else []), 'People_per_km2',
+              *(f'Change_{a}_{b}_pct' for a, b in zip(populations, populations[1:])), 'Female_pct', 'Rooms_per_person', 'Page']
+    table_rows = []
+    for key, name, district, county, row, page in out:
+        area = None if row['area'] is None else row['area'] / 100 if year == 1971 else row['area']
+        km2 = None if area is None else area / 100 if year == 1971 else area * ACRE_KM2
+        density = lambda p: '' if km2 is None else round(row[p] / km2, 1)
+        table_rows.append([key, name, district, county, show(area), *(show(row[p]) for p in populations), row['males'], row['females'], *(show(row[f]) for f in ('homes', 'people', 'rooms')),
+                           *(['' if row['moved'] else density(1966)] if year == 1971 else []), density(year), *(change(row, a, b) for a, b in zip(populations, populations[1:])),
+                           percent(row['females'], row[year]), '' if None in (row['rooms'], row['people']) else round(row['rooms'] / row['people'], 2), page])
+    return table(header, table_rows)
+
+
 def ward_entry(id, name, value, columns, keywords, **rest):
     return {
         'id': id, 'type': 'data-entry', 'name': name, 'slug': id, 'category': 'data-population', 'description': '',
@@ -137,6 +217,41 @@ def ward_entry(id, name, value, columns, keywords, **rest):
         'joinCrosswalk': 'data/database/census-join-crosswalks/wards-1972.json', 'year': 1981, 'areaType': 'Ward 1972', 'jurisdiction': 'ni',
         'provider': 'Registrar General for Northern Ireland', 'table': '1981 Summary Report Table 4', 'unit': 'ratio',
         'legendNote': 'Counted households only: an estimated 5,971 were not counted.', **rest}
+
+
+DENSITY = dict(topic='population-density-historic', topicLabel='Population density per km² (early censuses)', theme='population', unit='density', ramp='viridis', domain=[0.5, 50000],
+               breaks=[15, 25, 35, 50, 100, 1000, 10000])
+CHANGE = dict(topic='population-present-change', topicLabel='Change in population present on census night', theme='population', unit='change', ramp='change', domain=[-50, 250],
+              breaks=[-30, -20, -10, 0, 10, 30])
+FEMALE = dict(topic='female-share-historic', topicLabel='Female population share (early censuses)', theme='population', unit='percent', ramp='viridis', domain=[20, 65],
+              breaks=[44, 46, 47.5, 49, 50, 52], numeratorColumn='Females')
+ROOMS = dict(topic='rooms-per-person', topicLabel='Rooms per person', theme='housing', unit='ratio', ramp='viridis', domain=[0.4, 3], breaks=[0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5])
+
+
+def later_entries(year):
+    layer, shapes, populations, homes = LATER[year]
+    lacking = sum(1 for line in lines(f'census-ni-deds-{year}.txt') if not line.startswith('# ') and line.split('|')[1] == '')
+    undrawn = f'{lacking} divisions the map does not draw are in the table only.'
+    area = 'Hectares' if year == 1971 else 'Acres'
+
+    def entry(id, name, value, label, columns, keywords, **rest):
+        made = division_entry(id, f'{name} (by District Electoral Division)', value, label, columns, keywords, **{'legendNote': undrawn, **rest})
+        source = {'title': f'Registrar General for Northern Ireland, Census of Population of Northern Ireland {year}, the report of each county and county borough, Table 4', 'licence': OGL}
+        return {**made, 'geography': layer, 'csv': f'data/census/derived/ni-{year}-ded.csv', 'source': source, 'areaType': f'DED {year}', 'table': f'{year} County Reports Table 4',
+                'tableColumns': ['District', 'Borough_or_district', *made['tableColumns'][1:]], 'keywords': [*made['keywords'][:-1], str(year)]}
+
+    made = []
+    for y in populations[1:]:
+        made.append(entry(f'ni-{y}-population-density-ded', f'Population density {y}', 'People_per_km2' if y == year else f'People_per_km2_{y}', 'People per km²',
+                          [f'Population_{y}', area], ['population density'], year=y, **DENSITY))
+    for a, b in zip(populations, populations[1:]):
+        made.append(entry(f'ni-{a}-{b}-population-change-ded', f'Population change {a} to {b}', f'Change_{a}_{b}_pct', f'Change {a} to {b} (%)', [f'Population_{a}', f'Population_{b}'],
+                          ['population change', str(a)], period=f'{a}–{b}', **CHANGE, legendNote=f'Both figures are from the {year} census, for the same boundaries. {undrawn}'))
+    made.append(entry(f'ni-{year}-female-share-ded', f'Female population share {year}', 'Female_pct', 'Female (%)', ['Males', 'Females', f'Population_{year}'],
+                      ['female population share', 'women', 'sex'], year=year, **FEMALE, denominator={'column': f'Population_{year}', 'label': 'people'}))
+    made.append(entry(f'ni-{year}-rooms-per-person-ded', f'Rooms per person {year}', 'Rooms_per_person', 'Rooms per person', [f'Private_{homes}', f'People_in_private_{homes}', 'Rooms'],
+                      ['rooms', 'housing', 'overcrowding'], year=year, **ROOMS))
+    return made
 
 
 def division_entry(id, name, value, label, columns, keywords, **rest):
@@ -152,19 +267,16 @@ def division_entry(id, name, value, label, columns, keywords, **rest):
 def entries():
     return [
         division_entry('ni-1926-population-density-ded', 'Population density 1926 (by District Electoral Division)', 'People_per_km2', 'People per km²',
-                       ['Population_1926', 'Acres'], ['population density'], year=1926, topic='population-density-historic',
-                       topicLabel='Population density per km² (early censuses)', theme='population', unit='density', ramp='viridis', domain=[0.5, 50000], breaks=[15, 25, 35, 50, 100, 1000, 10000]),
+                       ['Population_1926', 'Acres'], ['population density'], year=1926, **DENSITY),
         division_entry('ni-1911-1926-population-change-ded', 'Population change 1911 to 1926 (by District Electoral Division)', 'Change_1911_1926_pct', 'Change 1911 to 1926 (%)',
-                       ['Population_1911', 'Population_1926'], ['population change', '1911'], period='1911–1926', topic='population-present-change',
-                       topicLabel='Change in population present on census night', theme='population', unit='change', ramp='change', domain=[-50, 250], breaks=[-30, -20, -10, 0, 10, 30],
+                       ['Population_1911', 'Population_1926'], ['population change', '1911'], period='1911–1926', **CHANGE,
                        legendNote='Both figures are from the 1926 census, for the same boundaries.'),
         division_entry('ni-1926-female-share-ded', 'Female population share 1926 (by District Electoral Division)', 'Female_pct', 'Female (%)',
-                       ['Males', 'Females', 'Population_1926'], ['female population share', 'women', 'sex'], year=1926, topic='female-share-historic',
-                       topicLabel='Female population share (early censuses)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
-                       numeratorColumn='Females', denominator={'column': 'Population_1926', 'label': 'people'}),
+                       ['Males', 'Females', 'Population_1926'], ['female population share', 'women', 'sex'], year=1926, **FEMALE,
+                       denominator={'column': 'Population_1926', 'label': 'people'}),
         division_entry('ni-1926-rooms-per-person-ded', 'Rooms per person 1926 (by District Electoral Division)', 'Rooms_per_person', 'Rooms per person',
-                       ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, topic='rooms-per-person',
-                       topicLabel='Rooms per person', theme='housing', unit='ratio', ramp='viridis', domain=[0.4, 2.2], breaks=[0.7, 0.8, 0.9, 1, 1.1, 1.25]),
+                       ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, **ROOMS),
+        *(entry for year in LATER for entry in later_entries(year)),
         ward_entry('ni-1981-household-size-ward1972', 'Average household size (Census 1981, by 1972 Ward)', 'People_per_household', ['Households', 'People_in_households'],
                    ['average household size'], topic='household-size', topicLabel='Average household size', theme='households', domain=[1.5, 5], breaks=[2.5, 2.75, 3, 3.25, 3.5, 4]),
         ward_entry('ni-1981-rooms-per-person-ward1972', 'Rooms per person (Census 1981, by 1972 Ward)', 'Rooms_per_person', ['People_in_households', 'Rooms'],
@@ -174,6 +286,7 @@ def entries():
 
 def main():
     files = {'data/census/derived/ni-1981-housing-ward1972.csv': wards_1981(), 'data/census/derived/ni-1926-ded.csv': divisions_1926(),
+             **{f'data/census/derived/ni-{year}-ded.csv': divisions_later(year) for year in LATER},
              'data/database/data-entries/census-ni-housing.json': json.dumps({'dataEntries': entries()}, ensure_ascii=False, indent=1) + '\n'}
     for name, text in files.items():
         if '--check' in sys.argv:

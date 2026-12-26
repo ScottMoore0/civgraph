@@ -1,4 +1,4 @@
-// People, households and rooms in Northern Ireland by ward in 1981 and by district electoral division in 1926
+// People, households and rooms in Northern Ireland by ward in 1981 and by district electoral division, 1926 to 1971
 // (data/database/data-entries/census-ni-housing.json), read from the printed reports: the areas add to the totals the books
 // print, and every area is on its map once.
 import test from 'node:test';
@@ -13,7 +13,13 @@ const entries = JSON.parse(read('data/database/data-entries/census-ni-housing.js
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
 
 test('every statistic names columns its table has', () => {
-  assert.deepEqual(entries.map((e) => e.id), ['ni-1926-population-density-ded', 'ni-1911-1926-population-change-ded', 'ni-1926-female-share-ded', 'ni-1926-rooms-per-person-ded', 'ni-1981-household-size-ward1972', 'ni-1981-rooms-per-person-ward1972']);
+  assert.deepEqual(entries.map((e) => e.id), ['ni-1926-population-density-ded', 'ni-1911-1926-population-change-ded', 'ni-1926-female-share-ded', 'ni-1926-rooms-per-person-ded',
+    'ni-1937-population-density-ded', 'ni-1926-1937-population-change-ded', 'ni-1937-female-share-ded', 'ni-1937-rooms-per-person-ded',
+    'ni-1951-population-density-ded', 'ni-1937-1951-population-change-ded', 'ni-1951-female-share-ded', 'ni-1951-rooms-per-person-ded',
+    'ni-1961-population-density-ded', 'ni-1951-1961-population-change-ded', 'ni-1961-female-share-ded', 'ni-1961-rooms-per-person-ded',
+    'ni-1966-population-density-ded', 'ni-1971-population-density-ded', 'ni-1961-1966-population-change-ded', 'ni-1966-1971-population-change-ded',
+    'ni-1971-female-share-ded', 'ni-1971-rooms-per-person-ded',
+    'ni-1981-household-size-ward1972', 'ni-1981-rooms-per-person-ward1972']);
   for (const entry of entries) {
     const { header } = parseCsv(read(entry.csv));
     for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
@@ -57,4 +63,28 @@ test('no change from 1911 where the census of 1926 gives no population of 1911, 
   const without = rows.filter((r) => r.Change_1911_1926_pct === '');
   assert.equal(without.length, 73);
   assert.deepEqual(without.filter((r) => r.Population_1911 !== '').map((r) => r.District).sort(), ['Crawfordsburn', 'Groomsport', 'Randalstown Rural', 'Randalstown Urban', 'Templecorran', 'Whitehead Urban']);
+});
+
+/** Persons, males, females printed for Northern Ireland; the areas on the map; the divisions printed. */
+const LATER = { 1937: [[1279745, 623154, 656591], 687, 699], 1951: [[1370921, 667819, 703102], 626, 703], 1961: [[1425042, 694224, 730818], 609, 703], 1971: [[1536065, 754676, 781389], 585, 708] };
+
+test('the divisions of 1937 to 1971 add to the people printed for Northern Ireland, and each area of the map has one line', () => {
+  for (const [year, [people, areas, divisions]] of Object.entries(LATER)) {
+    const { rows } = parseCsv(read(`data/census/derived/ni-${year}-ded.csv`));
+    assert.equal(rows.length, divisions, year);
+    assert.deepEqual(rows.filter((r) => r.civ_fid !== '').map((r) => Number(r.civ_fid)).sort((a, b) => a - b), Array.from({ length: areas }, (_, i) => i), year);
+    const once = [...new Map(rows.map((r, i) => [r.District.endsWith(' together') ? r.District : i, r])).values()];
+    assert.equal(once.length, divisions - 1, year);
+    assert.deepEqual([`Population_${year}`, 'Males', 'Females'].map((c) => sum(once, c)), people, year);
+    for (const entry of entries.filter((e) => e.csv.includes(`ni-${year}-ded`))) assert.ok(entry.legendNote?.includes(`${divisions - areas} divisions the map does not draw`), entry.id);
+  }
+});
+
+test('nothing is worked out from a figure the books misprint or that belongs to another area', () => {
+  const rowsOf = (year) => parseCsv(read(`data/census/derived/ni-${year}-ded.csv`)).rows;
+  assert.deepEqual(rowsOf(1961).filter((r) => r.People_per_km2 === '').map((r) => r.District), ['Killyclooney']);
+  assert.deepEqual(rowsOf(1971).filter((r) => r.People_per_km2 === '').map((r) => r.District), ['Carrickfergus East', 'Glenmakeeran', 'Ballyards', 'Moyra Castle']);
+  const moved = rowsOf(1971).filter((r) => r.Change_1966_1971_pct === '');
+  assert.equal(moved.length, 21);
+  for (const r of moved) assert.ok(r.civ_fid === '' && r.People_per_km2_1966 === '' && r.Change_1961_1966_pct === '', r.District);
 });
