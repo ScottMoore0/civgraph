@@ -13,12 +13,12 @@ const names = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displ
 /** The people of one office a date falls in. @param {string} officeId @param {string} date */
 const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeId && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date);
 
-test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick before 1899 reports its polls', () => {
+test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls', () => {
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
-    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.officeId.endsWith('-limerick-corporation') && t.start < '1899' ? 'elected' : 'co-opted', t.id);
+    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
@@ -54,8 +54,8 @@ test('Donegal County Council: a vice-chairman who resigns his seat ends both; th
 
 test('Drogheda Corporation: six aldermen and eighteen councillors in 1899, 1914 and 1925, but for the seats the books do not account for', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
-  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date).length;
-  // 1899: the sixth alderman, T. A. Dickson, may be the member of Parliament and is not entered
+  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date && !(t.end === date && t.ended === 'term-ended')).length;
+  // the old council's terms end on the day the new one first met; 1899: the sixth alderman, T. A. Dickson, may be the member of Parliament and is not entered
   assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[5, 18], [6, 18], [6, 18]]);
   assert.deepEqual(both.filter((t) => t.officeId === 'mayor-drogheda-corporation' && t.start === '1915-01-23').map((t) => t.personId), ['918478'], 'Luke J. Elcock, once');
 });
@@ -158,7 +158,7 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
 });
 
 test('Limerick: a mayor and the member the directories print are one number, and every join states its two facts', () => {
-  const rows = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((r) => /w68-minute-books, 26 Dec 2026/.test(r));
+  const rows = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((r) => /w68-minute-books, 26 Dec 2026.*Limerick Corporation/.test(r));
   assert.equal(rows.length, 29);
   for (const r of rows) assert.match(r, /two facts besides the name\): Limerick Corporation(, and the | in his year as mayor, and the ward\. | in 1857, and the office of mayor ).+L\/MIN\/\d, p\. \d+/, r.slice(0, 60));
   const directories = json('data/offices/tenures/council-directories.json').tenures;
@@ -181,6 +181,21 @@ test('Limerick Corporation, 1854 to 1898: eight aldermen and thirty-two councill
   const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-limerick-corporation` && (t.start || t.startBy || '9') <= date && until(t) > date).length;
   const empty = /** @type {Record<number, number>} */ ({ 1869: 31, 1877: 30, 1889: 30 });
   for (let year = 1854; year < 1899; year += 1) assert.deepEqual([on('alderman', `${year}-12-02`), on('councillor', `${year}-12-02`)], [8, empty[year] || 32], String(year));
+});
+
+test('Drogheda Corporation, 1842 to 1898: two aldermen and six councillors for each ward, but for the seats the books leave open', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date
+    && (t.end ? t.end > date : (t.stillInPostOn || t.startBy || t.start || '') >= date || /Reported dead|Seat vacant/.test(t.note || '') && date < gone(t))).length;
+  /** The day the council heard of the death or filled the seat. @param {typeof tenures[number]} t */
+  const gone = (t) => { const d = /(?:Reported dead|Seat vacant): (\d+ \w+ \d{4})/.exec(t.note || ''); return d ? new Date(`${d[1]} UTC`).toISOString().slice(0, 10) : ''; };
+  // the return of November 1842 fills all twenty-four; no year has more
+  for (let year = 1842; year < 1899; year += 1) {
+    const [a, c] = [on('alderman', `${year}-12-01`), on('councillor', `${year}-12-01`)];
+    assert.ok(a === 6 || (a === 5 && [1853, 1892, 1893].includes(year)), `${year} ${a}`);
+    assert.ok(c <= 18 && c >= (year === 1887 ? 16 : 17), `${year} ${c}`);
+  }
+  assert.deepEqual(both.filter((t) => t.personId === '935325' && t.officeId === 'alderman-drogheda-corporation').map((t) => t.start), ['1842-10-25'], 'Thomas Carty, mayor of 1842, thirty years an alderman');
 });
 
 // The numbers of the candidates are given by the persons step, so both hold from the first landing on: until then neither man is a candidate.

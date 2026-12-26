@@ -11,7 +11,8 @@ only where the minutes say so of the list. A co-option, a chairman's election an
 date the minutes give; where they give none, the note has the meeting that reported it and there is no end. The books of Limerick Corporation
 for 1841 to 1898 report every November election and most by-elections, with the day of the poll: there a term starts on that day and ends on the
 day the member's seat was filled again (a councillor sat three years before 1853 and four after, an alderman six), or, for the last members, when
-the council of 1899 took over. Until 1925 the chairmen of the
+the council of 1899 took over. The books of Drogheda Corporation for 1842 to 1898 are read in the same way; they leave out the November
+elections of fourteen years, and a member first or last seen beside one of those has no date of election or of leaving. Until 1925 the chairmen of the
 rural district councils sat on the county council by right: they are chairmen of their districts here, not members elected to the county.
 
 Who is joined to whom. A person Civgraph holds is used only where the name and two further facts agree (owner, 23 Dec 2026). Everyone else is
@@ -50,7 +51,7 @@ REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
     'Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the '
-    'councils\' own minute books, from 1899, and of Limerick Corporation and Ballinasloe Town Commissioners from 1841. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
+    'councils\' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')
 # a council of the rows (a town's is the site's id of it) -> its name, its institution on the site, who holds the books, the first number of its people
@@ -72,6 +73,7 @@ COUNCILS = {
     'ballinasloe-no-2-rural-district-council': ('Ballinasloe No. 2 Rural District Council', 'ballinasloe-no-2-rural-district-council', 'Galway County Council Archives', 944791),
     'ballinasloe-town-commissioners': ('Ballinasloe Town Commissioners', 'ballinasloe-town-commissioners', 'Galway County Council Archives', 944821),
 }
+SECOND_RUN = {'drogheda-corporation': 944601}   # a council whose people outgrow the run above goes on from here
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
          'mayor': ('Mayor of', 'mayor'), 'alderman': ('Alderman of', 'councillor')}
@@ -112,18 +114,21 @@ def numbers(people):
     """key -> person id: the person held, by the number he has now, the candidate he is (ELECTED), or the next number of his council's run"""
     current, stood = current_ids(), candidacies()
     ids, following = {}, {c: v[3] for c, v in COUNCILS.items()}
-    ends = [*sorted(following.values())[1:], REGISTER_TO + 1]
-    end_of = dict(zip(sorted(following, key=following.get), ends))
+    starts = sorted([*following.values(), *SECOND_RUN.values(), REGISTER_TO + 1])
+    end_of = dict(zip(starts, starts[1:]))
+    end = {c: end_of[start] for c, start in following.items()}
     for p in people:
         if p['id']:
             ids[p['key']] = current(p['id'])
             following[p['key'].split(':')[0]] += bool(p.get('reserved'))   # registered once, since joined to a person held: the number stays his, unused
             continue
         council = p['key'].split(':')[0]
+        if following[council] == end[council] < SECOND_RUN.get(council, 0):
+            following[council], end[council] = SECOND_RUN[council], end_of[SECOND_RUN[council]]
+        if following[council] >= end[council]:
+            sys.exit(f'FAIL: more people than {council} has numbers for')
         ids[p['key']] = str(following[council])
         following[council] += 1
-        if following[council] > end_of[council]:
-            sys.exit(f'FAIL: more people than the run of {council} holds')
         if ELECTED.get(p['key']) in stood:   # the number stays his, unused, so no other person's moves
             p['id'] = ids[p['key']] = current(stood[ELECTED[p['key']]])
             p['how'] = 'the council, the area and the election of 26 June 1934, in the same minutes'
@@ -170,6 +175,8 @@ def add_to_directories(tenures):
     for h, t in pairs:
         note, how, last = t.pop('note', None), t['matchedBy'], h.get('stillInPostOn') or h.get('startBy') or ''
         dead = re.search(r'Reported dead: [^;]*(\d{4})', note or '')
+        if t['start'] and h.get('startBy') and t['start'].startswith(h['startBy']):   # by 1884, and from 1 January 1884
+            h['startBy'] = t['start']
         merge_into(h, t)
         if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4] <= (dead[1] if dead else last)[:4]:   # the directories show him later than the minutes read, and not after his death was reported: the book was in print by then
             h['stillInPostOn'] = last
