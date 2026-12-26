@@ -34,6 +34,8 @@ CENSUSES = {
     1986: ('eds-1986', (1986, 1986, 1983, 1963), (1981,), 'census1986results/volume1/C_1986_V1_T12.pdf'),
     1991: ('eds-1986', (1986, 1986, 1983, 1963), (1986,), 'census1991results/volume1/C1991_V1_T13.pdf'),
 }
+# A table corrected since it was published has a new name (Custom House A and B of Waterford City had each other's figures).
+CORRECTED = {1981: '-2026-12-26'}
 # The number of the table in Volume 1, where it is not 11.
 TABLES = {1981: 12, 1986: 12, 1991: 13}
 # A census drawn on an earlier one's map has its areas (a map has one kind of area).
@@ -50,7 +52,7 @@ def source(year, report):
 
 
 def where(year, geography, files):
-    return {'geography': geography, 'csv': f'data/census/derived/roi-{year}-ded.csv', 'joinKey': 'civ_fid', 'areaType': AREA_TYPES.get(year, f'DED {year}'), 'jurisdiction': 'roi', 'provider': 'CSO',
+    return {'geography': geography, 'csv': f'data/census/derived/roi-{year}-ded{CORRECTED.get(year, "")}.csv', 'joinKey': 'civ_fid', 'areaType': AREA_TYPES.get(year, f'DED {year}'), 'jurisdiction': 'roi', 'provider': 'CSO',
             'table': f'{year} Volume 1 Table {TABLES.get(year, 11)}',
             'parts': [{'geography': f'eds-{province}-{file}', 'csvKeyColumn': f'fid_{province}'} for province, file in zip(PROVINCES, files)]}
 

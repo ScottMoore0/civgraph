@@ -13,7 +13,11 @@ const PROVINCES = ['connacht', 'leinster', 'munster', 'ulster'];
 const TOTALS = { 1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 2898264, 1961: 2818341, 1966: 2884002, 1971: 2978248, 1979: 3368217, 1981: 3443405, 1986: 3540643, 1991: 3525719 };
 // Year: the features drawn in each province, the areas no map draws.
 const DRAWN = { 1936: [[646, 1024, 1073, 312], 0], 1946: [[646, 1023, 1076, 312], 0], 1951: [[646, 1023, 1077, 312], 0], 1956: [[646, 1031, 1081, 312], 0], 1961: [[646, 1032, 1081, 312], 4], 1966: [[646, 1032, 1081, 312], 1], 1971: [[646, 1163, 1187, 312], 1], 1981: [[646, 1164, 1190, 312], 0], 1986: [[664, 1265, 1200, 312], 0], 1991: [[664, 1265, 1200, 312], 0] };
-const rowsOf = (year) => parseCsv(read(`data/census/derived/roi-${year}-ded.csv`)).rows;
+// Divisions with one 1981 figure in the book of 1981 and another in that of 1986: new bounds (Dublin, Galway), ground added to a town
+// counted another way (Enniscorthy, Bray, Killarney, Clones), and Lismore, where the books disagree. The same name in the same district.
+const DIFFER_1981 = ['Ballintemple', 'Barna', 'Cabra West A', 'Carrowbrowne', 'Clones Rural', 'Clones Urban', 'Clontarf East A', 'Clontarf East B', 'Enniscorthy Rural', 'Enniscorthy Urban', 'Galway Rural', 'Killarney Rural', 'Killarney Urban', 'Kilmacanoge', 'Kimmage E', 'Lismore Rural', 'Lismore Urban', 'Pembroke East D', 'Phoenix Park'];
+const tableOf = (year) => entries.find((e) => e.areaType === `DED ${year}` || String(e.year) === String(year)).csv;
+const rowsOf = (year) => parseCsv(read(tableOf(year))).rows;
 // A figure given for several divisions together is on a row for each of them.
 const once = (rows) => [...new Map(rows.map((r) => [JSON.stringify({ ...r, ...Object.fromEntries(PROVINCES.map((p) => [`fid_${p}`, ''])) }), r])).values()];
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
@@ -58,6 +62,15 @@ test('the books of 1986 and 1991 agree on every division they both count', () =>
     assert.equal(later.get(key(r))?.Population_1986, r.Population_1986, r.Geography);
     assert.equal(later.get(key(r))?.Hectares, r.Hectares, r.Geography);
   }
+});
+
+test('the 1981 figures are those the book of 1986 prints beside its own', () => {
+  const key = (r) => `${r.District}|${r.Geography}`;
+  const earlier = new Map(rowsOf(1981).map((r) => [key(r), r.Population_1981]));
+  const other = rowsOf(1986).filter((r) => earlier.has(key(r)) && earlier.get(key(r)) !== r.Population_1981).map((r) => r.Geography);
+  assert.deepEqual(other.sort(), DIFFER_1981);
+  assert.deepEqual(rowsOf(1981).filter((r) => r.Geography.startsWith('Custom House ')).map((r) => [r.Geography, r.Population_1981, r.Males_1981, r.Females_1981, r.fid_munster]),
+    [['Custom House A', '419', '184', '235', '325'], ['Custom House B', '351', '168', '183', '327']]);
 });
 
 test('the note names every town whose divisions are measured from the map', () => {
