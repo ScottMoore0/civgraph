@@ -49,7 +49,7 @@ NO_PARTY = {'', 'independent', 'ind', 'non party', 'nonparty', 'no party recorde
 NORTH = {'Belfast', 'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 # Bodies whose constituencies hold too many counties to be a place two people share.
 WIDE_BODIES = {'ireland-european', 'european-parliament', 'seanad-eireann', 'ireland-president'}
-SOUTHERN_BODIES = {'ireland-local', 'ireland-european', 'ireland-president', 'seanad-eireann', 'limerick-mayor'}
+SOUTHERN_BODIES = {'ireland-local', 'ireland-european', 'ireland-president', 'seanad-eireann', 'limerick-mayor', 'udaras-na-gaeltachta'}
 NORTHERN_BODY = re.compile(r'^(northern-ireland|parliament-of-northern-ireland|local-government|european-parliament)')
 
 
