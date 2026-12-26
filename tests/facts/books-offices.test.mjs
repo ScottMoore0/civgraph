@@ -14,7 +14,7 @@ const { texts } = readJson('data/facts/books-offices-wording.json');
 const register = readJson('data/facts/books-office-holders-register.json').persons;
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 910001 && +p.personId <= 910999);
 const officeById = new Map(offices.map((o) => [o.id, o]));
-// The Belfast Gazette's notices give some of these terms their day (tests/facts/belfast-gazette.test.mjs).
+// The Belfast Gazette's notices give some of these terms their day (belfast-gazette.test.mjs).
 const byGazette = (t) => t.citations.some((c) => (c.fact || '').endsWith('@w68-gazette'));
 
 test('an undated book gives no start or end; a start is a minister\'s, a year or a date the book prints', () => {

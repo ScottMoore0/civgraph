@@ -633,8 +633,8 @@ export default {
    "id": "high-sheriff-belfast",
    "name": "High Sheriff of Belfast",
    "kind": "high-sheriff",
-   "records": 4,
-   "first": 1955,
+   "records": 9,
+   "first": 1923,
    "last": 1972
   }
  ],
@@ -659,9 +659,9 @@ export default {
    "id": "high-sheriff-belfast",
    "name": "High Sheriff of Belfast",
    "kind": "high-sheriff",
-   "records": 3,
-   "first": 1979,
-   "last": 2007
+   "records": 7,
+   "first": 1978,
+   "last": 2009
   },
   {
    "id": "chief-executive-council-belfast",
@@ -1106,6 +1106,16 @@ export default {
    "records": 1,
    "first": 1965,
    "last": 1966
+  }
+ ],
+ "ni-2014-belfast": [
+  {
+   "id": "high-sheriff-belfast",
+   "name": "High Sheriff of Belfast",
+   "kind": "high-sheriff",
+   "records": 4,
+   "first": 2017,
+   "last": 2026
   }
  ],
  "ni-1973-ards": [
