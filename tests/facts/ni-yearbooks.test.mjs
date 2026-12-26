@@ -63,7 +63,7 @@ test('one office a committee, named with its council; its tenures say the post h
 });
 
 test('a vice-chairman is filed as one, not as a deputy mayor', () => {
-  for (const [id, o] of offices) if (id.startsWith('vice-chair-')) assert.deepEqual([o.kind, /^Vice-Chairman of /.test(o.name)], ['council-vice-chair', true], id);
+  for (const [id, o] of offices) if (id.startsWith('vice-chair-') && !id.endsWith('-board-of-guardians')) assert.deepEqual([o.kind, /^Vice-Chairman of /.test(o.name)], ['council-vice-chair', true], id);
 });
 
 test('34 chief executives registered from 909001, name and post only; the doubtful ones are left out', () => {

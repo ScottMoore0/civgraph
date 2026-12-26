@@ -75,7 +75,7 @@ test('nobody is joined on the name alone', () => {
   const FACT = /the list says|the same father|the same seat|the book says he was the mayor/;
   const people = new Map();
   for (const t of tenures) {
-    if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the (member for|person Civgraph holds: the same office in the same year)/, t.id); continue; }
+    if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the (member for|person Civgraph holds: the same (office in the same year|office, and Baronet in both|corporation, and Sir in both|city, and Sir in both))/, t.id); continue; }
     people.set(t.personId, [...(people.get(t.personId) || []), t]);
   }
   for (const [id, list] of people) {
@@ -84,5 +84,5 @@ test('nobody is joined on the name alone', () => {
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 3711);
+  assert.equal(persons.length, 3703);
 });

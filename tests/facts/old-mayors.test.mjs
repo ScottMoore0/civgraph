@@ -17,7 +17,7 @@ const mine = new Set(persons.map((p) => p.personId));
 const SPAN = {
   'mayor-dublin-corporation': ['1447', '1831', 304, /^(Lord )?Mayor (for|in) /],
   'bailiff-dublin-city': ['1447', '1547', 128, /^Bailiff (for|in) /],
-  'sheriff-dublin-city': ['1548', '1822', 458, /^Sheriff for /],
+  'sheriff-dublin-city': ['1548', '1822', 461, /^Sheriff for /],
   'high-sheriff-dublin-city': ['1823', '1831', 18, /^High Sheriff for /],
   'mayor-cork-corporation': ['1252', '1801', 500, /^Mayor for /],
   'bailiff-cork-city': ['1293', '1609', 585, /^Bailiff for /],
@@ -41,12 +41,20 @@ test('each office covers the years its book prints, with a year of office and no
 
 test('every term is cited to a page; Cork and Youghal say which manuscript the list is', () => {
   for (const t of tenures) {
-    assert.equal(t.citations.length, 1, t.id);
+    // three sheriffs the Calendar names only once they had left office: the published list, which has them for the year, is cited too
+    const late = /named as late High Sheriff/.test(t.note);
+    assert.equal(t.citations.length, late ? 2 : 1, t.id);
+    if (late) assert.equal(t.citations[1].url, 'https://en.wikipedia.org/wiki/Sheriff_of_Dublin_City', t.id);
     const [c] = t.citations;
     assert.match(c.page, /^[\dxlvi]+(–[\dxlvi]+)?$/, t.id);
     const expected = /cork/.test(t.officeId) ? texts.source_pembrock : /youghal/.test(t.officeId) ? texts['source_cooke-hayman'] : undefined;
     assert.equal(c.readerNote, expected, t.id);
   }
+});
+
+test('the sheriffs named as late High Sheriffs are the three the published list has too', () => {
+  const late = tenures.filter((t) => /named as late High Sheriff/.test(t.note)).map((t) => `${t.startBy} ${persons.find((p) => p.personId === t.personId).displayName}`);
+  assert.deepEqual(late.sort(), ['1805 James Blacker', '1805 John Tudor', '1821 Sir William Smith']);
 });
 
 test('a year with two holders keeps both, and a year the books lack stays blank', () => {
@@ -67,7 +75,7 @@ test('nobody is joined on the name alone', () => {
   const FACT = /burgess table|the list says this is his|the Calendar, vol\. |the same father’s name/;
   const people = new Map();
   for (const t of tenures) {
-    if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the member /, t.id); continue; }
+    if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the (member|alderman of Dublin in 1820 .*the same rank in the same corporation$)/, t.id); continue; }
     assert.match(t.matchedBy, /^registered by this step: /, t.id);
     people.set(t.personId, [...(people.get(t.personId) || []), t]);
   }
@@ -77,7 +85,7 @@ test('nobody is joined on the name alone', () => {
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 2922);
+  assert.equal(persons.length, 2924);
   assert.deepEqual([...new Set(tenures.filter((t) => !mine.has(t.personId)).map((t) => t.personId))].sort(),
     ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038']);
 });

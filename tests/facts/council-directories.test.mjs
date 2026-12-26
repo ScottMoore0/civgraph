@@ -1,4 +1,4 @@
-// The council members and office-holders of the Louth, Sligo, Cork, Dublin and Newry directories, 1868-1925
+// The council members, guardians and office-holders of the Louth, Sligo, Cork, Dublin, Newry and all-Ireland directories
 // (scripts/ingest/facts/import_council_directories.py; owner instruction of 25 Dec 2026, stream w67-council-directories).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,14 +8,14 @@ const json = (/** @type {string} */ f) => JSON.parse(readFileSync(f, 'utf8'));
 /** @type {Array<{ id: string, personId: string, officeId: string, start: string | null, end: string | null, startBy: string, stillInPostOn?: string, note?: string, matchedBy: string, citations: Array<{ title: string, page: string, url: string }> }>} */
 const tenures = json('data/offices/tenures/council-directories.json').tenures;
 const offices = json('data/offices/offices.json');
-const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => +p.personId >= 918001 && +p.personId <= 919999);
+const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => (+p.personId >= 918001 && +p.personId <= 919999) || (+p.personId >= 923001 && +p.personId <= 926999));
 const nameOf = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
-const YEARS = ['1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
+const YEARS = ['1820', '1856', '1857', '1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
 /** The names on one council's list in one directory. @param {string} officeId @param {string} year */
 const listed = (officeId, year) => tenures.filter((t) => t.officeId === officeId && t.startBy <= year && (t.stillInPostOn || t.startBy) >= year);
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
-  assert.equal(tenures.length, 1004);
+  assert.equal(tenures.length, 5531);
   for (const t of tenures) {
     assert.ok(t.start === null && t.end === null, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
@@ -46,7 +46,7 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length, 920);
+  assert.equal(persons.length, 5007);
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
@@ -54,22 +54,90 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
     if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size, 28);
+  assert.equal(joined.size, 149);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });
 
+// Lodge and Place are the surnames of two men.
 test('no address, no occupation and no title of courtesy reaches the site', () => {
-  for (const p of persons) for (const n of [p.displayName, ...p.aliases]) assert.ok(!/\b(street|road|house|esq|lodge|terrace|place)\b|\(/i.test(n), n);
+  for (const p of persons) for (const n of [p.displayName, ...p.aliases]) assert.ok(['Richard F. Lodge', 'George G. Place'].includes(n) || !/\b(street|road|house|esq|lodge|terrace|place)\b|\(/i.test(n), n);
   for (const t of tenures) assert.ok(!/\b(street|road|terrace|lodge|house)\b/i.test((t.note || '').replace(/[\w' .-]+ Ward/g, '')), `${t.id}: ${t.note}`);
 });
 
 test('every office is Irish and in an institution the site has', () => {
   const ids = new Set(tenures.map((t) => t.officeId));
   const mine = offices.offices.filter((/** @type {any} */ o) => ids.has(o.id));
-  assert.equal(mine.length, 142);
+  assert.equal(mine.length, 1156);
   for (const o of mine) {
     assert.ok(offices.institutions.some((/** @type {any} */ i) => i.id === o.institution), o.id);
-    if (o.id.startsWith('town-clerk-')) assert.equal(o.kind, 'official', o.id);
+    if (/^(town-)?clerk-|^secretary-/.test(o.id)) assert.equal(o.kind, 'official', o.id);
+  }
+});
+
+test('a board of guardians is a body of its own kind, its members guardians and not councillors', () => {
+  const boards = offices.institutions.filter((/** @type {any} */ i) => i.id.endsWith('-board-of-guardians'));
+  assert.ok(boards.length >= 8);
+  for (const b of boards) {
+    assert.equal(b.kind, 'board-of-guardians', b.id);
+    for (const o of offices.offices.filter((/** @type {any} */ x) => x.institution === b.id)) assert.ok(['chair', 'member', 'official', 'commissioner'].includes(o.kind), o.id);
+  }
+  // the Newry guardians of 1868: 25 magistrates who sat ex officio (two peers named only by title are left out) and 31 elected
+  const newry = listed('guardian-newry-board-of-guardians', '1868');
+  assert.deepEqual([newry.filter((t) => t.note === 'Ex officio').length, newry.filter((t) => t.note === 'Elected').length], [25, 31]);
+  // the Kinsale guardians of 1875 as Guy prints them: 19 ex officio and 23 elected, besides the three chairmen
+  const kinsale = listed('guardian-kinsale-board-of-guardians', '1875');
+  assert.deepEqual([kinsale.filter((t) => t.note === 'Ex officio').length, kinsale.filter((t) => t.note === 'Elected').length], [19, 23]);
+});
+
+test('a peer of one title in two directories nine years apart may be two men: the Earls of Bandon', () => {
+  const chair = (/** @type {string} */ year) => listed('chair-bandon-board-of-guardians', year).map((t) => t.personId);
+  assert.deepEqual([chair('1875'), chair('1884')], [['123832'], ['900233']]);
+});
+
+test('the two rural districts of Castleblayney union changed their names; each is one body with one id', () => {
+  const office = (/** @type {string} */ id) => offices.offices.find((/** @type {any} */ o) => o.id === id);
+  const one = office('chair-castleblayney-no-1-rural-district-council');
+  assert.deepEqual([one.name, one.end], ['Chairman of Castleblayney Rural District Council', null]);
+  const two = office('chair-castleblayney-no-2-rural-district-council');
+  assert.deepEqual([two.name, two.end, two.nameHistory[0].until], ['Chairman of Crossmaglen Rural District Council', '1921-04-01', '1899-06']);
+  assert.ok(!offices.institutions.some((/** @type {any} */ i) => ['castleblayney-rural-district-council', 'crossmaglen-rural-district-council'].includes(i.id)));
+  // its chairman of 1900 is the member for Crossmaglen elected in 1899, who was still chairman in 1921
+  const ulster = json('data/offices/tenures/ulster-directories.json').tenures;
+  assert.equal(ulster.find((/** @type {any} */ t) => t.officeId === two.id).personId, '135348');
+  assert.equal(tenures.find((t) => t.officeId === two.id)?.personId, '135348');
+});
+
+test("Dundalk's election of 15 January 1920: the return's candidates and members, which are the members Tempest's Annual prints", () => {
+  const dir = 'data/elections-source/data/elections/ireland-local/1920-01-15/';
+  const wards = json(`${dir}_index.json`);
+  const contests = wards.map((/** @type {any} */ w) => json(dir + w.file));
+  assert.deepEqual(wards.map((/** @type {any} */ w) => [w.name, w.seats, w.candidates]), [['Dundalk Middle Ward', 3, 8], ['Dundalk North Ward', 3, 6], ['Dundalk South Ward', 5, 11], ['Dundalk Seatown Ward', 7, 13]]);
+  const members = listed('councillor-dundalk-urban-district-council', '1920');
+  for (const [i, c] of contests.entries()) {
+    const elected = c.candidates.filter((/** @type {any} */ x) => x.status === 'Elected');
+    assert.equal(elected.length, wards[i].seats, c.constituency);
+    assert.equal(c.candidates.length, wards[i].candidates, c.constituency);
+    for (const x of c.candidates) assert.ok(x.party === '' && !('first_pref' in x), x.name);
+    const surnames = (/** @type {string[]} */ names) => names.map((n) => (n.split(' ').at(-1) || '').toLowerCase().replace(/^m[ac']*/, 'm')).sort();
+    const printed = members.filter((t) => (t.note || '').includes(c.constituency.replace('Dundalk ', '')));
+    assert.deepEqual(surnames(printed.map((t) => String(nameOf.get(t.personId) || (t.personId === '100501' ? 'Peter Hughes' : '')))), surnames(elected.map((/** @type {any} */ x) => x.name)), c.constituency);
+  }
+});
+
+test('the corporations of 1857 and Waterford in 1820, whole as printed', () => {
+  // Dublin: 15 wards of an alderman and three councillors; Cork: 14 aldermen
+  assert.deepEqual(['alderman', 'councillor'].map((r) => listed(`${r}-dublin-corporation`, '1857').length), [15, 45]);
+  assert.equal(listed('alderman-cork-corporation', '1857').length, 14);
+  // the old corporation of Waterford: 18 aldermen and 19 common councilmen
+  assert.deepEqual(['alderman', 'councillor'].map((r) => listed(`${r}-waterford-corporation`, '1820').length), [18, 19]);
+  // the heads of the old towns by the names they had
+  for (const id of ['sovereign-armagh', 'sovereign-athlone', 'sovereign-kinsale', 'provost-bandon', 'provost-sligo']) assert.equal(listed(id, '1820').length, 1, id);
+});
+
+test('nothing is said of the years between two lists more than fifteen years apart', () => {
+  for (const t of tenures) if (t.stillInPostOn) {
+    const years = [...new Set(t.citations.map((c) => /, (\d{4})(-\d\d)?[ (]/.exec(c.title)?.[1]))].map(Number).sort();
+    for (let i = 1; i < years.length; i++) assert.ok(years[i] - years[i - 1] <= 16, t.id);
   }
 });
