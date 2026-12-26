@@ -95,6 +95,8 @@ const PAGES = new Map([
   ['site/pages/census-explorer.html', SITE_PAGE],
   // Every townland's figures in the printed censuses (owner approval, 23 Dec 2026).
   ['site/pages/townlands.html', SITE_PAGE],
+  // Every exact answer of the 1901 and 1911 census returns by county (owner, 26 Dec 2026).
+  ['site/pages/census-answers.html', SITE_PAGE],
   ['site/pages/status.html', SITE_PAGE],
   ['site/pages/api.html', SITE_PAGE],
   // Contact (Phelim Birch's text, owner approval 18 Dec 2026): linked from the footer.
