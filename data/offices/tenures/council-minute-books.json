@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Members, chairmen, vice-chairmen and secretaries of county councils, and chairmen of rural district councils, named in the minute books of the county councils from 1899. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the person, stillInPostOn the last of an unbroken run of the councils read. Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).",
+ "description": "Members, chairmen, vice-chairmen and secretaries or town clerks of county and town councils, and chairmen of rural district councils, named in the councils' own minute books from 1899. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the person, stillInPostOn the last of an unbroken run of the councils read. Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).",
  "tenures": [
   {
    "id": "chair-ardee-rural-district-council:918420:by-1914-06-16",
@@ -429,6 +429,340 @@
      "page": "113",
      "citation": "Minutes of Louth County Council, 20 June 1922, LCC_MB_1_006, p. 113, image 60R",
      "fact": "LCC-MB-1-006-60R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:918435:by-1900-10-23",
+   "personId": "918435",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1902-01-23",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "term-ended",
+   "startBy": "1900-10-23",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 161, image 85L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "161",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1902, DUDC_MB_1_1, p. 161, image 85L",
+     "fact": "DUDC-MB-1-1-85L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:943541:1902-01-23",
+   "personId": "943541",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1902-01-23",
+   "startPrecision": "day",
+   "end": "1902-02-24",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 161, image 85L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "161",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1902, DUDC_MB_1_1, p. 161, image 85L",
+     "fact": "DUDC-MB-1-1-85L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 25 February 1902 (Louth County Archives, DUDC_MB_1_1, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 25 February 1902, DUDC_MB_1_1, p. 174, image 91R",
+     "fact": "DUDC-MB-1-1-91R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:918437:1902-03-04",
+   "personId": "918437",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1902-03-04",
+   "startPrecision": "day",
+   "end": "1903-07-21",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 4 March 1902 (Louth County Archives, DUDC_MB_1_1, p. 177, image 93L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "177",
+     "citation": "Minutes of Dundalk Urban District Council, 4 March 1902, DUDC_MB_1_1, p. 177, image 93L",
+     "fact": "DUDC-MB-1-1-93L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1903 (Louth County Archives, DUDC_MB_1_1, p. 264, image 136R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "264",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1903, DUDC_MB_1_1, p. 264, image 136R",
+     "fact": "DUDC-MB-1-1-136R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 21 July 1903 (Louth County Archives, DUDC_MB_1_1, p. 305, image 157L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "305",
+     "citation": "Minutes of Dundalk Urban District Council, 21 July 1903, DUDC_MB_1_1, p. 305, image 157L",
+     "fact": "DUDC-MB-1-1-157L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:918435:1903-08-04",
+   "personId": "918435",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1903-08-04",
+   "startPrecision": "day",
+   "end": "1905-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 4 August 1903 (Louth County Archives, DUDC_MB_1_1, p. 309, image 159L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "309",
+     "citation": "Minutes of Dundalk Urban District Council, 4 August 1903, DUDC_MB_1_1, p. 309, image 159L",
+     "fact": "DUDC-MB-1-1-159L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 431, image 220L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "431",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1905, DUDC_MB_1_1, p. 431, image 220L",
+     "fact": "DUDC-MB-1-1-220L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:943506:1905-01-23",
+   "personId": "943506",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1905-01-23",
+   "startPrecision": "day",
+   "end": "1908-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 431, image 220L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "431",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1905, DUDC_MB_1_1, p. 431, image 220L",
+     "fact": "DUDC-MB-1-1-220L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1907 (Louth County Archives, DUDC_MB_1_2, p. 96, image 52R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "96",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1907, DUDC_MB_1_2, p. 96, image 52R",
+     "fact": "DUDC-MB-1-2-52R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1908, DUDC_MB_1_2, p. 174, image 91R",
+     "fact": "DUDC-MB-1-2-91R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:943512:1908-01-23",
+   "personId": "943512",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1908-01-23",
+   "startPrecision": "day",
+   "end": "1911-03-14",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1908, DUDC_MB_1_2, p. 174, image 91R",
+     "fact": "DUDC-MB-1-2-91R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 426, image 217R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "426",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1911, DUDC_MB_1_2, p. 426, image 217R",
+     "fact": "DUDC-MB-1-2-217R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 14 March 1911 (Louth County Archives, DUDC_MB_1_2, p. 443, image 226L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "443",
+     "citation": "Minutes of Dundalk Urban District Council, 14 March 1911, DUDC_MB_1_2, p. 443, image 226L",
+     "fact": "DUDC-MB-1-2-226L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:918424:1911-03-28",
+   "personId": "918424",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1911-03-28",
+   "startPrecision": "day",
+   "end": "1914-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 28 March 1911 (Louth County Archives, DUDC_MB_1_2, p. 449, image 229L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "449",
+     "citation": "Minutes of Dundalk Urban District Council, 28 March 1911, DUDC_MB_1_2, p. 449, image 229L",
+     "fact": "DUDC-MB-1-2-229L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1913 (Louth County Archives, DUDC_MB_1_3, p. 98, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "98",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1913, DUDC_MB_1_3, p. 98, image 53R",
+     "fact": "DUDC-MB-1-3-53R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1914 (Louth County Archives, DUDC_MB_1_3, p. 189, image 99L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "189",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1914, DUDC_MB_1_3, p. 189, image 99L",
+     "fact": "DUDC-MB-1-3-99L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:943522:1914-01-23",
+   "personId": "943522",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1914-01-23",
+   "startPrecision": "day",
+   "end": "1915-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1914 (Louth County Archives, DUDC_MB_1_3, p. 189, image 99L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "189",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1914, DUDC_MB_1_3, p. 189, image 99L",
+     "fact": "DUDC-MB-1-3-99L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1915 (Louth County Archives, DUDC_MB_1_3, p. 269, image 140L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "269",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1915, DUDC_MB_1_3, p. 269, image 140L",
+     "fact": "DUDC-MB-1-3-140L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-urban-district-council:918431:1925-06-30",
+   "personId": "918431",
+   "officeId": "chair-dundalk-urban-district-council",
+   "start": "1925-06-30",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (North)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
     }
    ]
   },
@@ -4766,6 +5100,1639 @@
      "page": "214",
      "citation": "Minutes of Donegal County Council, 8 June 1915, Donegal County Council Minutes, December 1913 - April 1916, p. 214, image 142R",
      "fact": "Donegal-County-Council-Minutes-December-1913-April-1916-142R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918437:by-1900-10-23",
+   "personId": "918437",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1903-01-23",
+   "note": "Elected for: Seatown Ward (1902)",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1903 (Louth County Archives, DUDC_MB_1_1, p. 264, image 136R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "264",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1903, DUDC_MB_1_1, p. 264, image 136R",
+     "fact": "DUDC-MB-1-1-136R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943506:by-1900-10-23",
+   "personId": "943506",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1907-01-23",
+   "note": "Elected for: Seatown Ward (1902)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1907 (Louth County Archives, DUDC_MB_1_2, p. 96, image 52R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "96",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1907, DUDC_MB_1_2, p. 96, image 52R",
+     "fact": "DUDC-MB-1-2-52R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943507:by-1900-10-23",
+   "personId": "943507",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1901-01-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943509:by-1900-10-23",
+   "personId": "943509",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1901-01-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943516:by-1900-10-23",
+   "personId": "943516",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: Seatown Ward (1902)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943517:by-1900-10-23",
+   "personId": "943517",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1901-01-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943519:by-1900-10-23",
+   "personId": "943519",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1901-01-29",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "resigned",
+   "startBy": "1900-10-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 29 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 42, image 25R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "42",
+     "citation": "Minutes of Dundalk Urban District Council, 29 January 1901, DUDC_MB_1_1, p. 42, image 25R",
+     "fact": "DUDC-MB-1-1-25R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943531:by-1900-10-23",
+   "personId": "943531",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: South Ward (1902)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943536:by-1900-10-23",
+   "personId": "943536",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1901-01-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943537:by-1900-10-23",
+   "personId": "943537",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-10-23",
+   "stillInPostOn": "1901-02-19",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 19 February 1901 (Louth County Archives, DUDC_MB_1_1, p. 46, image 27R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "46",
+     "citation": "Minutes of Dundalk Urban District Council, 19 February 1901, DUDC_MB_1_1, p. 46, image 27R",
+     "fact": "DUDC-MB-1-1-27R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943522:by-1900-11-02",
+   "personId": "943522",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1900-11-02",
+   "stillInPostOn": "1914-01-23",
+   "note": "Elected for: Middle Ward (1902); Seat vacant: 24 August 1915",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 2 November 1900 (Louth County Archives, DUDC_MB_1_1, p. 7, image 8L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "7",
+     "citation": "Minutes of Dundalk Urban District Council, 2 November 1900, DUDC_MB_1_1, p. 7, image 8L",
+     "fact": "DUDC-MB-1-1-8L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1914 (Louth County Archives, DUDC_MB_1_3, p. 189, image 99L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "189",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1914, DUDC_MB_1_3, p. 189, image 99L",
+     "fact": "DUDC-MB-1-3-99L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 24 August 1915 (Louth County Archives, DUDC_MB_1_3, p. 315, image 163L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "315",
+     "citation": "Minutes of Dundalk Urban District Council, 24 August 1915, DUDC_MB_1_3, p. 315, image 163L",
+     "fact": "DUDC-MB-1-3-163L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943541:by-1900-11-02",
+   "personId": "943541",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1902-02-24",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "startBy": "1900-11-02",
+   "note": "Elected for: Middle Ward (1902)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 2 November 1900 (Louth County Archives, DUDC_MB_1_1, p. 7, image 8L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "7",
+     "citation": "Minutes of Dundalk Urban District Council, 2 November 1900, DUDC_MB_1_1, p. 7, image 8L",
+     "fact": "DUDC-MB-1-1-8L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 161, image 85L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "161",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1902, DUDC_MB_1_1, p. 161, image 85L",
+     "fact": "DUDC-MB-1-1-85L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 25 February 1902 (Louth County Archives, DUDC_MB_1_1, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 25 February 1902, DUDC_MB_1_1, p. 174, image 91R",
+     "fact": "DUDC-MB-1-1-91R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918436:by-1901-01-23",
+   "personId": "918436",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1901-01-23",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: Seatown Ward (1902)",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943532:1901-02-19",
+   "personId": "943532",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1901-02-19",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "note": "In place of: John Martin",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 19 February 1901 (Louth County Archives, DUDC_MB_1_1, p. 46, image 27R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "46",
+     "citation": "Minutes of Dundalk Urban District Council, 19 February 1901, DUDC_MB_1_1, p. 46, image 27R",
+     "fact": "DUDC-MB-1-1-27R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943534:by-1901-02-19",
+   "personId": "943534",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1901-02-19",
+   "stillInPostOn": "1907-01-23",
+   "note": "Elected for: North Ward (1902), Middle Ward (1905)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 19 February 1901 (Louth County Archives, DUDC_MB_1_1, p. 46, image 27R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "46",
+     "citation": "Minutes of Dundalk Urban District Council, 19 February 1901, DUDC_MB_1_1, p. 46, image 27R",
+     "fact": "DUDC-MB-1-1-27R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1907 (Louth County Archives, DUDC_MB_1_2, p. 96, image 52R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "96",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1907, DUDC_MB_1_2, p. 96, image 52R",
+     "fact": "DUDC-MB-1-2-52R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943503:by-1902-01-16",
+   "personId": "943503",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1902-01-16",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: Middle Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943505:by-1902-01-16",
+   "personId": "943505",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1902-01-16",
+   "stillInPostOn": "1907-01-23",
+   "note": "Elected for: North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1907 (Louth County Archives, DUDC_MB_1_2, p. 96, image 52R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "96",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1907, DUDC_MB_1_2, p. 96, image 52R",
+     "fact": "DUDC-MB-1-2-52R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943510:by-1902-01-16",
+   "personId": "943510",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1902-01-16",
+   "stillInPostOn": "1908-01-23",
+   "note": "Elected for: South Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1908, DUDC_MB_1_2, p. 174, image 91R",
+     "fact": "DUDC-MB-1-2-91R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943518:by-1902-01-16",
+   "personId": "943518",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1905-12-19",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "startBy": "1902-01-16",
+   "note": "Elected for: Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 19 December 1905 (Louth County Archives, DUDC_MB_1_2, p. 9, image 9L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "9",
+     "citation": "Minutes of Dundalk Urban District Council, 19 December 1905, DUDC_MB_1_2, p. 9, image 9L",
+     "fact": "DUDC-MB-1-2-9L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943525:by-1902-01-16",
+   "personId": "943525",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1902-01-16",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: South Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943526:by-1902-01-16",
+   "personId": "943526",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1902-01-16",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943540:by-1902-01-16",
+   "personId": "943540",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1902-01-16",
+   "stillInPostOn": "1904-01-23",
+   "note": "Elected for: Middle Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 159, image 84L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "159",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1902, DUDC_MB_1_1, p. 159, image 84L",
+     "fact": "DUDC-MB-1-1-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1904 (Louth County Archives, DUDC_MB_1_1, p. 347, image 178L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "347",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1904, DUDC_MB_1_1, p. 347, image 178L",
+     "fact": "DUDC-MB-1-1-178L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943512:1902-03-04",
+   "personId": "943512",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1902-03-04",
+   "startPrecision": "day",
+   "end": "1911-03-14",
+   "endPrecision": "day",
+   "began": "co-opted",
+   "ended": "resigned",
+   "note": "In place of: Thomas Roe",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 4 March 1902 (Louth County Archives, DUDC_MB_1_1, p. 177, image 93L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "177",
+     "citation": "Minutes of Dundalk Urban District Council, 4 March 1902, DUDC_MB_1_1, p. 177, image 93L",
+     "fact": "DUDC-MB-1-1-93L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 426, image 217R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "426",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1911, DUDC_MB_1_2, p. 426, image 217R",
+     "fact": "DUDC-MB-1-2-217R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 14 March 1911 (Louth County Archives, DUDC_MB_1_2, p. 443, image 226L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "443",
+     "citation": "Minutes of Dundalk Urban District Council, 14 March 1911, DUDC_MB_1_2, p. 443, image 226L",
+     "fact": "DUDC-MB-1-2-226L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918438:by-1905-01-17",
+   "personId": "918438",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1905-01-17",
+   "stillInPostOn": "1909-01-23",
+   "note": "Elected for: Seatown Ward",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1909 (Louth County Archives, DUDC_MB_1_2, p. 260, image 134R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "260",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1909, DUDC_MB_1_2, p. 260, image 134R",
+     "fact": "DUDC-MB-1-2-134R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943501:by-1905-01-17",
+   "personId": "943501",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1905-01-17",
+   "stillInPostOn": "1909-01-23",
+   "note": "Elected for: North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1909 (Louth County Archives, DUDC_MB_1_2, p. 260, image 134R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "260",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1909, DUDC_MB_1_2, p. 260, image 134R",
+     "fact": "DUDC-MB-1-2-134R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943511:by-1905-01-17",
+   "personId": "943511",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1906-02-18",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "startBy": "1905-01-17",
+   "note": "Elected for: Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 27 February 1906 (Louth County Archives, DUDC_MB_1_2, p. 23, image 16L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "23",
+     "citation": "Minutes of Dundalk Urban District Council, 27 February 1906, DUDC_MB_1_2, p. 23, image 16L",
+     "fact": "DUDC-MB-1-2-16L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943520:by-1905-01-17",
+   "personId": "943520",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1911-06-15",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "startBy": "1905-01-17",
+   "note": "Elected for: Middle Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 424, image 216R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "424",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1911, DUDC_MB_1_2, p. 424, image 216R",
+     "fact": "DUDC-MB-1-2-216R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 27 June 1911 (Louth County Archives, DUDC_MB_1_2, p. 470, image 239R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "470",
+     "citation": "Minutes of Dundalk Urban District Council, 27 June 1911, DUDC_MB_1_2, p. 470, image 239R",
+     "fact": "DUDC-MB-1-2-239R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943523:by-1905-01-17",
+   "personId": "943523",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1905-01-17",
+   "stillInPostOn": "1910-01-24",
+   "note": "Elected for: North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 24 January 1910 (Louth County Archives, DUDC_MB_1_2, p. 343, image 176L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "343",
+     "citation": "Minutes of Dundalk Urban District Council, 24 January 1910, DUDC_MB_1_2, p. 343, image 176L",
+     "fact": "DUDC-MB-1-2-176L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943530:by-1905-01-17",
+   "personId": "943530",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1905-01-17",
+   "stillInPostOn": "1905-01-23",
+   "note": "Elected for: South Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 429, image 219L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "429",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1905, DUDC_MB_1_1, p. 429, image 219L",
+     "fact": "DUDC-MB-1-1-219L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 431, image 220L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "431",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1905, DUDC_MB_1_1, p. 431, image 220L",
+     "fact": "DUDC-MB-1-1-220L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918425:1905-12-28",
+   "personId": "918425",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1905-12-28",
+   "startPrecision": "day",
+   "end": "1911-07-25",
+   "endPrecision": "day",
+   "began": "co-opted",
+   "ended": "resigned",
+   "note": "In place of: John Hamill",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (North)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 28 December 1905 (Louth County Archives, DUDC_MB_1_2, p. 11, image 10L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "11",
+     "citation": "Minutes of Dundalk Urban District Council, 28 December 1905, DUDC_MB_1_2, p. 11, image 10L",
+     "fact": "DUDC-MB-1-2-10L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 424, image 216R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "424",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1911, DUDC_MB_1_2, p. 424, image 216R",
+     "fact": "DUDC-MB-1-2-216R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 25 July 1911 (Louth County Archives, DUDC_MB_1_2, p. 478, image 243R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "478",
+     "citation": "Minutes of Dundalk Urban District Council, 25 July 1911, DUDC_MB_1_2, p. 478, image 243R",
+     "fact": "DUDC-MB-1-2-243R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943504:1906-03-13",
+   "personId": "943504",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1906-03-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "note": "In place of: James Johnston",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 13 March 1906 (Louth County Archives, DUDC_MB_1_2, p. 25, image 17L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "25",
+     "citation": "Minutes of Dundalk Urban District Council, 13 March 1906, DUDC_MB_1_2, p. 25, image 17L",
+     "fact": "DUDC-MB-1-2-17L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918439:by-1908-01-16",
+   "personId": "918439",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1908-01-16",
+   "stillInPostOn": "1914-01-16",
+   "note": "Elected for: South Ward, Seatown Ward (1911)",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 172, image 90R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "172",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1908, DUDC_MB_1_2, p. 172, image 90R",
+     "fact": "DUDC-MB-1-2-90R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1914 (Louth County Archives, DUDC_MB_1_3, p. 187, image 98L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "187",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1914, DUDC_MB_1_3, p. 187, image 98L",
+     "fact": "DUDC-MB-1-3-98L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918502:by-1908-01-16",
+   "personId": "918502",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1911-08-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "startBy": "1908-01-16",
+   "note": "Elected for: Middle Ward",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (South)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 172, image 90R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "172",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1908, DUDC_MB_1_2, p. 172, image 90R",
+     "fact": "DUDC-MB-1-2-90R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 424, image 216R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "424",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1911, DUDC_MB_1_2, p. 424, image 216R",
+     "fact": "DUDC-MB-1-2-216R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 22 August 1911 (Louth County Archives, DUDC_MB_1_2, p. 484, image 246R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "484",
+     "citation": "Minutes of Dundalk Urban District Council, 22 August 1911, DUDC_MB_1_2, p. 484, image 246R",
+     "fact": "DUDC-MB-1-2-246R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943502:by-1908-01-16",
+   "personId": "943502",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1908-01-16",
+   "stillInPostOn": "1910-01-24",
+   "note": "Elected for: Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 172, image 90R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "172",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1908, DUDC_MB_1_2, p. 172, image 90R",
+     "fact": "DUDC-MB-1-2-90R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 24 January 1910 (Louth County Archives, DUDC_MB_1_2, p. 343, image 176L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "343",
+     "citation": "Minutes of Dundalk Urban District Council, 24 January 1910, DUDC_MB_1_2, p. 343, image 176L",
+     "fact": "DUDC-MB-1-2-176L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943539:by-1908-01-16",
+   "personId": "943539",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1908-01-16",
+   "stillInPostOn": "1910-01-24",
+   "note": "Elected for: Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 16 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 172, image 90R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "172",
+     "citation": "Minutes of Dundalk Urban District Council, 16 January 1908, DUDC_MB_1_2, p. 172, image 90R",
+     "fact": "DUDC-MB-1-2-90R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 24 January 1910 (Louth County Archives, DUDC_MB_1_2, p. 343, image 176L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "343",
+     "citation": "Minutes of Dundalk Urban District Council, 24 January 1910, DUDC_MB_1_2, p. 343, image 176L",
+     "fact": "DUDC-MB-1-2-176L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:918520:by-1911-01-17",
+   "personId": "918520",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1911-01-17",
+   "stillInPostOn": "1913-01-23",
+   "note": "Elected for: South Ward",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (South)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 424, image 216R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "424",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1911, DUDC_MB_1_2, p. 424, image 216R",
+     "fact": "DUDC-MB-1-2-216R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1913 (Louth County Archives, DUDC_MB_1_3, p. 98, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "98",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1913, DUDC_MB_1_3, p. 98, image 53R",
+     "fact": "DUDC-MB-1-3-53R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943514:by-1911-01-17",
+   "personId": "943514",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1911-01-17",
+   "stillInPostOn": "1912-04-30",
+   "note": "Elected for: Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 424, image 216R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "424",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1911, DUDC_MB_1_2, p. 424, image 216R",
+     "fact": "DUDC-MB-1-2-216R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 April 1912 (Louth County Archives, DUDC_MB_1_3, p. 40, image 24R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "40",
+     "citation": "Minutes of Dundalk Urban District Council, 30 April 1912, DUDC_MB_1_3, p. 40, image 24R",
+     "fact": "DUDC-MB-1-3-24R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943515:by-1911-01-17",
+   "personId": "943515",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "startBy": "1911-01-17",
+   "stillInPostOn": "1912-05-14",
+   "note": "Elected for: North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 17 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 424, image 216R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "424",
+     "citation": "Minutes of Dundalk Urban District Council, 17 January 1911, DUDC_MB_1_2, p. 424, image 216R",
+     "fact": "DUDC-MB-1-2-216R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 14 May 1912 (Louth County Archives, DUDC_MB_1_3, p. 43, image 26L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "43",
+     "citation": "Minutes of Dundalk Urban District Council, 14 May 1912, DUDC_MB_1_3, p. 43, image 26L",
+     "fact": "DUDC-MB-1-3-26L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943513:1911-03-28",
+   "personId": "943513",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1911-03-28",
+   "startPrecision": "day",
+   "end": "1911-08-22",
+   "endPrecision": "day",
+   "began": "co-opted",
+   "ended": "resigned",
+   "note": "In place of: James McCourt",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 28 March 1911 (Louth County Archives, DUDC_MB_1_2, p. 449, image 229L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "449",
+     "citation": "Minutes of Dundalk Urban District Council, 28 March 1911, DUDC_MB_1_2, p. 449, image 229L",
+     "fact": "DUDC-MB-1-2-229L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 22 August 1911 (Louth County Archives, DUDC_MB_1_2, p. 484, image 246R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "484",
+     "citation": "Minutes of Dundalk Urban District Council, 22 August 1911, DUDC_MB_1_2, p. 484, image 246R",
+     "fact": "DUDC-MB-1-2-246R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943533:1911-07-11",
+   "personId": "943533",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1911-07-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "stillInPostOn": "1913-01-23",
+   "note": "In place of: John O'Connell",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 11 July 1911 (Louth County Archives, DUDC_MB_1_2, p. 473, image 241L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "473",
+     "citation": "Minutes of Dundalk Urban District Council, 11 July 1911, DUDC_MB_1_2, p. 473, image 241L",
+     "fact": "DUDC-MB-1-2-241L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1913 (Louth County Archives, DUDC_MB_1_3, p. 98, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "98",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1913, DUDC_MB_1_3, p. 98, image 53R",
+     "fact": "DUDC-MB-1-3-53R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943528:1911-09-12",
+   "personId": "943528",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": "1911-09-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "stillInPostOn": "1913-01-23",
+   "note": "In place of: James McCourt jun.",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 12 September 1911 (Louth County Archives, DUDC_MB_1_2, p. 488, image 248R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "488",
+     "citation": "Minutes of Dundalk Urban District Council, 12 September 1911, DUDC_MB_1_2, p. 488, image 248R",
+     "fact": "DUDC-MB-1-2-248R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1913 (Louth County Archives, DUDC_MB_1_3, p. 98, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "98",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1913, DUDC_MB_1_3, p. 98, image 53R",
+     "fact": "DUDC-MB-1-3-53R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943508:by-1925-06-30",
+   "personId": "943508",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943521:by-1925-06-30",
+   "personId": "943521",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943524:by-1925-06-30",
+   "personId": "943524",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943527:by-1925-06-30",
+   "personId": "943527",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943529:by-1925-06-30",
+   "personId": "943529",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943535:by-1925-06-30",
+   "personId": "943535",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-dundalk-urban-district-council:943538:by-1925-06-30",
+   "personId": "943538",
+   "officeId": "councillor-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925-06-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
     }
    ]
   },
@@ -24340,6 +26307,258 @@
      "page": "214",
      "citation": "Minutes of Donegal County Council, 8 June 1915, Donegal County Council Minutes, December 1913 - April 1916, p. 214, image 142R",
      "fact": "Donegal-County-Council-Minutes-December-1913-April-1916-142R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:943519:by-1900-10-23",
+   "personId": "943519",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1901-01-23",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "term-ended",
+   "startBy": "1900-10-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 October 1900 (Louth County Archives, DUDC_MB_1_1, p. 2, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "2",
+     "citation": "Minutes of Dundalk Urban District Council, 23 October 1900, DUDC_MB_1_1, p. 2, image 5R",
+     "fact": "DUDC-MB-1-1-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:943517:1901-01-23",
+   "personId": "943517",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": "1901-01-23",
+   "startPrecision": "day",
+   "end": "1902-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1901 (Louth County Archives, DUDC_MB_1_1, p. 37, image 23L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "37",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1901, DUDC_MB_1_1, p. 37, image 23L",
+     "fact": "DUDC-MB-1-1-23L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 161, image 85L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "161",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1902, DUDC_MB_1_1, p. 161, image 85L",
+     "fact": "DUDC-MB-1-1-85L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:943534:1902-01-23",
+   "personId": "943534",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": "1902-01-23",
+   "startPrecision": "day",
+   "end": "1906-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1902 (Louth County Archives, DUDC_MB_1_1, p. 161, image 85L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "161",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1902, DUDC_MB_1_1, p. 161, image 85L",
+     "fact": "DUDC-MB-1-1-85L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1905 (Louth County Archives, DUDC_MB_1_1, p. 431, image 220L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_1-Oct1900-Oct1905.pdf",
+     "page": "431",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1905, DUDC_MB_1_1, p. 431, image 220L",
+     "fact": "DUDC-MB-1-1-220L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1906 (Louth County Archives, DUDC_MB_1_2, p. 15, image 12L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "15",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1906, DUDC_MB_1_2, p. 15, image 12L",
+     "fact": "DUDC-MB-1-2-12L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:918428:1906-01-23",
+   "personId": "918428",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": "1906-01-23",
+   "startPrecision": "day",
+   "end": "1908-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Middle)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1906 (Louth County Archives, DUDC_MB_1_2, p. 15, image 12L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "15",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1906, DUDC_MB_1_2, p. 15, image 12L",
+     "fact": "DUDC-MB-1-2-12L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1907 (Louth County Archives, DUDC_MB_1_2, p. 96, image 52R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "96",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1907, DUDC_MB_1_2, p. 96, image 52R",
+     "fact": "DUDC-MB-1-2-52R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1908, DUDC_MB_1_2, p. 174, image 91R",
+     "fact": "DUDC-MB-1-2-91R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:918424:1908-01-23",
+   "personId": "918424",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": "1908-01-23",
+   "startPrecision": "day",
+   "end": "1911-03-28",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1908 (Louth County Archives, DUDC_MB_1_2, p. 174, image 91R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "174",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1908, DUDC_MB_1_2, p. 174, image 91R",
+     "fact": "DUDC-MB-1-2-91R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1911 (Louth County Archives, DUDC_MB_1_2, p. 426, image 217R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "426",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1911, DUDC_MB_1_2, p. 426, image 217R",
+     "fact": "DUDC-MB-1-2-217R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 28 March 1911 (Louth County Archives, DUDC_MB_1_2, p. 449, image 229L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "449",
+     "citation": "Minutes of Dundalk Urban District Council, 28 March 1911, DUDC_MB_1_2, p. 449, image 229L",
+     "fact": "DUDC-MB-1-2-229L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:100501:1911-03-28",
+   "personId": "100501",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": "1911-03-28",
+   "startPrecision": "day",
+   "end": "1914-01-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the council, the chair of it, and T.D. printed after his name",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 28 March 1911 (Louth County Archives, DUDC_MB_1_2, p. 449, image 229L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_2-Nov1905-Nov1911.pdf",
+     "page": "449",
+     "citation": "Minutes of Dundalk Urban District Council, 28 March 1911, DUDC_MB_1_2, p. 449, image 229L",
+     "fact": "DUDC-MB-1-2-229L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1913 (Louth County Archives, DUDC_MB_1_3, p. 98, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "98",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1913, DUDC_MB_1_3, p. 98, image 53R",
+     "fact": "DUDC-MB-1-3-53R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 23 January 1914 (Louth County Archives, DUDC_MB_1_3, p. 189, image 99L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_3-Nov1911-May1918.pdf",
+     "page": "189",
+     "citation": "Minutes of Dundalk Urban District Council, 23 January 1914, DUDC_MB_1_3, p. 189, image 99L",
+     "fact": "DUDC-MB-1-3-99L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-urban-district-council:918523:1925-06-30",
+   "personId": "918523",
+   "officeId": "vice-chair-dundalk-urban-district-council",
+   "start": "1925-06-30",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the council at the date, and the ward he sat for (Seatown)",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Dundalk Urban District Council, 30 June 1925 (Louth County Archives, DUDC_MB_1_4, p. 499, image 256L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/DundalkUrbanDC/DUDC_MB_1_4-May1918-Aug1925.pdf",
+     "page": "499",
+     "citation": "Minutes of Dundalk Urban District Council, 30 June 1925, DUDC_MB_1_4, p. 499, image 256L",
+     "fact": "DUDC-MB-1-4-256L@w68-minute-books"
     }
    ]
   },
