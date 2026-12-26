@@ -633,8 +633,8 @@ export default {
    "id": "high-sheriff-belfast",
    "name": "High Sheriff of Belfast",
    "kind": "high-sheriff",
-   "records": 9,
-   "first": 1923,
+   "records": 24,
+   "first": 1922,
    "last": 1972
   }
  ],
