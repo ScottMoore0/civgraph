@@ -26,6 +26,12 @@ test('every constituency on the map has its row, once, and the seats are the Act
   }
 });
 
+test('the electors of 1893 add to the printed total, with the two misprinted figures put right and shown', () => {
+  const { rows } = parseCsv(read(entries.find((e) => e.id === 'ireland-1893-parliamentary-electors-westminster').csv));
+  assert.equal(rows.reduce((n, r) => n + Number(r.Electors), 0), 739475);
+  assert.deepEqual(rows.filter((r) => r.Misprint).map((r) => [r.Geography, r.Electors, r.Misprint]), [['Carlow', '6710', '6,711 printed, 6,710 used'], ['North Sligo', '8203', '8,204 printed, 8,203 used']]);
+});
+
 test('the electors of January 1835 are a table of the 65 counties and boroughs, with a page and no map', () => {
   const { rows } = parseCsv(read('data/census/derived/ireland-1835-westminster-constituency.csv'));
   assert.equal(new Set(rows.map((r) => r.Geography)).size, 65);
