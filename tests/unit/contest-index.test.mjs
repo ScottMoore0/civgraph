@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { contestIndex } from '../../packages/map/src/election/result-match.mjs';
+import { contestIndex } from '@civgraph/map/election/result-match.mjs';
 
 const area = (constituency, county, number, more = {}) => ({
   constituency, localBody: null, matchName: `${constituency.toUpperCase()} LEA-${number}`, featureAliases: [county], ...more
