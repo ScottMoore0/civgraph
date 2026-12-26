@@ -26,7 +26,11 @@ test('three offices of the city, each in the years the list gives it, a year of 
 });
 
 test('the years the book calls unreliable carry its caution; rival manuscripts are both kept, each named', () => {
-  for (const t of tenures) for (const c of t.citations) assert.equal(c.readerNote, t.startBy < '1715' ? texts['source_potter-early'] : undefined, t.id);
+  for (const t of tenures) for (const c of t.citations) assert.equal(c.readerNote, t.startBy < '1714' ? texts['source_potter-early'] : undefined, t.id);
+  // His words come once in a person's references (a reference is numbered by its title and note).
+  const cautions = new Map();
+  for (const t of tenures) for (const c of t.citations) if (c.readerNote) cautions.set(t.personId, (cautions.get(t.personId) || new Set()).add(c.title));
+  assert.ok([...cautions.values()].every((titles) => titles.size === 1));
   const of1271 = tenures.filter((t) => t.startBy === '1271').map((t) => t.note);
   assert.equal(of1271.length, 4);
   const of1314 = tenures.filter((t) => t.startBy === '1314').map((t) => t.note).sort();

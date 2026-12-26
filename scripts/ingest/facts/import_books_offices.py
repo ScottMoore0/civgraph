@@ -146,7 +146,9 @@ def date_words(date):
 
 def citation(c, words, start_by, tag):
     fact = c['fact'] + tag
-    note = None if not start_by or not c.get('edition') else words[f"source_{c['edition']}"].replace('{date}', date_words(start_by))
+    # Potter calls the list unreliable "for the Medieval, Tudor and Stuart periods": his words go only on terms before 1714.
+    late = c.get('edition') == 'potter-early' and (start_by or '') >= '1714'
+    note = None if not start_by or not c.get('edition') or late else words[f"source_{c['edition']}"].replace('{date}', date_words(start_by))
     out = {k: v for k, v in c.items() if k not in ('edition', 'fact')}
     out['fact'] = fact
     if note:
