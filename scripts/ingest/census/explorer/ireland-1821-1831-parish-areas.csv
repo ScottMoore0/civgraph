@@ -1,14 +1,12 @@
 census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,2.01,1616;1618,Ballinacarrig;Ballycrogue,12.01,yes,near the 1841 census,695
+1821,2.02 2.04 2.05 2.07 2.09 4.18,1622;1623;1657,Carlow;Clonmelsh;Urglin,38.812,yes,the parish on the map takes in a place counted apart,
 1821,2.03 30.21,1646,Painestown,8.734,yes,near the 1841 census,202
-1821,2.04 2.05,1622,Carlow,13.385,yes,near the 1841 census,1088
 1821,2.06,1635,Killerrig,21.434,yes,printed beside its 1831 figure in the abstract of both,841
-1821,2.07 4.18,1657,Urglin,12.703,yes,same parish as in 1831,935
 1821,2.08,1631,Grangeford,14.153,yes,near the 1841 census,1027
-1821,2.09,1623,Clonmelsh,12.724,yes,near the 1841 census,675
 1821,2.10 4.05 98.06,1626,Cloydagh,20.136,yes,same parish as in 1831,1149
 1821,2.11,1655,Tullowmagimma,16.474,yes,near the 1841 census,1179
-1821,2.12,1634,Kellistown,17.837,yes,near the 1841 census,768
+1821,2.12,1634,Kellistown,17.837,no,"not the same ground, or not certain",768
 1821,2.14 2.15 4.22,1621,Barragh,53.921,yes,same parish as in 1831,3560
 1821,2.16 2.17 2.20 2.30 128.20,1614;1629;1643,Ardoyne;Fennagh;Myshall,107.707,yes,joined parishes: a note in the 1821 census says they were counted together,
 1821,2.18 2.19,1617,Ballon,14.941,yes,near the 1841 census,1112
@@ -200,7 +198,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,34.14 34.15,2028,Monasterevin,28.93,yes,near the 1841 census,2596
 1821,34.16,2022,Lackagh,33.567,yes,near the 1841 census,1595
 1821,34.20,2047,Straffan,9.328,yes,near the 1841 census,849
-1821,34.21 34.22 36.05,2007;2010,Kildrought;Killadoon,14.66,yes,same parish as in 1831,715
+1821,34.21 34.22 36.05 36.06,1982;2007;2010,Donaghcumper;Kildrought;Killadoon,23.948,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,34.23,2048,Taghadoe,16.767,yes,near the 1841 census,408
 1821,34.24 34.25,2024,Laraghbryan,32.6,yes,near the 1841 census,585
 1821,34.26 34.27,1900,Leixlip,12.91,yes,near the 1841 census,947
@@ -208,7 +206,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,36.02,2037,Oughterard,11.692,yes,near the 1841 census,460
 1821,36.03,1975;2026,Clonaghlis;Lyons,9.281,yes,near the 1841 census,484
 1821,36.04,1972,Castledillon,4.473,yes,near the 1841 census,147
-1821,36.06,1982,Donaghcumper,9.287,no,the two censuses do not fit each other,706
 1821,40.01,1545;1605,Killahy;Tullaroan,56.271,yes,printed beside its 1831 figure in the abstract of both,3527
 1821,40.02,1482,Ballycallan,27.644,yes,near the 1841 census,1735
 1821,40.03,1557,Kilmanagh,22.796,yes,near the 1841 census,1846
@@ -321,8 +318,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,56.28,2116;2120,Dunkerrin;Finglas,34.394,yes,near the 1841 census,2767
 1821,56.30 56.31,2143,Shinrone,19.595,yes,near the 1841 census,1509
 1821,58.01,2132,Kilmurryely,21.937,yes,near the 1841 census,2391
-1821,58.05,2138,Monasteroris,63.834,yes,same parish as in 1831,2066
-1821,58.06,2107,Ballynakill,27.283,yes,near the 1841 census,1334
+1821,58.05 58.06 58.07,2107;2138,Ballynakill;Monasteroris,91.117,yes,joined parishes: a note in the 1821 census says they were counted together,
 1821,58.08 60.23 86.10,2109,Castlejordan,70.24,yes,near the 1841 census,4079
 1821,58.09,2112,Clonsast,95.582,yes,near the 1841 census,3490
 1821,58.11,2115,Dromcullen,56.241,yes,near the 1841 census,3066
@@ -349,7 +345,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,60.16,1998,Harristown,18.956,yes,near the 1841 census,920
 1821,60.22,2106,Ballymacwilliam,20.297,yes,near the 1841 census,1193
 1821,66.01 66.12 68.08,2218;2208,Kilglass;Agharra,33.819,yes,joined parishes: the census counts them together,
-1821,66.03,2215,Forgney,22.043,yes,same parish as in 1831,1845
+1821,66.02 66.03 106.23,2215;2186,Forgney;Noughaval,83.416,yes,joined parishes: a note in the 1821 census says they were counted together,
 1821,66.04 68.12 68.15 68.16,2217,Kilcommock,48.029,yes,near the 1841 census,3299
 1821,66.05,2227,Taghshinny,19.808,yes,near the 1841 census,2208
 1821,66.06 68.18 68.19,2207;2225,Abbeyshrule;Shrule,37.675,yes,near the 1841 census,3794
@@ -381,7 +377,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,72.09,2381,Charlestown,10.761,yes,near the 1841 census,1390
 1821,72.10,2406,Mapastown,5.863,yes,printed beside its 1831 figure in the abstract of both,371
 1821,72.11,2413,Phillipstown,14.817,yes,near the 1841 census,1751
-1821,72.12 304.20,278,Killanny,28.902,yes,near the 1841 census,4896
+1821,72.12 72.31 76.14 76.15 304.20,278;2404,Killanny;Louth,101.044,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,72.13 72.14 72.15,2424,Stabannan,17.714,yes,near the 1841 census,1884
 1821,72.16,2418,Richardstown,4.503,yes,near the 1841 census,542
 1821,72.17,2377,Cappoge,5.23,yes,near the 1841 census,520
@@ -392,7 +388,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,72.25,2372;2374,Ballyboys;Ballymascanlon,58.49,yes,joined parishes: the books say they were counted together,
 1821,72.26 72.32 72.33,2393,Dundalk,26.949,yes,printed beside its 1831 figure in the abstract of both,2265
 1821,72.27 72.28 72.29,2378,Carlingford,81.949,yes,near the 1841 census,10939
-1821,72.31 76.14 76.15,2404,Louth,72.142,yes,near the 1841 census,8294
 1821,74.01 74.02,2380,Castletown,10.619,yes,near the 1841 census,718
 1821,74.03,2399,Haynestown,8.265,yes,near the 1841 census,516
 1821,74.04,2392,Dunbin,8.774,yes,near the 1841 census,1044
@@ -480,7 +475,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,82.28,2259,Cruicetown,7.974,yes,near the 1841 census,505
 1821,82.29,2359,Staholmog,8.508,yes,near the 1841 census,579
 1821,82.30 82.31,2309,Kilmainham,15.083,yes,near the 1841 census,1275
-1821,82.33 90.08 260.16 260.17,302,Enniskeen,84.16,yes,near the 1841 census,9930
+1821,82.33 84.28 84.29 90.07 90.08 90.09 260.16 260.17,2230;302;2338,Ardagh;Enniskeen;Nobber,140.74,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,84.01 84.02,2292,Kells,34.643,yes,near the 1841 census,3452
 1821,84.03 86.22,2243,Balrathboyne,16.136,yes,near the 1841 census,1235
 1821,84.04,2274,Dulane,17.217,yes,near the 1841 census,1109
@@ -500,7 +495,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,84.25,2271,Drakestown,10.891,yes,near the 1841 census,889
 1821,84.26,2249,Castletown,16.43,yes,same parish as in 1831,
 1821,84.27,2317,Knock,3.996,yes,near the 1841 census,602
-1821,84.28 84.29 90.07 90.09,2230;2338,Ardagh;Nobber,56.58,yes,joined parishes: the books put the boundary between them elsewhere,
 1821,84.31 84.32 86.26 86.27 86.28 86.33,2366,Trim,54.502,yes,near the 1841 census,4035
 1821,84.33 84.34,2320,Laracor,34.04,yes,near the 1841 census,2395
 1821,86.01 86.02,2347,Rathmolyon,39.467,yes,near the 1841 census,2777
@@ -571,7 +565,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,96.11,2063,Ballyroan,39.074,yes,same parish as in 1831,2993
 1821,96.12 96.14 96.22 96.23,2067,Clonenagh and Clonagheen,191.218,yes,near the 1841 census,15281
 1821,96.16 98.11,2072;2082,Dysartenos;Kilteale,39.078,yes,near the 1841 census,2502
-1821,96.17,2075,Kilcolmanbane,15.01,yes,near the 1841 census,1117
+1821,96.17,2075,Kilcolmanbane,15.01,no,"not the same ground, or not certain",1117
 1821,96.18,2095,Straboe,23.346,yes,near the 1841 census,1946
 1821,96.19 96.20,2065,Borris,28.459,yes,same parish as in 1831,1361
 1821,96.25 96.26,2068;2061,Coolbanagher;Ardea,70.263,yes,joined parishes: the census counts them together,
@@ -636,7 +630,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,106.19,2161,Enniscoffey,17.981,yes,near the 1841 census,886
 1821,106.20,2180,Lynn,20.215,yes,near the 1841 census,1325
 1821,106.22,2150,Bunown,27.89,yes,near the 1841 census,1543
-1821,106.23,2186,Noughaval,61.373,yes,near the 1841 census,4278
 1821,106.24,2169,Kilkenny West,40.797,yes,near the 1841 census,3413
 1821,106.25,2159,Drumraney,36.69,yes,near the 1841 census,3318
 1821,106.27,2193,Rathconnell,63.37,yes,near the 1841 census,3605
@@ -646,10 +639,9 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,108.07,2154,Castletownkindalen,46.01,yes,near the 1841 census,4041
 1821,108.10,2165,Kilbixy,26.305,yes,near the 1841 census,1701
 1821,108.11,2203,Templeoran,20.991,yes,near the 1841 census,1395
-1821,108.12,2175,Kilmacnevan,20.188,yes,near the 1841 census,1760
+1821,108.12 108.19,2175;2194,Kilmacnevan;Rathconrath,55.414,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,108.15,2196,Russagh,10.518,yes,printed beside its 1831 figure in the abstract of both,634
 1821,108.16 108.17,2192,Rathaspick,31.083,yes,near the 1841 census,1616
-1821,108.19,2194,Rathconrath,35.226,yes,near the 1841 census,3165
 1821,108.20,2158,Conry,14.927,yes,near the 1841 census,908
 1821,108.21,2155,Churchtown,21.446,yes,near the 1841 census,1108
 1821,108.23 108.24,2148,Ballymore,42.214,yes,near the 1841 census,3094
@@ -664,7 +656,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,114.05,1735,Kilmuckridge,16.08,yes,near the 1841 census,1335
 1821,114.06,1721,Killenagh,13.268,yes,near the 1841 census,736
 1821,114.07,1694,Donaghmore,30.394,yes,near the 1841 census,2490
-1821,114.08,1745,Kiltennell,17.102,no,"not the same ground, or not certain",1067
+1821,114.08 118.16 118.17 118.18,1710;1730;1745,Kilcavan;Kilmakilloge;Kiltennell,77.555,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,114.09 118.29,1712,Kilcormick,40.637,yes,near the 1841 census,2743
 1821,114.10,1731,Kilmallock,16.519,yes,near the 1841 census,1295
 1821,114.11,1727,Killisk,16.372,yes,near the 1841 census,1388
@@ -679,7 +671,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,114.20,1724,Killila,7.313,yes,same parish as in 1831,485
 1821,114.21,1679,Ballyvalloo,7.571,yes,near the 1841 census,808
 1821,114.23,1691,Clonmore,28.122,yes,near the 1841 census,1770
-1821,114.24 116.25 116.26,1771,St. John's,2.236,yes,near the 1841 census,2954
+1821,114.24 116.25 116.26 116.28,1771;1783,St. John's;St. Peter's,7.938,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,114.25 114.26 120.24,1777,St. Mary's (New Ross),20.674,yes,same parish as in 1831,1719
 1821,114.27 122.11,1658;1716;1756,Adamstown;Kilgarvan;Newbawn,80.578,yes,joined parishes: the books put the boundary between them elsewhere,
 1821,114.28,1682;1743;1757;1788,Carnagh;Kilscanlan;Old Ross;Tellarought,63.072,yes,near the 1841 census,3708
@@ -709,7 +701,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,116.23,1768,St. Iberius',3.803,yes,same parish as in 1831,
 1821,116.24,1765;1766;1769;1775;1782;1784,St. Bridget's;St. Doologe's;St. Iberius';St. Mary's;St. Patrick's;St. Selskar's,0.283,yes,same parish as in 1831,
 1821,116.27,1706;1750;1779;1780,Kerloge;Maudlintown;St. Michael's;St. Michael's of Feagh,6.498,yes,same parish as in 1831,
-1821,116.28,1783,St. Peter's,5.702,yes,near the 1841 census,1165
 1821,116.29,1676,Ballymore,10.191,yes,near the 1841 census,543
 1821,116.30,1726,Killinick,5.159,yes,near the 1841 census,611
 1821,116.31,1705,Ishartmon,3.917,yes,near the 1841 census,264
@@ -731,12 +722,10 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,118.13 118.32 118.33,1797,Toome,24.121,yes,near the 1841 census,1578
 1821,118.14 118.34 120.01 120.12,1711;1764,Kilcomb;Rossminoge,40.673,yes,joined parishes: the books say they were counted together,
 1821,118.15,1736,Kilnahue,61.7,yes,near the 1841 census,3596
-1821,118.16 118.17,1730,Kilmakilloge,21.992,yes,near the 1841 census,1531
-1821,118.18,1710,Kilcavan,38.461,yes,same parish as in 1831,
 1821,118.19,1749,Liskinfere,21.795,yes,same parish as in 1831,1074
 1821,118.20,1746,Kiltrisk,13.293,yes,near the 1841 census,764
 1821,118.21,1669,Ballycanew,14.702,yes,near the 1841 census,905
-1821,118.23 126.23,1740,Kilpipe,63.163,yes,near the 1841 census,3400
+1821,118.23 126.23 128.12,1693;1740,Crosspatrick;Kilpipe,82.205,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,118.24,1738,Kilnenor,26.116,yes,near the 1841 census,1406
 1821,118.25,1717,Kilgorman,20.7,yes,near the 1841 census,1446
 1821,118.26 118.27,1703,Inch,27.438,yes,same parish as in 1831,277
@@ -775,7 +764,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,126.08,1803,Ballintemple,16.593,yes,near the 1841 census,1114
 1821,126.09 126.10 126.14 126.15,1818;1832,Dunganstown;Kilpoole,70.186,yes,near the 1841 census,4143
 1821,126.11,1848,Redcross,25.273,yes,near the 1841 census,1218
-1821,126.13 126.32,1822,Glenealy,32.831,yes,printed beside its 1831 figure in the abstract of both,1438
+1821,126.13 126.32,1822,Glenealy,32.831,no,"not the same ground, or not certain",1438
 1821,126.17 126.18 126.27 126.28 128.01 128.02 128.06 128.10,1810;1814;1828;1831;1839;1841,Calary;Derrylossary;Kilcoole;Kilmacanoge;Newcastle Upper;Powerscourt,404.511,yes,joined parishes: one was formed later out of the others,
 1821,126.19,1834;1844;1802;1804,Knockrath;Rathdrum;Ballinacor;Ballykine,215.133,yes,joined parishes: their printed figures add up,
 1821,126.20 126.21,1827,Kilcommon,45.185,yes,same parish as in 1831,
@@ -783,10 +772,9 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,126.24,1836,Moyne,34.255,yes,near the 1841 census,1202
 1821,126.29,1838,Newcastle Lower,19.076,yes,same parish as in 1831,1116
 1821,126.30 126.31,1817;1845,Drumkay;Rathnew,41.761,yes,near the 1841 census,3117
-1821,126.33,1826,Kilcommon,19.415,yes,same parish as in 1831,
+1821,126.33,1826,Kilcommon,19.415,no,"not the same ground, or not certain",
 1821,126.34,1830,Killiskey,37.476,yes,near the 1841 census,2108
 1821,128.07 128.08 128.09,1813,Delgany,16.111,yes,near the 1841 census,1888
-1821,128.12,1693,Crosspatrick,19.042,yes,near the 1841 census,1506
 1821,128.15,1800,Aghowle,33.956,yes,near the 1841 census,2593
 1821,128.16,1837,Mullinacuff,26.634,yes,near the 1841 census,2131
 1821,128.17,1835,Liscolman,9.917,yes,same parish as in 1831,578
@@ -889,15 +877,16 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,148.09 164.11,969,Aglish,27.279,yes,same parish as in 1831,
 1821,148.10 164.20,1042,Donaghmore,90.411,yes,printed beside its 1831 figure in the abstract of both,
 1821,148.11,1072,Inishcarra,41.19,yes,near the 1841 census,3769
-1821,148.12,1010,Carrigrohanebeg,8.377,yes,near the 1841 census,608
+1821,148.12,1010,Carrigrohanebeg,8.377,no,"not the same ground, or not certain",608
 1821,148.13,1115,Kilnaglory,16.029,yes,same parish as in 1831,
+1821,148.14 172.16,1073,Inishkenny,15.995,yes,the parish on the map takes in a place counted apart,
 1821,148.15 164.07,1040,Desertmore,15.931,yes,same parish as in 1831,
 1821,148.16 164.06 172.17,975,Athnowen,19.564,yes,near the 1841 census,1925
 1821,148.17 172.15,1009,Carrigrohane,10.738,yes,same parish as in 1831,992
 1821,148.19 158.30,1052,Dungourney,33.262,yes,near the 1841 census,2425
 1821,148.20,1191,Templenacarriga,21.074,yes,near the 1841 census,1240
 1821,148.21 150.09 158.27 158.28,1011;1152,Carrigtohill;Middleton,67.544,yes,joined parishes: the books put the boundary between them elsewhere,
-1821,148.22 148.23 154.20 154.22,1013,Castlelyons,51.492,yes,near the 1841 census,4907
+1821,148.22 148.23 154.20 154.22 162.28,1013;1132,Castlelyons;Knockmourne,87.308,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,148.24 172.11,1177,St. Michael's,8.013,yes,same parish as in 1831,597
 1821,148.25 164.18 172.09,1050,Dunbulloge,68.055,yes,near the 1841 census,5090
 1821,148.26,1097,Killaspugmullane,7.529,yes,same parish as in 1831,
@@ -926,14 +915,14 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,150.23,977,Ballinadee,35.198,yes,near the 1841 census,2640
 1821,150.24 162.10,1071,Inishannon,29.264,yes,near the 1841 census,2990
 1821,150.25 162.12 162.17,999,Brinny,19.97,yes,near the 1841 census,1852
-1821,150.26,1041,Desertserges,63.696,yes,near the 1841 census,6327
+1821,150.26 162.20,1041,Desertserges,63.696,yes,a note in the 1821 census says which parish it is,
 1821,150.27 150.28,1106,Kilmaloda,29.8,yes,near the 1841 census,3334
 1821,150.29 156.02 156.03 164.01,1170,Ringrone,38.541,yes,near the 1841 census,5204
 1821,150.30 156.04,1196,Templetrine,19.746,yes,near the 1841 census,1950
 1821,150.31 158.14,1074,Island,12.844,no,"not the same ground, or not certain",1342
 1821,150.32,1187,Templebryan,4.903,yes,near the 1841 census,724
-1821,152.01,1039,Desert,3.193,yes,near the 1841 census,618
-1821,152.02,1116,Kilnagross,15.208,yes,same parish as in 1831,2000
+1821,152.01,1039,Desert,3.193,no,"not the same ground, or not certain",618
+1821,152.02,1116,Kilnagross,15.208,no,"not the same ground, or not certain",2000
 1821,152.03 158.12 158.13,1198,Timoleague,11.8,yes,near the 1841 census,1051
 1821,152.04,1165,Rathclarin,25.151,yes,near the 1841 census,2619
 1821,152.05,1077,Kilbrittain,19.441,yes,near the 1841 census,1547
@@ -945,7 +934,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,152.13 158.09,1108,Kilmeen,35.044,yes,printed beside its 1831 figure in the abstract of both,
 1821,152.14 152.26,1045,Drinagh,52.145,yes,near the 1841 census,4589
 1821,152.15 152.16,1056,Fanlobus,144.021,yes,near the 1841 census,8263
-1821,152.17 152.18,1128,Kinneigh,61.211,yes,near the 1841 census,5201
+1821,152.17 152.18,1128,Kinneigh,61.211,no,"not the same ground, or not certain",5201
 1821,152.20 152.21,962,Abbeystrowry,37.967,yes,near the 1841 census,4468
 1821,152.22,1018,Clear Island,6.333,yes,near the 1841 census,1052
 1821,152.23,1012,Castlehaven,43.255,yes,printed beside its 1831 figure in the abstract of both,5091
@@ -967,7 +956,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,154.18 158.01,1054;1062;1093;982;1038,Dunmahon;Glanworth;Kilgullane;Ballydeloughy;Derryvillane,78.526,yes,joined parishes: their printed figures add up,
 1821,154.19 156.22,986;1098,Ballyhooly;Killathy,34.166,yes,joined parishes: their printed figures add up,
 1821,154.21 156.32,1142,Litter,22.44,yes,near the 1841 census,1808
-1821,154.23,1136,Leitrim,28.851,yes,near the 1841 census,2579
+1821,154.23,1136,Leitrim,28.851,no,"not the same ground, or not certain",2579
 1821,154.24 154.25,998,Brigown,61.612,yes,near the 1841 census,6433
 1821,154.26,1150,Marshalstown,29.432,yes,near the 1841 census,2804
 1821,154.27 154.28,1089,Kildorrery,13.54,no,a parish beside it was not returned in 1821 and may be in this figure,
@@ -976,13 +965,11 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,156.01,1122,Kilroan,4.681,no,the 1831 figure does not confirm it,572
 1821,156.06,1204,Tullylease,33.605,no,"not the same ground, or not certain",3278
 1821,156.07,1125,Kilshannig,111.561,yes,near the 1841 census,9155
-1821,156.08,1107,Kilmeen,148.679,yes,same parish as in 1831,
+1821,156.08 156.13 156.14 164.30 164.31 180.05,1034;1046;1107;949,Cullen;Drishane;Kilmeen;Nohovaldaly,408.335,yes,joined parishes: every other parish of the barony is printed,
 1821,156.09,1049,Dromtarriff,61.542,yes,near the 1841 census,7157
 1821,156.10 166.01,1014,Castlemagner,31.595,yes,near the 1841 census,2281
 1821,156.11,1076,Kilbrin,51.355,yes,near the 1841 census,4855
 1821,156.12,1133,Knockatemple,18.679,yes,near the 1841 census,2048
-1821,156.13,949,Nohovaldaly,70.234,no,"not the same ground, or not certain",3848
-1821,156.14,1034,Cullen,55.464,yes,same parish as in 1831,
 1821,156.15 166.02,979,Ballyclogh,39.286,yes,near the 1841 census,3472
 1821,156.16,1023;1172,Clonmeen;Rosskeen,87.874,yes,joined parishes: their printed figures add up,
 1821,156.17,1022,Clonfert,251.216,yes,near the 1841 census,12634
@@ -991,7 +978,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,156.24,1008,Carrigleamleary,13.43,yes,near the 1841 census,1338
 1821,156.25,1003,Caherduggan,24.786,yes,near the 1841 census,1738
 1821,156.26 172.08,1206,Whitechurch,42.666,yes,near the 1841 census,3368
-1821,156.27,1067,Imphrick,16.636,yes,near the 1841 census,1459
+1821,156.27,1067,Imphrick,16.636,no,"not the same ground, or not certain",1459
 1821,156.28 166.06,985,Ballyhay,19.449,yes,near the 1841 census,1390
 1821,156.29 156.30,1044,Doneraile,82.793,yes,near the 1841 census,5468
 1821,156.31,1019,Clenor,17.266,yes,near the 1841 census,1289
@@ -1002,7 +989,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,158.04,1205,Wallstown,12.267,yes,near the 1841 census,889
 1821,158.05,1194,Templeroan,15.762,yes,near the 1841 census,1402
 1821,158.10,1192,Templeomalus,7.924,yes,near the 1841 census,1480
-1821,158.11,1193,Templequinlan,9.187,yes,near the 1841 census,1233
+1821,158.11,1193,Templequinlan,9.187,no,"not the same ground, or not certain",1233
 1821,158.15,1140,Lislee,26.08,yes,near the 1841 census,4318
 1821,158.16,1043,Donaghmore,1.275,yes,printed beside its 1831 figure in the abstract of both,
 1821,158.17,961,Abbeymahon,18.898,yes,near the 1841 census,3140
@@ -1028,15 +1015,14 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,160.16 160.17,1149,Marmullane,3.078,yes,near the 1841 census,453
 1821,160.18 160.19,1157,Monkstown,6.479,yes,near the 1841 census,804
 1821,160.20,1186,Templebreedy,10.845,yes,printed beside its 1831 figure in the abstract of both,1099
-1821,160.21 160.22 160.25 160.28 172.14,1006,Carrigaline,61.062,yes,near the 1841 census,6627
+1821,160.21 160.22 160.25 160.28 160.29 172.14,1006,Carrigaline,61.062,yes,the parish on the map takes in a place counted apart,
 1821,160.23,1112,Kilmoney,5.815,yes,near the 1841 census,771
 1821,160.24 160.34,1119,Kilpatrick,10.817,yes,near the 1841 census,1081
 1821,160.26,1138,Liscleary,17.422,yes,near the 1841 census,1432
 1821,160.27 172.19,1096,Killanully,8.347,yes,near the 1841 census,577
-1821,160.30 162.04 172.18,976,Ballinaboy,32.128,yes,same parish as in 1831,1904
+1821,160.30 160.35 162.04 162.11 164.02 164.09 172.18,976;1051;1131,Ballinaboy;Dunderrow;Knockavilly,83.855,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,160.32,1202,Tracton,23.78,yes,near the 1841 census,2627
 1821,160.33,984,Ballyfoyle,11.858,yes,near the 1841 census,1364
-1821,160.35 164.02,1051,Dunderrow,26.662,yes,printed beside its 1831 figure in the abstract of both,2116
 1821,160.36,1135,Leighmoney,11.375,yes,near the 1841 census,832
 1821,162.01,1189,Templemichael,8.365,yes,near the 1841 census,711
 1821,162.02,1035,Cullen,17.216,yes,same parish as in 1831,
@@ -1046,14 +1032,12 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,162.07,1162,Nohaval,10.534,yes,near the 1841 census,965
 1821,162.08,1130,Kinure,8.284,yes,near the 1841 census,1121
 1821,162.09,983,Ballyfeard,13.98,yes,near the 1841 census,1113
-1821,162.11 164.09,1131,Knockavilly,25.065,no,"not the same ground, or not certain",1733
 1821,162.14,1101,Killowen,5.112,yes,same parish as in 1831,222
 1821,162.15,1160,Murragh,35.46,yes,near the 1841 census,3175
 1821,162.16,1188,Templemartin,30.529,yes,near the 1841 census,2362
 1821,162.23,1029,Coole,4.663,yes,near the 1841 census,283
 1821,162.24,1154,Mogeely (Kinnatalloon),39.361,yes,near the 1841 census,2993
 1821,162.26,967,Aghern,14.099,yes,near the 1841 census,1198
-1821,162.28,1132,Knockmourne,35.816,yes,near the 1841 census,2989
 1821,162.29,990,Ballynoe,31.083,yes,near the 1841 census,2201
 1821,162.31,1129,Kinsale,1.703,no,the 1831 figure does not confirm it,66
 1821,164.03,1199,Tisaxon,6.636,yes,near the 1841 census,498
@@ -1068,11 +1052,10 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,164.23,1069,Inchigeelagh,183.854,yes,near the 1841 census,6103
 1821,164.24,1083,Kilcorney,35.851,yes,printed beside its 1831 figure in the abstract of both,1761
 1821,164.25,1118,Kilnamartery,47.217,yes,near the 1841 census,2782
-1821,164.26,1053;1114,Dunisky;Kilmurry,41.119,yes,joined parishes: the books' figures add up to the census figure,
-1821,164.27,1109,Kilmichael,84.488,yes,near the 1841 census,6250
+1821,164.26,1053;1114,Dunisky;Kilmurry,41.119,no,"not the same ground, or not certain",
+1821,164.27,1109,Kilmichael,84.488,no,"not the same ground, or not certain",6250
 1821,164.28,1144,Macloneigh,15.4,yes,near the 1841 census,1622
 1821,164.29,1020,Clondrohid,109.819,yes,near the 1841 census,6258
-1821,164.30 164.31,1046,Drishane,133.958,yes,near the 1841 census,6656
 1821,164.32,993,Ballyvourney,107.699,yes,near the 1841 census,4466
 1821,166.03,1079,Kilbroney,7.641,yes,near the 1841 census,788
 1821,166.04,1017,Churchtown,32.541,yes,near the 1841 census,2779
@@ -1088,7 +1071,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,172.10,1087,Kilcully,7.176,yes,near the 1841 census,488
 1821,172.12,1179,St. Nicholas',5.445,yes,city parish,1200
 1821,172.13,1175,St. Finbar's,42.164,yes,city parish,7625
-1821,172.16,1073,Inishkenny,15.995,yes,near the 1841 census,1390
 1821,172.20,1065,Holy Trinity,0.406,yes,city parish,
 1821,172.21,1181,St. Peter's,0.14,yes,city parish,
 1821,172.22,1180,St. Paul's,0.092,yes,city parish,
@@ -1127,7 +1109,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,178.06,956,Templenoe,131.486,yes,near the 1841 census,4160
 1821,178.07,913,Kilcrohane,258.128,yes,same parish as in 1831,8952
 1821,178.08 182.04,940,Knockane,234.726,yes,same parish as in 1831,4754
-1821,178.09 178.31,905,Glanbehy,123.351,yes,same parish as in 1831,2265
+1821,178.09 178.31 180.06 182.02 182.03 182.05 182.06,905;910;929,Glanbehy;Kilcolman;Killorglin,282.44,yes,joined parishes: every other parish of the barony is printed,
 1821,178.11 178.12,906,Kenmare,92.337,yes,near the 1841 census,4500
 1821,178.13,919,Kilgarvan,176.608,yes,near the 1841 census,3736
 1821,178.14,958,Tuosist,159.43,yes,near the 1841 census,7474
@@ -1168,14 +1150,12 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,180.33,953,Ratass,28.287,yes,near the 1841 census,2065
 1821,180.34 180.35,893,Currans,24.023,yes,near the 1841 census,1918
 1821,182.01,924,Killeentierna,41.598,yes,near the 1841 census,3106
-1821,182.02 182.03,910,Kilcolman,32.52,yes,near the 1841 census,3733
-1821,182.05 182.06,929,Killorglin,126.569,no,"not the same ground, or not certain",7649
 1821,182.07 182.08,937,Kiltallagh,19.248,yes,near the 1841 census,1153
 1821,182.09,918,Kilgarrylander,60.141,yes,same parish as in 1831,2199
 1821,186.01,810,Inch St. Lawrence,8.806,yes,near the 1841 census,901
 1821,186.02,773,Caherelly,11.137,yes,near the 1841 census,1199
 1821,186.03 192.33,803,Fedamore,27.314,yes,near the 1841 census,3894
-1821,186.04 198.06,774,Cahernarry,10.842,yes,near the 1841 census,1707
+1821,186.04 198.06,774,Cahernarry,10.842,no,"not the same ground, or not certain",1707
 1821,186.05,762;854,Ballybrood;Rathjordan,13.84,yes,near the 1841 census,1594
 1821,186.06 186.07,771,Caherconlish,33.175,yes,near the 1841 census,3169
 1821,186.08,844,Ludden,7.656,yes,near the 1841 census,764
@@ -1208,7 +1188,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,188.04 188.05,821,Kilfergus,66.445,yes,near the 1841 census,3844
 1821,188.06,833,Kilmoylan,61.143,yes,near the 1841 census,3103
 1821,188.07,856,Rathronan,73.349,yes,near the 1841 census,2879
-1821,188.09,823,Kilfinny,9.877,yes,printed beside its 1831 figure in the abstract of both,1157
+1821,188.09,823,Kilfinny,9.877,no,"not the same ground, or not certain",1157
 1821,188.10 192.28,769,Bruree,35.967,yes,printed beside its 1831 figure in the abstract of both,2782
 1821,188.11 188.12,759,Ballingarry,71.848,yes,printed beside its 1831 figure in the abstract of both,
 1821,188.13,827,Killagholehane,19.532,yes,near the 1841 census,1664
@@ -1226,7 +1206,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,188.31,768,Bruff,5.36,yes,same parish as in 1831,1486
 1821,188.32 192.07,748,Adare,48.425,yes,same parish as in 1831,3447
 1821,188.33 192.20 198.18,787,Crecora,12.207,yes,near the 1841 census,1284
-1821,190.01,795,Drehidtarsna,4.003,yes,printed beside its 1831 figure in the abstract of both,468
+1821,190.01,795,Drehidtarsna,4.003,no,"not the same ground, or not certain",468
 1821,190.02 192.22,831,Killonohan,8.416,yes,near the 1841 census,1064
 1821,190.03 190.19,801,Effin,21.299,yes,near the 1841 census,2006
 1821,190.04 192.18 194.01,835,Kilpeacon,4.912,yes,same parish as in 1831,
@@ -1422,7 +1402,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,212.16,1316,Buolick,28.847,yes,near the 1841 census,2611
 1821,212.17,1369;1401,Kilcooly;Lickfinn,49.342,yes,near the 1841 census,4095
 1821,212.18,1379,Killenaule,31.114,yes,printed beside its 1831 figure in the abstract of both,2035
-1821,212.19,1329;1359,Cooleagh;Graystown,41.956,yes,near the 1841 census,3111
+1821,212.19,1329;1359,Cooleagh;Graystown,41.956,no,"not the same ground, or not certain",3111
 1821,212.20,1334,Crohane,22.01,yes,near the 1841 census,1723
 1821,212.21,1355;1358,Garrangibbon;Grangemockler,30.521,yes,near the 1841 census,2268
 1821,212.22,1417;1453,Mowney;Templemichael,17.761,no,"not the same ground, or not certain",1295
@@ -1455,7 +1435,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,220.15,1220;1237,Crooke;Kilcop,9.436,yes,near the 1841 census,955
 1821,220.16,1247;1270,Kilmacomb;Rossduff,10.556,yes,near the 1841 census,928
 1821,220.17,1243,Killea,16.12,yes,printed beside its 1831 figure in the abstract of both,1766
-1821,220.18 228.10,1241,Kill St. Nicholas,12.863,yes,printed beside its 1831 figure in the abstract of both,1119
+1821,220.18 220.25 228.10,1241,Kill St. Nicholas,12.863,yes,a note in the 1821 census says which parish it is,
 1821,220.19,1225,Faithlegg,8.35,yes,same parish as in 1831,512
 1821,220.20,1267,Rathmoylan,10.064,yes,near the 1841 census,849
 1821,220.21,1219;1246;1262,Corbally;Kilmacleague;Monamintra,18.87,yes,near the 1841 census,1408
@@ -1477,9 +1457,8 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,222.13,1224,Dysert,21.838,yes,near the 1841 census,1466
 1821,222.21,1263,Monksland,8.519,yes,printed beside its 1831 figure in the abstract of both,1417
 1821,222.22,1232,Kilbarrymeaden,25.537,yes,near the 1841 census,3022
-1821,222.23,1216,Clonagam,20.724,yes,near the 1841 census,1112
+1821,222.23 222.25 222.26,1216;1228,Clonagam;Guilcagh,36.7,yes,joined parishes: the books put the boundary between them elsewhere,
 1821,222.24,1226,Fenoagh,15.135,yes,printed beside its 1831 figure in the abstract of both,1083
-1821,222.25 222.26,1228,Guilcagh,15.976,no,"not the same ground, or not certain",551
 1821,228.01,1285,Trinity Within,0.108,yes,city parish,
 1821,228.02,1286,Trinity Without,4.686,yes,city parish,2021
 1821,228.03,1275,St. Michael's,0.019,yes,city parish,
@@ -1492,9 +1471,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,228.12,1231,Kilbarry,10.585,yes,near the 1841 census,605
 1821,228.13,1244,Killoteran,11.141,yes,near the 1841 census,662
 1821,236.01,142,Skerry,106.453,yes,near the 1841 census,5349
-1821,236.02 236.03,135,Racavan,71.259,yes,near the 1841 census,4440
-1821,236.04 236.05 242.26,93,Connor,69.565,yes,near the 1841 census,7472
-1821,236.06,79,Ballyclug,33.474,yes,near the 1841 census,3621
+1821,236.02 236.03 236.04 236.05 236.06 236.07 242.26,79;93;135,Ballyclug;Connor;Racavan,174.298,yes,the parish on the map takes in a place counted apart,
 1821,236.08,106,Glenwhirry,46.055,yes,near the 1841 census,1524
 1821,236.10 236.11 236.12 242.25,74,Antrim,33.874,yes,near the 1841 census,2756
 1821,236.13 236.14 236.16,99;120,Donegore;Kilbride,49.607,yes,joined parishes: the books' figures add up to the census figure,
@@ -1526,7 +1503,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,238.29 296.14,85;121,Ballyrashane;Kildollagh,33.541,yes,joined parishes: the census counts them together,
 1821,238.30 238.31 296.15,87,Ballywillin,18.97,yes,near the 1841 census,1421
 1821,240.01 240.02 240.03 240.25,83,Ballymoney,94.524,yes,near the 1841 census,8745
-1821,240.04 240.26,130,Loughguile,122.42,yes,near the 1841 census,5955
+1821,240.04 240.26 240.27,122;130,Killagan;Loughguile,137.97,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,240.05,124,Kilraghts,20.849,yes,near the 1841 census,1542
 1821,240.07 240.08,145,Tickmacrevan,83.139,yes,near the 1841 census,3283
 1821,240.09 240.10,75,Ardclinis,63.159,yes,same parish as in 1831,1091
@@ -1538,7 +1515,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,240.22,138,Rasharkin,78.395,yes,near the 1841 census,7507
 1821,240.23 242.16 242.17 242.18 242.19 242.20 242.21 242.29,73;94;134,Ahoghill;Craigs;Portglenone,143.269,yes,near the 1841 census,21398
 1821,240.24,104,Finvoy,66.609,yes,near the 1841 census,6405
-1821,240.27,122,Killagan,15.55,yes,near the 1841 census,1333
 1821,240.28,111,Grange of Dundermot,12.154,yes,near the 1841 census,1092
 1821,242.01,123,Killead,94.043,yes,near the 1841 census,7032
 1821,242.02 242.03,115,Grange of Muckamore,16.551,yes,near the 1841 census,1488
@@ -1847,11 +1823,11 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,324.25 330.18,578-clontuskert,Clontuskert,62.442,yes,near the 1841 census,3711
 1821,324.26 326.31 326.32,563,Aughrim,29.439,yes,near the 1841 census,1669
 1821,324.27 328.03,611,Killalaghtan,48.173,yes,near the 1841 census,2757
-1821,324.28,607,Kilgerrill,27.688,yes,near the 1841 census,1443
+1821,324.28,607,Kilgerrill,27.688,no,"not the same ground, or not certain",1443
 1821,324.29 330.16,577,Clonfert,100.886,yes,near the 1841 census,5307
 1821,324.31 324.32 324.33 338.01,656,Oranmore,78.569,yes,near the 1841 census,5213
 1821,324.34,566,Ballynacourty,25.941,yes,printed beside its 1831 figure in the abstract of both,2714
-1821,324.35,614,Killeely,25.264,yes,near the 1841 census,1740
+1821,324.35 328.29 332.12,614,Killeely,25.264,yes,same parish as in 1831,
 1821,326.02 332.01,596,Kilchreest,13.792,yes,same parish as in 1831,1153
 1821,326.03,583,Drumacoo,7.962,yes,near the 1841 census,1254
 1821,326.04 328.31,626,Killora,21.753,yes,near the 1841 census,1344
@@ -2090,8 +2066,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,370.08,421,Skreen,53.831,yes,near the 1841 census,4103
 1821,370.09,396,Dromard,30.53,yes,near the 1841 census,2445
 1831,2.01 4.12,1616;1618,Ballinacarrig;Ballycrogue,12.01,yes,near the 1841 census,695
-1831,2.02 2.03,1622,Carlow,13.385,yes,near the 1841 census,1088
-1831,2.04,1623,Clonmelsh,12.724,yes,near the 1841 census,675
+1831,2.02 2.03 2.04 2.08 2.13,1622;1623;1657,Carlow;Clonmelsh;Urglin,38.812,yes,the parish on the map takes in a place counted apart,
 1831,2.05 4.01 90.01,1626,Cloydagh,20.136,yes,printed again by Lewis or the Parliamentary Gazetteer,1149
 1831,2.06,1631,Grangeford,14.153,yes,near the 1841 census,1027
 1831,2.07 2.22,1634,Kellistown,17.837,yes,near the 1841 census,768
@@ -2099,7 +2074,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,2.10 2.25 2.43 2.44,1644,Nurney,11.007,yes,printed again by Lewis or the Parliamentary Gazetteer,493
 1831,2.11,1646,Painestown,8.734,yes,near the 1841 census,202
 1831,2.12,1655,Tullowmagimma,16.474,yes,near the 1841 census,1179
-1831,2.13,1657,Urglin,12.703,yes,printed again by Lewis or the Parliamentary Gazetteer,935
 1831,2.15,1613,Aghade,6.761,yes,printed again by Lewis or the Parliamentary Gazetteer,436
 1831,2.16 2.17 4.13,1617,Ballon,14.941,yes,near the 1841 census,1112
 1831,2.18 2.31 4.28,1619,Ballyellin,20.038,yes,printed again by Lewis or the Parliamentary Gazetteer,753
@@ -2304,13 +2278,12 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,30.35 30.36,2028,Monasterevin,28.93,yes,near the 1841 census,2596
 1831,30.37,2035;2057,Nurney;Walterstown,13.233,yes,joined parishes: the books' figures add up to the census figure,
 1831,32.01,1972,Castledillon,4.473,yes,near the 1841 census,147
-1831,32.02 32.03,2007;2010,Kildrought;Killadoon,14.66,yes,near the 1841 census,715
+1831,32.02 32.03 32.12,1982;2007;2010,Donaghcumper;Kildrought;Killadoon,23.948,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1831,32.04,1979,Confey,4.573,yes,near the 1841 census,135
 1831,32.05 32.06,2024,Laraghbryan,32.6,yes,near the 1841 census,585
 1831,32.07 32.08,1900,Leixlip,12.91,yes,near the 1841 census,947
 1831,32.09,2047,Straffan,9.328,yes,near the 1841 census,849
 1831,32.10,2048,Taghadoe,16.767,yes,near the 1841 census,408
-1831,32.12,1982,Donaghcumper,9.287,yes,printed again by Lewis or the Parliamentary Gazetteer,706
 1831,32.13 32.14,2009,Kill,19.708,yes,near the 1841 census,853
 1831,32.15,1975;2026,Clonaghlis;Lyons,9.281,no,"not the same ground, or not certain",484
 1831,32.17,2037,Oughterard,11.692,no,"not the same ground, or not certain",460
@@ -2782,7 +2755,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,104.08 104.09,1698,Edermine,17.209,yes,near the 1841 census,1216
 1831,104.10 108.04,1712,Kilcormick,40.637,yes,near the 1841 census,2743
 1831,104.11 104.12,1725,Killincooly,18.507,yes,near the 1841 census,1180
-1831,104.13 108.06,1710,Kilcavan,38.461,yes,"the census says this parish had 2,593 people; Tara Hill is its own row",
+1831,104.13 104.23 104.28 108.06,1710;1745,Kilcavan;Kiltennell,55.563,yes,the parish on the map takes in a place counted apart,
 1831,104.14,1721,Killenagh,13.268,yes,near the 1841 census,736
 1831,104.15 104.16,1724,Killila,7.313,yes,near the 1841 census,485
 1831,104.17,1727,Killisk,16.372,yes,near the 1841 census,1388
@@ -2790,7 +2763,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,104.19 104.20,1735,Kilmuckridge,16.08,yes,near the 1841 census,1335
 1831,104.21,1731,Kilmallock,16.519,yes,near the 1841 census,1295
 1831,104.22,1737,Kilnamanagh,10.781,yes,near the 1841 census,920
-1831,104.23,1745,Kiltennell,17.102,yes,near the 1841 census,1067
 1831,104.24 104.25,1752,Meelnagh,16.895,yes,near the 1841 census,1062
 1831,104.26 108.13,1753,Monamolin,34.542,yes,near the 1841 census,2156
 1831,104.27 110.30,1785;1781,Skreen;St. Nicholas',10.465,yes,near the 1841 census,732
@@ -3313,8 +3285,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,166.46,953,Ratass,28.287,yes,near the 1841 census,2065
 1831,166.47 166.48,957,Tralee,18.915,yes,near the 1841 census,1944
 1831,172.01 176.01 180.39 180.40 194.46,747,Abington,122.998,yes,near the 1841 census,8017
-1831,172.02 176.14,774,Cahernarry,10.842,yes,near the 1841 census,1707
-1831,172.03,770,Caheravally,15.492,yes,near the 1841 census,1499
+1831,172.02 172.03 176.14,770;774,Caheravally;Cahernarry,26.334,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1831,172.04 176.06,776,Carrigparson,5.924,yes,near the 1841 census,568
 1831,172.05 178.41 182.02,787,Crecora,12.207,yes,near the 1841 census,1284
 1831,172.06,791,Derrygalvin,7.037,yes,near the 1841 census,730
@@ -3628,10 +3599,9 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,206.26,1260,Lisnakill,10.276,yes,near the 1841 census,637
 1831,206.27 208.04,1265,Newcastle,16.072,yes,near the 1841 census,1337
 1831,206.28,1268,Reisk,15.535,yes,near the 1841 census,1072
-1831,206.33 206.34,1216,Clonagam,20.724,yes,near the 1841 census,1112
+1831,206.33 206.34 206.37 206.38,1216;1228,Clonagam;Guilcagh,36.7,yes,joined parishes: the books put the boundary between them elsewhere,
 1831,206.35,1224,Dysert,21.838,yes,near the 1841 census,1466
 1831,206.36,1226,Fenoagh,15.135,yes,printed again by Lewis or the Parliamentary Gazetteer,1083
-1831,206.37 206.38,1228,Guilcagh,15.976,no,"not the same ground, or not certain",551
 1831,206.39,1232,Kilbarrymeaden,25.537,yes,near the 1841 census,3022
 1831,206.40 206.41,1250,Kilmoleran,8.052,yes,printed again by Lewis or the Parliamentary Gazetteer,235
 1831,208.02,1263,Monksland,8.519,yes,near the 1841 census,1417
@@ -3723,7 +3693,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,228.42,267,Tartaraghan,40.123,yes,near the 1841 census,6961
 1831,230.01 230.02 230.03 230.04,246,Ballymore,57.269,yes,near the 1841 census,9180
 1831,230.05 230.15,258,Killevy,113.987,yes,near the 1841 census,17156
-1831,230.11 230.12,252,Forkill,51.01,yes,near the 1841 census,7805
+1831,230.10 230.11 230.12,252,Forkill,51.01,yes,the parish on the map takes in a place counted apart,
 1831,234.01,92,Carrickfergus or St. Nicholas,68.298,yes,printed again by Lewis or the Parliamentary Gazetteer,
 1831,238.01 238.02,293,Castlerahan,41.77,yes,near the 1841 census,6518
 1831,238.03 238.26 240.05,296,Denn,46.963,yes,near the 1841 census,6611
@@ -3770,7 +3740,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,246.22 246.23,330,Clonmany,95.029,yes,near the 1841 census,6296
 1831,246.24,333,Culdaff,81.756,yes,near the 1841 census,5661
 1831,246.25,359,Mintiaghs or Barr of Inch,13.19,yes,near the 1841 census,334
-1831,246.26,334,Desertegney,30.661,yes,near the 1841 census,1802
+1831,246.26 246.29,334,Desertegney,30.661,yes,the parish on the map takes in a place counted apart,
 1831,246.27 246.28,335,Donagh,102.429,yes,near the 1841 census,4794
 1831,246.30 246.31,339,Fahan Lower,101.202,yes,near the 1841 census,4178
 1831,246.32,340,Fahan Upper,42.392,yes,near the 1841 census,2949
@@ -3801,7 +3771,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,248.27,367,Taughboyne,66.677,yes,near the 1841 census,5295
 1831,248.28 282.05 282.06 282.11 282.12 282.24 282.25 282.26,190;223,Ardstraw;Urney,298.841,yes,joined parishes: the books put the boundary between them elsewhere,
 1831,248.30 248.31,337,Donegal,94.346,yes,near the 1841 census,5575
-1831,248.32 248.33,338,Drumhome,144.78,yes,near the 1841 census,9199
+1831,248.32 248.33 248.38,338,Drumhome,144.78,yes,the parish on the map takes in a place counted apart,
 1831,248.34 248.35 264.01,237,Inishmacsaint,215.241,yes,near the 1841 census,12547
 1831,248.36 248.37,346,Kilbarron,97.291,yes,near the 1841 census,7604
 1831,248.39 262.29,242,Templecarn,186.001,yes,near the 1841 census,5419

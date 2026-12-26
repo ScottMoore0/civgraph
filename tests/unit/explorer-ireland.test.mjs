@@ -99,7 +99,7 @@ test('the density tables: each area once, its people those of the printed rows, 
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-5.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-6.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
 });
 
@@ -141,7 +141,11 @@ test('1821 and 1831: a printed row is with the parish whose ground it is, not th
     // The Grange of Doagh is with Ballyeaston in both years; St Doulagh's is in the Balgriffin of the map (the Gazetteer's 604).
     ['1831', 'Ballycor;Grange of Doagh;Rashee', 5892], ['1821', 'Ballycor;Grange of Doagh;Rashee', 5290], ['1831', 'Balgriffin', 604],
     // The census prints a row of Whitechurch twice, and Tara Hill apart from Kilkevin: its own notes give the whole parishes.
-    ['1831', 'Whitechurch', 2856], ['1831', 'Kilcavan', 2593],
+    ['1831', 'Whitechurch', 2856], ['1831', 'Kilcavan;Kiltennell', 2593 + 471 + 1137],
+    // A place counted apart is with the parish its ground is in: Rossnowlough, Desart (Desertserges by another name), East Passage, Old Abbey.
+    ['1831', 'Drumhome', 8501 + 1006], ['1821', 'Desertserges', 4932 + 1779], ['1821', 'Kill St. Nicholas', 1459 + 288], ['1821', 'Inishkenny', 1074 + 228], ['1821', 'Killeely', 1008 + 278 + 26],
+    // Portlaw is counted in Guilcagh in one census and drawn in Clonagam: together.
+    ['1821', 'Clonagam;Guilcagh', 2407], ['1831', 'Clonagam;Guilcagh', 3700], ['1821', 'Forgney;Noughaval', 2374 + 2326 + 1440],
     // Notes in the 1821 census: Clones takes in Ballytraboyne, Kilgeever Inishbofin, and part of Myshall is counted in Fennagh.
     ['1821', 'Clones', 20167], ['1821', 'Inishbofin;Kilgeever', 10243], ['1821', 'Ardoyne;Fennagh;Myshall', 6911],
     // The Commissioners of 1834 divide the same total in another way: 5,218 and 1,491.
