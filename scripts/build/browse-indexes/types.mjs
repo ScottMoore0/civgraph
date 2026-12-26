@@ -76,7 +76,7 @@
  * @typedef {{
  *   name?: string, candidate?: string, Candidate?: string, personId?: string | number, person_id?: string | number, personID?: string | number,
  *   sourcePersonId?: string, officialPersonIds?: (string | number)[], name_id?: string,
- *   party?: string | undefined, Party?: string, constituency?: string | undefined, gender?: string, Gender?: string, genderId?: string, Gender_Id?: string,
+ *   party?: string | undefined, Party?: string, partyId?: string, constituency?: string | undefined, gender?: string, Gender?: string, genderId?: string, Gender_Id?: string,
  *   elected?: boolean, counted_as_elected?: boolean, outcome?: string, status?: string,
  *   firstPrefs?: number, firstPref?: number, votes?: number,
  *   partyAsPrinted?: string, Party_As_Printed?: string, ballotDescription?: string, Ballot_Description?: string,

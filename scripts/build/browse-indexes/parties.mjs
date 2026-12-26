@@ -231,6 +231,11 @@ export function buildParties(partyIds, electionDetails) {
       if (key && !(key in partyNames)) partyNames[key] = party.slug;
     }
   }
+  // Every page a result is counted under is among the list's values, so a row that carries its party's id links by it
+  // (packages/core/src/party-browse-slugs.mjs partyPageSlug): a party whose every name is another's
+  // too ("Protestant Unionist" of 1985-97) is listed under its slug's words.
+  const linked = new Set(Object.values(partyNames));
+  for (const [slug, party] of Object.entries(details)) if (party.relatedElections.length && !linked.has(slug)) partyNames[normalizeName(slug)] ??= slug;
 
   return { parties: items, partyDetails: details, partyNames, folds };
 }

@@ -284,8 +284,8 @@ export async function renderContestResultPanel(item) {
     const party = !candidate.party || candidate.party === NO_LABEL
       ? noLabelHtml()
       : candidate.colour
-        ? partyLinkHtml(candidate.party, `<span class="browse-badge" style="border-color:${escapeAttr(candidate.colour)}">${escapeHtml(candidate.party)}</span>`)
-        : partyLinkHtml(candidate.party);
+        ? partyLinkHtml(candidate.party, `<span class="browse-badge" style="border-color:${escapeAttr(candidate.colour)}">${escapeHtml(candidate.party)}</span>`, candidate)
+        : partyLinkHtml(candidate.party, undefined, candidate);
     return `
       <tr${candidate.elected ? ' class="browse-contest__elected"' : ''}>
         <td>${contestPersonLink(candidate)}</td>
@@ -498,7 +498,7 @@ function renderPartySummaryTable(partySummary) {
     const noPoll = partyHadNoPoll(party);
     const unopposed = partyUnopposedSeats(party);
     return [
-      partyLinkHtml(party['party'] || '', party['colour'] ? `<span class="browse-badge" style="border-color:${escapeAttr(party['colour'])}">${escapeHtml(party['party'] || '')}</span>` : escapeHtml(party['party'] || '')),
+      partyLinkHtml(party['party'] || '', party['colour'] ? `<span class="browse-badge" style="border-color:${escapeAttr(party['colour'])}">${escapeHtml(party['party'] || '')}</span>` : escapeHtml(party['party'] || ''), party),
       formatNumber(party['stood']),
       formatNumber(party['seats']),
       ...(anyUnopposed ? [unopposed ? formatNumber(unopposed) : ''] : []),

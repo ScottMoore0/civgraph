@@ -174,7 +174,8 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   const factsModel = loadFactsModel(ROOT);
   const factsIndex = indexFactsModel(factsModel);
   const partyRegistry = /** @type {RegistryParty[]} */ (readJson('data/elections/parties/party_registry.json', { entities: [] }).entities || []);
-  const partySlugOf = browsePartySlugResolver(partyRegistry, partyNames, new Set(normalizeArray(partyRecords).map((p) => p.slug)));
+  const partyPages = new Set(normalizeArray(partyRecords).map((p) => p.slug));
+  const partySlugOf = browsePartySlugResolver(partyRegistry, partyNames, partyPages);
   const partyTitleOf = (/** @type {string} */ id) => normalizeArray(partyRecords).find((p) => p.slug === partySlugOf(id))?.title
     || partyRegistry.find((e) => e.id === id)?.name || id;
   const hopPages = loadHopPages();
@@ -289,6 +290,10 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
           person.elections.push(compactObject({
             ...context,
             party,
+            // The party page this contest opens, only where the wording alone would open another
+            // party's ("Republican" in the Dáil of 1923 is Sinn Féin): the link follows the record
+            // the results count the candidacy under, not the label.
+            partySlug: party && partyPages.has(candidate.partyId) && partyNames?.[normalizeName(party)] !== candidate.partyId ? candidate.partyId : undefined,
             // The label as printed (a newspaper's or report's) and the ballot paper description:
             // Browse shows them in its "As printed" column when the reader asks for it. An
             // inferred label carries its flag and evidence in both views.

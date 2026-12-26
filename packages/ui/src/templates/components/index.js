@@ -101,9 +101,10 @@ export function portrait(view, { className = '' } = {}) {
  * hex colour is written into the style attribute.
  * @param {Interpolation} name
  * @param {string | null} [colour]
+ * @param {string | null} [partyId]  the party's record, for a page that links the chip (Elections app party-links.js)
  */
-export function partyChip(name, colour) {
+export function partyChip(name, colour, partyId) {
   if (!name) return '';
   const safe = /^#[0-9a-f]{3,8}$/i.test(String(colour || '')) ? colour : null;
-  return html`<span class="cg-party">${safe ? html`<span class="cg-party__swatch"${attrs({ style: `--party-colour:${safe}` })}></span>` : ''}${name}</span>`;
+  return html`<span class="cg-party"${attrs({ 'data-party-id': partyId || null })}>${safe ? html`<span class="cg-party__swatch"${attrs({ style: `--party-colour:${safe}` })}></span>` : ''}${name}</span>`;
 }
