@@ -143,3 +143,13 @@ test('RLC-07 Galway Borough 1979: the three areas add up to the borough totals o
   }
   assert.deepEqual(sum, { seats: 12, 'meta.valid_poll': 13408, 'meta.total_poll': 13521, 'meta.spoiled': 113 });
 });
+
+test('RLC-08 no name or heading carries a maiden name: build_counts.py leaves them out, as most of these women are living', () => {
+  const maiden = /[([]\s*n[ée]e\b|\bn[ée]e\s+[\p{L}'’]+(?=[,)\]])/iu;
+  for (const { date, file, data } of sidecars) {
+    for (const text of [...(data.countDescriptions || []), ...data.candidates.map((c) => c.printedName || '')]) assert.doesNotMatch(text, maiden, `${date}/${file}`);
+  }
+  for (const file of ['person_id_merges.csv', 'person_id_confirmed_merges.csv']) {
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'data', 'elections', 'persons', file), 'utf8'), /Mulholland \(n[ée]e/i, file);
+  }
+});

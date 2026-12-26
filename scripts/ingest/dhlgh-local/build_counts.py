@@ -8,7 +8,7 @@ are elected as there are seats. Nothing is adjusted to make a sheet close. LEFT_
 that stay out, with the reason; any other failure stops the run.
 
 The sheets are matched to the contests on file by names and first preferences together, and keep the
-names and parties on file (after the source-checked fixes); the printed name is in printedName.
+names and parties on file (after the source-checked fixes); the printed name is in printedName, less any maiden name.
 
   python scripts/ingest/dhlgh-local/build_counts.py SOURCES_DIR [YEAR ...]   check and compare
   python scripts/ingest/dhlgh-local/build_counts.py SOURCES_DIR --write      also write the sidecars
@@ -128,6 +128,18 @@ NICKNAMES = [set(x.split()) for x in (
     'jennifer jenny',
     'eleanor ellen nora',
 )]
+
+
+MAIDEN = [(re.compile(r"\s*[(\[]\s*n[ée]e\s+[^)\]]+[)\]]", re.I), ''),  # Smith (nee Jones)
+          (re.compile(r"\s*\(n[ée]e\)\s+[\w'’]+", re.I), ''),  # Smith (Nee) Jones
+          (re.compile(r",?\s+NEE\s+[A-Z'’]+(?=,)"), '')]  # SMITH, NEE JONES, MARY
+
+
+def without_maiden_name(text):
+    """a name or heading as the count sheet prints it, less a maiden name: most of these women are living, and it is not shown"""
+    for pattern, put in MAIDEN:
+        text = pattern.sub(put, text)
+    return text
 
 
 def norm(name):
@@ -278,7 +290,7 @@ def sidecar(sheet, book):
         if out and any(run[out:]):
             problems.append(f"{held['name']}: votes after exclusion")
         run = run[:out] if out else run
-        person = {'id': str(i + 1), 'name': held['name'], 'party': held['party'], 'printedName': sheet['names'][i], 'counts': run}
+        person = {'id': str(i + 1), 'name': held['name'], 'party': held['party'], 'printedName': without_maiden_name(sheet['names'][i]), 'counts': run}
         if sheet['green'][i]:
             person['electedAt'] = next((k for k, v in enumerate(run, 1) if v >= meta['quota']), counts)
             person['electedOrder'] = order.index(i) + 1
@@ -309,7 +321,7 @@ def sidecar(sheet, book):
         'meta': {'electorate': meta['electorate'],
                  **({'total_poll': meta['valid_poll'] + meta['spoiled'], 'spoiled': meta['spoiled']} if 'spoiled' in meta else {}),
                  'valid_poll': meta['valid_poll'], 'quota': meta['quota'], 'seats': meta['seats']},
-        'countDescriptions': [re.sub('^Transfer Of', 'Transfer of', sheet['desc'][k]).replace('And Result', 'and Result') for k in range(2, counts + 1)],
+        'countDescriptions': [re.sub('^Transfer Of', 'Transfer of', without_maiden_name(sheet['desc'][k])).replace('And Result', 'and Result') for k in range(2, counts + 1)],
         'nonTransferable': totals[n][1:],
         'candidates': people,
     }, problems
