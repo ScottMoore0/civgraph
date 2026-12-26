@@ -9,12 +9,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 
 const ROOT = process.cwd();
 const SIDE = path.join(ROOT, 'data', 'database', 'election-source-enrichments.json');
 const BROWSE_ELECTIONS = path.join(BROWSE_DIR, 'elections.json');
 const OPEN_LICENCES = new Set(['CC BY-SA 4.0', 'CC BY 4.0']);
-const LOCAL = /(?:[A-Z]:\\|\\\\|C:\/Users\/|D:\/)/i;
 
 main();
 
@@ -29,7 +29,7 @@ function main() {
   assert(enrichments.length === 17, `Expected 17 enriched elections, found ${enrichments.length}.`);
   assert(datasetCount === 37, `Expected 37 election source datasets, found ${datasetCount}.`);
   assert(doc.counts?.elections === enrichments.length && doc.counts?.datasets === datasetCount, 'sidecar counts must match contents');
-  assert(!LOCAL.test(JSON.stringify(doc)), 'sidecar must not expose local filesystem paths');
+  assert(!namesLocalPlace(doc), 'sidecar must not expose local filesystem paths');
 
   const elections = readJson(BROWSE_ELECTIONS).items || [];
   const byKey = new Map(elections.map((/** @type {{ key?: string, id?: string, references?: unknown }} */ e) => [e.key || e.id, e]));

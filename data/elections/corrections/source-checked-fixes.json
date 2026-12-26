@@ -61,7 +61,7 @@
     "seanad-2020-official-2026-11-30": "Seanad General Election 2020: the five vocational panels checked count by count against the Seanad Returning Officer's count sheets and the results handbook (Houses of the Oireachtas, data.oireachtas.ie), and the two university seats against the handbook. Corrects the panel electorate and the University of Dublin electorate, adds the three Industrial and Commercial candidates the import left out, and corrects two party labels that a second source states.",
     "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29).",
     "ei-seanad-2026-11-29": "Seanad general elections of 1993 and 1997, held with the winners only: every candidate's first preferences from ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly), used with credit (owner, 29 Nov 2026), filled only where the page's winners are the members the Houses of the Oireachtas seat.",
-    "core-pdfs-2026-12-03": "Conflicts found by the core-PDFs pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
+    "journal-articles-2026-12-03": "Conflicts found by the journal-articles pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
     "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note).",
     "ina-locals-1991-2026-12-04": "The four 1991 local electoral areas imported with no candidates (Athlone in Westmeath, Drogheda Urban, Kilmacthomas, Manorhamilton), transcribed from the county and national papers' count reports read in the Irish Newspaper Archives (OCR text), each checked against a second paper and against IrelandElection.com, whose person ids they carry. IrelandElection.com's own figures had failed the fill rule of roi-local-2026-10-18 for all four; the papers settle each difference. Facts and citations only.",
     "w41-party-labels-2026-12-05": "Antrim Area B (local elections of 1977), shown under its import spreadsheet name (\"Lg77-ANT-Area-B\"), named as ARK Northern Ireland Elections names it and as its sibling areas are (owner approval, 5 Dec 2026).",
@@ -81,9 +81,9 @@
     "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
-    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
+    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the journal-articles extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
     "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Owner approval of 13 Dec 2026 (\"Research, fix if proved\"; both proved). Facts and citations only.",
-    "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only.",
+    "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the journal-articles extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only.",
     "w55-persons-2026-12-15": "Held labels and figures that the stage-5 journal articles questioned (w53 research, items A4, A6 and A7), settled on 15 Dec 2026 against the official results: Breand\u00e1n Mac Gearailt, Mid-Kerry 1985, stood without a party (Department of the Environment, Local Elections 1985, p. 76); the electorate of the European Parliament South constituency in 2009 was 802,696 (Department of the Environment, European Parliament Election Results 2009). Facts and citations only.",
     "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
@@ -116,7 +116,9 @@
     "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so.",
     "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers).",
     "byelection-party-2026-12-24": "The party of one candidate at the Galway West by-election of 22 May 2026, from the official results book (reported by the owner, 24 Dec 2026).",
-    "w67-ballot-names-2026-12-25": "Names that Civgraph had wrong, found in comparing the Statements of Persons Nominated printed in newspapers from 1965 to 1989 and settled by the official result booklets: Gerard McGettrick (Laganbank, 1985 and 1989), Samuel Miller (Limavady Town, 1985), and Joseph O'Hagan and Alister Black (Armagh, 1982). The other names on those notices are in data/elections/ballot-names.json."
+    "w67-ballot-names-2026-12-25": "Names that Civgraph had wrong, found in comparing the Statements of Persons Nominated printed in newspapers from 1965 to 1989 and settled by the official result booklets: Gerard McGettrick (Laganbank, 1985 and 1989), Samuel Miller (Limavady Town, 1985), and Joseph O'Hagan and Alister Black (Armagh, 1982). The other names on those notices are in data/elections/ballot-names.json.",
+    "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
+    "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it."
   },
   "records": [
     {
@@ -92794,6 +92796,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 24",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1954, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 15th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 9 candidates, first preferences adding up to the valid poll of 40,509, and 4 elected for 4 seats.",
@@ -92971,8 +92979,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 10128
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -92998,6 +93024,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 25",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1957, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 16th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 36,093, and 4 elected for 4 seats.",
@@ -93136,8 +93168,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 9024
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -93163,6 +93213,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 17",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1961, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 17th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 33,618, and 4 elected for 4 seats.",
@@ -93301,8 +93357,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 8405
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -93328,6 +93402,12 @@
           "publisher": "Wikipedia",
           "title": "Ceann Comhairle (automatic return of the outgoing Ceann Comhairle)",
           "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (April, 1965) for Eighteenth Dáil and Bye-Elections to Seventeenth Dáil (1961-1965), pp. 3 and 17",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1966)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/18thDail_April1965_ByeElections17th_1961_1965.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Patrick Hogan, the outgoing Ceann Comhairle, was returned automatically for Clare in 1965, but neither the imported file nor the Wikipedia count table laid over it has a row for him, so the seat count excluded him; the Oireachtas lists him as a member of the 18th D\u00e1il for Clare and ElectionsIreland shows him 'Returned automatically' in a 4-seat constituency. Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 34,399, and 4 elected for 4 seats.",
@@ -93466,8 +93546,26 @@
           "op": "set",
           "path": "meta.quota",
           "value": 8600
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Hogan",
+          "set": {
+            "Party_Name": "Irish Labour",
+            "Party_As_Printed": "Lab."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 2,
+        "candidates@Patrick Hogan": 1,
+        "elected@Patrick Hogan": 1,
+        "party@Patrick Hogan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His automatic return as the outgoing Ceann Comhairle is kept as it was."
     },
     {
       "batch": "official-records-2026-10-23",
@@ -240047,6 +240145,26 @@
         "url": "https://electionsireland.org/result.cfm?election=1961&cons=103",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 12",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Dictionary of Irish Biography, 'O'Riordan, Michael (Micheál; Mick)'",
+          "publisher": "Royal Irish Academy",
+          "url": "https://www.dib.ie/biography/oriordan-michael-micheal-mick-a9433",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Liam Weeks, 'We Don't Like (to) Party. A Typology of Independents in Irish Political Life, 1922-2007', vol. 24, no. 1 (2009), p. 26",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907180802551068",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 13 candidates, first preferences adding up to the valid poll of 32,124, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -240243,8 +240361,24 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5355
+        },
+        {
+          "op": "candidate",
+          "name": "Michael O'Riordan",
+          "set": {
+            "party": "Irish Workers' League",
+            "Party_As_Printed": "W.L."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@Michael O'Riordan": 3
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The volume prints W.L. and expands it as Workers' League. It is the Irish Workers' League: O'Riordan was its general secretary, and Weeks, from the newspapers of the day, lists the League's one candidate of 1961. The biography uses the name it took in March 1962, the Irish Workers' Party. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -240255,6 +240389,14 @@
         "url": "https://electionsireland.org/result.cfm?election=1961&cons=105",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 14",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 14 candidates, first preferences adding up to the valid poll of 33,572, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -240464,8 +240606,24 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5596
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Christle",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@Joseph Christle": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -241530,6 +241688,14 @@
         "url": "https://electionsireland.org/result.cfm?election=1957&cons=103",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 14",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 11 candidates, first preferences adding up to the valid poll of 31,927, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -241700,8 +241866,24 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5322
+        },
+        {
+          "op": "candidate",
+          "name": "John Murphy",
+          "set": {
+            "party": "Independent Unemployed Worker",
+            "Party_As_Printed": "Ind. U.W."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@John Murphy": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -242901,6 +243083,32 @@
         "url": "https://electionsireland.org/result.cfm?election=1954&cons=105",
         "accessed": "2026-09-12"
       },
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 12",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Nationalist and Leinster Times, 15 May 1954, p. 3 (Mr O'Riordan, candidate of the Irish Workers' League)",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CNT19540515.1.3",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Dictionary of Irish Biography, 'O'Riordan, Michael (Micheál; Mick)'",
+          "publisher": "Royal Irish Academy",
+          "url": "https://www.dib.ie/biography/oriordan-michael-micheal-mick-a9433",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Irish Independent, 28 April 1954, p. 8 (a meeting of the new party, Cine Gael; Myles Heffernan its candidate), and 10 May 1954, p. 10 (Cine Gael candidate for Dublin South-West); Evening Herald, 2 April 1954, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19540510.1.10",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 13 candidates, first preferences adding up to the valid poll of 43,651, and 5 elected for 5 seats.",
       "category": "gap-fill",
       "operations": [
@@ -243097,8 +243305,33 @@
           "op": "set",
           "path": "meta.quota",
           "value": 7276
+        },
+        {
+          "op": "candidate",
+          "name": "Michael O'Riordan",
+          "set": {
+            "party": "Irish Workers' League",
+            "Party_As_Printed": "I.W.L."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Myles Heffernan",
+          "set": {
+            "party": "Cine Gael",
+            "Party_As_Printed": "C.G."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "all": 1,
+        "party@Michael O'Riordan": 3,
+        "party@Myles Heffernan": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The newspaper was read in the search extracts of the Irish Newspaper Archives, not on the page. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961. The newspapers were read in the search extracts of the Irish Newspaper Archives, not on the page. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -274665,7 +274898,7 @@
       "sourceNote": "Gallagher's Irish Elections 1922-44 records Patrick O'Reilly as the County Cavan Farmers' Party candidate; the Houses of the Oireachtas members' database files him as Clann na Talmhan. Civgraph shows him as an Independent, as Gallagher's table groups him and ElectionsIreland gives him.",
       "category": "party",
       "operations": [],
-      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research: C:/Users/scomo/Documents/civgraph-sources/decisions-2026-10-30/Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
+      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research note Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
     },
     {
       "batch": "party-labels-followup-2026-10-30",
@@ -274687,7 +274920,7 @@
       "sourceNote": "Gallagher's Irish Elections 1922-44 records Patrick O'Reilly as the County Cavan Farmers' Party candidate; the Houses of the Oireachtas members' database files him as Clann na Talmhan. Civgraph shows him as an Independent, as Gallagher's table groups him and ElectionsIreland gives him.",
       "category": "party",
       "operations": [],
-      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research: C:/Users/scomo/Documents/civgraph-sources/decisions-2026-10-30/Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
+      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research note Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -274731,7 +274964,7 @@
       ],
       "reason": "Londonderry elected 7 members in 1973, not 6: Glenn Barr, Michael Canavan and Sheena Conn were elected at the last count with John Hume, Hugh Logue, Leslie Morrell and William Douglas, as the Chief Electoral Officer's result sheet gives (quota 8,308 on a valid poll of 66,463).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -274799,7 +275032,7 @@
       ],
       "reason": "Belfast West elected 6 members in 1973, not 5: 70,791 electors, 44,208 votes polled, 2,834 invalid, a valid poll of 41,374 and a quota of 5,911, as the Chief Electoral Officer's result sheet gives; the contest had carried the valid poll as its total poll. Hugh Smyth reached the quota at the second stage and was elected, not excluded, and Bob Cooper and Desmond Gillespie were elected at the last count. The West Belfast Loyalist Coalition of 1973 is named in this contest's note and on its three candidates' ballot descriptions; each keeps the party they held.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -274915,7 +275148,7 @@
       ],
       "reason": "Armagh's 1975 totals had been shifted one row: 90,640 electors, 61,399 votes polled, 2,011 invalid and 59,388 valid, with a quota of 7,424 for 7 seats, as the Chief Electoral Officer's result sheet gives. Alister Black, Thomas Carson, Herbert Whitten and Hugh News were elected with Seamus Mallon, Michael Armstrong and Douglas Hutchinson; Patrick O'Hanlon was not. Read from the booklet's page image: John Maginnis received 61.95 at the third stage (not 61.65), Alister Black had 6,188.22 after the fifth (not 6,188.29) and Paddy O'Hanlon 5,206.16 after the sixth (not 5,206.10).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
       "additionalSources": [
         {
           "title": "Convention Elections 1975: result sheets, p. 15",
@@ -274995,7 +275228,7 @@
       ],
       "reason": "Belfast West elected 6 members in 1975, not 5 (quota 5,103 on a valid poll of 35,720). Jean Coulter reached the quota and was elected, not excluded, and Bob Cooper, Joe Hendron and Hugh Smyth were elected at the last count with John Laird and Paddy Devlin, as the Chief Electoral Officer's result sheet gives; Desmond Gillespie was not elected. Jean Coulter stood in Belfast West on 1 May 1975 as an Official Unionist candidate of the United Ulster Unionist Council, not for Vanguard: the Chief Electoral Officer's results booklet, Walker, Elliott and Flackes and The Irish Press agree. Tom Conaty's label in Belfast West, 1 May 1975, is Independent: the Chief Electoral Officer's results booklet, Walker and The Irish News agree. He was chairman of the Central Citizens' Defence Committee, not a unionist.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -275130,7 +275363,7 @@
       ],
       "reason": "Armagh elected 7 members in 1982, not 8: 95,610 electors, 63,982 votes polled, 2,078 invalid and 61,904 valid, quota 7,739, as the Chief Electoral Officer's result sheet and summary sheet give. Hugh News was elected at the last count; Jim Speers was excluded at the eleventh stage and was not elected. Read from the booklet's page image: William Jeffrey had 1,942.20 after the second stage (not 1,942.00), and at the sixth stage (O'Hagan's exclusion) Tom French received 197.53 and Patrick O'Hanlon 107.54; the two transfers had been swapped. William Jeffrey received 136.20 at the second stage (McCusker's surplus), not 136.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Jim O'Hagan is Joseph Benignus O'Hagan, and Allister Black is Alister Black: the result booklet, the notice and Walker's volume agree on both. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Jim O'Hagan is Joseph Benignus O'Hagan, and Allister Black is Alister Black: the result booklet, the notice and Walker's volume agree on both. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 9",
@@ -276310,7 +276543,7 @@
       ],
       "reason": "Will Glendinning and Thomas Passmore were elected with Gerry Adams and Joe Hendron; William Dickson was not. The count here had stopped at the sixth stage: the seventh (Mary McMahon's votes) and eighth (Alex Maskey's votes) are added from the Chief Electoral Officer's result sheet, at the end of which Passmore had 5,165.55, Glendinning 5,163.20 and Dickson 4,918.60.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Rows are the imported rows unchanged except Status/Occurred_On_Count on Glendinning, Passmore, McMahon and Maskey, plus added count 7-8 rows; ids renumbered in file order."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Rows are the imported rows unchanged except Status/Occurred_On_Count on Glendinning, Passmore, McMahon and Maskey, plus added count 7-8 rows; ids renumbered in file order."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -276374,7 +276607,7 @@
       ],
       "reason": "Belfast South's 1982 totals had been garbled: 66,683 electors, 38,712 votes polled, 1,243 invalid, 37,469 valid and a quota of 6,245 for 5 seats, as the Chief Electoral Officer's result sheet gives. David Cook, Edgar Graham and Jim Kirkpatrick were elected with Martin Smyth and Stuart McCrea.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -276427,7 +276660,7 @@
       ],
       "reason": "Belfast East had 78,340 electors in 1975 (51,133 votes polled, a 65.27% poll), as the Chief Electoral Officer's result sheet gives; the contest had carried the 1982 electorate of 74,273. David Bleakley, Joshua Cardwell and Eileen Paisley were also elected with William Craig, Reg Empey and Oliver Napier; the contest had marked only three of its six members. William Elliott's label in Belfast East, 1 May 1975, is Independent, as the Chief Electoral Officer's results booklet, Walker and two newspapers print it; ARK has Independent Loyalist.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276498,7 +276731,7 @@
       ],
       "reason": "John Ferguson, Frank Millar and William Morgan were also elected for Belfast North at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. Tommy Lyttle's label in Belfast North, 28 June 1973, is Loyalist, as the Chief Electoral Officer's results booklet, Walker and The Irish Press print it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276560,7 +276793,7 @@
       ],
       "reason": "Nelson Elder, Herbert Kirk and Reginald Magee were also elected for Belfast South at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276617,7 +276850,7 @@
       ],
       "reason": "Norman Agnew, David Bleakley and Oliver Napier were also elected for Belfast East at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. William Annon's label in Belfast East, 28 June 1973, is Loyalist, as the Chief Electoral Officer's results booklet, Walker and the Irish Independent print it. Samuel Smyth's label in Belfast East, 28 June 1973, is Independent Loyalist, as the Chief Electoral Officer's results booklet and Walker print it and The Irish Press reported.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276685,7 +276918,7 @@
       ],
       "reason": "Austin Ardill, Kennedy Lindsay and Peter McLachlan were also elected for South Antrim at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 8 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276724,7 +276957,7 @@
       ],
       "reason": "Thomas Carson, Douglas Hutchinson and Hugh News were also elected for Armagh at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276771,7 +277004,7 @@
       ],
       "reason": "William Brownlow, Robert Campbell, Charles Mulholland and Bertie McConnell were also elected for North Down at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276810,7 +277043,7 @@
       ],
       "reason": "Cecil Harvey, Herbert Heslip and Eddie McGrady were also elected for South Down at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276858,7 +277091,7 @@
       ],
       "reason": "Thomas Daly, John Taylor and Harry West were also elected for Fermanagh and South Tyrone at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 2 of its 5 members elected. Jack Hassard's label in Fermanagh and South Tyrone, 28 June 1973, is Independent: the Chief Electoral Officer's results booklet and Walker agree. He had left the Northern Ireland Labour Party and was not a unionist candidate.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276912,7 +277145,7 @@
       ],
       "reason": "Paddy Duffy and Aidan Larkin were also elected for Mid-Ulster at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276960,7 +277193,7 @@
       ],
       "reason": "William Annon, Lloyd Hall-Thompson and William Morgan were also elected for Belfast North at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. Noel Trimble's label in Belfast North, 1 May 1975, is Independent Loyalist, as the Chief Electoral Officer's results booklet, Walker and two newspapers print it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -277006,7 +277239,7 @@
       ],
       "reason": "Thomas Burns was also elected for Belfast South at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277037,7 +277270,7 @@
       ],
       "reason": "David Allen and William Wright were also elected for North Antrim at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277068,7 +277301,7 @@
       ],
       "reason": "Kennedy Lindsay and George Morrison were also elected for South Antrim at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 6 of its 8 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277115,7 +277348,7 @@
       ],
       "reason": "John Brooke, Bertie McConnell, Charles Poots and John Taylor were also elected for North Down at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277171,7 +277404,7 @@
       ],
       "reason": "Brian Faulkner and Herbert Heslip were also elected for South Down at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected. Read from the booklet's page images: Peter (Edward H.) Brush held 6,520.56 at the fourth and fifth stages (not 6,520.46), and Anthony Williamson received 6.38 at the seventh stage, for 1,937.40 (not 6.83 and 1,937.46).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Convention Elections 1975: result sheets, p. 19 and 20",
@@ -277206,7 +277439,7 @@
       ],
       "reason": "John McKay was also elected for Fermanagh and South Tyrone at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 5 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277237,7 +277470,7 @@
       ],
       "reason": "Michael Canavan and James McClure were also elected for Londonderry at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277294,7 +277527,7 @@
       ],
       "reason": "Paddy Duffy, Robert Overend and Esmond Thompson were also elected for Mid-Ulster at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. Mid-Ulster had 58,549 votes polled and 2,080 invalid (80,806 electors, 56,469 valid, quota 8,068); the contest had carried 61,549 and 5,080. Read from the booklet's page image: Duncan Pollock had 2,284.02 after the second stage (2,264 + 20.02), not 2,284.04.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Convention Elections 1975: result sheets, p. 25",
@@ -277345,7 +277578,7 @@
       ],
       "reason": "Roy Beggs, Cecil Cousley and Sean Neeson were also elected for North Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 8 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277376,7 +277609,7 @@
       ],
       "reason": "Dorothy Dunlop and Addie Morrow were also elected for Belfast East at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277439,7 +277672,7 @@
       ],
       "reason": "Paul Maguire, Paschal O'Hare and George Seawright were also elected for Belfast North at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 2 of its 5 members elected. Read from the booklet's page images: Joe Austin had 4,104.69 after the fifth and sixth stages (4,088.46 + 16.23), not 4,101.69, and George Seawright 6,119.08 at the fourteenth, not 61,119.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 14 and 16",
@@ -277489,7 +277722,7 @@
       ],
       "reason": "William Bleakes and John Cushnahan were also elected for North Down at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 6 of its 8 members elected. Read from the booklet's page image: Patrick Doherty had 2,567.73 after the sixth stage (2,566.73 + 1), the figure transferred at his exclusion, not 2,587.73.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 20",
@@ -277531,7 +277764,7 @@
       ],
       "reason": "George Graham and Jim Wells were also elected for South Down at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277570,7 +277803,7 @@
       ],
       "reason": "Raymond Ferguson, Ivan Foster and Ken Maginnis were also elected for Fermanagh and South Tyrone at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 2 of its 5 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277601,7 +277834,7 @@
       ],
       "reason": "Gregory Campbell and Hugh Logue were also elected for Londonderry at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277647,7 +277880,7 @@
       ],
       "reason": "Mary McSorley and Danny Morrison were also elected for Mid-Ulster at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 6 members elected. John Dunlop stood for the United Ulster Unionist Party, not Vanguard: the book names him among the UUUP's twelve 1982 candidates (the other eleven are already UUUP here), and Wikipedia gives his party as the UUUP from 1975 to 1984. Francis McElwee's ninth-stage total was 6,334.80 (6,333.65 + 1.15), not minus 6,334.80.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
         "arith-audit-2026-11-11"
@@ -291201,6 +291434,12 @@
           "publisher": "Irish Republican Digital Archive (archive.org)",
           "url": "https://archive.org/details/march-9fb9313bc7",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil and Bye-Elections to Twentieth Dáil (1973-1977), pp. 3 and 58",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so.",
@@ -291216,8 +291455,24 @@
             "partyBasis": "printed Sinn F\u00e9in; the registered Sinn F\u00e9in of 1971-77 was the Official organisation (Walker, Parliamentary Election Results in Ireland 1918-92, p. 100)",
             "Party_Name": "Sinn F\u00e9in (Official)"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Ite Ni Chionnaith",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@Tomas MacGiolla": 1,
+        "party@Ite Ni Chionnaith": 4
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -291348,7 +291603,14 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "additionalSources": [],
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil, pp. 3 and 22",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
       "category": "party-labels",
       "operations": [
@@ -291360,8 +291622,24 @@
             "Party_As_Printed": "SFWP",
             "Party_Name": "Sinn F\u00e9in The Workers' Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@Tomas MacGiolla": 1,
+        "party@John Montgomery": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -291588,7 +291866,14 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "additionalSources": [],
+      "additionalSources": [
+        {
+          "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil, pp. 3 and 49",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+          "accessed": "2026-12-26"
+        }
+      ],
       "reason": "The ballot read Sinn F\u00e9in The Workers' Party: the registered name changed from Sinn F\u00e9in on 21 February 1977 (Walker's legend), Walker prints SFWP. The import's bare 'Sinn F\u00e9in' read as the Provisional party.",
       "category": "party-labels",
       "operations": [
@@ -291600,8 +291885,24 @@
             "Party_As_Printed": "SFWP",
             "Party_Name": "Sinn F\u00e9in The Workers' Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Seamus Costello",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@John McManus": 1,
+        "party@Seamus Costello": 2
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -292030,6 +292331,12 @@
           "publisher": "Royal Irish Academy",
           "url": null,
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 11",
+          "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "Sinn F\u00e9in (the Provisional party) stood seven candidates, none elected, 16,894 first preferences (An Phoblacht/Republican News, 25 February 1982): McElwaine, O'Connell, Lynch, Burke, McGirl, Browne and Doyle. Sinn F\u00e9in was not a registered party, so the ballot showed no description (official results). Sinn F\u00e9in is shown as an inferred label.",
@@ -292045,8 +292352,24 @@
             "partyBasis": "Sinn F\u00e9in candidate (An Phoblacht/Republican News, 25 February 1982, p. 6); unregistered, so the ballot showed no description",
             "Party_Name": "Sinn F\u00e9in"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Brigid Makowski",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
         }
-      ]
+      ],
+      "figureSources": {
+        "party@Joseph O'Connell": 2,
+        "party@Brigid Makowski": 5
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -294996,7 +295319,7 @@
         },
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, p. 7",
-          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
           "accessed": "2026-11-11"
         }
@@ -307645,7 +307968,7 @@
       "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/newry-and-armagh.json",
       "source": {
         "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, p. 29",
-        "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+        "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
         "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
         "accessed": "2026-11-11"
       },
@@ -362488,7 +362811,7 @@
         },
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 34 (Strangford)",
-          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
           "kind": "official",
           "accessed": "2026-12-12"
@@ -365954,7 +366277,7 @@
       ]
     },
     {
-      "batch": "core-pdfs-2026-12-03",
+      "batch": "journal-articles-2026-12-03",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/1925-12-06/irish-free-state.json",
       "source": {
         "title": "John Coakley, 'Ireland's Unique Electoral Experiment: The Senate Election of 1925', Irish Political Studies 20(3) (2005), pp. 231-269, at pp. 239, 244, 263 and 266 (doi:10.1080/07907180500359327)",
@@ -457983,7 +458306,7 @@
       "additionalSources": [
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 24 (North Antrim)",
-          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
           "kind": "official",
           "accessed": "2026-12-12"
@@ -481007,7 +481330,7 @@
       "alsoBatches": [
         "w64-papers-2026-12-23"
       ],
-      "internalNote": "First preferences: William Redmond 6,623. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: William Redmond 6,623. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -481222,7 +481545,7 @@
       "alsoBatches": [
         "w64-papers-2026-12-23"
       ],
-      "internalNote": "First preferences: William Redmond 7,687. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: William Redmond 7,687. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -481509,7 +481832,7 @@
           "accessed": "2026-12-23"
         }
       ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Vincent Rice 6,575. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Vincent Rice 6,575. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026.",
       "alsoBatches": [
         "arith-audit-2026-11-11",
         "w64-papers-2026-12-23"
@@ -481896,7 +482219,7 @@
           "accessed": "2026-12-23"
         }
       ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Henry Harrison 1,919, John McCabe 1,610, Gerald Tench 315. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Henry Harrison 1,919, John McCabe 1,610, Gerald Tench 315. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026.",
       "alsoBatches": [
         "arith-audit-2026-11-11",
         "w64-papers-2026-12-23"
@@ -481955,7 +482278,7 @@
       ],
       "reason": "Billy Bell, Seamus Close and Gordon Mawhinney were also elected for South Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 7 of its 10 members elected. This Frank Millar is Frank Millar junior (born 1954), UUP candidate for South Antrim at the 1982 Assembly election and for Belfast West in 1987, not his father, who was elected for North Belfast as an Independent Unionist on the same day in 1982. Given the id 89297-jr, which the registry joins to his 1984 Belfast South Assembly by-election (Wikipedia: Frank Millar Jr). Nothing in the results changes. George Herron was not a candidate of the Ulster Unionist Party. The official sheet describes him as U.U. and the party's six candidates as O.U.P.; the Belfast News-Letter lists him twice as an Independent Unionist. Without his 1,797 votes the party has 188,277 votes, the 29.7% that articles on the election print for it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheet read on the page image; the News-Letter seen in search extracts of the Irish Newspaper Archives. Owner approval of 23 Dec 2026, on a second source.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheet read on the page image; the News-Letter seen in search extracts of the Irish Newspaper Archives. Owner approval of 23 Dec 2026, on a second source.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
         "w64-papers-2026-12-23"
@@ -482059,6 +482382,12 @@
           "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
           "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
           "accessed": "2026-12-23"
+        },
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', vol. 25, no. 4 (2010), entry 'Socialist Party of Ireland III'",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "accessed": "2026-12-26"
         }
       ],
       "reason": "The ballot read Sinn Féin The Workers' Party: the registered name changed from Sinn Féin on 21 February 1977 (Walker's legend), Walker prints SFWP and the official 1981 results print S.F.W.P.. The import's bare 'Sinn Féin' read as the Provisional party. Matt Merrigan and Billy Keegan stood for the Socialist Labour Party, not as Independents: the official return prints (S.L.P.), the party named on the ballot paper. Its table gives the party seven candidates, 7,107 votes and one seat.",
@@ -482099,11 +482428,28 @@
             "Party_As_Printed": "S.L.P.",
             "Party_Name": "Socialist Labour Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Eamonn Farrell",
+          "set": {
+            "party": "Socialist Party of Ireland",
+            "Party_As_Printed": "S.P."
+          }
         }
       ],
       "alsoBatches": [
-        "w64-papers-2026-12-23"
-      ]
+        "w64-papers-2026-12-23",
+        "w68-party-labels-2026-12-26"
+      ],
+      "figureSources": {
+        "party@Proinsias de Rossa": 1,
+        "party@Michael Kenny": 1,
+        "party@Matthew Merrigan": 3,
+        "party@William Keegan": 3,
+        "party@Eamonn Farrell": 3
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. S.P. is the Socialist Party of Ireland founded in January 1971, registered 1978 to 1982, which stood in 1981 (Coakley); not the later Socialist Party."
     },
     {
       "batch": "party-research-2026-11-02",
@@ -482169,11 +482515,27 @@
             "Party_As_Printed": "S.L.P.",
             "Party_Name": "Socialist Labour Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
       ],
       "alsoBatches": [
-        "w64-papers-2026-12-23"
-      ]
+        "w64-papers-2026-12-23",
+        "w68-party-labels-2026-12-26"
+      ],
+      "figureSources": {
+        "party@Mick Finnegan": 1,
+        "party@Tomas MacGiolla": 1,
+        "party@Ivor Nolan": 3,
+        "party@John Montgomery": 3
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "arith-audit-2026-11-11",
@@ -482236,7 +482598,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: John Horgan 2,452. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: John Horgan 2,452. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482260,7 +482622,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: James Coburn 5,666. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: James Coburn 5,666. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482284,7 +482646,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: Richard McDonnell 1,142. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: Richard McDonnell 1,142. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482308,7 +482670,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: John Keating 2,654. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: John Keating 2,654. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482356,9 +482718,24 @@
             "Party_Name": "Independent Labour",
             "Party_Colour": ""
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard McIntyre",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
       ],
-      "internalNote": "Official volume read on the page images (pp. 21, 50, 54); the newspapers seen in search extracts of the Irish Newspaper Archives. The book prints press figures, so its Labour total is 186,412. Owner approval of 23 Dec 2026, on a second source."
+      "internalNote": "Official volume read on the page images (pp. 21, 50, 54); the newspapers seen in search extracts of the Irish Newspaper Archives. The book prints press figures, so its Labour total is 186,412. Owner approval of 23 Dec 2026, on a second source. Read on the page image. Owner's \"I approve\", 26 Dec 2026.",
+      "figureSources": {
+        "party@Noel C Browne": 4,
+        "party@Gerard McIntyre": 1
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ]
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482403,9 +482780,24 @@
             "Party_As_Printed": "S.L.P.",
             "Party_Name": "Socialist Labour Party"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Curley",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
         }
       ],
-      "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026."
+      "internalNote": "Read on the page image. Owner's \"Fix these\", 23 Dec 2026. Read on the page image. Owner's \"I approve\", 26 Dec 2026.",
+      "figureSources": {
+        "party@Noel C Browne": 1,
+        "party@John Curley": 1
+      },
+      "alsoBatches": [
+        "w68-party-labels-2026-12-26"
+      ]
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482451,6 +482843,1130 @@
         }
       ],
       "internalNote": "Noel Thomas stood for Independent Ireland: the official book prints \"Thomas, Noel (IndI)\" and gives IndI as Independent Ireland. The import had Identity Ireland, another party. Reported by the owner, 24 Dec 2026; the other 16 candidates' parties agree with the book."
+    },
+    {
+      "batch": "w67-ballot-names-2-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/local-government/1986-05-21/erne-east.json",
+      "source": {
+        "title": "Statement of Persons Nominated and Notice of Poll, Erne East by-election to Fermanagh District Council, 21 May 1986, read from the page image",
+        "publisher": "Fermanagh Herald, 26 April 1986, p. 9 (page supplied by Phelim Birch)",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Erne East (District Electoral Area)",
+          "publisher": "Wikipedia (citing The Impartial Reporter)",
+          "url": "https://en.wikipedia.org/w/index.php?title=Erne_East_(District_Electoral_Area)&oldid=1390992081",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "names",
+      "figureSources": {
+        "candidates@Sheila Reihill": 1,
+        "candidates@Thomas Johnston": 1,
+        "candidates@Brian McCaffrey": 1
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Reihill",
+          "set": {
+            "candidateName": "Sheila Reihill",
+            "Firstname": "Sheila",
+            "Surname": "Reihill"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Johnston",
+          "set": {
+            "candidateName": "Thomas Johnston",
+            "Firstname": "Thomas",
+            "Surname": "Johnston"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "McCaffrey",
+          "set": {
+            "candidateName": "Brian McCaffrey",
+            "Firstname": "Brian",
+            "Surname": "McCaffrey"
+          }
+        }
+      ],
+      "internalNote": "The Electoral Office's result sheet prints only REIHILL, JOHNSTON and McCAFFREY. The notice gives Sheila Mary Reihill, Thomas Johnston and Brian McCaffrey, and Wikipedia's table of the by-election has the same three names with the sheet's votes (3,210, 3,082 and 1,269). John Reihill, SDLP, stood in Erne East in 1985. Wikipedia dates the poll 28 May 1986; the notice and the sheet give 21 May. The Impartial Reporter page it cites was not seen."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/carlow-kilkenny.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 14",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Nolan",
+          "set": {
+            "party": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/cavan.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 43",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick O'Reilly",
+          "votes": 3597,
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The candidate of 3,597 first preferences; the other Patrick O'Reilly, of Fine Gael, had 4,280."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/cork-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 27",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Biggane",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/donegal-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 45",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John J Nugent",
+          "set": {
+            "party": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/kerry-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 29",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Finucane",
+          "set": {
+            "party": "Clann na Talmhan",
+            "Party_As_Printed": "C.-T."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/meath.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 21",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Election notice of Matt Cullen, 'Young Ireland, Independent', Meath, general election of 18 May 1954 (image)",
+          "publisher": "Irish Election Literature",
+          "url": "https://irishelectionliterature.com/2011/09/22/matt-cullen-young-ireland-1954-general-election-meath/",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Matthew Cullen",
+          "set": {
+            "party": "Young Ireland",
+            "Party_As_Printed": "Y.I."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Matthew Cullen": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. His own notice calls him 'Young Ireland, Independent'. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1954-05-18/monaghan.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (May, 1954) for Fifteenth Dáil and Bye-Elections to Fourteenth Dáil (1951-1954), pp. 3 and 46",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1955)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Haslett",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/cork-south.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 29",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Dineen",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/cork-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 26",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Florence Wycherley",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/donegal-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 46",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Frank Morris",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/kerry-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 30",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Finucane",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/limerick-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 32",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Martin Ward",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/monaghan.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 47",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Houston",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1957-03-05/roscommon.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil and Bye-Elections to Fifteenth Dáil (1954-1957), pp. 3 and 42",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1957)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Jack McQuillan",
+          "set": {
+            "party": "Independent Republican",
+            "Party_As_Printed": "Ind. Rep."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/dublin-county.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 23",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Seán Dunne",
+          "set": {
+            "party": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/dublin-north-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 10",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', vol. 25, no. 4 (2010), entry 'Christian Democratic Party'",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Seán Loftus",
+          "set": {
+            "party": "Christian Democrat",
+            "Party_As_Printed": "C.D."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Seán Loftus": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. Coakley: Loftus stood under this label in 1961, before he founded the party in January 1962. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/dublin-south-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Election advertisement of Noël Browne, National Progressive Democrats, Dublin South-East, general election of 1961",
+          "publisher": "Irish Election Literature",
+          "url": "https://irishelectionliterature.com/2018/08/23/keep-the-doctor-in-the-house-noel-browne-national-progressive-democrats-1961-general-election-dublin-south-east/",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Dictionary of Irish Biography (2009), vol. 1, 'Browne, Noël'",
+          "publisher": "Royal Irish Academy and Cambridge University Press",
+          "url": null,
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel C Browne",
+          "set": {
+            "party": "National Progressive Democrat",
+            "Party_As_Printed": "N.P.D."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Noel C Browne": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. He and Jack McQuillan founded the party in May 1958 and left it for Labour in November 1963. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/kerry-north.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 27",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Finucane",
+          "set": {
+            "party": "Independent Farmer",
+            "Party_As_Printed": "Ind. Far."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1961-10-04/roscommon.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (October, 1961) for Seventeenth Dáil and Bye-Elections to Sixteenth Dáil (1957-1961), pp. 3 and 39",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1962)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Dictionary of Irish Biography (2009), vol. 6, 'McQuillan, John (Jack)'",
+          "publisher": "Royal Irish Academy and Cambridge University Press",
+          "url": null,
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Jack McQuillan",
+          "set": {
+            "party": "National Progressive Democrat",
+            "Party_As_Printed": "N.P.D."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Jack McQuillan": 2
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. He and Noël Browne founded the party in May 1958 and left it for Labour in November 1963. The party has its own source beside the volume, as he asked for the 13 of 1954 to 1961."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1981-06-11/dublin-south.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1981) for Twenty-Second Dáil, pp. 3 and 24",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1981)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', vol. 25, no. 4 (2010), entry 'Socialist Party of Ireland III'",
+          "publisher": "Irish Political Studies",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Denis O'Connor",
+          "set": {
+            "party": "Socialist Party of Ireland",
+            "Party_As_Printed": "S.P."
+          }
+        }
+      ],
+      "figureSources": {
+        "party@Denis O'Connor": 1
+      },
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. S.P. is the Socialist Party of Ireland founded in January 1971, registered 1978 to 1982, which stood in 1981 (Coakley); not the later Socialist Party."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/cork-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Lane",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/dublin-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 21",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Curley",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Anthony O'Hara",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/dn-laoghaire.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 29",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Marion Kennedy",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Osgur Breathnach",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-02-18/limerick-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1982) for Twenty-Third Dáil, pp. 3 and 36",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1982)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Gilligan",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-05-25/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (November, 1982) for Twenty-Fourth Dáil and Bye-Elections to Twenty-Third Dáil (March-November 1982), pp. 3 and 57",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1983)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Tomas MacGiolla",
+          "set": {
+            "party": "Workers' Party",
+            "Party_As_Printed": "W.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026. The volume says the name changed from Sinn Féin The Workers' Party on 30 April 1982."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-11-24/cork-south-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (November, 1982) for Twenty-Fourth Dáil, pp. 3 and 15",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1983)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Lane",
+          "set": {
+            "party": "Irish Republican Socialist Party",
+            "Party_As_Printed": "I.R.S.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1982-11-24/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (November, 1982) for Twenty-Fourth Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1983)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/cork-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel Murphy",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dublin-north-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 23",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Alison Larkin",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dublin-south-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 25",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Deirdre Buggle",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Wall",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Bridin O'Connor",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jean Roche",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/dn-laoghaire.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 30",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Ann McGoldrick",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/kerry-south.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 34",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Marcus Counihan",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/limerick-east.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 37",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Declan O'Lehane",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1987-02-17/wicklow.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (February, 1987) for Twenty-Fifth Dáil, pp. 3 and 50",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1987)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Liam de Siuin",
+          "set": {
+            "party": "Green Alliance/Comhaontas Glas",
+            "Party_As_Printed": "G.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1989-06-15/cork-north-central.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1989) for Twenty-Sixth Dáil, pp. 3 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1990)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/26thDail_June1989.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel Murphy",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1989-06-15/dublin-west.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1989) for Twenty-Sixth Dáil, pp. 3 and 28",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1990)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/26thDail_June1989.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Montgomery",
+          "set": {
+            "party": "Communist Party of Ireland",
+            "Party_As_Printed": "C.P.I."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/cork-north-central.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 13",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Gerry Duffy",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/donegal-north-east.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 17",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Doherty",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/dublin-north-west.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 23",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joe MacDonough",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1992-11-25/wicklow.json",
+      "source": {
+        "title": "Dáil General Election, November, 1992: Election Results and Transfer of Votes in the General Election for the Twenty-Seventh Dáil, pp. 5 and 49",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1993)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Hartnett",
+          "set": {
+            "party": "Christian Centrist Party",
+            "Party_As_Printed": "C.C.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1994-11-10/cork-south-central.json",
+      "source": {
+        "title": "28th Dáil General Election, June, 1997: Election Results and Transfer of Votes, pp. 5 and 72",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1998)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Brian McEnery",
+          "set": {
+            "party": "Natural Law Party",
+            "Party_As_Printed": "N.L.P."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
+    },
+    {
+      "batch": "w68-party-labels-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1997-06-06/kerry-south.json",
+      "source": {
+        "title": "28th Dáil General Election, June, 1997: Election Results and Transfer of Votes, pp. 5 and 33",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1998)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
+        "accessed": "2026-12-26"
+      },
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Gleeson",
+          "set": {
+            "party": "South Kerry Independent Alliance",
+            "Party_As_Printed": "S.K.I.A."
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
       "batch": "parliamentary-returns-2026-12-25",

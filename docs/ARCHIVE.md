@@ -9,8 +9,8 @@ Persons Nominated OCR (`archive/ocr/`) and assorted working files
 
 ## Where it went
 
-- **Offline copy:** `E:\civgraph-archive\archive\` (789 files). Every file is listed
-  with its SHA-256 in `E:\civgraph-archive\MANIFEST.sha256`; the copy was checked
+- **Offline copy:** the owner's offline archive (789 files). Every file is listed
+  with its SHA-256 in its `MANIFEST.sha256`; the copy was checked
   against the repository file by file before removal.
 - **Git history:** the last commit that holds it is `ba274cc564`. Until the history is
   cut, any file can be read back with
@@ -31,12 +31,12 @@ The tag `leaflet-main-before-maplibre-root-20260612` still pins the Leaflet main
 read `archive/ocr/`. Point them at the offline copy:
 
 ```sh
-CIVGRAPH_ARCHIVE_DIR=E:/civgraph-archive/archive node scripts/review/match-spn-ocr-candidates.mjs
+CIVGRAPH_ARCHIVE_DIR=<archive folder> node scripts/review/match-spn-ocr-candidates.mjs
 ```
 
 ## `analysis/` stays for now
 
-`analysis/` was copied to `E:\civgraph-archive\analysis\` (502 files, in the same
+`analysis/` was copied to the offline archive (502 files, in the same
 manifest) but is still in the repository: civgraph.net serves it (for example
 `/analysis/border-poll-dry-run/README.md` returns 200), because `.cfignore` lists it
 and Cloudflare does not honour that, while `scripts/build/clean-for-pages.sh` does not
@@ -57,7 +57,7 @@ five working files of the superseded `apply_person_ids.py` (`ambiguous_cases.jso
 same two copies, under their old paths, and in `docs/scripts-archived.sha256`; the last commit
 that holds them is the parent of the commit that removed them.
 
-- **Copies:** `E:\civgraph-archive\scripts-archived\` and `D:\civgraph-archive\scripts-archived\`,
+- **Copies:** two in the owner's offline archive,
   each with its own `SHA256SUMS`; both were checked file by file before the removal.
 - **List:** `docs/scripts-archived.sha256` (path and SHA-256 of each).
 - **Git history:** the last commit that holds them is `da1d684738`:

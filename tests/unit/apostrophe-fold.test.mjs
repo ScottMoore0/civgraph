@@ -1,5 +1,5 @@
 // Curly apostrophes read as the straight one (owner-approved 12 Nov 2026; measured in
-// C:\Users\scomo\civgraph-apostrophe-impact\REPORT.txt):
+// the apostrophe report):
 //   - the name key (packages/core/src/election-domain.mjs normalizeName and its map-app copies),
 //     which matches a candidate to the previous result and count sheets to candidates;
 //   - search (packages/core/src/format.js foldSearchText), on the stored search columns and the

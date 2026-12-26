@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DIR = 'data/elections-source/data/elections/';
 const read = (/** @type {string} */ f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
 /** @typedef {string | { id: string, page: string }} Cited */
-/** @type {{ sources: Record<string, { title: string, publisher: string }>, contests: Record<string, { source: Cited[], confirmedBy: Cited[], candidates: Record<string, string> }> }} */
+/** @type {{ sources: Record<string, { title: string, publisher: string, url?: string, kind?: string }>, contests: Record<string, { source: Cited[], confirmedBy: Cited[], candidates: Record<string, string> }> }} */
 const FILE = read('data/elections/ballot-names.json');
 
 /** A contest before and after the names are laid over it, as the build reads it. @param {string} file */
@@ -57,7 +57,7 @@ test('the ballot name is added to every count row, and nothing else of the candi
       names += 1;
     }
   }
-  assert.equal(names, 63);
+  assert.equal(names, 64);
 });
 
 test('a name with no row in its contest stops the build', () => {
@@ -87,4 +87,28 @@ test('the four people whose names were wrong are shown by the right one, with th
     const c = candidate(file, name);
     assert.deepEqual([c.displayName, c.nameAsPrinted], [shown, printed], file);
   }
+});
+
+// The provenance build (ballotPaperLayer) lists a source with a kind among the contest's sources; the result
+// sheets have none, their contests citing them already.
+test('every notice that prints a name is credited: it has a registered kind, and gives its paper, date and page', () => {
+  const notices = [FILE, read('data/elections/ballot-descriptions.json')].flatMap((f) => Object.entries(/** @type {typeof FILE.sources} */ (f.sources)))
+    .filter(([, s]) => /page supplied by/.test(s.publisher));
+  assert.equal(notices.length, 33);
+  for (const [id, s] of notices) {
+    assert.equal(s.kind, 'official', id);
+    assert.match(s.publisher, /^[A-Z][\w ]+, \d{1,2} [A-Z][a-z]+ \d{4}, p\. \d+ \(/, id);
+  }
+  for (const [file, c] of Object.entries(FILE.contests)) {
+    for (const cited of c.source) {
+      const s = FILE.sources[typeof cited === 'string' ? cited : cited.id];
+      assert.ok(s?.kind || /result sheet|results/i.test(String(s?.title)), `${file}: ${JSON.stringify(cited)}`);
+    }
+  }
+});
+
+test('Erne East, May 1986: the three candidates have the forenames the notice prints', () => {
+  const file = `${DIR}local-government/1986-05-21/erne-east.json`;
+  const names = summarizeCandidateRows(contest(file).after.Constituency.countGroup).map((c) => c.name).filter((n) => n !== 'Non-transferable');
+  assert.deepEqual(names.sort(), ['Brian McCaffrey', 'Sheila Reihill', 'Thomas Johnston']);
 });

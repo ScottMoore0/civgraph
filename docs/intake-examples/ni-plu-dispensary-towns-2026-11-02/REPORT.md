@@ -4,7 +4,7 @@
 
 Batch `ni-plu-dispensary-towns-2026-11-02`, 2026-11-02. Generated from `batch.json` on 2026-11-06 by `node scripts/intake/intake.mjs report`; edit the manifest, not this file.
 
-Three dispensary-district editions (1 Apr 1921, 1 Apr 1924, 1 Jan 1929) built on the pre-1923 electoral divisions, six Towns Improvement Act town editions (1921-1959), and the Poor Law Unions' end refined to the abolition of the boards on 30 Sep 1948. Describes what the hand-written apply.py and UPLOAD.txt of D:\civgraph-intake\ni-plu-dispensary-towns-2026-11-02 did; applied in 2fc8ce45e1.
+Three dispensary-district editions (1 Apr 1921, 1 Apr 1924, 1 Jan 1929) built on the pre-1923 electoral divisions, six Towns Improvement Act town editions (1921-1959), and the Poor Law Unions' end refined to the abolition of the boards on 30 Sep 1948. Describes what the hand-written apply.py and UPLOAD.txt of ni-plu-dispensary-towns-2026-11-02 did; applied in 2fc8ce45e1.
 
 Nothing in this batch is pushed, uploaded or published without the owner's approval in chat. Commit locally, then stop and ask.
 

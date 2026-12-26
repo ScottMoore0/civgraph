@@ -2,7 +2,7 @@
 
 > **Status: current, 2026-11-06.** The standard way to describe and apply a data batch.
 > Replaces the hand-written `upload.ps1`, `UPLOAD.txt`, `post-upload.txt`, `HANDOFF.md`
-> and `apply.py` each batch in `D:\civgraph-intake\` used to carry.
+> and `apply.py` each batch in the intake folder used to carry.
 
 A batch is a folder holding the batch's data and one manifest, `batch.json`, which says
 what the batch adds to the repository, what it sends to R2, what follows the upload, and
@@ -160,7 +160,7 @@ check results, all generated from the manifest. It replaces `UPLOAD.txt`,
   `post-upload.txt`. `tests/intake/upload.test.mjs` pins that equivalence.
 
 ```sh
-node scripts/intake/intake.mjs plan D:/civgraph-intake/batch-2026-11-05 \
+node scripts/intake/intake.mjs plan <intake folder>/batch-2026-11-05 \
   --manifest docs/intake-examples/batch-2026-11-05/batch.json
 ```
 
@@ -172,7 +172,7 @@ Each has its generated `REPORT.md` beside it.
 
 ## Differences from the specification
 
-`D:\civgraph-intake\site-restructure-2026-11-06\intake-framework-spec.md` was written before this framework. Closed since: `personalData`, source `rights`, `approvals`, `preparedBy`, `kinds`, the address scan, the SHA256SUMS lock, state records, `init` and `status`. Kept on purpose:
+`intake-framework-spec.md` (6 Nov 2026) was written before this framework. Closed since: `personalData`, source `rights`, `approvals`, `preparedBy`, `kinds`, the address scan, the SHA256SUMS lock, state records, `init` and `status`. Kept on purpose:
 
 - **Operations name the repository's own steps** (`copy-files`, `maps-json-patch`, `election-sources`, `corrections`, `r2-fgb`, `r2-tree`, `r2-cache-control`, `r2-pmtiles`, `stamp-cache-tokens`, `switch-to-cdn`, `thumbnails`, `command`) rather than the spec's generic `copy`, `copy-tree`, `patch-json`, `map-entries`, `add-layers`, `r2-put`: each maps onto exactly one existing script, and the two past batches replay byte for byte.
 - **Free batch layout**: paths are relative to the batch folder, so past batches work without moving files into `staged/` and `patches/`; only `state/` is fixed.
@@ -270,7 +270,7 @@ processes mocked: nothing touches R2 or the network.
 
 ## Starting a new batch
 
-1. Make the batch folder under `D:\civgraph-intake\` and put the data in it.
+1. Make the batch folder under the intake folder and put the data in it.
 2. `init <dir> --title ...` writes a draft `batch.json` with `repo.baseCommit` set to HEAD; fill in its sources, `personalData` and operations (or copy an example; add `"$schema"` pointing at
    `scripts/intake/batch.schema.json` for editor completion).
 3. `validate`, `plan`, `stage`; once reviewed, `validate --lock`; then `stage --write`; build (`npm run rebuild`) and check.

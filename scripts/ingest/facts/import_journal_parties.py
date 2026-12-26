@@ -4,11 +4,11 @@ journal-offices source class approved 3-5 Dec 2026): facts only, each cited to i
 volume, issue, year, page and DOI; no text of an article is held.
 
 Inputs (staged extractions, outside the repository), the party_fact rows of:
-  --stage2   core-pdfs-catalogue/stage2 (facts.csv, comparison.csv): Coakley's minor parties (IPS 25, 2010),
+  --stage2   journal-articles-catalogue/stage2 (facts.csv, comparison.csv): Coakley's minor parties (IPS 25, 2010),
              the 1998-2000 Irish political data and other articles
-  --stage3   core-pdfs-catalogue/stage3 (facts.csv, comparison.csv): the Irish political data yearbooks and the
+  --stage3   journal-articles-catalogue/stage3 (facts.csv, comparison.csv): the Irish political data yearbooks and the
              EJPR Political Data Yearbook, 1988-2020
-  --stage4   core-pdfs-catalogue/stage4 (facts.csv, comparison.csv): the OCR'd articles
+  --stage4   journal-articles-catalogue/stage4 (facts.csv, comparison.csv): the OCR'd articles
   --catalogue  the articles' catalogue (catalogue.sqlite), for DOIs
   --records    a records build (its SQLite file): the persons a tenure or an affiliation names
   --report     where the list of every fact and what became of it is written, with the conflicts for the owner

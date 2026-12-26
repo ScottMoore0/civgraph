@@ -110,7 +110,8 @@ function main() {
       // a council's committees wait behind a button of the offices list (site/browse/lists.js)
       councilCommittee: office.kind === 'council-committee' || undefined,
       jurisdiction: JURISDICTIONS[office.jurisdiction] || office.jurisdiction,
-      kind: KIND_LABELS[office.kind] || office.kind,
+      // a town clerk is an official of a council, not of the state
+      kind: office.kind === 'official' && institution.kind === 'council' ? 'Council officer' : KIND_LABELS[office.kind] || office.kind,
       party: partySlug ? partyTitle(partySlug) : undefined,
       partySlug: partySlug || undefined,
       holderCount: holders.length,

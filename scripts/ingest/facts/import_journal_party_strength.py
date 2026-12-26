@@ -3,7 +3,7 @@
 The yearbooks of Irish Political Studies print, each year, the seats every party held in the Dáil, the Seanad,
 the European Parliament, the Northern Ireland Assembly, the Northern Ireland seats in the Commons and each
 Northern Ireland district council at the year's end (a "state of the parties"). The stage-5 extraction holds 706
-such rows in 46 tables (core-pdfs-catalogue stage5, facts.csv). The owner said yes on 17 Dec 2026 to adding them
+such rows in 46 tables (journal-articles-catalogue stage5, facts.csv). The owner said yes on 17 Dec 2026 to adding them
 after checking them (w58-facts).
 
 Each table was checked, against its total and against a second record of the same date (CHECKS below): the

@@ -11,7 +11,7 @@
  */
 
 const SCOPES = /** @type {Record<string, number>} */ ({ 'this contest': 3, 'same section': 2, article: 1 });
-const CITED = new Set(['wikipedia-citation', 'bibliography', 'web-check', 'correction']);
+const CITED = new Set(['wikipedia-citation', 'bibliography', 'web-check', 'correction', 'ballot-paper']);
 
 /** Whether everything a source was compared for, or supplied, is the electorate. @param {string[] | undefined} what */
 export const onlyElectorate = (what) => Boolean(what?.length) && /** @type {string[]} */ (what).every((w) => w === 'electorate');

@@ -119,7 +119,7 @@
     {
       "prefix": "data/parliament/words/",
       "rationale": "Static word and phrase count shards for the Words in parliament explorer (apps/words/): unigram and bigram uses per chamber, year, party and language, top speakers per term, speakers' distinctive terms and autocomplete lists. Aggregate counts only; no debate text. Added in the same commit as its upload (publish batch 2026-11-03), which goes ahead only with the site owner's approval in chat.",
-      "evidence": "Built by E:/civgraph-parliament/words/tools/build_shards.py from the final speeches/ records (README.md and LEDGER.md there), rebuilt 2026-11-03 without the Stormont Papers sample (tools/exclude_body.py --body stormont; no Stormont rows in meta.json, any series or the speaker index): 15,051 files, 425 MB. Speaker index from official ids (oireachtas:, niassembly:, ukparliament:) and Civgraph person ids only; no TheyWorkForYou member data; crosswalk.csv not published.",
+      "evidence": "Built from the final speeches/ records (README.md and LEDGER.md there), rebuilt 2026-11-03 without the Stormont Papers sample (tools/exclude_body.py --body stormont; no Stormont rows in meta.json, any series or the speaker index): 15,051 files, 425 MB. Speaker index from official ids (oireachtas:, niassembly:, ukparliament:) and Civgraph person ids only; no TheyWorkForYou member data; crosswalk.csv not published.",
       "rights": "Oireachtas (Open Data) PSI Licence (Dail, Seanad); Open Parliament Licence v3.0 (Commons 1803-2026, Lords); OGL v3.0 (NI Assembly from 2012-09); NI Assembly 1998-07 to 2012-08 is NI Assembly Commission Parliamentary copyright, counts only, published with the owner's agreement."
     },
     {

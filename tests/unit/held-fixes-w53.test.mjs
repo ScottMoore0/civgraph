@@ -1,5 +1,5 @@
 // Wave 53, stream w53-held-fixes (owner approvals of 12 Dec 2026, "Proved ones" and Duigenan "Change to 17 Mar 1735";
-// standing approval 2 for Devonshire): the held figures, labels and dates the core-PDFs stage-5 conflicts showed wrong.
+// standing approval 2 for Devonshire): the held figures, labels and dates the journal-articles stage-5 conflicts showed wrong.
 // - Ards East (Ards), 7 June 2001: uncontested, missing; its own contest file, six members returned unopposed;
 // - Dail 1973: the 13 Aontacht Eireann candidates (12,321 first preferences) and Des Foley (non-party);
 // - Dail 1989: Bernard Markey (Fine Gael, Louth); NI Assembly 1998: Wright and Beattie (Independent Unionist);
