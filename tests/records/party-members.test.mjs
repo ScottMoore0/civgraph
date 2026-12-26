@@ -119,7 +119,7 @@ test('the members view: limits, an unknown party, a party without names', { skip
   assert.equal(page.status, 200);
   assert.equal(page.body.limit, 1000);
   assert.ok(page.body.members.length <= 1000);
-  assert.deepEqual(page.body.columns, ['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title']);
+  assert.deepEqual(page.body.columns, ['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title', 'partySlug']);
   const missing = await get(parties, '/_api/parties?slug=no-such-party-at-all&view=members');
   assert.equal(missing.status, 404);
   assert.deepEqual(partyNames({ title: ' Fianna Fáil ', knownAliases: ['Fianna Fail', '', null, 'Fianna Fáil'] }), ['Fianna Fáil', 'Fianna Fail']);

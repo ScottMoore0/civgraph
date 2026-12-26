@@ -24,7 +24,7 @@
  * never a step's input in the trace (build-records-db.mjs ownFile); a build removes those of runs no
  * step record names any more.
  */
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -38,6 +38,19 @@ const API = Symbol.for('civgraph.recordsReadTracer.units');
 /** The tracer's unit API, when the process is traced. @returns {TracerUnits | null} */
 function tracer() {
   return /** @type {TracerUnits | undefined} */ (/** @type {Record<symbol, unknown>} */ (/** @type {unknown} */ (globalThis))[API]) || null;
+}
+
+/**
+ * Write a step's plan (records:build's side) and answer its file. A build's first write: a fresh
+ * checkout has no build folder yet, and GitHub's test run stopped here from 30 November 2026.
+ * @param {string} dir the build folder
+ * @param {UnitPlanFile} plan
+ */
+export function writeUnitPlan(dir, plan) {
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `units-plan-${plan.step}.json`);
+  writeFileSync(file, `${JSON.stringify(plan)}\n`);
+  return file;
 }
 
 /**
