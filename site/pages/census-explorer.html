@@ -163,7 +163,7 @@
     table.data thead th { background: var(--surface-alt); color: var(--heading); font-weight: 600; vertical-align: bottom; white-space: normal; min-width: 70px; }
     .book-differences { margin-top: 14px; }
     .book-differences caption { text-align: left; font-weight: 600; padding: 6px 9px; }
-    .book-differences td:last-child, .book-differences td:nth-child(2) { text-align: left; }
+    table.book-differences :is(th, td):is(:nth-child(2), :last-child) { text-align: left; }
     table.data thead th:first-child { background: var(--surface-alt); }
     table.data .est { background: var(--est-bg); color: var(--est-text); }
     .est-badge { display: inline-block; background: var(--est-bg); color: var(--est-text); border-radius: 5px; padding: 1px 6px; font-size: .74rem; font-weight: 700; }

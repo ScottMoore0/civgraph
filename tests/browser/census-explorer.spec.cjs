@@ -201,7 +201,7 @@ test.describe('Census Explorer', () => {
 
     await page.getByRole('button', { name: /^Show the figures for .* by parish, town and village, 1821/ }).click();
     await expect(viewer).toContainText('of 3,233 rows');
-    await viewer.getByLabel('Search').fill('aghade');
+    await viewer.getByLabel('Search').fill('kernanstown');
     await expect(viewer.locator('table.data tbody tr')).toHaveCount(1);
   });
 });
