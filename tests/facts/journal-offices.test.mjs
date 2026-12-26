@@ -80,8 +80,8 @@ test('the committed tenures: an end and a still-in-post date never together, eve
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), `${p.personId} ${p.displayName}: registered here but holds nothing here`);
   // the owner's rule (4 Dec 2026): a peer named only by his title is not registered (as the Irish Parliament import).
-  // Duke is the forename of Duke Crofton, esq., of Lakefield (Thom's Directory 1857, p. 890)
-  for (const p of persons) assert.ok(p.displayName === 'Duke Crofton' || !/^(the\s+)?(\d+\w*\s+)?(duke|earl|marquess|marquis|viscount|lord|baron)\b/i.test(p.displayName), `${p.displayName}: title only`);
+  // Duke is the forename of Duke Crofton, esq., of Lakefield (Thom's Directory 1857, p. 890); a younger son is Lord with his own name
+  for (const p of persons) assert.ok(['Duke Crofton', 'Lord John T. Browne', 'Lord Maurice Fitzgerald'].includes(p.displayName) || !/^(the\s+)?(\d+\w*\s+)?(duke|earl|marquess|marquis|viscount|lord|baron)\b/i.test(p.displayName), `${p.displayName}: title only`);
 });
 
 test('the Irish Parliament importer refuses a run that would move a published person id', { skip }, () => {

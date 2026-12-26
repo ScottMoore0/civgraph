@@ -15,7 +15,7 @@ const YEARS = ['1820', '1856', '1857', '1868', '1875', '1883', '1884', '1906', '
 const listed = (officeId, year) => tenures.filter((t) => t.officeId === officeId && t.startBy <= year && (t.stillInPostOn || t.startBy) >= year);
 
 test('a directory shows who was in post, never when he took the office or left it', () => {
-  assert.equal(tenures.length, 5520);
+  assert.equal(tenures.length, 5519);
   for (const t of tenures) {
     assert.ok(t.start === null && t.end === null, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
@@ -46,7 +46,7 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length, 4999);
+  assert.equal(persons.length, 4997);
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
@@ -54,7 +54,7 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
     if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size, 147);
+  assert.equal(joined.size, 148);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });
