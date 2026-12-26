@@ -5,6 +5,7 @@ import * as ElectionDomain from '@civgraph/core/election-domain.mjs';
 import { createPartyLabelInterpreter } from '../../lib/party-label-interpretations.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { restoreStageFractions } from '../../lib/stage-fractions.mjs';
+import { OLDER_NOTE, fingerprint, noteCheckOf, officialCount } from '../../lib/note-tables.mjs';
 import { subPanelIndex } from '../../lib/candidate-sub-panels.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
@@ -332,6 +333,8 @@ export function applyWalkerCorrections(resultPath, rawResult) {
 //                    contest whose counts were rebuilt from a complete source
 //   restoreStageFractions {} -- stage totals the import cut to whole votes, rebuilt from the
 //                    transfers (scripts/lib/stage-fractions.mjs); after the other operations
+// The older notes on Irish council contests as fields, read from the records' reasons (scripts/lib/note-tables.mjs).
+const NOTE_TABLES = path.join(ROOT, 'data', 'elections', 'corrections', 'note-tables.json');
 const SOURCE_CHECKED_FIXES = path.join(ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 /** @type {Map<string, SourceCheckedFix>} */
 const sourceCheckedFixIndex = new Map(
@@ -589,13 +592,35 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
   // A record may also carry a sourceNote: something about the source's own figures (an official
   // sheet that does not add up), shown as a source note, not as a correction. A record with
   // only a sourceNote changes nothing and adds no correction note.
-  if (record.reason) {
+  // The older notes on Irish council contests reach readers as a table, never as their text.
+  const table = noteTableOf(record);
+  if (record.reason && !table) {
     const note = `${record.reason}${named ? ` (${named})` : ''}`;
     rawResult.correctionNote = rawResult.correctionNote ? `${rawResult.correctionNote} ${note}` : note;
   }
   if (record.sourceNote) rawResult.sourceNote = record.sourceNote;
   if (record.officialResults) rawResult.officialCheck = officialCheckOf(record);
+  if (table) {
+    const counts = path.join(ROOT, 'data', 'elections', 'roi-local-counts', table.sourceFile.replace(/^ireland-local\//, ''));
+    rawResult.officialCheck = noteCheckOf(table, record, officialCount(existsSync(counts) ? readJson(counts) : null));
+  }
   return rawResult;
+}
+
+/** @type {Map<string, import('../../lib/note-tables.mjs').NoteTable> | null} */
+let noteTableIndex = null;
+
+/**
+ * An older note's fields (data/elections/corrections/note-tables.json), null for any other record.
+ * A note that has changed since it was read stops the build: its table would say something else.
+ * @param {SourceCheckedFix} record
+ */
+export function noteTableOf(record) {
+  if (!OLDER_NOTE.test(record.reason || '')) return null;
+  noteTableIndex ??= new Map(/** @type {import('../../lib/note-tables.mjs').NoteTable[]} */ (readJson(NOTE_TABLES).records).map((t) => [`data/elections-source/data/elections/${t.sourceFile}`, t]));
+  const table = noteTableIndex.get(record.sourceFile);
+  if (!table || table.note !== fingerprint(String(record.reason))) throw new Error(`note-tables.json: ${record.sourceFile} is ${table ? 'read from an earlier note' : 'missing'}: run node scripts/build/build-note-tables.mjs`);
+  return table;
 }
 
 /**

@@ -32,7 +32,7 @@ import { contestChangeFrame, mountContestChange } from './seat-change.js';
 import { votesWentHtml } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
-import { OFFICIAL_CHECK_TEXT, officialCheckHtml, officialCheckTable } from '../../../pkg/core/src/official-check.mjs';
+import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../../pkg/core/src/official-check.mjs';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
 export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', members: 'Members elected' });
@@ -220,15 +220,15 @@ export async function render(root, route, ctx) {
  * @param {Array<Record<string, unknown>>} candidates
  */
 export function officialCheckSection(c, candidates) {
-  const check = /** @type {import('../../../pkg/core/src/official-check.mjs').OfficialCheck | undefined} */ (c['officialCheck']);
+  const check = /** @type {import('../../../pkg/core/src/official-check.mjs').OfficialCheck | import('../../../pkg/core/src/official-check.mjs').NoteCheck | undefined} */ (c['officialCheck']);
   if (!check) return '';
-  const table = officialCheckTable(check, candidates.map((k) => ({
+  const table = contestCheckTable(check, candidates.map((k) => ({
     name: String(k['name'] || ''),
     party: String(k['party'] || ''),
     shownParty: String(k['partyName'] || k['party'] || ''),
     firstPrefs: num(k['firstPrefs']),
     elected: k['elected'] === 1 || k['elected'] === true,
-  })), { formatNumber: fmtInt });
+  })), { formatNumber: fmtInt, figures: { electorate: num(c['electorate']), seats: num(c['seatsTotal']), quota: num(c['quota']), spoiled: num(c['spoiled']), totalPoll: num(c['totalPoll']) } });
   const notes = Array.isArray(c['contestNotes']) ? /** @type {Array<{ label?: string, text?: string }>} */ (c['contestNotes']) : [];
   const left = notes.filter((n) => n.label === OFFICIAL_CHECK_TEXT.heading && n.text).map((n) => `<p>${esc(n.text)}</p>`).join('');
   return `<section aria-labelledby="el-corrected" class="el-official-check"><h2 id="el-corrected">${esc(OFFICIAL_CHECK_TEXT.heading)}</h2>${officialCheckHtml(table, esc)}${left}</section>`;
