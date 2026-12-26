@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T02:53:41.332Z",
+  "generatedAt": "2026-12-26T21:20:23.459Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -382,11 +382,11 @@
           }
         ],
         "facts": [
-          "75,908 interest entries read from them, 8,289 once repeated entries across editions are merged."
+          "75,908 interest entries read from them, 8,231 once repeated entries across editions are merged."
         ],
         "note": null,
         "detail": null,
-        "snapshotTakenAt": "2026-07-07"
+        "snapshotTakenAt": "2026-12-26"
       }
     ],
     "elections": [
@@ -399,7 +399,7 @@
           "known": 3410,
           "onSite": 3410,
           "full": 3409,
-          "verified": 2728
+          "verified": 2689
         },
         "segments": [
           {
@@ -415,7 +415,7 @@
             "known": 1116,
             "onSite": 1116,
             "full": 1116,
-            "verified": 437,
+            "verified": 398,
             "basis": "B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978) lists 982; the site holds 1,116, drawing on further lists, so the larger figure is the total."
           },
           {
@@ -642,18 +642,26 @@
         "unit": "contests",
         "about": null,
         "totals": {
-          "known": 2072,
-          "onSite": 2072,
+          "known": 2077,
+          "onSite": 2077,
           "full": 2072,
-          "verified": 1924
+          "verified": 1929
         },
         "segments": [
           {
+            "label": "1920s",
+            "known": 4,
+            "onSite": 4,
+            "full": 0,
+            "verified": 4,
+            "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
+          },
+          {
             "label": "1930s",
-            "known": 42,
-            "onSite": 42,
+            "known": 43,
+            "onSite": 43,
             "full": 42,
-            "verified": 42,
+            "verified": 43,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -791,7 +799,7 @@
           "known": 1788,
           "onSite": 1788,
           "full": 1788,
-          "verified": 1788
+          "verified": 1785
         },
         "segments": [
           {
@@ -807,7 +815,7 @@
             "known": 29,
             "onSite": 29,
             "full": 29,
-            "verified": 29,
+            "verified": 26,
             "basis": "No independent list of these contests is held yet, so the total is the constituency results the site holds."
           }
         ]
@@ -818,10 +826,10 @@
         "unit": "rounds",
         "about": "Councils elected before the 1973 reorganisation: county boroughs, boroughs, urban and rural district councils and county councils. No complete list of their elections exists yet, so each bar counts rounds (one council's election on one date) against the known rounds so far: the rounds filed on the site plus rounds documented as not held.",
         "totals": {
-          "known": 1637,
-          "onSite": 1582,
-          "full": 1473,
-          "verified": 1582
+          "known": 1643,
+          "onSite": 1588,
+          "full": 1477,
+          "verified": 1588
         },
         "segments": [
           {
@@ -2029,6 +2037,20 @@
             "basis": null
           },
           {
+            "label": "Údarás na Gaeltachta",
+            "body": "udaras-na-gaeltachta",
+            "span": [
+              1979,
+              2005
+            ],
+            "known": 6,
+            "onSite": 6,
+            "full": 4,
+            "verified": 6,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
             "label": "Warrenpoint Urban District Council",
             "body": "warrenpoint-urban-district-council",
             "span": [
@@ -2162,11 +2184,11 @@
         "id": "land-divisions",
         "name": "Historic Geographies",
         "totals": {
-          "known": 11,
-          "complete": 11,
+          "known": 16,
+          "complete": 16,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 7
+          "versions": 6
         },
         "series": [
           {
@@ -2185,6 +2207,30 @@
             "versions": 0
           },
           {
+            "id": "civil-parishes-baronies",
+            "name": "Baronies",
+            "scope": "Ireland",
+            "shelf": "land-divisions",
+            "years": null,
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "civil-parishes-civil-parishes",
+            "name": "Civil Parishes",
+            "scope": "Ireland",
+            "shelf": "land-divisions",
+            "years": null,
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "counties-provinces",
             "name": "Provinces",
             "scope": "Ireland",
@@ -2198,30 +2244,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
-          },
-          {
-            "id": "civil-parishes-baronies",
-            "name": "Baronies",
-            "scope": "Ireland",
-            "shelf": "land-divisions",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
-            "id": "civil-parishes-civil-parishes",
-            "name": "Civil Parishes",
-            "scope": "Ireland",
-            "shelf": "land-divisions",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "townlands-townlands",
@@ -2771,8 +2793,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1977,
-          "complete": 1977,
+          "known": 2024,
+          "complete": 2024,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -2814,11 +2836,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1841,
+              1659,
               2022
             ],
-            "known": 307,
-            "complete": 307,
+            "known": 354,
+            "complete": 354,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3707,7 +3729,7 @@
           "complete": 90,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 3
+          "versions": 4
         },
         "series": [
           {
@@ -3861,7 +3883,7 @@
             "complete": 3,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 1
+            "versions": 2
           },
           {
             "id": "cycling-and-walking-cycle-network",
@@ -4520,8 +4542,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 58,
-          "complete": 58,
+          "known": 59,
+          "complete": 59,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4572,8 +4594,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 4,
-            "complete": 4,
+            "known": 5,
+            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
