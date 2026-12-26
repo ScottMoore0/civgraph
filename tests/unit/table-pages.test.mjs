@@ -34,6 +34,7 @@ test('town councils: a town of several councils spans its rows, and a note is on
   const html = townCouncilsHtml({ source: {}, towns: [{ town: 'Kells <x>', county: 'Meath', page: '405', note: 'note_duleek', periods: [{ years: 'Middle Ages to 1840', kind: 'Borough' }, { years: '1840 to 2010 or later' }] }] }, words);
   assert.match(html, /<th scope="row" rowspan="2">Kells &lt;x&gt;<br>/);
   assert.match(html, /1840 to 2010 or later<\/td><td>Not given</);
+  assert.match(html, /<dt>Or later<\/dt><dd>Still a council in 2010, when the book ends<\/dd>/);
   for (const t of councils.towns) if (t.note) assert.ok(words(t.note));
 });
 
@@ -49,7 +50,7 @@ test('boundary commission: twelve passages, each of one to three sentences and c
     assert.match(r.page, /^\d+$/, r.area);
     assert.ok(r.quote.endsWith('.') && r.quote.split(/\. /).length <= 3 && !/[“”]/.test(r.quote), r.area);
   }
-  for (const way of ['free', 'north', 'none']) assert.ok(boundary.reasons.some((r) => r.decision === way), way);
+  for (const way of ['free', 'part_free', 'north', 'part_north', 'none']) assert.ok(boundary.reasons.some((r) => r.decision === way), way);
 });
 
 test('boundary commission: people are Catholics and others together, and each townland is listed once', () => {

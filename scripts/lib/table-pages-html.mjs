@@ -30,6 +30,9 @@ function table(label, heads, numeric, rows) {
   return `<div class="cg-table-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table class="cg-table cg-table--compact">\n<thead><tr>${th}</tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody></table></div>`;
 }
 
+/** Facts as a list of labels and values (component 16, cg-facts). @param {[string, string][]} rows */
+const facts = (rows) => `<dl class="cg-facts">${rows.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join('')}</dl>`;
+
 /** @param {TownCouncils} data @param {Words} w */
 export function townCouncilsHtml(data, w) {
   const rows = data.towns.map((t) => {
@@ -40,9 +43,11 @@ export function townCouncilsHtml(data, w) {
   });
   return [
     `<h1>${esc(w('title'))}</h1>`,
-    `<p>${esc(w('intro', { count: siteNumber(data.towns.length) }))}</p>`,
-    `<p>${esc(w('source'))}</p>`,
-    `<p>${esc(w('reading'))}</p>`,
+    facts([
+      [w('key_towns'), siteNumber(data.towns.length)], [w('key_source'), w('source')], [w('col_page'), w('key_page')],
+      [w('key_no_start'), w('no_start')], [w('key_or_later'), w('or_later')],
+      [w('col_kind'), w('key_kind')], [w('not_given'), w('no_kind')], [w('key_ni'), w('ni_kind')],
+    ]),
     table(w('title'), [w('col_town'), w('col_county'), w('col_years'), w('col_kind'), w('col_page')], [4], rows),
   ].join('\n');
 }
@@ -87,13 +92,15 @@ export function boundaryCommissionHtml(data, w) {
   const percent = (/** @type {number} */ v) => siteNumber(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return [
     `<h1>${esc(w('title'))}</h1>`,
-    `<p>${esc(w('intro', { free_acres: num(f.acres), free_people: num(f.people), north_acres: num(n.acres), north_people: num(n.people) }))}</p>`,
-    `<p>${esc(w('source'))}</p>`,
+    `<p>${esc(w('intro'))}</p>`,
+    table(w('col_proposed'), [w('col_proposed'), w('col_acres'), w('col_people')], [1, 2],
+      /** @type {[string, typeof f][]} */ ([['decision_free', f], ['decision_north', n]]).map(([key, t]) => `<tr><th scope="row">${esc(w(key))}</th><td class="cg-num">${num(t.acres)}</td><td class="cg-num">${num(t.people)}</td></tr>`)),
+    facts([[w('key_source'), w('source')], [w('col_people'), w('people_year')]]),
     `<h2 id="reasons">${esc(w('reasons'))}</h2>`,
     table(w('reasons'), [w('col_area'), w('col_proposed'), w('col_reason'), w('col_page')], [3],
       data.reasons.map((r) => `<tr><th scope="row">${esc(r.area)}</th><td>${esc(w(`decision_${r.decision}`))}</td><td class="table-page__names">“${esc(r.quote)}”</td><td class="cg-num">${esc(r.page)}</td></tr>`)),
     `<h2 id="to-the-free-state">${esc(w('to_free_state'))}</h2>`,
-    `<p>${esc(w('reading'))} ${esc(w('nearly'))}</p>`,
+    facts([[w('key_named'), w('means_named')], [w('key_worked_out'), w('means_worked_out')], [w('key_divided'), w('means_divided')], ['*', w('means_nearly')]]),
     divisionTable(free, w('to_free_state'), w),
     `<h2 id="to-northern-ireland">${esc(w('to_northern_ireland'))}</h2>`,
     divisionTable(north, w('to_northern_ireland'), w),

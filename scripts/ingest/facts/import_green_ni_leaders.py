@@ -46,7 +46,7 @@ def yearbook(year, page, when):
 WHO = archived('20071005110351', 'tiki-page.php?pageName=Who+is+Who+in+the+Green+Party', 'Who is Who in the Green Party, 5 October 2007', 'greens-in-who')
 # person id, first seen in post, last seen in post, note, how the person was matched, citations
 TERMS = [
-    ('63910', '2002', None, 'Joint Leader, with Malachy McAnespie.', 'name and party: stood for the Green Party in the period',
+    ('63910', '2002', None, 'Joint leader, with Malachy McAnespie.', 'name and party: stood for the Green Party in the period',
      [yearbook('2003', '88', 'late 2002')]),
     ('67956', '2003-04-03', '2007-10-05', 'Co-leader from October 2003.', 'name, party and place: the Green candidate in North Down in 2003',
      [article(15, '20071218141511', '3 April 2003'), yearbook('2004', '67', '2003–04'), article(113, '20071216192245', '29 October 2003'), WHO]),

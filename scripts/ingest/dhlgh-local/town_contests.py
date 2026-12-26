@@ -244,7 +244,7 @@ def contest(sheet, year, forms):
         elif row['candidateName'] in listed:
             row['Party_Name'] = PARTIES[listed[row['candidateName']]]
     if 'councilSpoiled' in sheet:
-        notes.append(['Spoilt votes', f"{sheet['councilSpoiled']} in the council's areas together, p. {sheet['statisticsPage'] - book['offset']}"])
+        notes.append(['Spoilt votes', f"{sheet['councilSpoiled']} for the whole council, p. {sheet['statisticsPage'] - book['offset']}"])
     doc = document({**book, 'date': sheet.get('date', book['date'])}, name, first, last, meta, group, notes, ELECTORATES.get(key), sheet.get('statisticsPage'))
     return ({**doc, 'partyLabels': 'none-recorded'} if unrecorded else doc), problems + trouble
 
