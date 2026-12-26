@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field> or map-reference:<map id>:<start of the reference's label>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in D:\\civgraph-intake\\wave61-2026-12-22\\reports\\w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id> or source-kind:<kind>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
  "patterns": [
   {
    "id": "A",
@@ -1123,6 +1123,43 @@
       "date": "July to November 1973"
      }
     }
+   ]
+  },
+  {
+   "id": "w65-books-source-iad1981",
+   "status": "generated",
+   "at": [
+    "facts-text:books-offices-wording:source_iad1981"
+   ],
+   "parts": [
+    {
+     "pattern": "Q",
+     "facts": {
+      "pages": "lists",
+      "date": "November 1980"
+     }
+    }
+   ]
+  },
+  {
+   "id": "w65-books-source-iww1973",
+   "status": "draft",
+   "at": [
+    "facts-text:books-offices-wording:source_iww1973"
+   ]
+  },
+  {
+   "id": "w68-dib-source-consecrated",
+   "status": "draft",
+   "at": [
+    "facts-text:books-offices-wording:source_dib2009"
+   ]
+  },
+  {
+   "id": "w68-limerick-source-early",
+   "status": "draft",
+   "at": [
+    "facts-text:books-offices-wording:source_potter-early"
    ]
   },
   {
@@ -2553,6 +2590,111 @@
    ]
   },
   {
+   "id": "official-check-not-compared",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.not_compared"
+   ]
+  },
+  {
+   "id": "official-check-electorate",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.electorate"
+   ]
+  },
+  {
+   "id": "official-check-electorate-from",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.electorate_from"
+   ]
+  },
+  {
+   "id": "official-check-seats",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.seats"
+   ]
+  },
+  {
+   "id": "official-check-seats-from",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.seats_from"
+   ]
+  },
+  {
+   "id": "official-check-members-from",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.members_from"
+   ]
+  },
+  {
+   "id": "official-check-quota",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.quota"
+   ]
+  },
+  {
+   "id": "official-check-spoiled",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.spoiled"
+   ]
+  },
+  {
+   "id": "official-check-total-poll",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.total_poll"
+   ]
+  },
+  {
+   "id": "official-check-name",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.name"
+   ]
+  },
+  {
+   "id": "official-check-names-from",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.names_from"
+   ]
+  },
+  {
+   "id": "official-check-votes-from",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.votes_from"
+   ]
+  },
+  {
+   "id": "official-check-candidate-from",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.candidate_from"
+   ]
+  },
+  {
+   "id": "official-check-says",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.says"
+   ]
+  },
+  {
+   "id": "official-check-read-partly",
+   "status": "draft",
+   "at": [
+    "i18n:elections.official_check.read_partly"
+   ]
+  },
+  {
    "id": "w65-ward-lines-reference-wards-1993",
    "status": "draft",
    "at": [
@@ -2589,254 +2731,973 @@
   },
   {
    "id": "w68-row-fact-label-number",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.number"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-includes",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.includes"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-based-on",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.based_on"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Based on",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-position",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.position"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Position",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-classes",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.classes"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Classes",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-years",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.years"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Years",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-roads",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.roads"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Roads",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-made-by",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.made_by"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Made by",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-used-for",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.used_for"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Used for",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-law",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.law"
-   ]
-  },
-  {
-   "id": "w68-row-fact-label-strategy",
-   "status": "draft",
-   "at": [
-    "i18n:catalogue.row_fact.strategy"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Law",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-run-by",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.run_by"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Run by",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-consent-from",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.consent_from"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Consent from",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-flying-height",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.flying_height"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Flying height",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-fact-label-line-spacing",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:catalogue.row_fact.line_spacing"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Line spacing",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-settlements-settlements--ni",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:settlements-settlements--ni"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“Settlement Development Limits (SDLs) are a statistical classification and delineation of settlements in Northern Ireland defined by the DOE Planning Service in November 2014.” (NISRA, https://www.nisra.gov.uk/support/geography/urban-rural-classification) · Number: 527 in 2014; 118 in 2005 · Used for: NISRA’s urban-rural classification",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-housing-and-regeneration-neighbourhood-renewal-areas",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:housing-and-regeneration-neighbourhood-renewal-areas"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“‘People and Place - a strategy for Neighbourhood Renewal’ 2003 led to 36 deprived areas across Northern Ireland being chosen to receive support.” (Department for Communities, https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal) · Includes: Neighbourhoods in the most deprived 10% of wards · Run by: Department for Communities",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-archaeology-and-monuments-scheduled-historic-monument-areas",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:archaeology-and-monuments-scheduled-historic-monument-areas"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“Monuments may be scheduled for protection under Article 3 of The Historic Monuments and Archaeological Objects (Northern Ireland) Order 1995. It is an offence to carry out changes to such structures without consent from the Department.” (Department for Communities, https://www.communities-ni.gov.uk/articles/scheduled-historic-monuments) · Number: 2,099 areas · Consent from: The Department’s Historic Environment Division",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-water-quality-water-bodies",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:water-quality-water-bodies"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“Water bodies are the basic management units for monitoring, reporting and assessing compliance with the Water Environment Regulations' environmental objectives.” (DAERA, https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle) · Number: 450 river, 21 lake, 7 transitional (estuaries) and 75 groundwater, drawn as 89 shapes · Law: Water Framework Directive, in six-year cycles",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-water-quality-drinking-water-protected-areas",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:water-quality-drinking-water-protected-areas"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 66 groundwater, 26 surface · Includes: Sources that give more than 10 cubic metres of water a day, or serve more than 50 people · Law: Water Framework Directive, Article 7",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-water-quality-wfd-status--boundaries",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:water-quality-wfd-status--boundaries"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“For surface waters (rivers, lakes and marine waters), status is assessed against five classes: ‘bad’, ‘poor’, ‘moderate’, ‘good’ and ‘high’.” (DAERA, https://www.daera-ni.gov.uk/news/northern-ireland-water-framework-directive-statistics-2018-released) · Number: 496: 450 river, 21 lake, 19 coastal and 6 transitional (estuaries) · Classes: Artificial and heavily modified waters are graded on ecological potential · Law: Water Framework Directive, which set a target of good status by 2015",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-water-quality-pollution-risk--boundaries",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:water-quality-pollution-risk--boundaries"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 172,265 land parcels · Includes: Arable land, horticulture and improved grassland · Based on: Rainfall, slope, soil, land cover, distance from rivers and river quality · Classes: Low, medium and high risk",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-rivers-lakes-and-catchments-river-basins-group",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:rivers-lakes-and-catchments-river-basins-group"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "A river basin, or catchment, is the land drained by a river and its tributaries. (Description: Phelim Birch) · Includes: Three river basin districts: North Eastern, and Neagh Bann and North Western, which are shared with the Republic of Ireland",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-place-and-street-names-place-names-gazetteer",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:place-and-street-names-place-names-gazetteer"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 336 towns and villages · Based on: OSNI’s 1:250,000 map · Position: Where the name is printed on that map",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-place-and-street-names-street-names-gazetteer",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:place-and-street-names-street-names-gazetteer"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 25,643 streets · Includes: Each street’s Unique Street Reference Number (USRN)",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-cycling-and-walking-pedestrian-crossings",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:cycling-and-walking-pedestrian-crossings"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 1,570: 1,370 with signals, 196 without and 4 not stated · Roads: Adopted and maintained by DfI Roads",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-cycling-and-walking-border-crossings",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:cycling-and-walking-border-crossings"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 208 in 2018: 194 points and 14 lines · Roads: Public roads only · Made by: Department for Infrastructure with the Republic’s Department of Transport, Tourism and Sport",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-roads-and-traffic-pothole-enquiries",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:roads-and-traffic-pothole-enquiries"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes: Enquiries and complaints from the public · Roads: Public roads maintained by DfI Roads · Years: 2014/15 to 2021/22, each from April to March",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-roads-and-traffic-ni-road-surface-defects",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:roads-and-traffic-ni-road-surface-defects"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes: Potholes, ruts, cracks and other carriageway defects · Roads: Public roads maintained by DfI Roads · Years: 2008/09 and 2010/11 to 2021/22, each from April to March",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-land-cover-and-land-use-land-use",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:land-cover-and-land-use-land-use"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“a database of sites where, based on their historic land-use, there is potential for contamination to be present” (DAERA, https://www.daera-ni.gov.uk/articles/planning-and-land-contamination) · Includes: Former petrol stations, chemical manufacturing and gas works sites",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-agriculture-and-land-management-livestock-holdings",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:agriculture-and-land-management-livestock-holdings"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Includes: Herds and flocks of cattle, sheep, pigs, goats and poultry · Number: In 2019: 24,221 cattle, 16,676 sheep, 996 pig and 763 goat · Position: The map reference recorded for each herd or flock",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Years: Flown in 2005 and 2006 · Line spacing: 200 m · Flying height: 56 m, or 240 m over built-up areas",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-lidar-point-clouds",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:lidar-point-clouds"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: Five scans of four places · Based on: Laser scanning (LiDAR); a drone survey for Newry · Used for: Road schemes (A26, York Street), storm damage (North Coast) and city centre plans (Newry)",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-geophysics-and-geochemical-survey-tellus-radiometric",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:geophysics-and-geochemical-survey-tellus-radiometric"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "“The project, managed by the Geological Survey of Northern Ireland, comprised detailed geochemical surveys of soils and streams and a low-level airborne geophysical survey.” (Department for the Economy, https://www.economy-ni.gov.uk/articles/tellus-project-findings-and-legacy) · Includes: Natural radioactivity (potassium, uranium and thorium), magnetism and electrical conductivity · Years: Flown in 2005 and 2006 · Line spacing: 200 m · Flying height: 56 m, or 240 m over built-up areas",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-water-quality-pollution-risk",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:water-quality-pollution-risk"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Number: 26 river catchments · Based on: Land cover, rainfall and terrain, using the SciMAP model",
+    "words": "I approve descriptions 5-25"
+   }
   },
   {
    "id": "w68-row-facts-aerial-imagery-and-elevation-osni-orthophoto-coverage",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "row-facts:aerial-imagery-and-elevation-osni-orthophoto-coverage"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Years: 2003 to 2009, 2012, 2014, 2016, 2017, 2019 and 2020 · Made by: Ulster University · Used for: A study of how the coastline has changed since the early 1800s",
+    "words": "I approve descriptions 5-25"
+   }
+  },
+  {
+   "id": "catholic-parishes-approximate",
+   "status": "approved",
+   "at": [
+    "map-data-note:catholic-parishes"
+   ],
+   "approved": {
+    "on": "2026-12-25",
+    "text": "Parish boundaries are approximate.",
+    "words": "I approve"
+   }
+  },
+  {
+   "id": "source-kind-academic-article",
+   "status": "approved",
+   "at": [
+    "source-kind:academic-article"
+   ],
+   "approved": {
+    "on": "2026-12-25",
+    "text": "academic article",
+    "words": "I approve"
+   }
+  },
+  {
+   "id": "note-roi-1946-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1946-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1947
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1951-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1951-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1947
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1956-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1956-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1947
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1966-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1966-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1961
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1971-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1971-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1969
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1979-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1979-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1974
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1981-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1981-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1980
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1986-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1986-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1983
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1991-people-per-seat-dail",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1991-people-per-seat-dail:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1990
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1926-parliamentary-electors-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1926-parliamentary-electors-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1937-people-per-seat-stormont",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1937-people-per-seat-stormont:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1929
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1937-parliamentary-electors-stormont",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1937-parliamentary-electors-stormont:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1929
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1937-people-per-seat-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1937-people-per-seat-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1937-parliamentary-electors-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1937-parliamentary-electors-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1951-people-per-seat-stormont",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1951-people-per-seat-stormont:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1929
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1951-parliamentary-electors-stormont",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1951-parliamentary-electors-stormont:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1929
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1951-people-per-seat-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1951-people-per-seat-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1948
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1951-parliamentary-electors-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1951-parliamentary-electors-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1948
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1961-people-per-seat-stormont",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1961-people-per-seat-stormont:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1929
+     }
+    }
+   ]
+  },
+  {
+   "id": "w67-ni-1961-parliamentary-electors-stormont",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1961-parliamentary-electors-stormont:legendNote"
+   ]
+  },
+  {
+   "id": "note-ni-1961-people-per-seat-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1961-people-per-seat-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1948
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1961-parliamentary-electors-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1961-parliamentary-electors-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1948
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1966-people-per-seat-stormont",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1966-people-per-seat-stormont:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1929
+     }
+    }
+   ]
+  },
+  {
+   "id": "w67-ni-1966-parliamentary-electors-stormont",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1966-parliamentary-electors-stormont:legendNote"
+   ]
+  },
+  {
+   "id": "note-ni-1926-population-county-ed",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1926-population-county-ed:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1924
+     }
+    }
+   ]
+  },
+  {
+   "id": "w67-ni-1937-population-county-ed",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1937-population-county-ed:legendNote"
+   ]
+  },
+  {
+   "id": "note-ni-1966-people-per-seat-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1966-people-per-seat-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1948
+     }
+    }
+   ]
+  },
+  {
+   "id": "note-ni-1966-parliamentary-electors-westminster",
+   "status": "generated",
+   "at": [
+    "data-entry:ni-1966-parliamentary-electors-westminster:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "L",
+     "facts": {
+      "year": 1948
+     }
+    }
+   ]
+  },
+  {
+   "id": "listed-source-no-map",
+   "status": "approved",
+   "at": [
+    "listed-source-note:no-map"
+   ],
+   "approved": {
+    "on": "2026-12-26",
+    "text": "Civgraph lists this source; it has no map of it yet.",
+    "words": "Yes"
+   }
+  },
+  {
+   "id": "w68-quotation-column",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.column"
+   ]
+  },
+  {
+   "id": "w68-quotation-columns",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.columns"
+   ]
+  },
+  {
+   "id": "w68-quotation-page",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.page"
+   ]
+  },
+  {
+   "id": "w68-quotation-pages",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.pages"
+   ]
+  },
+  {
+   "id": "w68-quotation-revision",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.revision"
+   ]
+  },
+  {
+   "id": "w68-quotation-crown-expired",
+   "status": "draft",
+   "at": [
+    "i18n:browse.quotation.crown_expired"
+   ]
+  },
+  {
+   "id": "w68-census-answers-title",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.title"
+   ]
+  },
+  {
+   "id": "w68-census-answers-lead",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.lead"
+   ]
+  },
+  {
+   "id": "w68-census-answers-as-copied",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.as_copied"
+   ]
+  },
+  {
+   "id": "w68-census-answers-count",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.count"
+   ]
+  },
+  {
+   "id": "w68-census-answers-count-one",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.count_one"
+   ]
+  },
+  {
+   "id": "w68-census-answers-none",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.none"
+   ]
+  },
+  {
+   "id": "w68-census-answers-failed",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.failed"
+   ]
+  },
+  {
+   "id": "w68-census-answers-census-class",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.census_class"
+   ]
+  },
+  {
+   "id": "w68-census-answers-group-today",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.group_today"
+   ]
+  },
+  {
+   "id": "w68-census-answers-county-link",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.county_link"
+   ]
+  },
+  {
+   "id": "w68-census-answers-source",
+   "status": "draft",
+   "at": [
+    "i18n:pages.census_answers.source"
    ]
   }
  ]

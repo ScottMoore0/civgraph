@@ -3,10 +3,11 @@
  "about": "What a catalogue row is, as a short table with, where it needs one, a sentence or a quotation (owner, 26 Dec 2026). Keyed by catalogue series id. `facts`: each a field (its label is keyed: packages/core/src/row-facts.mjs), its value and where that was checked on 26 Dec 2026 (`source`; not shown on the site). `sentence` is ours, or `by` its author's; `quote` is the publisher's words, credited and linked. Each row is an item of data/owner-wording.json (place row-facts:<id>): scripts/build/catalogue/build-catalogue.mjs puts a row on the site only once the owner has approved that item as it stands.",
  "rows": {
   "settlements-settlements--ni": {
-   "sentence": "The boundaries of Northern Ireland’s cities, towns and villages, set by the planning service.",
-   "sentenceSource": [
-    "https://www.nisra.gov.uk/support/geography/urban-rural-classification"
-   ],
+   "quote": {
+    "text": "Settlement Development Limits (SDLs) are a statistical classification and delineation of settlements in Northern Ireland defined by the DOE Planning Service in November 2014.",
+    "source": "NISRA",
+    "url": "https://www.nisra.gov.uk/support/geography/urban-rural-classification"
+   },
    "facts": [
     {
      "field": "number",
@@ -25,29 +26,15 @@
    ]
   },
   "housing-and-regeneration-neighbourhood-renewal-areas": {
-   "sentence": "Deprived neighbourhoods chosen for the 2003 renewal strategy.",
-   "sentenceSource": [
-    "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
-   ],
+   "quote": {
+    "text": "‘People and Place - a strategy for Neighbourhood Renewal’ 2003 led to 36 deprived areas across Northern Ireland being chosen to receive support.",
+    "source": "Department for Communities",
+    "url": "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
+   },
    "facts": [
-    {
-     "field": "number",
-     "value": "36",
-     "source": [
-      "Counted from Civgraph's copy of the publisher's data (nra)",
-      "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
-     ]
-    },
     {
      "field": "includes",
      "value": "Neighbourhoods in the most deprived 10% of wards",
-     "source": [
-      "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
-     ]
-    },
-    {
-     "field": "strategy",
-     "value": "People and Place, June 2003",
      "source": [
       "https://www.communities-ni.gov.uk/articles/introduction-neighbourhood-renewal"
      ]
@@ -85,10 +72,11 @@
    ]
   },
   "water-quality-water-bodies": {
-   "sentence": "Rivers, lakes, estuaries and groundwater, split into the units in which water quality is checked.",
-   "sentenceSource": [
-    "https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle"
-   ],
+   "quote": {
+    "text": "Water bodies are the basic management units for monitoring, reporting and assessing compliance with the Water Environment Regulations' environmental objectives.",
+    "source": "DAERA",
+    "url": "https://www.data.gov.uk/dataset/1e052695-f003-43b2-94d1-949d4610cc4c/wfd-river-water-bodies-2nd-cycle"
+   },
    "facts": [
     {
      "field": "number",
@@ -108,10 +96,6 @@
    ]
   },
   "water-quality-drinking-water-protected-areas": {
-   "sentence": "Rivers and groundwater used for drinking water, or intended for it in future.",
-   "sentenceSource": [
-    "https://www.legislation.gov.uk/nisr/2017/81/regulation/8"
-   ],
    "facts": [
     {
      "field": "number",
@@ -169,10 +153,6 @@
    ]
   },
   "water-quality-pollution-risk--boundaries": {
-   "sentence": "Farmland scored by the risk of pollution from it reaching rivers.",
-   "sentenceSource": [
-    "https://www.data.gov.uk/dataset/391b25c1-5415-4705-842e-3c1b828786ac/agricultural-critical-risk-areas"
-   ],
    "facts": [
     {
      "field": "number",
@@ -459,10 +439,11 @@
    ]
   },
   "geophysics-and-geochemical-survey-tellus-radiometric": {
-   "sentence": "Measurements of the ground taken from a low-flying aircraft.",
-   "sentenceSource": [
-    "https://www.economy-ni.gov.uk/articles/tellus-project-findings-and-legacy"
-   ],
+   "quote": {
+    "text": "The project, managed by the Geological Survey of Northern Ireland, comprised detailed geochemical surveys of soils and streams and a low-level airborne geophysical survey.",
+    "source": "Department for the Economy",
+    "url": "https://www.economy-ni.gov.uk/articles/tellus-project-findings-and-legacy"
+   },
    "facts": [
     {
      "field": "includes",
@@ -495,10 +476,6 @@
    ]
   },
   "water-quality-pollution-risk": {
-   "sentence": "Land scored by how likely it is to add to pollution in rivers.",
-   "sentenceSource": [
-    "https://www.data.gov.uk/dataset/a6b47d29-db9d-416c-b566-eb12a16a2540/strule-network-contribution"
-   ],
    "facts": [
     {
      "field": "number",

@@ -9,8 +9,8 @@
 > out**, because step 3's gate said not to. The reasoning is below.
 >
 > **Location, November 2026:** `archive/` left the repository (see `docs/ARCHIVE.md`). The
-> archive/ocr/ paths below now live in the offline copy, E:\civgraph-archive\archive\ocr\;
-> point the scripts at it with `CIVGRAPH_ARCHIVE_DIR=E:/civgraph-archive/archive`.
+> archive/ocr/ paths below now live in the offline copy (archive/ocr/);
+> point the scripts at it with `CIVGRAPH_ARCHIVE_DIR=<archive folder>`.
 
 ## The question
 

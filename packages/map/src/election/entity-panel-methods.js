@@ -30,7 +30,9 @@ export class EntityPanelMethods {
       // bundles built before the index switched to `id` still carry.
       ? (index.candidates || []).find((item) => [item.id, item.key, item.personId]
         .some((value) => value !== undefined && value !== null && String(value) === String(key)))
-      : (index.parties || []).find((item) => normalizeName(item.name) === normalizeName(key));
+      : (index.parties || []).find((item) => normalizeName(item.name) === normalizeName(key))
+        // A results table's button carries the party's record, not its label (partyRecordKey).
+        || (index.parties || []).find((item) => this.partyRecordKey(item.name) === key);
     if (!entity) return;
     const pane = this.ensurePanel();
     const content = document.getElementById('electionPaneContent');

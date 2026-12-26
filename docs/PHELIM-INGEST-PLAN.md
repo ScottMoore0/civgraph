@@ -16,7 +16,7 @@ Resolves the three complaints raised in the Civgraph group chat on 2026-08-01:
 
 **Root cause, established 2026-08-03.** All three are the same fault. Phelim delivered
 95 new `.fgb` files on **2026-07-26** as a 3-part Google Drive export. It is still sitting
-unextracted in `C:\Users\scomo\Downloads\`. The 31 July refresh ingested **20 of the 95**
+unextracted in `Downloads\`. The 31 July refresh ingested **20 of the 95**
 and nobody diffed the result against what arrived. Every layer he complains about is in
 the 75 that were not ingested.
 
@@ -27,13 +27,13 @@ There is no bug in the site and no bug in the pipeline. There is an un-processed
 ## The delivery
 
 ```
-C:\Users\scomo\Downloads\Civgraph-20260726T221903Z-1-001.zip   1,493,172,854 B
-C:\Users\scomo\Downloads\Civgraph-20260726T221903Z-1-002.zip   1,153,918,409 B
-C:\Users\scomo\Downloads\Civgraph-20260726T221903Z-1-003.zip     758,451,465 B
+Downloads\Civgraph-20260726T221903Z-1-001.zip   1,493,172,854 B
+Downloads\Civgraph-20260726T221903Z-1-002.zip   1,153,918,409 B
+Downloads\Civgraph-20260726T221903Z-1-003.zip     758,451,465 B
 ```
 
 Each part is an independently-openable zip (Drive splits by file, not a spanned archive).
-Contains 116 `.fgb`, 22 build-spec `.txt`, and a large unrelated `UK Data Service` tree.
+Contains 116 `.fgb`, 22 build-spec `.txt`, and one large unrelated folder.
 
 Phelim marks what is already published with a `Files already on the site` subfolder, so
 "new" is unambiguous:
@@ -142,12 +142,12 @@ blocked by it.
 **Risk: None. Difficulty: trivial.**
 
 Downloads is not durable storage. Copy — do not move — all three parts to a working
-location outside the repo (they must never be committed; 3.2 GB, and the UKDS tree is
+location outside the repo (they must never be committed; 3.2 GB, and the unrelated folder is
 third-party licensed material).
 
 ```bash
-mkdir -p /d/civgraph-intake/2026-07-26
-cp "/c/Users/scomo/Downloads/Civgraph-20260726T221903Z-1-00"{1,2,3}.zip /d/civgraph-intake/2026-07-26/
+mkdir -p "$INTAKE/2026-07-26"
+cp "$DOWNLOADS/Civgraph-20260726T221903Z-1-00"{1,2,3}.zip "$INTAKE/2026-07-26"/
 ```
 
 **Verify:** three files present, byte sizes match the table above.
@@ -155,10 +155,10 @@ cp "/c/Users/scomo/Downloads/Civgraph-20260726T221903Z-1-00"{1,2,3}.zip /d/civgr
 ### P0-2 · Extract only what is needed
 
 **Risk: None.** Extract the six Civgraph data folders and the notes. **Do not extract the
-`UK Data Service` tree** — it is the bulk of the 3.2 GB, is unrelated to this work, and is
+unrelated folder** — it is the bulk of the 3.2 GB, is unrelated to this work, and is
 licensed material that should not be casually copied about.
 
-**Verify:** 116 `.fgb` and 22 `.txt` present; no `UK Data Service` directory.
+**Verify:** 116 `.fgb` and 22 `.txt` present; no unrelated folder.
 
 ### P0-3 · Record a manifest of the delivery
 

@@ -114,8 +114,10 @@ export function question(watch, today) {
 
 /** A time in milliseconds or a date in words, as YYYY-MM-DDTHH:MM:SSZ; '' when it is neither. @param {unknown} v */
 const stamp = (v) => {
+  // NISRA's portal writes an hour before ten with one figure: "2026-12-16T9:30:00Z".
+  const full = typeof v === 'string' ? v.replace(/^(\d{4}-\d{2}-\d{2}T)(\d):/, '$10$2:') : v;
   // CKAN gives its times in UTC without saying so.
-  const text = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(v) ? `${v}Z` : v;
+  const text = typeof full === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(full) ? `${full}Z` : full;
   const t = typeof text === 'number' ? text : typeof text === 'string' && text ? Date.parse(text) : NaN;
   return Number.isFinite(t) && t > 0 ? new Date(t).toISOString().replace(/\.\d+Z$/, 'Z') : '';
 };

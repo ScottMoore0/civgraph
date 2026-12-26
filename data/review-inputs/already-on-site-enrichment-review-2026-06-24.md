@@ -64,7 +64,7 @@ The goal is to identify what can be extracted from already-on-site or strong dup
 | Tellus airborne standalone | 23 |
 | [local source path withheld] | 12 |
 | EONI standalone | 2 |
-| OSNI Fusion standalone | 2 |
+| Standalone source | 2 |
 
 ## Stronger Candidates
 

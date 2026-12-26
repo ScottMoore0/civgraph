@@ -93,3 +93,38 @@ export function referenceRelatives(doc, personId, lookup, missing = new Set()) {
   }
   return out;
 }
+
+/**
+ * A date of birth or death from reference-dates.json (a doc of { sources, people }) with its citation, or null.
+ * @param {{ sources?: Record<string, any>, people?: Record<string, any> } | null | undefined} doc
+ * @param {string} personId
+ * @param {string} field born or died
+ */
+export function referenceDate(doc, personId, field) {
+  const entry = doc?.people?.[personId];
+  // a date another work gives has its own citation in the entry's also (import_reference_dates.py)
+  const r = entry?.also?.[field] ? { ...entry, pages: null, ...entry.also[field] } : entry;
+  const work = r && doc?.sources?.[r.source];
+  if (!r?.[field] || !work) return null;
+  const page = String(r.pages?.[field] || r.page || '');
+  // a journal article's work names its DOI (the journal-person-facts import); an online work
+  // without pages (History of Parliament's biographies) names the entry and its address instead
+  const at = page ? `${r.volume ? `vol. ${r.volume}, ` : ''}${/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`}` : [r.entry, r.url].filter(Boolean).join(', ');
+  const edition = [work.edition, work.year].filter(Boolean).join(', ');
+  const book = `${work.title}${edition ? ` (${edition})` : ''}${at ? `, ${at}` : ''}${work.doi ? `, doi:${work.doi}` : ''}`;
+  // Elliott & Flackes dates are added only where a second source gives the same date
+  // (checkedAgainst); where the book is wrong (bookGives), the second sources are the
+  // citation and the book's reading is named beside them.
+  const checked = (r.checkedAgainst?.[field] || []).map((/** @type {{ title: string }} */ c) => c.title);
+  const cited = r.bookGives?.[field]
+    ? `${checked.join('; ')} (${book}, gives ${r.bookGives[field]})`
+    : [book, ...checked].join('; ');
+  // A date the owner settled against History of Parliament (hopGives, with preferOver) is shown in
+  // place of HoP's, and HoP's reading is named beside it (Duigenan: HoP "?1737", owner 12 Dec 2026).
+  const overHop = Boolean(r.preferOver?.[field] && r.hopGives?.[field]);
+  const source = overHop ? `${cited} (History of Parliament gives ${r.hopGives[field]})` : cited;
+  // A date the sources give only roughly (approx: Jackie Cahill's "c. 1963") is shown with "c.";
+  // an approx that names a year is the last year of a span (Anne Rabbitte's "c. 1970–73").
+  const approxTo = /^\d{4}$/.test(String(r.approx?.[field] ?? '')) ? String(r.approx[field]) : undefined;
+  return { value: r[field], preferred: Boolean(r.preferOver?.[field]), overHop, approx: Boolean(r.approx?.[field]), approxTo, source };
+}

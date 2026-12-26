@@ -13,8 +13,8 @@ export default {
    "id": "chair-armagh",
    "name": "Chairman of Armagh District Council",
    "kind": "council-chair",
-   "records": 6,
-   "first": 1981,
+   "records": 7,
+   "first": 1980,
    "last": 1998
   },
   {
@@ -29,8 +29,8 @@ export default {
    "id": "chief-executive-council-armagh",
    "name": "Chief Executive of Armagh City and District Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -79,8 +79,8 @@ export default {
    "id": "chair-cookstown",
    "name": "Chairman of Cookstown District Council",
    "kind": "council-chair",
-   "records": 6,
-   "first": 1985,
+   "records": 7,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -95,8 +95,8 @@ export default {
    "id": "chief-executive-council-cookstown",
    "name": "Chief Executive of Cookstown District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -129,7 +129,7 @@ export default {
    "id": "chair-down",
    "name": "Chairman of Down District Council",
    "kind": "council-chair",
-   "records": 8,
+   "records": 9,
    "first": 1974,
    "last": 2007
   },
@@ -145,8 +145,8 @@ export default {
    "id": "chief-executive-council-down",
    "name": "Chief Executive of Down District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -229,8 +229,8 @@ export default {
    "id": "chief-executive-council-dungannon",
    "name": "Chief Executive of Dungannon and South Tyrone Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2003
   },
   {
@@ -279,7 +279,7 @@ export default {
    "id": "chair-fermanagh",
    "name": "Chairman of Fermanagh District Council",
    "kind": "council-chair",
-   "records": 7,
+   "records": 8,
    "first": 1975,
    "last": 2007
   },
@@ -290,6 +290,14 @@ export default {
    "records": 3,
    "first": 2002,
    "last": 2007
+  },
+  {
+   "id": "chief-executive-council-fermanagh",
+   "name": "Chief Executive of Fermanagh District Council",
+   "kind": "council-chief-executive",
+   "records": 1,
+   "first": 1980,
+   "last": 1980
   },
   {
    "id": "council-committee-fermanagh-development",
@@ -353,8 +361,8 @@ export default {
    "id": "chief-executive-council-magherafelt",
    "name": "Chief Executive of Magherafelt District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -387,8 +395,8 @@ export default {
    "id": "chair-newry-and-mourne",
    "name": "Chairman of Newry and Mourne District Council",
    "kind": "council-chair",
-   "records": 6,
-   "first": 1982,
+   "records": 7,
+   "first": 1980,
    "last": 2004
   },
   {
@@ -411,8 +419,8 @@ export default {
    "id": "chief-executive-council-newry-and-mourne",
    "name": "Chief Executive of Newry and Mourne District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -485,8 +493,8 @@ export default {
    "id": "chair-omagh",
    "name": "Chairman of Omagh District Council",
    "kind": "council-chair",
-   "records": 5,
-   "first": 1997,
+   "records": 6,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -501,8 +509,8 @@ export default {
    "id": "chief-executive-council-omagh",
    "name": "Chief Executive of Omagh District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -551,8 +559,8 @@ export default {
    "id": "chair-strabane",
    "name": "Chairman of Strabane District Council",
    "kind": "council-chair",
-   "records": 7,
-   "first": 1988,
+   "records": 8,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -567,8 +575,8 @@ export default {
    "id": "chief-executive-council-strabane",
    "name": "Chief Executive of Strabane District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -604,6 +612,32 @@ export default {
    "last": 2004
   }
  ],
+ "belfast-county-borough-council": [
+  {
+   "id": "lord-mayor-belfast",
+   "name": "Lord Mayor of Belfast",
+   "kind": "mayor",
+   "records": 2,
+   "first": 1959,
+   "last": 1966
+  },
+  {
+   "id": "deputy-lord-mayor-belfast",
+   "name": "Deputy Lord Mayor of Belfast",
+   "kind": "deputy-mayor",
+   "records": 2,
+   "first": 1962,
+   "last": 1970
+  },
+  {
+   "id": "high-sheriff-belfast",
+   "name": "High Sheriff of Belfast",
+   "kind": "high-sheriff",
+   "records": 4,
+   "first": 1955,
+   "last": 1972
+  }
+ ],
  "ni-1973-belfast": [
   {
    "id": "lord-mayor-belfast",
@@ -633,8 +667,8 @@ export default {
    "id": "chief-executive-council-belfast",
    "name": "Chief Executive of Belfast City Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -699,8 +733,8 @@ export default {
    "id": "mayor-antrim",
    "name": "Mayor of Antrim",
    "kind": "mayor",
-   "records": 3,
-   "first": 2002,
+   "records": 4,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -723,8 +757,8 @@ export default {
    "id": "chief-executive-council-antrim",
    "name": "Chief Executive of Antrim Borough Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -765,8 +799,8 @@ export default {
    "id": "mayor-castlereagh",
    "name": "Mayor of Castlereagh",
    "kind": "mayor",
-   "records": 9,
-   "first": 1986,
+   "records": 10,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -781,8 +815,8 @@ export default {
    "id": "chief-executive-council-castlereagh",
    "name": "Chief Executive of Castlereagh Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -863,8 +897,8 @@ export default {
    "id": "mayor-craigavon",
    "name": "Mayor of Craigavon",
    "kind": "mayor",
-   "records": 7,
-   "first": 1981,
+   "records": 8,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -879,8 +913,8 @@ export default {
    "id": "chief-executive-council-craigavon",
    "name": "Chief Executive of Craigavon Borough Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -929,7 +963,7 @@ export default {
    "id": "mayor-derry",
    "name": "Mayor of Derry",
    "kind": "mayor",
-   "records": 10,
+   "records": 11,
    "first": 1974,
    "last": 2007
   },
@@ -945,8 +979,8 @@ export default {
    "id": "chief-executive-council-derry",
    "name": "Chief Executive of Derry City Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1003,8 +1037,8 @@ export default {
    "id": "mayor-lisburn",
    "name": "Mayor of Lisburn",
    "kind": "mayor",
-   "records": 8,
-   "first": 1987,
+   "records": 9,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1019,8 +1053,8 @@ export default {
    "id": "chief-executive-council-lisburn",
    "name": "Chief Executive of Lisburn City Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1079,8 +1113,8 @@ export default {
    "id": "mayor-ards",
    "name": "Mayor of Ards",
    "kind": "mayor",
-   "records": 6,
-   "first": 1987,
+   "records": 7,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1095,8 +1129,8 @@ export default {
    "id": "chief-executive-council-ards",
    "name": "Chief Executive of Ards Borough Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1145,8 +1179,8 @@ export default {
    "id": "mayor-ballymena",
    "name": "Mayor of Ballymena",
    "kind": "mayor",
-   "records": 6,
-   "first": 1993,
+   "records": 7,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1161,8 +1195,8 @@ export default {
    "id": "chief-executive-council-ballymena",
    "name": "Chief Executive of Ballymena Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2003
   },
   {
@@ -1227,8 +1261,8 @@ export default {
    "id": "mayor-ballymoney",
    "name": "Mayor of Ballymoney",
    "kind": "mayor",
-   "records": 4,
-   "first": 1993,
+   "records": 5,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1243,8 +1277,8 @@ export default {
    "id": "chief-executive-council-ballymoney",
    "name": "Chief Executive of Ballymoney Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   }
  ],
@@ -1253,8 +1287,8 @@ export default {
    "id": "mayor-bangor",
    "name": "Mayor of Bangor",
    "kind": "mayor",
-   "records": 1,
-   "first": 1966,
+   "records": 5,
+   "first": 1955,
    "last": 1970
   }
  ],
@@ -1263,8 +1297,8 @@ export default {
    "id": "mayor-carrickfergus",
    "name": "Mayor of Carrickfergus",
    "kind": "mayor",
-   "records": 7,
-   "first": 1981,
+   "records": 8,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1279,8 +1313,8 @@ export default {
    "id": "chief-executive-council-carrickfergus",
    "name": "Chief Executive of Carrickfergus Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1385,8 +1419,8 @@ export default {
    "id": "chief-executive-council-coleraine",
    "name": "Chief Executive of Coleraine Borough Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1451,8 +1485,8 @@ export default {
    "id": "chief-executive-council-larne",
    "name": "Chief Executive of Larne Borough Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1506,6 +1540,14 @@ export default {
    "last": 2007
   },
   {
+   "id": "chair-limavady",
+   "name": "Chairman of Limavady Borough Council",
+   "kind": "council-chair",
+   "records": 1,
+   "first": 1980,
+   "last": 1980
+  },
+  {
    "id": "deputy-mayor-limavady",
    "name": "Deputy Mayor of Limavady",
    "kind": "deputy-mayor",
@@ -1517,8 +1559,8 @@ export default {
    "id": "chief-executive-council-limavady",
    "name": "Chief Executive of Limavady Borough Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1559,8 +1601,8 @@ export default {
    "id": "mayor-londonderry-county-borough",
    "name": "Mayor of Londonderry",
    "kind": "mayor",
-   "records": 1,
-   "first": 1963,
+   "records": 3,
+   "first": 1939,
    "last": 1968
   }
  ],
@@ -1569,8 +1611,8 @@ export default {
    "id": "mayor-newtownabbey",
    "name": "Mayor of Newtownabbey",
    "kind": "mayor",
-   "records": 5,
-   "first": 1983,
+   "records": 6,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1585,8 +1627,8 @@ export default {
    "id": "chief-executive-council-newtownabbey",
    "name": "Chief Executive of Newtownabbey Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1659,8 +1701,8 @@ export default {
    "id": "chief-executive-council-north-down",
    "name": "Chief Executive of North Down Borough Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1719,8 +1761,8 @@ export default {
    "id": "chair-banbridge",
    "name": "Chairman of Banbridge District Council",
    "kind": "council-chair",
-   "records": 5,
-   "first": 1997,
+   "records": 6,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1735,8 +1777,8 @@ export default {
    "id": "chief-executive-council-banbridge",
    "name": "Chief Executive of Banbridge District Council",
    "kind": "council-chief-executive",
-   "records": 2,
-   "first": 2002,
+   "records": 3,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1785,8 +1827,8 @@ export default {
    "id": "chair-moyle",
    "name": "Chairman of Moyle District Council",
    "kind": "council-chair",
-   "records": 5,
-   "first": 1997,
+   "records": 6,
+   "first": 1980,
    "last": 2007
   },
   {
@@ -1801,9 +1843,39 @@ export default {
    "id": "chief-executive-council-moyle",
    "name": "Chief Executive of Moyle District Council",
    "kind": "council-chief-executive",
-   "records": 1,
-   "first": 2002,
+   "records": 2,
+   "first": 1980,
    "last": 2007
+  }
+ ],
+ "antrim-county-council": [
+  {
+   "id": "chair-antrim-county-council",
+   "name": "Chairman of Antrim County Council",
+   "kind": "council-chair",
+   "records": 1,
+   "first": 1964,
+   "last": 1964
+  }
+ ],
+ "fermanagh-county-council": [
+  {
+   "id": "chair-fermanagh-county-council",
+   "name": "Chairman of Fermanagh County Council",
+   "kind": "council-chair",
+   "records": 1,
+   "first": 1961,
+   "last": 1961
+  }
+ ],
+ "ballymoney-urban-district-council": [
+  {
+   "id": "chair-ballymoney-udc",
+   "name": "Chairman of Ballymoney Urban District Council",
+   "kind": "council-chair",
+   "records": 1,
+   "first": 1961,
+   "last": 1971
   }
  ]
 };

@@ -158,14 +158,14 @@ test('the Licence page lists Irish Election Literature as an archive Civgraph li
 });
 
 // The European elections in Northern Ireland have no results text, but may have a Context section
-// (owner, 23 December 2026). None is written yet, so the page's real Function answers here over the
-// records build with a fixture text added to the election's card.
+// (owner, 23 December 2026): a person's text, quotations, or both. The page's real Function answers
+// here over the records build with a fixture text and quotation on the election's card.
 test('a European election page shows a Context text and its author, and no heading without one', async ({ page }) => {
   const slug = 'european-parliament-2019-05-23';
   const url = `${BASE}/browse/elections/${slug}`;
   await page.goto(url, { waitUntil: 'load', timeout: 120_000 });
   await expect(page.locator('main h1')).toContainText('2019 European election in Northern Ireland');
-  const written = Object.keys(require('../../data/catalogue/election-contexts.json').elections).includes('european-parliament__2019-05-23');
+  const written = ['election-contexts', 'election-context-quotations'].some((file) => 'european-parliament__2019-05-23' in require(`../../data/catalogue/${file}.json`).elections);
   await expect(page.locator('#context')).toHaveCount(written ? 1 : 0);
 
   const { openSqlite } = await import('@civgraph/storage/node');
@@ -173,7 +173,8 @@ test('a European election page shows a Context text and its author, and no headi
   const { RECORDS_DB } = await import('@civgraph/loader/paths.mjs');
   const { browsePageHandler } = await import('@civgraph/api/pages/browse-page.js');
   const store = openSqlite(RECORDS_DB, { readOnly: true });
-  const context = { text: ['A fixture paragraph.', 'And a second.'], by: 'Scott Moore' };
+  const quotation = { source: 'wikipedia', text: 'A quoted sentence.', by: 'Wikipedia contributors', work: 'An article', revision: 7, url: 'https://en.wikipedia.org/w/index.php?title=An_article&oldid=7', licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' } };
+  const context = { text: ['A fixture paragraph.', 'And a second.'], by: 'Scott Moore', quotations: [quotation] };
   const withContext = Object.assign(Object.create(store), {
     async first(sql, params) {
       const row = await store.first(sql, params);
@@ -189,7 +190,9 @@ test('a European election page shows a Context text and its author, and no headi
   const section = page.locator('#context');
   await expect(section.locator('h2')).toContainText('Context');
   await expect(section).toContainText('By Scott Moore');
-  await expect(section.locator('blockquote p')).toHaveText(context.text);
+  await expect(section.locator('blockquote p')).toHaveText([...context.text, quotation.text]);
+  await expect(section.locator('.cg-quotation__source')).toHaveText('Wikipedia, “An article”, revision 7. CC BY-SA 4.0');
+  await expect(section.locator('a[rel~="license"]')).toHaveAttribute('href', quotation.licence.url);
   await expect(page.locator('#description')).toHaveCount(0);
   await expect(page.locator('#result')).toHaveCount(1);
 });

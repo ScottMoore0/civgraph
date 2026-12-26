@@ -2,6 +2,7 @@
 // moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { PRINTED_LABELS, settle } from './state-machines.js';
 import { escapeHtml } from '../pkg/core/src/html.js';
+import { partyPageSlug } from '../pkg/core/src/party-browse-slugs.mjs';
 import { pageLifetime, state } from './context.js';
 import { escapeAttr } from './util.js';
 /**
@@ -12,7 +13,6 @@ import { escapeAttr } from './util.js';
  * @typedef {import('./browse-types.js').ElementEvent<E>} ElementEvent
  */
 
-/** A party name as a link to its page when the party is known, else as text. `inner` is the HTML shown. */
 // Party labels: the interpreted label by default, the label as printed on request.
 //
 // Tables show the party or independent label each candidate is read as ("UUP" whether the paper
@@ -94,14 +94,15 @@ export function noLabelHtml() {
 }
 
 /**
+ * A party name as a link to its page when the party is known, else as text: the page of the party
+ * `row` is counted under (its partyId or partySlug), else the one the wording names.
  * @param {unknown} name
- * @param {string} [inner]
+ * @param {string | undefined} [inner]  the HTML shown
+ * @param {BrowseItem | null} [row]
  */
-export function partyLinkHtml(name, inner = escapeHtml(name || '')) {
+export function partyLinkHtml(name, inner = escapeHtml(name || ''), row = null) {
   // The names once loaded, not the promise of them (that has a then).
   const names = /** @type {Record<string, string> | null} */ (state.partyNames && typeof state.partyNames.then !== 'function' ? state.partyNames : null);
-  // Folded as build-browse-indexes.mjs normalizeName folds the keys.
-  const key = String(name || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const slug = key ? names?.[key] : '';
+  const slug = name ? partyPageSlug(names, name, row) : null;
   return slug ? `<a href="#/parties/${encodeURIComponent(slug)}" data-browse-link>${inner}</a>` : inner;
 }

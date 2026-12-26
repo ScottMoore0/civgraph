@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 
 const ROOT = process.cwd();
 const INPUT = path.join(ROOT, 'data', 'review-inputs', 'peatland-geoportal-duplicate-review-2026-06-25.csv');
@@ -1025,8 +1026,7 @@ function dedupeByJson(values) {
 
 /** @param {unknown} value */
 function assertNoLocalPaths(value) {
-  const text = JSON.stringify(value);
-  if (/[A-Z]:\\|\\\\|\/Users\/scomo/i.test(text)) {
+  if (namesLocalPlace(value)) {
     throw new Error('Peatland Geoportal source sidecar leaks a local filesystem path');
   }
 }

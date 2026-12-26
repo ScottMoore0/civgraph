@@ -79,7 +79,7 @@ Derived from the same 2,346-row `content-blocker-review`; the prep files re-slic
 | **Genuinely-new clean maps to publish** | **~0** | every clean candidate is published |
 | Judgment-gated curation (approval, not engineering) | ~1,600 LA/transport rows + 794 enrichment rows + 43 ROI election + 44 Tailte remap | resolve mostly to enrich-existing / source-only / skip |
 | Deferred by design | 288 special-format | large raster / LiDAR — separate pipeline |
-| Hard-gated (never publish) | sensitive (row 555 EONI + Pointer/UPRN class), rights-unspecified, dead-source | keep local source, never publish |
+| Hard-gated (never publish) | sensitive (row 555), rights-unspecified, dead-source | keep local source, never publish |
 | Source-acquisition (small) | 16 no-URL, 3 OSNI-403 | the OSNI-403 rows are duplicates anyway |
 
 **Bottom line:** the reviews list thousands of rows, but reconciled against the live

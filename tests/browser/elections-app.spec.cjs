@@ -137,7 +137,7 @@ test.describe('Civgraph Elections', () => {
   test('coverage: partial elections say what is on file, with figures counted from the records', async ({ page }) => {
     // The Republic's local elections: N of M areas, or N where M is not on file. No election is
     // N of M now: 1974 was the last (112 of 176) until w64-elections filed its other 32 council areas
-    // (23 Dec 2026: 144 of 144), so the sentence is held by tests/unit/elections-app-limits.test.mjs.
+    // (23 Dec 2026: 144 of 144), so the sentence is held by elections-app-limits.test.mjs.
     // 1974 and 1979 (complete since 8 Dec 2026, 152 areas) say nothing of the kind.
     for (const [slug, year] of [['ireland-local-1974-06-18', '1974'], ['ireland-local-1979-06-07', '1979']]) {
       await page.goto(`/elections/${slug}/`);

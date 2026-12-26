@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { resolveBrowseSourceItems } from '../../lib/browse-source-index.mjs';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 import { BROWSE_DIR, localPathForUrl } from '@civgraph/loader/paths.mjs';
 
 const ROOT = process.cwd();
@@ -358,7 +359,7 @@ function normalizeArray(value) {
 
 /** @param {unknown} value */
 function containsLocalPath(value) {
-  return /[A-Z]:\\|\\\\|\/Users\/scomo|\/home\/|tmp\/ni-assembly-registers|Downloads\\/i.test(JSON.stringify(value));
+  return namesLocalPlace(value) || /\/home\/|tmp\/ni-assembly-registers/i.test(JSON.stringify(value));
 }
 
 /** @param {unknown} value */

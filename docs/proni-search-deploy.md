@@ -21,14 +21,14 @@ after import if the data is static (see "Downgrading" below).
 ```bash
 # 1. Build the local SQLite (external-content FTS5) from the combined JSONL
 python scripts/records/proni/build-proni-d1.py \
-  --src D:/PRONI/eCatalogue/detail-combined-with-containers-20260701.jsonl \
-  --sqlite D:/PRONI/eCatalogue/proni.sqlite \
-  --sql D:/PRONI/eCatalogue/proni-d1.sql.gz
+  --src <catalogue folder>/detail-combined-with-containers-20260701.jsonl \
+  --sqlite <catalogue folder>/proni.sqlite \
+  --sql <catalogue folder>/proni-d1.sql.gz
 
 # 2. Emit small, retry-safe D1 import parts from that SQLite
 python scripts/records/proni/build-proni-d1-parts.py \
-  --sqlite D:/PRONI/eCatalogue/proni.sqlite \
-  --outdir D:/PRONI/eCatalogue/d1-parts
+  --sqlite <catalogue folder>/proni.sqlite \
+  --outdir <catalogue folder>/d1-parts
 # -> 000-schema.sql (table + FTS + AFTER INSERT trigger) + numbered insert parts
 ```
 
@@ -45,7 +45,7 @@ does **not** exist — the load path is `wrangler d1 execute --file`.
 npx wrangler d1 create proni-catalogue          # note the database_id
 
 # Run every part in order, retrying transient "fetch failed" blips:
-for f in $(ls D:/PRONI/eCatalogue/d1-parts/*.sql | sort); do
+for f in $(ls <catalogue folder>/d1-parts/*.sql | sort); do
   for attempt in 1 2 3 4 5; do
     npx wrangler d1 execute proni-catalogue --remote --yes --file="$f" && break
   done
@@ -146,8 +146,8 @@ to confirm the DB still answers.
 ## Local end-to-end test (optional)
 
 ```bash
-npx wrangler d1 execute proni-catalogue --local --file=D:/PRONI/eCatalogue/d1-parts/000-schema.sql
-for f in $(ls D:/PRONI/eCatalogue/d1-parts/0[0-9][0-9].sql | sort); do
+npx wrangler d1 execute proni-catalogue --local --file=<catalogue folder>/d1-parts/000-schema.sql
+for f in $(ls <catalogue folder>/d1-parts/0[0-9][0-9].sql | sort); do
   npx wrangler d1 execute proni-catalogue --local --file="$f"; done
 npx wrangler pages dev . --d1 PRONI_DB=proni-catalogue
 ```

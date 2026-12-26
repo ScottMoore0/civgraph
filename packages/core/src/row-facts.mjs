@@ -18,7 +18,6 @@ export const ROW_FACT_TEXT = Object.freeze({
   madeBy: 'Made by',
   usedFor: 'Used for',
   law: 'Law',
-  strategy: 'Strategy',
   runBy: 'Run by',
   consentFrom: 'Consent from',
   flyingHeight: 'Flying height',

@@ -6,6 +6,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { discoverPlugins, parityLedgerProblems, readParityLedger, unaccountedFiles } from '@civgraph/intake/plugins.mjs';
+import { localPlacesIn } from '../../scripts/lib/local-places.mjs';
+import { PRIVATE_WORDS, privateWordsIn } from '../../scripts/lib/private-words.mjs';
 
 const REPO = path.resolve('.');
 // A script that makes network calls (the same test the catalogue used to list them).
@@ -37,7 +39,9 @@ test('no plugin names an email address or a private folder', () => {
     if (!statSync(path.join(root, name)).isDirectory()) continue;
     const text = readFileSync(path.join(root, name, 'plugin.mjs'), 'utf8');
     assert.doesNotMatch(text, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, `${name}: email address`);
-    assert.doesNotMatch(text, /D:[\\/]+eoni|[\\/]private[\\/]|Pointer|properties\.geojson/i, `${name}: a private source`);
+    assert.doesNotMatch(text, /[\\/]private[\\/]/i, `${name}: a private folder`);
+    assert.deepEqual(localPlacesIn(text), [], `${name}: a local folder`);
+    assert.deepEqual(privateWordsIn(text, PRIVATE_WORDS.pluginText), [], `${name}: a private source`);
   }
 });
 

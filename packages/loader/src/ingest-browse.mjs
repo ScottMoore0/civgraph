@@ -152,6 +152,9 @@ export function ingestBrowse(db, { browseDir, paths = recordPaths() }) {
         const names = new Set((Array.isArray(item['parties']) ? item['parties'] : [])
           .map((party) => (party && typeof party === 'object' ? /** @type {{ name?: unknown }} */ (party).name : null))
           .filter((name) => typeof name === 'string' && name !== ''));
+        // A contest counted under another party than its wording names also lists that party's slug,
+        // so the person is found from its page (packages/api/src/handlers/parties/members.js).
+        for (const row of Array.isArray(item['elections']) ? item['elections'] : []) if (row?.partySlug) names.add(row.partySlug);
         for (const party of names) cardParties.add({ party, slug: item.slug });
       }
       out['person_card_parties'] = cardParties.finish();

@@ -4,7 +4,7 @@ Ireland (1566-1922) and the Irish representative peers (1800-1961) into the fact
 
 Inputs (all outside the repository, read only):
   --staging    the staged extraction (facts.csv: one fact per row, each with its printed page and
-               full citation), from journal articles held privately (owner approval 3 Dec 2026).
+               full citation), from journal articles (owner approval 3 Dec 2026).
                Facts only: names, seats, offices and dates; no text of any article is copied.
   --catalogue  the catalogue of those articles (catalogue.sqlite), for each article's DOI.
   --hop        the History of Parliament archive (archive.sqlite): the "MP [I]" years of members'
@@ -767,10 +767,29 @@ DECIDED_SEATS = {
     'irish-commons-member:126008:1797': ('irish-commons-drogheda', 'Returned in November 1797; unseated on petition and elected again on 16 March 1798'),
 }
 
+# Seats an article ends with the last parliament it names, where the member died in it (w68-offices, 26 Dec 2026): Hughes 1952 gives
+# Clutterbuck's seat as 1715-60 and Carey's as 1727-60, the years of the parliaments; they died in 1742 and 1757.
+# tenure id -> (the end, its citation)
+DECIDED_ENDS = {
+    'irish-commons-lisburn:901316:1715': ('1742-11-23', {
+        'kind': 'academic', 'title': 'The History of Parliament: the House of Commons 1715-1754, CLUTTERBUCK, Thomas (1697-1742)',
+        'url': 'https://www.historyofparliamentonline.org/volume/1715-1754/member/clutterbuck-thomas-1697-1742',
+        'fact': 'clutterbuck-death@w68-offices'}),
+    'irish-commons-clogher:901389:1727': ('1757-04-27', {
+        'kind': 'academic', 'title': 'The History of Parliament: the House of Commons 1715-1754, CAREY, Walter (1685-1757)',
+        'url': 'https://www.historyofparliamentonline.org/volume/1715-1754/member/carey-walter-1685-1757',
+        'fact': 'carey-death@w68-offices'}),
+}
+
 
 def file_decided_seats(tenures):
-    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it."""
+    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it, and those of DECIDED_ENDS their end."""
     for t in tenures:
+        if t['id'] in DECIDED_ENDS:
+            t['end'], cite = DECIDED_ENDS[t['id']]
+            t['endPrecision'], t['ended'] = 'day', 'died'
+            if cite not in t['citations']:
+                t['citations'].append(dict(cite))
         if t['id'] in DECIDED_SEATS:
             office, note = DECIDED_SEATS[t['id']]
             t['id'] = office + t['id'][len(t['officeId']):]

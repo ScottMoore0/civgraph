@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { averageNumbers, buildCandidateDelta as modelBuildCandidateDelta, buildCouncilSummary, candidateDeltaAreaKey as modelCandidateDeltaAreaKey, candidateDeltaLookupKey as modelCandidateDeltaLookupKey, candidateDeltasEligible as modelCandidateDeltasEligible, candidateFirstPrefPct as modelCandidateFirstPrefPct, candidateFirstPrefValue as modelCandidateFirstPrefValue, isCouncilAggregateResult as modelIsCouncilAggregateResult, isForumResult as modelIsForumResult, isLocalGovernmentElection as modelIsLocalGovernmentElection, isPluralityElection as modelIsPluralityElection, isPluralityResult as modelIsPluralityResult, isReferendumElection as modelIsReferendumElection, isSingleSeatFptpResult as modelIsSingleSeatFptpResult, numberOrZero, previousResultsForCouncil as modelPreviousResultsForCouncil, referendumOutcomeRows as modelReferendumOutcomeRows, referendumStats as modelReferendumStats, pollOfResults, sumNumbers, withCandidateDeltas as modelWithCandidateDeltas, withCouncilDeltas as modelWithCouncilDeltas, withLocalPartyDeltas as modelWithLocalPartyDeltas, withPartyDeltas as modelWithPartyDeltas } from './results-model.mjs';
-import { councilFeatureAliases, normalizeName, resultKeys } from './result-match.mjs';
+import { contestIndex, councilFeatureAliases, normalizeName, resultKeys } from './result-match.mjs';
 import { formatNumber, formatPercent, formatSignedPercent } from './pane-format.mjs';
 import { buildPartySummary } from '../../../core/src/election-domain.mjs';
 
@@ -93,9 +93,8 @@ export class ResultsModelMethods {
    * @this {ElectionManager}
    */
   findPreviousSelectedResult(result = {}) {
-    const keys = new Set(resultKeys(result));
-    if (!keys.size) return null;
-    return (this.previousBundle?.results || []).find((candidate) => resultKeys(candidate).some((key) => keys.has(key))) || null;
+    const rows = this.previousBundle?.results || [];
+    return rows[contestIndex(rows, result, this.activeBundle?.results || [])] || null;
   }
 
   /** @this {ElectionManager} */
