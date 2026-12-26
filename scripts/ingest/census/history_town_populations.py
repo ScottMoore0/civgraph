@@ -20,7 +20,8 @@ from history_townland_entries import source
 
 OUT = REPO / 'data/database/data-entries/history-towns.json'
 CENSUSES = (1851, 1861, 1871, 1881, 1891)
-# No note under these maps: the owner removed it (24 Dec 2026, the structured-labels table, number 42).
+# No sentence under these maps: the owner removed it (24 Dec 2026, the structured-labels table, number 42). The year of the
+# outlines is the one field: both settlement maps are of 2015, when most of these towns covered far more ground than at the census.
 
 
 def entries():
@@ -30,8 +31,9 @@ def entries():
         source=source('population of each town', [1851, 1891] if year == 1851 else [1891]),
         geography='settlements-2015', csv='data/census/derived/ulster-town-population-1851-1891-2026-12-26.csv', joinKey='Code', csvKeyColumn='Settlement',
         parts=[{'geography': 'settlements-2015'}, {'geography': 'roi-settlements-ungeneralised', 'joinKey': 'GUID'}], areaNameColumn='Town', areaType='Settlement', jurisdiction='ireland',
-        provider='Census of Ireland', table='1891 townland table', year=year, topic='town-population-historic', topicLabel='Population of towns in Ulster (1851 to 1891)',
-        theme='population', unit='count', ramp='viridis', domain=[100, 35000], breaks=[500, 1000, 2000, 5000, 10000]) for year in CENSUSES]
+        provider='Census of Ireland', table='1851 townland table; 1891 townland table' if year == 1851 else '1891 townland table', year=year, topic='town-population-historic', topicLabel='Population of towns in Ulster (1851 to 1891)',
+        theme='population', unit='count', ramp='viridis', domain=[100, 35000], breaks=[500, 1000, 2000, 5000, 10000],
+        noteFields=[['boundaries', '2015']]) for year in CENSUSES]
 
 
 if __name__ == '__main__':

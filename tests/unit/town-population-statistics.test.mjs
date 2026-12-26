@@ -8,15 +8,18 @@ import { parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
 
 const read = (/** @type {string} */ file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
-/** @type {Array<{ id: string, csv: string, year: number, valueColumn: string, tableColumns: string[], legendNote: string }>} */
+/** @type {Array<{ id: string, csv: string, year: number, valueColumn: string, tableColumns: string[], legendNote: string, table: string, noteFields: string[][] }>} */
 const entries = JSON.parse(read('data/database/data-entries/history-towns.json')).dataEntries;
 const { header, rows } = parseCsv(read(entries[0].csv));
 
-test('five censuses, each naming columns the CSV has, with no note (the owner removed it, 24 Dec 2026, item 42)', () => {
+test('five censuses, each naming columns the CSV has, with the year of the outlines and no sentence (the owner removed it, 24 Dec 2026, item 42)', () => {
   assert.deepEqual(entries.map((e) => e.year), [1851, 1861, 1871, 1881, 1891]);
   for (const entry of entries) {
     for (const column of [entry.valueColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
     assert.equal(entry.legendNote, undefined, entry.id);
+    assert.deepEqual(entry.noteFields, [['boundaries', '2015']], entry.id);
+    // Warrenpoint's 1851 figure is the 1851 book's; every other is the 1891 book's.
+    assert.equal(entry.table, entry.year === 1851 ? '1851 townland table; 1891 townland table' : '1891 townland table');
     assert.ok(rows.filter((r) => r[entry.valueColumn] && r.Settlement).length >= 25, entry.id);
   }
 });
