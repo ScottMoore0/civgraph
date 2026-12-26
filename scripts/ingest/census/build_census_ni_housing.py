@@ -160,7 +160,7 @@ def entries():
                        legendNote='Both figures are from the 1926 census, for the same boundaries.'),
         division_entry('ni-1926-female-share-ded', 'Female population share 1926 (by District Electoral Division)', 'Female_pct', 'Female (%)',
                        ['Males', 'Females', 'Population_1926'], ['female population share', 'women', 'sex'], year=1926, topic='female-share-historic',
-                       topicLabel='Female population share (1926)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
+                       topicLabel='Female population share (early censuses)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
                        numeratorColumn='Females', denominator={'column': 'Population_1926', 'label': 'people'}),
         division_entry('ni-1926-rooms-per-person-ded', 'Rooms per person 1926 (by District Electoral Division)', 'Rooms_per_person', 'Rooms per person',
                        ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, topic='rooms-per-person',

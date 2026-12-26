@@ -16,10 +16,15 @@ One digit is unreadable: the females of Howth in 1991, printed 4,7?0; 4,750 is i
 roi-1936-ded-religion.csv is Volume 3, Part 1, Table 12 of 1936, the last census to print religion by DED. Its persons are
 those of Volume 1 for every DED. Seven of its figures do not show on the page and are blank, one of them on a map (the
 Presbyterians of Old Leighlin); none is filled from a total.
+
+roi-<year>-ded-sexes.csv is written here from roi-<year>-ded.csv: the printed males and females of each division, and
+the women as a share of its people. The tables give 1979 no sexes.
 """
+import csv
+import io
 import json
 
-from history_entries import CC_BY, POPULATION, RELIGIONS, entry
+from history_entries import CC_BY, FEMALE_SHARE, POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-deds.json'
@@ -90,6 +95,32 @@ def religions_1936():
         for topic, label, column, breaks in RELIGIONS for plain in [label.split(' (')[0]]]
 
 
+def sexes():
+    """The share of women in every census that prints the sexes, one series with 1926 (history_returns_1926.py). Also writes its tables."""
+    out = []
+    for year, (geography, files, _, report) in CENSUSES.items():
+        drawn = where(year, geography, files)
+        people, males, females, share = f'Population_{year}', f'Males_{year}', f'Females_{year}', f'Females_pct_{year}'
+        with open(REPO / drawn['csv'], encoding='utf8', newline='') as held:
+            rows = list(csv.DictReader(held))
+        kept = [*(f'fid_{province}' for province in PROVINCES), 'Geography', 'District', 'County', people, males, females]
+        text = io.StringIO()
+        table = csv.writer(text, lineterminator='\n')
+        table.writerow([*kept, share, 'Page'])
+        for row in rows:
+            count = int(row[people])
+            assert int(row[males]) + int(row[females]) == count, row
+            table.writerow([*(row[column] for column in kept), round(100 * int(row[females]) / count, 1) if count else '', row['Page']])
+        drawn['csv'] = f'data/census/derived/roi-{year}-ded-sexes.csv'
+        (REPO / drawn['csv']).write_text(text.getvalue(), encoding='utf8', newline='\n')
+        out.append(entry(
+            f'roi-{year}-female-share-ded', f'Female population share {year} (by District Electoral Division)', value=share, label='Female (%)',
+            columns=['District', 'County', males, females, people, 'Page', share], keywords=['female population share', 'women', 'sex', 'ded', str(year)],
+            source=source(year, report), **drawn, year=year, topic='female-share-historic', topicLabel=FEMALE_SHARE, theme='population', unit='percent',
+            ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52], numeratorColumn=females, denominator={'column': people, 'label': 'people'}))
+    return out
+
+
 def change(before, after, year, drawn, printed):
     value = f'Change_{before}_{after}_pct'
     return entry(
@@ -99,6 +130,6 @@ def change(before, after, year, drawn, printed):
 
 
 if __name__ == '__main__':
-    made = entries() + religions_1936()
+    made = entries() + religions_1936() + sexes()
     OUT.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT.name}: {len(made)} entries')

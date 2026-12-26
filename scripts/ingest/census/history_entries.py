@@ -6,6 +6,7 @@ from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history.json'
 CC_BY = {'name': 'Creative Commons Attribution 4.0 International', 'short': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/'}
+FEMALE_SHARE = 'Female population share (early censuses)'  # one series, 1926 to 1991
 
 
 def entry(id, name, *, value, label, columns, keywords, source, **rest):

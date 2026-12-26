@@ -23,7 +23,7 @@ const once = (rows) => [...new Map(rows.map((r) => [JSON.stringify({ ...r, ...Ob
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
 
 test('every statistic names columns its CSV has, and says how boundaries were treated', () => {
-  assert.equal(entries.length, 25);
+  assert.equal(entries.length, 35);
   for (const entry of entries) {
     const { header } = parseCsv(read(entry.csv));
     for (const column of [entry.valueColumn, ...entry.tableColumns, ...entry.parts.map((p) => p.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
@@ -53,6 +53,19 @@ for (const [year, [drawn, off]] of Object.entries(DRAWN)) {
     assert.equal(new Set(rows.map((r) => r.County)).size, 26);
   });
 }
+
+test('the share of women is one series, 1936 to 1991, from the printed men and women of the same divisions', () => {
+  const own = entries.filter((e) => e.topic === 'female-share-historic');
+  assert.deepEqual(own.map((e) => e.year), Object.keys(DRAWN).map(Number));
+  assert.equal(new Set(own.map((e) => JSON.stringify([e.topicLabel, e.breaks, e.domain]))).size, 1);
+  for (const { csv, year } of own) {
+    const rows = parseCsv(read(csv)).rows;
+    const same = [...PROVINCES.map((p) => `fid_${p}`), 'Geography', 'District', 'County', `Population_${year}`, `Males_${year}`, `Females_${year}`, 'Page'];
+    const line = (r) => same.map((c) => r[c]).join('|');
+    assert.deepEqual(rows.map(line), rowsOf(year).map(line));
+    for (const r of rows) if (Number(r[`Population_${year}`])) assert.ok(Math.abs(Number(r[`Females_pct_${year}`]) - 100 * r[`Females_${year}`] / r[`Population_${year}`]) < 0.0501, r.Geography);
+  }
+});
 
 test('religion by DED in 1936: the persons of Volume 1, the State totals of Volume 3, and nothing filled in', () => {
   const own = entries.filter((e) => e.theme === 'religion');
