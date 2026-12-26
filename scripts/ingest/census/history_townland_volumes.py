@@ -1,8 +1,10 @@
-"""The lines of the 1861 and 1871 townland volumes, by townland: the folder history_townlands.py reads as TOWNLAND_VOLUMES.
+"""The lines of the 1861, 1871 and 1881 townland volumes, by townland: the folder history_townlands.py reads as TOWNLAND_VOLUMES.
 
 The volumes' copies are compressed until 3, 5 and 8 look alike, so a machine reader trained on figures the county books had
 already confirmed read them, each page by a net that had not seen it; the copies' own hidden text, where it has a clean
-number, is a second reading. This finds whose line each is, and keeps of each cell what a reader was sure of. Whether a
+number, is a second reading. Those copies also store one digit's shape for another's in places (26 December 2026), so the
+two books settle nothing by themselves. The 1881 book was read from page images instead, by two readers of different build,
+neither of which had seen the page. This finds whose line each is, and keeps of each cell what a reader was sure of. Whether a
 figure counts is not decided here: see history_townlands.borne_out().
 
 A line is a townland's where three or more of its figures are ones the tables already stand by and no other townland comes
@@ -11,7 +13,7 @@ are, and nothing sure in it says otherwise. One line, one townland.
 
 Usage: python history_townland_volumes.py <tables> <areas.json> <out> <rows.json>...
   tables   the folder an earlier build of history_townlands.py wrote, made without the volumes
-  rows     one file a volume, 1861...json or 1871...json: [{page, y, n, label, v: {measure: [figure, how sure]}, text:
+  rows     one file a volume, 1861...json, 1871...json or 1881...json: [{page, y, n, label, v: {measure: [figure, how sure]}, text:
            {measure: figure}, acres: [figure, how sure]}], in the order printed
 """
 import collections
@@ -25,8 +27,8 @@ from pathlib import Path
 
 import townland_census_lib as lib
 
-YEARS = {'1861': ('1841', '1851', '1861'), '1871': ('1841', '1851', '1861', '1871')}
-SEXES = {'1861': ('p1861', 'm1861', 'f1861'), '1871': ('p1871', 'm1871', 'f1871')}
+YEARS = {'1861': ('1841', '1851', '1861'), '1871': ('1841', '1851', '1861', '1871'), '1881': ('1841', '1851', '1861', '1871', '1881')}
+SEXES = {'1861': ('p1861', 'm1861', 'f1861'), '1871': ('p1871', 'm1871', 'f1871'), '1881': ('p1881', 'm1881', 'f1881')}
 SURE = .9
 FILES = {'offaly': 'King_s', 'laois': 'Queen_s'}
 NOT_A_TOWNLAND = r'(?i)\bto[tl][ae]l|parish|barony|\bpart of\b|\bpt\.? of\b|\bT\.|\bworkhouse\b'
@@ -39,7 +41,7 @@ def known(folder, county):
     out = {}
     for r in rows('people'):
         h, a, t = houses[r['Id']], land[r['Id']], {}
-        for y in YEARS['1871']:
+        for y in YEARS['1881']:
             for m, row, column in ((f'p{y}', r, f'Population_{y}'), (f'h{y}', h, f'Houses_{y}')):
                 if row[column] != '' and y not in row['Unclear'].split():
                     t[m] = int(row[column])

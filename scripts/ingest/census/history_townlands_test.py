@@ -170,7 +170,7 @@ class SameGround(unittest.TestCase):
 
 
 class Volumes(unittest.TestCase):
-    """The 1861 and 1871 volumes, whose copies are blurred, only bear a figure out."""
+    """The 1861 and 1871 volumes, whose copies can show one digit for another, only bear a figure out; the 1881 book's images are sound."""
 
     def volume(self, book, first, second=None):
         r = T.Row.by_eye(book, 'volume', '1', 'X', 'Y', 1, {})
@@ -180,11 +180,34 @@ class Volumes(unittest.TestCase):
     def test_one_reading_of_one_volume_settles_nothing(self):
         self.assertEqual(T.figure({'1861': self.volume('1861', {'p1861': 38})}, 1861, 'p', {}), (None, False))
 
-    def test_two_volumes_or_two_readings_that_agree_settle_it(self):
-        a, b = self.volume('1861', {'p1851': 38}), self.volume('1871', {'p1851': 38})
-        self.assertEqual(T.figure({'1861': a, '1871': b}, 1851, 'p', {}), (38, True))
-        self.assertEqual(T.figure({'1861': self.volume('1861', {'p1851': 38}, {'p1851': 38})}, 1851, 'p', {}), (38, True))
-        self.assertEqual(T.figure({'1861': self.volume('1861', {'h1851': 8}, {'h1851': 8})}, 1851, 'h', {}), (8, True))
+    def images(self, first, second=None):
+        return {T.IMAGES: self.volume(T.IMAGES, first, second)}
+
+    def test_the_two_volumes_by_themselves_settle_nothing(self):
+        a, b = self.volume('1861', {'p1851': 38}, {'p1851': 38}), self.volume('1871', {'p1851': 38}, {'p1851': 38})
+        self.assertEqual(T.figure({'1861': a}, 1851, 'p', {}), (None, False))
+        self.assertEqual(T.figure({'1861': a, '1871': b}, 1851, 'p', {}), (None, False))
+
+    def test_the_1881_book_read_twice_settles_it_unless_another_book_differs(self):
+        twice = self.images({'p1851': 38}, {'p1851': 38})
+        self.assertEqual(T.figure(twice, 1851, 'p', {}), (38, True))
+        self.assertEqual(T.figure(self.images({'p1851': 38}), 1851, 'p', {}), (None, False))
+        self.assertEqual(T.figure(self.images({'p1851': 38}, {'p1851': 33}), 1851, 'p', {}), (None, False))
+        self.assertEqual(T.figure({**twice, '1861': self.volume('1861', {'p1851': 38})}, 1851, 'p', {}), (38, True))
+        self.assertEqual(T.figure({**twice, '1861': self.volume('1861', {'p1851': 33}, {'p1851': 33})}, 1851, 'p', {}), (None, False))
+
+    def test_against_the_1881_book_the_figure_two_books_agree_on_is_kept(self):
+        twice = self.images({'p1851': 38}, {'p1851': 38})
+        both = {b: self.volume(b, {'p1851': 33}, {'p1851': 33}) for b in ('1861', '1871')}
+        self.assertEqual(T.figure({**twice, **both}, 1851, 'p', {}), (33, True))
+        held = {'1851': [line('1851', '1', 'X', 'Y', None, {'p1851': 38}, passed=False)]}
+        self.assertEqual(T.figure({**held, **twice, '1861': both['1861']}, 1851, 'p', {}), (38, True))
+        self.assertEqual(T.figure({**held, **twice, **both}, 1851, 'p', {}), (38, False))
+
+    def test_the_1881_book_by_eye_and_by_machine_is_one_book(self):
+        eye = {'1881': [T.Row.by_eye('1881', 'book of 1881', '1', 'X', 'Y', 1, {'p1851': (38, False)})]}
+        self.assertEqual(T.figure({**eye, **self.images({'p1851': 38})}, 1851, 'p', {}), (38, True))
+        self.assertEqual(T.figure({**eye, **self.images({'p1851': 33})}, 1851, 'p', {}), (38, False))
 
     def test_a_volume_bears_out_a_figure_the_county_book_left_open(self):
         held = [line('1891', '1', 'X', 'Y', None, {'p1861': 38}, passed=False)]
