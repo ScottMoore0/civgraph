@@ -90,6 +90,9 @@ const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-c
 // The Dáil and Seanad 2020 contests read against How Ireland Voted 2020 (2021): agreement, and
 // each figure the volume gives differently (bibliographyLayer).
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
+// The notices that print the names and descriptions on the ballot paper, shown beside a candidate's
+// usual name and party (applyBallotNames and applyBallotDescriptions in the election manifest).
+const BALLOT_FILES = [path.join('data', 'elections', 'ballot-names.json'), path.join('data', 'elections', 'ballot-descriptions.json')];
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
 // Count sidecars the election manifest lays over a body's contests, read from an official results
 // book: each names the book and page its counts and poll figures are taken from. A sidecar from
@@ -180,6 +183,7 @@ const CHECK = process.argv.includes('--check');
  * @typedef {{ file: string, title?: string, publisher?: string, url?: string, archiveUrl?: string, kind?: string, scope?: string,
  *   checked?: unknown, check?: string, disagreements?: unknown[], accessed?: string }} WebCheckRecord
  */
+/** A source as a ballot file names it: its id, or its id and page. @typedef {string | { id: string, page: string }} BallotSource */
 /** @typedef {{ id: string, label?: string, url?: string, basis?: string, note?: string, elections?: string[] }} LegislationItem */
 /**
  * A contest's entry in a per-election shard.
@@ -858,6 +862,39 @@ function correctionsLayer() {
   return map;
 }
 
+/**
+ * ballot-paper: contest path -> the notices its ballot names and descriptions are read from. They print no
+ * figures, so none is marked checked. Only a source with a `kind` is listed: the older descriptions name
+ * the Electoral Office's result sheets, which most of their contests cite already under another address.
+ * @returns {Map<string, Source[]>}
+ */
+function ballotPaperLayer() {
+  /** @type {Map<string, Source[]>} */
+  const map = new Map();
+  for (const file of BALLOT_FILES) {
+    if (!existsSync(file)) continue;
+    const { sources, contests } = /** @type {{ sources: Record<string, { title: string, publisher?: string, url?: string, kind?: string }>, contests: Record<string, { source: BallotSource | BallotSource[] }> }} */ (readJson(file));
+    for (const [contest, { source }] of Object.entries(contests)) {
+      const key = contest.slice(CONTEST_PREFIX.length);
+      for (const cited of [source].flat()) {
+        const src = sources[typeof cited === 'string' ? cited : cited.id];
+        if (!src?.kind) continue;
+        const list = map.get(key) ?? [];
+        if (list.some((s) => sameNotice(s, src))) continue;
+        list.push({
+          title: src.title, publisher: src.publisher ?? null, url: src.url ?? null, archiveUrl: null, host: hostOf(src.url),
+          kind: src.kind, origin: 'ballot-paper', basis: 'transcribed', scope: 'this contest', checked: false, check: null, match: null, document: null,
+        });
+        map.set(key, list);
+      }
+    }
+  }
+  return map;
+}
+
+/** One notice: several newspapers print the same title, so the publisher tells them apart. @param {{ title?: string | null | undefined, publisher?: string | null | undefined }} a @param {{ title?: string | null | undefined, publisher?: string | null | undefined }} b */
+const sameNotice = (a, b) => a.title === b.title && (a.publisher ?? null) === (b.publisher ?? null);
+
 /** legislation: body__date -> the instrument ids it was held under, and the instruments by id. */
 function legislationLayer() {
   /** @type {Map<string, string[]>} */
@@ -888,6 +925,7 @@ function build() {
   const hop = hopLayer();
   const corrections = correctionsLayer();
   const countBooks = countBooksLayer();
+  const ballotPapers = ballotPaperLayer();
   const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
   const statements = figureStatements();
   const contests = disk.map((c) => {
@@ -974,9 +1012,12 @@ function build() {
         sources.push(s);
       }
     }
+    for (const s of ballotPapers.get(c.file) ?? []) {
+      if (!sources.some((p) => sameNotice(p, s))) sources.push(s);
+    }
     const checked = sources.some((s) => s.checked);
     const status = checked ? 'verified'
-      : sources.some((s) => s.origin === 'wikipedia-citation' || s.origin === 'bibliography' || s.origin === 'web-check' || s.origin === 'correction') ? 'cited'
+      : sources.some((s) => s.origin === 'wikipedia-citation' || s.origin === 'bibliography' || s.origin === 'web-check' || s.origin === 'correction' || s.origin === 'ballot-paper') ? 'cited'
         : sources.length ? 'recorded' : 'unsourced';
     // Anything checked outranks anything not.
     sources.sort((a, b) => Number(b.checked) - Number(a.checked));
