@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""People, electors and seats of each constituency at each census, 1926 to 1991, from the printed reports.
+"""People, electors and seats of each constituency at each census, 1891 and 1926 to 1991, from the printed reports.
 
 census-seats.txt holds the tables as printed: the Dail's from the CSO's Census of Population reports (1926 to
-1991), Stormont's and Westminster's from the Registrar General for Northern Ireland's (1926 to 1966). The figures
+1991), Stormont's and Westminster's from the Registrar General for Northern Ireland's (1926 to 1966), and all Ireland's
+Westminster constituencies of 1885 from a parliamentary paper of 1894 (people in 1891, electors in 1893). The figures
 were read from the page images, twice.
 
 Checks, all fatal. Every column adds to its printed total, or where the page prints none, to the State's
@@ -41,11 +42,18 @@ STATE = {1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 28982
 MEMBERS = {1935: 138, 1947: 147, 1961: 144, 1969: 144, 1974: 148, 1980: 166, 1983: 166, 1990: 166}
 # (year, kind, area, column): the printed figure less what the page's own figures give.
 PRINT_ERRORS = {
+    (1893, 'westminster', '=', 'Electors'): -2,
     (1926, 'westminster', '=', 'Electors_females'): 1000,
     (1951, 'stormont', '=', 'Electors'): -8016, (1951, 'stormont', '=', 'Electors_males'): -5761, (1951, 'stormont', '=', 'Electors_females'): -2255,
     (1961, 'stormont', '=', 'Electors'): -12091,
 }
 RATE_ERRORS = {(1961, 'stormont', 'Antrim'), (1961, 'stormont', 'Oldpark'), (1961, 'stormont', 'City of Londonderry')}
+ALL_IRELAND = 1885  # the Act whose constituencies cover the island
+# The paper of 1894 names a borough by its town alone.
+BOROUGHS_1885 = {**{town: f'{town} City' for town in ('Cork', 'Galway', 'Kilkenny', 'Limerick', 'Londonderry', 'Waterford')},
+                 'North Derry': 'NORTH LONDONDERRY', 'South Derry': 'SOUTH LONDONDERRY'}
+# Pieces of a map that are no constituency: 37 hectares at Blackrock the map leaves between North and South Dublin.
+NO_CONSTITUENCY = {'pc-1885-ireland': ['North/South Dublin']}
 # The Act's year -> the map, and the names it spells otherwise.
 DAIL_MAPS = {1947: 'dail-1947', 1961: 'dail-1961', 1969: 'dail-1969', 1974: 'dail-1974', 1980: 'dail-1980', 1983: 'dail-1983', 1990: 'dail-1990'}
 OTHER_NAMES = {
@@ -53,6 +61,8 @@ OTHER_NAMES = {
     'Fermanagh and Tyrone Counties': 'FERMANAGH AND TYRONE', 'Fermanagh and Tyrone Parliamentary Co.': 'FERMANAGH AND TYRONE',
     'Londonderry County and County Borough': 'LONDONDERRY', 'Londonderry Parliamentary Co.': 'LONDONDERRY'}
 CC_BY = {'name': 'Creative Commons Attribution 4.0 International', 'short': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/'}
+PUBLIC_DOMAIN = {'name': 'Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0', 'short': 'Public domain',
+                 'url': 'https://creativecommons.org/publicdomain/mark/1.0/'}
 OGL = {'name': 'Open Government Licence v3.0', 'short': 'OGL v3.0', 'url': 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'}
 
 
@@ -98,6 +108,8 @@ def check(table):
     scheme = int(table['act'][-4:])
     for column in table['columns']:
         if RATES.search(column):
+            continue
+        if table['total'] and table['total'][column] is None:  # a column the page does not add
             continue
         if table['total']:
             slip = table['total'][column] - add(rows, column)
@@ -150,7 +162,7 @@ def map_of(table):
         return DAIL_MAPS.get(scheme)
     if table['kind'] == 'stormont':
         return 'stormont-1929'
-    return {1920: 'pc-1920', 1948: 'pc-1948'}[scheme] if table['kind'] == 'westminster' else None
+    return {ALL_IRELAND: 'pc-1885-ireland', 1920: 'pc-1920', 1948: 'pc-1948'}[scheme] if table['kind'] == 'westminster' else None
 
 
 def names_on_map(geography):
@@ -185,12 +197,23 @@ JURISDICTION = {'dail': 'roi', 'religion': 'roi', 'stormont': 'ni', 'westminster
 UNIVERSITY = ("Queen's University", "The Queen's University")
 
 
+def all_ireland(table):
+    return int(table['act'][-4:]) == ALL_IRELAND
+
+
+def jurisdiction_of(table):
+    return 'ireland' if all_ireland(table) else JURISDICTION[table['kind']]
+
+
 def rows_of(table):
     geography = map_of(table)
     left = names_on_map(geography) if geography else {}
+    for piece in NO_CONSTITUENCY.get(geography, []):
+        left.pop(letters(piece))
+    other_names = BOROUGHS_1885 if all_ireland(table) else OTHER_NAMES
     dail = table['kind'] in ('dail', 'religion')
     add_people = dail and table['kind'] == 'dail' and 'Population_per_member' not in table['columns']
-    add_people = add_people or (table['kind'] == 'westminster' and table['year'] == 1937)
+    add_people = add_people or (table['kind'] == 'westminster' and (table['year'] == 1937 or all_ireland(table) and 'Electors' not in table['columns']))
     valued = 'Valuation_pounds' in table['columns']
     add_electors = 'Electors' not in table['columns'] and 'Electors_males' in table['columns']
     header = [*(['Constituency'] if geography else []), 'Geography', *table['columns'], *(['Valuation_note'] if valued else []), *(['Electors_calculated'] if add_electors else []),
@@ -199,7 +222,7 @@ def rows_of(table):
     for name, r in table['rows']:
         key = []
         if geography:
-            key = [''] if name.startswith(UNIVERSITY) else [left.pop(letters(OTHER_NAMES.get(name, name)))]
+            key = [''] if name.startswith(UNIVERSITY) else [left.pop(letters(other_names.get(name, name)))]
         people = r.get(f'Population_{table["year"]}', r.get('Persons'))
         out.append([*key, name, *('' if v is None else v for v in r.values()),
                     *([valuation_note(table['year'], name)] if valued else []),
@@ -217,8 +240,11 @@ JOIN = {'dail': 'CON_NAME', 'stormont': 'NAME', 'westminster': 'Name'}
 BREAKS = {'dail': [17000, 18000, 19000, 20000, 21000, 22000, 25000], 'stormont': [20000, 25000, 30000, 35000, 45000, 60000],
           'westminster': [90000, 100000, 110000, 120000, 140000, 170000]}
 ELECTOR_BREAKS = {'stormont': [10000, 13000, 16000, 19000, 22000, 30000], 'westminster': [60000, 70000, 80000, 100000, 120000]}
+# Those of 1885, about half the size.
+BREAKS_1885 = {'people-per-seat': [30000, 35000, 40000, 45000, 50000, 55000, 60000], 'parliamentary-electors': [3000, 5000, 6000, 7000, 8000, 9000, 10000]}
 # The same classes at every census, so that a colour means one thing.
-DOMAINS = {('people-per-seat', 'dail'): [14000, 46000], ('people-per-seat', 'stormont'): [11000, 75000], ('people-per-seat', 'westminster'): [83000, 201000],
+DOMAINS = {('people-per-seat', 'westminster', ALL_IRELAND): [10000, 90000], ('parliamentary-electors', 'westminster', ALL_IRELAND): [1000, 14000],
+           ('people-per-seat', 'dail'): [14000, 46000], ('people-per-seat', 'stormont'): [11000, 75000], ('people-per-seat', 'westminster'): [83000, 201000],
            ('parliamentary-electors', 'stormont'): [7000, 44000], ('parliamentary-electors', 'westminster'): [43000, 137000]}
 # Printed figures that look wrong, beside the ones to compare them with (packages/map/src/views/statistic-notes.mjs); every other
 # note is made of the owner's approved patterns by owner-notes.mjs. 1961: the rate worked out from the printed electors by
@@ -250,6 +276,9 @@ def source_of(table):
         volume, number_ = table['table'].split(' Table ')
         return {'title': f'CSO, Census of Population {year}, {volume}, Table {number_}, p. {table["page"]}: population of each constituency',
                 'url': f'https://www.cso.ie/en/media/csoie/census/{CSO_FILES[year]}', 'licence': CC_BY}
+    if all_ireland(table):
+        return {'title': f'Return of the population, inhabited houses and electors of each parliamentary county and borough in Ireland (House of Commons Papers 1894 (126), vol. LXVIII, p. 315), pp. {table["page"].replace("-", "–")}',
+                'url': 'https://archive.org/details/op1253275-1001', 'licence': PUBLIC_DOMAIN}
     report, number_ = table['table'].split(' Table ')
     return {'title': f'Registrar General for Northern Ireland, Census of Population of Northern Ireland {year}, {report}, Table {number_}, p. {table["page"]}: parliamentary constituencies',
             'licence': OGL}
@@ -260,21 +289,25 @@ def entries_of(table, rows):
     if not geography:
         return []
     header = rows[0]
-    scheme = int(geography[-4:])
+    scheme = int(re.search(r'\d{4}', geography)[0])
+    jurisdiction = jurisdiction_of(table)
+    provider = 'CSO' if kind == 'dail' else 'House of Commons' if all_ireland(table) else 'Registrar General for Northern Ireland'
     drawn = [dict(zip(header, r)) for r in rows[1:] if r[0]]
     base = {'type': 'data-entry', 'category': 'data-population', 'description': '', 'logarithmic': False, 'ramp': 'viridis', 'unit': 'count',
-            'geography': geography, 'csv': DERIVED + file_of(table), 'joinKey': JOIN[kind], 'csvKeyColumn': 'Constituency', 'areaType': f'{AREA[kind]} {scheme}',
-            'jurisdiction': JURISDICTION[kind], 'provider': 'CSO' if kind == 'dail' else 'Registrar General for Northern Ireland', 'theme': 'population',
+            'geography': geography, 'csv': DERIVED + file_of(table), 'joinKey': 'C1885' if all_ireland(table) else JOIN[kind], 'csvKeyColumn': 'Constituency', 'areaType': f'{AREA[kind]} {scheme}',
+            'jurisdiction': jurisdiction, 'provider': provider, 'theme': 'population',
             'table': f'{year} {table["table"]}', 'year': year, 'source': source_of(table)}
     shown = [c for c in header[1:] if c not in ('Act', 'Register', 'Table')]
     where = {'dail': 'Dáil', 'stormont': 'Stormont', 'westminster': 'Westminster'}[kind]
 
     def one(topic, label, name, value, breaks, words):
-        assert all(DOMAINS[topic, kind][0] <= r[value] <= DOMAINS[topic, kind][1] for r in drawn), (year, topic, kind)
-        id = f'{JURISDICTION[kind]}-{year}-{topic}-{kind}'
+        domain = DOMAINS.get((topic, kind, scheme)) or DOMAINS[topic, kind]
+        breaks = BREAKS_1885[topic] if all_ireland(table) else breaks
+        assert all(domain[0] <= r[value] <= domain[1] for r in drawn), (year, topic, kind)
+        id = f'{jurisdiction}-{year}-{topic}-{kind}'
         return {'id': id, 'name': f'{name} {year} (by {where} constituency)', 'slug': id, **base, 'valueColumn': value, 'valueLabel': label,
                 'tableColumns': shown, 'columnLabels': {c: LABELS[c] for c in shown if c in LABELS}, 'keywords': ['census', 'historic', 'data', 'constituency', where.lower(), *words, str(year)],
-                'topic': topic, 'topicLabel': name, 'domain': DOMAINS[topic, kind], 'breaks': breaks, **NOTE_FACTS.get(id, {})}
+                'topic': topic, 'topicLabel': name, 'domain': domain, 'breaks': breaks, **NOTE_FACTS.get(id, {})}
     out = []
     value = next((c for c in ('Population_per_member', 'People_per_seat_calculated') if c in header), 'Persons' if 'Persons' in header else None)
     if value:
@@ -290,7 +323,7 @@ def entries_of(table, rows):
 
 def file_of(table):
     kind = {'religion': 'dail-constituency-religion', 'over-21': 'westminster-constituency-over-21'}.get(table['kind'], f'{table["kind"]}-constituency')
-    return f'{JURISDICTION[table["kind"]]}-{table["year"]}-{kind}.csv'
+    return f'{jurisdiction_of(table)}-{table["year"]}-{kind}.csv'
 
 
 def main():
