@@ -7,7 +7,7 @@
  * fetched when a reader opens the box (packages/map/src/ui/returns-1659.js, site/assets/pages/js/townland-1659.js).
  * A figure the book leaves out is null, never zero. Pure: no DOM, no fetch.
  */
-import { returnsTarget } from './census-returns.mjs';
+import { RETURNS_TEXT, returnsTarget } from './census-returns.mjs';
 
 /** @typedef {number | null} Count */
 /** @typedef {[place: string, parish: string, unit: number, parishAt: number, people: Count, settlers: Count, irish: Count, names: string, page: number, townlands: string[] | 0]} Place1659 */
@@ -16,7 +16,7 @@ import { returnsTarget } from './census-returns.mjs';
 /** @typedef {{ county: string, returns: 'whole' | 'part' | 'none', total?: [number, number, number], units: Unit1659[], parishes: Parish1659[], places: Place1659[], townlands: Record<string, (string | number)[]>, commissioners: [string, [string, string, string[]][]][] }} County1659 */
 /** @typedef {{ files: string[], counties: Record<string, number>, baronies: Record<string, number[]>, parishes: Record<string, Record<string, [number, number][]>>, townlands: Record<'ni' | 'roi', Record<string, number | number[]>> }} Index1659 */
 /** @typedef {{ kind: 'townland', id: string, name: string, side?: 'ni' | 'roi', county?: string } | { kind: 'barony', id: string } | { kind: 'parish', id: string, province: string } | { kind: 'county', name: string }} Target1659 */
-/** @typedef {{ title: string, settlers: string, irish: string, figures: [Count, Count, Count], where: string, names: string, page: string, note: string }} Entry1659 one return: its figures under the book's own headings */
+/** @typedef {{ title: string, settlers: string, irish: string, figures: [Count, Count, Count], where: string, names: string, page: string, notes: string[] }} Entry1659 one return: its figures under the book's own headings */
 /** @typedef {{ title: string, rows: { name: string, text: string }[], count: number }} List1659 */
 /** @typedef {{ kind: Target1659['kind'], entries: Entry1659[], people: List1659 | null, surnames: { title: string, names: [string, number][] }[], units: Unit1659[], commissioners: County1659['commissioners'], county: string, returns: County1659['returns'] }} Found1659 */
 
@@ -30,21 +30,30 @@ export const TEXT_1659 = Object.freeze({
   settlers: 'English',
   either: 'English or Scots',
   irish: 'Irish',
-  no_figure: 'No figure',
-  caution: 'These returns may count only people over 15. The editor advised “the greatest caution” in using the English and Irish figures (p. xviii).',
-  none: 'We could not match this place to a return.',
-  none_for: 'No return survives for {county}.',
-  part: 'Part of this county’s return is lost.',
-  incomplete: 'Part of this return is lost.',
-  one_figure: 'One figure for {places}.',
+  none: 'Return: not matched',
+  none_for: 'Return: none for {county}',
+  part: 'Return: part lost',
+  one_figure: 'Combined figure: {places}',
   principal: 'Principal people',
   surnames: 'Common surnames',
   returns: 'Baronies and towns',
   commissioners: 'Poll-tax commissioners',
   all_places: 'All places (CSV)',
 });
+/** A missing figure's words, the 1901 and 1911 box's. */
+export const NO_FIGURE_1659 = RETURNS_TEXT.noFigure;
+/**
+ * What the book's introduction says of the figures, word for word, with who says it and the page. Simington took the
+ * returns for the poll tax's, whose payers were over 15; Pender did not. The statistics' notes have the same three
+ * (scripts/ingest/census-1659/build_census_1659.py).
+ */
+export const QUOTATIONS_1659 = Object.freeze([
+  '“the Tax referred to specifically as ‘Pole-money’—on those above 15 years of age … It is from these Ordinances … that a definite conclusion may be drawn as to the true source of origin of the hitherto called Census Returns.” (R. C. Simington, p. iii)',
+  '“My own point of view is that the Returns here printed are not Poll Tax Returns” (S. Pender, p. v)',
+  '“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)',
+]);
 export const noReturn = (/** @type {string} */ county) => TEXT_1659.none_for.replace('{county}', county);
-const oneFigure = (/** @type {string[]} */ names) => TEXT_1659.one_figure.replace('{places}', names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0] || '');
+const oneFigure = (/** @type {string[]} */ names) => TEXT_1659.one_figure.replace('{places}', names.join(', '));
 
 const BARONY_MAPS = new Set(['baronies-all-ireland', 'baronies-all-ireland-ungeneralised']);
 /** The parish maps, each with the property its parishes are told apart by. @type {Record<string, [province: string, property: string]>} */
@@ -87,7 +96,7 @@ const letters = (/** @type {string} */ name) => name.toLowerCase().replace(/[^a-
 function placeEntry([name, parish, unit, , people, settlers, irish, names, page, townlands], county) {
   const barony = county.units[unit];
   const where = [...new Set([name, parish, barony?.name || ''])].filter(Boolean);
-  return { title: where[0] || '', where: where.slice(1).join(', '), ...headings(barony), figures: [people, settlers, irish], names, page: String(page), note: townlands ? oneFigure(townlands) : '' };
+  return { title: where[0] || '', where: where.slice(1).join(', '), ...headings(barony), figures: [people, settlers, irish], names, page: String(page), notes: townlands ? [oneFigure(townlands)] : [] };
 }
 
 /** The book's own headings for the two peoples of a return. @param {Unit1659 | undefined} unit */
@@ -110,7 +119,7 @@ export function find1659(target, index, counties) {
   /** @type {Found1659} */
   const found = { kind: target.kind, entries: [], people: null, surnames: [], units: [], commissioners: [], county: county.county, returns: county.returns };
   if (target.kind === 'county') {
-    if (county.total) found.entries.push({ title: county.county, where: '', ...headings(undefined), settlers: county.units.some((unit) => unit.heading !== TEXT_1659.settlers) ? TEXT_1659.either : TEXT_1659.settlers, figures: county.total, names: '', page: '', note: county.returns === 'part' ? TEXT_1659.part : '' });
+    if (county.total) found.entries.push({ title: county.county, where: '', ...headings(undefined), settlers: county.units.some((unit) => unit.heading !== TEXT_1659.settlers) ? TEXT_1659.either : TEXT_1659.settlers, figures: county.total, names: '', page: '', notes: county.returns === 'part' ? [TEXT_1659.part] : [] });
     return { ...found, units: county.units, commissioners: county.commissioners };
   }
   if (target.kind === 'barony') {
@@ -118,7 +127,7 @@ export function find1659(target, index, counties) {
     const units = at.flatMap((n) => county.units[n] || []);
     if (!units.length) return null;
     const today = units[0]?.today || [];
-    found.entries = units.map((unit, n) => ({ title: unit.name, where: '', ...headings(unit), figures: unit.figures, names: '', page: unit.pages, note: [unit.incomplete ? TEXT_1659.incomplete : '', n === units.length - 1 && today.length > 1 ? oneFigure(today) : ''].filter(Boolean).join(' ') }));
+    found.entries = units.map((unit, n) => ({ title: unit.name, where: '', ...headings(unit), figures: unit.figures, names: '', page: unit.pages, notes: [...(unit.incomplete ? [TEXT_1659.part] : []), ...(n === units.length - 1 && today.length > 1 ? [oneFigure(today)] : [])] }));
     found.people = principalPeople(county, (place) => at.includes(place[2]));
     found.surnames = units.flatMap((unit) => unit.surnames.map(([title, names]) => ({ title: units.length > 1 ? `${unit.name}: ${title}` : title, names })));
     return found;
@@ -128,7 +137,7 @@ export function find1659(target, index, counties) {
     const parish = places[0] && county.parishes[places[0][1]];
     if (!parish) return null;
     const scots = counties.some((c, n) => c.places.some((place) => place[3] === places[n]?.[1] && c.units[place[2]]?.heading !== TEXT_1659.settlers));
-    found.entries = [{ title: parish.name, where: '', ...headings(undefined), settlers: scots ? TEXT_1659.either : TEXT_1659.settlers, figures: parish.figures, names: '', page: parish.pages, note: / and /.test(parish.today) ? oneFigure([parish.today]) : '' }];
+    found.entries = [{ title: parish.name, where: '', ...headings(undefined), settlers: scots ? TEXT_1659.either : TEXT_1659.settlers, figures: parish.figures, names: '', page: parish.pages, notes: / and /.test(parish.today) ? [oneFigure([parish.today])] : [] }];
     const lists = counties.map((c, n) => principalPeople(c, (place) => place[3] === places[n]?.[1]));
     const rows = lists.flatMap((list) => list?.rows || []);
     found.people = rows.length ? { title: TEXT_1659.principal, rows, count: rows.length } : null;

@@ -69,8 +69,18 @@
     15,
     25
    ],
-   "legendNote": "These returns may count only people over 15. Baronies returned together have one combined figure. Towns with a return of their own are left out.",
-   "noFigureNote": "No return survives for blank baronies."
+   "legendNote": "“the Tax referred to specifically as ‘Pole-money’—on those above 15 years of age … It is from these Ordinances … that a definite conclusion may be drawn as to the true source of origin of the hitherto called Census Returns.” (R. C. Simington, p. iii) “My own point of view is that the Returns here printed are not Poll Tax Returns” (S. Pender, p. v)",
+   "noFigureNote": "Blank: no return",
+   "noteFields": [
+    [
+     "combined",
+     "122 of 256 baronies"
+    ],
+    [
+     "notOnMap",
+     "Bandon, Dublin city, Enniscorthy, Kilkenny city, Kinsale, Mallow, New Ross, Waterford city, Wexford, Youghal"
+    ]
+   ]
   },
   {
    "id": "ireland-1659-people-returned-parish",
@@ -120,7 +130,7 @@
    "columnLabels": {
     "Parish_1659": "As returned",
     "English_or_Scots": "English or Scots",
-    "Counted_with": "One figure for"
+    "Counted_with": "Combined figure"
    },
    "parts": [
     {
@@ -157,8 +167,14 @@
     15,
     25
    ],
-   "legendNote": "These returns may count only people over 15. Parishes returned together have one combined figure.",
-   "noFigureNote": "Blank parishes have no return, are not named in it, or could not be matched for certain."
+   "legendNote": "“the Tax referred to specifically as ‘Pole-money’—on those above 15 years of age … It is from these Ordinances … that a definite conclusion may be drawn as to the true source of origin of the hitherto called Census Returns.” (R. C. Simington, p. iii) “My own point of view is that the Returns here printed are not Poll Tax Returns” (S. Pender, p. v)",
+   "noFigureNote": "Blank: no return, parish not named, or not matched",
+   "noteFields": [
+    [
+     "combined",
+     "26 of 825 parishes"
+    ]
+   ]
   },
   {
    "id": "ireland-1659-english-or-scots-barony",
@@ -236,8 +252,18 @@
     "column": "People",
     "label": "people"
    },
-   "legendNote": "The editor advised “the greatest caution” in using the English and Irish figures (p. xviii). Baronies returned together have one combined figure. Towns with a return of their own are left out.",
-   "noFigureNote": "No return survives for blank baronies."
+   "legendNote": "“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)",
+   "noFigureNote": "Blank: no return",
+   "noteFields": [
+    [
+     "combined",
+     "122 of 256 baronies"
+    ],
+    [
+     "notOnMap",
+     "Bandon, Dublin city, Enniscorthy, Kilkenny city, Kinsale, Mallow, New Ross, Waterford city, Wexford, Youghal"
+    ]
+   ]
   },
   {
    "id": "ireland-1659-english-or-scots-parish",
@@ -289,7 +315,7 @@
    "columnLabels": {
     "Parish_1659": "As returned",
     "English_or_Scots": "English or Scots",
-    "Counted_with": "One figure for"
+    "Counted_with": "Combined figure"
    },
    "parts": [
     {
@@ -331,8 +357,14 @@
     "column": "People",
     "label": "people"
    },
-   "legendNote": "The editor advised “the greatest caution” in using the English and Irish figures (p. xviii). Parishes returned together have one combined figure.",
-   "noFigureNote": "Blank parishes have no return, are not named in it, or could not be matched for certain."
+   "legendNote": "“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)",
+   "noFigureNote": "Blank: no return, parish not named, or not matched",
+   "noteFields": [
+    [
+     "combined",
+     "26 of 825 parishes"
+    ]
+   ]
   }
  ]
 }

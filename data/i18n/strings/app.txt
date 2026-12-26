@@ -799,13 +799,10 @@ some votes not recorded ¦ ¦
 @map.returns_1659.settlers English ¦ ¦
 @map.returns_1659.either English or Scots ¦ ¦
 @map.returns_1659.irish Irish ¦ ¦
-@map.returns_1659.no_figure No figure ¦ ¦
-@map.returns_1659.caution These returns may count only people over 15. The editor advised “the greatest caution” in using the English and Irish figures (p. xviii). ¦ ¦
-@map.returns_1659.none We could not match this place to a return. ¦ ¦
-@map.returns_1659.none_for No return survives for {county}. ¦ ¦
-@map.returns_1659.part Part of this county’s return is lost. ¦ ¦
-@map.returns_1659.incomplete Part of this return is lost. ¦ ¦
-@map.returns_1659.one_figure One figure for {places}. ¦ ¦
+@map.returns_1659.none Return: not matched ¦ ¦
+@map.returns_1659.none_for Return: none for {county} ¦ ¦
+@map.returns_1659.part Return: part lost ¦ ¦
+@map.returns_1659.one_figure Combined figure: {places} ¦ ¦
 @map.returns_1659.principal Principal people ¦ ¦
 @map.returns_1659.surnames Common surnames ¦ ¦
 @map.returns_1659.returns Baronies and towns ¦ ¦
@@ -819,8 +816,9 @@ some votes not recorded ¦ ¦
 @map.census_returns.from_returns Census returns ¦ ¦
 @map.census_returns.from_printed 1901 returns, 1911 printed census ¦ ¦
 
-# A statistic's printed figures beside those worked out from them (packages/map/src/views/statistic-notes.mjs); a draft for the owner.
+# A statistic's printed figures beside those worked out from them, and its areas that share a figure (packages/map/src/views/statistic-notes.mjs); drafts for the owner.
 @map.statistic_note.calculated Calculated by Civgraph ¦ ¦
+@map.statistic_note.combined Combined figure ¦ ¦
 Census returns, 1901 and 1911 ¦ ¦
 People in 1901 and 1911 ¦ ¦
 Census figures from 1841 to 1911 ¦ ¦

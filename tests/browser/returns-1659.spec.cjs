@@ -36,7 +36,7 @@ test.describe('returns of about 1659', () => {
     expect(asked).toEqual([]);
     await box.locator('summary').first().click();
     await expect(box.getByRole('row', { name: /^People [\d,]+$/ }).first()).toBeVisible();
-    await expect(box).toContainText('These returns may count only people over 15.');
+    await expect(box).toContainText('on those above 15 years of age');
     await expect(box).toContainText('Common surnames');
     expect(asked).toHaveLength(2);
   });

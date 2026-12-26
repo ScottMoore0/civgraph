@@ -41,12 +41,16 @@ OLD_ENGLISH = {'wexford/bargy'}
 # The four statistics. Their names and notes are drafts for the owner (data/owner-wording.json, returns-1659-*).
 SOURCE = dict(title='A Census of Ireland, circa 1659, edited by Séamus Pender (Dublin, Irish Manuscripts Commission, 1939)', url='https://archive.org/details/censusofirelandc0000seam',
               licence=dict(name='Public domain (returns of about 1659); facts only from the edition of 1939', short='Public domain', url='https://creativecommons.org/publicdomain/mark/1.0/'))
-AGE = 'These returns may count only people over 15.'
-CAUTION = 'The editor advised “the greatest caution” in using the English and Irish figures (p. xviii).'
-TOGETHER = {'barony': 'Baronies returned together have one combined figure. Towns with a return of their own are left out.', 'parish': 'Parishes returned together have one combined figure.'}
-BLANK = {'barony': 'No return survives for blank baronies.', 'parish': 'Blank parishes have no return, are not named in it, or could not be matched for certain.'}
+# What the introduction says of the figures, word for word (images 0009, 0011 and 0024 of the scan). Simington took the
+# returns for the poll tax's, whose payers were over 15; Pender did not. packages/core/src/returns-1659.mjs has the same three.
+POLL_TAX = '“the Tax referred to specifically as ‘Pole-money’—on those above 15 years of age … It is from these Ordinances … that a definite conclusion may be drawn as to the true source of origin of the hitherto called Census Returns.” (R. C. Simington, p. iii)'
+NOT_POLL_TAX = '“My own point of view is that the Returns here printed are not Poll Tax Returns” (S. Pender, p. v)'
+CAUTION = '“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)'
+# The cities and towns with a return of their own, which no barony's figure counts.
+TOWNS_APART = ['Bandon', 'Dublin city', 'Enniscorthy', 'Kilkenny city', 'Kinsale', 'Mallow', 'New Ross', 'Waterford city', 'Wexford', 'Youghal']
+BLANK = {'barony': 'Blank: no return', 'parish': 'Blank: no return, parish not named, or not matched'}
 MEASURES = [
-    dict(topic='people-returned-1659', label='People returned about 1659', column='People_per_km2', value='People per km²', unit='density', domain=[0, 60], breaks=[2, 4, 6, 8, 10, 15, 25], note=AGE, words=['population']),
+    dict(topic='people-returned-1659', label='People returned about 1659', column='People_per_km2', value='People per km²', unit='density', domain=[0, 60], breaks=[2, 4, 6, 8, 10, 15, 25], note=f'{POLL_TAX} {NOT_POLL_TAX}', words=['population']),
     dict(topic='english-or-scots-1659', label='English or Scots about 1659', column='English_or_Scots_pct', value='English or Scots (%)', unit='percent', domain=[0, 100], breaks=[2, 5, 10, 20, 30, 40, 50], note=CAUTION, words=['english', 'scots', 'irish'],
          numeratorColumn='English_or_Scots', denominator=dict(column='People', label='people')),
 ]
@@ -57,10 +61,11 @@ PLACES = {
                    # Leinster and Munster have only the id, which there is the same as the area_id.
                    parts=[dict(geography='civil-parishes-connacht'), dict(geography='civil-parishes-leinster', joinKey='id'), dict(geography='civil-parishes-munster', joinKey='id'), dict(geography='civil-parishes-ulster')]),
 }
-COLUMN_LABELS = {'Barony_1659': 'As returned', 'Parish_1659': 'As returned', 'English_or_Scots': 'English or Scots', 'Settlers_headed': 'Headed in the book', 'Counted_with': 'One figure for'}
+COLUMN_LABELS = {'Barony_1659': 'As returned', 'Parish_1659': 'As returned', 'English_or_Scots': 'English or Scots', 'Settlers_headed': 'Headed in the book', 'Counted_with': 'Combined figure'}
 
 
-def statistics():
+def statistics(combined):
+    """The entries. combined: how many of the map's areas share a figure, a kind ("118 of 256")."""
     entries = []
     for m in MEASURES:
         for kind, p in PLACES.items():
@@ -70,7 +75,8 @@ def statistics():
                 entry['parts'] = p['parts']
             entry.update(year=1659, topic=m['topic'], topicLabel=m['label'], theme='population', unit=m['unit'], ramp='viridis', domain=m['domain'], breaks=m['breaks'])
             entry.update({k: m[k] for k in ('numeratorColumn', 'denominator') if k in m})
-            entry.update(legendNote=f"{m['note']} {TOGETHER[kind]}", noFigureNote=BLANK[kind])
+            entry.update(legendNote=m['note'], noFigureNote=BLANK[kind])
+            entry['noteFields'] = [['combined', combined[kind]], *([['notOnMap', ', '.join(TOWNS_APART)]] if kind == 'barony' else [])]
             entries.append(entry)
     return dict(dataEntries=entries)
 
@@ -297,7 +303,11 @@ def main():
         size[f'{file}.json'] = write(os.path.join(args.out, FOLDER, f'{file}.json'), json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
     size['index.json'] = write(os.path.join(args.out, FOLDER, 'index.json'), json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
 
-    size['history-1659.json'] = write(os.path.join(args.out, 'data/database/data-entries/history-1659.json'), json.dumps(statistics(), ensure_ascii=False, indent=1) + '\n')
+    shared = [len(b['fids']) for b in barony_entry.values() if len(b['fids']) > 1]
+    combined = {'barony': f'{sum(shared)} of {len(barony_rows)} baronies', 'parish': f'{sum(bool(r[9]) for r in parish_rows)} of {len(parish_rows)} parishes'}
+    if len(set(by_unit) - set(joined_to)) != len(TOWNS_APART):
+        raise SystemExit(f'towns returned apart: {sorted(set(by_unit) - set(joined_to))}')
+    size['history-1659.json'] = write(os.path.join(args.out, 'data/database/data-entries/history-1659.json'), json.dumps(statistics(combined), ensure_ascii=False, indent=1) + '\n')
 
     # --- the full tables, matched or not ---
     out = lambda name, header, body: size.__setitem__(name, write_csv(os.path.join(args.out, FOLDER, name), header, body))

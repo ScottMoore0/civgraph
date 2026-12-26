@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseCsv } from '@civgraph/map/census-overlay.mjs';
-import { filesOf, find1659, FOLDER_1659, target1659, TEXT_1659 } from '@civgraph/core/returns-1659.mjs';
+import { filesOf, find1659, FOLDER_1659, QUOTATIONS_1659, target1659, TEXT_1659 } from '@civgraph/core/returns-1659.mjs';
 import { returns1659Html } from '@civgraph/map/views/returns-1659.mjs';
+import { statisticNoteFactsHtml } from '@civgraph/map/views/statistic-notes.mjs';
 import { parseStringFile } from '../../scripts/i18n/string-files.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
 
@@ -25,8 +26,10 @@ test('each statistic reads columns its table has, says what it cannot, and is bl
   for (const entry of entries) {
     const { header, rows } = table(entry.csv);
     for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns, ...(entry.parts || []).map((part) => part.csvKeyColumn || entry.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
-    assert.match(entry.legendNote, entry.unit === 'density' ? /only people over 15/ : /the greatest caution.*p\. xviii/, entry.id);
-    assert.match(entry.noFigureNote, /blank/i);
+    // The notes are the introduction's own words, the box's three, and the rest are fields.
+    assert.equal(entry.legendNote, (entry.unit === 'density' ? QUOTATIONS_1659.slice(0, 2) : QUOTATIONS_1659.slice(2)).join(' '), entry.id);
+    assert.match(entry.noFigureNote, /^Blank: no return/);
+    assert.match(statisticNoteFactsHtml(entry, String), entry.areaType === 'Barony' ? /Combined figure<.*122 of 256 baronies.*Not on the map<.*Kinsale/ : /Combined figure<.*26 of 825 parishes/);
     // A return of nobody is not a figure the book has: a missing return is no row, or an empty cell.
     assert.ok(rows.every((row) => row.People === '' || Number(row.People) > 0), entry.id);
   }
@@ -60,7 +63,7 @@ test('a townland is found by its id and its name, never by its id alone', () => 
 test('a barony has its figures, its places’ principal people and its surnames; one returned with others says so', () => {
   const [fid] = Object.entries(index.baronies).find(([, [file, unit]]) => (all[file].units[unit].today || []).length > 1);
   const found = look('baronies-all-ireland-ungeneralised', { civ_fid: Number(fid) });
-  assert.match(found.entries.map((entry) => entry.note).join(' '), /One figure for .+ and .+\./);
+  assert.match(found.entries.flatMap((entry) => entry.notes).join(' '), /^Combined figure: .+, .+/);
   const html = returns1659Html(found, 'https://data.example/places.csv');
   for (const words of [TEXT_1659.principal, TEXT_1659.surnames, 'the greatest caution', 'Séamus Pender']) assert.ok(html.includes(words), words);
 });
@@ -89,18 +92,18 @@ test('a county has its baronies and its commissioners; one with no return says s
   const down = look('counties-ireland', { COUNTY: 'DOWN' });
   assert.ok(down.units.length > 5 && down.commissioners.length);
   const mayo = returns1659Html(look('counties-ireland-1915', { COUNTY: 'MAYO' }), 'x.csv');
-  assert.match(mayo, /No return survives for Mayo\./);
+  assert.match(mayo, /Return: none for Mayo/);
   assert.match(mayo, /Poll-tax commissioners/);
   assert.doesNotMatch(mayo, /<td>0<\/td>/);
 });
 
 test('a map the returns are not about has no box; a place without a match says so', () => {
   assert.equal(target1659('lgd-2014', { civ_fid: 1 }), null);
-  assert.match(returns1659Html(null, 'x.csv'), /could not match/);
+  assert.match(returns1659Html(null, 'x.csv'), /Return: not matched/);
 });
 
 test('what the book prints is escaped, and the box’s words are the keyed ones', () => {
-  const evil = { kind: 'townland', entries: [{ title: '<b>x', where: '', settlers: 'English', irish: 'Irish', figures: [1, null, 1], names: '<i>', page: '1', note: '' }], people: null, surnames: [], units: [], commissioners: [], county: 'Down', returns: 'whole' };
+  const evil = { kind: 'townland', entries: [{ title: '<b>x', where: '', settlers: 'English', irish: 'Irish', figures: [1, null, 1], names: '<i>', page: '1', notes: [] }], people: null, surnames: [], units: [], commissioners: [], county: 'Down', returns: 'whole' };
   const html = returns1659Html(evil, 'x.csv');
   assert.doesNotMatch(html, /<b>x|<i>/);
   assert.match(html, /<td>No figure<\/td>/);

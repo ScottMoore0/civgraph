@@ -9,13 +9,14 @@
 
 /**
  * The labels. "Boundaries", "Not on the map" and "As printed" are lines the site already has;
- * "Calculated by Civgraph" is map.statistic_note.calculated of data/i18n/strings/app.txt (R10).
+ * "Calculated by Civgraph" and "Combined figure" are map.statistic_note.* of data/i18n/strings/app.txt (R10).
  */
 export const STATISTIC_NOTE_TEXT = Object.freeze({
   boundaries: 'Boundaries',
   notOnMap: 'Not on the map',
   asPrinted: 'As printed',
   calculated: 'Calculated by Civgraph',
+  combined: 'Combined figure',
 });
 
 /** @typedef {keyof typeof STATISTIC_NOTE_TEXT} NoteWord */
