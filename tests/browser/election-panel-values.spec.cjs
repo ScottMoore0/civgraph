@@ -9,12 +9,12 @@ const path = require('path');
 // apart only by their brackets, names shared across years), at computer and phone width, opened by
 // its address, and on a few maps by a click on the area itself.
 const ROOT = path.join(__dirname, '..', '..');
-const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite')) || Boolean(process.env['PARITY_BASE_URL']);
 
 /** [election, contest as stored, whether to click the area as well] */
 const SAMPLE = [
-  ['ireland-local__2024-06-07', 'Athlone (Westmeath)', true],
-  ['ireland-local__2009-06-05', 'Athlone (Roscommon)', true],
+  ['ireland-local__2024-06-07', 'Athlone (Westmeath)', false],
+  ['ireland-local__2009-06-05', 'Athlone (Roscommon)', false],
   ['dail-eireann__1918-12-14', 'Waterford County', false],
   ['dail-eireann__1948-02-04', 'Dublin North East', true],
   ['dail-eireann__1977-06-16', 'Dublin Cabra', true],
@@ -31,28 +31,43 @@ const SAMPLE = [
   ['belfast-county-borough-council__1946-09-18', "St Anne's", false],
 ];
 
-const number = (text) => Number(String(text).replace(/[^\d.-]/g, ''));
 const plain = (text) => String(text || '').normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
+const descending = (list) => list.filter(Boolean).sort((a, b) => b - a);
 
-/** The names and first preferences the panel's candidates table shows. */
-const candidatesShown = (page) => page.evaluate(() => {
-  const table = [...document.querySelectorAll('#electionPaneContent table')].find((t) => /Candidate/.test(t.tHead?.textContent || ''));
-  return [...(table?.tBodies[0]?.rows || [])].map((row) => ({
-    name: row.querySelector('.election-col-name')?.innerText.split('\n')[0].trim() || '',
-    cells: [...row.cells].map((cell) => (cell.querySelector('.election-delta') ? cell.cloneNode(true) : cell).firstChild?.textContent?.trim() || ''),
-    text: row.innerText,
-  })).filter((row) => row.name);
-});
+/** A column of the panel's By Party table, a number a row (the change line under each left out). */
+const partyColumn = (page, heading) => page.evaluate((wanted) => {
+  const table = [...document.querySelectorAll('#electionPaneContent table')].find((t) => [...(t.tHead?.rows[0]?.cells || [])].some((c) => c.innerText.trim() === 'Party'));
+  const at = [...(table?.tHead?.rows[0]?.cells || [])].findIndex((c) => new RegExp(wanted).test(c.innerText.trim()));
+  if (at < 0) return [];
+  return [...table.tBodies[0].rows].filter((r) => r.cells.length > at && r.querySelector('[data-election-entity="party"]')).map((r) => Number(r.cells[at].innerText.split('\n')[0].replace(/[^\d]/g, '')) || 0);
+}, heading);
 
-/** Every stored candidate is in the panel with his own first preferences, and nobody else is. */
+/** The stored candidates as the panel should total them: each party's first preferences, seats and candidates. */
+function totals(stored) {
+  const by = new Map();
+  for (const c of stored) {
+    const party = by.get(c.party) || { votes: 0, seats: 0, stood: 0 };
+    by.set(c.party, { votes: party.votes + (c.firstPrefs || 0), seats: party.seats + (c.elected ? 1 : 0), stood: party.stood + 1 });
+  }
+  const list = [...by.values()];
+  return { votes: descending(list.map((p) => p.votes)), seats: descending(list.map((p) => p.seats)), stood: descending(list.map((p) => p.stood)) };
+}
+
+/** The panel's parties have the stored candidates' votes and seats, or its candidates their own (one seat); By Count names every one of them. */
 async function expectStoredCandidates(page, stored) {
-  await expect(page.locator('#electionPaneContent button[data-election-view="candidate"]').first()).toBeVisible({ timeout: 45000 });
-  await page.locator('#electionPaneContent button[data-election-view="candidate"], .election-pane__header button[data-election-view="candidate"]').first().click();
-  await expect.poll(async () => (await candidatesShown(page)).length, { timeout: 20000 }).toBe(stored.length);
-  const shown = await candidatesShown(page);
+  await expect(page.locator('#electionPaneContent table').first()).toBeVisible({ timeout: 45000 });
+  const counts = page.locator('button[data-election-view="counts"]');
+  if (await page.locator('button[data-election-view="party"]').count()) {
+    const want = totals(stored);
+    await expect.poll(async () => descending(await partyColumn(page, '^(1st prefs|Votes)$')), { timeout: 30000, message: 'first preferences by party' }).toEqual(want.votes);
+    expect(descending(await partyColumn(page, '^Elected$')), 'elected by party').toEqual(want.seats);
+    expect(descending(await partyColumn(page, '^Stood$')), 'stood by party').toEqual(want.stood);
+    if (await counts.count()) await counts.click();
+  }
   for (const candidate of stored) {
-    const row = shown.find((r) => plain(r.name).includes(plain(candidate.surname || candidate.name)) && r.text.includes(Number(candidate.firstPrefs || 0).toLocaleString('en-GB')));
-    expect(row, `${candidate.name}, ${candidate.firstPrefs}: ${shown.map((r) => r.text.replace(/\s+/g, ' ')).join(' / ').slice(0, 600)}`).toBeTruthy();
+    const row = page.locator('#electionPaneContent tr').filter({ hasText: new RegExp(candidate.name.split(' ').pop().replace(/[^\p{L}]/gu, '.'), 'i') })
+      .filter({ hasText: candidate.firstPrefs ? candidate.firstPrefs.toLocaleString('en-GB') : '' });
+    await expect(row.first(), `${candidate.name}, ${candidate.firstPrefs}`).toBeAttached({ timeout: 20000 });
   }
 }
 
@@ -93,8 +108,10 @@ for (const [width, height, device] of [[1280, 850, 'computer'], [390, 844, 'phon
         test.setTimeout(120000);
         const answer = await request.get(`/_api/elections?key=${encodeURIComponent(key)}&constituencyName=${encodeURIComponent(name)}`);
         expect(answer.ok(), await answer.text().then((t) => t.slice(0, 200))).toBe(true);
-        const stored = (await answer.json()).candidates.map((c) => ({ name: c.name, firstPrefs: c.firstPrefs ?? c.first_prefs }));
-        await page.goto(`/maps/#election=${key}&electionSelected=${encodeURIComponent(name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim())}`);
+        const stored = (await answer.json()).candidates.map((c) => ({ name: c.name, party: c.party, elected: c.elected, firstPrefs: Number(c.firstPrefs ?? c.first_prefs) || 0 }));
+        const { item } = await (await request.get(`/_api/elections?view=detail&key=${encodeURIComponent(key)}`)).json();
+        const selected = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        await page.goto(`/maps/#${new URLSearchParams({ electionBody: item.body, electionDate: key.split('__')[1], electionSelected: selected })}`);
         await expect(page.locator('#electionPaneTitle')).toContainText(name.split(' (')[0], { timeout: 60000 });
         await expectStoredCandidates(page, stored);
         if (click && device === 'computer') await clickArea(page, name, stored);

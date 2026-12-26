@@ -27,13 +27,26 @@ for (const width of [375, 1280]) {
     await expect(page).toHaveURL(/\?t=tl-kildare-5201$/);
     const people = page.getByRole('table', { name: 'People and houses' });
     await expect(people.getByRole('row', { name: /^1911/ })).toContainText('173');
-    await expect(people.getByRole('row', { name: /^1851/ })).toContainText('unclear');
-    await expect(page.locator('#tl-detail')).toContainText('Figures marked “unclear” may be misread');
+    // Two readings agree on Ardree's 1851 since 25 Dec 2026: no figure of its is marked.
+    await expect(people.getByRole('row', { name: /^1851/ })).toContainText('242');
+    await expect(page.locator('#tl-detail')).not.toContainText('unclear');
     // The page also draws the townland's 1901 and 1911 census returns (w64-returns), from the county's two returns tables.
     await expect(page.locator('#tl-returns')).toContainText('Census returns, 1901 and 1911');
     expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.querySelector("#tl-detail").getBoundingClientRect().right) - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+test('a figure no other reading confirms is marked unclear, and the page says what that means', async ({ page }) => {
+  await page.route(/\/data\/census\/derived\/(townlands|townland-tables)\/kildare-people\.csv/, (route) => {
+    const [head, ...rows] = readFileSync(path.join(FIXTURES, 'kildare-people.csv'), 'utf8').trim().split(/\r?\n/);
+    const at = head.split(',').indexOf('Unclear');
+    const marked = rows.map((row) => row.split(',').map((cell, i) => (i === at ? '1851' : cell)).join(','));
+    return route.fulfill({ body: [head, ...marked].join('\n'), contentType: 'text/csv' });
+  });
+  await page.goto('/pages/townlands.html?t=tl-kildare-5201');
+  await expect(page.getByRole('table', { name: 'People and houses' }).getByRole('row', { name: /^1851/ })).toContainText('unclear');
+  await expect(page.locator('#tl-detail')).toContainText('Figures marked “unclear” may be misread');
+});
 
 test('the address opens a townland, Back returns, and an unknown one says so', async ({ page }) => {
   await page.goto('/pages/townlands.html?t=tl-kildare-31345');
