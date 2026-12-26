@@ -2,11 +2,11 @@
 // title case at display time, the Irish second line, label points and their build's pieces.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { titleCaseCaps } from '@civgraph/core/place-name-case.mjs';
 import {
   bilingualLines,
   indexLabelPoints,
-  resolveLabelPointsUrl,
-  titleCaseCaps
+  resolveLabelPointsUrl
 } from '@civgraph/map/renderer/label-text.mjs';
 import { getFeatureLabel, getLabelLines, getLabelStyle, irishSecondLineField, labelFieldsForDetails, setIrishNameFields } from '@civgraph/map/renderer/labels.js';
 import { boundaryLevelOf } from '@civgraph/maps-pipeline/boundary-levels.mjs';

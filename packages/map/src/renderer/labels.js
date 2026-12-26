@@ -6,7 +6,8 @@ import {
 } from './feature-property-repairs.js';
 import { clamp, unique } from './utils.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
-import { bilingualLines, titleCaseCaps } from './label-text.mjs';
+import { titleCaseCaps } from '../../../core/src/place-name-case.mjs';
+import { bilingualLines } from './label-text.mjs';
 
 /**
  * How a label's text is cleaned: strip a trailing bracket, or map whole values to others.
