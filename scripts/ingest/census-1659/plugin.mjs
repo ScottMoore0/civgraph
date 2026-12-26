@@ -15,12 +15,12 @@ export default definePlugin({
     parishes: { description: 'the civil parishes map with its area ids (civil-parishes-area-ids-2026-12-08.fgb)' },
   },
   helpers: ['names_as_printed.py'],
-  data: ['readings.txt', 'commissioners.txt', 'surnames.txt'],
+  data: ['readings.txt', 'commissioners.txt', 'surnames.txt', 'matches.txt'],
   steps: {
     returns: {
       title: 'The map tables, the four statistics, and a file a county for the box',
       argv: ['python', 'scripts/ingest/census-1659/build_census_1659.py', '--tables', '{input:tables}', '--parishes', '{input:parishes}'],
-      outputs: ['data/census/derived/ireland-1659-barony.csv', 'data/census/derived/ireland-1659-parish.csv', 'data/database/data-entries/history-1659.json', 'data/census/derived/1659-2026-12-26/'],
+      outputs: ['data/census/derived/ireland-1659-barony.csv', 'data/census/derived/ireland-1659-parish-2026-12-26-2.csv', 'data/database/data-entries/history-1659.json', 'data/census/derived/1659-2026-12-26-2/'],
     },
   },
 });

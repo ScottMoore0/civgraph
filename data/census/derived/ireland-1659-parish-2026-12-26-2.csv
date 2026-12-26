@@ -25,8 +25,8 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 40,Kilclief,Down,Killcliff,108,48,60,44.4,10.7,,Barony of Lecale,71,Ulster
 41,Kilcoo,Down,Kilcowe,202,13,189,6.4,2.7,,Upper Iveagh Barony,76–77,Ulster
 42,Kilkeel,Down,Kilkeele,409,79,330,19.3,2.1,,Barrony of ye Newry,82–83,Ulster
-43,Killaney,Down,Killinchy,157,90,67,57.3,13.7,,Kinalerty and Duffrane Barronies,84,Ulster
-45,Killyleagh,Down,Killeleagh + Killileagh and Killinsy,731,442,289,60.5,15.3,,Kinalerty and Duffrane Barronies + Castellreagh Barrony,"84, 89",Ulster
+44,Killinchy and Islands,Down,Killeleagh + Killileagh and Killinsy + Killinchy,888,532,356,59.9,8.5,Killinchy and Islands and Killyleagh,Kinalerty and Duffrane Barronies; Castellreagh Barrony,"84, 89",Ulster
+45,Killyleagh,Down,Killeleagh + Killileagh and Killinsy + Killinchy,888,532,356,59.9,8.5,Killinchy and Islands and Killyleagh,Kinalerty and Duffrane Barronies; Castellreagh Barrony,"84, 89",Ulster
 55,Magheralin,Down,Magharalin,400,206,194,51.5,12.0,,Lower Evagh Barony,80–81,Ulster
 56,Magherally,Down,Macherally,172,107,65,62.2,8.1,,Lower Evagh Barony,78,Ulster
 65,Slanes,Down,Slanes,67,41,26,61.2,17.0,,Ards Barrony,91,Ulster
@@ -43,9 +43,10 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 90,Carncastle,Antrim,Carncastell,281,222,59,79.0,7.1,,Barony of Glenarme,4,Ulster
 93,Connor,Antrim,Kells and Conyer,245,91,154,37.1,3.5,,Barony of Antrim,3,Ulster
 98,Derrykeighan,Antrim,Dirikichan,352,102,250,29.0,11.2,,"Baronyes of Dunluce, Carry and Kilconrie",11,Ulster
+101,Dunaghy,Antrim,"Donache Clogh, and Killagane",258,116,142,45.0,3.6,Dunaghy and Killagan,"Baronyes of Dunluce, Carry and Kilconrie",15–16,Ulster
 103,Dunluce,Antrim,Dunluce,385,123,262,31.9,10.3,,"Baronyes of Dunluce, Carry and Kilconrie",10,Ulster
 105,Glenavy,Antrim,Glenavie,202,97,105,48.0,3.0,,Barony of Massareene,6,Ulster
-122,Killagan,Antrim,"Donache Clogh, and Killagane",258,116,142,45.0,16.6,,"Baronyes of Dunluce, Carry and Kilconrie",15–16,Ulster
+122,Killagan,Antrim,"Donache Clogh, and Killagane",258,116,142,45.0,3.6,Dunaghy and Killagan,"Baronyes of Dunluce, Carry and Kilconrie",15–16,Ulster
 124,Kilraghts,Antrim,Kilraghties,75,25,50,33.3,3.6,,"Baronyes of Dunluce, Carry and Kilconrie",15,Ulster
 126,Kilwaughter,Antrim,Kilvowghter,92,65,27,70.7,2.3,,Barony of Glenarme,3,Ulster
 128,Larne,Antrim,Larne,285,246,39,86.3,29.5,,Barony of Glenarme,3–4,Ulster
@@ -56,15 +57,12 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 138,Rasharkin,Antrim,Roscharken,212,9,203,4.2,2.7,,"Baronyes of Dunluce, Carry and Kilconrie",17,Ulster
 146,Tullyrusk,Antrim,Tullyrusk,134,42,92,31.3,6.8,,Barony of Massareene,6,Ulster
 148,Aghanloo,Londonderry,Anlow,161,112,49,69.6,4.8,,Kenaght Barrony,130–131,Ulster
-150,Arboe,Londonderry,Arbo & Derryloran,44,8,36,18.2,0.2,Arboe and Derryloran,Loghinsholin Barrony,138,Ulster
-152,Ballinderry,Londonderry,Ballinderry,55,8,47,14.5,1.7,,Loghinsholin Barrony,138,Ulster
 153,Ballyaghran,Londonderry,Ballaghran,60,30,30,50.0,3.4,,Colraine Barrony,140,Ulster
 154,Ballynascreen,Londonderry,Ballyniskrean,147,4,143,2.7,1.1,,Loghinsholin Barrony,137,Ulster
 156,Banagher,Londonderry,Bannagher,241,4,237,1.7,2.5,,Kenaght Barrony,132,Ulster
 157,Bovevagh,Londonderry,Boveva,177,57,120,32.2,2.4,,Kenaght Barrony,131–132,Ulster
 159,Clondermot,Londonderry,Clandermont,601,334,267,55.6,6.6,,Terkerin Barrony,124–125,Ulster
 160,Coleraine,Londonderry,Colraine,633,467,166,73.8,31.5,,Colraine Barrony,139,Ulster
-163,Derryloran,Londonderry,Arbo & Derryloran,44,8,36,18.2,0.2,Arboe and Derryloran,Loghinsholin Barrony,138,Ulster
 165,Desertmartin,Londonderry,Dissert Marten,137,19,118,13.9,3.5,,Loghinsholin Barrony,136–137,Ulster
 168,Dunboe,Londonderry,Dunboe,350,191,159,54.6,7.9,,Colraine Barrony,142,Ulster
 169,Dungiven,Londonderry,Dungeavan,254,48,206,18.9,2.1,,Kenaght Barrony,132,Ulster
@@ -74,24 +72,19 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 174,Killelagh,Londonderry,Killelagh,83,4,79,4.8,1.5,,Loghinsholin Barrony,134–135,Ulster
 175,Killowen,Londonderry,Killoyne,92,56,36,60.9,12.0,,Colraine Barrony,140,Ulster
 176,Kilrea,Londonderry,Kilrea,121,67,54,55.4,4.7,,Loghinsholin Barrony,133,Ulster
-178,Lissan,Londonderry,Lisson,100,17,83,17.0,1.0,,Loghinsholin Barrony,137–138,Ulster
 181,Magherafelt,Londonderry,Maghrafelt,286,172,114,60.1,8.5,,Loghinsholin Barrony,135,Ulster
 184,Tamlaght Finlagan,Londonderry,Tamlaghfinlagan,594,379,215,63.8,8.9,,Kenaght Barrony,128–129,Ulster
 186,Templemore,Londonderry,Templemore,1052,572,480,54.4,18.9,,"Londonderry Citty and suburbs, and part of the Liberties",123–124,Ulster
-213,Killyman,Armagh,Killamon and Clankell pte,75,8,67,10.7,1.8,,O Neyland Barrony,39,Ulster
 218,Magheracross,Fermanagh,Magherycross,190,97,93,51.1,4.5,,County of Fermanagh (baronies not given),115,Ulster
 224,Aghavea,Fermanagh,Aghaveigh,428,65,363,15.2,6.2,,County of Fermanagh (baronies not given),100–101,Ulster
-228,Clones,Monaghan,Clownish,162,28,134,17.3,0.9,,County of Monaghan (baronies not given),155,Ulster
 230,Derrybrusk,Fermanagh,Derribruske,126,23,103,18.3,3.6,,County of Fermanagh (baronies not given),113,Ulster
 231,Derryvullan,Fermanagh,Derryvollan,442,152,290,34.4,4.7,,County of Fermanagh (baronies not given),113–115,Ulster
 237,Inishmacsaint,Donegal and Fermanagh,Enish McSaint + Ennis McSaint,506,83,423,16.4,2.4,,Tirhugh Barrony; County of Fermanagh (baronies not given),"43, 115–116",Ulster
 238,Killesher,Fermanagh,Killasher,215,2,213,0.9,2.1,,County of Fermanagh (baronies not given),105–106,Ulster
 240,Magheraculmoney,Fermanagh,Magherycoolemoney,541,87,454,16.1,7.2,,County of Fermanagh (baronies not given),109–111,Ulster
 241,Rossorry,Fermanagh,Rossory,172,132,40,76.7,5.7,,County of Fermanagh (baronies not given),103–104,Ulster
-248,Creggan,Armagh,Creagan,1069,286,783,26.8,10.6,,Upper Fewes,32–34,Ulster
 259,Kilmore,Armagh,Killmoore and Mullabreeke &c,1039,400,639,38.5,9.2,Kilmore and Mullaghbrack,O Neyland Barrony,35–37,Ulster
 261,Loughgall,Armagh,Loughgall,412,208,204,50.5,10.6,,O Neyland Barrony,38–39,Ulster
-262,Loughgilly,Armagh,Loughgilly,466,20,446,4.3,7.2,,Oryer Barrony,30–32,Ulster
 264,Mullaghbrack,Armagh,Killmoore and Mullabreeke &c,1039,400,639,38.5,9.2,Kilmore and Mullaghbrack,O Neyland Barrony,35–37,Ulster
 270,Aghnamullen,Monaghan,Aghanamullan,230,0,230,0.0,1.9,,County of Monaghan (baronies not given),158–159,Ulster
 272,Clontibret,Monaghan,Clantibred,222,0,222,0.0,2.1,,County of Monaghan (baronies not given),159,Ulster
@@ -113,7 +106,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 336,Donaghmore,Donegal,Donoghmore,584,348,236,59.6,3.1,,Rapho Barrony,52–53,Ulster
 338,Drumhome,Donegal,Drumhome,798,100,698,12.5,5.5,,Tirhugh Barrony,43–44,Ulster
 341,Gartan,Donegal,Gartan,56,4,52,7.1,0.3,,Kill McCrenan Barrony,55,Ulster
-344,Inishkeel,Donegal,Enishkiell,25,0,25,0.0,0.1,,Barrony of Boylagh & Banagh,47,Ulster
+344,Inishkeel,Donegal,"Enishkiell + Templecron, & Letter McAward",400,3,397,0.8,0.6,Inishkeel and Lettermacaward and Templecrone,Barrony of Boylagh & Banagh,"47, 47–48",Ulster
 345,Inver,Donegal,Inver,327,78,249,23.9,2.2,,Barrony of Boylagh & Banagh,45–46,Ulster
 346,Kilbarron,Donegal,Killbarron,560,126,434,22.5,5.8,,Tirhugh Barrony,43,Ulster
 347,Kilcar,Donegal,Killcarr,236,14,222,5.9,3.1,,Barrony of Boylagh & Banagh,47,Ulster
@@ -122,11 +115,11 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 353,Killymard,Donegal,Killamarde,260,56,204,21.5,2.3,,Barrony of Boylagh & Banagh,45,Ulster
 354,Kilmacrenan,Donegal,Kill McCrennan,235,49,186,20.9,1.6,,Kill McCrenan Barrony,59,Ulster
 356,Leck,Donegal,Leck,236,106,130,44.9,5.4,,Rapho Barrony,50,Ulster
-357,Lettermacaward,Donegal,"Templecron, & Letter McAward",375,3,372,0.8,1.2,Lettermacaward and Templecrone,Barrony of Boylagh & Banagh,47–48,Ulster
+357,Lettermacaward,Donegal,"Enishkiell + Templecron, & Letter McAward",400,3,397,0.8,0.6,Inishkeel and Lettermacaward and Templecrone,Barrony of Boylagh & Banagh,"47, 47–48",Ulster
 358,Mevagh,Donegal,Mevagh,192,29,163,15.1,2.2,,Kill McCrenan Barrony,53–54,Ulster
 363,Raphoe,Donegal,Rapho,646,417,229,64.6,12.1,,Rapho Barrony,51–52,Ulster
 366,Stranorlar,Donegal,Stranorlane,231,61,170,26.4,3.7,,Rapho Barrony,49–50,Ulster
-368,Templecrone,Donegal,"Templecron, & Letter McAward",375,3,372,0.8,1.2,Lettermacaward and Templecrone,Barrony of Boylagh & Banagh,47–48,Ulster
+368,Templecrone,Donegal,"Enishkiell + Templecron, & Letter McAward",400,3,397,0.8,0.6,Inishkeel and Lettermacaward and Templecrone,Barrony of Boylagh & Banagh,"47, 47–48",Ulster
 369,Tullaghobegley,Donegal,Tulloghobegly,127,0,127,0.0,0.5,,Kill McCrenan Barrony,56,Ulster
 371,Annaduff,Leitrim,Anaduff,203,8,195,3.9,4.6,,Baronies of Leitrim Mohill and Carrigallan,560–561,Connacht
 373,Cloonclare,Leitrim,Cluneclare,169,26,143,15.4,1.3,,Barony of Dromagheire,565–566,Connacht
@@ -159,14 +152,11 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 413,Kilmacteige,Sligo,Kill McTeige,230,6,224,2.6,1.7,,Bar[ony] of Leynie,599,Connacht
 414,Kilmactranny,Sligo,Killmatrahny,169,0,169,0.0,3.1,,Barony of Tirerill,606,Connacht
 416,Kilross,Sligo,Killrasse,304,8,296,2.6,19.0,,Barony of Tirerill,606,Connacht
-418-kilturra,Kilturra,Sligo,Killturrow,75,0,75,0.0,2.7,,Barony of Correnn,601,Connacht
 418-kilvarnet,Kilvarnet,Sligo,Killvarnett,107,8,99,7.5,4.0,,Bar[ony] of Leynie,599–600,Connacht
 420,Shancough,Sligo,Shancogh,76,0,76,0.0,3.4,,Barony of Tirerill,606,Connacht
 424,Templeboy,Sligo,Templeboy,210,24,186,11.4,5.7,,Barony of Tireragh,603,Connacht
 425,Toomour,Sligo,Tumour,261,7,254,2.7,6.0,,Barony of Correnn,602,Connacht
-497,Athleague,Roscommon,Athleig,382,24,358,6.3,7.2,,Athlone Barrony,588,Connacht
 499,Ballintober,Roscommon,Ballintober,147,0,147,0.0,5.7,,Ballintobber Barrony,580,Connacht
-500,Ballynakill,Roscommon,Ballenekill,60,0,60,0.0,1.0,,Ballimoe half Barrony,587,Connacht
 501,Baslick,Roscommon,Baslick,307,2,305,0.7,4.9,,Ballintobber Barrony,579,Connacht
 502,Boyle,Roscommon,Boyle,712,156,556,21.9,8.5,,Boyle Barrony,585,Connacht
 503,Bumlin,Roscommon,Bomlin,95,4,91,4.2,3.6,,Roscomon Barrony,574–575,Connacht
@@ -175,17 +165,20 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 508,Cloontuskert,Roscommon,Cluntoskert,99,2,97,2.0,3.3,,Ballintobber Barrony,580,Connacht
 509,Cloonygormican,Roscommon,Cloonegormegan,224,12,212,5.4,6.5,,Ballimoe half Barrony,586,Connacht
 512,Drum,Roscommon,Drum,175,6,169,3.4,2.7,,Athlone Barrony,592,Connacht
+513,Drumatemple,Roscommon,Oran,285,6,279,2.1,6.0,Drumatemple and Oran,Ballimoe half Barrony,586–587,Connacht
 515,Dysart,Roscommon,Disert,153,0,153,0.0,5.8,,Athlone Barrony,589–590,Connacht
 516,Elphin,Roscommon,Elphyn,470,16,454,3.4,9.2,,Roscomon Barrony,573,Connacht
+517,Estersnow,Roscommon,Kilcola,214,5,209,2.3,3.9,Estersnow and Kilcolagh,Boyle Barrony,582,Connacht
 518,Fuerty,Roscommon,Fuerty,411,60,351,14.6,7.5,,Ballintobber Barrony + Athlone Barrony,"579, 588–589",Connacht
 520,Kilbride,Roscommon,Kilbride,438,8,430,1.8,5.6,,Ballintobber Barrony,581,Connacht
-522,Kilcolagh,Roscommon,Kilcola,214,5,209,2.3,7.3,,Boyle Barrony,582,Connacht
+522,Kilcolagh,Roscommon,Kilcola,214,5,209,2.3,3.9,Estersnow and Kilcolagh,Boyle Barrony,582,Connacht
 523,Kilcooley,Roscommon,Killculey,203,2,201,1.0,14.4,,Roscomon Barrony,575,Connacht
 525,Kilgefin,Roscommon,Killgeffin,152,0,152,0.0,6.2,,Ballintobber Barrony,578,Connacht
 526,Kilglass,Roscommon,Killglass,205,4,201,2.0,3.2,,Ballintobber Barrony,577–578,Connacht
 527,Kilkeevin,Roscommon,Kilkeevin,327,37,290,11.3,3.0,,Ballintobber Barrony,579,Connacht
 528,Killinvoy,Roscommon,Killinvoy,254,4,250,1.6,9.6,,Athlone Barrony,590,Connacht
-529,Killukin,Roscommon,Killuckin + Killuken,210,10,200,4.8,10.7,,Roscomon Barrony + Boyle Barrony,"576, 584",Connacht
+529,Killukin,Roscommon,Killuken,164,10,154,6.1,8.3,,Boyle Barrony,584,Connacht
+530,Killukin,Roscommon,Killuckin,46,0,46,0.0,1.9,,Roscomon Barrony,576,Connacht
 531,Killummod,Roscommon,Killomode,148,4,144,2.7,7.1,,Boyle Barrony,583,Connacht
 533,Kilmeane,Roscommon,Killmyhan,302,12,290,4.0,8.4,,Athlone Barrony,589,Connacht
 534,Kilmore,Roscommon,Killmore,198,9,189,4.5,5.2,,Ballintobber Barrony,579–580,Connacht
@@ -194,7 +187,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 539,Kiltrustan,Roscommon,Killtrustan,147,3,144,2.0,5.7,,Roscomon Barrony,576–577,Connacht
 541,Lissonuffy,Roscommon,Lissanuffoy,172,9,163,5.2,3.6,,Roscomon Barrony,573–574,Connacht
 543,Ogulla,Roscommon,Ogula,106,0,106,0.0,4.2,,Roscomon Barrony,576,Connacht
-544,Oran,Roscommon,Oran,285,6,279,2.1,13.6,,Ballimoe half Barrony,586–587,Connacht
+544,Oran,Roscommon,Oran,285,6,279,2.1,6.0,Drumatemple and Oran,Ballimoe half Barrony,586–587,Connacht
 545,Rahara,Roscommon,Raharrow,199,0,199,0.0,9.1,,Athlone Barrony,589,Connacht
 546,Roscommon,Roscommon,Roscomon,299,10,289,3.3,7.5,,Ballintobber Barrony,578–581,Connacht
 547,Shankill,Roscommon,Shankill,100,0,100,0.0,3.7,,Roscomon Barrony,573,Connacht
@@ -207,10 +200,11 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 668,Clondagad,Clare,Clonedagad,318,20,298,6.3,4.1,,Island Barony,179,Munster
 669,Clonlea,Clare,Clonelea,260,2,258,0.8,7.3,,Barony of Tulla,172,Munster
 670,Clonloghan,Clare,Clonologhane,109,0,109,0.0,6.9,,Barony of Bunratty,167,Munster
-673,Clooney,Clare,Cloney,292,2,290,0.7,7.1,,Barony of Bunratty + Barony of Corcomroe,"164, 183",Munster
+672,Clooney,Clare,Cloney,238,2,236,0.8,5.5,,Barony of Bunratty,164,Munster
+673,Clooney,Clare,Cloney,54,0,54,0.0,1.3,,Barony of Corcomroe,183,Munster
 674,Doora,Clare,Dowry,290,9,281,3.1,12.2,,Barony of Bunratty,164–165,Munster
 675,Drumcliff,Clare,Dromcliff,615,15,600,2.4,15.3,,Island Barony,178–179,Munster
-676,Drumcreehy,Clare,Dromcreehy,223,5,218,2.2,8.7,,Barony of Burren,185–186,Munster
+676,Drumcreehy,Clare,Dromcreehy,223,5,218,2.2,3.5,Drumcreehy and Rathborney,Barony of Burren,185–186,Munster
 680,Feenagh,Clare,Finagh,191,12,179,6.3,16.6,,Barony of Bunratty,165,Munster
 681,Gleninagh,Clare,Glan Innagh,17,0,17,0.0,1.0,,Barony of Burren,186,Munster
 683,Inchicronan,Clare,Inchicronan,504,10,494,2.0,7.1,,Barony of Bunratty,167–168,Munster
@@ -228,11 +222,9 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 697,Killadysert,Clare,Killdizart,213,2,211,0.9,2.3,,Barony of Clandirala,180,Munster
 698,Killaloe,Clare,Killalow,434,14,420,3.2,10.0,,Barony of Tulla,173–174,Munster
 699,Killard,Clare,Killard,60,0,60,0.0,0.9,,Barony of Ibrickane and Burrough of Enish,187–188,Munster
-702,Killeely,Clare,Killeilly,260,24,236,9.2,9.3,,Barony of Bunratty,167,Munster
 703,Killilagh,Clare,Killeilagh,186,0,186,0.0,3.7,,Barony of Corcomroe,183,Munster
 706,Killofin,Clare,Killofine,141,1,140,0.7,3.2,,Barony of Clandirala,181,Munster
 707,Killokennedy,Clare,Killogenedy,227,8,219,3.5,4.8,,Barony of Tulla,172–173,Munster
-708,Killonoghan,Clare,Killynoane,246,39,207,15.9,8.2,,Barony of Bunratty,165–166,Munster
 709,Killone,Clare,Killoone,269,0,269,0.0,11.6,,Island Barony,178,Munster
 710,Killuran,Clare,Killurane,204,3,201,1.5,7.1,,Barony of Tulla,169–170,Munster
 711,Kilmacduane,Clare,Killmacduane,254,11,243,4.3,3.7,,Barony of Moyferta,184,Munster
@@ -252,7 +244,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 732,Noughaval,Clare,Nohovall,141,0,141,0.0,7.5,,Barony of Burren,186,Munster
 736,Quin,Clare,Quinhy,408,11,397,2.7,10.5,,Barony of Bunratty,163–164,Munster
 737,Rath,Clare,Rath,232,2,230,0.9,6.8,,Barony of Inchiquine,175–176,Munster
-741,St. Patrick's,Limerick,St Patricks,106,8,98,7.5,4.8,,County of ye Citty of Limericke,264,Munster
+738,Rathborney,Clare,Dromcreehy,223,5,218,2.2,3.5,Drumcreehy and Rathborney,Barony of Burren,185–186,Munster
 742,Templemaley,Clare,Templemally,190,0,190,0.0,10.1,,Barony of Bunratty,165,Munster
 743,Tomfinlough,Clare,Thomfinlagh,203,8,195,3.9,7.4,,Barony of Bunratty,166–167,Munster
 744,Tomgraney,Clare,Tomgreany,335,2,333,0.6,5.8,,Barony of Tulla,171,Munster
@@ -264,9 +256,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 755,Athlacca,Limerick,Athlaca,210,15,195,7.1,9.4,,Cosmay Barrony,290,Munster
 757,Ballinard,Limerick,Ballinard,203,2,201,1.0,34.8,,Small County Barrony,270,Munster
 758,Ballingaddy,Limerick,Ballyngaddy,336,4,332,1.2,13.8,,Costlea Barony,273,Munster
-759,Ballingarry,Limerick,Ballingarvey & Lavaghla P'ishes + Ballingary,585,20,565,3.4,8.1,,Costlea Barony + Connologh Barony,"271, 277–278",Munster
-761,Ballinlough,Limerick,Ballenlogh,322,16,306,5.0,34.1,,Small County Barrony,269–270,Munster
-765,Ballynaclogh,Limerick,Ballynecloghy,457,31,426,6.8,103.4,,Conagh Barrony,287–288,Munster
+759,Ballingarry,Limerick,Ballingary,428,7,421,1.6,6.0,,Connologh Barony,277–278,Munster
 767,Ballyscaddan,Limerick,Ballyneskaddane,62,2,60,3.2,16.2,,Costlea Barony,271,Munster
 768,Bruff,Limerick,Bruffe,178,3,175,1.7,33.3,,Cosmay Barrony,289,Munster
 769,Bruree,Limerick,Brury & Clouncoragh,167,0,167,0.0,4.6,,Connologh Barony,278,Munster
@@ -278,7 +268,6 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 788,Croagh,Limerick,Croagh,278,17,261,6.1,9.5,,Connologh Barony,276–277,Munster
 789,Croom,Limerick,Crom,472,14,458,3.0,8.7,,Cosmay Barrony,290,Munster
 792,Donaghmore,Limerick,Donoghmore,46,0,46,0.0,12.1,,County of ye Citty of Limericke,264,Munster
-793,Doon,Limerick,Done & Long + Doone,339,35,304,10.3,3.0,,Costlea Barony + Conagh Barrony,"271–272, 287",Munster
 794,Doondonnell,Limerick,Downdaniell,91,10,81,11.0,16.2,,Connologh Barony,276,Munster
 795,Drehidtarsna,Limerick,Drohedtarsny,4,0,4,0.0,1.0,,Cosmay Barrony,290,Munster
 797,Dromin,Limerick,Dromin,200,12,188,6.0,12.1,,Cosmay Barrony,290,Munster
@@ -306,6 +295,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 836,Kilquane,Limerick,Kilquan,79,6,73,7.6,7.0,,Costlea Barony,272,Munster
 837,Kilscannell,Limerick,Kilskonnell,136,6,130,4.4,10.5,,Connologh Barony,276,Munster
 838,Kilteely,Limerick,Kilteely,317,11,306,3.5,24.6,,Small County Barrony,270,Munster
+840,Knocklong,Limerick,Done & Long,205,24,181,11.7,11.4,,Costlea Barony,271–272,Munster
 841,Knocknagoul,Limerick,Cnocknagaule,27,0,27,0.0,3.1,,County of ye Citty of Limericke,263,Munster
 842,Lismakeery,Limerick,Lismakeery,165,13,152,7.9,13.5,,Connologh Barony,283–284,Munster
 843,Loghill,Limerick,Loghill,158,22,136,13.9,5.4,,Connologh Barony,282,Munster
@@ -321,7 +311,6 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 862,St. Michael's,Limerick,St Michaels,104,10,94,9.6,15.4,,County of ye Citty of Limericke,263,Munster
 865,Shanagolden,Limerick,Shannagolden,113,10,103,8.8,6.5,,Connologh Barony,281,Munster
 867,Tankardstown,Limerick,Tankardstowne Parish,140,5,135,3.6,20.2,,Cosmay Barrony,290,Munster
-868,Templebredon,Tipperary,Temple Ibridon,47,2,45,4.3,4.7,,Barony of Clanwilliam,325,Munster
 875,Aghavallen,Kerry,Aghavalin,169,27,142,16.0,1.8,,Barrony of Iraght I Connor,251,Munster
 876,Aglish,Kerry,Aglish,126,0,126,0.0,6.4,,Barrony of Maquinihy,256,Munster
 877,Annagh,Kerry,Annagh,107,14,93,13.1,1.9,,Barrony of Trughanac,245,Munster
@@ -341,12 +330,12 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 895,Dromod,Kerry,Dromod,64,0,64,0.0,0.3,,Iveragh Barrony,258,Munster
 896,Duagh,Kerry,Duagh,83,6,77,7.2,1.0,,Barrony of Clanmorice,250,Munster
 898,Dunurlin,Kerry,Marhine and Dunevrlane,63,2,61,3.2,2.0,Dunurlin and Marhin,Corcaguiny Barrony,254,Munster
-899,Dysert,Kerry,Disert + Desert,90,7,83,7.8,3.6,,Barrony of Trughanac + Barrony of Clanmorice,"247, 248",Munster
+899,Dysert,Kerry,Desert,32,4,28,12.5,1.3,,Barrony of Clanmorice,248,Munster
+900,Dysert,Kerry,Disert,58,3,55,5.2,2.4,,Barrony of Trughanac,247,Munster
 902,Finuge,Kerry,Killshenane & Funug,119,10,109,8.4,1.7,Finuge and Kilshenane,Barrony of Clanmorice,248,Munster
 903,Galey,Kerry,Galy,230,12,218,5.2,4.5,,Barrony of Iraght I Connor,251–252,Munster
 905,Glanbehy,Kerry,Glanbehy,37,0,37,0.0,0.3,,Iveragh Barrony,259,Munster
 907,Kilbonane,Kerry,Kilbonane,126,2,124,1.6,3.6,,Barrony of Maquinihy,255,Munster
-909,Kilcaskan,Cork,Kilcascane,116,4,112,3.4,0.6,,Barrony of Beere and Bantry,230,Munster
 910,Kilcolman,Kerry,Killcolman,103,4,99,3.9,3.2,,Barrony of Trughanac,245,Munster
 911,Kilconly,Kerry,Kilconly,40,0,40,0.0,1.1,,Barrony of Iraght I Connor,251,Munster
 913,Kilcrohane,Kerry,Killcroghane,64,0,64,0.0,0.2,,Dunkerran Barony,258,Munster
@@ -361,6 +350,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 924,Killeentierna,Kerry,Killenterna,84,0,84,0.0,2.0,,Barrony of Trughanac,246,Munster
 925,Killehenny,Kerry,Killehenny,79,8,71,10.1,3.9,,Barrony of Iraght I Connor,251,Munster
 927,Killinane,Kerry,Killenan,27,0,27,0.0,0.2,,Iveragh Barrony,258,Munster
+928,Killiney,Kerry,StradBally,141,18,123,12.8,1.8,Killiney and Stradbally,Corcaguiny Barrony,252–253,Munster
 929,Killorglin,Kerry,Killorglin,169,14,155,8.3,1.3,,Barrony of Trughanac,245–246,Munster
 930,Killury,Kerry,Killury,103,7,96,6.8,2.3,,Barrony of Clanmorice,249,Munster
 931,Kilmalkedar,Kerry,Kilmelcadder & Kilguane,73,2,71,2.7,1.1,Kilmalkedar and Kilquane,Corcaguiny Barrony,254,Munster
@@ -383,16 +373,15 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 951,O'Dorney,Kerry,O Dorny,113,11,102,9.7,3.9,,Barrony of Clanmorice,248–249,Munster
 953,Ratass,Kerry,Rathasse,140,14,126,10.0,4.9,,Barrony of Trughanac,247,Munster
 954,Rattoo,Kerry,Rathoe,108,12,96,11.1,3.2,,Barrony of Clanmorice,250,Munster
-955,Stradbally,Kerry,StradBally,141,18,123,12.8,8.3,,Corcaguiny Barrony,252–253,Munster
+955,Stradbally,Kerry,StradBally,141,18,123,12.8,1.8,Killiney and Stradbally,Corcaguiny Barrony,252–253,Munster
 957,Tralee,Kerry,Traly,80,7,73,8.8,4.2,,Barrony of Trughanac,245,Munster
 960,Ventry,Kerry,Ventry,149,2,147,1.3,8.4,,Corcaguiny Barrony,254,Munster
 961,Abbeymahon,Cork,Abbymawne,165,12,153,7.3,8.7,,Barony of Ibawne & Barymore,208,Munster
 965,Aghada,Cork,Aghada Parish,61,10,51,16.4,6.0,,Barony of Barymore,238,Munster
 969,Aglish,Cork,Aglish,109,0,109,0.0,4.0,,Barrony of Barretts,232–233,Munster
+970,Aglishdrinagh,Cork,Coollyney,232,21,211,9.1,12.8,Aglishdrinagh and Cooliney,Barony of Orrery & Kilmore,240–241,Munster
 972,Ardfield,Cork,Ardfeild,113,2,111,1.8,10.4,,Barony of Ibawne & Barymore,209,Munster
 973,Ardnageehy,Cork,Ardnegihy,132,1,131,0.8,2.0,,Barony of Barymore,238,Munster
-978,Ballintemple,Cork,Ballintample,331,25,306,7.6,31.0,,Barony of Orrery & Kilmore,241,Munster
-979,Ballyclogh,Cork,ballyclogh,426,72,354,16.9,10.9,,Barony of Orrery & Kilmore,242,Munster
 987,Ballymartle,Cork,Ballymartell,383,19,364,5.0,17.2,,Barrony of Kinalea + Libertyes of Kinsale,"202–203, 211",Munster
 988,Ballymodan,Cork,Ballymooden + Ballymoodane,571,156,415,27.3,17.4,,Barony of Kinalmeaky + Cantred of Kibrittaine,"205–206, 213–214",Munster
 989,Ballymoney,Cork,Ballemony,314,49,265,15.6,10.7,,East Division of Carbery,217,Munster
@@ -406,20 +395,20 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1012,Castlehaven,Cork,Castlehaven,564,29,535,5.1,13.0,,West Division of Carbery,223–224,Munster
 1014,Castlemagner,Cork,Castlemagner,63,12,51,19.0,2.0,,Barony of Orrery & Kilmore,242,Munster
 1016,Castleventry,Cork,Castleventry + Castle Ventry,90,2,88,2.2,4.7,,Barony of Ibawne & Barymore + East Division of Carbery,"210, 220",Munster
+1017,Churchtown,Cork,Ballintample,331,25,306,7.6,10.2,,Barony of Orrery & Kilmore,241,Munster
 1021,Clondulane,Cork,Clondullane,473,34,439,7.2,23.7,,Barrony of Condon and Clangibbon,235–236,Munster
 1024,Clonmel,Cork,Clonemell & Templerobin Parish,369,95,274,25.7,10.9,Clonmel and Templerobin,Barony of Barymore,237–238,Munster
 1027,Clontead,Cork,Clonteade,106,13,93,12.3,8.3,,Libertyes of Kinsale,210–211,Munster
 1029,Coole,Cork,Coole,88,2,86,2.3,18.8,,Barrony of Kilnatalloone,234,Munster
-1030,Cooliney,Cork,Coollyney,232,21,211,9.1,50.1,,Barony of Orrery & Kilmore,240–241,Munster
+1030,Cooliney,Cork,Coollyney,232,21,211,9.1,12.8,Aglishdrinagh and Cooliney,Barony of Orrery & Kilmore,240–241,Munster
 1033,Creagh,Cork,Creegh,306,23,283,7.5,9.8,,West Division of Carbery,224–225,Munster
-1034,Cullen,Cork,Cullin,150,5,145,3.3,2.7,,Barrony of Kinalea,203,Munster
+1035,Cullen,Cork,Cullin,150,5,145,3.3,8.7,,Barrony of Kinalea,203,Munster
 1036,Currykippane,Cork,Currikippand,221,34,187,15.4,20.2,,North Liberties,194–195,Munster
-1039,Desert,Cork,Desert,299,22,277,7.4,93.4,,Barony of Kinalmeaky + Cantred of Kibrittaine,"206, 214",Munster
+1039,Desert,Cork,Desert,139,12,127,8.6,43.4,,Cantred of Kibrittaine,214,Munster
 1040,Desertmore,Cork,Desertmore,26,4,22,15.4,1.6,,Barrony of Barretts,232,Munster
-1041,Desertserges,Cork,Desert Surges,620,35,585,5.6,9.7,,East Division of Carbery,217–218,Munster
+1041,Desertserges,Cork,Desert + Desert Surges,780,45,735,5.8,12.2,,Barony of Kinalmeaky; East Division of Carbery,"206, 217–218",Munster
 1042,Donaghmore,Cork,Downaghmore,170,4,166,2.4,1.9,,Barrony of Barretts,231–232,Munster
 1045,Drinagh,Cork,Drenagh,135,5,130,3.7,2.6,,East Division of Carbery,218,Munster
-1051,Dunderrow,Cork,Downdurrow + Downderrow,227,16,211,7.0,8.5,,Barrony of Kinalea + Libertyes of Kinsale,"202, 211",Munster
 1055,Durrus,Cork,Durrus,171,22,149,12.9,3.8,,Barrony of Beere and Bantry,229–230,Munster
 1056,Fanlobus,Cork,Fanlobus,973,29,944,3.0,6.8,,East Division of Carbery,216–217,Munster
 1060,Garrycloyne,Cork,Garraclone,48,0,48,0.0,2.0,,Barrony of Barretts,231,Munster
@@ -432,15 +421,13 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1080,Kilcatherine,Cork,Kilcaterne,37,0,37,0.0,0.4,,Barrony of Beere and Bantry,230,Munster
 1081,Kilcoe,Cork,Kilcoe Parish + Kilcoe,119,6,113,5.0,5.6,,West Division of Carbery,226,Munster
 1085,Kilcrohane,Cork,Kilcrogan,120,0,120,0.0,2.0,,West Division of Carbery,226–227,Munster
-1086,Kilcrumper,Cork,Kilcrumper,265,26,239,9.8,18.8,,Barrony of Condon and Clangibbon,235,Munster
 1087,Kilcully,Cork,Killcully,48,2,46,4.2,6.7,,North Liberties,194,Munster
 1090,Kilfaughnabeg,Cork,Kilfaghnybegg,149,27,122,18.1,11.7,,East Division of Carbery,221,Munster
 1091,Kilgarriff,Cork,Keilgarruff + Kilgarruffe,309,57,252,18.4,17.5,,Barony of Ibawne & Barymore + East Division of Carbery,"209, 219–220",Munster
 1094,Kilkerranmore,Cork,Kilkerawnemore,226,19,207,8.4,8.8,,Barony of Ibawne & Barymore,209–210,Munster
 1096,Killanully,Cork,Killanally,13,5,8,38.5,1.6,,South Liberties of Corke,193,Munster
-1101,Killowen,Cork,Kilvoheme,14,5,9,35.7,2.7,,Libertyes of Kinsale,211,Munster
 1102,Kilmacabea,Cork,Kilmacabea,235,2,233,0.9,4.2,,East Division of Carbery,220,Munster
-1107,Kilmeen,Cork,Kilemine + Killmenne,371,18,353,4.9,2.5,,Barony of Ibawne & Barymore + East Division of Carbery,"210, 218",Munster
+1108,Kilmeen,Cork,Kilemine + Killmenne,371,18,353,4.9,10.6,,Barony of Ibawne & Barymore; East Division of Carbery,"210, 218",Munster
 1110,Kilmocomoge,Cork,Kilmacomoge,758,180,578,23.7,2.9,,Barrony of Beere and Bantry,228–230,Munster
 1111,Kilmoe,Cork,Kilmoe Parish,361,27,334,7.5,6.2,,West Division of Carbery,227–228,Munster
 1112,Kilmoney,Cork,Kilemoney,73,3,70,4.1,12.6,,Barony of Kierycurrihy,205,Munster
@@ -451,7 +438,6 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1127,Kilworth,Cork,Killurth,228,38,190,16.7,10.3,,Barrony of Condon and Clangibbon,235,Munster
 1128,Kinneigh,Cork,Kinnegh,837,104,733,12.4,13.7,,East Division of Carbery,215–216,Munster
 1130,Kinure,Cork,Kinore,79,2,77,2.5,9.5,,Barrony of Kinalea,203,Munster
-1131,Knockavilly,Cork,Knockivilly,127,8,119,6.3,5.1,,Barrony of Kinalea,201,Munster
 1136,Leitrim,Cork,Letrim,198,6,192,3.0,6.9,,Barrony of Condon and Clangibbon,236,Munster
 1137,Liscarroll,Cork,Liscarroll,111,24,87,21.6,6.8,,Barony of Orrery & Kilmore,241,Munster
 1138,Liscleary,Cork,Lishcleary,151,6,145,4.0,8.7,,Barony of Kierycurrihy,205,Munster
@@ -459,6 +445,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1145,Macroney,Cork,Mucrony,209,31,178,14.8,6.2,,Barrony of Condon and Clangibbon,236,Munster
 1151,Matehy,Cork,Mattehey,311,5,306,1.6,10.8,,Barrony of Barretts,231–233,Munster
 1154,Mogeely (Kinnatalloon),Cork,Mogeely,282,26,256,9.2,7.2,,Barrony of Kilnatalloone,234,Munster
+1158,Mourneabbey,Cork,Templemihill,278,3,275,1.1,6.0,,Barrony of Barretts,230–231,Munster
 1160,Murragh,Cork,Murragh,422,25,397,5.9,11.9,,Barony of Kinalmeaky,206–207,Munster
 1161,Myross,Cork,Myrusse,265,2,263,0.8,15.3,,West Division of Carbery,223,Munster
 1164,Rathbarry,Cork,Rathbury,166,8,158,4.8,8.7,,Barony of Ibawne & Barymore,209,Munster
@@ -468,10 +455,11 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1170,Ringrone,Cork,Ringroane,627,214,413,34.1,16.3,,Libertyes of Kinsale + Barrony of Coursies + Cantred of Kibrittaine,"211, 212, 213",Munster
 1171,Ross,Cork,Rosse,882,63,819,7.1,16.3,,Barony of Ibawne & Barymore + East Division of Carbery,"209–210, 219",Munster
 1175,St. Finbar's,Cork,St Finbarry + St Finbarries,401,70,331,17.5,9.5,,Suburbs of Corke Citty + South Liberties of Corke + Barrony of Barretts,"192, 192–194, 232",Munster
+1177,St. Michael's,Cork,Temple Michell,40,0,40,0.0,5.0,,North Liberties,194,Munster
 1181,St. Peter's,Cork,St Peters,227,159,68,70.0,1410.1,,Corke Citty,191,Munster
 1183,Skull,Cork,Scooll,881,36,845,4.1,5.7,,West Division of Carbery,227,Munster
 1188,Templemartin,Cork,Temple Martin,283,0,283,0.0,9.3,,Barony of Kinalmeaky,207,Munster
-1189,Templemichael,Cork,Temple Michell + Temple Michaell + Templemihill,419,12,407,2.9,50.1,,North Liberties + Barrony of Kinalea + Barrony of Barretts,"194, 202, 230–231",Munster
+1189,Templemichael,Cork,Temple Michaell,101,9,92,8.9,12.1,,Barrony of Kinalea,202,Munster
 1192,Templeomalus,Cork,Temple O Mulis,87,11,76,12.6,11.0,,Barony of Ibawne & Barymore,208,Munster
 1193,Templequinlan,Cork,Temple McQuinlane,46,0,46,0.0,5.0,,Barony of Ibawne & Barymore,208,Munster
 1195,Templerobin,Cork,Clonemell & Templerobin Parish,369,95,274,25.7,10.9,Clonmel and Templerobin,Barony of Barymore,237–238,Munster
@@ -488,20 +476,17 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1221,Drumcannon,Waterford,Drumcannon,258,6,252,2.3,8.0,,Barony of Middlethird,344,Munster
 1222,Dungarvan,Waterford,Dungarvan + Dungarvan & halfe Plowland thereunto belonging,384,37,347,9.6,10.0,,Barony of Deaces + Barony of Glanahiry,"336, 341",Munster
 1223,Dunhill,Waterford,Donhill,184,2,182,1.1,7.2,,Barony of Middlethird,345–346,Munster
-1224,Dysert,Waterford,Dysart,305,20,285,6.6,13.9,,Barony of Upperthird,343,Munster
 1227,Fews,Waterford,Phewes,114,0,114,0.0,4.1,,Barony of Deaces,337,Munster
 1232,Kilbarrymeaden,Waterford,Kilbarrymeaden Parish,136,3,133,2.2,5.3,,Barony of Upperthird,342,Munster
 1233,Kilbride,Waterford,Killbreedy,64,4,60,6.2,9.0,,Barony of Middlethird,344–345,Munster
 1236,Kilcockan,Waterford,Killcokine,180,20,160,11.1,9.2,,"Barony of Cosmore, and Cosbride",339,Munster
 1239,Kilgobnet,Waterford,Killgobnett,167,3,164,1.8,2.6,,Barony of Deaces,337,Munster
 1240,Kill St. Lawrence,Waterford,Kill St Lawrence,94,6,88,6.4,75.3,,Barony of Galtire,348,Munster
-1242,Killaloan,Tipperary,Killelone,14,0,14,0.0,1.1,,Barony of Iffay and Offay,310–311,Munster
 1243,Killea,Waterford,Killea,205,14,191,6.8,12.7,,Barony of Galtire,347,Munster
 1246,Kilmacleague,Waterford,Kill McLeig,130,0,130,0.0,9.0,,Barony of Galtire,348,Munster
 1248,Kilmeadan,Waterford,Killmeadan,296,2,294,0.7,7.7,,Barony of Middlethird,345,Munster
 1251,Kilronan,Waterford,Killronan,356,16,340,4.5,5.3,,Barony of Glanahiry,340–341,Munster
 1253,Kilrossanty,Waterford,Killrosenty,281,10,271,3.6,4.0,,Barony of Deaces,337,Munster
-1255,Kilsheelan,Tipperary,Killshelane,138,8,130,5.8,3.8,,Barony of Iffay and Offay,310,Munster
 1256,Kilwatermoy,Waterford,Killwatermoy Parish,235,20,215,8.5,8.8,,"Barony of Cosmore, and Cosbride",338,Munster
 1257,Kinsalebeg,Waterford,Kinsalebegg,194,2,192,1.0,7.6,,Barony of Deaces,333,Munster
 1260,Lisnakill,Waterford,Lisnekill,133,10,123,7.5,12.9,,Barony of Middlethird,345,Munster
@@ -555,7 +540,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1374,Kilkeary,Tipperary,Kilkerry,99,2,97,2.0,9.0,,Barony Upper Ormond,320,Munster
 1375,Killardry,Tipperary,Killordry and Clonra Ballage Parish,144,2,142,1.4,6.3,,Barony of Clanwilliam,326,Munster
 1376,Killavinoge,Tipperary,Killoninoge,165,4,161,2.4,5.0,,Barony of Eliogurty and Ikerryn,316,Munster
-1377,Killea,Tipperary,Killea + Sollohodbegg Parish & Kill,218,2,216,0.9,7.7,Killea and Solloghod-beg,Barony of Eliogurty and Ikerryn; Barony of Clanwilliam,"316, 328",Munster
+1377,Killea,Tipperary,Killea,143,0,143,0.0,7.4,,Barony of Eliogurty and Ikerryn,316,Munster
 1379,Killenaule,Tipperary,Killenule Parish,192,29,163,15.1,6.2,,Barony of Sleavordagh,296,Munster
 1380,Killodiernan,Tipperary,Killodernan Parish,127,4,123,3.1,6.9,,Barony of Lower Ormond,301,Munster
 1381,Killoscully,Tipperary,Killa Sculla and Comittee Parish,306,63,243,20.6,5.2,,Barony of Owny and Arra,323–324,Munster
@@ -591,7 +576,6 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1436,Redcity,Tipperary,Red Citty Parish,53,0,53,0.0,18.1,,Barony of Midlethird,306–308,Munster
 1438,Rochestown,Tipperary,Rochestowne,165,9,156,5.5,38.3,,Barony of Iffay and Offay,311,Munster
 1442,St. Patricksrock,Tipperary,St Patrickesrocke Parish,348,26,322,7.5,8.2,,Barony of Midlethird,306–309,Munster
-1446,Solloghod-beg,Tipperary,Killea + Sollohodbegg Parish & Kill,218,2,216,0.9,7.7,Killea and Solloghod-beg,Barony of Eliogurty and Ikerryn; Barony of Clanwilliam,"316, 328",Munster
 1447,Solloghod-more,Tipperary,Sollohodmore,84,10,74,11.9,3.1,,Barony of Clanwilliam,327–328,Munster
 1448,Templeachally,Tipperary,Templehally,222,40,182,18.0,5.5,,Barony of Owny and Arra,323,Munster
 1449,Templebeg,Tipperary,Tampleoughteragh and Tamplebegg Parishes,102,2,100,2.0,7.4,,Barony of Kilnamanagh,303,Munster
@@ -607,15 +591,16 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1467,Tullamain,Tipperary,Tullachmaine,181,0,181,0.0,20.9,,Barony of Midlethird,308,Munster
 1470,Uskane,Tipperary,Uskeane Parish,158,10,148,6.3,5.1,,Barony of Lower Ormond,299,Munster
 1483,Ballygurrim,Kilkenny,Ballygurrin,70,0,70,0.0,8.7,,Barony [of] Ida Igrin and Ibercon,421,Leinster
+1509,Dunkitt,Kilkenny,Kilbride,409,31,378,7.6,8.6,Dunkitt and Kilbride and Kilmakevoge,Barony [of] Ida Igrin and Ibercon,421,Leinster
 1514,Dysertmoon,Kilkenny,Disertmone,184,7,177,3.8,7.3,,Barony [of] Ida Igrin and Ibercon,421,Leinster
-1519,Fertagh,Kilkenny,Fartagh,397,9,388,2.3,14.5,,Barony of Galmoy,413,Leinster
+1517,Erke,Kilkenny,Fartagh,397,9,388,2.3,3.9,Erke and Fertagh,Barony of Galmoy,413,Leinster
+1519,Fertagh,Kilkenny,Fartagh,397,9,388,2.3,3.9,Erke and Fertagh,Barony of Galmoy,413,Leinster
 1524,Glashare,Kilkenny,Glashare,135,12,123,8.9,12.1,,Barony of Galmoy,413,Leinster
-1537,Kilbride,Kilkenny,Kilbride,409,31,378,7.6,59.5,,Barony [of] Ida Igrin and Ibercon,421,Leinster
+1537,Kilbride,Kilkenny,Kilbride,409,31,378,7.6,8.6,Dunkitt and Kilbride and Kilmakevoge,Barony [of] Ida Igrin and Ibercon,421,Leinster
+1556,Kilmakevoge,Kilkenny,Kilbride,409,31,378,7.6,8.6,Dunkitt and Kilbride and Kilmakevoge,Barony [of] Ida Igrin and Ibercon,421,Leinster
 1562,Listerlin,Kilkenny,Listerling,75,0,75,0.0,3.4,,Barony [of] Ida Igrin and Ibercon,421,Leinster
 1581,Rosbercon,Kilkenny,Rosbercon,200,8,192,4.0,17.5,,Barony [of] Ida Igrin and Ibercon,420–421,Leinster
 1590,Shanbogh,Kilkenny,Shanbogh,124,3,121,2.4,15.9,,Barony [of] Ida Igrin and Ibercon,421,Leinster
-1599,Tubbrid,Kilkenny,Tubred Parish,598,34,564,5.7,147.3,,Barony of Crannagh,429–430,Leinster
-1606,Ullard,Kilkenny,Ullard,87,4,83,4.6,3.7,,Barony of Gowran,414,Leinster
 1658,Adamstown,Wexford,Adamstowne,77,5,72,6.5,2.3,,Bantrie Barrony,548,Leinster
 1660,Ardamine,Wexford,Ardmaine,397,57,340,14.4,23.4,,Ballaghkeene Barrony,550–551,Leinster
 1668,Ballybrennan,Wexford,Ballybrenan Parish,78,5,73,6.4,18.5,,Barrony of Forth,534–535,Leinster
@@ -625,7 +610,6 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1677,Ballynaslaney,Wexford,Ballineslany,68,0,68,0.0,6.1,,Ballaghkeene Barrony,552,Leinster
 1680,Bannow,Wexford,Bannow,291,10,281,3.4,10.8,,Barony of Bergie,540–541,Leinster
 1681,Carn,Wexford,Carne,161,10,151,6.2,17.5,,Barrony of Forth,536–537,Leinster
-1684,Carrick,Wexford,Carrick,1327,110,1217,8.3,106.0,,Shelmaleer Barrony,542–544,Leinster
 1685,Castle-Ellis,Wexford,Castle Elis,128,8,120,6.2,5.6,,Ballaghkeene Barrony,552,Leinster
 1696,Drinagh,Wexford,Dreynagh,172,20,152,11.6,17.8,,Barrony of Forth,533,Leinster
 1697,Duncormick,Wexford,Duncormuck,249,17,232,6.8,10.8,,Barony of Bergie,540,Leinster
@@ -637,21 +621,19 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1726,Killinick,Wexford,Kilinick,75,7,68,9.3,14.4,,Barrony of Forth,535,Leinster
 1732,Kilmannan,Wexford,Kilmennan,83,6,77,7.2,4.8,,Barony of Bergie,541–542,Leinster
 1734,Kilmore,Wexford,Kilmoore,233,13,220,5.6,13.3,,Barony of Bergie,538–539,Leinster
-1740,Kilpipe,Wexford,Kilpipe,28,0,28,0.0,0.4,,Goary Barrony,554,Leinster
 1741,Kilrane,Wexford,Kilran,143,17,126,11.9,16.6,,Barrony of Forth,536,Leinster
 1745,Kiltennell,Wexford,Kiltennell,109,25,84,22.9,6.4,,Ballaghkeene Barrony,550,Leinster
-1746,Kiltrisk,Wexford,Kiltriske,205,34,171,16.6,15.5,,Goary Barrony,552–553,Leinster
 1747,Kilturk,Wexford,Kilturke,168,25,143,14.9,19.3,,Barony of Bergie,539–540,Leinster
 1751,Mayglass,Wexford,Maglas,161,33,128,20.5,11.3,,Barrony of Forth,534,Leinster
 1754,Monart,Wexford,Moynart,118,22,96,18.6,2.2,,Scarwelsh Barrony,554,Leinster
 1755,Mulrankin,Wexford,Malrankan,203,22,181,10.8,20.6,,Barony of Bergie,540,Leinster
 1757,Old Ross,Wexford,Ould Rosse,355,7,348,2.0,8.2,,Bantrie Barrony,548,Leinster
+1758,Owenduff,Wexford,Tinterne,542,15,527,2.8,9.0,Owenduff and Tintern,Shelbyrne Barrony,545–546,Leinster
 1759,Rathaspick,Wexford,Rathaspok,158,25,133,15.8,13.4,,Barrony of Forth,532–533,Leinster
 1764,Rossminoge,Wexford,Rosmenog,38,0,38,0.0,2.1,,Goary Barrony,553,Leinster
-1773,St. Margaret's,Wexford,Iland Peer and St Margret Parish,50,2,48,4.0,2.4,,Barrony of Forth,537,Leinster
+1774,St. Margaret's,Wexford,Iland Peer and St Margret Parish,50,2,48,4.0,26.4,,Barrony of Forth,537,Leinster
 1786,Tacumshin,Wexford,Tacumshan,179,10,169,5.6,13.0,,Barrony of Forth,537–538,Leinster
-1795,Tintern,Wexford,Tinterne,542,15,527,2.8,19.4,,Shelbyrne Barrony,545–546,Leinster
-1797,Toome,Wexford,Tome,111,5,106,4.5,4.6,,Goary Barrony,554,Leinster
+1795,Tintern,Wexford,Tinterne,542,15,527,2.8,9.0,Owenduff and Tintern,Shelbyrne Barrony,545–546,Leinster
 1852,Baldongan,Dublin,Baldongan,48,20,28,41.7,13.9,,Barony of Balrothery,386,Leinster
 1854,Balgriffin,Dublin,Balgriffin,65,9,56,13.8,15.2,,Barony of Cowlocke,389,Leinster
 1855,Ballyboghil,Dublin,Ballyboughall,147,25,122,17.0,13.0,,Barony of Balrothery,386,Leinster
@@ -676,7 +658,6 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1883,Hollywood,Dublin,Hollywood,216,37,179,17.1,13.3,,Barony of Balrothery,387,Leinster
 1884,Holmpatrick,Dublin,Holme Patricke,158,57,101,36.1,18.3,,Barony of Balrothery,386,Leinster
 1885,Howth,Dublin,Howth,337,58,279,17.2,30.2,,Barony of Cowlocke,388–389,Leinster
-1889,Kill,Dublin,Killeigh,48,8,40,16.7,4.4,,Barony of Cowlocke,388,Leinster
 1893,Killossery,Dublin,Kilossery,86,21,65,24.4,7.8,,Barony of Cowlocke,388,Leinster
 1897,Kilsallaghan,Dublin,Kilsolachan,169,17,152,10.1,15.3,,Barony of Castleknocke,391,Leinster
 1903,Lucan,Dublin,Lucan,130,35,95,26.9,28.7,,Baronys of Newcastle and Uppercrosse,379,Leinster
@@ -691,7 +672,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1919,St. Andrew's,Dublin,St Andrews P'ish,792,657,135,83.0,4324.6,,City of Dublin and the Liberties thereof,363–364,Leinster
 1921,St. Audoen's,Dublin,St Audians Parish,839,593,246,70.7,6094.0,,City of Dublin and the Liberties thereof,368–370,Leinster
 1924,St. Catherine's,Dublin,St Kathrines Parish,1356,970,386,71.5,699.8,,City of Dublin and the Liberties thereof,371,Leinster
-1927,St. John's,Dublin,St Johns Parish + St Keavans,1181,958,223,81.1,20367.8,,City of Dublin and the Liberties thereof + Baronys of Newcastle and Uppercrosse,"365–366, 380",Leinster
+1927,St. John's,Dublin,St Johns Parish,904,784,120,86.7,15590.6,,City of Dublin and the Liberties thereof,365–366,Leinster
 1930,St. Margaret's,Dublin,St Margretts,133,28,105,21.1,13.6,,Barony of Cowlocke,389–390,Leinster
 1933,St. Michael's,Dublin,St Michells Parish,678,540,138,79.6,28669.9,,City of Dublin and the Liberties thereof,370,Leinster
 1934,St. Michan's,Dublin,St Michans Parish,1173,607,566,51.7,2290.1,,City of Dublin and the Liberties thereof,371–373,Leinster
@@ -700,41 +681,42 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 1944,Tallaght,Dublin,Tallaght,673,142,531,21.1,7.6,,Baronys of Newcastle and Uppercrosse,377,Leinster
 1947,Ward,Dublin,Warde,92,8,84,8.7,16.8,,Barony of Castleknocke,391,Leinster
 1948,Westpalstown,Dublin,West Palstowne,102,24,78,23.5,15.8,,Barony of Balrothery,386,Leinster
-1973,Churchtown,Kildare,Churchtowne,457,33,424,7.2,15.4,,Reban and Narragh Barronies,403,Leinster
-2042,St. John's,Kildare,St Johns,923,43,880,4.7,201.0,,Reban and Narragh Barronies,403,Leinster
+1973,Churchtown,Kildare,Churchtowne,457,33,424,7.2,6.3,Churchtown and Kilberry,Reban and Narragh Barronies,403,Leinster
+2002,Kilberry,Kildare,Churchtowne,457,33,424,7.2,6.3,Churchtown and Kilberry,Reban and Narragh Barronies,403,Leinster
 2102,Ballyboy,King's County,Ballyboy,303,42,261,13.9,5.2,,Barony of Ballaboy,438,Leinster
 2107,Ballynakill,King's County,Ballynakill,141,25,116,17.7,5.2,,Barony of Coolis Towne,437,Leinster
 2112,Clonsast,King's County,Clonsast,159,23,136,14.5,1.7,,Barony of Coolis Towne,437,Leinster
 2113,Clonyhurk,King's County,Clonahurke,125,30,95,24.0,2.6,,Barrony of Phillipstowne,436,Leinster
 2114,Croghan,King's County,Croghan,86,8,78,9.3,3.7,,Barrony of Phillipstowne,435,Leinster
 2120,Finglas,King's County,Fingelish,18,0,18,0.0,6.3,,Barony of Clonlisk,441,"Leinster, Munster"
-2121,Gallen,King's County,Gallen,55,16,39,29.1,0.7,,Barony of Garriecastell,443,Leinster
+2121,Gallen,King's County,Gallen + Rynagh,214,44,170,20.6,1.9,Gallen and Reynagh,Barony of Garriecastell,"443, 443–444",Leinster
 2125,Kilclonfert,King's County,Kilclonfarte,191,17,174,8.9,4.6,,Barrony of Phillipstowne,435,Leinster
 2126,Kilcolman,King's County,Killcollman,124,4,120,3.2,3.7,,Barony of Clonlisk,442,"Leinster, Munster"
 2127,Kilcomin,King's County,Kilcommon,180,14,166,7.8,12.4,,Barony of Clonlisk,441,"Leinster, Munster"
-2128,Kilcumreragh,Westmeath,Killcomrearagh,156,15,141,9.6,4.2,,May Cashell Barrony,518,Leinster
 2129,Killaderry,King's County,Killadurhy,190,37,153,19.5,8.4,,Barrony of Phillipstowne,435,Leinster
 2136,Lusmagh,King's County,Losmagh,177,20,157,11.3,4.9,,Barony of Garriecastell,443,"Leinster, Munster"
 2138,Monasteroris,King's County,Monesteroris,168,12,156,7.1,2.6,,Barony of Coolis Towne,436–437,Leinster
 2139,Rahan,King's County,Rahan,216,50,166,23.1,3.6,,Barony of Ballycowen,438,Leinster
-2140,Reynagh,King's County,Rynagh,159,28,131,17.6,4.4,,Barony of Garriecastell,443–444,"Leinster, Munster"
+2140,Reynagh,King's County,Gallen + Rynagh,214,44,170,20.6,1.9,Gallen and Reynagh,Barony of Garriecastell,"443, 443–444","Leinster, Munster"
 2145,Tisaran,King's County,Tissarane,105,19,86,18.1,3.5,,Barony of Garriecastell,442,Leinster
-2147,Ballyloughloe,Westmeath,Ballilaughlowe,1040,123,917,11.8,18.9,,Clonlonan Barrony,523–525,Leinster
+2147,Ballyloughloe,Westmeath,Ballilaughlowe,1040,123,917,11.8,8.9,Ballyloughloe and Kilcleagh,Clonlonan Barrony,523–525,Leinster
 2148,Ballymore,Westmeath,Ballymore,448,34,414,7.6,10.6,,Rathconrath Barrony,519,Leinster
+2150,Bunown,Westmeath,Dromraney,1013,38,975,3.8,6.1,Bunown and Drumraney and Kilkenny West and Noughaval,Kilkenny Barrony,525–526,Leinster
 2157,Clonfad,Westmeath,Clonfadd,133,10,123,7.5,6.7,,Fertullagh Barrony,516,Leinster
 2158,Conry,Westmeath,Conry,154,0,154,0.0,10.3,,Rathconrath Barrony,520,Leinster
-2159,Drumraney,Westmeath,Dromraney,1013,38,975,3.8,27.6,,Kilkenny Barrony,525–526,Leinster
+2159,Drumraney,Westmeath,Dromraney,1013,38,975,3.8,6.1,Bunown and Drumraney and Kilkenny West and Noughaval,Kilkenny Barrony,525–526,Leinster
 2160,Dysart,Westmeath,Disart,121,4,117,3.3,4.0,,Majaskell and Magheredernan Barronies,514,Leinster
 2161,Enniscoffey,Westmeath,Eniscoffy + Mollingar + Mullingar & Eniscoffy pt,629,30,599,4.8,5.8,Enniscoffey and Mullingar,Fertullagh Barrony; Majaskell and Magheredernan Barronies,"516, 514, 515",Leinster
 2163,Foyran,Westmeath,Foyran,267,32,235,12.0,10.5,,Demifoure Barrony,509,Leinster
 2164,Kilbeggan,Westmeath,Kilbeggan,193,3,190,1.6,7.8,,May Cashell Barrony,518,Leinster
 2165,Kilbixy,Westmeath,Kilbixy,288,12,276,4.2,10.9,,Moygoishe Barrony,511,Leinster
 2166,Kilbride,Westmeath,Kilbride,26,2,24,7.7,3.2,,Fertullagh Barrony,516,Leinster
+2167,Kilcleagh,Westmeath,Ballilaughlowe,1040,123,917,11.8,8.9,Ballyloughloe and Kilcleagh,Clonlonan Barrony,523–525,Leinster
+2169,Kilkenny West,Westmeath,Dromraney,1013,38,975,3.8,6.1,Bunown and Drumraney and Kilkenny West and Noughaval,Kilkenny Barrony,525–526,Leinster
 2170,Killagh,Westmeath,Killagh,38,0,38,0.0,4.7,,Delvyn Barrony,528,Leinster
 2171,Killare,Westmeath,Killare,426,5,421,1.2,9.3,,Rathconrath Barrony,519–520,Leinster
 2173,Killucan,Westmeath,Killucquin,787,11,776,1.4,5.5,,Farbill Barrony,521–523,Leinster
 2175,Kilmacnevan,Westmeath,Killmacknivan,169,2,167,1.2,8.3,,Moygoishe Barrony,510–511,Leinster
-2176,Kilpatrick,Westmeath,Killpatrick,229,5,224,2.2,29.9,,Demifoure Barrony,510,Leinster
 2177,Lackan,Westmeath,Lacken,98,3,95,3.1,7.5,,Corkerie Barrony,513,Leinster
 2178,Leny,Westmeath,Leny,197,9,188,4.6,11.5,,Corkerie Barrony,513,Leinster
 2179,Lickbla,Westmeath,Lickblae,124,19,105,15.3,3.5,,Demifoure Barrony,510,Leinster
@@ -744,6 +726,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 2183,Mullingar,Westmeath,Eniscoffy + Mollingar + Mullingar & Eniscoffy pt,629,30,599,4.8,5.8,Enniscoffey and Mullingar,Fertullagh Barrony; Majaskell and Magheredernan Barronies,"516, 514, 515",Leinster
 2184,Multyfarnham,Westmeath,Multifarnan,182,10,172,5.5,9.2,,Corkerie Barrony,513,Leinster
 2185,Newtown,Westmeath,Newtowne,177,21,156,11.9,4.3,,Fertullagh Barrony + May Cashell Barrony,"516, 518",Leinster
+2186,Noughaval,Westmeath,Dromraney,1013,38,975,3.8,6.1,Bunown and Drumraney and Kilkenny West and Noughaval,Kilkenny Barrony,525–526,Leinster
 2187,Pass of Kilbride,Westmeath,The Pass of Kilbride,58,12,46,20.7,3.5,,Fertullagh Barrony,515,Leinster
 2189,Portloman,Westmeath,Portloman,71,2,69,2.8,6.8,,Corkerie Barrony,512,Leinster
 2190,Portnashangan,Westmeath,Portnesangan,150,7,143,4.7,10.2,,Corkerie Barrony,512,Leinster
@@ -767,7 +750,7 @@ area_id,Geography,County,Parish_1659,People,English_or_Scots,Irish,English_or_Sc
 2256,Colp,Meath,Coulpe,278,50,228,18.0,11.7,,Duleek Barrony,481–482,Leinster
 2257,Cookstown,Meath,Cookestowne + Cruckston,122,10,112,8.2,24.4,,Ratouth Barrony,486,Leinster
 2262,Danestown,Meath,Danistowne,71,9,62,12.7,10.7,,Scryne Barrony,485,Leinster
-2265,Donaghmore,Meath,Donaghmore,190,13,177,6.8,11.9,,Ratouth Barrony,485–486,Leinster
+2266,Donaghmore,Meath,Donaghmore,190,13,177,6.8,13.8,,Ratouth Barrony,485–486,Leinster
 2268,Donore,Meath,Dunowre,273,14,259,5.1,18.4,,Duleek Barrony,480,Leinster
 2275,Duleek,Meath,Duleek,841,172,669,20.5,12.6,,Duleek Barrony,479,Leinster
 2279,Dunsany,Meath,Dunsany,24,2,22,8.3,5.2,,Scryne Barrony,484,Leinster

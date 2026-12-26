@@ -82,7 +82,7 @@
    "ramp": "viridis",
    "unit": "count",
    "geography": "pc-1885-ireland",
-   "csv": "data/census/derived/ireland-1893-westminster-constituency.csv",
+   "csv": "data/census/derived/ireland-1893-westminster-constituency-2026-12-26-2.csv",
    "joinKey": "C1885",
    "csvKeyColumn": "Constituency",
    "areaType": "Westminster constituency 1885",
@@ -106,11 +106,13 @@
     "Geography",
     "Electors",
     "Members",
-    "Page"
+    "Page",
+    "Misprint"
    ],
    "columnLabels": {
     "Members": "Seats",
-    "Page": "Page in the report"
+    "Page": "Page in the report",
+    "Misprint": "Misprint corrected"
    },
    "keywords": [
     "census",

@@ -9,7 +9,8 @@ those of 1885 (people in 1891, electors in 1893, paper of 1894). The figures wer
 Checks, all fatal. Every column adds to its printed total, or where the page prints none, to the State's
 population in the CSO's table F1001 (STATE), and the seats to the number the Act gives (MEMBERS); males and females
 are the persons; religions add to the persons; a printed number of people per member is the people over the members.
-The report's own slips are listed in PRINT_ERRORS, no others are allowed. Every constituency is on the map of its
+The report's own slips are listed in PRINT_ERRORS, no others are allowed. A total misprinted for one constituency, where
+its parts and every printed total of the page prove it, is put right in MISPRINTS; the table gives both figures. Every constituency is on the map of its
 Act, by its name there, and every one on the map has its row. A census is matched to the constituencies its table
 uses, which may be later than the census (1946, 1961, 1981, 1986 and 1991): the Act is in each row.
 
@@ -43,11 +44,15 @@ STATE = {1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 28982
 MEMBERS = {1935: 138, 1947: 147, 1961: 144, 1969: 144, 1974: 148, 1980: 166, 1983: 166, 1990: 166}
 # (year, kind, area, column): the printed figure less what the page's own figures give.
 PRINT_ERRORS = {
-    (1893, 'westminster', '=', 'Electors'): -2,
     (1926, 'westminster', '=', 'Electors_females'): 1000,
     (1951, 'stormont', '=', 'Electors'): -8016, (1951, 'stormont', '=', 'Electors_males'): -5761, (1951, 'stormont', '=', 'Electors_females'): -2255,
     (1961, 'stormont', '=', 'Electors'): -12091,
 }
+# (year, kind, column): a constituency's total misprinted -> the figure printed and its classes of elector (owners, occupiers,
+# lodgers). In 1893 the classes of the 85 county seats add to the page's own totals, 11,372, 623,079 and 2,675, and those to its 637,126.
+MISPRINTS = {(1893, 'westminster', 'Electors'): {'Carlow': (6711, (313, 6384, 13)), 'North Sligo': (8204, (76, 8121, 6))}}
+# A table changed after its file was made public has a new name.
+EDITIONS = {(1893, 'westminster'): '-2026-12-26-2'}
 QUALIFICATIONS = ('Freeholders_50', 'Freeholders_20', 'Freeholders_10', 'Leaseholders_20', 'Leaseholders_10', 'Rent_charges_50', 'Rent_charges_20',
                   'Freemen', 'Free_burgesses', 'Householders')
 # What the return of 1836 says of a number, in its own words.
@@ -107,6 +112,18 @@ def read():
             assert name not in dict(table['rows']), name
             table['rows'].append((name, row))
     return tables
+
+
+def correct(table):
+    """The misprinted totals put right, each beside the figure printed."""
+    for (year, kind, column), slips in MISPRINTS.items():
+        if (year, kind) != (table['year'], table['kind']):
+            continue
+        rows = dict(table['rows'])
+        for name, (printed, classes) in slips.items():
+            assert rows[name][column] == printed, (year, name, 'the reading is not the figure printed')
+            rows[name][column] = sum(classes)
+            table.setdefault('misprints', {})[name] = f'{printed:,} printed, {sum(classes):,} used'
 
 
 def add(rows, column):
@@ -245,8 +262,9 @@ def rows_of(table):
     add_electors = 'Electors' not in table['columns'] and 'Electors_males' in table['columns']
     quoted = table['year'] == 1835
     pages = [] if 'Page' in table['columns'] else [table['page']]  # or each row has its own
+    misprints = table.get('misprints')
     header = [*(['Constituency'] if geography else []), 'Geography', *table['columns'], *(['Valuation_note'] if valued else []), *(['Electors_calculated'] if add_electors else []),
-              *(['People_per_seat_calculated'] if add_people else []), *(['Return_note'] if quoted else []), 'Act', *(['Register'] if table['register'] else []), 'Table', *(['Page'] if pages else [])]
+              *(['People_per_seat_calculated'] if add_people else []), *(['Return_note'] if quoted else []), 'Act', *(['Register'] if table['register'] else []), 'Table', *(['Page'] if pages else []), *(['Misprint'] if misprints else [])]
     out = [header]
     for name, r in table['rows']:
         key = []
@@ -258,7 +276,7 @@ def rows_of(table):
                     *([r['Electors_males'] + r['Electors_females']] if add_electors else []),
                     *([round(people / r['Members']) if people else ''] if add_people else []),
                     *([RETURN_NOTES.get(name, '')] if quoted else []),
-                    table['act'], *([table['register']] if table['register'] else []), table['table'], *pages])
+                    table['act'], *([table['register']] if table['register'] else []), table['table'], *pages, *([misprints.get(name, '')] if misprints else [])])
     assert not left, (table['year'], table['kind'], sorted(left.values()))
     return out
 
@@ -293,7 +311,7 @@ LABELS = {
     'Electors_males': 'Electors, men', 'Electors_females': 'Electors, women', 'Electors_residence': 'Electors by residence',
     'Residence_per_1000': 'Electors by residence per 1,000 people', 'Other_per_1000': 'Other electors per 1,000 people',
     'Males_21_and_over': 'Men aged 21 and over', 'Females_30_and_over': 'Women aged 30 and over',
-    'Electors_calculated': 'Electors (men and women added by Civgraph)', 'Page': 'Page in the report'}
+    'Electors_calculated': 'Electors (men and women added by Civgraph)', 'Page': 'Page in the report', 'Misprint': 'Misprint corrected'}
 CSO_FILES = {1946: 'census1946results/volume1/C_1946_V1_T5.pdf', 1951: 'census1951results/volume1/C_1951_V1_T5.pdf', 1956: 'census1956results/volume1/C_1956_VOL_1_T5.pdf',
              1961: 'census1961results/volume1/C_1961_VOL_1_T5.pdf', 1966: 'census1966results/volume1/C_1966_VOL_1_T14.pdf', 1971: 'census1971results/volume1/C_1971_V1_T14.pdf',
              1979: 'census1979results/volume1/C_1979_V1_T10.pdf', 1981: 'census1981results/volume1/C_1981_V1_T15.pdf', 1986: 'census1986results/volume1/C_1986_V1_T15.pdf',
@@ -353,7 +371,7 @@ def entries_of(table, rows):
 
 def file_of(table):
     kind = {'religion': 'dail-constituency-religion', 'over-21': 'westminster-constituency-over-21'}.get(table['kind'], f'{table["kind"]}-constituency')
-    return f'{jurisdiction_of(table)}-{table["year"]}-{kind}.csv'
+    return f'{jurisdiction_of(table)}-{table["year"]}-{kind}{EDITIONS.get((table["year"], table["kind"]), "")}.csv'
 
 
 def main():
@@ -363,6 +381,7 @@ def main():
     check_over_21(tables)
     check_1835(tables)
     for table in tables:
+        correct(table)
         check(table)
         rows = rows_of(table)
         out = io.StringIO()

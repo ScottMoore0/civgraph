@@ -7,11 +7,12 @@ Reads (--tables, outside the repository): the tables read from the page images o
   two joins to today's baronies and civil parishes, site-table-baronies-1659.csv and site-table-parishes-1659.csv
   --parishes: the civil parishes map with its area ids (FlatGeobuf), for the parish map's join
   readings.txt, commissioners.txt, surnames.txt: what was read by eye from the images, applied to the names and the lists
+  matches.txt: the parishes whose name alone gave the wrong parish of the map, or whose places lie elsewhere, each with why
 
 Writes:
-  data/census/derived/ireland-1659-barony.csv, ireland-1659-parish.csv   the four maps
+  data/census/derived/ireland-1659-barony.csv, ireland-1659-parish-2026-12-26-2.csv   the four maps
   data/database/data-entries/history-1659.json                           the four statistics those maps are
-  data/census/derived/1659-2026-12-26/                                   the box of a place, and the full tables
+  data/census/derived/1659-2026-12-26-2/                                   the box of a place, and the full tables
     index.json          which file and entry a barony, parish, county or townland is
     <county>.json       a county's returns: its places that are a townland for certain, parishes, baronies, commissioners
     places.csv parishes.csv baronies.csv surnames.csv commissioners.csv  everything read, matched or not
@@ -31,7 +32,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names_as_printed  # noqa: E402
 
-FOLDER = 'data/census/derived/1659-2026-12-26'
+FOLDER = 'data/census/derived/1659-2026-12-26-2'
 MODERN = {"King's County": 'offaly', "Queen's County": 'laois'}
 MISSING = ['Cavan', 'Galway', 'Mayo', 'Tyrone', 'Wicklow']
 PART = ['Cork', 'Meath']
@@ -56,7 +57,7 @@ MEASURES = [
 ]
 PLACES = {
     'barony': dict(geography='baronies-all-ireland-ungeneralised', csv='data/census/derived/ireland-1659-barony.csv', joinKey='civ_fid', csvKeyColumn='civ_fid', areaType='Barony', by='barony', table=['County', 'Barony_1659', 'People', 'English_or_Scots', 'Irish', 'Settlers_headed', 'Pages']),
-    'parish': dict(geography='civil-parishes-by-province', csv='data/census/derived/ireland-1659-parish.csv', joinKey='area_id', csvKeyColumn='area_id', areaType='Civil parish', by='civil parish', table=['County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'Counted_with', 'Pages'],
+    'parish': dict(geography='civil-parishes-by-province', csv='data/census/derived/ireland-1659-parish-2026-12-26-2.csv', joinKey='area_id', csvKeyColumn='area_id', areaType='Civil parish', by='civil parish', table=['County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'Counted_with', 'Pages'],
                    # Four ids name two parishes in Connacht and Ulster, whose maps tell them apart by area_id. The maps of
                    # Leinster and Munster have only the id, which there is the same as the area_id.
                    parts=[dict(geography='civil-parishes-connacht'), dict(geography='civil-parishes-leinster', joinKey='id'), dict(geography='civil-parishes-munster', joinKey='id'), dict(geography='civil-parishes-ulster')]),
@@ -114,6 +115,46 @@ def pages(text):
 def clean_place(text):
     text = re.sub(r'M[¢®©](?=[A-Z a-z])', 'Mc', text)
     return '' if text == '—' else text
+
+
+def matched_again(joined, returned, areas, path):
+    """The joined table with matches.txt applied: a return put with another parish, with several, or with none.
+
+    The second list is the rows with a return that is now with none: what is left of such a parish is not the whole of it.
+    """
+    lines = [[f.strip() for f in line.split('|')] for line in open(path, encoding='utf-8') if line.strip() and not line.startswith('#')]
+    again = {(county, unit, parish): ids for county, unit, parish, ids, _ in lines}
+    by_return = {(r['county'], r['barony_unit'], r['parish_1659']): r for r in returned}
+    lost = [' | '.join(k) for k in again if k not in by_return]
+    if lost or len(again) != len(lines):
+        raise SystemExit(f'matches.txt: not a return, or named twice: {lost}')
+    parts_of = lambda q: [r for r in by_return.values() if r['county'] == q['County'] and r['barony_unit'] in q['Baronies_1659'].split(' + ') and r['parish_1659'] in q['Parish_1659'].split(' + ') and set(r['civil_parish'].split('|')) & set(q['Geography'].split(' and '))]
+    key = lambda r: (r['county'], r['barony_unit'], r['parish_1659'])
+    count = lambda rs, c: sum(int(r[c] or 0) for r in rs)
+    # The people are the two columns together, as in the joined table: a few places print a third number that does not agree.
+    figures = lambda rs: {'People': str(count(rs, 'english_or_scots') + count(rs, 'irish')), 'English_or_Scots': str(count(rs, 'english_or_scots')), 'Irish': str(count(rs, 'irish'))}
+    row = lambda q, rs: {**q, **figures(rs), 'Parish_1659': ' + '.join(dict.fromkeys(r['parish_1659'] for r in rs)), 'Baronies_1659': ' + '.join(dict.fromkeys(r['barony_unit'] for r in rs)), 'Pages': ';'.join(r['pages'] for r in rs)}
+    out, blank, used = [], [], set()
+    for q in joined:
+        parts = parts_of(q)
+        if not any(key(r) in again for r in parts):
+            out.append(q)
+            continue
+        if figures(parts)['People'] != q['People']:
+            raise SystemExit(f"{q['Geography']}: its returns do not add up to {q['People']}")
+        stay = [r for r in parts if key(r) not in again]
+        if stay:
+            out.append(row(q, stay))
+        for r in parts:
+            ids = again.get(key(r))
+            used.add(key(r))
+            if ids == 'blank':
+                blank.append(q)
+            elif ids:
+                out.append({**row(q, [r]), 'PARISH': ids, 'Geography': ' and '.join(areas[i][0][1] for i in ids.split(';')), 'Match': 'firm', 'Has_part_only': ''})
+    if set(again) - used:
+        raise SystemExit(f'matches.txt: not in the joined table: {sorted(set(again) - used)}')
+    return out, blank
 
 
 def main():
@@ -187,12 +228,14 @@ def main():
             raise SystemExit(f'{pid}: none of its parishes is {wanted}')
         return found
 
-    drawn_parishes = [q for q in read('site-table-parishes-1659.csv') if q['PARISH']]
+    drawn_parishes, blank = matched_again([q for q in read('site-table-parishes-1659.csv') if q['PARISH']], read('parishes-1659.csv'), areas, os.path.join(here, 'matches.txt'))
     named = lambda q: [letters(n) for n in q['Geography'].split(' and ')]
     keys_of = lambda q: sorted({(pid, f[1]) for pid in q['PARISH'].split(';') for f in areas_of(pid, named(q))})
     whole = [q for q in drawn_parishes if q['Match'] == 'firm' and not q['Has_part_only']]
     # A parish another return names only in part, or not for certain, is not whole: its figure would be too small.
     unsure = {k for q in drawn_parishes if q not in whole for k in keys_of(q)}
+    given = {i for line in open(os.path.join(here, 'matches.txt'), encoding='utf-8') if line.strip() and not line.startswith('#') for i in line.split('|')[3].strip().split(';')}
+    unsure |= {k for q in blank for k in keys_of(q) if k[0] not in given}
     # Returns that share a parish (two parishes counted together in one, a parish in two counties) have one figure.
     group = {}
     for q in whole:
@@ -216,11 +259,11 @@ def main():
             whose['areas'] += [(province, area if province in ('connacht', 'ulster') else pid) for area, province in drawn]
             for area in sorted({area for area, _ in drawn}):
                 parish_rows.append([area, name, whose['county'], whose['name'], people, settlers, irish, round(100 * settlers / people, 1) if people else None, round(people / km2, 1), today if len(ks) > 1 else '', '; '.join(dict.fromkeys(q['Baronies_1659'] for q in qs)), whose['pages'], ', '.join(province.title() for _, province in drawn)])
-        parish_groups[today, whose['county']] = whose
+        parish_groups[tuple(sorted(ks))] = whose  # by the parishes themselves: two of a county can have one name
     parish_rows.sort(key=lambda r: (int(r[0].split('-')[0]), r[0]))
     if len({r[0] for r in parish_rows}) != len(parish_rows):
         raise SystemExit('two figures for one parish')
-    size['ireland-1659-parish.csv'] = write_csv(f'{base}/ireland-1659-parish.csv', ['area_id', 'Geography', 'County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'English_or_Scots_pct', 'People_per_km2', 'Counted_with', 'Baronies_1659', 'Pages', 'Province'], parish_rows)
+    size['ireland-1659-parish.csv'] = write_csv(f'{base}/ireland-1659-parish-2026-12-26-2.csv', ['area_id', 'Geography', 'County', 'Parish_1659', 'People', 'English_or_Scots', 'Irish', 'English_or_Scots_pct', 'People_per_km2', 'Counted_with', 'Baronies_1659', 'Pages', 'Province'], parish_rows)
 
     # --- a file a county, for a place's box ---
     index = dict(counties={}, baronies={}, parishes={p: {} for p in ('connacht', 'leinster', 'munster', 'ulster')}, townlands={'ni': {}, 'roi': {}}, files=[])
