@@ -113,6 +113,12 @@ test('election-types: the non-transferable note and the value of a paper, by bod
     [{ body: 'seanad-eireann', votingSystem: 'stv-gregory' }, 'seanad-panels', 1000],
     [{ body: 'seanad-eireann', votingSystem: 'stv-hare' }, 'irish', 1],
   ];
+  // A panel's figures are values only where they can be: the by-election of 2014 polled 193, the
+  // popular election of 1925 305,701 (both shown divided by 1,000 until 26 Dec 2026).
+  for (const [validPoll, value] of [[1135000, 1000], [null, 1000], [193, 1], [305701, 1]]) {
+    assert.equal(paperValueOf(registry, { body: 'seanad-eireann', votingSystem: 'stv-gregory', validPoll }), value);
+    assert.equal(paperValueFor({ bodySlug: 'seanad-eireann', votingSystem: 'stv-gregory', validPoll }), value);
+  }
   for (const [contest, note, value] of cases) {
     assert.equal(nonTransferableNoteOf(registry, contest), note, JSON.stringify(contest));
     assert.equal(paperValueOf(registry, contest), value, JSON.stringify(contest));

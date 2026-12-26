@@ -52,6 +52,16 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
   answers with the entity it became. `npm run graph:ids` adds what a records build publishes
   (after each records build with the graph; commit the file); `-- --check` also fails while the
   build publishes ids it lacks.
+- `check:screen-results` (`scripts/check/screen-results.mjs`, 26 Dec 2026; run in `records:check` by
+  `tests/records/screen-results.test.mjs`, so in CI and in the rebuild before each publish): what the
+  result screens show, against the records. Every contest of every election (23,029) goes through the
+  site's own code in Node (the map's results panel, the Elections app's contest page, Browse's contest
+  panel: `scripts/check/screen/screens.mjs`, no copies), and each screen's area, candidates, votes,
+  winners, counts, seats, polls, turnout, quota, party totals, changes since last time and sources are
+  compared with the contest's own rows in `tmp/records`. About three minutes on four workers, 350 MB
+  each. `-- --only <election keys>` runs some; the whole list, with the address a reader would use, is
+  in `tmp/screen-results.json`. `config/screen-results-known.json` holds the differences left, by
+  election: it only falls (`-- --write-known` after a fix).
 - `test:browser:shell` (`tests/browser/site-shell.spec.cjs`) holds every page type to the
   shared shell (`packages/ui/src/templates/shell.js`) at 375 px and 1280 px, in light and dark:
   48 cases, each saving a screenshot to `test-results/site-shell/`. Run it after changing

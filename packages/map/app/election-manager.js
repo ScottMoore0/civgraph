@@ -2,9 +2,7 @@ import {
   createElectionRenderer
 } from '../src/views/election-renderer.mjs';
 import { MainElectionPaneContract } from '../src/election-main-pane-contract.mjs';
-import {
-  compareResults
-} from '../../core/src/election-domain.mjs';
+import { compareResults } from '../../core/src/contest-match.mjs';
 
 import { initPrintedLabels } from '../src/printed-labels.mjs';
 import {

@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { normalizeName, resultKeys } from './result-match.mjs';
+import { contestKey, normalizeName, resultKeys } from './result-match.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
@@ -147,7 +147,7 @@ export class OverlayMethods {
           party: result.leadingParty || result.winnerParty || '',
           colour: this.mainPanePartyColour(result.leadingParty || result.winnerParty),
           share,
-          resultKey: normalizeName(result.matchName || result.constituency || '')
+          resultKey: contestKey(result)
         }
       });
     }
@@ -181,7 +181,7 @@ export class OverlayMethods {
       this.voteBarClickBound = true;
       map.on('click', VOTE_BAR_LAYER_ID, (event) => {
         const key = event.features?.[0]?.properties?.['resultKey'];
-        const result = (this.activeBundle?.results || []).find((item) => normalizeName(item.matchName || item.constituency) === key);
+        const result = (this.activeBundle?.results || []).find((item) => contestKey(item) === key);
         if (result) this.renderPanel(result);
       });
       map.on('mouseenter', VOTE_BAR_LAYER_ID, () => { this.mapController?.setMapCursor?.('pointer'); });
@@ -383,7 +383,7 @@ export class OverlayMethods {
         geometry: { type: 'Point', coordinates: center },
         properties: {
           label: result.recallPetition?.['outcome'] || (triggered ? 'By-election triggered' : 'Petition not successful'),
-          resultKey: normalizeName(result.matchName || result.constituency || '')
+          resultKey: contestKey(result)
         }
       });
     }
@@ -420,7 +420,7 @@ export class OverlayMethods {
       this.recallLabelClickBound = true;
       map.on('click', RECALL_LABEL_LAYER_ID, (event) => {
         const key = event.features?.[0]?.properties?.['resultKey'];
-        const result = (this.activeBundle?.results || []).find((item) => normalizeName(item.matchName || item.constituency) === key);
+        const result = (this.activeBundle?.results || []).find((item) => contestKey(item) === key);
         if (result) this.renderPanel(result);
       });
       map.on('mouseenter', RECALL_LABEL_LAYER_ID, () => { this.mapController?.setMapCursor?.('pointer'); });

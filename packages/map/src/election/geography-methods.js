@@ -9,7 +9,7 @@ import { withMethods } from './manager-this.mjs';
 import { formatNumber, formatPercent } from './pane-format.mjs';
 import { repairFeatureProperties } from '../renderer/feature-property-repairs.js';
 import { resultForFeature } from './area-join.mjs';
-import { electionIdProperty, normalizeName, resultKeys } from './result-match.mjs';
+import { electionIdProperty, normalizeName, rowForKey } from './result-match.mjs';
 import { resultTiedParties, tieLabel } from '../../../core/src/seat-ties.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
@@ -296,7 +296,7 @@ export class GeographyMethods {
   findResultByKey(key) {
     const normalized = normalizeName(key);
     if (!normalized) return null;
-    return this.currentResults().find((result) => resultKeys(result).includes(normalized))
+    return rowForKey(this.currentResults(), key)
       || (this.isLocalGovernmentElection() ? this.findCouncilAggregateResultByName(normalized) : null)
       || null;
   }

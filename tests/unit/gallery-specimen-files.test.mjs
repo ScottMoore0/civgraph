@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { SCRIPTS } from '../../packages/ui/assets/gallery/stv-viewer-specimen.js';
-import { APP_SPECIMENS } from '../../packages/ui/src/gallery/route.js';
+import { SCRIPTS } from '@civgraph/ui/assets/gallery/stv-viewer-specimen.js';
+import { APP_SPECIMENS } from '@civgraph/ui/gallery/route.js';
 
 const served = Object.entries(/** @type {Record<string, string>} */ (JSON.parse(readFileSync('packages/served.json', 'utf8'))))
   .filter(([key]) => key !== '//');

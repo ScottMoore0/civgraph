@@ -63,8 +63,8 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
     const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotNames(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
       repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))))));
-    if (officialRawResult) rawEntries.push({ constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
     const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
+    if (officialRawResult) rawEntries.push({ constituency, name: result.constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
     // A cause supplied by an overlay (Wikipedia's by-election lists) counts as the file's own.
     const notes = contestNotes(rawResult ? {
       ...rawResult,
@@ -152,8 +152,8 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
       const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
       const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotNames(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
         repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))))));
-      rawEntries.push({ constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
       const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
+      rawEntries.push({ constituency, name: result.constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
       applyLifespanEvidence(entry, result);
       attachOfficialPersonIds(key, result, constituency);
       const resultMetadata = classifyElectionResult(entry, result, electionMetadata);

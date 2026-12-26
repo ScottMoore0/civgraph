@@ -194,6 +194,8 @@ export interface ElectionEntry extends ElectionRecord {
   councilLayerId?: string;
   councilLabelProperty?: string;
   councilGeometryType?: string;
+  /** The previous election kept to a by-election's area: every contest it had (sameAreaPreviousBundle). */
+  allResults?: BundleResult[];
   results?: BundleResult[];
   /** The election-wide totals as the source states them (seats, valid and total poll, electorate, spoiled). */
   mainLikeTotals?: MainLikeTotals | null;

@@ -9,7 +9,7 @@ import { ELECTION_CACHE_LIMITS, mapWithConcurrency, rememberLimitedCache, shared
 import { fetchTrendBundle } from './transport.mjs';
 import { buildPartySummary } from '../../../core/src/election-domain.mjs';
 import { numberOrZero } from './results-model.mjs';
-import { resultAreaKeys } from './area-join.mjs';
+import { resultAreaKeys, sharedAreaKeys } from './area-join.mjs';
 import { normalizeName } from './result-match.mjs';
 import { escapeHtml, formatElectionDate, shortElectionBody } from './pane-format.mjs';
 import { buildTrendChartModel, mountTrendChart } from '../election-trend-chart.mjs';
@@ -117,11 +117,12 @@ export class TrendsMethods {
     const resultRowsByKey = new Map();
     /** @type {Map<string, Array<BundleResult | TrendRow>>} */
     const localRowsByKey = new Map();
+    const shared = sharedAreaKeys(results, normalizeName);
     for (const result of results) {
       const rows = rowsForResults([result]);
       // An area is followed by its own name within its council (area-join.mjs): Victoria in
       // Belfast is not Victoria in Newtownards, nor the first area of County Down.
-      for (const key of resultAreaKeys(result, normalizeName)) {
+      for (const key of resultAreaKeys(result, normalizeName, shared)) {
         if (!resultRowsByKey.has(key)) resultRowsByKey.set(key, rows);
       }
       const localBody = normalizeName(result.localBody || result['council'] || '');
@@ -185,7 +186,7 @@ export class TrendsMethods {
   async hydrateTrendsPanel(selectedResult = null, includeAllTypes = false) {
     const chart = document.getElementById('test2ElectionTrendsChart');
     if (!chart || !this.activeEntry) return;
-    const selectedKeys = new Set(selectedResult ? resultAreaKeys(selectedResult, normalizeName) : []);
+    const selectedKeys = new Set(selectedResult ? resultAreaKeys(selectedResult, normalizeName, sharedAreaKeys(this.activeBundle?.results || [], normalizeName)) : []);
     const selectedLocalBody = normalizeName(selectedResult?.localBody || selectedResult?.['council'] || '');
     const activeFamily = electionTrendFamily(this.activeEntry);
     const activeJurisdiction = electionTrendJurisdiction(this.activeEntry);

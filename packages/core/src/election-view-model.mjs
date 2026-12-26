@@ -2,13 +2,13 @@ import {
   buildCandidateSummary,
   buildEntityIndex,
   buildPartySummary,
-  compareResults,
   NO_LABEL,
   normalizeName,
   numberOrZero,
   partyColour,
   summarizeResult
 } from './election-domain.mjs';
+import { compareResults, contestKey } from './contest-match.mjs';
 import { pollOfResults } from './election-poll.mjs';
 import { seatsWonBy } from './election-seat-sums.mjs';
 
@@ -97,7 +97,7 @@ export function buildElectionViewModel({
   countDetailedView = false
 } = {}) {
   const currentResults = previousResults.length ? compareResults(results, previousResults) : results;
-  const selectedKey = selectedResult ? normalizeName(selectedResult.matchName || selectedResult.constituency || '') : null;
+  const selectedKey = selectedResult ? contestKey(selectedResult) : null;
   const partySummary = bundle?.partySummary?.length ? bundle.partySummary : buildPartySummary(currentResults);
   const candidateSummary = buildCandidateSummary(currentResults);
   const localGovernment = (bundle?.bodyGroup || entry?.bodyGroup) === 'local-government';
@@ -232,7 +232,7 @@ export function buildLocalPartySummary(results = []) {
         byParty.set(key, {
           party,
           constituency: result.constituency || result.matchName || '',
-          resultKey: normalizeName(result.matchName || result.constituency || ''),
+          resultKey: contestKey(result),
           colour: candidate.colour || partyColour(party),
           stood: 0,
           seats: 0,

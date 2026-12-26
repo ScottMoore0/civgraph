@@ -102,13 +102,14 @@ export class TableCellsMethods {
    * A candidate's name in a results table, opening the candidate: the cleaned name where the
    * records build made one, with the name as printed beside it where that differs (decision O5),
    * as Browse and the Elections app show it.
-   * @param {ResultCandidate} candidate
+   * @param {{ displayName?: unknown, name?: unknown, nameAsPrinted?: unknown } | { [field: string]: unknown }} candidate
    * @param {string} key  the candidate's entity key (candidateEntityKey)
+   * @param {string} [extraClass]
    * @this {ElectionManager}
    */
-  candidateNameCell(candidate, key) {
+  candidateNameCell(candidate, key, extraClass = '') {
     const { name, asPrinted } = candidateNameDisplay(candidate);
-    const button = this.renderElectionEntityButton('candidate', key, escapeHtml(name), 'election-cell-wrap');
+    const button = this.renderElectionEntityButton('candidate', key, escapeHtml(name), `election-cell-wrap${extraClass ? ` ${extraClass}` : ''}`);
     return asPrinted ? `${button} <span class="election-label-as-printed">(as printed: ${escapeHtml(asPrinted)})</span>` : button;
   }
 
