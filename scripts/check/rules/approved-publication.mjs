@@ -39,7 +39,8 @@ const failures = [];
  *   variantSourceRecords?: BucketCount, censusHistoricalReports?: BucketCount,
  *   csoPxstatBacklog?: BucketCount, openDataIePortal?: BucketCount, nisraPublications?: BucketCount,
  *   openDataNiPortal?: BucketCount, csoPxstatCompletion?: BucketCount, csoPxstat20261209?: BucketCount,
- *   nisraPortal20261209?: BucketCount, nisraPortal20261216?: BucketCount
+ *   nisraPortal20261209?: BucketCount, nisraPortal20261216?: BucketCount, csoPxstat20261226?: BucketCount,
+ *   nisraPortal20261226?: BucketCount
  * }} ApprovedCounts
  */
 /** @typedef {{ url?: string }} SourceLink */
@@ -204,6 +205,10 @@ function validateApprovedSources(validationReport, approvedSources) {
   // nisraPortal20261216 = the two tables NISRA added to the portal on 10 Dec 2026 (WMMEQ, WMMLGD), taken on
   // 16 Dec 2026 (data/catalogues/nisra-portal-retake-2026-12-16.csv); the same emitter and licence.
   const nisraPortal20261216 = approvedSources.counts?.nisraPortal20261216?.publish || 0;
+  // The tables the CSO (26) and NISRA (29) added between 9 and 26 Dec 2026, taken over the night of 25-26 Dec (owner, "Update
+  // these"): the same emitters and licences as the two buckets of 9 Dec.
+  const csoPxstat20261226 = approvedSources.counts?.csoPxstat20261226?.publish || 0;
+  const nisraPortal20261226 = approvedSources.counts?.nisraPortal20261226?.publish || 0;
   assert(censusCso === 6560, `Expected 6,560 approved CSO census records, found ${censusCso}.`);
   assert(censusNisra === 645, `Expected 645 approved NISRA census records, found ${censusNisra}.`);
   assert(censusCsoNiCarveout === 35, `Expected 35 approved CSO NI-carveout census records, found ${censusCsoNiCarveout}.`);
@@ -222,10 +227,13 @@ function validateApprovedSources(validationReport, approvedSources) {
   assert(csoPxstat20261209 === 536, `Expected 536 approved CSO PxStat records from the collection of 9 Dec 2026, found ${csoPxstat20261209}.`);
   assert(nisraPortal20261209 === 200, `Expected 200 approved NISRA data portal table records from the collection of 9 Dec 2026, found ${nisraPortal20261209}.`);
   assert(nisraPortal20261216 === 2, `Expected 2 approved NISRA data portal table records taken on 16 Dec 2026, found ${nisraPortal20261216}.`);
+  assert(csoPxstat20261226 === 26, `Expected 26 approved CSO PxStat records from the collection of 26 Dec 2026, found ${csoPxstat20261226}.`);
+  assert(nisraPortal20261226 === 29, `Expected 29 approved NISRA data portal table records taken on 26 Dec 2026, found ${nisraPortal20261226}.`);
   const expectedTotal = 6679 + censusCso + censusNisra + censusCsoNiCarveout + localAuthoritySources
     + localAuthoritySourcesHeld + transportPublicAssets + sourceDownloadRecords + openDataSourceRecords + variantSourceRecords
     + censusHistoricalReports + csoPxstatBacklog + openDataIePortal + nisraPublications + openDataNiPortal
-    + csoPxstatCompletion + csoPxstat20261209 + nisraPortal20261209 + nisraPortal20261216;
+    + csoPxstatCompletion + csoPxstat20261209 + nisraPortal20261209 + nisraPortal20261216
+    + csoPxstat20261226 + nisraPortal20261226;
   assert(approvedSources.counts?.total === expectedTotal, `Expected ${expectedTotal} approved source records, found ${approvedSources.counts?.total}.`);
   assert(Array.isArray(approvedSources.sources) && approvedSources.sources.length === expectedTotal, `Expected ${expectedTotal} approved source records in sources array, found ${approvedSources.sources?.length}.`);
   // Records whose source has gone from its publisher are kept and marked, not deleted: the
