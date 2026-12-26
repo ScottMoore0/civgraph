@@ -111,9 +111,9 @@ export async function render(root, route, ctx) {
       lists.map((l) => `<tr${l.seats ? ' class="cg-elected"' : ''}><th scope="row">${partyChip(l.party, l.colour)}${asPrintedHtml(l.party, l.partyAsPrinted, esc)}</th><td class="num">${fmtInt(l.votes)}</td><td class="num">${fmtPct(l.share)}</td><td class="num">${fmtInt(l.seats)}</td><td>${l.members.map((m) => personLink(m)).join(', ')}</td></tr>`).join('')
     }</tbody></table></div>`;
   } else if (sheet.kind === 'unopposed' || sheet.kind === 'none') {
-    table = `<table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col">Result</th></tr></thead><tbody>${
+    table = `<div class="cg-table-wrap"><table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col">Result</th></tr></thead><tbody>${
       sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (union ? '<span class="cg-badge cg-badge--success">Member at the Union</span>' : sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
-    }</tbody></table>`;
+    }</tbody></table></div>`;
   } else if (sheet.kind === 'stages') {
     table = `<div class="cg-table-wrap el-sheet-wrap" id="el-sheet-full">${stageTableHtml(sheet, stv)}</div>`;
   } else {
