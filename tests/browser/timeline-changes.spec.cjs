@@ -66,6 +66,17 @@ test.describe('boundary changes on the timeline', () => {
     await expect(page.locator('#timelineSlider')).toBeHidden();
   });
 
+  test('the coastline has 13 dates and no changes button, as lines are not compared', async ({ page }) => {
+    await bootApp(page);
+    await openSeries(page, 'osni-ortho-coverage-2020');
+    const ids = await page.evaluate(() => window.__civgraphTest2.timeline.getItems().map((item) => item.mapId));
+    expect(ids).toEqual([2003, 2004, 2005, 2006, 2007, 2008, 2009, 2012, 2014, 2016, 2017, 2019, 2020].map((year) => `osni-ortho-coverage-${year}`));
+    await expect(page.locator('#timelineSlider')).toBeVisible();
+    await stepTo(page, 0);
+    expect(await page.evaluate(() => window.__civgraphTest2.app.isMapLoaded('osni-ortho-coverage-2003'))).toBe(true);
+    await expect(page.locator('#timelineChangesGroup')).toBeHidden();
+  });
+
   test('stepping the slider highlights the changes, forwards and backwards', async ({ page }) => {
     await bootApp(page);
     await page.evaluate(() => { try { localStorage.removeItem('civgraph:timelineHighlightChanges'); } catch {} });

@@ -405,6 +405,19 @@ export class TimelineChangeMethods {
     this.showTimelineChangesFor(shown, items, { draw: false, sinceMapId }).catch(() => {});
   }
 
+  /**
+   * Whether the series on the slider is one whose boundaries are compared. A series drawn as lines
+   * (Coastline from OSNI Orthophotos, each year's photographs covering other stretches of coast) has
+   * no areas, so none of its steps is in the change index. An index that did not load says nothing.
+   * @this {TimelineChangeApp}
+   * @param {TimelineItem[]} items
+   */
+  hasComparedTimelineSteps(items) {
+    const index = this.timelineChangeIndex || {};
+    if (!Object.keys(index).length) return true;
+    return timelineSinceSteps(items, 0, items.length - 1).some((step) => index[step.id]);
+  }
+
   /** @this {TimelineChangeApp} */
   renderTimelineChangesControl() {
     const group = document.getElementById('timelineChangesGroup');
@@ -412,7 +425,7 @@ export class TimelineChangeMethods {
     if (!group || !button) return;
     const view = this.timelineChangeView;
     const items = this.getTimelineAnimationItems();
-    const boundaryTimeline = !this.elections?.activeEntry && items.some((item) => item?.mapId);
+    const boundaryTimeline = !this.elections?.activeEntry && items.some((item) => item?.mapId) && this.hasComparedTimelineSteps(items);
     setHidden(group, !boundaryTimeline);
     const toggle = document.getElementById('timelineHighlight');
     toggle?.setAttribute('aria-checked', this.getTimelineHighlightEnabled() ? 'true' : 'false');

@@ -56,3 +56,16 @@ test('the 1915 counties are not joined to the Administrative Areas, nor the CSO 
   assert.deepEqual(chains.get('cso-electoral-divisions'), ['eds-2022', 'eds-2006']);
   assert.deepEqual(chains.get('ni-elbs'), ['elb-1993', 'elb-1984']);
 });
+
+test('the coastline from the OSNI orthophotos is a timeline of 13 years, on the slider and in the render copy', () => {
+  // The chain named its maps by `mapIds`, which the slider does not read, so it was never offered
+  // (approved by the owner, 26 Dec 2026).
+  const years = [2003, 2004, 2005, 2006, 2007, 2008, 2009, 2012, 2014, 2016, 2017, 2019, 2020];
+  const ids = years.map((year) => `osni-ortho-coverage-${year}`);
+  assert.deepEqual([...(chains.get('osni-ortho-coverage') || [])].sort(), ids);
+  assert.deepEqual(maps.timeSeriesChains.flatMap((/** @type {{ id: string, segments: { mapIds?: string[] }[] }} */ c) => c.segments.filter((s) => s.mapIds).map(() => c.id)), []);
+  const render = read('render/metadata/maps-test.json').timeSeriesChains.find((/** @type {{ id: string }} */ c) => c.id === 'osni-ortho-coverage');
+  assert.deepEqual(ids.filter((id) => !JSON.stringify(render).includes(id)), []);
+  // Lines have no areas to compare, so none of its steps is in the change index.
+  assert.deepEqual(Object.keys(read('data/timeline-changes/index.json').pairs).filter((id) => id.includes('ortho-coverage')), []);
+});
