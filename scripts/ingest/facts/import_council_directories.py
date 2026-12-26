@@ -13,7 +13,12 @@ the directory prints. The same form as ulster-directories.json, whose importer t
 
 Who is joined to whom. A person Civgraph holds is used only where the name and two further facts agree (the letters M.P. or T.D., the
 same council and a seat on it at the time, a title; owner, 23 Dec 2026). Everyone else is registered from 918001. The pairs that rest
-on less are in the stream's report, not joined here.
+on less are in the stream's report, not joined here. Sixteen members of the Dundalk council elected on 15 January 1920 are also candidates of
+that election (ireland-local/1920-01-15): once the person registry holds the candidate, his terms take the candidate's id and nobody is
+registered here for him; the numbers of the others do not move.
+
+Boards of guardians (owner, 26 Dec 2026) are institutions of their own kind. The rural councillors of a union were its guardians by law and are
+listed as councillors; the guardians here are those a directory lists as guardians.
 
 Input (outside the repository):
   --rows   the people and tenures the w67-council-directories stream prepared (import.json)
@@ -32,13 +37,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_journal_offices import tenure_id   # noqa: E402
-from import_ulster_directories import COUNTIES, COUNTY_OFFICES, NONCAND_FILE, OFFICES_FILE, TENURES_DIR, dump, in_place   # noqa: E402
+from import_ulster_directories import COUNTIES, COUNTY_OFFICES, NONCAND_FILE, OFFICES_FILE, RENAMED, REPO, TENURES_DIR, council_name, dump, in_place, renamed   # noqa: E402
 
+REGISTRY_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'person_registry.json')
 OUT_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
 REGISTER_FROM, REGISTER_TO = 918001, 919999
 TAG = '@w67-council-directories'
 DESCRIPTION = (
-    "Council members and office-holders named in directories of 1868 to 1925: Tempest's Annual (Louth, with the chairmen of the councils of south "
+    "Council members, poor law guardians and office-holders named in directories of 1868 to 1925: Tempest's Annual (Louth, with the chairmen of the councils of south "
     "Monaghan, south Armagh and Newry) 1916-1925, Kilgannon's Almanac (Sligo) 1906, Thom's Directory (the corporations and the high sheriffs) 1884, Guy's "
     'Directory (Cork and its towns) 1875-76 and the Newry directory of 1868. A directory shows who was in post when it was compiled, not who was elected: '
     'startBy is the first that names the person, stillInPostOn the last of an unbroken run of the directories read; no start or end is known. '
@@ -58,8 +64,15 @@ BOOKS = {
 # the county councils Civgraph has already, by the id their offices use
 HELD_COUNCILS = {'louth': ('council-louth', 'Louth County Council'), 'sligo': ('council-sligo', 'Sligo County Council')}
 SEATS = {'alderman': ('Alderman of', 'councillor'), 'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
-         'mayor': ('Mayor of', 'mayor'), 'town-clerk': ('Town Clerk,', 'official'), 'commissioner': ('Commissioner in place of', 'commissioner')}
+         'deputy-vice-chair': ('Deputy vice-chairman of', 'council-vice-chair'), 'mayor': ('Mayor of', 'mayor'), 'town-clerk': ('Town Clerk,', 'official'),
+         'clerk': ('Clerk,', 'official'), 'secretary': ('Secretary,', 'official'), 'guardian': ('Guardian,', 'member'), 'commissioner': ('Commissioner in place of', 'commissioner')}
+# a board of guardians is not a council: its chairmen are of the kinds a public body's are
+BOARD = '-board-of-guardians'
+BOARD_KINDS = {'council-chair': 'chair', 'council-vice-chair': 'chair'}
 LORD_MAYORS = {'dublin-corporation'}
+
+
+CANDIDATE = "name, ward and date: elected to the council on 15 January 1920 (its minute book, p. 121)"
 
 
 def citation(c):
@@ -88,6 +101,8 @@ def office_of(oid, councils):
         if oid.startswith(stem + '-') and cid in HELD_COUNCILS:
             return f'{label} {HELD_COUNCILS[cid][1]}', HELD_COUNCILS[cid][0], kind
         if oid.startswith(stem + '-') and cid in councils:
+            if cid.endswith(BOARD):
+                return f'{label} {councils[cid]}', cid, BOARD_KINDS.get(kind, kind)
             return f'{"Lord Mayor of" if stem == "mayor" and cid in LORD_MAYORS else label} {councils[cid]}', cid, kind
     sys.exit(f'FAIL: no office {oid}')
 
@@ -100,13 +115,17 @@ def main():
     with open(a.rows, encoding='utf-8') as fh:
         rows = json.load(fh)
 
+    stood = {k: str(e['personId']) for e in json.load(open(REGISTRY_FILE, encoding='utf-8'))['entities'] for k in e.get('sourceIds') or []}
     ids, n = {}, REGISTER_FROM
     for p in rows['people']:
         if p['id']:
             ids[p['key']] = p['id']
-        else:
-            ids[p['key']] = str(n)
-            n += 1
+            continue
+        ids[p['key']] = str(n)
+        n += 1
+        if p.get('candidacy') in stood:   # the number stays his, unused, so no other person's moves
+            p['id'] = ids[p['key']] = stood[p['candidacy']]
+            p['how'] = CANDIDATE
     if n > REGISTER_TO + 1:
         sys.exit('FAIL: more people than the block holds')
     people = {p['key']: p for p in rows['people']}
@@ -147,11 +166,13 @@ def main():
             continue
         offices[oid] = {'id': oid, 'name': name, 'institution': inst, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
                         'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []}
+        if inst in RENAMED:
+            offices[oid] = renamed(offices[oid], name[:-len(councils[inst]) - 1])
     offices = {i: have[i] if i in others and i in have else o for i, o in offices.items()}
     keep = {t['officeId'] for t in tenures}
     off['offices'] = in_place([o for o in off['offices'] if o['id'] not in before - others - keep], offices)
     known = {i['id'] for i in off['institutions']}
-    off['institutions'] += [{'id': cid, 'name': name, 'kind': 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items()) if cid not in known]
+    off['institutions'] += [{'id': cid, 'name': council_name(cid, name), 'kind': 'board-of-guardians' if cid.endswith(BOARD) else 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items()) if cid not in known]
 
     persons = []
     for p in rows['people']:

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Council members and office-holders named in directories of 1868 to 1925: Tempest's Annual (Louth, with the chairmen of the councils of south Monaghan, south Armagh and Newry) 1916-1925, Kilgannon's Almanac (Sligo) 1906, Thom's Directory (the corporations and the high sheriffs) 1884, Guy's Directory (Cork and its towns) 1875-76 and the Newry directory of 1868. A directory shows who was in post when it was compiled, not who was elected: startBy is the first that names the person, stillInPostOn the last of an unbroken run of the directories read; no start or end is known. Written by scripts/ingest/facts/import_council_directories.py (w67-council-directories, owner instruction of 25 Dec 2026).",
+ "description": "Council members, poor law guardians and office-holders named in directories of 1868 to 1925: Tempest's Annual (Louth, with the chairmen of the councils of south Monaghan, south Armagh and Newry) 1916-1925, Kilgannon's Almanac (Sligo) 1906, Thom's Directory (the corporations and the high sheriffs) 1884, Guy's Directory (Cork and its towns) 1875-76 and the Newry directory of 1868. A directory shows who was in post when it was compiled, not who was elected: startBy is the first that names the person, stillInPostOn the last of an unbroken run of the directories read; no start or end is known. Written by scripts/ingest/facts/import_council_directories.py (w67-council-directories, owner instruction of 25 Dec 2026).",
  "tenures": [
   {
    "id": "alderman-clonmel-corporation:918872:by-1884",
@@ -1993,7 +1993,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
    "citations": [
     {
      "kind": "book",
@@ -2431,6 +2431,92 @@
    ]
   },
   {
+   "id": "chair-ardee-board-of-guardians:918420:by-1916",
+   "personId": "918420",
+   "officeId": "chair-ardee-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1920",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same baronet: chairman of the Ardee guardians, and the Ardee rural council's representative",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 67",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "67",
+     "citation": "Tempest's Annual, 1916, p. 67",
+     "fact": "t1916-124@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1919, p. 85",
+     "fact": "t1919-63@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1920, p. 85",
+     "fact": "t1920-64@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-ardee-board-of-guardians:918554:by-1921",
+   "personId": "918554",
+   "officeId": "chair-ardee-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1921",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: printed as chairman of the rural council and as its representative on the county council; name with its middle initial; chairman of the rural council and of the guardians, who were its councillors",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1921, p. 85",
+     "fact": "t1921-67@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 79",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "79",
+     "citation": "Tempest's Annual, 1923, p. 79",
+     "fact": "t1923-114@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 99",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "99",
+     "citation": "Tempest's Annual, 1924, p. 99",
+     "fact": "t1924-159@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "chair-ardee-rural-district-council:918554:by-1925",
    "personId": "918554",
    "officeId": "chair-ardee-rural-district-council",
@@ -2441,7 +2527,7 @@
    "began": null,
    "ended": null,
    "startBy": "1925",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: printed as chairman of the rural council and as its representative on the county council",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: printed as chairman of the rural council and as its representative on the county council; name with its middle initial; chairman of the rural council and of the guardians, who were its councillors",
    "citations": [
     {
      "kind": "book",
@@ -2684,6 +2770,107 @@
    ]
   },
   {
+   "id": "chair-carrickmacross-board-of-guardians:919006:by-1916",
+   "personId": "919006",
+   "officeId": "chair-carrickmacross-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 68",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "68",
+     "citation": "Tempest's Annual, 1916, p. 68",
+     "fact": "t1916-125@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-carrickmacross-board-of-guardians:919014:by-1919",
+   "personId": "919014",
+   "officeId": "chair-carrickmacross-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1920",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1919, p. 87",
+     "fact": "t1919-65@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1920, p. 87",
+     "fact": "t1920-65@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-carrickmacross-board-of-guardians:919006:by-1921",
+   "personId": "919006",
+   "officeId": "chair-carrickmacross-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1921",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1921, p. 87",
+     "fact": "t1921-68@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 81",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "81",
+     "citation": "Tempest's Annual, 1923, p. 81",
+     "fact": "t1923-116@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 101",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "101",
+     "citation": "Tempest's Annual, 1924, p. 101",
+     "fact": "t1924-161@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "chair-carrickmacross-rural-district-council:918491:by-1916",
    "personId": "918491",
    "officeId": "chair-carrickmacross-rural-district-council",
@@ -2880,9 +3067,9 @@
    ]
   },
   {
-   "id": "chair-castleblayney-rural-district-council:918494:by-1916",
+   "id": "chair-castleblayney-no-1-rural-district-council:918494:by-1916",
    "personId": "918494",
-   "officeId": "chair-castleblayney-rural-district-council",
+   "officeId": "chair-castleblayney-no-1-rural-district-council",
    "start": null,
    "startPrecision": null,
    "end": null,
@@ -2941,9 +3128,9 @@
    ]
   },
   {
-   "id": "chair-castleblayney-rural-district-council:918584:by-1924",
+   "id": "chair-castleblayney-no-1-rural-district-council:918584:by-1924",
    "personId": "918584",
-   "officeId": "chair-castleblayney-rural-district-council",
+   "officeId": "chair-castleblayney-no-1-rural-district-council",
    "start": null,
    "startPrecision": null,
    "end": null,
@@ -2971,6 +3158,58 @@
      "page": "121",
      "citation": "Tempest's Annual, 1925, p. 121",
      "fact": "t1925-196@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-castleblayney-no-2-rural-district-council:135348:by-1916",
+   "personId": "135348",
+   "officeId": "chair-castleblayney-no-2-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "matchedBy": "the person Civgraph holds: name; Crossmaglen; rural councillor for Crossmaglen 1899-1914",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 69",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "69",
+     "citation": "Tempest's Annual, 1916, p. 69",
+     "fact": "t1916-126@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1919, p. 88",
+     "fact": "t1919-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1920, p. 88",
+     "fact": "t1920-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1921, p. 88",
+     "fact": "t1921-69@w67-council-directories"
     }
    ]
   },
@@ -3110,9 +3349,9 @@
    ]
   },
   {
-   "id": "chair-crossmaglen-rural-district-council:135348:by-1916",
-   "personId": "135348",
-   "officeId": "chair-crossmaglen-rural-district-council",
+   "id": "chair-drogheda-board-of-guardians:919001:by-1916",
+   "personId": "919001",
+   "officeId": "chair-drogheda-board-of-guardians",
    "start": null,
    "startPrecision": null,
    "end": null,
@@ -3120,44 +3359,111 @@
    "began": null,
    "ended": null,
    "startBy": "1916",
-   "stillInPostOn": "1921",
-   "matchedBy": "the person Civgraph holds: name; Crossmaglen; rural councillor for Crossmaglen 1902-14",
+   "stillInPostOn": "1920",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
      "kind": "book",
-     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 69",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 63",
      "publisher": null,
      "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
-     "page": "69",
-     "citation": "Tempest's Annual, 1916, p. 69",
-     "fact": "t1916-126@w67-council-directories"
+     "page": "63",
+     "citation": "Tempest's Annual, 1916, p. 63",
+     "fact": "t1916-120@w67-council-directories"
     },
     {
      "kind": "book",
-     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 88",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 89",
      "publisher": null,
      "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
-     "page": "88",
-     "citation": "Tempest's Annual, 1919, p. 88",
+     "page": "89",
+     "citation": "Tempest's Annual, 1919, p. 89",
      "fact": "t1919-66@w67-council-directories"
     },
     {
      "kind": "book",
-     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 88",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 89",
      "publisher": null,
      "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
-     "page": "88",
-     "citation": "Tempest's Annual, 1920, p. 88",
+     "page": "89",
+     "citation": "Tempest's Annual, 1920, p. 89",
      "fact": "t1920-66@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-drogheda-board-of-guardians:919015:by-1921",
+   "personId": "919015",
+   "officeId": "chair-drogheda-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1921",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 89",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "89",
+     "citation": "Tempest's Annual, 1921, p. 89",
+     "fact": "t1921-69@w67-council-directories"
     },
     {
      "kind": "book",
-     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 88",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 83",
      "publisher": null,
-     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
-     "page": "88",
-     "citation": "Tempest's Annual, 1921, p. 88",
-     "fact": "t1921-69@w67-council-directories"
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "83",
+     "citation": "Tempest's Annual, 1923, p. 83",
+     "fact": "t1923-118@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 103",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "103",
+     "citation": "Tempest's Annual, 1924, p. 103",
+     "fact": "t1924-163@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 122",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "122",
+     "citation": "Tempest's Annual, 1925, p. 122",
+     "fact": "t1925-197@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-dromore-west-board-of-guardians:918989:by-1906",
+   "personId": "918989",
+   "officeId": "chair-dromore-west-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
     }
    ]
   },
@@ -3182,6 +3488,92 @@
      "page": "85",
      "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
      "fact": "sligo1906a-57@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-board-of-guardians:918995:by-1916",
+   "personId": "918995",
+   "officeId": "chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-dundalk-board-of-guardians:100501:by-1923",
+   "personId": "100501",
+   "officeId": "chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1923",
+   "stillInPostOn": "1924",
+   "matchedBy": "the person Civgraph holds: name and the letters T.D. beside it: the member for Louth at the time; Dundalk; one man in lists apart: printed as the member for Louth, T.D., in 1923; councillor and guardian for the South Ward",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
     }
    ]
   },
@@ -3307,7 +3699,7 @@
    "ended": null,
    "startBy": "1919",
    "stillInPostOn": "1925",
-   "matchedBy": "the person Civgraph holds: name and the letters T.D. beside it: the member for Louth at the time; Dundalk",
+   "matchedBy": "the person Civgraph holds: name and the letters T.D. beside it: the member for Louth at the time; Dundalk; one man in lists apart: printed as the member for Louth, T.D., in 1923; councillor and guardian for the South Ward",
    "citations": [
     {
      "kind": "book",
@@ -3568,6 +3960,131 @@
      "page": "271",
      "citation": "Francis Guy's County and City of Cork Directory, 1875-76, p. 271",
      "fact": "guy1875-317@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-newry-board-of-guardians:918923:by-1868",
+   "personId": "918923",
+   "officeId": "chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-newry-board-of-guardians:919003:by-1916",
+   "personId": "919003",
+   "officeId": "chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1920",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 65",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "65",
+     "citation": "Tempest's Annual, 1916, p. 65",
+     "fact": "t1916-122@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 92",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "92",
+     "citation": "Tempest's Annual, 1919, p. 92",
+     "fact": "t1919-68@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 92",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "92",
+     "citation": "Tempest's Annual, 1920, p. 92",
+     "fact": "t1920-68@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-newry-board-of-guardians:919016:by-1921",
+   "personId": "919016",
+   "officeId": "chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1921",
+   "stillInPostOn": "1923",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 92",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "92",
+     "citation": "Tempest's Annual, 1921, p. 92",
+     "fact": "t1921-71@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 86",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "86",
+     "citation": "Tempest's Annual, 1923, p. 86",
+     "fact": "t1923-121@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-newry-board-of-guardians:919023:by-1925",
+   "personId": "919023",
+   "officeId": "chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 125",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "125",
+     "citation": "Tempest's Annual, 1925, p. 125",
+     "fact": "t1925-200@w67-council-directories"
     }
    ]
   },
@@ -3970,6 +4487,30 @@
    ]
   },
   {
+   "id": "chair-sligo-board-of-guardians:918214:by-1906",
+   "personId": "918214",
+   "officeId": "chair-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "chair-sligo-rural-district-council:918256:by-1906",
    "personId": "918256",
    "officeId": "chair-sligo-rural-district-council",
@@ -3990,6 +4531,30 @@
      "page": "84",
      "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
      "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "chair-tobercurry-board-of-guardians:918381:by-1906",
+   "personId": "918381",
+   "officeId": "chair-tobercurry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 85",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "85",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
+     "fact": "sligo1906a-57@w67-council-directories"
     }
    ]
   },
@@ -4128,6 +4693,855 @@
    ]
   },
   {
+   "id": "clerk-ardee-board-of-guardians:919022:by-1916",
+   "personId": "919022",
+   "officeId": "clerk-ardee-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union, and of its rural council in 1925",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 67",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "67",
+     "citation": "Tempest's Annual, 1916, p. 67",
+     "fact": "t1916-124@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1919, p. 85",
+     "fact": "t1919-63@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1920, p. 85",
+     "fact": "t1920-64@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1921, p. 85",
+     "fact": "t1921-67@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 79",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "79",
+     "citation": "Tempest's Annual, 1923, p. 79",
+     "fact": "t1923-114@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 99",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "99",
+     "citation": "Tempest's Annual, 1924, p. 99",
+     "fact": "t1924-159@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-ardee-rural-district-council:919022:by-1925",
+   "personId": "919022",
+   "officeId": "clerk-ardee-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union, and of its rural council in 1925",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 118",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "118",
+     "citation": "Tempest's Annual, 1925, p. 118",
+     "fact": "t1925-193@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-carrickmacross-board-of-guardians:919005:by-1916",
+   "personId": "919005",
+   "officeId": "clerk-carrickmacross-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union and of its rural council, on the same page",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 68",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "68",
+     "citation": "Tempest's Annual, 1916, p. 68",
+     "fact": "t1916-125@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1919, p. 87",
+     "fact": "t1919-65@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1920, p. 87",
+     "fact": "t1920-65@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1921, p. 87",
+     "fact": "t1921-68@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 81",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "81",
+     "citation": "Tempest's Annual, 1923, p. 81",
+     "fact": "t1923-116@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 101",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "101",
+     "citation": "Tempest's Annual, 1924, p. 101",
+     "fact": "t1924-161@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-carrickmacross-rural-district-council:919005:by-1916",
+   "personId": "919005",
+   "officeId": "clerk-carrickmacross-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union and of its rural council, on the same page",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 68",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "68",
+     "citation": "Tempest's Annual, 1916, p. 68",
+     "fact": "t1916-125@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1919, p. 87",
+     "fact": "t1919-65@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1920, p. 87",
+     "fact": "t1920-65@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 87",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "87",
+     "citation": "Tempest's Annual, 1921, p. 87",
+     "fact": "t1921-68@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 81",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "81",
+     "citation": "Tempest's Annual, 1923, p. 81",
+     "fact": "t1923-116@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 101",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "101",
+     "citation": "Tempest's Annual, 1924, p. 101",
+     "fact": "t1924-161@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 120",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "120",
+     "citation": "Tempest's Annual, 1925, p. 120",
+     "fact": "t1925-195@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-castleblayney-no-1-rural-district-council:919007:by-1916",
+   "personId": "919007",
+   "officeId": "clerk-castleblayney-no-1-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same clerk for the two rural councils of the union",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 69",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "69",
+     "citation": "Tempest's Annual, 1916, p. 69",
+     "fact": "t1916-126@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1919, p. 88",
+     "fact": "t1919-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1920, p. 88",
+     "fact": "t1920-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1921, p. 88",
+     "fact": "t1921-69@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 82",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "82",
+     "citation": "Tempest's Annual, 1923, p. 82",
+     "fact": "t1923-117@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 102",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "102",
+     "citation": "Tempest's Annual, 1924, p. 102",
+     "fact": "t1924-162@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 121",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "121",
+     "citation": "Tempest's Annual, 1925, p. 121",
+     "fact": "t1925-196@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-castleblayney-no-2-rural-district-council:919007:by-1916",
+   "personId": "919007",
+   "officeId": "clerk-castleblayney-no-2-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same clerk for the two rural councils of the union",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 69",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "69",
+     "citation": "Tempest's Annual, 1916, p. 69",
+     "fact": "t1916-126@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1919, p. 88",
+     "fact": "t1919-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1920, p. 88",
+     "fact": "t1920-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 88",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "88",
+     "citation": "Tempest's Annual, 1921, p. 88",
+     "fact": "t1921-69@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-drogheda-board-of-guardians:919002:by-1916",
+   "personId": "919002",
+   "officeId": "clerk-drogheda-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 63",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "63",
+     "citation": "Tempest's Annual, 1916, p. 63",
+     "fact": "t1916-120@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 89",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "89",
+     "citation": "Tempest's Annual, 1919, p. 89",
+     "fact": "t1919-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 89",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "89",
+     "citation": "Tempest's Annual, 1920, p. 89",
+     "fact": "t1920-66@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 89",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "89",
+     "citation": "Tempest's Annual, 1921, p. 89",
+     "fact": "t1921-69@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 83",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "83",
+     "citation": "Tempest's Annual, 1923, p. 83",
+     "fact": "t1923-118@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 103",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "103",
+     "citation": "Tempest's Annual, 1924, p. 103",
+     "fact": "t1924-163@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 122",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "122",
+     "citation": "Tempest's Annual, 1925, p. 122",
+     "fact": "t1925-197@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-dromore-west-board-of-guardians:918990:by-1906",
+   "personId": "918990",
+   "officeId": "clerk-dromore-west-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-dromore-west-rural-district-council:918991:by-1906",
+   "personId": "918991",
+   "officeId": "clerk-dromore-west-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 85",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "85",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
+     "fact": "sligo1906a-57@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-dundalk-board-of-guardians:918994:by-1916",
+   "personId": "918994",
+   "officeId": "clerk-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union and of its rural council, on the same page",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-dundalk-rural-district-council:918994:by-1916",
+   "personId": "918994",
+   "officeId": "clerk-dundalk-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union and of its rural council, on the same page",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 93",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "93",
+     "citation": "Tempest's Annual, 1925, p. 93",
+     "fact": "t1925-168@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-newry-board-of-guardians:919004:by-1916",
+   "personId": "919004",
+   "officeId": "clerk-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 65",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "65",
+     "citation": "Tempest's Annual, 1916, p. 65",
+     "fact": "t1916-122@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 92",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "92",
+     "citation": "Tempest's Annual, 1919, p. 92",
+     "fact": "t1919-68@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 92",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "92",
+     "citation": "Tempest's Annual, 1920, p. 92",
+     "fact": "t1920-68@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 92",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "92",
+     "citation": "Tempest's Annual, 1921, p. 92",
+     "fact": "t1921-71@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 86",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "86",
+     "citation": "Tempest's Annual, 1923, p. 86",
+     "fact": "t1923-121@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 106",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "106",
+     "citation": "Tempest's Annual, 1924, p. 106",
+     "fact": "t1924-166@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 125",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "125",
+     "citation": "Tempest's Annual, 1925, p. 125",
+     "fact": "t1925-200@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-sligo-board-of-guardians:918982:by-1906",
+   "personId": "918982",
+   "officeId": "clerk-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-sligo-rural-district-council:918988:by-1906",
+   "personId": "918988",
+   "officeId": "clerk-sligo-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-tobercurry-board-of-guardians:918992:by-1906",
+   "personId": "918992",
+   "officeId": "clerk-tobercurry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union and of its rural council, on the same page",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 85",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "85",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
+     "fact": "sligo1906a-57@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "clerk-tobercurry-rural-district-council:918992:by-1906",
+   "personId": "918992",
+   "officeId": "clerk-tobercurry-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: clerk of the union and of its rural council, on the same page",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 85",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "85",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
+     "fact": "sligo1906a-57@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "commissioner-newry-board-of-guardians:918585:by-1924",
+   "personId": "918585",
+   "officeId": "commissioner-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same commissioner for both councils; the annual prints the same commissioner for the two rural councils and the guardians",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 106",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "106",
+     "citation": "Tempest's Annual, 1924, p. 106",
+     "fact": "t1924-166@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "commissioner-newry-no-1-rural-district-council:918585:by-1924",
    "personId": "918585",
    "officeId": "commissioner-newry-no-1-rural-district-council",
@@ -4138,7 +5552,7 @@
    "began": null,
    "ended": null,
    "startBy": "1924",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same commissioner for both councils",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same commissioner for both councils; the annual prints the same commissioner for the two rural councils and the guardians",
    "citations": [
     {
      "kind": "book",
@@ -4162,7 +5576,7 @@
    "began": null,
    "ended": null,
    "startBy": "1924",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same commissioner for both councils",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the annual prints the same commissioner for both councils; the annual prints the same commissioner for the two rural councils and the guardians",
    "citations": [
     {
      "kind": "book",
@@ -7771,7 +9185,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
    "citations": [
     {
      "kind": "book",
@@ -7867,7 +9281,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
    "citations": [
     {
      "kind": "book",
@@ -12077,8 +13491,8 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "South Ward; on the list headed as elected on 15 January 1920",
-   "matchedBy": "the person Civgraph holds: name and the letters T.D. beside it: the member for Louth at the time; Dundalk",
+   "note": "South Ward",
+   "matchedBy": "the person Civgraph holds: name and the letters T.D. beside it: the member for Louth at the time; Dundalk; one man in lists apart: printed as the member for Louth, T.D., in 1923; councillor and guardian for the South Ward",
    "citations": [
     {
      "kind": "book",
@@ -12157,7 +13571,7 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
+   "note": "Seatown Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -12237,7 +13651,7 @@
    "ended": null,
    "startBy": "1916",
    "note": "North Ward",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same name with both initials",
    "citations": [
     {
      "kind": "book",
@@ -12297,7 +13711,7 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "Middle Ward; on the list headed as elected on 15 January 1920",
+   "note": "Middle Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -12472,7 +13886,7 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "North Ward; on the list headed as elected on 15 January 1920",
+   "note": "North Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -12552,7 +13966,7 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "North Ward; on the list headed as elected on 15 January 1920",
+   "note": "North Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -12657,7 +14071,7 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "South Ward; on the list headed as elected on 15 January 1920",
+   "note": "South Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -12737,8 +14151,8 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1925",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "note": "Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same full name",
    "citations": [
     {
      "kind": "book",
@@ -12817,7 +14231,7 @@
    "ended": null,
    "startBy": "1916",
    "stillInPostOn": "1921",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
+   "note": "Seatown Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13080,7 +14494,7 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "Middle Ward; on the list headed as elected on 15 January 1920",
+   "note": "Middle Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13141,7 +14555,7 @@
    "began": null,
    "ended": null,
    "startBy": "1920",
-   "note": "Middle Ward; on the list headed as elected on 15 January 1920",
+   "note": "Middle Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13167,7 +14581,7 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "North Ward; on the list headed as elected on 15 January 1920",
+   "note": "North Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13229,8 +14643,8 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "South Ward; on the list headed as elected on 15 January 1920",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "note": "South Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same full name (the council's minute book of January 1920 prints him Thomas Gosling)",
    "citations": [
     {
      "kind": "book",
@@ -13291,7 +14705,7 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "South Ward; on the list headed as elected on 15 January 1920",
+   "note": "South Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13352,7 +14766,7 @@
    "began": null,
    "ended": null,
    "startBy": "1920",
-   "note": "South Ward; on the list headed as elected on 15 January 1920",
+   "note": "South Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13378,7 +14792,7 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
+   "note": "Seatown Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13440,7 +14854,7 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
+   "note": "Seatown Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13501,7 +14915,7 @@
    "began": null,
    "ended": null,
    "startBy": "1920",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
+   "note": "Seatown Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -13527,7 +14941,7 @@
    "ended": null,
    "startBy": "1920",
    "stillInPostOn": "1925",
-   "note": "Seatown Ward; on the list headed as elected on 15 January 1920",
+   "note": "Seatown Ward",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -17588,7 +19002,7 @@
    "startBy": "1916",
    "stillInPostOn": "1920",
    "note": "Representative of Ardee Rural District Council",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same baronet: chairman of the Ardee guardians, and the Ardee rural council's representative",
    "citations": [
     {
      "kind": "book",
@@ -18925,7 +20339,7 @@
    "startBy": "1921",
    "stillInPostOn": "1925",
    "note": "Representative of Ardee Rural District Council",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: printed as chairman of the rural council and as its representative on the county council",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: printed as chairman of the rural council and as its representative on the county council; name with its middle initial; chairman of the rural council and of the guardians, who were its councillors",
    "citations": [
     {
      "kind": "book",
@@ -21980,7 +23394,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
    "citations": [
     {
      "kind": "book",
@@ -22028,7 +23442,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
    "citations": [
     {
      "kind": "book",
@@ -22148,7 +23562,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
    "citations": [
     {
      "kind": "book",
@@ -22268,7 +23682,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
    "citations": [
     {
      "kind": "book",
@@ -22700,7 +24114,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
    "citations": [
     {
      "kind": "book",
@@ -23756,7 +25170,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
    "citations": [
     {
      "kind": "book",
@@ -24500,7 +25914,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
    "citations": [
     {
      "kind": "book",
@@ -24692,7 +26106,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
    "citations": [
     {
      "kind": "book",
@@ -26386,6 +27800,2660 @@
    ]
   },
   {
+   "id": "deputy-vice-chair-ardee-board-of-guardians:919021:by-1923",
+   "personId": "919021",
+   "officeId": "deputy-vice-chair-ardee-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1923",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 79",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "79",
+     "citation": "Tempest's Annual, 1923, p. 79",
+     "fact": "t1923-114@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 99",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "99",
+     "citation": "Tempest's Annual, 1924, p. 99",
+     "fact": "t1924-159@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "deputy-vice-chair-dromore-west-board-of-guardians:918326:by-1906",
+   "personId": "918326",
+   "officeId": "deputy-vice-chair-dromore-west-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "deputy-vice-chair-dundalk-board-of-guardians:918999:by-1919",
+   "personId": "918999",
+   "officeId": "deputy-vice-chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1921",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "deputy-vice-chair-dundalk-board-of-guardians:919018:by-1923",
+   "personId": "919018",
+   "officeId": "deputy-vice-chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1923",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "deputy-vice-chair-newry-board-of-guardians:918925:by-1868",
+   "personId": "918925",
+   "officeId": "deputy-vice-chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "deputy-vice-chair-sligo-board-of-guardians:918261:by-1906",
+   "personId": "918261",
+   "officeId": "deputy-vice-chair-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "deputy-vice-chair-tobercurry-board-of-guardians:918350:by-1906",
+   "personId": "918350",
+   "officeId": "deputy-vice-chair-tobercurry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 85",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "85",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
+     "fact": "sligo1906a-57@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:100501:by-1916",
+   "personId": "100501",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "note": "South Ward",
+   "matchedBy": "the person Civgraph holds: name and the letters T.D. beside it: the member for Louth at the time; Dundalk; one man in lists apart: printed as the member for Louth, T.D., in 1923; councillor and guardian for the South Ward",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:918425:by-1916",
+   "personId": "918425",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "note": "North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same name with both initials",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:918435:by-1916",
+   "personId": "918435",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1924",
+   "note": "Seatown Ward (1916, 1919, 1920 and 1921)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same full name",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:918997:by-1916",
+   "personId": "918997",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "note": "Middle Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:918998:by-1916",
+   "personId": "918998",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "note": "Middle Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:918999:by-1916",
+   "personId": "918999",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1921",
+   "note": "North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919000:by-1916",
+   "personId": "919000",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "note": "Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:918520:by-1919",
+   "personId": "918520",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1924",
+   "note": "South Ward (1919, 1920 and 1921)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same full name (the council's minute book of January 1920 prints him Thomas Gosling)",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919008:by-1919",
+   "personId": "919008",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1924",
+   "note": "Middle Ward (1919, 1920 and 1921)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919009:by-1919",
+   "personId": "919009",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1921",
+   "note": "North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919010:by-1919",
+   "personId": "919010",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1921",
+   "note": "North Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919011:by-1919",
+   "personId": "919011",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1924",
+   "note": "South Ward (1919, 1920 and 1921)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919012:by-1919",
+   "personId": "919012",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1921",
+   "note": "Seatown Ward",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919013:by-1919",
+   "personId": "919013",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1924",
+   "note": "Seatown Ward (1919, 1920 and 1921)",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians:919019:by-1923",
+   "personId": "919019",
+   "officeId": "guardian-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1923",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:127157:by-1868",
+   "personId": "127157",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "the person Civgraph holds: name and the letters M.P. beside it: the member for Newry at the time",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918926:by-1868",
+   "personId": "918926",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918927:by-1868",
+   "personId": "918927",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918928:by-1868",
+   "personId": "918928",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918929:by-1868",
+   "personId": "918929",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918930:by-1868",
+   "personId": "918930",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918931:by-1868",
+   "personId": "918931",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918932:by-1868",
+   "personId": "918932",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918933:by-1868",
+   "personId": "918933",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918934:by-1868",
+   "personId": "918934",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918935:by-1868",
+   "personId": "918935",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918936:by-1868",
+   "personId": "918936",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918937:by-1868",
+   "personId": "918937",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918938:by-1868",
+   "personId": "918938",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918939:by-1868",
+   "personId": "918939",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918940:by-1868",
+   "personId": "918940",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918941:by-1868",
+   "personId": "918941",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918942:by-1868",
+   "personId": "918942",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918943:by-1868",
+   "personId": "918943",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918944:by-1868",
+   "personId": "918944",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918945:by-1868",
+   "personId": "918945",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918946:by-1868",
+   "personId": "918946",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918947:by-1868",
+   "personId": "918947",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918948:by-1868",
+   "personId": "918948",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918949:by-1868",
+   "personId": "918949",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Ex officio",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918950:by-1868",
+   "personId": "918950",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918951:by-1868",
+   "personId": "918951",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918952:by-1868",
+   "personId": "918952",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918953:by-1868",
+   "personId": "918953",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918954:by-1868",
+   "personId": "918954",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918955:by-1868",
+   "personId": "918955",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918956:by-1868",
+   "personId": "918956",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918957:by-1868",
+   "personId": "918957",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918958:by-1868",
+   "personId": "918958",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918959:by-1868",
+   "personId": "918959",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918960:by-1868",
+   "personId": "918960",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918961:by-1868",
+   "personId": "918961",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918962:by-1868",
+   "personId": "918962",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918963:by-1868",
+   "personId": "918963",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918964:by-1868",
+   "personId": "918964",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918965:by-1868",
+   "personId": "918965",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918966:by-1868",
+   "personId": "918966",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918967:by-1868",
+   "personId": "918967",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918968:by-1868",
+   "personId": "918968",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918969:by-1868",
+   "personId": "918969",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918970:by-1868",
+   "personId": "918970",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918971:by-1868",
+   "personId": "918971",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918972:by-1868",
+   "personId": "918972",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918973:by-1868",
+   "personId": "918973",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918974:by-1868",
+   "personId": "918974",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918975:by-1868",
+   "personId": "918975",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918976:by-1868",
+   "personId": "918976",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918977:by-1868",
+   "personId": "918977",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918978:by-1868",
+   "personId": "918978",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918979:by-1868",
+   "personId": "918979",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-newry-board-of-guardians:918980:by-1868",
+   "personId": "918980",
+   "officeId": "guardian-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "note": "Elected",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 30",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "30",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 30",
+     "fact": "newry1868-36@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918213:by-1906",
+   "personId": "918213",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918215:by-1906",
+   "personId": "918215",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918217:by-1906",
+   "personId": "918217",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918222:by-1906",
+   "personId": "918222",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918224:by-1906",
+   "personId": "918224",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918229:by-1906",
+   "personId": "918229",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918234:by-1906",
+   "personId": "918234",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918983:by-1906",
+   "personId": "918983",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918984:by-1906",
+   "personId": "918984",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918985:by-1906",
+   "personId": "918985",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918986:by-1906",
+   "personId": "918986",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians:918987:by-1906",
+   "personId": "918987",
+   "officeId": "guardian-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "note": "Urban guardian",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "high-sheriff-cork-city:918002:by-1875",
    "personId": "918002",
    "officeId": "high-sheriff-cork-city",
@@ -27744,6 +31812,109 @@
    ]
   },
   {
+   "id": "secretary-louth:918993:by-1916",
+   "personId": "918993",
+   "officeId": "secretary-louth",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 42",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "42",
+     "citation": "Tempest's Annual, 1916, p. 42",
+     "fact": "t1916-99@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 50",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "50",
+     "citation": "Tempest's Annual, 1919, p. 50",
+     "fact": "t1919-41@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 50",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "50",
+     "citation": "Tempest's Annual, 1920, p. 50",
+     "fact": "t1920-46@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 50",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "50",
+     "citation": "Tempest's Annual, 1921, p. 50",
+     "fact": "t1921-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 42",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "42",
+     "citation": "Tempest's Annual, 1923, p. 42",
+     "fact": "t1923-73@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 62",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "62",
+     "citation": "Tempest's Annual, 1924, p. 62",
+     "fact": "t1924-120@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 82",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "82",
+     "citation": "Tempest's Annual, 1925, p. 82",
+     "fact": "t1925-153@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "secretary-sligo:918981:by-1906",
+   "personId": "918981",
+   "officeId": "secretary-sligo",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 81",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "81",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 81",
+     "fact": "sligo1906a-53@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "town-clerk-ardee-town-commissioners:918488:by-1916",
    "personId": "918488",
    "officeId": "town-clerk-ardee-town-commissioners",
@@ -28928,6 +33099,107 @@
    ]
   },
   {
+   "id": "town-clerk-youghal-town-commissioners:918922:by-1875",
+   "personId": "918922",
+   "officeId": "town-clerk-youghal-town-commissioners",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1875",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Francis Guy's County and City of Cork Directory, 1875-76 (Internet Archive), p. 325",
+     "publisher": null,
+     "url": "https://archive.org/details/francisguyscount00guycuoft",
+     "page": "325",
+     "citation": "Francis Guy's County and City of Cork Directory, 1875-76, p. 325",
+     "fact": "guy1875-371@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-ardee-board-of-guardians:918554:by-1916",
+   "personId": "918554",
+   "officeId": "vice-chair-ardee-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "stillInPostOn": "1920",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: printed as chairman of the rural council and as its representative on the county council; name with its middle initial; chairman of the rural council and of the guardians, who were its councillors",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 67",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "67",
+     "citation": "Tempest's Annual, 1916, p. 67",
+     "fact": "t1916-124@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1919, p. 85",
+     "fact": "t1919-63@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 85",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "85",
+     "citation": "Tempest's Annual, 1920, p. 85",
+     "fact": "t1920-64@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-ardee-board-of-guardians:919020:by-1923",
+   "personId": "919020",
+   "officeId": "vice-chair-ardee-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1923",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 79",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "79",
+     "citation": "Tempest's Annual, 1923, p. 79",
+     "fact": "t1923-114@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 99",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "99",
+     "citation": "Tempest's Annual, 1924, p. 99",
+     "fact": "t1924-159@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "vice-chair-ardee-town-commissioners:918487:by-1916",
    "personId": "918487",
    "officeId": "vice-chair-ardee-town-commissioners",
@@ -28976,6 +33248,131 @@
      "page": "85",
      "citation": "Tempest's Annual, 1921, p. 85",
      "fact": "t1921-67@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dromore-west-board-of-guardians:918322:by-1906",
+   "personId": "918322",
+   "officeId": "vice-chair-dromore-west-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-board-of-guardians:918996:by-1916",
+   "personId": "918996",
+   "officeId": "vice-chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1916",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1916 (Louth County Archives), p. 47",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_056.pdf",
+     "page": "47",
+     "citation": "Tempest's Annual, 1916, p. 47",
+     "fact": "t1916-104@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-board-of-guardians:919008:by-1919",
+   "personId": "919008",
+   "officeId": "vice-chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1919",
+   "stillInPostOn": "1921",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1919 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_059.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1919, p. 59",
+     "fact": "t1919-47@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1920 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_60/PP89_60.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1920, p. 59",
+     "fact": "t1920-51@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1921 (Louth County Archives), p. 59",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/DUDCMinuteBooks/PP89_61/PP89_61.pdf",
+     "page": "59",
+     "citation": "Tempest's Annual, 1921, p. 59",
+     "fact": "t1921-53@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-dundalk-board-of-guardians:919017:by-1923",
+   "personId": "919017",
+   "officeId": "vice-chair-dundalk-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1923",
+   "stillInPostOn": "1924",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1923 (Louth County Archives), p. 53",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_063.pdf",
+     "page": "53",
+     "citation": "Tempest's Annual, 1923, p. 53",
+     "fact": "t1923-86@w67-council-directories"
+    },
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1924 (Louth County Archives), p. 73",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP00089_064.pdf",
+     "page": "73",
+     "citation": "Tempest's Annual, 1924, p. 73",
+     "fact": "t1924-133@w67-council-directories"
     }
    ]
   },
@@ -29091,7 +33488,7 @@
    "began": null,
    "ended": null,
    "startBy": "1916",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the same ward and the same name with both initials",
    "citations": [
     {
      "kind": "book",
@@ -29315,6 +33712,54 @@
    ]
   },
   {
+   "id": "vice-chair-newry-board-of-guardians:918924:by-1868",
+   "personId": "918924",
+   "officeId": "vice-chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1868",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Directory and Hand-book for Newry, 1868 (Internet Archive), p. 29",
+     "publisher": null,
+     "url": "https://archive.org/details/directoryhandboo00unse",
+     "page": "29",
+     "citation": "Directory and Hand-book for Newry, 1868, p. 29",
+     "fact": "newry1868-35@w67-council-directories"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-newry-board-of-guardians:919024:by-1925",
+   "personId": "919024",
+   "officeId": "vice-chair-newry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1925",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Tempest's Annual, 1925 (Louth County Archives), p. 125",
+     "publisher": null,
+     "url": "https://apps.louthcoco.ie/digitalarchives/TempestAnnuals/PP303_65.pdf",
+     "page": "125",
+     "citation": "Tempest's Annual, 1925, p. 125",
+     "fact": "t1925-200@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "vice-chair-newry-no-1-rural-district-council:147301:by-1925",
    "personId": "147301",
    "officeId": "vice-chair-newry-no-1-rural-district-council",
@@ -29387,6 +33832,30 @@
    ]
   },
   {
+   "id": "vice-chair-sligo-board-of-guardians:918272:by-1906",
+   "personId": "918272",
+   "officeId": "vice-chair-sligo-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the almanac prints the same address for both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 84",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "84",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 84",
+     "fact": "sligo1906a-56@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "vice-chair-sligo-rural-district-council:918262:by-1906",
    "personId": "918262",
    "officeId": "vice-chair-sligo-rural-district-council",
@@ -29411,6 +33880,30 @@
    ]
   },
   {
+   "id": "vice-chair-tobercurry-board-of-guardians:918389:by-1906",
+   "personId": "918389",
+   "officeId": "vice-chair-tobercurry-board-of-guardians",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1906",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Kilgannon's Almanac for North Connaught, 1906 (Internet Archive), p. 85",
+     "publisher": null,
+     "url": "https://archive.org/details/KilgannonsAlmanacForNorthConnaught1906SligoBusinessDirectoryJPFVol.1SligoTown",
+     "page": "85",
+     "citation": "Kilgannon's Almanac for North Connaught, 1906, p. 85",
+     "fact": "sligo1906a-57@w67-council-directories"
+    }
+   ]
+  },
+  {
    "id": "vice-chair-tobercurry-rural-district-council:918350:by-1906",
    "personId": "918350",
    "officeId": "vice-chair-tobercurry-rural-district-council",
@@ -29421,7 +33914,7 @@
    "began": null,
    "ended": null,
    "startBy": "1906",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts; one man in lists apart: the rural district's councillors were the union's guardians, and the almanac lists him as both",
    "citations": [
     {
      "kind": "book",

@@ -2359,13 +2359,13 @@
   },
   {
    "id": "castleblayney-no-1-rural-district-council",
-   "name": "Castleblayney No. 1 Rural District Council",
+   "name": "Castleblayney Rural District Council",
    "kind": "council",
    "jurisdiction": "ireland"
   },
   {
    "id": "castleblayney-no-2-rural-district-council",
-   "name": "Castleblayney No. 2 Rural District Council",
+   "name": "Crossmaglen Rural District Council",
    "kind": "council",
    "jurisdiction": "ireland"
   },
@@ -2568,12 +2568,6 @@
    "jurisdiction": "ireland"
   },
   {
-   "id": "castleblayney-rural-district-council",
-   "name": "Castleblayney Rural District Council",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
    "id": "castleblayney-urban-district-council",
    "name": "Castleblayney Urban District Council",
    "kind": "council",
@@ -2594,12 +2588,6 @@
   {
    "id": "cork-corporation",
    "name": "Cork Corporation (before 1922)",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
-   "id": "crossmaglen-rural-district-council",
-   "name": "Crossmaglen Rural District Council",
    "kind": "council",
    "jurisdiction": "ireland"
   },
@@ -2733,6 +2721,54 @@
    "id": "youghal-town-commissioners",
    "name": "Youghal Town Commissioners",
    "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "ardee-board-of-guardians",
+   "name": "Ardee Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "carrickmacross-board-of-guardians",
+   "name": "Carrickmacross Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "drogheda-board-of-guardians",
+   "name": "Drogheda Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "dromore-west-board-of-guardians",
+   "name": "Dromore West Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "dundalk-board-of-guardians",
+   "name": "Dundalk Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "newry-board-of-guardians",
+   "name": "Newry Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "sligo-board-of-guardians",
+   "name": "Sligo Board of Guardians",
+   "kind": "board-of-guardians",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "tobercurry-board-of-guardians",
+   "name": "Tobercurry Board of Guardians",
+   "kind": "board-of-guardians",
    "jurisdiction": "ireland"
   }
  ],
@@ -22122,7 +22158,7 @@
   },
   {
    "id": "chair-castleblayney-no-1-rural-district-council",
-   "name": "Chairman of Castleblayney No. 1 Rural District Council",
+   "name": "Chairman of Castleblayney Rural District Council",
    "institution": "castleblayney-no-1-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-chair",
@@ -22130,21 +22166,54 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Chairman of Castleblayney No. 1 Rural District Council",
+     "until": "1902",
+     "note": "renamed by 1902"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921"
+    }
+   ]
   },
   {
    "id": "chair-castleblayney-no-2-rural-district-council",
-   "name": "Chairman of Castleblayney No. 2 Rural District Council",
+   "name": "Chairman of Crossmaglen Rural District Council",
    "institution": "castleblayney-no-2-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-chair",
    "start": null,
    "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "end": "1921-04-01",
+   "endPrecision": "day",
+   "nameHistory": [
+    {
+     "name": "Chairman of Castleblayney No. 2 Rural District Council",
+     "until": "1899-06"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921",
+     "note": "Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Northern Ireland 1926: County of Armagh, p. vi",
+     "publisher": "HMSO",
+     "page": "vi",
+     "url": "https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF"
+    }
+   ]
   },
   {
    "id": "chair-castlederg-rural-district-council",
@@ -22525,7 +22594,7 @@
   },
   {
    "id": "councillor-castleblayney-no-1-rural-district-council",
-   "name": "Member of Castleblayney No. 1 Rural District Council",
+   "name": "Member of Castleblayney Rural District Council",
    "institution": "castleblayney-no-1-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "councillor",
@@ -22533,21 +22602,54 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Member of Castleblayney No. 1 Rural District Council",
+     "until": "1902",
+     "note": "renamed by 1902"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921"
+    }
+   ]
   },
   {
    "id": "councillor-castleblayney-no-2-rural-district-council",
-   "name": "Member of Castleblayney No. 2 Rural District Council",
+   "name": "Member of Crossmaglen Rural District Council",
    "institution": "castleblayney-no-2-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "councillor",
    "start": null,
    "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "end": "1921-04-01",
+   "endPrecision": "day",
+   "nameHistory": [
+    {
+     "name": "Member of Castleblayney No. 2 Rural District Council",
+     "until": "1899-06"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921",
+     "note": "Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Northern Ireland 1926: County of Armagh, p. vi",
+     "publisher": "HMSO",
+     "page": "vi",
+     "url": "https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF"
+    }
+   ]
   },
   {
    "id": "councillor-clones-urban-district-council",
@@ -23084,7 +23186,7 @@
   },
   {
    "id": "vice-chair-castleblayney-no-1-rural-district-council",
-   "name": "Vice-Chairman of Castleblayney No. 1 Rural District Council",
+   "name": "Vice-Chairman of Castleblayney Rural District Council",
    "institution": "castleblayney-no-1-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-vice-chair",
@@ -23092,21 +23194,54 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Vice-Chairman of Castleblayney No. 1 Rural District Council",
+     "until": "1902",
+     "note": "renamed by 1902"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921"
+    }
+   ]
   },
   {
    "id": "vice-chair-castleblayney-no-2-rural-district-council",
-   "name": "Vice-Chairman of Castleblayney No. 2 Rural District Council",
+   "name": "Vice-Chairman of Crossmaglen Rural District Council",
    "institution": "castleblayney-no-2-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-vice-chair",
    "start": null,
    "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "end": "1921-04-01",
+   "endPrecision": "day",
+   "nameHistory": [
+    {
+     "name": "Vice-Chairman of Castleblayney No. 2 Rural District Council",
+     "until": "1899-06"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921",
+     "note": "Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Northern Ireland 1926: County of Armagh, p. vi",
+     "publisher": "HMSO",
+     "page": "vi",
+     "url": "https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF"
+    }
+   ]
   },
   {
    "id": "vice-chair-clones-urban-district-council",
@@ -23486,19 +23621,6 @@
    "citations": []
   },
   {
-   "id": "chair-castleblayney-rural-district-council",
-   "name": "Chairman of Castleblayney Rural District Council",
-   "institution": "castleblayney-rural-district-council",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "chair-castleblayney-urban-district-council",
    "name": "Chairman of Castleblayney Urban District Council",
    "institution": "castleblayney-urban-district-council",
@@ -23515,19 +23637,6 @@
    "id": "chair-clonakilty-town-commissioners",
    "name": "Chairman of Clonakilty Town Commissioners",
    "institution": "clonakilty-town-commissioners",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
-   "id": "chair-crossmaglen-rural-district-council",
-   "name": "Chairman of Crossmaglen Rural District Council",
-   "institution": "crossmaglen-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-chair",
    "start": null,
@@ -25064,6 +25173,585 @@
    "institution": "tobercurry-rural-district-council",
    "jurisdiction": "ireland",
    "kind": "council-vice-chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-ardee-board-of-guardians",
+   "name": "Chairman of Ardee Board of Guardians",
+   "institution": "ardee-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-carrickmacross-board-of-guardians",
+   "name": "Chairman of Carrickmacross Board of Guardians",
+   "institution": "carrickmacross-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-drogheda-board-of-guardians",
+   "name": "Chairman of Drogheda Board of Guardians",
+   "institution": "drogheda-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-dromore-west-board-of-guardians",
+   "name": "Chairman of Dromore West Board of Guardians",
+   "institution": "dromore-west-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-dundalk-board-of-guardians",
+   "name": "Chairman of Dundalk Board of Guardians",
+   "institution": "dundalk-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-newry-board-of-guardians",
+   "name": "Chairman of Newry Board of Guardians",
+   "institution": "newry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-sligo-board-of-guardians",
+   "name": "Chairman of Sligo Board of Guardians",
+   "institution": "sligo-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "chair-tobercurry-board-of-guardians",
+   "name": "Chairman of Tobercurry Board of Guardians",
+   "institution": "tobercurry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-ardee-board-of-guardians",
+   "name": "Clerk, Ardee Board of Guardians",
+   "institution": "ardee-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-ardee-rural-district-council",
+   "name": "Clerk, Ardee Rural District Council",
+   "institution": "ardee-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-carrickmacross-board-of-guardians",
+   "name": "Clerk, Carrickmacross Board of Guardians",
+   "institution": "carrickmacross-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-carrickmacross-rural-district-council",
+   "name": "Clerk, Carrickmacross Rural District Council",
+   "institution": "carrickmacross-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-castleblayney-no-1-rural-district-council",
+   "name": "Clerk, Castleblayney Rural District Council",
+   "institution": "castleblayney-no-1-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [
+    {
+     "name": "Clerk, Castleblayney No. 1 Rural District Council",
+     "until": "1902",
+     "note": "renamed by 1902"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921"
+    }
+   ]
+  },
+  {
+   "id": "clerk-castleblayney-no-2-rural-district-council",
+   "name": "Clerk, Crossmaglen Rural District Council",
+   "institution": "castleblayney-no-2-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": "1921-04-01",
+   "endPrecision": "day",
+   "nameHistory": [
+    {
+     "name": "Clerk, Castleblayney No. 2 Rural District Council",
+     "until": "1899-06"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, List of Irish local government areas 1898–1921",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921",
+     "note": "Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Northern Ireland 1926: County of Armagh, p. vi",
+     "publisher": "HMSO",
+     "page": "vi",
+     "url": "https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF"
+    }
+   ]
+  },
+  {
+   "id": "clerk-drogheda-board-of-guardians",
+   "name": "Clerk, Drogheda Board of Guardians",
+   "institution": "drogheda-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-dromore-west-board-of-guardians",
+   "name": "Clerk, Dromore West Board of Guardians",
+   "institution": "dromore-west-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-dromore-west-rural-district-council",
+   "name": "Clerk, Dromore West Rural District Council",
+   "institution": "dromore-west-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-dundalk-board-of-guardians",
+   "name": "Clerk, Dundalk Board of Guardians",
+   "institution": "dundalk-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-dundalk-rural-district-council",
+   "name": "Clerk, Dundalk Rural District Council",
+   "institution": "dundalk-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-newry-board-of-guardians",
+   "name": "Clerk, Newry Board of Guardians",
+   "institution": "newry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-sligo-board-of-guardians",
+   "name": "Clerk, Sligo Board of Guardians",
+   "institution": "sligo-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-sligo-rural-district-council",
+   "name": "Clerk, Sligo Rural District Council",
+   "institution": "sligo-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-tobercurry-board-of-guardians",
+   "name": "Clerk, Tobercurry Board of Guardians",
+   "institution": "tobercurry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "clerk-tobercurry-rural-district-council",
+   "name": "Clerk, Tobercurry Rural District Council",
+   "institution": "tobercurry-rural-district-council",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "commissioner-newry-board-of-guardians",
+   "name": "Commissioner in place of Newry Board of Guardians",
+   "institution": "newry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "commissioner",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "deputy-vice-chair-ardee-board-of-guardians",
+   "name": "Deputy vice-chairman of Ardee Board of Guardians",
+   "institution": "ardee-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "deputy-vice-chair-dromore-west-board-of-guardians",
+   "name": "Deputy vice-chairman of Dromore West Board of Guardians",
+   "institution": "dromore-west-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "deputy-vice-chair-dundalk-board-of-guardians",
+   "name": "Deputy vice-chairman of Dundalk Board of Guardians",
+   "institution": "dundalk-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "deputy-vice-chair-newry-board-of-guardians",
+   "name": "Deputy vice-chairman of Newry Board of Guardians",
+   "institution": "newry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "deputy-vice-chair-sligo-board-of-guardians",
+   "name": "Deputy vice-chairman of Sligo Board of Guardians",
+   "institution": "sligo-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "deputy-vice-chair-tobercurry-board-of-guardians",
+   "name": "Deputy vice-chairman of Tobercurry Board of Guardians",
+   "institution": "tobercurry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "guardian-dundalk-board-of-guardians",
+   "name": "Guardian, Dundalk Board of Guardians",
+   "institution": "dundalk-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "member",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "guardian-newry-board-of-guardians",
+   "name": "Guardian, Newry Board of Guardians",
+   "institution": "newry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "member",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "guardian-sligo-board-of-guardians",
+   "name": "Guardian, Sligo Board of Guardians",
+   "institution": "sligo-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "member",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "secretary-louth",
+   "name": "Secretary, Louth County Council",
+   "institution": "council-louth",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "secretary-sligo",
+   "name": "Secretary, Sligo County Council",
+   "institution": "council-sligo",
+   "jurisdiction": "ireland",
+   "kind": "official",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "vice-chair-ardee-board-of-guardians",
+   "name": "Vice-Chairman of Ardee Board of Guardians",
+   "institution": "ardee-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "vice-chair-dromore-west-board-of-guardians",
+   "name": "Vice-Chairman of Dromore West Board of Guardians",
+   "institution": "dromore-west-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "vice-chair-dundalk-board-of-guardians",
+   "name": "Vice-Chairman of Dundalk Board of Guardians",
+   "institution": "dundalk-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "vice-chair-newry-board-of-guardians",
+   "name": "Vice-Chairman of Newry Board of Guardians",
+   "institution": "newry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "vice-chair-sligo-board-of-guardians",
+   "name": "Vice-Chairman of Sligo Board of Guardians",
+   "institution": "sligo-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "citations": []
+  },
+  {
+   "id": "vice-chair-tobercurry-board-of-guardians",
+   "name": "Vice-Chairman of Tobercurry Board of Guardians",
+   "institution": "tobercurry-board-of-guardians",
+   "jurisdiction": "ireland",
+   "kind": "chair",
    "start": null,
    "startPrecision": null,
    "end": null,
