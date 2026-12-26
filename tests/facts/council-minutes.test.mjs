@@ -113,6 +113,19 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
   assert.equal(council('1925-06-30').filter((t) => names.get(t.personId) === 'John Cronin').length, 2);
 });
 
+test('Limerick: a mayor and the member the directories print are one number, and every join states its two facts', () => {
+  const rows = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((r) => /w68-minute-books, 26 Dec 2026/.test(r));
+  assert.equal(rows.length, 29);
+  for (const r of rows) assert.match(r, /two facts besides the name\): Limerick Corporation(, and the | in his year as mayor, and the ward\. | in 1857, and the office of mayor ).+L\/MIN\/\d, p\. \d+/, r.slice(0, 60));
+  const directories = json('data/offices/tenures/council-directories.json').tenures;
+  const mayors = new Set(json('data/offices/tenures/books-limerick-mayors.json').tenures.map((/** @type {any} */ t) => t.personId));
+  for (const r of rows) {
+    const [keep, drop] = r.split(',');
+    assert.ok(mayors.has(keep) && !names.has(drop), r.slice(0, 60));
+    assert.ok(directories.some((/** @type {any} */ t) => t.personId === keep && t.officeId.endsWith('-limerick-corporation')), keep);
+  }
+});
+
 test('Limerick Corporation, 1854 to 1898: eight aldermen and thirty-two councillors every December, but for seats empty that day', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const months = 'JanFebMarAprMayJunJulAugSepOctNovDec';
