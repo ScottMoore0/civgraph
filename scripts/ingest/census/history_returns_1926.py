@@ -27,7 +27,7 @@ from history_lib import REPO, by_area, share, whole, write_csv
 TABLE = 'roi-1926-ded-ages-all-2026-12-26.csv'
 OUT_ENTRIES = REPO / 'data/database/data-entries/history-1926.json'
 PROVINCES = ('connacht', 'leinster', 'munster', 'ulster')
-TOGETHER = [('CK09001', 'CK16025'), ('TP10001', 'TP10002'), ('KK01001', 'KK06011'), ('CN08005', 'CN08006'), ('DB06001', 'DB10007')]
+TOGETHER = [('CK09001', 'CK16025'), ('TP10001', 'TP10002'), ('KK01001', 'KK06011'), ('CN08005', 'CN08006'), ('DB06001', 'DB10007'), ('WD06001', 'WD06005')]
 BANDS = ('0_4', '5_9', '10_14', '15_24', '25_34', '35_44', '45_54', '55_64', '65_74', '75_up')
 NEAR, ANSWERED = 0.10, 0.85
 
@@ -87,7 +87,7 @@ PRINT = {'title': 'CSO, Historical Censuses of Population, population and area (
 RETURNS = {'title': 'The National Archives, Ireland, 1926 census. Totals calculated by Civgraph', 'url': 'https://nationalarchives.ie/collections/search-the-1926-census/', 'licence': CC_BY}
 # The statement the Archives ask for, in their words, with the page of their permission.
 STATEMENT = {'label': 'The National Archives, Ireland, permission to reuse the 1926 census', 'url': 'https://nationalarchives.ie/search-the-1926-census-2/permission-to-reuse-census-1926/',
-             'note': 'This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.'}
+             'note': 'This work includes content from records of the 1926 Census of Ireland, made available by the National Archives of Ireland under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Please see further: https://nationalarchives.ie/collections/search-the-1926-census/'}
 WORDS = ['ded', 'irish free state', '1926']
 
 
