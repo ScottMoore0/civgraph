@@ -43,7 +43,10 @@ test('every term is cited to a page; Cork and Youghal say which manuscript the l
   for (const t of tenures) {
     // three sheriffs the Calendar names only once they had left office: the published list, which has them for the year, is cited too
     const late = /named as late High Sheriff/.test(t.note);
-    assert.equal(t.citations.length, late ? 2 : 1, t.id);
+    // the Commissioners' report of 1835 says the sheriff the editor's list gives for 1814 did not serve; the term keeps both sources
+    const doubted = t.id === 'sheriff-dublin-city:932301:by-1814';
+    assert.equal(t.citations.length, late || doubted ? 2 : 1, t.id);
+    if (doubted) assert.deepEqual([t.citations[1].page, t.citations[1].readerNote], ['24', texts['source_mc1835-not-sheriff']]);
     if (late) assert.equal(t.citations[1].url, 'https://en.wikipedia.org/wiki/Sheriff_of_Dublin_City', t.id);
     const [c] = t.citations;
     assert.match(c.page, /^[\dxlvi]+(–[\dxlvi]+)?$/, t.id);
@@ -73,8 +76,12 @@ test('a year with two holders keeps both, and a year the books lack stays blank'
 test('nobody is joined on the name alone', () => {
   // A term joins an earlier one of the same person only by the next year of the same list or by a second fact the book prints.
   const FACT = /burgess table|the list says this is his|the Calendar, vol\. |the same father’s name/;
+  // Two sheriffs are the later Lord Mayors: the Commissioners' report of 1835 prints both offices in one line (person_id_confirmed_merges.csv).
+  const proved = tenures.filter((t) => /^the person Civgraph holds: \d+ is joined to \d+ in person_id_confirmed_merges\.csv/.test(t.matchedBy));
+  assert.deepEqual(proved.map((t) => t.id), ['sheriff-dublin-city:931856:by-1806', 'sheriff-dublin-city:931857:by-1807']);
   const people = new Map();
   for (const t of tenures) {
+    if (proved.includes(t)) continue;
     if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the (member|alderman of Dublin in 1820 .*the same rank in the same corporation$)/, t.id); continue; }
     assert.match(t.matchedBy, /^registered by this step: /, t.id);
     people.set(t.personId, [...(people.get(t.personId) || []), t]);
@@ -85,7 +92,7 @@ test('nobody is joined on the name alone', () => {
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 2924);
+  assert.equal(persons.length, 2922); // of 2,924 registered: the two proved above have the Lord Mayors' numbers
   assert.deepEqual([...new Set(tenures.filter((t) => !mine.has(t.personId)).map((t) => t.personId))].sort(),
     ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038', '919647']);
 });

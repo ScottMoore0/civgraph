@@ -1,0 +1,5799 @@
+{
+ "schemaVersion": 1,
+ "description": "The office-holders named in the report of the Commissioners on Municipal Corporations in Ireland (1835), each read twice from the page image: the rows scripts/ingest/facts/import_books_offices.py --set municipal-1835 loads. \"notices\" are the pages by their mark. A start is a date the page prints; startBy is the last day of the inquiry in the town, or the date of the list or account that names the person. \"dated\" gives three terms of the directory of 1820 the dates the report prints. Edit the rows here (w69-municipal-1835).",
+ "institutions": [
+  {
+   "id": "athy-corporation",
+   "name": "Athy Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "belturbet-corporation",
+   "name": "Belturbet Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "carlow-corporation",
+   "name": "Carlow Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "dingle-corporation",
+   "name": "Dingle Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "dungannon-corporation",
+   "name": "Dungannon Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "ennis-corporation",
+   "name": "Ennis Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "maryborough-corporation",
+   "name": "Maryborough Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "monaghan-corporation",
+   "name": "Monaghan Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "naas-corporation",
+   "name": "Naas Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "portarlington-corporation",
+   "name": "Portarlington Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "tralee-corporation",
+   "name": "Tralee Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "tuam-corporation",
+   "name": "Tuam Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "ardee-corporation",
+   "name": "Ardee Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "ardfert-corporation",
+   "name": "Ardfert Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "askeaton-corporation",
+   "name": "Askeaton Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "athboy-corporation",
+   "name": "Athboy Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "athenry-corporation",
+   "name": "Athenry Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "augher-corporation",
+   "name": "Augher Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "ballynakill-corporation",
+   "name": "Ballynakill Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "baltinglass-corporation",
+   "name": "Baltinglass Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "banagher-corporation",
+   "name": "Banagher Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "bangor-corporation",
+   "name": "Bangor Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "boyle-corporation",
+   "name": "Boyle Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "callan-corporation",
+   "name": "Callan Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "carlingford-corporation",
+   "name": "Carlingford Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "carrick-on-shannon-corporation",
+   "name": "Carrick-on-Shannon Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "carrickfergus-corporation",
+   "name": "Carrickfergus Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "cashel-corporation",
+   "name": "Cashel Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "castlebar-corporation",
+   "name": "Castlebar Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "castlemartyr-corporation",
+   "name": "Castlemartyr Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "cavan-corporation",
+   "name": "Cavan Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "charlemont-corporation",
+   "name": "Charlemont Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "charleville-corporation",
+   "name": "Charleville Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "clonakilty-corporation",
+   "name": "Clonakilty Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "coleraine-corporation",
+   "name": "Coleraine Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "donegal-corporation",
+   "name": "Donegal Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "duleek-corporation",
+   "name": "Duleek Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "dunleer-corporation",
+   "name": "Dunleer Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "enniscorthy-corporation",
+   "name": "Enniscorthy Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "enniskillen-corporation",
+   "name": "Enniskillen Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "fethard-county-tipperary-corporation",
+   "name": "Fethard Corporation, County Tipperary (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "fore-corporation",
+   "name": "Fore Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "gorey-corporation",
+   "name": "Gorey Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "gowran-corporation",
+   "name": "Gowran Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "harristown-corporation",
+   "name": "Harristown Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "hillsborough-corporation",
+   "name": "Hillsborough Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "inistioge-corporation",
+   "name": "Inistioge Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "irishtown-corporation",
+   "name": "Irishtown Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "jamestown-corporation",
+   "name": "Jamestown Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "kells-corporation",
+   "name": "Kells Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "kilbeggan-corporation",
+   "name": "Kilbeggan Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "kildare-corporation",
+   "name": "Kildare Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "killybegs-corporation",
+   "name": "Killybegs Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "killyleagh-corporation",
+   "name": "Killyleagh Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "kilmallock-corporation",
+   "name": "Kilmallock Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "lanesborough-corporation",
+   "name": "Lanesborough Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "lifford-corporation",
+   "name": "Lifford Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "limavady-corporation",
+   "name": "Limavady Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "longford-corporation",
+   "name": "Longford Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "midleton-corporation",
+   "name": "Midleton Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "navan-corporation",
+   "name": "Navan Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "newcastle-corporation",
+   "name": "Newcastle Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "newtownards-corporation",
+   "name": "Newtownards Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "philipstown-corporation",
+   "name": "Philipstown Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "roscommon-corporation",
+   "name": "Roscommon Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "st-johnstown-county-longford-corporation",
+   "name": "St Johnstown Corporation, County Longford (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "trim-corporation",
+   "name": "Trim Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "wicklow-corporation",
+   "name": "Wicklow Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  }
+ ],
+ "offices": [
+  {
+   "id": "councillor-athlone-corporation",
+   "name": "Member of Athlone Corporation (before 1841)",
+   "institution": "athlone-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "recorder-of-athlone",
+   "name": "Recorder of Athlone",
+   "institution": "athlone-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "town-clerk-athlone-corporation",
+   "name": "Town Clerk, Athlone Corporation (before 1841)",
+   "institution": "athlone-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "bailiff-athlone-corporation",
+   "name": "Bailiff of Athlone",
+   "institution": "athlone-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "vice-sovereign-athlone",
+   "name": "Vice-Sovereign of Athlone",
+   "institution": "athlone-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-athy-corporation",
+   "name": "Member of Athy Corporation (before 1841)",
+   "institution": "athy-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "recorder-of-athy",
+   "name": "Recorder of Athy",
+   "institution": "athy-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "sovereign-athy",
+   "name": "Sovereign of Athy",
+   "institution": "athy-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "provost-belturbet",
+   "name": "Provost of Belturbet",
+   "institution": "belturbet-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-carlow-corporation",
+   "name": "Member of Carlow Corporation (before 1841)",
+   "institution": "carlow-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "sovereign-carlow",
+   "name": "Sovereign of Carlow",
+   "institution": "carlow-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "recorder-of-cork",
+   "name": "Recorder of Cork",
+   "institution": "cork-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "sovereign-dingle",
+   "name": "Sovereign of Dingle",
+   "institution": "dingle-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "recorder-of-dingle",
+   "name": "Recorder of Dingle",
+   "institution": "dingle-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "councillor-dingle-corporation",
+   "name": "Member of Dingle Corporation (before 1841)",
+   "institution": "dingle-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "treasurer-drogheda-corporation",
+   "name": "Treasurer, Drogheda Corporation",
+   "institution": "drogheda-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "recorder-of-dublin",
+   "name": "Recorder of Dublin",
+   "institution": "dublin-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "treasurer-dublin-corporation",
+   "name": "Treasurer, Dublin Corporation (before 1922)",
+   "institution": "dublin-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "councillor-dundalk-corporation",
+   "name": "Member of Dundalk Corporation (before 1841)",
+   "institution": "dundalk-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "provost-dungannon",
+   "name": "Provost of Dungannon",
+   "institution": "dungannon-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-dungannon-corporation",
+   "name": "Member of Dungannon Corporation (before 1841)",
+   "institution": "dungannon-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "vice-provost-ennis",
+   "name": "Vice-Provost of Ennis",
+   "institution": "ennis-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "recorder-of-limerick",
+   "name": "Recorder of Limerick",
+   "institution": "limerick-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "chamberlain-limerick-corporation",
+   "name": "Chamberlain, Limerick Corporation (before 1922)",
+   "institution": "limerick-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "burgomaster-maryborough",
+   "name": "Burgomaster of Maryborough",
+   "institution": "maryborough-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-monaghan-corporation",
+   "name": "Member of Monaghan Corporation (before 1841)",
+   "institution": "monaghan-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "councillor-naas-corporation",
+   "name": "Member of Naas Corporation (before 1841)",
+   "institution": "naas-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "sovereign-naas",
+   "name": "Sovereign of Naas",
+   "institution": "naas-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "portreeve-naas",
+   "name": "Portreeve of Naas",
+   "institution": "naas-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-portarlington-corporation",
+   "name": "Member of Portarlington Corporation (before 1841)",
+   "institution": "portarlington-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "recorder-of-portarlington",
+   "name": "Recorder of Portarlington",
+   "institution": "portarlington-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "sovereign-portarlington",
+   "name": "Sovereign of Portarlington",
+   "institution": "portarlington-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "provost-tralee",
+   "name": "Provost of Tralee",
+   "institution": "tralee-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-tralee-corporation",
+   "name": "Member of Tralee Corporation (before 1841)",
+   "institution": "tralee-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "sovereign-tuam",
+   "name": "Sovereign of Tuam",
+   "institution": "tuam-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-tuam-corporation",
+   "name": "Member of Tuam Corporation (before 1841)",
+   "institution": "tuam-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  }
+ ],
+ "persons": [
+  {
+   "key": "mc1835 athlone rev. john gustavus handcock",
+   "name": "Rev. John Gustavus Handcock",
+   "aliases": [
+    "John Gustavus Handcock"
+   ],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone henry robert handcock",
+   "name": "Henry Robert Handcock",
+   "aliases": [],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone george handcock",
+   "name": "George Handcock",
+   "aliases": [],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone charles handcock",
+   "name": "Charles Handcock",
+   "aliases": [],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone richard telford",
+   "name": "Richard Telford",
+   "aliases": [],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone richard cuppaidge",
+   "name": "Richard Cuppaidge",
+   "aliases": [],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone hon. wm. le poer trench",
+   "name": "Hon. Wm. Le Poer Trench",
+   "aliases": [
+    "Wm. Le Poer Trench"
+   ],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone joseph morgan daly",
+   "name": "Joseph Morgan Daly",
+   "aliases": [],
+   "basis": [
+    "councillor-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p127"
+  },
+  {
+   "key": "mc1835 athlone george french",
+   "name": "George French",
+   "aliases": [],
+   "basis": [
+    "recorder-of-athlone"
+   ],
+   "citation": "mc1835-a1-p135"
+  },
+  {
+   "key": "mc1835 athlone isaac cornelius",
+   "name": "Isaac Cornelius",
+   "aliases": [],
+   "basis": [
+    "town-clerk-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p135"
+  },
+  {
+   "key": "mc1835 athlone joseph sproule",
+   "name": "Joseph Sproule",
+   "aliases": [],
+   "basis": [
+    "bailiff-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p135"
+  },
+  {
+   "key": "mc1835 athlone john longworth",
+   "name": "John Longworth",
+   "aliases": [],
+   "basis": [
+    "bailiff-athlone-corporation"
+   ],
+   "citation": "mc1835-a1-p135"
+  },
+  {
+   "key": "mc1835 athlone william marshall",
+   "name": "William Marshall",
+   "aliases": [],
+   "basis": [
+    "vice-sovereign-athlone"
+   ],
+   "citation": "mc1835-a1-p126"
+  },
+  {
+   "key": "mc1835 athy henry hamilton",
+   "name": "Henry Hamilton",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy john hill",
+   "name": "John Hill",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy hon. william charles o'brien fitzgerald",
+   "name": "Hon. William Charles O'Brien Fitzgerald",
+   "aliases": [
+    "William Charles O'Brien Fitzgerald"
+   ],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy edward butler",
+   "name": "Edward Butler",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy edward tickle",
+   "name": "Edward Tickle",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation",
+    "recorder-of-athy"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy hon. francis charles stanhope",
+   "name": "Hon. Francis Charles Stanhope",
+   "aliases": [
+    "Francis Charles Stanhope"
+   ],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy john hamilton",
+   "name": "John Hamilton",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy john butler",
+   "name": "John Butler",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation",
+    "sovereign-athy"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy rev. f. s. french",
+   "name": "Rev. F. S. French",
+   "aliases": [],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 athy lieutenant-colonel thomas fitzgerald",
+   "name": "Lieutenant-Colonel Thomas Fitzgerald",
+   "aliases": [
+    "Thomas Fitzgerald"
+   ],
+   "basis": [
+    "councillor-athy-corporation"
+   ],
+   "citation": "mc1835-a1-p142"
+  },
+  {
+   "key": "mc1835 belturbet john moutray jones",
+   "name": "John Moutray Jones",
+   "aliases": [],
+   "basis": [
+    "provost-belturbet"
+   ],
+   "citation": "mc1835-a2-p981"
+  },
+  {
+   "key": "mc1835 carlow william browne",
+   "name": "William Browne",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow robert c. browne",
+   "name": "Robert C. Browne",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow thomas sterling berry",
+   "name": "Thomas Sterling Berry",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow francis berry",
+   "name": "Francis Berry",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow m. p. berry",
+   "name": "M. P. Berry",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow william fishbourne, senior",
+   "name": "William Fishbourne, senior",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow william fishbourne, junior",
+   "name": "William Fishbourne, junior",
+   "aliases": [],
+   "basis": [
+    "sovereign-carlow"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow edward butler",
+   "name": "Edward Butler",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow henry butler",
+   "name": "Henry Butler",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow rev. f. e. trench",
+   "name": "Rev. F. E. Trench",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow william wallace",
+   "name": "William Wallace",
+   "aliases": [],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 carlow rev. john lever",
+   "name": "Rev. John Lever",
+   "aliases": [
+    "John Lever"
+   ],
+   "basis": [
+    "councillor-carlow-corporation"
+   ],
+   "citation": "mc1835-a1-p166"
+  },
+  {
+   "key": "mc1835 cork william wagget",
+   "name": "William Wagget",
+   "aliases": [],
+   "basis": [
+    "recorder-of-cork"
+   ],
+   "citation": "mc1835-a1-p34"
+  },
+  {
+   "key": "mc1835 dingle john hickson",
+   "name": "John Hickson",
+   "aliases": [],
+   "basis": [
+    "sovereign-dingle",
+    "recorder-of-dingle",
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p299"
+  },
+  {
+   "key": "mc1835 dingle john townshend",
+   "name": "John Townshend",
+   "aliases": [],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p299"
+  },
+  {
+   "key": "mc1835 dingle rev. thomas townshend",
+   "name": "Rev. Thomas Townshend",
+   "aliases": [
+    "Thomas Townshend"
+   ],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 dingle rev. boyle townshend",
+   "name": "Rev. Boyle Townshend",
+   "aliases": [
+    "Boyle Townshend"
+   ],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 dingle richard townshend",
+   "name": "Richard Townshend",
+   "aliases": [],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 dingle samuel townshend",
+   "name": "Samuel Townshend",
+   "aliases": [],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 dingle samuel hickson",
+   "name": "Samuel Hickson",
+   "aliases": [],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 dingle william baldwin",
+   "name": "William Baldwin",
+   "aliases": [],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 dingle thomas robinson",
+   "name": "Thomas Robinson",
+   "aliases": [],
+   "basis": [
+    "councillor-dingle-corporation"
+   ],
+   "citation": "mc1835-a1-p300"
+  },
+  {
+   "key": "mc1835 drogheda john cooper",
+   "name": "John Cooper",
+   "aliases": [],
+   "basis": [
+    "treasurer-drogheda-corporation"
+   ],
+   "citation": "mc1835-a2-p819"
+  },
+  {
+   "key": "mc1835 drogheda ralph smyth",
+   "name": "Ralph Smyth",
+   "aliases": [],
+   "basis": [
+    "treasurer-drogheda-corporation"
+   ],
+   "citation": "mc1835-a2-p819"
+  },
+  {
+   "key": "mc1835 dublin sir thomas m'kenny",
+   "name": "Sir Thomas M'Kenny",
+   "aliases": [
+    "Thomas M'Kenny"
+   ],
+   "basis": [
+    "alderman-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p24"
+  },
+  {
+   "key": "mc1835 dublin sir william whelan",
+   "name": "Sir William Whelan",
+   "aliases": [
+    "William Whelan"
+   ],
+   "basis": [
+    "alderman-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p24"
+  },
+  {
+   "key": "mc1835 dublin charles palmer archer",
+   "name": "Charles Palmer Archer",
+   "aliases": [],
+   "basis": [
+    "alderman-dublin-corporation",
+    "mayor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p24"
+  },
+  {
+   "key": "mc1835 dublin sir george whiteford",
+   "name": "Sir George Whiteford",
+   "aliases": [
+    "George Whiteford"
+   ],
+   "basis": [
+    "alderman-dublin-corporation",
+    "mayor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p24"
+  },
+  {
+   "key": "mc1835 dublin william dixon",
+   "name": "William Dixon",
+   "aliases": [],
+   "basis": [
+    "alderman-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p24"
+  },
+  {
+   "key": "mc1835 dublin arthur morrisson",
+   "name": "Arthur Morrisson",
+   "aliases": [],
+   "basis": [
+    "alderman-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p24"
+  },
+  {
+   "key": "mc1835 dublin john semple",
+   "name": "John Semple",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p29"
+  },
+  {
+   "key": "mc1835 dublin montiford j. hay",
+   "name": "Montiford J. Hay",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p29"
+  },
+  {
+   "key": "mc1835 dublin henry charles sirr",
+   "name": "Henry Charles Sirr",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p29"
+  },
+  {
+   "key": "mc1835 dublin richard manders",
+   "name": "Richard Manders",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p29"
+  },
+  {
+   "key": "mc1835 dublin leonard ogilvy",
+   "name": "Leonard Ogilvy",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin hickman kearney",
+   "name": "Hickman Kearney",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin william long",
+   "name": "William Long",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin robert white",
+   "name": "Robert White",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin william wood",
+   "name": "William Wood",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin george newcombe",
+   "name": "George Newcombe",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin john lloyd",
+   "name": "John Lloyd",
+   "aliases": [],
+   "basis": [
+    "councillor-dublin-corporation"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin sir george preston",
+   "name": "Sir George Preston",
+   "aliases": [
+    "George Preston"
+   ],
+   "basis": [
+    "councillor-dublin-corporation",
+    "high-sheriff-dublin-city"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin sir william wainwright lyner",
+   "name": "Sir William Wainwright Lyner",
+   "aliases": [
+    "William Wainwright Lyner"
+   ],
+   "basis": [
+    "councillor-dublin-corporation",
+    "high-sheriff-dublin-city"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin sir drury jones dickinson",
+   "name": "Sir Drury Jones Dickinson",
+   "aliases": [
+    "Drury Jones Dickinson"
+   ],
+   "basis": [
+    "councillor-dublin-corporation",
+    "high-sheriff-dublin-city"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dublin sir richard baker",
+   "name": "Sir Richard Baker",
+   "aliases": [
+    "Richard Baker"
+   ],
+   "basis": [
+    "councillor-dublin-corporation",
+    "high-sheriff-dublin-city"
+   ],
+   "citation": "mc1835-d1-p30"
+  },
+  {
+   "key": "mc1835 dundalk hon. john jocelyn",
+   "name": "Hon. John Jocelyn",
+   "aliases": [
+    "John Jocelyn"
+   ],
+   "basis": [
+    "councillor-dundalk-corporation"
+   ],
+   "citation": "mc1835-a2-p906"
+  },
+  {
+   "key": "mc1835 dungannon w. murray",
+   "name": "W. Murray",
+   "aliases": [],
+   "basis": [
+    "provost-dungannon"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon hon. francis knox",
+   "name": "Hon. Francis Knox",
+   "aliases": [
+    "Francis Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon hon. vesey knox",
+   "name": "Hon. Vesey Knox",
+   "aliases": [
+    "Vesey Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon rt hon. george knox",
+   "name": "Rt Hon. George Knox",
+   "aliases": [
+    "George Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon hon. and rev. charles knox",
+   "name": "Hon. and Rev. Charles Knox",
+   "aliases": [
+    "Charles Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon hon. and rev. edward knox",
+   "name": "Hon. and Rev. Edward Knox",
+   "aliases": [
+    "Edward Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon thomas knox hannyngton",
+   "name": "Thomas Knox Hannyngton",
+   "aliases": [],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon rev. agnew vesey",
+   "name": "Rev. Agnew Vesey",
+   "aliases": [
+    "Agnew Vesey"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon robert lindsay",
+   "name": "Robert Lindsay",
+   "aliases": [],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon thomas knox",
+   "name": "Thomas Knox",
+   "aliases": [],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon alexander stewart",
+   "name": "Alexander Stewart",
+   "aliases": [],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon rev. agmondisham vesey",
+   "name": "Rev. Agmondisham Vesey",
+   "aliases": [
+    "Agmondisham Vesey"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon hon. edmund sexton perry knox",
+   "name": "Hon. Edmund Sexton Perry Knox",
+   "aliases": [
+    "Edmund Sexton Perry Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon hon. john henry knox",
+   "name": "Hon. John Henry Knox",
+   "aliases": [
+    "John Henry Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon sir james m. strong",
+   "name": "Sir James M. Strong",
+   "aliases": [
+    "James M. Strong"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon rev. james spencer knox",
+   "name": "Rev. James Spencer Knox",
+   "aliases": [
+    "James Spencer Knox"
+   ],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 dungannon william stewart",
+   "name": "William Stewart",
+   "aliases": [],
+   "basis": [
+    "councillor-dungannon-corporation"
+   ],
+   "citation": "mc1835-a2-p912"
+  },
+  {
+   "key": "mc1835 ennis richard kenny",
+   "name": "Richard Kenny",
+   "aliases": [],
+   "basis": [
+    "vice-provost-ennis"
+   ],
+   "citation": "mc1835-a1-p313"
+  },
+  {
+   "key": "mc1835 limerick hon. j. p. vereker",
+   "name": "Hon. J. P. Vereker",
+   "aliases": [],
+   "basis": [
+    "mayor-limerick-city"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick carew smyth",
+   "name": "Carew Smyth",
+   "aliases": [],
+   "basis": [
+    "recorder-of-limerick"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick d. f. g. mahony",
+   "name": "D. F. G. Mahony",
+   "aliases": [],
+   "basis": [
+    "chamberlain-limerick-corporation",
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick henry watson",
+   "name": "Henry Watson",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick john crips",
+   "name": "John Crips",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick thomas jervis",
+   "name": "Thomas Jervis",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick philip smith",
+   "name": "Philip Smith",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick joseph crips",
+   "name": "Joseph Crips",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick arthur vincent",
+   "name": "Arthur Vincent",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick francis lloyd",
+   "name": "Francis Lloyd",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick edmond morony",
+   "name": "Edmond Morony",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick john vereker",
+   "name": "John Vereker",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick joseph gabbett",
+   "name": "Joseph Gabbett",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick nicholas mahon",
+   "name": "Nicholas Mahon",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick vere hunt",
+   "name": "Vere Hunt",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick henry rose",
+   "name": "Henry Rose",
+   "aliases": [],
+   "basis": [
+    "alderman-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick edward parker",
+   "name": "Edward Parker",
+   "aliases": [],
+   "basis": [
+    "town-clerk-limerick-corporation",
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick george maunsel",
+   "name": "George Maunsel",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick john westropp",
+   "name": "John Westropp",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick edward morony, jun.",
+   "name": "Edward Morony, jun.",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick james o'grady",
+   "name": "James O'Grady",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick bryan mcmahon",
+   "name": "Bryan McMahon",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick george gough",
+   "name": "George Gough",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick henry browne",
+   "name": "Henry Browne",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick hon. george massey",
+   "name": "Hon. George Massey",
+   "aliases": [
+    "George Massey"
+   ],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick w. c. purdon",
+   "name": "W. C. Purdon",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick thomas grady",
+   "name": "Thomas Grady",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick arthur brereton",
+   "name": "Arthur Brereton",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick captain john vereker",
+   "name": "Captain John Vereker",
+   "aliases": [
+    "John Vereker"
+   ],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick daniel gabbett",
+   "name": "Daniel Gabbett",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick john wallace",
+   "name": "John Wallace",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick joseph sargent",
+   "name": "Joseph Sargent",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick william gibson",
+   "name": "William Gibson",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick john s. t. piercy",
+   "name": "John S. T. Piercy",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick ralph evans",
+   "name": "Ralph Evans",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick garrett h. fitzgerald",
+   "name": "Garrett H. Fitzgerald",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick andrew james watson",
+   "name": "Andrew James Watson",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick john wilkinson",
+   "name": "John Wilkinson",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p361"
+  },
+  {
+   "key": "mc1835 limerick amor vereker",
+   "name": "Amor Vereker",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick george lloyd",
+   "name": "George Lloyd",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick ralph westropp",
+   "name": "Ralph Westropp",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick rev. james crampton",
+   "name": "Rev. James Crampton",
+   "aliases": [
+    "James Crampton"
+   ],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick john vereker, jun.",
+   "name": "John Vereker, jun.",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick rev. w. waller",
+   "name": "Rev. W. Waller",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick james e. d'estem",
+   "name": "James E. D'Estem",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick robert george maunsel",
+   "name": "Robert George Maunsel",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick john b. westropp",
+   "name": "John B. Westropp",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick william hunt",
+   "name": "William Hunt",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick w. m. piercy",
+   "name": "W. M. Piercy",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick john standish",
+   "name": "John Standish",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick william furlong",
+   "name": "William Furlong",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick henry vereker",
+   "name": "Henry Vereker",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick henry mahon",
+   "name": "Henry Mahon",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick ralph w. brereton",
+   "name": "Ralph W. Brereton",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick thomas g. coppinger",
+   "name": "Thomas G. Coppinger",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 limerick eyre smyth",
+   "name": "Eyre Smyth",
+   "aliases": [],
+   "basis": [
+    "councillor-limerick-corporation"
+   ],
+   "citation": "mc1835-a1-p362"
+  },
+  {
+   "key": "mc1835 maryborough arthur moore moss",
+   "name": "Arthur Moore Moss",
+   "aliases": [],
+   "basis": [
+    "burgomaster-maryborough"
+   ],
+   "citation": "mc1835-a1-p204"
+  },
+  {
+   "key": "mc1835 monaghan hon. richard westenra",
+   "name": "Hon. Richard Westenra",
+   "aliases": [
+    "Richard Westenra"
+   ],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan captain richard westenra",
+   "name": "Captain Richard Westenra",
+   "aliases": [
+    "Richard Westenra"
+   ],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan dacre hamilton",
+   "name": "Dacre Hamilton",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan alexander fleming",
+   "name": "Alexander Fleming",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan arthur g. lewis",
+   "name": "Arthur G. Lewis",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan alexander king",
+   "name": "Alexander King",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan maurice burnell",
+   "name": "Maurice Burnell",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan thomas wright",
+   "name": "Thomas Wright",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 monaghan john hatchell",
+   "name": "John Hatchell",
+   "aliases": [],
+   "basis": [
+    "councillor-monaghan-corporation"
+   ],
+   "citation": "mc1835-a2-p941"
+  },
+  {
+   "key": "mc1835 naas hon. and rev. george bourke",
+   "name": "Hon. and Rev. George Bourke",
+   "aliases": [
+    "George Bourke"
+   ],
+   "basis": [
+    "councillor-naas-corporation"
+   ],
+   "citation": "mc1835-a1-p214"
+  },
+  {
+   "key": "mc1835 naas hon. robert bourke",
+   "name": "Hon. Robert Bourke",
+   "aliases": [
+    "Robert Bourke"
+   ],
+   "basis": [
+    "councillor-naas-corporation"
+   ],
+   "citation": "mc1835-a1-p214"
+  },
+  {
+   "key": "mc1835 naas william browne",
+   "name": "William Browne",
+   "aliases": [],
+   "basis": [
+    "councillor-naas-corporation"
+   ],
+   "citation": "mc1835-a1-p214"
+  },
+  {
+   "key": "mc1835 naas samuel hall",
+   "name": "Samuel Hall",
+   "aliases": [],
+   "basis": [
+    "councillor-naas-corporation"
+   ],
+   "citation": "mc1835-a1-p214"
+  },
+  {
+   "key": "mc1835 naas robert davis",
+   "name": "Robert Davis",
+   "aliases": [],
+   "basis": [
+    "councillor-naas-corporation"
+   ],
+   "citation": "mc1835-a1-p214"
+  },
+  {
+   "key": "mc1835 naas joseph bourke",
+   "name": "Joseph Bourke",
+   "aliases": [],
+   "basis": [
+    "sovereign-naas"
+   ],
+   "citation": "mc1835-a1-p219"
+  },
+  {
+   "key": "mc1835 naas hon. and rev. george theobald bourke",
+   "name": "Hon. and Rev. George Theobald Bourke",
+   "aliases": [
+    "George Theobald Bourke"
+   ],
+   "basis": [
+    "portreeve-naas"
+   ],
+   "citation": "mc1835-a1-p219"
+  },
+  {
+   "key": "mc1835 naas john connor",
+   "name": "John Connor",
+   "aliases": [],
+   "basis": [
+    "portreeve-naas"
+   ],
+   "citation": "mc1835-a1-p219"
+  },
+  {
+   "key": "mc1835 portarlington william dawson",
+   "name": "William Dawson",
+   "aliases": [],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington jonathan d. clarke",
+   "name": "Jonathan D. Clarke",
+   "aliases": [],
+   "basis": [
+    "councillor-portarlington-corporation",
+    "recorder-of-portarlington"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington sir henry parnell",
+   "name": "Sir Henry Parnell",
+   "aliases": [
+    "Henry Parnell"
+   ],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington james jocelyn",
+   "name": "James Jocelyn",
+   "aliases": [],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington rev. james stannus",
+   "name": "Rev. James Stannus",
+   "aliases": [
+    "James Stannus"
+   ],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington rev. richard clarke",
+   "name": "Rev. Richard Clarke",
+   "aliases": [
+    "Richard Clarke"
+   ],
+   "basis": [
+    "councillor-portarlington-corporation",
+    "sovereign-portarlington"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington hon. lionel dawson",
+   "name": "Hon. Lionel Dawson",
+   "aliases": [
+    "Lionel Dawson"
+   ],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington thomas stannus",
+   "name": "Thomas Stannus",
+   "aliases": [],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington hon. john lionel dawson",
+   "name": "Hon. John Lionel Dawson",
+   "aliases": [
+    "John Lionel Dawson"
+   ],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington james deane",
+   "name": "James Deane",
+   "aliases": [],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 portarlington joseph hart",
+   "name": "Joseph Hart",
+   "aliases": [],
+   "basis": [
+    "councillor-portarlington-corporation"
+   ],
+   "citation": "mc1835-a1-p247"
+  },
+  {
+   "key": "mc1835 tralee maurice o'connor",
+   "name": "Maurice O'Connor",
+   "aliases": [],
+   "basis": [
+    "provost-tralee"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee rev. barry denny",
+   "name": "Rev. Barry Denny",
+   "aliases": [
+    "Barry Denny"
+   ],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee rev. robert day denny",
+   "name": "Rev. Robert Day Denny",
+   "aliases": [
+    "Robert Day Denny"
+   ],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee rev. arthur b. rowan",
+   "name": "Rev. Arthur B. Rowan",
+   "aliases": [
+    "Arthur B. Rowan"
+   ],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee pierce chute",
+   "name": "Pierce Chute",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee caleb chute",
+   "name": "Caleb Chute",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee rev. henry denny",
+   "name": "Rev. Henry Denny",
+   "aliases": [
+    "Henry Denny"
+   ],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee j. j. hickson",
+   "name": "J. J. Hickson",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee william denny",
+   "name": "William Denny",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee john bateman",
+   "name": "John Bateman",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee john hurly",
+   "name": "John Hurly",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tralee arthur blennerhassett",
+   "name": "Arthur Blennerhassett",
+   "aliases": [],
+   "basis": [
+    "councillor-tralee-corporation"
+   ],
+   "citation": "mc1835-a1-p422"
+  },
+  {
+   "key": "mc1835 tuam richard savage",
+   "name": "Richard Savage",
+   "aliases": [],
+   "basis": [
+    "sovereign-tuam",
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p442"
+  },
+  {
+   "key": "mc1835 tuam major wm. burke",
+   "name": "Major Wm. Burke",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam charles blake",
+   "name": "Charles Blake",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation",
+    "sovereign-tuam"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam paul mannion",
+   "name": "Paul Mannion",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam john f. brown",
+   "name": "John F. Brown",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam john martin",
+   "name": "John Martin",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam myles egan",
+   "name": "Myles Egan",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam thomas browne",
+   "name": "Thomas Browne",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam james henderson",
+   "name": "James Henderson",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam thomas keary",
+   "name": "Thomas Keary",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam dennis kirwan",
+   "name": "Dennis Kirwan",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam patrick s. keary",
+   "name": "Patrick S. Keary",
+   "aliases": [],
+   "basis": [
+    "councillor-tuam-corporation"
+   ],
+   "citation": "mc1835-a1-p432"
+  },
+  {
+   "key": "mc1835 tuam john burke",
+   "name": "John Burke",
+   "aliases": [],
+   "basis": [
+    "sovereign-tuam"
+   ],
+   "citation": "mc1835-a1-p440"
+  },
+  {
+   "key": "mc1835 tuam thomas savage",
+   "name": "Thomas Savage",
+   "aliases": [],
+   "basis": [
+    "sovereign-tuam"
+   ],
+   "citation": "mc1835-a1-p436"
+  }
+ ],
+ "tenures": [
+  {
+   "person": "919655",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1790-06-29",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "Vice-Sovereign of Athlone in the directory of 1820; the report has him sovereign or vice-sovereign to 1816 and a burgess in 1833",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "919654",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1815-06-12",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "Sovereign of Athlone in the directory of 1820, within the years the report gives",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone rev. john gustavus handcock",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1821-07-09",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone henry robert handcock",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1824-12-04",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone george handcock",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1826-05-10",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone charles handcock",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1831-07-04",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone richard telford",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1794-04-29",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone richard cuppaidge",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1797-06-24",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone hon. wm. le poer trench",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1826-08-04",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone joseph morgan daly",
+   "officeId": "councillor-athlone-corporation",
+   "start": "1829-08-05",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p127"
+   ]
+  },
+  {
+   "person": "919655",
+   "officeId": "sovereign-athlone",
+   "start": "1798",
+   "startPrecision": "year",
+   "end": "1816",
+   "endPrecision": "year",
+   "notes": [],
+   "title": "Sovereign, or vice-sovereign",
+   "matchedBy": "Vice-Sovereign of Athlone in the directory of 1820; the report has him sovereign or vice-sovereign to 1816 and a burgess in 1833",
+   "citations": [
+    "mc1835-a1-p126"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone george french",
+   "officeId": "recorder-of-athlone",
+   "startBy": "1824-10-10",
+   "stillInPostOn": "1825-10-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p135"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone isaac cornelius",
+   "officeId": "town-clerk-athlone-corporation",
+   "startBy": "1824-10-10",
+   "stillInPostOn": "1825-10-10",
+   "notes": [],
+   "title": "Deputy Recorder and Town Clerk",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p135"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone joseph sproule",
+   "officeId": "bailiff-athlone-corporation",
+   "startBy": "1824-10-10",
+   "stillInPostOn": "1825-10-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p135"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone john longworth",
+   "officeId": "bailiff-athlone-corporation",
+   "startBy": "1824-10-10",
+   "stillInPostOn": "1825-10-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p135"
+   ]
+  },
+  {
+   "person": "+mc1835 athlone william marshall",
+   "officeId": "vice-sovereign-athlone",
+   "start": "1832-08-04",
+   "startPrecision": "day",
+   "notes": [],
+   "title": "Deputy of the sovereign",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p126"
+   ]
+  },
+  {
+   "person": "+mc1835 athy henry hamilton",
+   "officeId": "councillor-athy-corporation",
+   "start": "1798",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy john hill",
+   "officeId": "councillor-athy-corporation",
+   "start": "1802",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy hon. william charles o'brien fitzgerald",
+   "officeId": "councillor-athy-corporation",
+   "start": "1813",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy edward butler",
+   "officeId": "councillor-athy-corporation",
+   "start": "1815",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy edward tickle",
+   "officeId": "councillor-athy-corporation",
+   "start": "1816",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy edward tickle",
+   "officeId": "recorder-of-athy",
+   "startBy": "1833-10-04",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy hon. francis charles stanhope",
+   "officeId": "councillor-athy-corporation",
+   "start": "1822",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy john hamilton",
+   "officeId": "councillor-athy-corporation",
+   "start": "1822",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy john butler",
+   "officeId": "councillor-athy-corporation",
+   "start": "1822",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy john butler",
+   "officeId": "sovereign-athy",
+   "startBy": "1833-10-04",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy rev. f. s. french",
+   "officeId": "councillor-athy-corporation",
+   "start": "1826",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 athy lieutenant-colonel thomas fitzgerald",
+   "officeId": "councillor-athy-corporation",
+   "start": "1831",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-10-04",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p142"
+   ]
+  },
+  {
+   "person": "+mc1835 belturbet john moutray jones",
+   "officeId": "provost-belturbet",
+   "startBy": "1833-12-24",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p981"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow william browne",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow robert c. browne",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow thomas sterling berry",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow francis berry",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow m. p. berry",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow william fishbourne, senior",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow william fishbourne, junior",
+   "officeId": "sovereign-carlow",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow edward butler",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow henry butler",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow rev. f. e. trench",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow william wallace",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 carlow rev. john lever",
+   "officeId": "councillor-carlow-corporation",
+   "startBy": "1833-10-03",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p166"
+   ]
+  },
+  {
+   "person": "+mc1835 cork william wagget",
+   "officeId": "recorder-of-cork",
+   "startBy": "1833-10-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p34"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle john hickson",
+   "officeId": "sovereign-dingle",
+   "startBy": "1818",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p299"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle john hickson",
+   "officeId": "sovereign-dingle",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p299"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle john hickson",
+   "officeId": "recorder-of-dingle",
+   "start": "1820",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833-10-22",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle john townshend",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p299"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle rev. thomas townshend",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle rev. boyle townshend",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle richard townshend",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle samuel townshend",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle john hickson",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle samuel hickson",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle william baldwin",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 dingle thomas robinson",
+   "officeId": "councillor-dingle-corporation",
+   "startBy": "1833-10-22",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p300"
+   ]
+  },
+  {
+   "person": "+mc1835 drogheda john cooper",
+   "officeId": "treasurer-drogheda-corporation",
+   "start": "1815-04",
+   "startPrecision": "month",
+   "began": "elected",
+   "stillInPostOn": "1833-10-30",
+   "notes": [],
+   "title": "“The nominal treasurer”",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p819"
+   ]
+  },
+  {
+   "person": "+mc1835 drogheda ralph smyth",
+   "officeId": "treasurer-drogheda-corporation",
+   "startBy": "1833-10-30",
+   "notes": [],
+   "title": "“The actual treasurer”",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p819"
+   ]
+  },
+  {
+   "person": "123833",
+   "officeId": "recorder-of-dublin",
+   "start": "1828-03",
+   "startPrecision": "month",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "\"The Right Honble Frederick Shaw M.P.\", Recorder of Dublin (Calendar of Ancient Records of Dublin, vol. XVIII, 1922, contents)",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931846",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1800",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931850",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1805",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "125480",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1808",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "125407",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1808",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "\"Alderman Robert Shaw, M.P.\" in the assembly roll (Calendar of Ancient Records of Dublin, vol. XVI, 1913), member for Dublin from 1804, later baronet; one alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir thomas m'kenny",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1811",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "932983",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1816",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931852",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1817",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931854",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1817",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931855",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1819",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931856",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1820",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931857",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1820",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931858",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1821",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "Lord Mayor on Civgraph, whom the assembly rolls call alderman (Calendar of Ancient Records of Dublin, vols. XVI and XVIII); the report has no other alderman of the name",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir william whelan",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1823",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin charles palmer archer",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1823",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir george whiteford",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1824",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931568",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1825",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "the report prints this member as elected sheriff 1823; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin william dixon",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1827",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin arthur morrisson",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1829",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "931576",
+   "officeId": "alderman-dublin-corporation",
+   "start": "1830",
+   "startPrecision": "year",
+   "began": "elected",
+   "stillInPostOn": "1833",
+   "notes": [],
+   "matchedBy": "the report prints this member as elected sheriff 1827; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "919649",
+   "officeId": "treasurer-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "matchedBy": "alderman of the same council in the directory of 1820; the report has him alderman from 1818",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin john semple",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p29"
+   ]
+  },
+  {
+   "person": "932988",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as a past sheriff; Civgraph has one sheriff of the name, 1805–06 (the report's years before 1822 are one too early, by the dated elections in the assembly rolls)",
+   "citations": [
+    "mc1835-d1-p29"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin montiford j. hay",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p29"
+   ]
+  },
+  {
+   "person": "932989",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as a past sheriff; Civgraph has one sheriff of the name, 1805–06 (the report's years before 1822 are one too early, by the dated elections in the assembly rolls)",
+   "citations": [
+    "mc1835-d1-p29"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin henry charles sirr",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p29"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin richard manders",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p29"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin leonard ogilvy",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin hickman kearney",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "932290",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as a past sheriff; Civgraph has one sheriff of the name, 1808–09 (the report's years before 1822 are one too early, by the dated elections in the assembly rolls)",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "932291",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as a past sheriff; Civgraph has one sheriff of the name, 1809–10 (the report's years before 1822 are one too early, by the dated elections in the assembly rolls)",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "932294",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as a past sheriff; Civgraph has one sheriff of the name, 1810–11 (the report's years before 1822 are one too early, by the dated elections in the assembly rolls)",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "932296",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as a past sheriff; Civgraph has one sheriff of the name, 1812–13 (the report's years before 1822 are one too early, by the dated elections in the assembly rolls)",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin william long",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin robert white",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin william wood",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin george newcombe",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "932986",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1822; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin john lloyd",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931567",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1823; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931571",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1825; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931572",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1825; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931573",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1826; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931574",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1826; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931575",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1827; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931577",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1828; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931578",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1828; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931580",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1829; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931581",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1830; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931582",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1830; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "931584",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "the report prints this member as elected sheriff 1831; Civgraph has the sheriff of that year",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir george preston",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir george preston",
+   "officeId": "high-sheriff-dublin-city",
+   "startBy": "1832",
+   "began": "elected",
+   "notes": [],
+   "title": "High Sheriff for 1832–33",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir william wainwright lyner",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir william wainwright lyner",
+   "officeId": "high-sheriff-dublin-city",
+   "startBy": "1832",
+   "began": "elected",
+   "notes": [],
+   "title": "High Sheriff for 1832–33",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir drury jones dickinson",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir drury jones dickinson",
+   "officeId": "high-sheriff-dublin-city",
+   "startBy": "1833",
+   "began": "elected",
+   "notes": [],
+   "title": "High Sheriff for 1833–34",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir richard baker",
+   "officeId": "councillor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Sheriffs’ peer",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir richard baker",
+   "officeId": "high-sheriff-dublin-city",
+   "startBy": "1833",
+   "began": "elected",
+   "notes": [],
+   "title": "High Sheriff for 1833–34",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d1-p30"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin charles palmer archer",
+   "officeId": "mayor-dublin-corporation",
+   "startBy": "1832",
+   "notes": [],
+   "title": "Lord Mayor for 1832–33",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d2-p277"
+   ]
+  },
+  {
+   "person": "+mc1835 dublin sir george whiteford",
+   "officeId": "mayor-dublin-corporation",
+   "startBy": "1833",
+   "notes": [],
+   "title": "Lord Mayor for 1833–34",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-d2-p267"
+   ]
+  },
+  {
+   "person": "+mc1835 dundalk hon. john jocelyn",
+   "officeId": "councillor-dundalk-corporation",
+   "startBy": "1833-10-26",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p906"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon w. murray",
+   "officeId": "provost-dungannon",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon hon. francis knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon hon. vesey knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon rt hon. george knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon hon. and rev. charles knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon hon. and rev. edward knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon thomas knox hannyngton",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon rev. agnew vesey",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon robert lindsay",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon thomas knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon alexander stewart",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1818-09-30",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon rev. agmondisham vesey",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1832",
+   "end": "1832-09-05",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon hon. edmund sexton perry knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1832",
+   "end": "1832-09-05",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon hon. john henry knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1832",
+   "end": "1832-09-05",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon sir james m. strong",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1832",
+   "end": "1832-12-15",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon rev. james spencer knox",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1832",
+   "end": "1832-12-15",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 dungannon william stewart",
+   "officeId": "councillor-dungannon-corporation",
+   "startBy": "1832",
+   "end": "1832-12-15",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p912"
+   ]
+  },
+  {
+   "person": "+mc1835 ennis richard kenny",
+   "officeId": "vice-provost-ennis",
+   "startBy": "1825",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p313"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick hon. j. p. vereker",
+   "officeId": "mayor-limerick-city",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick carew smyth",
+   "officeId": "recorder-of-limerick",
+   "start": "1820",
+   "startPrecision": "year",
+   "began": "appointed",
+   "stillInPostOn": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick d. f. g. mahony",
+   "officeId": "chamberlain-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick d. f. g. mahony",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick henry watson",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john crips",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick thomas jervis",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick philip smith",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick joseph crips",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick arthur vincent",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick francis lloyd",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick edmond morony",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john vereker",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick joseph gabbett",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick nicholas mahon",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick vere hunt",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick henry rose",
+   "officeId": "alderman-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick edward parker",
+   "officeId": "town-clerk-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick george maunsel",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john westropp",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick edward morony, jun.",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick james o'grady",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick bryan mcmahon",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick george gough",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick henry browne",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick hon. george massey",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick w. c. purdon",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick thomas grady",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick arthur brereton",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick edward parker",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick captain john vereker",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick daniel gabbett",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john wallace",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick joseph sargent",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick william gibson",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john s. t. piercy",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick ralph evans",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick garrett h. fitzgerald",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick andrew james watson",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john wilkinson",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p361"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick amor vereker",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick george lloyd",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick ralph westropp",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick rev. james crampton",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john vereker, jun.",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick rev. w. waller",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick james e. d'estem",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick robert george maunsel",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john b. westropp",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick william hunt",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick w. m. piercy",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick john standish",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick william furlong",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick henry vereker",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick henry mahon",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick ralph w. brereton",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick thomas g. coppinger",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 limerick eyre smyth",
+   "officeId": "councillor-limerick-corporation",
+   "startBy": "1833-10",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p362"
+   ]
+  },
+  {
+   "person": "+mc1835 maryborough arthur moore moss",
+   "officeId": "burgomaster-maryborough",
+   "start": "1829",
+   "startPrecision": "year",
+   "end": "1830",
+   "endPrecision": "year",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p204"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan hon. richard westenra",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan captain richard westenra",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan dacre hamilton",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan alexander fleming",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan arthur g. lewis",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan alexander king",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan maurice burnell",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan thomas wright",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 monaghan john hatchell",
+   "officeId": "councillor-monaghan-corporation",
+   "startBy": "1833-09-20",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a2-p941"
+   ]
+  },
+  {
+   "person": "+mc1835 naas hon. and rev. george bourke",
+   "officeId": "councillor-naas-corporation",
+   "startBy": "1833-09-17",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p214"
+   ]
+  },
+  {
+   "person": "+mc1835 naas hon. robert bourke",
+   "officeId": "councillor-naas-corporation",
+   "startBy": "1833-09-17",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p214"
+   ]
+  },
+  {
+   "person": "+mc1835 naas william browne",
+   "officeId": "councillor-naas-corporation",
+   "startBy": "1833-09-17",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p214"
+   ]
+  },
+  {
+   "person": "+mc1835 naas samuel hall",
+   "officeId": "councillor-naas-corporation",
+   "startBy": "1833-09-17",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p214"
+   ]
+  },
+  {
+   "person": "+mc1835 naas robert davis",
+   "officeId": "councillor-naas-corporation",
+   "startBy": "1833-09-17",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p214"
+   ]
+  },
+  {
+   "person": "+mc1835 naas joseph bourke",
+   "officeId": "sovereign-naas",
+   "startBy": "1832-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p219"
+   ]
+  },
+  {
+   "person": "+mc1835 naas hon. and rev. george theobald bourke",
+   "officeId": "portreeve-naas",
+   "startBy": "1832-09-29",
+   "notes": [],
+   "title": "Portreeve (Provost)",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p219"
+   ]
+  },
+  {
+   "person": "+mc1835 naas john connor",
+   "officeId": "portreeve-naas",
+   "startBy": "1832-09-29",
+   "stillInPostOn": "1833-09-17",
+   "notes": [],
+   "title": "Portreeve (Provost)",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p219"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington william dawson",
+   "officeId": "councillor-portarlington-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington jonathan d. clarke",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1795-10",
+   "startPrecision": "month",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington jonathan d. clarke",
+   "officeId": "recorder-of-portarlington",
+   "start": "1795",
+   "startPrecision": "year",
+   "began": "appointed",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p248"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington sir henry parnell",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1802-12-30",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington james jocelyn",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1802-12-30",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington rev. james stannus",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1812-06-29",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington rev. richard clarke",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1812-06-29",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington rev. richard clarke",
+   "officeId": "sovereign-portarlington",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington hon. lionel dawson",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1813-06-28",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington thomas stannus",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1821-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington hon. john lionel dawson",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1824-10-04",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington james deane",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1830-08-06",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 portarlington joseph hart",
+   "officeId": "councillor-portarlington-corporation",
+   "start": "1832-06-25",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p247"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee maurice o'connor",
+   "officeId": "provost-tralee",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee rev. barry denny",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee rev. robert day denny",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee rev. arthur b. rowan",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee pierce chute",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee caleb chute",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee rev. henry denny",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee j. j. hickson",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee william denny",
+   "officeId": "councillor-tralee-corporation",
+   "startBy": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee john bateman",
+   "officeId": "councillor-tralee-corporation",
+   "start": "1833-02",
+   "startPrecision": "month",
+   "began": "elected",
+   "stillInPostOn": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee john hurly",
+   "officeId": "councillor-tralee-corporation",
+   "start": "1833-02",
+   "startPrecision": "month",
+   "began": "elected",
+   "stillInPostOn": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tralee arthur blennerhassett",
+   "officeId": "councillor-tralee-corporation",
+   "start": "1833-02",
+   "startPrecision": "month",
+   "began": "elected",
+   "stillInPostOn": "1833-10-17",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p422"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam richard savage",
+   "officeId": "sovereign-tuam",
+   "startBy": "1833-09-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p442"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam major wm. burke",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1815-06-23",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam charles blake",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1816-12-17",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam paul mannion",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1817-04-26",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam john f. brown",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1817-04-26",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam john martin",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1822-01-23",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam myles egan",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1822-09-23",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam thomas browne",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1822-10-14",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam james henderson",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1824-01-12",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam richard savage",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1826-09-11",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam thomas keary",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1829-02-14",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam dennis kirwan",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1831-08-05",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam patrick s. keary",
+   "officeId": "councillor-tuam-corporation",
+   "start": "1832-08-07",
+   "startPrecision": "day",
+   "stillInPostOn": "1833-09-11",
+   "notes": [],
+   "title": "Free Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p432"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam charles blake",
+   "officeId": "sovereign-tuam",
+   "startBy": "1820",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p437"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam john burke",
+   "officeId": "sovereign-tuam",
+   "startBy": "1821",
+   "stillInPostOn": "1822",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p440"
+   ]
+  },
+  {
+   "person": "+mc1835 tuam thomas savage",
+   "officeId": "sovereign-tuam",
+   "startBy": "1824",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a1-p436"
+   ]
+  }
+ ],
+ "dated": [
+  {
+   "file": "council-directories.json",
+   "id": "sovereign-athlone:919654:by-1820",
+   "personId": "919654",
+   "officeId": "sovereign-athlone",
+   "was": {
+    "startBy": "1820"
+   },
+   "start": "1816",
+   "startPrecision": "year",
+   "end": "1826",
+   "endPrecision": "year",
+   "ended": null,
+   "citations": [
+    "mc1835-a1-p126"
+   ]
+  },
+  {
+   "file": "council-directories.json",
+   "id": "alderman-dublin-corporation:919650:by-1820",
+   "personId": "919650",
+   "officeId": "alderman-dublin-corporation",
+   "was": {
+    "startBy": "1820"
+   },
+   "start": "1800",
+   "startPrecision": "year",
+   "began": "elected",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "file": "council-directories.json",
+   "id": "alderman-dublin-corporation:919649:by-1820",
+   "personId": "919649",
+   "officeId": "alderman-dublin-corporation",
+   "was": {
+    "startBy": "1820"
+   },
+   "start": "1818",
+   "startPrecision": "year",
+   "began": "elected",
+   "citations": [
+    "mc1835-d1-p24"
+   ]
+  },
+  {
+   "file": "books-old-mayors.json",
+   "id": "sheriff-dublin-city:932301:by-1814",
+   "personId": "932301",
+   "officeId": "sheriff-dublin-city",
+   "was": {
+    "startBy": "1814"
+   },
+   "citations": [
+    "mc1835-d1-p24"
+   ],
+   "readerNote": "source_mc1835-not-sheriff"
+  }
+ ],
+ "notices": {
+  "mc1835-a1-p126": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 126",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "126",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 126"
+  },
+  "mc1835-a1-p127": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 127",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "127",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 127"
+  },
+  "mc1835-a1-p135": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 135",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "135",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 135"
+  },
+  "mc1835-a1-p142": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 142",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "142",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 142"
+  },
+  "mc1835-a1-p166": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 166",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "166",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 166"
+  },
+  "mc1835-a1-p204": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 204",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "204",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 204"
+  },
+  "mc1835-a1-p214": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 214",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "214",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 214"
+  },
+  "mc1835-a1-p219": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 219",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "219",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 219"
+  },
+  "mc1835-a1-p247": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 247",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "247",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 247"
+  },
+  "mc1835-a1-p248": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 248",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "248",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 248"
+  },
+  "mc1835-a1-p299": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 299",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "299",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 299"
+  },
+  "mc1835-a1-p300": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 300",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "300",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 300"
+  },
+  "mc1835-a1-p313": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 313",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "313",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 313"
+  },
+  "mc1835-a1-p34": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 34",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "34",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 34"
+  },
+  "mc1835-a1-p361": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 361",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "361",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 361"
+  },
+  "mc1835-a1-p362": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 362",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "362",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 362"
+  },
+  "mc1835-a1-p422": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 422",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "422",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 422"
+  },
+  "mc1835-a1-p432": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 432",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "432",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 432"
+  },
+  "mc1835-a1-p436": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 436",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "436",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 436"
+  },
+  "mc1835-a1-p437": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 437",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "437",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 437"
+  },
+  "mc1835-a1-p440": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 440",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "440",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 440"
+  },
+  "mc1835-a1-p442": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 442",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "442",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 442"
+  },
+  "mc1835-a2-p819": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 819",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245190-1001",
+   "page": "819",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 819"
+  },
+  "mc1835-a2-p906": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 906",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245190-1001",
+   "page": "906",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 906"
+  },
+  "mc1835-a2-p912": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 912",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245190-1001",
+   "page": "912",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 912"
+  },
+  "mc1835-a2-p941": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 941",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245190-1001",
+   "page": "941",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 941"
+  },
+  "mc1835-a2-p981": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 981",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245190-1001",
+   "page": "981",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 981"
+  },
+  "mc1835-d1-p24": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835), p. 24",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "24",
+   "citation": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835), p. 24"
+  },
+  "mc1835-d1-p29": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835), p. 29",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "29",
+   "citation": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835), p. 29"
+  },
+  "mc1835-d1-p30": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835), p. 30",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245186-1001",
+   "page": "30",
+   "citation": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835), p. 30"
+  },
+  "mc1835-d2-p267": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part II (1836), p. 267",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245304-1001",
+   "page": "267",
+   "citation": "Municipal Corporations (Ireland): Report on the City of Dublin, Part II (1836), p. 267"
+  },
+  "mc1835-d2-p277": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part II (1836), p. 277",
+   "publisher": null,
+   "url": "https://archive.org/details/op1245304-1001",
+   "page": "277",
+   "citation": "Municipal Corporations (Ireland): Report on the City of Dublin, Part II (1836), p. 277"
+  }
+ }
+}

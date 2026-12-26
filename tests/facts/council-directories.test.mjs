@@ -33,8 +33,11 @@ test('a directory shows who was in post, never when he took the office or left i
   const byGazette = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w68-gazette')));
   assert.deepEqual(byGazette.map((t) => t.id), ['commissioner-newry-board-of-guardians:918585:by-1924', 'commissioner-newry-no-1-rural-district-council:918585:by-1924',
     'commissioner-newry-no-2-rural-district-council:918585:by-1924', 'commissioner-warrenpoint-urban-district-council:918581:by-1923']);
+  // the Commissioners' report of 1835 prints the years of three terms (municipal-1835-offices.test.mjs)
+  const byReport = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w69-municipal-1835')));
+  assert.deepEqual(byReport.map((t) => t.id).sort(), ['alderman-dublin-corporation:919649:by-1820', 'alderman-dublin-corporation:919650:by-1820', 'sovereign-athlone:919654:by-1820']);
   for (const t of directoryOnly) {
-    if (byGazette.includes(t)) continue;
+    if (byGazette.includes(t) || byReport.includes(t)) continue;
     assert.ok(t.start === null && t.end === null && t.startBy, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
     if (t.stillInPostOn) assert.ok(YEARS.includes(t.stillInPostOn) && t.stillInPostOn > t.startBy, t.id);
