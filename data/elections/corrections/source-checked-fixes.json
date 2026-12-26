@@ -60,7 +60,7 @@
     "seanad-2020-official-2026-11-30": "Seanad General Election 2020: the five vocational panels checked count by count against the Seanad Returning Officer's count sheets and the results handbook (Houses of the Oireachtas, data.oireachtas.ie), and the two university seats against the handbook. Corrects the panel electorate and the University of Dublin electorate, adds the three Industrial and Commercial candidates the import left out, and corrects two party labels that a second source states.",
     "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29).",
     "ei-seanad-2026-11-29": "Seanad general elections of 1993 and 1997, held with the winners only: every candidate's first preferences from ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly), used with credit (owner, 29 Nov 2026), filled only where the page's winners are the members the Houses of the Oireachtas seat.",
-    "core-pdfs-2026-12-03": "Conflicts found by the core-PDFs pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
+    "journal-articles-2026-12-03": "Conflicts found by the journal-articles pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
     "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note).",
     "ina-locals-1991-2026-12-04": "The four 1991 local electoral areas imported with no candidates (Athlone in Westmeath, Drogheda Urban, Kilmacthomas, Manorhamilton), transcribed from the county and national papers' count reports read in the Irish Newspaper Archives (OCR text), each checked against a second paper and against IrelandElection.com, whose person ids they carry. IrelandElection.com's own figures had failed the fill rule of roi-local-2026-10-18 for all four; the papers settle each difference. Facts and citations only.",
     "w41-party-labels-2026-12-05": "Antrim Area B (local elections of 1977), shown under its import spreadsheet name (\"Lg77-ANT-Area-B\"), named as ARK Northern Ireland Elections names it and as its sibling areas are (owner approval, 5 Dec 2026).",
@@ -80,9 +80,9 @@
     "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
-    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
+    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the journal-articles extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
     "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Owner approval of 13 Dec 2026 (\"Research, fix if proved\"; both proved). Facts and citations only.",
-    "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only.",
+    "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the journal-articles extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only.",
     "w55-persons-2026-12-15": "Held labels and figures that the stage-5 journal articles questioned (w53 research, items A4, A6 and A7), settled on 15 Dec 2026 against the official results: Breand\u00e1n Mac Gearailt, Mid-Kerry 1985, stood without a party (Department of the Environment, Local Elections 1985, p. 76); the electorate of the European Parliament South constituency in 2009 was 802,696 (Department of the Environment, European Parliament Election Results 2009). Facts and citations only.",
     "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
@@ -274664,7 +274664,7 @@
       "sourceNote": "Gallagher's Irish Elections 1922-44 records Patrick O'Reilly as the County Cavan Farmers' Party candidate; the Houses of the Oireachtas members' database files him as Clann na Talmhan. Civgraph shows him as an Independent, as Gallagher's table groups him and ElectionsIreland gives him.",
       "category": "party",
       "operations": [],
-      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research: C:/Users/scomo/Documents/civgraph-sources/decisions-2026-10-30/Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
+      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research note Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
     },
     {
       "batch": "party-labels-followup-2026-10-30",
@@ -274686,7 +274686,7 @@
       "sourceNote": "Gallagher's Irish Elections 1922-44 records Patrick O'Reilly as the County Cavan Farmers' Party candidate; the Houses of the Oireachtas members' database files him as Clann na Talmhan. Civgraph shows him as an Independent, as Gallagher's table groups him and ElectionsIreland gives him.",
       "category": "party",
       "operations": [],
-      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research: C:/Users/scomo/Documents/civgraph-sources/decisions-2026-10-30/Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
+      "internalNote": "Owner decision 2026-10-30: O'Reilly stays Independent with a note (research note Q1-patrick-oreilly-cavan-1943-44.md). No reason field, so no correction note is added; sourceNote only. The Wikipedia count sidecar labels him Clann na Talmhan, but the displayed party is the flat file's (canonicalDailWikipediaParty prefers it)."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -274730,7 +274730,7 @@
       ],
       "reason": "Londonderry elected 7 members in 1973, not 6: Glenn Barr, Michael Canavan and Sheena Conn were elected at the last count with John Hume, Hugh Logue, Leslie Morrell and William Douglas, as the Chief Electoral Officer's result sheet gives (quota 8,308 on a valid poll of 66,463).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -274798,7 +274798,7 @@
       ],
       "reason": "Belfast West elected 6 members in 1973, not 5: 70,791 electors, 44,208 votes polled, 2,834 invalid, a valid poll of 41,374 and a quota of 5,911, as the Chief Electoral Officer's result sheet gives; the contest had carried the valid poll as its total poll. Hugh Smyth reached the quota at the second stage and was elected, not excluded, and Bob Cooper and Desmond Gillespie were elected at the last count. The West Belfast Loyalist Coalition of 1973 is named in this contest's note and on its three candidates' ballot descriptions; each keeps the party they held.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -274914,7 +274914,7 @@
       ],
       "reason": "Armagh's 1975 totals had been shifted one row: 90,640 electors, 61,399 votes polled, 2,011 invalid and 59,388 valid, with a quota of 7,424 for 7 seats, as the Chief Electoral Officer's result sheet gives. Alister Black, Thomas Carson, Herbert Whitten and Hugh News were elected with Seamus Mallon, Michael Armstrong and Douglas Hutchinson; Patrick O'Hanlon was not. Read from the booklet's page image: John Maginnis received 61.95 at the third stage (not 61.65), Alister Black had 6,188.22 after the fifth (not 6,188.29) and Paddy O'Hanlon 5,206.16 after the sixth (not 5,206.10).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
       "additionalSources": [
         {
           "title": "Convention Elections 1975: result sheets, p. 15",
@@ -274994,7 +274994,7 @@
       ],
       "reason": "Belfast West elected 6 members in 1975, not 5 (quota 5,103 on a valid poll of 35,720). Jean Coulter reached the quota and was elected, not excluded, and Bob Cooper, Joe Hendron and Hugh Smyth were elected at the last count with John Laird and Paddy Devlin, as the Chief Electoral Officer's result sheet gives; Desmond Gillespie was not elected. Jean Coulter stood in Belfast West on 1 May 1975 as an Official Unionist candidate of the United Ulster Unionist Council, not for Vanguard: the Chief Electoral Officer's results booklet, Walker, Elliott and Flackes and The Irish Press agree. Tom Conaty's label in Belfast West, 1 May 1975, is Independent: the Chief Electoral Officer's results booklet, Walker and The Irish News agree. He was chairman of the Central Citizens' Defence Committee, not a unionist.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -275129,7 +275129,7 @@
       ],
       "reason": "Armagh elected 7 members in 1982, not 8: 95,610 electors, 63,982 votes polled, 2,078 invalid and 61,904 valid, quota 7,739, as the Chief Electoral Officer's result sheet and summary sheet give. Hugh News was elected at the last count; Jim Speers was excluded at the eleventh stage and was not elected. Read from the booklet's page image: William Jeffrey had 1,942.20 after the second stage (not 1,942.00), and at the sixth stage (O'Hagan's exclusion) Tom French received 197.53 and Patrick O'Hanlon 107.54; the two transfers had been swapped. William Jeffrey received 136.20 at the second stage (McCusker's surplus), not 136.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Jim O'Hagan is Joseph Benignus O'Hagan, and Allister Black is Alister Black: the result booklet, the notice and Walker's volume agree on both. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Jim O'Hagan is Joseph Benignus O'Hagan, and Allister Black is Alister Black: the result booklet, the notice and Walker's volume agree on both. The name in the file (candidateName), which the person ids are keyed on, is unchanged.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 9",
@@ -276309,7 +276309,7 @@
       ],
       "reason": "Will Glendinning and Thomas Passmore were elected with Gerry Adams and Joe Hendron; William Dickson was not. The count here had stopped at the sixth stage: the seventh (Mary McMahon's votes) and eighth (Alex Maskey's votes) are added from the Chief Electoral Officer's result sheet, at the end of which Passmore had 5,165.55, Glendinning 5,163.20 and Dickson 4,918.60.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Rows are the imported rows unchanged except Status/Occurred_On_Count on Glendinning, Passmore, McMahon and Maskey, plus added count 7-8 rows; ids renumbered in file order."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Found by the ARK cross-check of 2026-10-29; supersedes the arithmetic/ARK proposal left out of that batch. Rows are the imported rows unchanged except Status/Occurred_On_Count on Glendinning, Passmore, McMahon and Maskey, plus added count 7-8 rows; ids renumbered in file order."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -276373,7 +276373,7 @@
       ],
       "reason": "Belfast South's 1982 totals had been garbled: 66,683 electors, 38,712 votes polled, 1,243 invalid, 37,469 valid and a quota of 6,245 for 5 seats, as the Chief Electoral Officer's result sheet gives. David Cook, Edgar Graham and Jim Kirkpatrick were elected with Martin Smyth and Stuart McCrea.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests."
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests."
     },
     {
       "batch": "ark-six-contests-2026-10-30",
@@ -276426,7 +276426,7 @@
       ],
       "reason": "Belfast East had 78,340 electors in 1975 (51,133 votes polled, a 65.27% poll), as the Chief Electoral Officer's result sheet gives; the contest had carried the 1982 electorate of 74,273. David Bleakley, Joshua Cardwell and Eileen Paisley were also elected with William Craig, Reg Empey and Oliver Napier; the contest had marked only three of its six members. William Elliott's label in Belfast East, 1 May 1975, is Independent, as the Chief Electoral Officer's results booklet, Walker and two newspapers print it; ARK has Independent Loyalist.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests.",
+      "internalNote": "Verification: official (Chief Electoral Officer result sheet, Internet Archive copy of eoni.org.uk, read from the page image). Left unresolved by the ARK cross-check of 2026-10-29; found while checking the six contests.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276497,7 +276497,7 @@
       ],
       "reason": "John Ferguson, Frank Millar and William Morgan were also elected for Belfast North at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. Tommy Lyttle's label in Belfast North, 28 June 1973, is Loyalist, as the Chief Electoral Officer's results booklet, Walker and The Irish Press print it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276559,7 +276559,7 @@
       ],
       "reason": "Nelson Elder, Herbert Kirk and Reginald Magee were also elected for Belfast South at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276616,7 +276616,7 @@
       ],
       "reason": "Norman Agnew, David Bleakley and Oliver Napier were also elected for Belfast East at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. William Annon's label in Belfast East, 28 June 1973, is Loyalist, as the Chief Electoral Officer's results booklet, Walker and the Irish Independent print it. Samuel Smyth's label in Belfast East, 28 June 1973, is Independent Loyalist, as the Chief Electoral Officer's results booklet and Walker print it and The Irish Press reported.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276684,7 +276684,7 @@
       ],
       "reason": "Austin Ardill, Kennedy Lindsay and Peter McLachlan were also elected for South Antrim at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 8 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276723,7 +276723,7 @@
       ],
       "reason": "Thomas Carson, Douglas Hutchinson and Hugh News were also elected for Armagh at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276770,7 +276770,7 @@
       ],
       "reason": "William Brownlow, Robert Campbell, Charles Mulholland and Bertie McConnell were also elected for North Down at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276809,7 +276809,7 @@
       ],
       "reason": "Cecil Harvey, Herbert Heslip and Eddie McGrady were also elected for South Down at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276857,7 +276857,7 @@
       ],
       "reason": "Thomas Daly, John Taylor and Harry West were also elected for Fermanagh and South Tyrone at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 2 of its 5 members elected. Jack Hassard's label in Fermanagh and South Tyrone, 28 June 1973, is Independent: the Chief Electoral Officer's results booklet and Walker agree. He had left the Northern Ireland Labour Party and was not a unionist candidate.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -276911,7 +276911,7 @@
       ],
       "reason": "Paddy Duffy and Aidan Larkin were also elected for Mid-Ulster at the 1973 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -276959,7 +276959,7 @@
       ],
       "reason": "William Annon, Lloyd Hall-Thompson and William Morgan were also elected for Belfast North at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. Noel Trimble's label in Belfast North, 1 May 1975, is Independent Loyalist, as the Chief Electoral Officer's results booklet, Walker and two newspapers print it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "w61-labels-1973-75-2026-12-22"
       ],
@@ -277005,7 +277005,7 @@
       ],
       "reason": "Thomas Burns was also elected for Belfast South at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277036,7 +277036,7 @@
       ],
       "reason": "David Allen and William Wright were also elected for North Antrim at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277067,7 +277067,7 @@
       ],
       "reason": "Kennedy Lindsay and George Morrison were also elected for South Antrim at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 6 of its 8 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277114,7 +277114,7 @@
       ],
       "reason": "John Brooke, Bertie McConnell, Charles Poots and John Taylor were also elected for North Down at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277170,7 +277170,7 @@
       ],
       "reason": "Brian Faulkner and Herbert Heslip were also elected for South Down at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected. Read from the booklet's page images: Peter (Edward H.) Brush held 6,520.56 at the fourth and fifth stages (not 6,520.46), and Anthony Williamson received 6.38 at the seventh stage, for 1,937.40 (not 6.83 and 1,937.46).",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Convention Elections 1975: result sheets, p. 19 and 20",
@@ -277205,7 +277205,7 @@
       ],
       "reason": "John McKay was also elected for Fermanagh and South Tyrone at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 5 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277236,7 +277236,7 @@
       ],
       "reason": "Michael Canavan and James McClure were also elected for Londonderry at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277293,7 +277293,7 @@
       ],
       "reason": "Paddy Duffy, Robert Overend and Esmond Thompson were also elected for Mid-Ulster at the 1975 Convention election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 3 of its 6 members elected. Mid-Ulster had 58,549 votes polled and 2,080 invalid (80,806 electors, 56,469 valid, quota 8,068); the contest had carried 61,549 and 5,080. Read from the booklet's page image: Duncan Pollock had 2,284.02 after the second stage (2,264 + 20.02), not 2,284.04.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Convention Elections 1975: result sheets, p. 25",
@@ -277344,7 +277344,7 @@
       ],
       "reason": "Roy Beggs, Cecil Cousley and Sean Neeson were also elected for North Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 8 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277375,7 +277375,7 @@
       ],
       "reason": "Dorothy Dunlop and Addie Morrow were also elected for Belfast East at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 6 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277438,7 +277438,7 @@
       ],
       "reason": "Paul Maguire, Paschal O'Hare and George Seawright were also elected for Belfast North at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 2 of its 5 members elected. Read from the booklet's page images: Joe Austin had 4,104.69 after the fifth and sixth stages (4,088.46 + 16.23), not 4,101.69, and George Seawright 6,119.08 at the fourteenth, not 61,119.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 14 and 16",
@@ -277488,7 +277488,7 @@
       ],
       "reason": "William Bleakes and John Cushnahan were also elected for North Down at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 6 of its 8 members elected. Read from the booklet's page image: Patrick Doherty had 2,567.73 after the sixth stage (2,566.73 + 1), the figure transferred at his exclusion, not 2,587.73.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "additionalSources": [
         {
           "title": "Northern Ireland Assembly Election 1982: Results Records, p. 20",
@@ -277530,7 +277530,7 @@
       ],
       "reason": "George Graham and Jim Wells were also elected for South Down at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277569,7 +277569,7 @@
       ],
       "reason": "Raymond Ferguson, Ivan Foster and Ken Maginnis were also elected for Fermanagh and South Tyrone at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 2 of its 5 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277600,7 +277600,7 @@
       ],
       "reason": "Gregory Campbell and Hugh Logue were also elected for Londonderry at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 5 of its 7 members elected.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30."
     },
     {
       "batch": "ni-booklets-sweep-2026-10-30",
@@ -277646,7 +277646,7 @@
       ],
       "reason": "Mary McSorley and Danny Morrison were also elected for Mid-Ulster at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 4 of its 6 members elected. John Dunlop stood for the United Ulster Unionist Party, not Vanguard: the book names him among the UUUP's twelve 1982 candidates (the other eleven are already UUUP here), and Wikipedia gives his party as the UUUP from 1975 to 1984. Francis McElwee's ninth-stage total was 6,334.80 (6,333.65 + 1.15), not minus 6,334.80.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
         "arith-audit-2026-11-11"
@@ -294995,7 +294995,7 @@
         },
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, p. 7",
-          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
           "accessed": "2026-11-11"
         }
@@ -307644,7 +307644,7 @@
       "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/newry-and-armagh.json",
       "source": {
         "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, p. 29",
-        "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+        "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
         "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
         "accessed": "2026-11-11"
       },
@@ -362487,7 +362487,7 @@
         },
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 34 (Strangford)",
-          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
           "kind": "official",
           "accessed": "2026-12-12"
@@ -365953,7 +365953,7 @@
       ]
     },
     {
-      "batch": "core-pdfs-2026-12-03",
+      "batch": "journal-articles-2026-12-03",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/1925-12-06/irish-free-state.json",
       "source": {
         "title": "John Coakley, 'Ireland's Unique Electoral Experiment: The Senate Election of 1925', Irish Political Studies 20(3) (2005), pp. 231-269, at pp. 239, 244, 263 and 266 (doi:10.1080/07907180500359327)",
@@ -457982,7 +457982,7 @@
       "additionalSources": [
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 24 (North Antrim)",
-          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
           "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
           "kind": "official",
           "accessed": "2026-12-12"
@@ -481006,7 +481006,7 @@
       "alsoBatches": [
         "w64-papers-2026-12-23"
       ],
-      "internalNote": "First preferences: William Redmond 6,623. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: William Redmond 6,623. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -481221,7 +481221,7 @@
       "alsoBatches": [
         "w64-papers-2026-12-23"
       ],
-      "internalNote": "First preferences: William Redmond 7,687. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: William Redmond 7,687. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -481508,7 +481508,7 @@
           "accessed": "2026-12-23"
         }
       ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Vincent Rice 6,575. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Vincent Rice 6,575. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026.",
       "alsoBatches": [
         "arith-audit-2026-11-11",
         "w64-papers-2026-12-23"
@@ -481895,7 +481895,7 @@
           "accessed": "2026-12-23"
         }
       ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Henry Harrison 1,919, John McCabe 1,610, Gerald Tench 315. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Henry Harrison 1,919, John McCabe 1,610, Gerald Tench 315. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026.",
       "alsoBatches": [
         "arith-audit-2026-11-11",
         "w64-papers-2026-12-23"
@@ -481954,7 +481954,7 @@
       ],
       "reason": "Billy Bell, Seamus Close and Gordon Mawhinney were also elected for South Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 7 of its 10 members elected. This Frank Millar is Frank Millar junior (born 1954), UUP candidate for South Antrim at the 1982 Assembly election and for Belfast West in 1987, not his father, who was elected for North Belfast as an Independent Unionist on the same day in 1982. Given the id 89297-jr, which the registry joins to his 1984 Belfast South Assembly by-election (Wikipedia: Frank Millar Jr). Nothing in the results changes. George Herron was not a candidate of the Ulster Unionist Party. The official sheet describes him as U.U. and the party's six candidates as O.U.P.; the Belfast News-Letter lists him twice as an Independent Unionist. Without his 1,797 votes the party has 188,277 votes, the 29.7% that articles on the election print for it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheet read on the page image; the News-Letter seen in search extracts of the Irish Newspaper Archives. Owner approval of 23 Dec 2026, on a second source.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheet read on the page image; the News-Letter seen in search extracts of the Irish Newspaper Archives. Owner approval of 23 Dec 2026, on a second source.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
         "w64-papers-2026-12-23"
@@ -482235,7 +482235,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: John Horgan 2,452. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: John Horgan 2,452. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482259,7 +482259,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: James Coburn 5,666. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: James Coburn 5,666. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482283,7 +482283,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: Richard McDonnell 1,142. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: Richard McDonnell 1,142. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",
@@ -482307,7 +482307,7 @@
           }
         }
       ],
-      "internalNote": "First preferences: John Keating 2,654. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+      "internalNote": "First preferences: John Keating 2,654. Found by stage 6 of the academic papers; owner approval of 23 Dec 2026."
     },
     {
       "batch": "w64-papers-2026-12-23",

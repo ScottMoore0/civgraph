@@ -2,7 +2,7 @@
  * The boundary level of a map layer: country, province, county, district, ward, townland or
  * small-area, or 'other' for thematic layers (habitats, zoning, settlements) whose labels name a
  * class, not an area. The rules are the styling plan's registry (OT22, PLAN.md section 2.1,
- * D:/civgraph-intake/batch4-2026-11-11/styling-plan/tools/classify.mjs), applied to the layer id
+ * classify.mjs), applied to the layer id
  * without its -vector/-alias suffix, then to its category. Pure.
  *
  * Used by the label-point build (tiles/label-points.mjs): only boundary levels get label points.

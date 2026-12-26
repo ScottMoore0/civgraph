@@ -2,7 +2,7 @@
 
 Generated: 2026-06-29T20:11:40.671Z
 
-This pack stages the five approved medium-priority D-drive queues for later Civgraph publication. It does **not** publish new website records, upload to IA/R2/CDN, or create runtime catalogue entries.
+This pack stages the five approved medium-priority queues for later Civgraph publication. It does **not** publish new website records, upload to IA/R2/CDN, or create runtime catalogue entries.
 
 ## Counts
 

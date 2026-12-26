@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The academic articles whose facts agree with Civgraph's, as citations (owner approval of 23 Dec 2026; w64-papers).
 
-The stage-6 comparison of 607 papers (core-pdfs-catalogue/stage6) found 4,453 rows, 3,297 separate facts, that agree
+The stage-6 comparison of 607 papers (journal-articles-catalogue/stage6) found 4,453 rows, 3,297 separate facts, that agree
 with a held record; the reading of 48 papers' page images added more. Each row becomes a reference: the article, its
 page and what of it agrees. Facts and references only; no text of an article is held and no figure changes.
 
@@ -40,7 +40,7 @@ EVENTS = os.path.join(REPO, 'data', 'elections', 'parties', 'party-events.json')
 BATCH, READ, TAG = 'journal-figures-2026-12-23', '2026-12-23', '@w64-papers'
 PREFIX = 'data/elections-source/data/elections/'
 PAGE = re.compile(r'[0-9ivxlc]+([-–][0-9ivxlc]+)?')
-BATCH_NOTE = ("Facts in 607 more of the owner's journal articles (the core-PDFs extraction, stage 6, 23 Dec 2026) that agree with "
+BATCH_NOTE = ("Facts in 607 more journal articles (the journal-articles extraction, stage 6, 23 Dec 2026) that agree with "
               'the contest they were compared with: figures by party, turnout and electorate, candidates and their votes, and who was '
               'elected. The figures an article gives for a whole election are in article-agreements.json, once for each election. A row '
               'that differs is listed for the owner and changes nothing. Subscription works: cited by author, title, journal, volume, '

@@ -15,7 +15,7 @@
  *
  * Examples:
  *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --map counties-ireland --limit 3
- *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --all --output D:/civgraph-feature-thumbnails
+ *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --all --output <folder>
  *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --map wards-1993 --root ../other-checkout
  *
  * --root names the checkout whose map mirror (data/maps/, not in the repository) holds the

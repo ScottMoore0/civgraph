@@ -6,7 +6,7 @@
         --checks <walker-1973-checks.json> --records <civgraph-records.sqlite> --report <dir> [--write]
 
 Source: B. M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18 (71) (1973),
-pp. 359-406, doi:10.1017/s0021121400025864, Tables 4-10 (the core-pdfs-catalogue stage-3 extraction,
+pp. 359-406, doi:10.1017/s0021121400025864, Tables 4-10 (the journal-articles-catalogue stage-3 extraction,
 walker-electorates.csv) and Tables 1-3 (walker-electorates-t1-3.csv, staged from the stage-2 extraction).
 Facts only, each cited to its table and printed page; no text of the article is held (owner's go,
 12 Dec 2026; Tables 1-3, owner's decisions D1-D4 of 12-13 Dec 2026; the journal extraction is an
@@ -347,8 +347,8 @@ def write_csv(path, rows, fields):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--staged', required=True, help='walker-electorates.csv (core-pdfs-catalogue stage3/import): Tables 4-10')
-    ap.add_argument('--staged-t13', required=True, help='walker-electorates-t1-3.csv (core-pdfs-catalogue stage3/import): Tables 1-3')
+    ap.add_argument('--staged', required=True, help='walker-electorates.csv (journal-articles-catalogue stage3/import): Tables 4-10')
+    ap.add_argument('--staged-t13', required=True, help='walker-electorates-t1-3.csv (journal-articles-catalogue stage3/import): Tables 1-3')
     ap.add_argument('--checks', required=True, help='walker-1973-checks.json: second sources and the owner\'s decisions')
     ap.add_argument('--records', required=True, help='a records build (its SQLite file), for the electorates held')
     ap.add_argument('--report', required=True, help='folder for the review lists')

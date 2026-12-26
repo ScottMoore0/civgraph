@@ -3,12 +3,12 @@
 each cited to its author, title, journal, volume, year, page and DOI; no text of an article is held.
 
 Inputs (staged extractions, outside the repository):
-  --stage3            core-pdfs-catalogue/stage3: the Irish political data yearbooks (Irish Political Studies,
+  --stage3            journal-articles-catalogue/stage3: the Irish political data yearbooks (Irish Political Studies,
                       EJPR Political Data Yearbook) 1988-2020 (facts.csv, import/office-tenures.csv,
                       import/party-facts.csv)
-  --irish-parliament  core-pdfs-catalogue/stage3-irish-parliament (the folder or its facts.csv): the national offices of the Kingdom of
+  --irish-parliament  journal-articles-catalogue/stage3-irish-parliament (the folder or its facts.csv): the national offices of the Kingdom of
                       Ireland, the rows the Irish Parliament import (import_irish_parliament.py) left aside
-  --stage4            core-pdfs-catalogue/stage4: the OCR'd articles (Hayton IHS 22, Kearney IHS 9,
+  --stage4            journal-articles-catalogue/stage4: the OCR'd articles (Hayton IHS 22, Kearney IHS 9,
                       McCracken IHS 3 before 1801; McColgan IHS 20 on the Provisional Government of 1922)
   --catalogue         the articles' catalogue (catalogue.sqlite), for DOIs
   --records           a records build (its SQLite file): the persons Civgraph holds, to match by evidence

@@ -1,8 +1,8 @@
 """The library catalogues the harvest pipeline knows, one profile each (Ex Libris Alma, public SRU).
 
-Generalised 28 Nov 2026 from the QUB pipeline (the QUB harvester of 20 Nov 2026 in the QUB harvest folder on the E: drive and the
-QUB scope labelling of 27 Nov 2026 in the qub-app intake folder on the D: drive). Every harvest is PRIVATE research intake:
-raw responses and parsed records stay on E:, nothing is published without the owner's approval.
+Generalised 28 Nov 2026 from the QUB pipeline (the QUB harvester of 20 Nov 2026 and the
+QUB scope labelling of 27 Nov 2026). Every harvest is PRIVATE research intake:
+raw responses and parsed records stay outside the repository, nothing is published without the owner's approval.
 
 A profile says:
   sru           the public Alma SRU endpoint (robots.txt of the host allows /view/sru, Crawl-delay 10)
