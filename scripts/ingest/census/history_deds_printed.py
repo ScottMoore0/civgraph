@@ -12,10 +12,14 @@ where the 1991 book gives none and the 1986 book does. Page is the printed page.
 prints it, without its footnote marks and "(pt.)"; a figure for several divisions together carries our own label.
 In 1986 and 1991 a division printed in two parts, one in a town and one outside it, is their sum, and Page gives both pages.
 One digit is unreadable: the females of Howth in 1991, printed 4,7?0; 4,750 is its persons less its males.
+
+roi-1936-ded-religion.csv is Volume 3, Part 1, Table 12 of 1936, the last census to print religion by DED. Its persons are
+those of Volume 1 for every DED. Seven of its figures do not show on the page and are blank, one of them on a map (the
+Presbyterians of Old Leighlin); none is filled from a total.
 """
 import json
 
-from history_entries import CC_BY, POPULATION, entry
+from history_entries import CC_BY, POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-deds.json'
@@ -71,6 +75,21 @@ def entries():
     return out
 
 
+def religions_1936():
+    geography, files, _, _ = CENSUSES[1936]
+    table = '1936 Volume 3 Part 1 Table 12'
+    drawn = {**where(1936, geography, files), 'csv': 'data/census/derived/roi-1936-ded-religion.csv', 'table': table}
+    printed = {'title': 'CSO, Census of Population 1936, Volume 3, Part 1, Table 12: religions in each District Electoral Division',
+               'url': REPORTS + 'census1936results/volume3/C_1936_VOL_3_Pt1_T12.pdf', 'licence': CC_BY}
+    return [entry(
+        f'roi-1936-{topic}-ded', f'{plain} 1936 (by District Electoral Division)', value=f'{column}_pct', label=f'{plain} (%)',
+        columns=['District', 'County', column, 'Population_1936', 'Page', f'{column}_pct'], keywords=['religion', plain.lower(), 'ded', '1936'],
+        source=printed, **drawn, year=1936, topic=topic, topicLabel=label, theme='religion', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
+        numeratorColumn=column, denominator={'column': 'Population_1936', 'label': 'people'},
+        **({'legendNote': 'The census calls them Protestant Episcopalians.'} if column == 'ChurchOfIreland' else {}))
+        for topic, label, column, breaks in RELIGIONS for plain in [label.split(' (')[0]]]
+
+
 def change(before, after, year, drawn, printed):
     value = f'Change_{before}_{after}_pct'
     return entry(
@@ -80,6 +99,6 @@ def change(before, after, year, drawn, printed):
 
 
 if __name__ == '__main__':
-    made = entries()
+    made = entries() + religions_1936()
     OUT.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT.name}: {len(made)} entries')

@@ -23,7 +23,7 @@ const once = (rows) => [...new Map(rows.map((r) => [JSON.stringify({ ...r, ...Ob
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
 
 test('every statistic names columns its CSV has, and says how boundaries were treated', () => {
-  assert.equal(entries.length, 22);
+  assert.equal(entries.length, 25);
   for (const entry of entries) {
     const { header } = parseCsv(read(entry.csv));
     for (const column of [entry.valueColumn, ...entry.tableColumns, ...entry.parts.map((p) => p.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
@@ -53,6 +53,26 @@ for (const [year, [drawn, off]] of Object.entries(DRAWN)) {
     assert.equal(new Set(rows.map((r) => r.County)).size, 26);
   });
 }
+
+test('religion by DED in 1936: the persons of Volume 1, the State totals of Volume 3, and nothing filled in', () => {
+  const own = entries.filter((e) => e.theme === 'religion');
+  assert.deepEqual(own.map((e) => e.valueColumn), ['Catholic_pct', 'ChurchOfIreland_pct', 'Presbyterian_pct']);
+  const rows = parseCsv(read(own[0].csv)).rows;
+  const key = (r) => [...PROVINCES.map((p) => r[`fid_${p}`]), r.Geography, r.District, r.County, r.Population_1936].join('|');
+  assert.deepEqual(rows.map(key), rowsOf(1936).map(key));
+  // The State's figures in Table 10 of the same volume, by constituency, which was read separately.
+  assert.deepEqual(['Catholic', 'ChurchOfIreland', 'Methodist'].map((c) => sum(rows, c)), [2773920, 145030, 9649]);
+  const parts = ['ChurchOfIreland', 'Presbyterian', 'Methodist', 'Others'];
+  const columns = ['Catholic', 'Other_religions', 'Other_religions_males', 'Other_religions_females', ...parts];
+  const unread = rows.flatMap((r) => columns.filter((c) => r[c] === '').map((c) => `${r.Geography}: ${c}`));
+  assert.deepEqual(unread, ['Old Leighlin: Presbyterian', 'Cullenwaine: Others', 'Clenor: Others', 'Doneraile: Others', 'Kilmeena: Other_religions_females', 'Fairymount: Other_religions_females', 'Tulsk: Other_religions']);
+  assert.equal(rows.find((r) => r.Geography === 'Old Leighlin').Presbyterian_pct, '');
+  for (const r of rows.filter((row) => columns.every((c) => row[c] !== ''))) {
+    assert.equal(Number(r.Catholic) + Number(r.Other_religions), Number(r.Population_1936), r.Geography);
+    assert.equal(Number(r.Other_religions_males) + Number(r.Other_religions_females), Number(r.Other_religions), r.Geography);
+    assert.equal(sum([r], 'ChurchOfIreland') + sum([r], 'Presbyterian') + sum([r], 'Methodist') + sum([r], 'Others'), Number(r.Other_religions), r.Geography);
+  }
+});
 
 test('the books of 1986 and 1991 agree on every division they both count', () => {
   // The 1991 book prints the 1986 figure beside its own.
