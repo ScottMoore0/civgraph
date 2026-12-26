@@ -1,4 +1,4 @@
-"""Religion by civil parish, 1891, 1901 and 1911: data/census/derived/ireland-<year>-parish-religion.csv.
+"""Religion by civil parish, 1891, 1901 and 1911: data/census/derived/ireland-<year>-parish-religion-<MADE>.csv.
 
 Printed as Table XXVIII (1891) and Table XXIX (1901, 1911) of the county books. The readings are not in git:
   PARISH_READINGS   one line a county book, json (page, name and figures of every printed row)
@@ -6,8 +6,11 @@ Every printed row carries eight sums: males and females to persons in all and in
 groups to the parish's males and females. A row that does not add up is
 in the table and named in its Unclear column, and no map uses it.
 
-A parish on the map (civil-parishes-<province>, by its id) takes the row of its name in its county; one that lies in
+A parish on the map (civil-parishes-<province>, by its area_id) takes the row of its name in its county; one that lies in
 two counties, or is printed in two parts, is their sum, and has no figure unless every part was read.
+
+The map's own id is not enough: four ids each name two parishes (19 is Clonduff and Comber), and the files made
+before 26 Dec 2026 gave both the sum of the two.
 """
 import collections
 import csv
@@ -30,6 +33,8 @@ GROUPS = [('Catholic', 'catholic'), ('ChurchOfIreland', 'protestant_episcopalian
           ('Methodist', 'methodist'), ('OtherReligion', 'all_others')]
 YEARS = ('1891', '1901', '1911')
 PROVINCES = ('Connacht', 'Leinster', 'Munster', 'Ulster')
+# A file on the CDN is never overwritten: a table made again has a new date in its name.
+MADE = '2026-12-26'
 
 
 def fold(name):
@@ -94,11 +99,23 @@ def tables(d):
     return [(p, w) for p, w in out if p]
 
 
+def area_ids(ids, names):
+    """An id of its own for every parish, as the tiles carry it (areaIds, packages/maps-pipeline/src/area-ids.mjs): the
+    map's id, or "<id>-<name>" where two parishes of different names share it. One parish drawn on two provinces' maps
+    keeps its one id."""
+    key = lambda name: re.sub(r'[^a-z0-9]+', '-', ''.join(c for c in unicodedata.normalize('NFD', name if isinstance(name, str) else '') if not unicodedata.combining(c)).lower()).strip('-')
+    named = collections.defaultdict(set)
+    for i, name in zip(ids, names):
+        named[i].update([key(name)] if key(name) else [])
+    return [f'{i}-{key(name)}' if len(named[i]) > 1 else str(i) for i, name in zip(ids, names)]
+
+
 def the_map(maps):
     # the checkout may hold only the lighter copy of a province's file: the same parishes and ids, simpler lines
     held = lambda p: next(f for f in (maps / f'Parishes{p}.fgb', maps / f'Parishes{p}-lod1.fgb') if f.exists())
     parts = [gpd.read_file(held(p))[['id', 'name_en', 'geometry']].assign(province=p) for p in PROVINCES]
     parishes = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=parts[0].crs).to_crs(29902)
+    parishes['id'] = area_ids(parishes['id'], parishes['name_en'])
     counties = gpd.read_file(maps / 'Counties_Ireland_1915_2026-11-21.fgb').to_crs(29902)
     baronies = gpd.read_file(maps / 'Baronies_AllIreland.fgb').to_crs(29902)
     return parishes, counties, baronies
@@ -129,7 +146,7 @@ def likeness(row, choice, expected):
 def place(rows, choices, expected, by_name=False):
     """The parish of each printed row, or None. Both lists run in alphabetical order, so the best joint placing that
     keeps the order is taken, and a row is then kept only where its name is near enough, or its people settle it."""
-    choices = sorted(choices, key=lambda c: (fold(c['name']), c['id']))
+    choices = sorted(choices, key=lambda c: (fold(c['name']), int(c['id'].split('-')[0])))
     n, m = len(rows), len(choices)
     fit = [[likeness(r, c, expected) for c in choices] for r in rows]
     if by_name:
@@ -260,9 +277,12 @@ def main(readings, maps, townlands, out, say=print):
             catholic[(i, year)] = sum(r['v'].get('catholic', 0) for x in m.values() for r, *_ in x)
         if not last:
             continue
-        table = []
+        table, provinces = [], collections.defaultdict(list)
         for p in parishes:
-            mine = got.get(p['id'])
+            provinces[p['id']].append(p['province'])
+        for p in parishes:
+            # one row an area: a parish drawn on two provinces' maps names both
+            mine = got.get(p['id']) if p['province'] == provinces[p['id']][0] else None
             if not mine:
                 continue
             rows = [x for c in mine.values() for x in c]
@@ -289,7 +309,7 @@ def main(readings, maps, townlands, out, say=print):
                 shares = abs(100 * v['catholic'] / max(1, v['persons']) - 100 * catholic.get((p['id'], y), 0) / n)
                 doubtful = doubtful or not (.5 if sure_name else .62) <= ratio <= (2 if sure_name else 1.6) or shares > 25
             why = [*(['row does not add up'] if not all(sure(r) for r, *_ in rows) else []), *(['part of the parish not read'] if missing else []), *(['very different in the next census'] if doubtful else [])]
-            e = {'id': p['id'], 'Geography': p['name'], 'Barony': p['barony'], 'County': ', '.join(sorted(c.title() for c in mine)), 'Province': p['province'],
+            e = {'area_id': p['id'], 'Geography': p['name'], 'Barony': p['barony'], 'County': ', '.join(sorted(c.title() for c in mine)), 'Province': ', '.join(provinces[p['id']]),
                  'Persons': v['persons'], 'Males': v['males'], 'Females': v['females']}
             for column, key in GROUPS:
                 e[column] = v[key]
@@ -298,9 +318,10 @@ def main(readings, maps, townlands, out, say=print):
             e['Unclear'] = '; '.join(why)
             e['Pages'] = ' '.join(f"{c.title()}:{'+'.join(sorted({str(r['page'] + PAGE_SHIFT.get((c, year), 0)) for r, *_ in x}, key=int))}" for c, x in mine.items())
             table.append(e)
-        table.sort(key=lambda e: (e['County'], e['Geography'], e['id']))
+        table.sort(key=lambda e: (e['County'], e['Geography'], int(e['area_id'].split('-')[0])))
+        assert len({e['area_id'] for e in table}) == len(table), 'a parish twice'
         if table:
-            with open(out / f'ireland-{year}-parish-religion.csv', 'w', encoding='utf-8', newline='') as f:
+            with open(out / f'ireland-{year}-parish-religion-{MADE}.csv', 'w', encoding='utf-8', newline='') as f:
                 w = csv.DictWriter(f, list(table[0]), lineterminator='\n')
                 w.writeheader()
                 w.writerows(table)

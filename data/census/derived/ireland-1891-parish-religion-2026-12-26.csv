@@ -1,4 +1,4 @@
-id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIreland,Presbyterian,Methodist,OtherReligion,Catholic_pct,ChurchOfIreland_pct,Presbyterian_pct,Methodist_pct,OtherReligion_pct,Unclear,Pages
+area_id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIreland,Presbyterian,Methodist,OtherReligion,Catholic_pct,ChurchOfIreland_pct,Presbyterian_pct,Methodist_pct,OtherReligion_pct,Unclear,Pages
 71,Aghagallon,Massereene Upper,Antrim,Ulster,2126,1037,1089,1473,571,28,29,25,69.29,26.86,1.32,1.36,1.18,,Antrim:116
 72,Aghalee,Massereene Upper,Antrim,Ulster,857,400,457,105,655,46,29,22,12.25,76.43,5.37,3.38,2.57,,Antrim:116
 73,Ahoghill,Toome Lower,Antrim,Ulster,7315,3452,3863,678,872,5182,34,549,9.27,11.92,70.84,0.46,7.51,,Antrim:116
@@ -521,8 +521,8 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 15,Bright,Lecale Upper,Down,Ulster,932,474,458,580,233,70,3,46,62.23,25.0,7.51,0.32,4.94,,Down:93
 16,Castleboy,Ards Upper,Down,Ulster,499,234,265,224,108,164,0,3,44.89,21.64,32.87,0.0,0.6,,Down:93
 17,Clonallan,"Iveagh Upper, Upper Half",Down,Ulster,3184,1520,1664,2689,207,270,13,5,84.45,6.5,8.48,0.41,0.16,,Down:93
-19,Clonduff,"Iveagh Upper, Lower Half",Down,Ulster,10178,4841,5337,3081,1041,4877,99,1080,30.27,10.23,47.92,0.97,10.61,,Down:93
-19,Comber,Castlereagh Lower,Down,Ulster,10178,4841,5337,3081,1041,4877,99,1080,30.27,10.23,47.92,0.97,10.61,,Down:93
+19-clonduff,Clonduff,"Iveagh Upper, Lower Half",Down,Ulster,4106,1924,2182,2817,302,867,1,119,68.61,7.36,21.12,0.02,2.9,,Down:93
+19-comber,Comber,Castlereagh Lower,Down,Ulster,6072,2917,3155,264,739,4010,98,961,4.35,12.17,66.04,1.61,15.83,,Down:93
 20,Donaghadee,Ards Lower,Down,Ulster,5050,2232,2818,98,1346,3212,283,111,1.94,26.65,63.6,5.6,2.2,,Down:93
 21,Donaghcloney,"Iveagh Lower, Upper Half",Down,Ulster,3892,1956,1936,260,2215,1266,77,74,6.68,56.91,32.53,1.98,1.9,,Down:93
 22,Donaghmore,"Iveagh Upper, Upper Half",Down,Ulster,1704,861,843,819,246,604,14,21,48.06,14.44,35.45,0.82,1.23,,Down:93
@@ -535,11 +535,11 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 30,Drumgooland,"Iveagh Upper, Lower Half",Down,Ulster,5308,2524,2784,2440,909,1769,0,190,45.97,17.13,33.33,0.0,3.58,,Down:93
 31,Dundonald,Castlereagh Lower,Down,Ulster,1049,536,513,42,183,772,32,20,4.0,17.45,73.59,3.05,1.91,,Down:93
 32,Dunsfort,Lecale Lower,Down,Ulster,850,421,429,675,111,42,0,22,79.41,13.06,4.94,0.0,2.59,,Down:93
-33,Garvaghy,"Iveagh Upper, Lower Half",Down,Ulster,3387,1629,1758,1194,805,1220,10,158,35.25,23.77,36.02,0.3,4.66,,Down:93
+33-garvaghy,Garvaghy,"Iveagh Upper, Lower Half",Down,Ulster,2183,1044,1139,793,326,949,1,114,36.33,14.93,43.47,0.05,5.22,,Down:93
 34,Grey Abbey,Ards Lower,Down,Ulster,2043,953,1090,83,432,1244,11,273,4.06,21.15,60.89,0.54,13.36,,Down:93
 35,Hillsborough,"Iveagh Lower, Upper Half",Down,Ulster,2934,1417,1517,163,1448,1104,54,165,5.56,49.35,37.63,1.84,5.62,,Down:93
 36,Holywood,Castlereagh Lower,Down,Ulster,11980,5264,6716,1235,3827,5395,594,929,10.31,31.94,45.03,4.96,7.75,,Down:93
-33,Inch,Lecale Lower,Down,Ulster,3387,1629,1758,1194,805,1220,10,158,35.25,23.77,36.02,0.3,4.66,,Down:93
+33-inch,Inch,Lecale Lower,Down,Ulster,1204,585,619,401,479,271,9,44,33.31,39.78,22.51,0.75,3.65,,Down:93
 38,Inishargy,Ards Upper,Down,Ulster,1705,783,922,427,345,817,52,64,25.04,20.23,47.92,3.05,3.75,,Down:93
 39,Kilbroney,"Iveagh Upper, Upper Half",Down,Ulster,2900,1288,1612,2141,458,276,9,16,73.83,15.79,9.52,0.31,0.55,,Down:93
 40,Kilclief,Lecale Lower,Down,Ulster,542,264,278,461,64,17,0,0,,,,,,row does not add up,Down:93
@@ -701,8 +701,8 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 575,Claregalway,DUNKELLIN,Galway,Connacht,2085,1027,1058,2076,9,0,0,0,99.57,0.43,0.0,0.0,0.0,,Galway:165
 576,Clonbern,BALLYMOE,Galway,Connacht,1847,914,933,1838,9,0,0,0,99.51,0.49,0.0,0.0,0.0,,Galway:165
 577,Clonfert,LONGFORD,Galway,Connacht,1863,961,902,1675,133,52,1,2,89.91,7.14,2.79,0.05,0.11,,Galway:165
-578,Clonkeen,TIAQUIN,Galway,Connacht,2208,1168,1040,2069,107,23,9,0,93.7,4.85,1.04,0.41,0.0,,Galway:165
-578,Clontuskert,CLONMACNOWEN,Galway,Connacht,2208,1168,1040,2069,107,23,9,0,93.7,4.85,1.04,0.41,0.0,,Galway:165
+578-clonkeen,Clonkeen,TIAQUIN,Galway,Connacht,796,424,372,796,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Galway:165
+578-clontuskert,Clontuskert,CLONMACNOWEN,Galway,Connacht,1412,744,668,1273,107,23,9,0,90.16,7.58,1.63,0.64,0.0,,Galway:165
 580,Cummer,CLARE,Galway,Connacht,957,480,477,950,7,0,0,0,99.27,0.73,0.0,0.0,0.0,,Galway:165
 581,Donaghpatrick,CLARE,Galway,Connacht,1422,711,711,1422,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Galway:165
 582,Donanaghta,LONGFORD,Galway,Connacht,617,330,287,579,38,0,0,0,93.84,6.16,0.0,0.0,0.0,,Galway:165
@@ -713,12 +713,9 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 587,Fohanagh,KILCONNELL,Galway,Connacht,624,323,301,573,45,5,0,1,91.83,7.21,0.8,0.0,0.16,,Galway:165
 588,Grange,KILCONNELL,Galway,Connacht,379,185,194,373,6,0,0,0,98.42,1.58,0.0,0.0,0.0,,Galway:165
 589,Inishbofin,BALLYNAHINCH,Galway,Connacht,997,511,486,996,1,0,0,0,99.9,0.1,0.0,0.0,0.0,,Galway:165
-590,Inisheer,ARAN,Galway,Connacht,455,254,201,446,9,0,0,0,98.02,1.98,0.0,0.0,0.0,,Galway:165
-590,Inisheer,ARAN,Galway,Munster,455,254,201,446,9,0,0,0,98.02,1.98,0.0,0.0,0.0,,Galway:165
-591,Inishmaan,ARAN,Galway,Connacht,456,240,216,456,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Galway:165
-591,Inishmaan,ARAN,Galway,Munster,456,240,216,456,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Galway:165
-592,Inishmore,ARAN,Galway,Connacht,1996,1048,948,1930,61,3,0,2,96.69,3.06,0.15,0.0,0.1,,Galway:165
-592,Inishmore,ARAN,Galway,Munster,1996,1048,948,1930,61,3,0,2,96.69,3.06,0.15,0.0,0.1,,Galway:165
+590,Inisheer,ARAN,Galway,"Connacht, Munster",455,254,201,446,9,0,0,0,98.02,1.98,0.0,0.0,0.0,,Galway:165
+591,Inishmaan,ARAN,Galway,"Connacht, Munster",456,240,216,456,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Galway:165
+592,Inishmore,ARAN,Galway,"Connacht, Munster",1996,1048,948,1930,61,3,0,2,96.69,3.06,0.15,0.0,0.1,,Galway:165
 593,Isertkelly,LOUGHREA,Galway,Connacht,62,33,29,61,1,0,0,0,98.39,1.61,0.0,0.0,0.0,,Galway:165
 594,Kilbeacanty,KILTARTAN,Galway,Connacht,1558,805,753,1552,6,0,0,0,99.61,0.39,0.0,0.0,0.0,,Galway:165
 519,Kilbegnet,BALLYMOE,Galway,Connacht,1823,905,918,1800,18,1,0,4,,,,,,part of the parish not read,Galway:165
@@ -994,8 +991,7 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 1487,Ballytobin,KELLS,Kilkenny,Leinster,306,146,160,263,39,0,4,0,85.95,12.75,0.0,1.31,0.0,,Kilkenny:87
 1488,Blackrath,GOWRAN,Kilkenny,Leinster,262,139,123,239,18,5,0,0,91.22,6.87,1.91,0.0,0.0,,Kilkenny:87
 1489,Blanchvilleskill,GOWRAN,Kilkenny,Leinster,69,34,35,58,0,11,0,0,84.06,0.0,15.94,0.0,0.0,,Kilkenny:87
-1490,Borrismore,GALMOY,Kilkenny,Leinster,77,37,40,72,5,0,0,0,93.51,6.49,0.0,0.0,0.0,,Kilkenny:87
-1490,Borrismore,GALMOY,Kilkenny,Munster,77,37,40,72,5,0,0,0,93.51,6.49,0.0,0.0,0.0,,Kilkenny:87
+1490,Borrismore,GALMOY,Kilkenny,"Leinster, Munster",77,37,40,72,5,0,0,0,93.51,6.49,0.0,0.0,0.0,,Kilkenny:87
 1491,Burnchurch,SHILLELOGHER,Kilkenny,Leinster,367,189,178,349,12,6,0,0,95.1,3.27,1.63,0.0,0.0,,Kilkenny:87
 1492,Callan,CALLAN,Kilkenny,Leinster,2610,1236,1374,2575,34,0,0,1,98.66,1.3,0.0,0.0,0.04,,Kilkenny:87
 1493,Castlecomer,FASSADININ,Kilkenny,Leinster,5857,2972,2885,5175,628,2,39,13,88.36,10.72,0.03,0.67,0.22,,Kilkenny:87
@@ -1078,8 +1074,7 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 1592,Sheffin,GALMOY,Kilkenny,Leinster,240,124,116,234,6,0,0,0,97.5,2.5,0.0,0.0,0.0,,Kilkenny:88
 1593,Stonecarthy,SHILLELOGHER,Kilkenny,Leinster,225,104,121,195,25,0,5,0,86.67,11.11,0.0,2.22,0.0,,Kilkenny:88
 1594,The Rower,IDA,Kilkenny,Leinster,1642,817,825,1601,40,0,1,0,97.5,2.44,0.0,0.06,0.0,,Kilkenny:88
-1596,Tibberaghny,IVERK,Kilkenny,Leinster,128,58,70,128,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Kilkenny:88
-1596,Tibberaghny,IVERK,Kilkenny,Munster,128,58,70,128,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Kilkenny:88
+1596,Tibberaghny,IVERK,Kilkenny,"Leinster, Munster",128,58,70,128,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Kilkenny:88
 1597,Tiscoffin,GOWRAN,Kilkenny,Leinster,563,279,284,563,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Kilkenny:88
 1599,Tubbrid,IVERK,Kilkenny,Leinster,143,64,79,143,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Kilkenny:88
 1600,Tubbridbritain,CRANNAGH,Kilkenny,Leinster,472,243,229,450,22,0,0,0,95.34,4.66,0.0,0.0,0.0,,Kilkenny:88
@@ -1121,12 +1116,10 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 2085,Monksgrange,BALLYADAMS,Laois,Leinster,91,48,43,80,11,0,0,0,87.91,12.09,0.0,0.0,0.0,,Laois:72
 2086,Moyanna,STRADBALLY,Laois,Leinster,969,534,435,920,44,0,5,0,94.94,4.54,0.0,0.52,0.0,,Laois:72
 2088,Rathdowney,CLANDONAGH,Laois,Leinster,2874,1430,1444,2400,440,12,19,3,83.51,15.31,0.42,0.66,0.1,,Laois:72
-2089,Rathsaran,CLANDONAGH,Laois,Leinster,378,198,180,316,60,2,0,0,83.6,15.87,0.53,0.0,0.0,,Laois:72
-2089,Rathsaran,CLANDONAGH,Laois,Munster,378,198,180,316,60,2,0,0,83.6,15.87,0.53,0.0,0.0,,Laois:72
+2089,Rathsaran,CLANDONAGH,Laois,"Leinster, Munster",378,198,180,316,60,2,0,0,83.6,15.87,0.53,0.0,0.0,,Laois:72
 2090,Rearymore,TINNAHINCH,Laois,Leinster,1028,521,507,973,55,0,0,0,94.65,5.35,0.0,0.0,0.0,,Laois:72
 2091,Rosenallis,TINNAHINCH,Laois,Leinster,3463,1693,1770,2860,406,46,86,65,,,,,,row does not add up,Laois:72
-2093,Skirk,CLANDONAGH,Laois,Leinster,390,211,179,367,23,0,0,0,94.1,5.9,0.0,0.0,0.0,,Laois:72
-2093,Skirk,CLANDONAGH,Laois,Munster,390,211,179,367,23,0,0,0,94.1,5.9,0.0,0.0,0.0,,Laois:72
+2093,Skirk,CLANDONAGH,Laois,"Leinster, Munster",390,211,179,367,23,0,0,0,94.1,5.9,0.0,0.0,0.0,,Laois:72
 2094,Sleaty,SLIEVEMARGY,Laois,Leinster,89,64,25,89,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Laois:72
 2095,Straboe,MARYBOROUGH EAST,Laois,Leinster,811,434,377,738,73,0,0,0,91.0,9.0,0.0,0.0,0.0,,Laois:72
 2096,Stradbally,STRADBALLY,Laois,Leinster,1224,548,676,1058,140,5,11,10,86.44,11.44,0.41,0.9,0.82,,Laois:72
@@ -1441,8 +1434,7 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 493,Toomore,GALLEN,Mayo,Connacht,2234,1051,1183,2127,107,0,0,0,95.21,4.79,0.0,0.0,0.0,,Mayo:128
 494,Touaghty,CARRA,Mayo,Connacht,559,277,282,555,4,0,0,0,99.28,0.72,0.0,0.0,0.0,,Mayo:128
 495,Turlough,CARRA,Mayo,Connacht,4888,2312,2576,4765,83,36,4,0,97.48,1.7,0.74,0.08,0.0,,Mayo:128
-418,Kilturra,COSTELLO,"Mayo, Sligo",Connacht,2823,1446,1377,2574,233,10,4,2,91.18,8.25,0.35,0.14,0.07,,Mayo:128 Sligo:71
-418,Kilvarnet,LEYNY,"Mayo, Sligo",Connacht,2823,1446,1377,2574,233,10,4,2,91.18,8.25,0.35,0.14,0.07,,Mayo:128 Sligo:71
+418-kilturra,Kilturra,COSTELLO,"Mayo, Sligo",Connacht,1795,946,849,1754,40,0,1,0,97.72,2.23,0.0,0.06,0.0,,Mayo:128 Sligo:71
 2229,Agher,DEECE UPPER,Meath,Leinster,228,112,116,151,77,0,0,0,66.23,33.77,0.0,0.0,0.0,,Meath:87
 2230,Ardagh,SLANE LOWER,Meath,Leinster,820,429,391,776,44,0,0,0,94.63,5.37,0.0,0.0,0.0,,Meath:87
 2231,Ardbraccan,NAVAN LOWER,Meath,Leinster,1390,711,679,1262,125,3,0,0,90.79,8.99,0.22,0.0,0.0,,Meath:87
@@ -1575,59 +1567,46 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 286,Tehallan,MONAGHAN,Monaghan,Ulster,1614,844,770,1216,278,110,0,10,75.34,17.22,6.82,0.0,0.62,,Monaghan:78
 287,Tullycorbet,MONAGHAN,Monaghan,Ulster,1879,964,915,1240,82,527,5,25,65.99,4.36,28.05,0.27,1.33,,Monaghan:78
 210,Errigal Trough,TROUGH,"Monaghan, Tyrone",Ulster,4336,2139,2197,3630,569,137,0,0,83.72,13.12,3.16,0.0,0.0,,Monaghan:78 Tyrone:97
-2100,Aghancon,BALLYBRITT,Offaly,Leinster,418,216,202,241,171,2,3,1,57.66,40.91,0.48,0.72,0.24,,Offaly:69
-2100,Aghancon,BALLYBRITT,Offaly,Munster,418,216,202,241,171,2,3,1,57.66,40.91,0.48,0.72,0.24,,Offaly:69
+2100,Aghancon,BALLYBRITT,Offaly,"Leinster, Munster",418,216,202,241,171,2,3,1,57.66,40.91,0.48,0.72,0.24,,Offaly:69
 2102,Ballyboy,BALLYBOY,Offaly,Leinster,1908,983,925,1766,116,9,17,0,92.56,6.08,0.47,0.89,0.0,,Offaly:69
 2103,Ballyburly,WARRENSTOWN,Offaly,Leinster,799,402,397,739,58,2,0,0,92.49,7.26,0.25,0.0,0.0,,Offaly:69
 2104,Ballycommon,PHILIPSTOWN LOWER,Offaly,Leinster,562,300,262,511,45,5,0,1,90.93,8.01,0.89,0.0,0.18,,Offaly:69
 2105,Ballykean,PHILIPSTOWN UPPER,Offaly,Leinster,1221,620,601,1111,109,0,1,0,90.99,8.93,0.0,0.08,0.0,,Offaly:69
 2106,Ballymacwilliam,WARRENSTOWN,Offaly,Leinster,439,237,202,435,1,0,0,3,99.09,0.23,0.0,0.0,0.68,,Offaly:69
 2107,Ballynakill,COOLESTOWN,Offaly,Leinster,423,204,219,403,19,0,0,1,95.27,4.49,0.0,0.0,0.24,,Offaly:69
-2110,Castletownely,CLONLISK,Offaly,Leinster,130,76,54,102,28,0,0,0,78.46,21.54,0.0,0.0,0.0,,Offaly:69
-2110,Castletownely,CLONLISK,Offaly,Munster,130,76,54,102,28,0,0,0,78.46,21.54,0.0,0.0,0.0,,Offaly:69
+2110,Castletownely,CLONLISK,Offaly,"Leinster, Munster",130,76,54,102,28,0,0,0,78.46,21.54,0.0,0.0,0.0,,Offaly:69
 2111,Clonmacnoise,GARRYCASTLE,Offaly,Leinster,2320,1211,1109,2247,73,0,0,0,96.85,3.15,0.0,0.0,0.0,,Offaly:69
 2112,Clonsast,COOLESTOWN,Offaly,Leinster,1772,956,816,1465,283,6,16,2,82.67,15.97,0.34,0.9,0.11,,Offaly:69
 2113,Clonyhurk,PHILIPSTOWN UPPER,Offaly,Leinster,1816,889,927,1528,273,0,15,0,84.14,15.03,0.0,0.83,0.0,,Offaly:69
 2114,Croghan,PHILIPSTOWN LOWER,Offaly,Leinster,462,228,234,456,1,0,5,0,98.7,0.22,0.0,1.08,0.0,,Offaly:69
 2115,Dromcullen,EGLISH,Offaly,Leinster,1140,575,565,1044,95,0,0,1,91.58,8.33,0.0,0.0,0.09,,Offaly:69
-2116,Dunkerrin,CLONLISK,Offaly,Leinster,840,431,409,727,107,5,0,1,,,,,,part of the parish not read,Offaly:69
-2116,Dunkerrin,CLONLISK,Offaly,Munster,840,431,409,727,107,5,0,1,,,,,,part of the parish not read,Offaly:69
-2118,Eglish,EGLISH,Offaly,Leinster,1174,619,555,1014,150,8,0,2,86.37,12.78,0.68,0.0,0.17,,Offaly:69
-2118,Eglish,EGLISH,Offaly,Munster,1174,619,555,1014,150,8,0,2,86.37,12.78,0.68,0.0,0.17,,Offaly:69
-2120,Finglas,CLONLISK,Offaly,Leinster,73,37,36,73,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Offaly:69
-2120,Finglas,CLONLISK,Offaly,Munster,73,37,36,73,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Offaly:69
+2116,Dunkerrin,CLONLISK,Offaly,"Leinster, Munster",840,431,409,727,107,5,0,1,,,,,,part of the parish not read,Offaly:69
+2118,Eglish,EGLISH,Offaly,"Leinster, Munster",1174,619,555,1014,150,8,0,2,86.37,12.78,0.68,0.0,0.17,,Offaly:69
+2120,Finglas,CLONLISK,Offaly,"Leinster, Munster",73,37,36,73,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Offaly:69
 2121,Gallen,GARRYCASTLE,Offaly,Leinster,2465,1309,1156,2396,67,1,1,0,97.2,2.72,0.04,0.04,0.0,,Offaly:69
 2122,Geashill,GEASHILL,Offaly,Leinster,4236,2253,1983,3764,412,9,47,4,88.86,9.73,0.21,1.11,0.09,,Offaly:69
 2123,Kilbride-Moylena,BALLYCOWAN,Offaly,Leinster,5796,2921,2875,5188,464,19,119,6,89.51,8.01,0.33,2.05,0.1,,Offaly:69
 2125,Kilclonfert,PHILIPSTOWN LOWER,Offaly,Leinster,745,402,343,728,16,1,0,0,97.72,2.15,0.13,0.0,0.0,,Offaly:69
-2127,Kilcomin,CLONLISK,Offaly,Leinster,1310,663,647,1109,179,10,12,0,,,,,,very different in the next census,Offaly:69
-2127,Kilcomin,CLONLISK,Offaly,Munster,1310,663,647,1109,179,10,12,0,,,,,,very different in the next census,Offaly:69
+2127,Kilcomin,CLONLISK,Offaly,"Leinster, Munster",1310,663,647,1109,179,10,12,0,,,,,,very different in the next census,Offaly:69
 2129,Killaderry,PHILIPSTOWN LOWER,Offaly,Leinster,1405,858,547,1368,29,0,8,0,97.37,2.06,0.0,0.57,0.0,,Offaly:69
 2130,Killoughy,BALLYBOY,Offaly,Leinster,1787,937,850,1665,122,0,0,0,93.17,6.83,0.0,0.0,0.0,,Offaly:69
-2132,Kilmurryely,CLONLISK,Offaly,Leinster,444,222,222,373,69,1,0,1,84.01,15.54,0.23,0.0,0.23,,Offaly:69
-2132,Kilmurryely,CLONLISK,Offaly,Munster,444,222,222,373,69,1,0,1,84.01,15.54,0.23,0.0,0.23,,Offaly:69
+2132,Kilmurryely,CLONLISK,Offaly,"Leinster, Munster",444,222,222,373,69,1,0,1,84.01,15.54,0.23,0.0,0.23,,Offaly:69
 2133,Kinnitty,BALLYBRITT,Offaly,Leinster,774,408,366,694,71,9,0,0,89.66,9.17,1.16,0.0,0.0,,Offaly:69
 2134,Lemanaghan,GARRYCASTLE,Offaly,Leinster,2253,1145,1108,2129,124,0,0,0,94.5,5.5,0.0,0.0,0.0,,Offaly:69
 2135,Letterluna,BALLYBRITT,Offaly,Leinster,453,242,211,415,38,0,0,0,91.61,8.39,0.0,0.0,0.0,,Offaly:69
 2137,Lynally,BALLYCOWAN,Offaly,Leinster,664,339,325,557,86,21,0,0,83.89,12.95,3.16,0.0,0.0,,Offaly:69
 2138,Monasteroris,COOLESTOWN,Offaly,Leinster,2876,1457,1419,2571,261,26,2,16,89.39,9.08,0.9,0.07,0.56,,Offaly:69
 2139,Rahan,BALLYCOWAN,Offaly,Leinster,2032,1061,971,1956,73,0,3,0,96.26,3.59,0.0,0.15,0.0,,Offaly:69
-2140,Reynagh,GARRYCASTLE,Offaly,Leinster,1813,932,881,1661,147,2,0,3,91.62,8.11,0.11,0.0,0.17,,Offaly:69
-2140,Reynagh,GARRYCASTLE,Offaly,Munster,1813,932,881,1661,147,2,0,3,91.62,8.11,0.11,0.0,0.17,,Offaly:69
+2140,Reynagh,GARRYCASTLE,Offaly,"Leinster, Munster",1813,932,881,1661,147,2,0,3,91.62,8.11,0.11,0.0,0.17,,Offaly:69
 2141,Roscomroe,BALLYBRITT,Offaly,Leinster,430,236,194,378,48,0,0,4,87.91,11.16,0.0,0.0,0.93,,Offaly:69
-2142,Seirkieran,BALLYBRITT,Offaly,Leinster,599,311,288,518,77,0,3,1,86.48,12.85,0.0,0.5,0.17,,Offaly:69
-2142,Seirkieran,BALLYBRITT,Offaly,Munster,599,311,288,518,77,0,3,1,86.48,12.85,0.0,0.5,0.17,,Offaly:69
-2143,Shinrone,CLONLISK,Offaly,Leinster,780,381,399,582,170,10,18,0,74.62,21.79,1.28,2.31,0.0,,Offaly:69
-2143,Shinrone,CLONLISK,Offaly,Munster,780,381,399,582,170,10,18,0,74.62,21.79,1.28,2.31,0.0,,Offaly:69
-2144,Templeharry,CLONLISK,Offaly,Leinster,481,240,241,390,77,0,14,0,81.08,16.01,0.0,2.91,0.0,,Offaly:69
-2144,Templeharry,CLONLISK,Offaly,Munster,481,240,241,390,77,0,14,0,81.08,16.01,0.0,2.91,0.0,,Offaly:69
+2142,Seirkieran,BALLYBRITT,Offaly,"Leinster, Munster",599,311,288,518,77,0,3,1,86.48,12.85,0.0,0.5,0.17,,Offaly:69
+2143,Shinrone,CLONLISK,Offaly,"Leinster, Munster",780,381,399,582,170,10,18,0,74.62,21.79,1.28,2.31,0.0,,Offaly:69
+2144,Templeharry,CLONLISK,Offaly,"Leinster, Munster",481,240,241,390,77,0,14,0,81.08,16.01,0.0,2.91,0.0,,Offaly:69
 2145,Tisaran,GARRYCASTLE,Offaly,Leinster,738,386,352,617,103,0,14,4,83.6,13.96,0.0,1.9,0.54,,Offaly:69
 2146,Wheery or Killagally,GARRYCASTLE,Offaly,Leinster,1713,898,815,1623,88,0,2,0,94.75,5.14,0.0,0.12,0.0,,Offaly:69
 1310,Borrisnafarney,IKERRIN,"Offaly, Tipperary",Munster,296,153,143,271,21,0,0,4,91.55,7.09,0.0,0.0,1.35,,Offaly:69 Tipperary:139
-1331,Corbally,IKERRIN,"Offaly, Tipperary",Leinster,1560,785,775,1194,361,1,4,0,76.54,23.14,0.06,0.26,0.0,,Offaly:69 Tipperary:139
-1331,Corbally,IKERRIN,"Offaly, Tipperary",Munster,1560,785,775,1194,361,1,4,0,76.54,23.14,0.06,0.26,0.0,,Offaly:69 Tipperary:139
-1336,Cullenwaine,CLONLISK,"Offaly, Tipperary",Leinster,803,378,425,649,146,8,0,0,80.82,18.18,1.0,0.0,0.0,,Offaly:69 Tipperary:139
-1336,Cullenwaine,CLONLISK,"Offaly, Tipperary",Munster,803,378,425,649,146,8,0,0,80.82,18.18,1.0,0.0,0.0,,Offaly:69 Tipperary:139
+1331,Corbally,IKERRIN,"Offaly, Tipperary","Leinster, Munster",1560,785,775,1194,361,1,4,0,76.54,23.14,0.06,0.26,0.0,,Offaly:69 Tipperary:139
+1336,Cullenwaine,CLONLISK,"Offaly, Tipperary","Leinster, Munster",803,378,425,649,146,8,0,0,80.82,18.18,1.0,0.0,0.0,,Offaly:69 Tipperary:139
 1439,Roscrea,IKERRIN,"Offaly, Tipperary",Leinster,4074,1941,2133,3288,666,11,89,20,80.71,16.35,0.27,2.18,0.49,,Offaly:69 Tipperary:140
 2101,Ardnurcher or Horseleap,MOYCASHEL,"Offaly, Westmeath",Leinster,1076,519,557,1038,28,10,0,0,96.47,2.6,0.93,0.0,0.0,,Offaly:69 Westmeath:73
 2131,Kilmanaghan,KILCOURSEY,"Offaly, Westmeath",Leinster,1520,763,757,1388,107,0,19,6,91.32,7.04,0.0,1.25,0.39,,Offaly:69 Westmeath:73
@@ -1714,6 +1693,7 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 415,Kilmorgan,CORRAN,Sligo,Connacht,1052,512,540,969,80,3,0,0,92.11,7.6,0.29,0.0,0.0,,Sligo:71
 416,Kilross,TIRERRILL,Sligo,Connacht,639,308,331,532,106,0,1,0,83.26,16.59,0.0,0.16,0.0,,Sligo:71
 417,Kilshalvy,CORRAN,Sligo,Connacht,1224,616,608,1192,32,0,0,0,97.39,2.61,0.0,0.0,0.0,,Sligo:71
+418-kilvarnet,Kilvarnet,LEYNY,Sligo,Connacht,1028,500,528,820,193,10,3,2,79.77,18.77,0.97,0.29,0.19,,Sligo:71
 420,Shancough,TIRERRILL,Sligo,Connacht,609,299,310,606,3,0,0,0,99.51,0.49,0.0,0.0,0.0,,Sligo:71
 421,Skreen,TIRERAGH,Sligo,Connacht,2009,1009,1000,1726,276,5,0,2,85.91,13.74,0.25,0.0,0.1,,Sligo:71
 423,Tawnagh,TIRERRILL,Sligo,Connacht,681,329,352,570,83,0,28,0,83.7,12.19,0.0,4.11,0.0,,Sligo:71
@@ -1742,8 +1722,7 @@ id,Geography,Barony,County,Province,Persons,Males,Females,Catholic,ChurchOfIrela
 1308,Barnane-Ely,IKERRIN,Tipperary,Munster,131,58,73,80,50,1,0,0,61.07,38.17,0.76,0.0,0.0,,Tipperary:139
 1309,Barrettsgrange,MIDDLETHIRD,Tipperary,Munster,128,68,60,128,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Tipperary:139
 1311,Borrisokane,ORMOND LOWER,Tipperary,Munster,1291,601,690,1145,104,8,33,1,88.69,8.06,0.62,2.56,0.08,,Tipperary:139
-1312,Bourney,IKERRIN,Tipperary,Leinster,1487,776,711,1277,210,0,0,0,85.88,14.12,0.0,0.0,0.0,,Tipperary:139
-1312,Bourney,IKERRIN,Tipperary,Munster,1487,776,711,1277,210,0,0,0,85.88,14.12,0.0,0.0,0.0,,Tipperary:139
+1312,Bourney,IKERRIN,Tipperary,"Leinster, Munster",1487,776,711,1277,210,0,0,0,85.88,14.12,0.0,0.0,0.0,,Tipperary:139
 1313,Boytonrath,MIDDLETHIRD,Tipperary,Munster,105,58,47,105,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Tipperary:139
 1314,Brickendown,MIDDLETHIRD,Tipperary,Munster,120,60,60,120,0,0,0,0,100.0,0.0,0.0,0.0,0.0,,Tipperary:139
 1315,Bruis,CLANWILLIAM,Tipperary,Munster,674,346,328,667,7,0,0,0,98.96,1.04,0.0,0.0,0.0,,Tipperary:139

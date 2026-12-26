@@ -94,16 +94,18 @@ PARISH_GROUPS = [*RELIGIONS, ('methodists-historic', 'Methodists (early censuses
 def parish_entries():
     out = []
     for year in (1891, 1901, 1911):
-        # 1911 has a second edition: the first gave Castletownkindalen's figures to Castletowndelvin
-        csv = f'data/census/derived/ireland-{year}-parish-religion{"-2" if year == 1911 else ""}.csv'
+        # Editions, each a new file: the first of 1911 gave Castletownkindalen's figures to Castletowndelvin, and those
+        # before 26 Dec 2026 gave eight parishes that share four ids of the map the sum of two (Clonduff and Comber, 19)
+        csv = f'data/census/derived/ireland-{year}-parish-religion-2026-12-26.csv'
         for topic, label, column, breaks in PARISH_GROUPS:
             name = label.replace(' (early censuses)', '')
             out.append(entry(
                 f'ireland-{year}-{column.lower()}-parish', f'{name} {year} (by civil parish)', value=f'{column}_pct', label=f'{name} (%)',
                 columns=['Barony', 'County', 'Persons', *(c for _, _, c, _ in PARISH_GROUPS), 'OtherReligion', 'Unclear', f'{column}_pct'],
                 keywords=['religion', name.lower(), 'civil parish', 'all-island', str(year)], source=source('religion in each parish', [year]),
-                geography='civil-parishes-by-province', csv=csv, joinKey='id', areaType='Civil parish', jurisdiction='ireland', provider=PROVIDER, columnLabels=UNCLEAR_LABEL,
-                parts=[{'geography': f'civil-parishes-{p}'} for p in ('connacht', 'leinster', 'munster', 'ulster')],
+                geography='civil-parishes-by-province', csv=csv, joinKey='area_id', csvKeyColumn='area_id', areaType='Civil parish', jurisdiction='ireland', provider=PROVIDER, columnLabels=UNCLEAR_LABEL,
+                # The maps of Leinster and Munster have no area_id: no id of theirs is shared, so it is the same as their id.
+                parts=[{'geography': f'civil-parishes-{p}', **({'joinKey': 'id'} if p in ('leinster', 'munster') else {})} for p in ('connacht', 'leinster', 'munster', 'ulster')],
                 year=year, topic=topic, topicLabel=label, theme='religion', table='Table XXVIII' if year == 1891 else 'Table XXIX', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
                 numeratorColumn=column, denominator={'column': 'Persons', 'label': 'people'}))
     return out
