@@ -31,7 +31,8 @@ REPO = Path(__file__).resolve().parents[3]
 SOURCE = Path(__file__).with_name('census-seats.txt')
 DERIVED = 'data/census/derived/'
 ENTRIES = REPO / 'data/database/data-entries/census-seats.json'
-INDEXES = REPO / 'render/metadata/feature-indexes'
+# Each map's feature index lies beside the layer metadata, whose place packages/config names.
+INDEXES = REPO / re.search(r"layerMetadata: '(.+)/[^/']+'", (REPO / 'packages/config/src/node.mjs').read_text(encoding='utf8'))[1] / 'feature-indexes'
 
 STATE = {1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 2898264, 1961: 2818341, 1966: 2884002,
          1971: 2978248, 1979: 3368217, 1981: 3443405}
