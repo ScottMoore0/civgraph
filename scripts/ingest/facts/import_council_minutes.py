@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load the members, chairmen and secretaries of councils named in the councils' own minute books, from 1899.
+"""Load the members, chairmen and secretaries of councils named in the councils' own minute books, from 1841 (most from 1899).
 
 The owner's instruction of 26 Dec 2026 ("Read the council minute books for members, chairs and resignations"; stream w68-minute-books): the
 members listed at the first meeting after each election, the chairmen and vice-chairmen, co-options and whose seat they filled, resignations,
@@ -47,8 +47,8 @@ DIRECTORIES_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
-    'Members, mayors, chairmen, vice-chairmen and secretaries or town clerks of county and town councils, and chairmen of rural district councils, named in the '
-    'councils\' own minute books from 1899. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
+    'Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the '
+    'councils\' own minute books, from 1899, and of Ballinasloe Town Commissioners from 1841. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')
 # a council of the rows (a town's is the site's id of it) -> its name, its institution on the site, who holds the books, the first number of its people
@@ -61,9 +61,13 @@ COUNCILS = {
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
     'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
+    'limerick-corporation': ('Limerick Corporation', 'limerick-corporation', 'Limerick Archives', 944201),
+    'ballinasloe-no-1-rural-district-council': ('Ballinasloe No. 1 Rural District Council', 'ballinasloe-no-1-rural-district-council', 'Galway County Council Archives', 944701),
+    'ballinasloe-no-2-rural-district-council': ('Ballinasloe No. 2 Rural District Council', 'ballinasloe-no-2-rural-district-council', 'Galway County Council Archives', 944791),
+    'ballinasloe-town-commissioners': ('Ballinasloe Town Commissioners', 'ballinasloe-town-commissioners', 'Galway County Council Archives', 944821),
 }
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
-         'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'),
+         'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
          'mayor': ('Mayor of', 'mayor'), 'alderman': ('Alderman of', 'councillor')}
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 
@@ -73,7 +77,8 @@ def citation(council, c):
     name, _, holder, _ = COUNCILS[council]
     year, month, day = c['date'].split('-')
     where = f'{c["vol"]}, {"p. " + c["page"] + ", " if c["page"] else ""}image {c["image"]}'
-    title = f'Minutes of {name}, {int(day)} {MONTHS[int(month) - 1]} {year}'
+    when = c.get('when') or f'{int(day)} {MONTHS[int(month) - 1]} {year}'   # `when`: a meeting whose own date is not in the book
+    title = f'Minutes of {name}, {when}'
     slug = re.sub(r'[^A-Za-z0-9]+', '-', f'{c["vol"]}-{c["image"]}')
     return {'kind': 'official', 'title': f'{title} ({holder}, {where})', 'publisher': holder, 'url': c['url'], **({'page': c['page']} if c['page'] else {}),
             'citation': f'{title}, {where}', 'fact': f'{slug}{TAG}'}
@@ -138,7 +143,7 @@ def add_to_directories(tenures):
     for h, t in pairs:
         note, how, last = t.pop('note', None), t['matchedBy'], h.get('stillInPostOn') or h.get('startBy') or ''
         merge_into(h, t)
-        if not h['end'] and (h.get('stillInPostOn') or '9999')[:4] < last[:4]:   # the directories show him later than the minutes read
+        if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4]:   # the directories show him later than the minutes read
             h['stillInPostOn'] = last
         if note and h.get('note'):   # the ward the directories give already
             note = '; '.join(n for n in note.split('; ') if n != f'Elected for: {h["note"].split("; ")[0]}')
@@ -170,7 +175,7 @@ def main():
             if value:
                 t[field] = value
         t['matchedBy'] = matched_by(p)
-        t['citations'] = [citation(r['person'].split(':')[0], c) for c in r['cites']]
+        t['citations'] = [citation(r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
         tenures.append(t)
     shown = len(tenures)
     tenures, directories = add_to_directories(tenures)
