@@ -2,12 +2,19 @@
 /**
  * Download remote vector sources from the /test intake queue into a repo-local
  * cache. This does not mutate source metadata or delete existing source files.
+ *
+ * A file already in the cache is kept, but passes as the source only while it is still the download.
+ * It used to pass by its name alone: the working copies of thirteen council maps, fetched in May 2026,
+ * were never replaced when their downloads were, and the maps were drawn from them until December. One
+ * that is not the download, and that config/tile-source-differences.json does not accept, is a failure.
  */
 
 import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { createHash } from 'node:crypto';
+import { sourceVerdict } from '../source-download.mjs';
 
 const ROOT = resolve(process.cwd());
 const INTAKE_PATH = resolve(ROOT, 'render/metadata/vector-intake-report.json');
@@ -28,6 +35,10 @@ const intake = JSON.parse(readFileSync(INTAKE_PATH, 'utf8'));
 /** @type {{ sources?: CachedSource[] }} */
 const existingManifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : { sources: [] };
 const existingById = new Map((existingManifest.sources || []).map((source) => [source.sourceMapId, source]));
+/** @type {Record<string, import('../source-download.mjs').DownloadChecksum>} */
+const checksums = JSON.parse(readFileSync(resolve(ROOT, 'data/database/download-checksums.json'), 'utf8')).downloads;
+/** @type {Record<string, import('../source-download.mjs').WrittenDifference>} */
+const differences = JSON.parse(readFileSync(resolve(ROOT, 'config/tile-source-differences.json'), 'utf8')).layers;
 const items = (intake.items || [])
   .filter((item) => item.action === 'download-remote-source')
   .filter((item) => !ONLY_IDS.size || ONLY_IDS.has(item.sourceMapId))
@@ -87,6 +98,22 @@ console.log(`Cached sources: ${manifestSources.length}`);
 console.log(`Wrote ${relativeReport(REPORT_PATH)}`);
 if (failed.length) process.exit(1);
 
+/**
+ * Why a cached file may not stand for its download, or null when it may, or when nothing is recorded
+ * of the download to hold it against.
+ * @param {string} mapId @param {string} url @param {string} file
+ */
+function staleReason(mapId, url, file) {
+  const checksum = checksums[url];
+  if (!checksum) return null;
+  const bytes = readFileSync(file);
+  const layerId = `${mapId}-vector`;
+  const { state, why } = sourceVerdict({
+    layerId, bytes, sha256: createHash('sha256').update(bytes).digest('hex'), download: url, checksum, written: differences[layerId]
+  });
+  return state === 'refused' ? why : null;
+}
+
 /** @param {Entry} entry */
 async function processEntry(entry) {
   const { item, sources } = entry;
@@ -96,6 +123,11 @@ async function processEntry(entry) {
   const absolutePath = resolve(ROOT, localPath);
   const existing = existingById.get(item.sourceMapId);
   if (existsSync(absolutePath) && statSync(absolutePath).size > 0) {
+    const stale = staleReason(item.sourceMapId, String(firstSource.file), absolutePath);
+    if (stale) {
+      failed.push({ sourceMapId: item.sourceMapId, name: item.name, url: String(firstSource.file), error: stale });
+      return;
+    }
     skipped.push({
       sourceMapId: item.sourceMapId,
       name: item.name,
@@ -107,6 +139,11 @@ async function processEntry(entry) {
     return;
   }
   if (existing?.localPath && existsSync(resolve(ROOT, existing.localPath))) {
+    const stale = staleReason(item.sourceMapId, String(firstSource.file), resolve(ROOT, existing.localPath));
+    if (stale) {
+      failed.push({ sourceMapId: item.sourceMapId, name: item.name, url: String(firstSource.file), error: stale });
+      return;
+    }
     skipped.push({ ...existing, reason: 'already cached in manifest' });
     return;
   }

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The words the reference books import (scripts/ingest/facts/import_books_offices.py) writes for readers: the note under a citation, on the date Civgraph reads from an undated book, and the note on a minister's dates. Each is an item of data/owner-wording.json, a draft until the owner approves it.",
+ "description": "The words the reference books import (scripts/ingest/facts/import_books_offices.py) writes for readers: the note under a citation, on the date Civgraph reads from an undated book, and the note on a minister's dates. {date} is filled with the date the term is in post by. Each is an item of data/owner-wording.json, a draft until the owner approves it, but source_potter-early, which is the book's own words with their page.",
  "texts": {
   "source_niy2003": "The book’s lists are undated. We take them as late 2002.",
   "source_niy2004": "The book’s lists are undated. We take them as 2003–04.",
@@ -12,6 +12,10 @@
   "end_successor": "End date from: next appointment",
   "end_change": "End date from: change of government",
   "end_last": "End date from: government left office; could be earlier",
-  "end_labour": "End date from: Labour left government"
+  "end_labour": "End date from: Labour left government",
+  "source_iad1981": "The book’s lists are undated. We take them as November 1980.",
+  "source_iww1973": "Date: about spring 1973 · Preface: “the major changes occasioned by the General Election … are incorporated in this book”",
+  "source_dib2009": "Consecrated: {date}",
+  "source_potter-early": "“the list is sometimes unreliable for the Medieval, Tudor and Stuart periods” (p. 250)"
  }
 }

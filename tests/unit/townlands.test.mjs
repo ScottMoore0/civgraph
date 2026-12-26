@@ -70,7 +70,7 @@ test('a townland whose county boundary has moved cites the other county\'s book'
 
 test('the years two census books print differently are named', () => {
   assert.deepEqual(bookDifferences({ Books_differ: '1861: 7 in the 1891 book, 8 in the 1881 book; 1871: 89 in the 1891 book, 99 in the 1881 book' }),
-    [{ year: '1861', figures: '7 in the 1891 book, 8 in the 1881 book' }, { year: '1871', figures: '89 in the 1891 book, 99 in the 1881 book' }]);
+    [{ year: '1861', book: '1891', people: 7 }, { year: '1861', book: '1881', people: 8 }, { year: '1871', book: '1891', people: 89 }, { year: '1871', book: '1881', people: 99 }]);
   assert.deepEqual(bookDifferences({ Books_differ: '' }), []);
 });
 

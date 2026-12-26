@@ -1287,8 +1287,6 @@ parliamentary constituencies ¦ ¦
 @elections.voters_religion.episcopalian Episcopalian (Church of Ireland) ¦ ¦
 @elections.voters_religion.about_figures About these figures ¦ ¦
 @elections.voters_religion.note_electors In every borough where both shares are known, Protestants had a larger share of the vote than of the population. Hoppen puts this down to their numbers in the towns, their wealth and the freemen’s votes. ¦ ¦
-@elections.voters_religion.note_people Population shares are from the nearest census, from 1861 on. ¦ ¦
-@elections.voters_religion.note_register Before 1850, the lists still included people who had died or moved. ¦ ¦
 @elections.voters_religion.source Source: {author}, {title} ({publisher}, {year}), pp. 36–7, 268–9, 290, 318 and 487. ¦ ¦
 
 # A contest checked against its official results (packages/core/src/official-check.mjs; the owner approved the table on 24 Dec 2026; "differs" is a draft).
@@ -1317,3 +1315,19 @@ parliamentary constituencies ¦ ¦
 @elections.official_check.from_partly IrelandElection.com ({listed} of the {count}) and newspapers of the time ¦ ¦
 @elections.official_check.book {publisher}, {year}, {pages} ¦ ¦
 @elections.official_check.differs Differs ¦ ¦
+# The older notes on Irish council contests as tables (owner, 26 Dec 2026). Drafts; "Not compared" and "Electorate" are as in the sample he saw on 24 Dec 2026.
+@elections.official_check.not_compared Not compared ¦ ¦
+@elections.official_check.electorate Electorate ¦ ¦
+@elections.official_check.electorate_from Electorate: ¦ ¦
+@elections.official_check.seats Seats ¦ ¦
+@elections.official_check.seats_from Seats: ¦ ¦
+@elections.official_check.members_from Members elected: ¦ ¦
+@elections.official_check.quota Quota ¦ ¦
+@elections.official_check.spoiled Spoiled ballots ¦ ¦
+@elections.official_check.total_poll Total poll ¦ ¦
+@elections.official_check.name Name ¦ ¦
+@elections.official_check.names_from Names: ¦ ¦
+@elections.official_check.votes_from First preferences: ¦ ¦
+@elections.official_check.candidate_from {name}: ¦ ¦
+@elections.official_check.says {source} ({value}) ¦ ¦
+@elections.official_check.read_partly {source} ({read} of the {count}, without {names}) ¦ ¦

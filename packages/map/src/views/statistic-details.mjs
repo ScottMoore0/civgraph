@@ -4,12 +4,13 @@
  * figures to download. Pure: ui/map-details.js places it.
  */
 import { escapeHtml } from '../../../core/src/html.js';
+import { statisticNoteFactsHtml } from './statistic-notes.mjs';
 
 /** A link out, or plain text with no address. @param {string} text @param {string | undefined} url */
 const link = (text, url) => (url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>` : escapeHtml(text));
 
 /**
- * @param {{ year?: number, period?: string, areaType?: string, table?: string, source?: { title?: string, url?: string } }} entry
+ * @param {{ year?: number, period?: string, areaType?: string, table?: string, source?: { title?: string, url?: string } } & import('./statistic-notes.mjs').StatisticNoteFacts} entry
  * @param {object} around
  * @param {{ id: string, name: string }[]} around.boundaries  the boundary maps, each opening its Details
  * @param {{ name: string, url: string } | null} around.licence
@@ -30,7 +31,7 @@ export function statisticFactsHtml(entry, { boundaries, licence, notes, files, e
     ['Areas', escapeHtml(entry.areaType || '')],
     ['Source table', link(sourceTable, source.url)],
     ['Licence', licence ? link(licence.name, licence.url) : ''],
-    ['Notes', notes.map((note) => `<span class="catalogue-detail__note">${escapeHtml(note)}</span>`).join('')],
+    ['Notes', notes.map((note) => `<span class="catalogue-detail__note">${escapeHtml(note)}</span>`).join('') + statisticNoteFactsHtml(entry, escapeHtml)],
     ['Census Explorer', explorer ? `<a href="${escapeHtml(explorer)}">Tables on this subject</a>` : ''],
     ['Figures', files.map((file) => `<a href="${escapeHtml(file.url)}" download>${escapeHtml(file.name)}</a>`).join(', ')],
   ];

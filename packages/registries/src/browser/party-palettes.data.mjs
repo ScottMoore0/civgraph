@@ -122,6 +122,18 @@ export default {
    "#ffff99"
   ],
   [
+   "Christian Solidarity Party",
+   "#ffff99"
+  ],
+  [
+   "Christian Centrist Party",
+   "#ffff99"
+  ],
+  [
+   "Christian Centrist",
+   "#ffff99"
+  ],
+  [
    "Commonwealth Labour Party",
    "#b22222"
   ],
@@ -440,6 +452,10 @@ export default {
   [
    "Irish Worker League",
    "#ff0000"
+  ],
+  [
+   "Irish Workers' Party",
+   "#ff3300"
   ],
   [
    "IRSP",
@@ -888,6 +904,10 @@ export default {
   [
    "United Left Alliance",
    "#ff3300"
+  ],
+  [
+   "Independent Unemployed Worker",
+   "#6b7280"
   ],
   [
    "Coleraine Unionist",
@@ -2124,6 +2144,7 @@ export default {
   "Loyalist",
   "National Party",
   "Nationalist Party",
+  "Protestant Unionist",
   "Republican",
   "United Unionist Coalition",
   "United Unionist",
@@ -2277,8 +2298,12 @@ export default {
    "#8e7cc3"
   ],
   [
-   "christian-centrist",
-   "#8032cc"
+   "christian-democrat",
+   "#6b7280"
+  ],
+  [
+   "cine-gael",
+   "#6b7280"
   ],
   [
    "cista",
@@ -2613,6 +2638,10 @@ export default {
    "#dcdcdc"
   ],
   [
+   "independent-unemployed-worker",
+   "#6b7280"
+  ],
+  [
    "independent-unionist",
    "#aadfff"
   ],
@@ -2691,6 +2720,10 @@ export default {
   [
    "irish-worker-league",
    "#ff0000"
+  ],
+  [
+   "irish-workers-party",
+   "#ff3300"
   ],
   [
    "irsp",
@@ -2938,6 +2971,10 @@ export default {
   ],
   [
    "protestant-unionist",
+   "#d46a4c"
+  ],
+  [
+   "protestant-unionist-1985",
    "#d46a4c"
   ],
   [
@@ -3267,6 +3304,10 @@ export default {
   [
    "world-socialist-party",
    "#ff0000"
+  ],
+  [
+   "young-ireland",
+   "#6b7280"
   ]
  ],
  "electionsByIdVaries": [

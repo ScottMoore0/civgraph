@@ -188,7 +188,7 @@ export class CouncilTablesMethods {
           <tbody>
             ${rows.map((row) => `
               <tr>
-                <td${this.partyCellAttrs(row['colour'])}><button type="button" class="test2-election-link" data-election-entity="party" data-election-entity-key="${escapeHtml(normalizeName(row.party))}">${this.partyLabel(row.party)}</button></td>
+                <td${this.partyCellAttrs(row['colour'])}><button type="button" class="test2-election-link" data-election-entity="party" data-election-entity-key="${escapeHtml(this.partyRecordKey(row.party))}">${this.partyLabel(row.party)}</button></td>
                 <td>${formatNumber(row.stood)}</td>
                 <td>${formatNumber(row.seats)}</td>
                 <td>${row.deltas ? formatSigned(row.deltas['seats']) : ''}</td>

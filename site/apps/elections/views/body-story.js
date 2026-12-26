@@ -56,7 +56,7 @@ export function bodyStoryHtml(table, slug) {
 function governmentsHtml(slug, rows, parties) {
   const list = bodyGovernments(governments, slug, rows);
   if (!list.length) return '';
-  const party = (/** @type {string} */ id) => partyChip(parties[id]?.name || id, parties[id]?.colour || '');
+  const party = (/** @type {string} */ id) => partyChip(parties[id]?.name || id, parties[id]?.colour || '', id);
   return `<section aria-labelledby="el-story-governments" data-story-governments><h2 id="el-story-governments">${esc(T.governmentsHeading)}</h2>
     <p class="el-muted">${esc(T.governmentsLead)}</p>
     <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-governments">

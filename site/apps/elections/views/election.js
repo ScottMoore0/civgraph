@@ -42,7 +42,7 @@ import { renderPartyTotals } from './party-totals.js';
  * @param {Array<{ party: string, partyId?: string | null, labels?: string[], seats: number, stood: number, votes: number, share?: number | null, colour: string }>} parties
  * @param {Array<{ party: string, partyId?: string | null, seats: number, share?: number | null, colour?: string }> | null} previous
  * @param {{ votes: boolean, prevVotes: boolean }} has
- * @returns {Array<{ party: string, seats: number, stood: number, votes: number, share?: number | null, colour: string, seatChange: number | null, shareChange: number | null, isNew: boolean, gone?: boolean }>}
+ * @returns {Array<{ party: string, partyId?: string | null | undefined, seats: number, stood: number, votes: number, share?: number | null, colour: string, seatChange: number | null, shareChange: number | null, isNew: boolean, gone?: boolean }>}
  */
 export function partyRows(parties, previous, has) {
   const prev = new Map((previous || []).map((p) => [partyKey(p), p]));
@@ -57,7 +57,7 @@ export function partyRows(parties, previous, has) {
   });
   // Parties that stood last time and not now: shown with their losses.
   const gone = previous ? previous.filter((q) => !parties.some((p) => partyKey(p) === partyKey(q)) && (num(q.seats) || 0) > 0)
-    .map((q) => ({ party: q.party, seats: 0, stood: 0, votes: 0, share: 0, colour: q.colour || '', seatChange: -(num(q.seats) || 0), shareChange: has.votes && has.prevVotes ? -(num(q.share) || 0) : null, isNew: false, gone: true })) : [];
+    .map((q) => ({ party: q.party, seats: 0, stood: 0, votes: 0, share: 0, partyId: q.partyId, colour: q.colour || '', seatChange: -(num(q.seats) || 0), shareChange: has.votes && has.prevVotes ? -(num(q.share) || 0) : null, isNew: false, gone: true })) : [];
   return [...rows, ...gone].sort((a, b) => (b.seats || 0) - (a.seats || 0) || (b.votes || 0) - (a.votes || 0));
 }
 
@@ -164,6 +164,7 @@ export async function render(root, route, ctx) {
   const slugsByName = contestSlugs(detail.resultEntries || []);
   // A summary row names a party by its label as printed ("DUP"), the party table by its merged name.
   const colourOf = partyColours(parties);
+  const idOf = new Map(parties.flatMap((p) => [...(p.labels || []), p.party].map((l) => [l, p.partyId])));
   const contestRows = results.map((r) => {
     const cslug = slugsByName.get(r.constituency)?.shift() || null;
     const name = cslug ? `<a href="${appUrl.contest(key, cslug)}">${esc(r.constituency)}</a>` : esc(r.constituency);
@@ -171,7 +172,7 @@ export async function render(root, route, ctx) {
     const polled = pollOf.get(r) === 'polled';
     const result = un ? `<span class="cg-badge">${unionRoll(r) ? 'No poll (Union)' : 'Returned unopposed'}</span> <span class="el-muted">${esc(r.winnerName || '')}</span>`
       : !polled ? `${esc(r.winnerName || '—')} <span class="el-muted">votes not recorded</span>`
-      : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p)), esc, fmtInt);
+      : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p), idOf.get(p)), esc, fmtInt);
     const limit = losersMissing.has(r) ? ` <span class="el-muted" data-limit="losers">${esc(NOTE.losersMarker)}</span>` : '';
     return `<tr><th scope="row">${name}</th><td class="num">${fmtInt(r.seatsTotal)}</td><td>${result}${limit}</td>`
       + `<td class="num">${polled ? fmtInt(papers(r, r.validPoll)) : '—'}</td><td class="num">${fmtPct(turnoutByRow.get(r)?.pct ?? null)}</td>`
@@ -212,7 +213,7 @@ export async function render(root, route, ctx) {
     <section aria-labelledby="el-parties"><h2 id="el-parties">${referendum ? 'Result' : 'Parties'}</h2>
       <div class="cg-table-wrap"><table class="cg-table el-parties">
         <thead><tr><th scope="col">Party</th><th scope="col" class="num">Seats</th>${prevDetail ? '<th scope="col" class="num">±</th>' : ''}<th scope="col" class="num">Candidates</th>${votes ? '<th scope="col" class="num">Votes</th><th scope="col" class="num">Share</th>' : ''}${votes && prevVotes ? '<th scope="col" class="num">± pts</th>' : ''}</tr></thead>
-        <tbody>${rows.map((p) => `<tr${p.gone ? ' class="el-gone"' : ''}><th scope="row">${partyChip(p.party, p.colour)}${asPrintedHtml(p.party, rowLabelsAsPrinted(p), esc)}${p.isNew ? ' <span class="cg-badge">new</span>' : ''}${p.gone ? ' <span class="el-muted">(did not stand)</span>' : ''}</th>`
+        <tbody>${rows.map((p) => `<tr${p.gone ? ' class="el-gone"' : ''}><th scope="row">${partyChip(p.party, p.colour, p.partyId)}${asPrintedHtml(p.party, rowLabelsAsPrinted(p), esc)}${p.isNew ? ' <span class="cg-badge">new</span>' : ''}${p.gone ? ' <span class="el-muted">(did not stand)</span>' : ''}</th>`
           + `<td class="num">${fmtInt(p.seats)}</td>${prevDetail ? `<td class="num ${deltaClass(p.seatChange)}">${fmtDelta(p.seatChange)}</td>` : ''}<td class="num">${p.gone ? '' : fmtInt(p.stood)}</td>`
           + `${votes ? `<td class="num">${p.gone ? '' : fmtInt(p.votes)}</td><td class="num">${p.gone ? '' : fmtPct(p.share)}</td>` : ''}${votes && prevVotes ? `<td class="num ${deltaClass(p.shareChange)}">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`).join('')}</tbody>
       </table></div>

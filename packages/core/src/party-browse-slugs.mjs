@@ -1,5 +1,5 @@
 // A party registry id's Browse page slug (party_registry.json id -> data/browse/parties.json slug),
-// and the label folding it matches by. Pure, no imports: the Browse and graph builds use it
+// the page a row's party opens, and the label folding both match by. Pure, no imports: the Browse and graph builds use it
 // (scripts/lib/facts-model.mjs re-exports it), and so does the Elections app's party-strength
 // table, served at /pkg/ (w59-seats, 18 Dec 2026). Unit tests: the facts model.test.mjs and
 // elections-app-party-strength.test.mjs.
@@ -11,6 +11,50 @@
 export function normalizeLabel(value) {
   return String(value || '').replace(/\s+/g, ' ').trim().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/** @type {WeakMap<object, Set<string>>} the party pages a names list knows, worked out once a list */
+const pagesOf = new WeakMap();
+
+/**
+ * The Browse page of the party a row stands under: the party's record where the row carries it,
+ * else what its wording names. One wording can be two records' ("Protestant Unionist": the party
+ * of 1966-71, and the label of 1985-97), so the record is asked first (26 Dec 2026).
+ * @param {Record<string, string> | null | undefined} names  folded label -> Browse slug (party-names.json, /_api/parties?view=names)
+ * @param {unknown} label  the wording shown
+ * @param {{ partyId?: unknown, partySlug?: unknown } | null} [row]  partyId: the party the results count the row under;
+ *   partySlug: its page, which the Browse build gives a row only where the wording would open another
+ * @returns {string | null}
+ */
+export function partyPageSlug(names, label, row) {
+  if (!names) return null;
+  let pages = pagesOf.get(names);
+  if (!pages) pagesOf.set(names, pages = new Set(Object.values(names)));
+  for (const id of [row?.partySlug, row?.partyId]) if (id && pages.has(String(id))) return String(id);
+  return names[normalizeLabel(String(label ?? ''))] || null;
+}
+
+/**
+ * A party's record in person_card_parties, beside the names the cards print: no printed name has
+ * this form. `/_api/persons?party=id:<slug>` finds the people counted under it, whatever their
+ * labels say.
+ * @param {string} slug
+ */
+export const partyRecordKey = (slug) => `id:${slug}`;
+
+/**
+ * The party pages a person's contests are counted under, each once: by the record where a contest
+ * carries it, else by its wording; and any name the card lists that no contest of it has.
+ * @param {{ elections?: unknown, parties?: unknown }} card
+ * @param {Record<string, string> | null | undefined} names  folded label -> Browse slug
+ * @returns {string[]}
+ */
+export function personPartyPages(card, names) {
+  const rows = /** @type {{ party?: unknown, partySlug?: unknown }[]} */ (Array.isArray(card.elections) ? card.elections : []).filter((row) => row?.party);
+  const shown = new Set(rows.map((row) => row.party));
+  const others = /** @type {{ name?: unknown }[]} */ (Array.isArray(card.parties) ? card.parties : []).map((party) => party?.name).filter((name) => name && !shown.has(name));
+  const pages = [...rows.map((row) => partyPageSlug(names, row.party, row)), ...others.map((name) => partyPageSlug(names, name))];
+  return [...new Set(pages.filter((slug) => slug !== null))];
 }
 
 /**

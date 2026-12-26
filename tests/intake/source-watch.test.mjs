@@ -33,7 +33,7 @@ test('a file is asked for by HEAD, after robots.txt, with a pause, and with noth
 });
 
 test('a file without a date gives its ETag, then its size; with none of them there is no answer', () => {
-  const of = (h) => versionOf('http', new Headers(h), undefined);
+  const of = (h) => versionOf({ how: 'http' }, new Headers(h), undefined);
   assert.equal(of({ etag: 'W/"abc"', 'content-length': '5' }), 'etag abc');
   assert.equal(of({ 'content-length': '5' }), '5 bytes');
   assert.equal(of({ 'content-length': '0' }), '');
@@ -41,11 +41,41 @@ test('a file without a date gives its ETag, then its size; with none of them the
 
 test('each kind of portal gives its latest date', () => {
   const none = new Headers();
-  assert.equal(versionOf('ckan', none, { success: true, result: { count: 9, results: [{ metadata_modified: '2026-12-02T09:00:00.123456' }] } }), '2026-12-02T09:00:00Z');
-  assert.equal(versionOf('pxstat', none, '{"link":{"item":[{"updated": "2026-12-01T11:00:00Z"},{"updated":"2026-12-22T11:00:00Z"},{"upd'), '2026-12-22T11:00:00Z');
-  assert.equal(versionOf('arcgis', none, { editingInfo: { lastEditDate: Date.UTC(2026, 11, 3) } }), '2026-12-03T00:00:00Z');
-  assert.equal(versionOf('arcgis', none, { layers: [] }), '');
-  assert.equal(versionOf('version', none, { id: 'p', version: '2026-11' }), '2026-11');
+  assert.equal(versionOf({ how: 'ckan' }, none, { success: true, result: { count: 9, results: [{ metadata_modified: '2026-12-02T09:00:00.123456' }] } }), '2026-12-02T09:00:00Z');
+  assert.equal(versionOf({ how: 'pxstat' }, none, '{"link":{"item":[{"updated": "2026-12-01T11:00:00Z"},{"updated":"2026-12-22T11:00:00Z"},{"upd'), '2026-12-22T11:00:00Z');
+  assert.equal(versionOf({ how: 'pxstat' }, none, '{"updated":"2026-12-16T11:54:30Z"},{"updated":"2026-12-24T9:30:00Z"}'), '2026-12-24T09:30:00Z', 'an hour of one figure, as NISRA writes it');
+  assert.equal(versionOf({ how: 'arcgis' }, none, { editingInfo: { lastEditDate: Date.UTC(2026, 11, 3) } }), '2026-12-03T00:00:00Z');
+  assert.equal(versionOf({ how: 'arcgis' }, none, { layers: [] }), '');
+  assert.equal(versionOf({ how: 'version' }, none, { id: 'p', version: '2026-11' }), '2026-11');
+});
+
+test('a feed, a release page, a printed date, a key and a small text each give a version', () => {
+  const none = new Headers();
+  const of = (watch, body) => versionOf(watch, none, body);
+  assert.equal(of({ how: 'json', key: 'updated' }, { data: { attributes: { updated: '2026-12-05T11:21:05Z', created: '2027-01-01' } } }), '2026-12-05T11:21:05Z');
+  assert.equal(of({ how: 'json', key: 'total' }, { total: 440, results: [] }), '440');
+  assert.equal(of({ how: 'json', key: 'updated' }, {}), '');
+  assert.equal(of({ how: 'feed' }, '<rss><pubDate>Tue, 14 Jul 2026 12:55:00 +0000</pubDate><pubDate>Mon, 01 Jun 2026 12:55:00 +0000</pubDate></rss>'), '2026-07-14T12:55:00Z');
+  assert.equal(of({ how: 'feed' }, '<feed><updated>2026-12-22T23:59:59Z</updated></feed>'), '2026-12-22T23:59:59Z');
+  const page = (links, words = 'x') => `<p>${words}</p>${links.map((l) => `<a class="b" href="${l}">x</a>`).join('')}`;
+  const one = of({ how: 'links' }, page(['/a.pdf?v=1', '/b.xlsx', '/about', '/getmedia/12/Sheet', '/a.pdf?v=2']));
+  assert.match(one, /^3 files, [0-9a-f]{12}$/);
+  assert.equal(of({ how: 'links' }, page(['/getmedia/12/Sheet', '/b.xlsx', '/a.pdf?v=9'], 'new words')), one, 'order, words and what follows a ? do not count');
+  assert.notEqual(of({ how: 'links' }, page(['/a.pdf', '/b2.xlsx', '/getmedia/12/Sheet'])), one);
+  assert.match(of({ how: 'links', key: '/results/' }, page(['/results/2027', '/a.pdf'])), /^1 links, /);
+  assert.equal(of({ how: 'links' }, page(['/about'])), '');
+  const dated = (html) => of({ how: 'page', key: 'Last updated' }, html);
+  assert.equal(dated('<b>Last updated:</b> <i>5 December 2026</i> Last updated 04/11/2026'), '2026-12-05');
+  assert.equal(dated('last updated&nbsp;2026-12-07'), '2026-12-07');
+  assert.equal(dated('Last updated by the office, whose rules are long and tedious, on 5 December 2026'), '', 'too far from the words');
+  assert.equal(dated('Published 5 December 2026'), '');
+  assert.match(of({ how: 'text' }, 'a,b'), /^sum [0-9a-f]{12}$/);
+});
+
+test('a robots.txt that bars Claude by name is obeyed, though no name is sent', async () => {
+  const s = serve({ 'https://a.example/robots.txt': [200, {}, 'User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /'], 'https://a.example/f.zip': [200, { etag: 'x' }] });
+  assert.equal((await s.look(file())).kind, 'barred');
+  assert.equal(s.asked.length, 1);
 });
 
 test('a PxStat portal is asked for the tables since the last answer, and no news keeps that answer', async () => {
@@ -132,7 +162,7 @@ test('a new version: against what we hold, or else against the answer before', (
 
 test('a source is looked at again when its period is up, and never when it is by hand', () => {
   const seen = (every, date) => ({ how: 'http', url: 'https://a.example', every, seen: { date, value: 'x' } });
-  assert.deepEqual([isDue(file(), TODAY), isDue(seen('month', '2026-11-25'), TODAY), isDue(seen('month', '2026-12-01'), TODAY), isDue(seen('quarter', '2026-11-25'), TODAY)], [true, true, false, false]);
+  assert.deepEqual([isDue(file(), TODAY), isDue(seen('month', '2026-11-25'), TODAY), isDue(seen('month', '2026-12-01'), TODAY), isDue(seen('quarter', '2026-11-25'), TODAY), isDue(seen('week', '2026-12-19'), TODAY), isDue(seen('week', '2026-12-20'), TODAY)], [true, true, false, false, true, false]);
   assert.equal(isDue({ how: 'by-hand', every: 'month' }, TODAY), false);
   assert.equal(isDue(undefined, TODAY), false);
 });

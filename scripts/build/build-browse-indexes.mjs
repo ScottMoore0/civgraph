@@ -20,7 +20,7 @@ import { buildParties, addListFacets } from './browse-indexes/parties.mjs';
 import { buildPersons } from './browse-indexes/persons.mjs';
 import { linkRegisterInterestsToPersons, buildRegisterInterests, browsePublisherIndex } from './browse-indexes/register-interests.mjs';
 import { councilMinuteBookSources } from './browse-indexes/council-minute-books.mjs';
-import { mergeSourceEnrichmentInputs, applySourceReaderLabels, buildSources, mergeDuplicateSources, referenceWorkSources, sourceRawMetadata } from './browse-indexes/sources.mjs';
+import { mergeSourceEnrichmentInputs, applySourceReaderLabels, buildSources, mergeDuplicateSources, linkListedSources, referenceWorkSources, sourceRawMetadata } from './browse-indexes/sources.mjs';
 import { reportPartyLabelFolds, writeElectionContestShards, writeElectionListIndex, writeDetailFiles, buildSourceDetailShardAssignments, writeSourceDetailShards, writePersonIndexShards, writeRegisterInterestIndexShards, writeSourceIndexShards, compactSourceIndexRecord, compactRegisterInterestIndexRecord } from './browse-indexes/writers.mjs';
 /** @typedef {import('./browse-indexes/types.mjs').RawMapsFile} RawMapsFile */
 
@@ -160,6 +160,7 @@ function main() {
   ensureUniqueSlugs(persons);
   ensureUniqueSlugs(registerInterests);
   ensureUniqueSlugs(sources);
+  linkListedSources(sources, normalizeArray(mediumPriorityPublicationSourcesData.sources), maps);
   linkRegisterInterestsToPersons(registerInterests, persons);
   const personFacets = addListFacets(parties, partyDetails, persons, electionDetails, partyNames);
   // A feature group links to its map's record by the map's final slug.

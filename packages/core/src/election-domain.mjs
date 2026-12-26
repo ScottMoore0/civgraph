@@ -3,6 +3,7 @@ import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
 import { isUnionRollRecord, isUnopposedCandidate, isWinnersOnlyRecord, UNION_ROLL, WINNERS_ONLY } from './unopposed.mjs';
 import { contestStages, electionOrder } from './stv-stages.mjs';
 import { seatsWonBy, seatsWonByAll } from './election-seat-sums.mjs';
+import { withShownParties } from './raw-copy-parties.mjs';
 
 export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, isWinnersOnlyRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE, WINNERS_ONLY } from './unopposed.mjs';
 
@@ -336,13 +337,15 @@ export function fixText(value) {
 }
 
 // ARK's re-issued result sheets named some NI council contests "Omagh Area C corrected"; the
-// word is the sheet's, not the area's, so it is dropped from the name shown.
+// word is the sheet's, not the area's, so it is dropped from the name shown. So is the asterisk
+// ElectionsIreland.org sets after some names ("Castlerea*"): the Department's results books of
+// 1974 to 1999 print none.
 /**
  * @param {unknown} value
  * @returns {string}
  */
 function contestName(value) {
-  return fixText(value).replace(/\s+corrected$/i, '');
+  return fixText(value).replace(/\*/g, '').replace(/\s+corrected$/i, '');
 }
 
 /**
@@ -913,6 +916,7 @@ function isScraperCandidatePayload(payload = {}) {
 const CEANN_COMHAIRLE_AFFILIATION_BY_NAME = new Map([
   ['michael hayes', 'Cumann na nGaedheal'],
   ['frank fahy', 'Fianna F\u00e1il'],
+  ['patrick hogan', 'Irish Labour'],
   ['cormac breslin', 'Fianna F\u00e1il'],
   ['seamus pattison', 'Irish Labour'],
   ['seamus kirk', 'Fianna F\u00e1il'],
@@ -1795,7 +1799,7 @@ export function summarizeResult(raw, fallbackConstituency) {
     countNumbers,
     ...(recallPetition ? { recallPetition } : {}),
     hasCountDetail: countNumbers.length > 1 || candidates.some((candidate) => (candidate.counts || []).length > 1),
-    animationPayload: withoutHarvestFields(mainPayload || raw || null),
+    animationPayload: withoutHarvestFields(withShownParties(mainPayload || raw || null, candidates)),
     constituencyId: raw?.['constituencyId'] || raw?.officialDail?.['constituencyId'] || null,
     constituencyNumber: raw?.['constituencyNumber'] || raw?.officialDail?.['constituencyNumber'] || info['Constituency_Number'] || null,
     officialDail: raw?.officialDail || null,

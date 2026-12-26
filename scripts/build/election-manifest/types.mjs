@@ -47,7 +47,7 @@
  *   correctionNote?: string | undefined,
  *   sourceNote?: string | undefined,
  *   countSourceNote?: string | undefined,
- *   officialCheck?: import('@civgraph/core/official-check.mjs').OfficialCheck | undefined
+ *   officialCheck?: import('@civgraph/core/official-check.mjs').OfficialCheck | import('@civgraph/core/official-check.mjs').NoteCheck | undefined
  * }} RawResult
  */
 /**
@@ -250,6 +250,7 @@
  *   path?: string,
  *   value?: unknown,
  *   name?: string,
+ *   votes?: number,
  *   set?: SourceRow,
  *   count?: unknown,
  *   candidateId?: unknown,
@@ -260,7 +261,7 @@
  * @typedef {{
  *   sourceFile: string,
  *   operations?: SourceCheckedFixOp[],
- *   source?: { publisher?: string, title?: string },
+ *   source?: { publisher?: string, title?: string, kind?: string },
  *   reason?: string,
  *   sourceNote?: string,
  *   additionalSources?: Array<{ publisher?: string, title?: string, kind?: string }>,

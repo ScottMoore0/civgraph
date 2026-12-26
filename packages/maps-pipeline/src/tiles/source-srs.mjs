@@ -9,7 +9,6 @@ const UNDECLARED_DEGREES = new Set([
   'ni-townlands-1844',
   'ireland-island',
   'ni-1921',
-  'roi-1938',
   'historic-bullaun-stones',
   'historic-crannog',
   'historic-ringfort-cashel',

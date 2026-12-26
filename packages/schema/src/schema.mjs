@@ -233,7 +233,8 @@ export const TABLES = [
     columns: [c('id', I, true), c('facets', T, true), ...HASH],
   },
   {
-    // The party names each person card lists (card.parties[].name), one row per pair, so a
+    // The party names each person card lists (card.parties[].name), and `id:<slug>` for each party
+    // its contests are counted under, one row per pair, so a
     // party's people are found through this key rather than by reading every card: the party
     // page's member list (/_api/parties?slug=&view=members, 11 Nov 2026).
     name: 'person_card_parties', group: 'browse', hashed: true, pk: ['party', 'slug'], order: 'party, slug', since: 6,
