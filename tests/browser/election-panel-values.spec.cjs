@@ -106,7 +106,7 @@ for (const [width, height, device] of [[1280, 850, 'computer'], [390, 844, 'phon
         expect(answer.ok(), await answer.text().then((t) => t.slice(0, 200))).toBe(true);
         const stored = (await answer.json()).candidates.map((c) => ({ name: c.name, party: c.party, elected: c.elected, firstPrefs: Number(c.firstPrefs ?? c.first_prefs) || 0 }));
         const { item } = await (await request.get(`/_api/elections?view=detail&key=${encodeURIComponent(key)}`)).json();
-        const selected = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const selected = name.toLowerCase().replace(/['\u2018\u2019]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
         await page.goto(`/maps/#${new URLSearchParams({ electionBody: item.body, electionDate: key.split('__')[1], electionSelected: selected })}`);
         await expect(page.locator('#electionPaneTitle')).toContainText(name.split(' (')[0], { timeout: 60000 });
         await expectStoredCandidates(page, stored);
