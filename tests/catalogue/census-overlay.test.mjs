@@ -91,8 +91,9 @@ test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures 
   // The Local Government Board's return of 1901, a parliamentary paper (w62-1901-cork; the licence is for the owner to confirm),
   // and Harrison's report of 1972, printed by HMSO, whose Crown copyright ran out after 50 years (w64-harrison; the same).
   // And the printed censuses: the towns' figures of 1851-91, and the townlands' and parishes' of 1841-1911 read from the
-  // CSO's scans, facts only (w64-townlands and w64-combined; the same).
-  const publicDomain = new Set(['Local Government Board for Ireland', 'Local Government Boundaries Commissioner for Northern Ireland', 'Census of Ireland']);
+  // CSO's scans, facts only (w64-townlands and w64-combined; the same). And the returns of about 1659, facts only from the
+  // Commission's edition of 1939 (w68-census-1659; the same).
+  const publicDomain = new Set(['Local Government Board for Ireland', 'Local Government Boundaries Commissioner for Northern Ireland', 'Census of Ireland', 'Irish Manuscripts Commission']);
   for (const e of entries) {
     const providers = [e.provider].flat();
     assert.equal(licenceFor(e).short, providers.some((p) => publicDomain.has(p)) ? 'Public domain' : providers.some((p) => ccby.has(p)) ? 'CC BY 4.0' : 'OGL v3.0', e.id);

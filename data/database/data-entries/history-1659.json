@@ -1,0 +1,338 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1659-people-returned-barony",
+   "type": "data-entry",
+   "name": "People returned about 1659 (by barony)",
+   "slug": "ireland-1659-people-returned-barony",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Barony_1659",
+    "People",
+    "English_or_Scots",
+    "Irish",
+    "Settlers_headed",
+    "Pages"
+   ],
+   "keywords": [
+    "historic",
+    "data",
+    "1659",
+    "census of 1659",
+    "poll tax",
+    "barony",
+    "all-island",
+    "population"
+   ],
+   "source": {
+    "title": "A Census of Ireland, circa 1659, edited by Séamus Pender (Dublin, Irish Manuscripts Commission, 1939)",
+    "url": "https://archive.org/details/censusofirelandc0000seam",
+    "licence": {
+     "name": "Public domain (returns of about 1659); facts only from the edition of 1939",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "baronies-all-ireland-ungeneralised",
+   "csv": "data/census/derived/ireland-1659-barony.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "areaType": "Barony",
+   "jurisdiction": "ireland",
+   "provider": "Irish Manuscripts Commission",
+   "columnLabels": {
+    "Barony_1659": "As returned",
+    "English_or_Scots": "English or Scots",
+    "Settlers_headed": "Headed in the book"
+   },
+   "year": 1659,
+   "topic": "people-returned-1659",
+   "topicLabel": "People returned about 1659",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    60
+   ],
+   "breaks": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    15,
+    25
+   ],
+   "legendNote": "These returns may count only people over 15. Baronies returned together have one combined figure. Towns with a return of their own are left out.",
+   "noFigureNote": "No return survives for blank baronies."
+  },
+  {
+   "id": "ireland-1659-people-returned-parish",
+   "type": "data-entry",
+   "name": "People returned about 1659 (by civil parish)",
+   "slug": "ireland-1659-people-returned-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Parish_1659",
+    "People",
+    "English_or_Scots",
+    "Irish",
+    "Counted_with",
+    "Pages"
+   ],
+   "keywords": [
+    "historic",
+    "data",
+    "1659",
+    "census of 1659",
+    "poll tax",
+    "civil parish",
+    "all-island",
+    "population"
+   ],
+   "source": {
+    "title": "A Census of Ireland, circa 1659, edited by Séamus Pender (Dublin, Irish Manuscripts Commission, 1939)",
+    "url": "https://archive.org/details/censusofirelandc0000seam",
+    "licence": {
+     "name": "Public domain (returns of about 1659); facts only from the edition of 1939",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1659-parish.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Irish Manuscripts Commission",
+   "columnLabels": {
+    "Parish_1659": "As returned",
+    "English_or_Scots": "English or Scots",
+    "Counted_with": "One figure for"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1659,
+   "topic": "people-returned-1659",
+   "topicLabel": "People returned about 1659",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    60
+   ],
+   "breaks": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    15,
+    25
+   ],
+   "legendNote": "These returns may count only people over 15. Parishes returned together have one combined figure.",
+   "noFigureNote": "Blank parishes have no return, are not named in it, or could not be matched for certain."
+  },
+  {
+   "id": "ireland-1659-english-or-scots-barony",
+   "type": "data-entry",
+   "name": "English or Scots about 1659 (by barony)",
+   "slug": "ireland-1659-english-or-scots-barony",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "English_or_Scots_pct",
+   "valueLabel": "English or Scots (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Barony_1659",
+    "People",
+    "English_or_Scots",
+    "Irish",
+    "Settlers_headed",
+    "Pages"
+   ],
+   "keywords": [
+    "historic",
+    "data",
+    "1659",
+    "census of 1659",
+    "poll tax",
+    "barony",
+    "all-island",
+    "english",
+    "scots",
+    "irish"
+   ],
+   "source": {
+    "title": "A Census of Ireland, circa 1659, edited by Séamus Pender (Dublin, Irish Manuscripts Commission, 1939)",
+    "url": "https://archive.org/details/censusofirelandc0000seam",
+    "licence": {
+     "name": "Public domain (returns of about 1659); facts only from the edition of 1939",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "baronies-all-ireland-ungeneralised",
+   "csv": "data/census/derived/ireland-1659-barony.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "areaType": "Barony",
+   "jurisdiction": "ireland",
+   "provider": "Irish Manuscripts Commission",
+   "columnLabels": {
+    "Barony_1659": "As returned",
+    "English_or_Scots": "English or Scots",
+    "Settlers_headed": "Headed in the book"
+   },
+   "year": 1659,
+   "topic": "english-or-scots-1659",
+   "topicLabel": "English or Scots about 1659",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "numeratorColumn": "English_or_Scots",
+   "denominator": {
+    "column": "People",
+    "label": "people"
+   },
+   "legendNote": "The editor advised “the greatest caution” in using the English and Irish figures (p. xviii). Baronies returned together have one combined figure. Towns with a return of their own are left out.",
+   "noFigureNote": "No return survives for blank baronies."
+  },
+  {
+   "id": "ireland-1659-english-or-scots-parish",
+   "type": "data-entry",
+   "name": "English or Scots about 1659 (by civil parish)",
+   "slug": "ireland-1659-english-or-scots-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "English_or_Scots_pct",
+   "valueLabel": "English or Scots (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Parish_1659",
+    "People",
+    "English_or_Scots",
+    "Irish",
+    "Counted_with",
+    "Pages"
+   ],
+   "keywords": [
+    "historic",
+    "data",
+    "1659",
+    "census of 1659",
+    "poll tax",
+    "civil parish",
+    "all-island",
+    "english",
+    "scots",
+    "irish"
+   ],
+   "source": {
+    "title": "A Census of Ireland, circa 1659, edited by Séamus Pender (Dublin, Irish Manuscripts Commission, 1939)",
+    "url": "https://archive.org/details/censusofirelandc0000seam",
+    "licence": {
+     "name": "Public domain (returns of about 1659); facts only from the edition of 1939",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1659-parish.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Irish Manuscripts Commission",
+   "columnLabels": {
+    "Parish_1659": "As returned",
+    "English_or_Scots": "English or Scots",
+    "Counted_with": "One figure for"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1659,
+   "topic": "english-or-scots-1659",
+   "topicLabel": "English or Scots about 1659",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "numeratorColumn": "English_or_Scots",
+   "denominator": {
+    "column": "People",
+    "label": "people"
+   },
+   "legendNote": "The editor advised “the greatest caution” in using the English and Irish figures (p. xviii). Parishes returned together have one combined figure.",
+   "noFigureNote": "Blank parishes have no return, are not named in it, or could not be matched for certain."
+  }
+ ]
+}

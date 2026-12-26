@@ -92,7 +92,7 @@
         "topic": { "$ref": "#/$defs/slug", "description": "Shared across years, areas and jurisdictions only where the question and its definition match." },
         "topicLabel": { "$ref": "#/$defs/text" },
         "theme": { "$ref": "#/$defs/slug" },
-        "year": { "type": "integer", "minimum": 1821, "maximum": 2100 },
+        "year": { "type": "integer", "minimum": 1659, "maximum": 2100 },
         "period": { "type": "string", "pattern": "^[0-9]{4}–[0-9]{4}$" },
         "areaType": { "$ref": "#/$defs/text" },
         "jurisdiction": { "enum": ["ni", "roi", "ireland"] },
