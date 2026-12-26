@@ -38,9 +38,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_journal_offices import tenure_id   # noqa: E402
 from import_ulster_directories import COUNTIES, COUNTY_OFFICES, OFFICES_FILE, RENAMED, REPO, TENURES_DIR, council_name, in_place, renamed   # noqa: E402
-from council_facts import current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
+from council_facts import candidacies, current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
 
-REGISTRY_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'person_registry.json')
 OUT_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
 BLOCKS = ((918001, 919999), (923001, 926999))   # this step's two blocks of registered ids; the second is taken up when the first is full
 REGISTER_FROM = BLOCKS[0][0]
@@ -139,9 +138,9 @@ def main():
     with open(a.rows, encoding='utf-8') as fh:
         rows = json.load(fh)
 
-    stood = {k: str(e['personId']) for e in json.load(open(REGISTRY_FILE, encoding='utf-8'))['entities'] for k in e.get('sourceIds') or []}
+    stood = candidacies()
     current = current_ids()
-    ids, n, room = {}, 0, [i for a, b in BLOCKS for i in range(a, b + 1)]
+    ids, candidates, n, room = {}, {}, 0, [i for a, b in BLOCKS for i in range(a, b + 1)]
     if len(rows['people']) > len(room):
         sys.exit('FAIL: more people than the blocks hold')
     for p in rows['people']:
@@ -152,7 +151,7 @@ def main():
         ids[p['key']] = str(room[n])
         n += 1
         if p.get('candidacy') in stood:   # the number stays his, unused, so no other person's moves
-            p['id'] = ids[p['key']] = current(stood[p['candidacy']])
+            p['id'] = ids[p['key']] = candidates[str(room[n - 1])] = current(stood[p['candidacy']])
             p['how'] = CANDIDATE
     people = {p['key']: p for p in rows['people']}
 
@@ -208,7 +207,7 @@ def main():
           f'{sum(1 for p in rows['people'] if p['id'])} joined to persons held')
     if not a.write:
         return
-    write_step(OUT_FILE, DESCRIPTION, tenures, off, persons, OWN)
+    write_step(OUT_FILE, DESCRIPTION, tenures, off, persons, OWN, candidates)
 
 
 if __name__ == '__main__':
