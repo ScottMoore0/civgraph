@@ -6,7 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registerEntryWithoutAddresses, withoutPayerAddresses } from '@civgraph/core/register-addresses.mjs';
+import { interestHasContent, registerEntryWithoutAddresses, withoutPayerAddresses } from '@civgraph/core/register-addresses.mjs';
 
 const EARNINGS = 'Employment and earnings - Ongoing paid employment';
 
@@ -89,4 +89,11 @@ test('an entry: its description, summary and every interest are cleared, the inp
   assert.equal(out.interests[0].interestSummary, '');
   assert.equal(out.interests[1].interestText, 'Farmlands, 17 Some Road, Portadown, BT62 1LY');
   assert.equal(registerEntryWithoutAddresses(/** @type {never} */ (null)), null);
+});
+
+test('an interest has something to show when text is left without the address, or when it is a nil return', () => {
+  assert.equal(interestHasContent({ category: 'Sponsorships', interestText: "Address of donor: 2 Some Street, Draperstown, BT45 7AL." }), false);
+  assert.equal(interestHasContent({ category: 'Sponsorships', interestText: '', interestSummary: '' }), false);
+  assert.equal(interestHasContent({ category: 'Sponsorships', interestText: 'Name of donor: A Club Address of donor: 2 Some Street, BT45 7AL.' }), true);
+  assert.equal(interestHasContent({ category: 'Gifts', interestText: '', isNone: true }), true);
 });

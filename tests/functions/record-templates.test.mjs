@@ -506,6 +506,20 @@ test('register entry: member linked, interests in the register’s order with th
   assert.ok(card.includes('Categories declared') && card.includes('<li>Gifts</li>'));
 });
 
+test('register entry: an interest whose only text was a donor’s address has no heading; a nil return keeps its own', () => {
+  const body = render(registerInterestBody({
+    title: 'A Member - House of Commons - 2010-04-12', categories: ['Land and Property', 'Sponsorships', 'Gifts'],
+    interests: [
+      { category: 'Land and Property', interestText: 'Part-owner of a health centre' },
+      { category: 'Sponsorships', interestText: 'Address of donor: 2 Some Street, Draperstown, BT45 7AL.' },
+      { category: 'Gifts', interestText: '', isNone: true },
+    ],
+  }));
+  assert.ok(body.includes('Land and Property <') && body.includes('Gifts <'));
+  assert.ok(!body.includes('Sponsorships') && !body.includes('Some Street'));
+  assert.equal((body.match(/<article id="interest-/g) || []).length, 2);
+});
+
 test('register entry: a payer’s postal address is never shown; the rest of the entry is', () => {
   const body = render(registerInterestBody({
     title: 'X - House of Commons - 2026-06-15',
