@@ -67,6 +67,7 @@ const STATIC_PAGES = [
   ['site/pages/ulster-year-book-1973.html', 'https://civgraph.net/pages/ulster-year-book-1973'],
   ['site/pages/census-explorer.html', 'https://civgraph.net/pages/census-explorer'],
   ['site/pages/townlands.html', 'https://civgraph.net/pages/townlands'],
+  ['site/pages/census-answers.html', 'https://civgraph.net/pages/census-answers'],
   ['site/apps/index.html', 'https://civgraph.net/apps/'],
   ['site/apps/elections/index.html', 'https://civgraph.net/elections/', ELECTIONS_SHARE_IMAGE],
   ['site/apps/proni-search/index.html', 'https://civgraph.net/proni'],

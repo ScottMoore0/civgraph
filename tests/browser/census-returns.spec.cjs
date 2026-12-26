@@ -74,5 +74,6 @@ test.describe('census returns', () => {
     await show('37');
     await expect(page.getByRole('heading', { name: 'Census returns, 1901 and 1911' })).toBeVisible();
     await expect(page.getByRole('row', { name: 'People 48 42' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'What people in this county wrote' })).toHaveAttribute('href', '/pages/census-answers?county=leitrim');
   });
 });
