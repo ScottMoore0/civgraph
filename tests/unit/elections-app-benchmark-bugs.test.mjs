@@ -35,6 +35,8 @@ test('2: a Seanad panel\'s papers count once, and panels and universities give n
   assert.equal(both?.mixed, true);
   assert.equal(resultsInPapers(as([panel]), 'seanad-eireann', registry)?.mixed, false);
   assert.equal(resultsInPapers(as([university]), 'dail-eireann', registry), null);
+  // A poll that is not whole thousands was printed as votes: the by-election of 2014 was totalled as 0.193.
+  assert.equal(resultsInPapers(as([{ ...panel, votingSystem: 'stv-gregory', validPoll: 193, candidates: [{ firstPrefs: 87 }] }]), 'seanad-eireann', registry), null);
   assert.deepEqual(separatePolls('seanad-eireann', as([panel, university]), (r) => r.validPoll ?? null), { panels: 1123000, others: 14237 });
   assert.equal(separatePolls('dail-eireann', as([university]), (r) => r.validPoll ?? null), null);
 });

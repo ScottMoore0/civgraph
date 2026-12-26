@@ -99,7 +99,8 @@ const rootServiceWorkerSource = readFileSync('site/sw.js', 'utf8');
 const mainElectionPaneContractSource = dotted(readFileSync('packages/map/src/election-main-pane-contract.mjs', 'utf8'));
 // The column menu's sort items, per column kind (owner, 28 Nov 2026: Newest/Oldest for dates).
 const tableColumnMenuSource = readFileSync('packages/map/src/table-column-menu.mjs', 'utf8');
-const electionDomainSource = dotted(readFileSync('packages/core/src/election-domain.mjs', 'utf8'));
+// compareResults (each contest's and candidate's change since last time) is in contest-match.mjs, which chooses the earlier contest.
+const electionDomainSource = ['election-domain', 'contest-match'].map((name) => dotted(readFileSync(`packages/core/src/${name}.mjs`, 'utf8'))).join('\n');
 const electionViewModelSource = dotted(readFileSync('packages/core/src/election-view-model.mjs', 'utf8'));
 const electionRendererSource = dotted(readFileSync('packages/map/src/views/election-renderer.mjs', 'utf8'));
 const electionManifestBuilderSource = readBuilderSource('scripts/build/build-test2-election-manifest.mjs');

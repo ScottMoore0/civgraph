@@ -149,3 +149,38 @@ export function sameAreaName(a, b) {
   const words = (/** @type {string} */ n) => plainName(n.replace(/\([^)]*\)/g, ' ').replace(/['’]/g, '').replace(/&/g, ' and ')).split(' ').flatMap((w) => (WORDS[w] || w).split(' ')).filter((w) => !['the', 'city', 'county', 'and'].includes(w)).sort().join(' ');
   return office(a) === office(b) && words(a) === words(b);
 }
+
+/**
+ * An election's own totals against the sum of its contests: each party's candidates, seats and votes.
+ * A party's candidates may leave out those returned without a poll (the outgoing Ceann Comhairle).
+ * @param {{ totals?: Record<string, unknown>, partySummary?: Array<Record<string, unknown>> }} shown
+ * @param {import('./stored.mjs').StoredContest[]} contests
+ * @returns {Array<{ check: string, shown: string, stored: string }>}
+ */
+export function compareElection(shown, contests) {
+  /** @type {Array<{ check: string, shown: string, stored: string }>} */
+  const out = [];
+  const cast = contests.reduce((n, c) => n + c.parties.reduce((m, p) => m + p.votes, 0), 0);
+  const poll = Number(shown.totals?.['validPoll']) || 0;
+  const valid = contests.reduce((n, c) => n + (c.facts['valid'] || 0), 0);
+  // A thousandth out, or a contest's poll left out or counted twice: not a printed total that differs by a few.
+  if (poll && (cast || valid) && ![cast, valid].some((v) => v && Math.abs(v - poll) <= Math.max(2, v * 0.005))) out.push({ check: 'election-valid', shown: String(poll), stored: `${valid} valid, ${cast} first preferences` });
+  /** @type {Map<string, { stood: number, elected: number, votes: number }>} */
+  const parties = new Map();
+  for (const p of contests.flatMap((c) => c.parties)) {
+    const row = parties.get(p.id) || { stood: 0, elected: 0, votes: 0 };
+    row.stood += p.stood; row.elected += p.elected; row.votes += p.votes;
+    parties.set(p.id, row);
+  }
+  const noPoll = contests.reduce((n, c) => n + c.candidates.filter((p) => p.elected && !p.votes).length, 0);
+  for (const row of shown.partySummary || []) {
+    const stored = parties.get(String(row['partyId'] || row['party']));
+    if (!stored) continue;
+    /** @type {[number, number, number]} */
+    const said = [Number(row['stood']) || 0, Number(row['seats']) || 0, Number(row['votes']) || 0];
+    /** @type {[number, number, number]} */
+    const want = [stored.stood, stored.elected, stored.votes];
+    if (said[1] !== want[1] || Math.abs(said[2] - want[2]) > 1 || said[0] > want[0] || want[0] - said[0] > noPoll) out.push({ check: 'election-party', shown: `${row['party']}: ${said.join(', ')}`, stored: `${want.join(', ')} (stood, elected, votes)` });
+  }
+  return out;
+}

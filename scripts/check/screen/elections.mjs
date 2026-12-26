@@ -4,7 +4,7 @@
  */
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { RECORDS_DB } from '@civgraph/loader/paths.mjs';
-import { compareCandidates, compareChange, compareFacts, compareParties, comparePartyChanges, contestBefore, plainName, sameAreaName } from './compare.mjs';
+import { compareCandidates, compareChange, compareElection, compareFacts, compareParties, comparePartyChanges, contestBefore, plainName, sameAreaName } from './compare.mjs';
 import { figure, tablesOf, textOf } from './read-html.mjs';
 import { openBrowse, openElectionsApp, openMapPanel } from './screens.mjs';
 import { appContestPage, browsePanel, mapCountView, mapPartyView, mapPluralityView, mapReferendumView } from './shown.mjs';
@@ -34,6 +34,8 @@ export async function openComparison(dbFile = RECORDS_DB) {
     const add = (screen, contest, address, list) => { for (const f of list) findings.push({ screen, election: key, contest: contest?.name || '', address, ...f }); };
 
     await mapPanel(key, contests, add);
+    // The election's own totals by party: its overview in the Elections app, and Browse's election page.
+    if (!contests.some((c) => c.referendum)) add('elections-app', null, `/elections/${electionSlug(key)}/`, compareElection(await app.election(key), contests));
     // The Elections app compares with the election the manifest names as the one before.
     const previousKey = map.manager.catalogue.elections.find((e) => e.key === key)?.['previousKey'];
     /** @type {StoredContest[] | null} */
@@ -66,7 +68,7 @@ export async function openComparison(dbFile = RECORDS_DB) {
     if (!opened) return;
     const { manager } = map;
     const { entry, bundle } = opened;
-    const base = String(entry['interactiveUrl'] || `/maps/#election=${key}`);
+    const base = `/maps/#${new URLSearchParams({ electionBody: String(entry['body']), electionDate: String(entry['date']) })}`;
     const before = manager.previousBundle ? stored(manager.previousBundle.key) : [];
     const beforeRows = manager.previousBundle?.results || [];
     const named = (/** @type {PanelResult | null | undefined} */ r) => (r ? `${r.constituency}${r.localBody ? ` (${r.localBody})` : ''}` : 'nothing');

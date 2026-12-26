@@ -147,6 +147,10 @@ export async function openElectionsApp() {
       const title = await render(/** @type {never} */ (root), /** @type {never} */ ({ election, contest, query: new URLSearchParams() }), ctx);
       return { title: String(title || ''), html: root.innerHTML };
     },
+    /** The election's totals and parties, as its overview reads them. @param {string} key */
+    async election(key) {
+      return /** @type {{ totals?: Record<string, unknown>, partySummary?: Array<Record<string, unknown>> }} */ (/** @type {unknown} */ (await electionDetail(key)));
+    },
     /** The sources the page lists. @param {string} election the election's key @param {number} seq */
     async sources(election, seq) {
       const { citations } = /** @type {{ citations?: Array<Record<string, unknown>> }} */ (await contestCitations(election, seq));

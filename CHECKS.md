@@ -53,7 +53,7 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
   (after each records build with the graph; commit the file); `-- --check` also fails while the
   build publishes ids it lacks.
 - `check:screen-results` (`scripts/check/screen-results.mjs`, 26 Dec 2026; run in `records:check` by
-  `tests/records/screen-results.test.mjs`, so in CI and in the rebuild before each publish): what the
+  `screen-results.test.mjs`, so in CI and in the rebuild before each publish): what the
   result screens show, against the records. Every contest of every election (23,029) goes through the
   site's own code in Node (the map's results panel, the Elections app's contest page, Browse's contest
   panel: `scripts/check/screen/screens.mjs`, no copies), and each screen's area, candidates, votes,
