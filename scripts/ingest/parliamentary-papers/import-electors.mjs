@@ -9,9 +9,10 @@
  * stands there only where both agree.
  *
  *   agrees  the contest already shows this figure: the return is cited beside it as a checked source;
- *   fills   the contest shows none and the return is of the register in force: the figure is given.
+ *   fills   the contest shows none and the return is of the register in force: the figure is given;
+ *   corrects  the contest shows another figure, and the evidence against that one is in CORRECTED below.
  *
- * A return that differs from the site is never a row: it is listed for the owner. The contest's
+ * Any other return that differs from the site is never a row: it is listed for the owner. The contest's
  * present figure is read from a records build, and the run stops where it is not what the row says.
  * This step's own records are taken out first, so a second run writes the same files.
  *
@@ -30,7 +31,7 @@ const WEB_CHECKED = path.join(REPO_ROOT, 'data', 'elections', 'web-checked-sourc
 const FIXES = path.join(REPO_ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 const ROWS = path.join(REPO_ROOT, 'scripts', 'ingest', 'parliamentary-papers', 'electors-returns.csv');
 const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1833 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
-const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
+const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
 
 /**
  * The papers. `paper` is the citation in the form the site uses; `counts` is what the figure is a number of.
@@ -67,13 +68,32 @@ const BASES = {
   'classes-legible': { note: '; the total is not clear in the scan, and the classes printed add to it' },
 };
 
+const WALKER = 'Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978)';
+/**
+ * Why a return's figure replaces the one shown: Belfast's has a second, independent source; Cork City's old
+ * figure is printed by a later return as the count of another date.
+ * @type {Record<string, { was: number, reason: string, also: { title: string, publisher: string, url?: string, kind: string }[] }>}
+ */
+const CORRECTED = {
+  '1841-06-29/belfast': {
+    was: 5907,
+    reason: "The electorate was shown as 5,907 (from Wikipedia's election box). The House of Commons return of electors who could vote before 1 May 1841 (p. 4) and Walker (p. 69) both print 4,234.",
+    also: [{ title: `${WALKER}, p. 69`, publisher: 'Royal Irish Academy', kind: 'academic' }],
+  },
+  '1847-07-29/cork-city': {
+    was: 3574,
+    reason: 'The electorate was shown as 3,574 (Wikipedia; Walker, p. 76, prints the same). The House of Commons return of 1848 (p. 9) gives that number for 1 February 1848, after the election. For 1 February 1847, the register in force, it and the return of 1847 (p. 5) both print 4,965.',
+    also: [{ title: 'Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203), p. 9', publisher: 'House of Commons', url: 'https://archive.org/details/op1246518-1001', kind: 'official' }],
+  },
+};
+
 /** @typedef {{ use: string, ret: string, contest: string, area: string, figure: number, basis: string, page: string }} Row */
 
 /** @param {string} text @returns {Row[]} */
 export function rowsOf(text) {
   return text.trim().split(/\r?\n/).slice(1).map((line) => {
     const [use = '', ret = '', contest = '', area = '', figure = '', basis = '', page = ''] = line.split(',');
-    if (!['agrees', 'fills'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !BASES[basis]) throw new Error(`electors-returns.csv: ${line}`);
+    if (!['agrees', 'fills', 'corrects'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !BASES[basis] || (use === 'corrects' && !CORRECTED[contest])) throw new Error(`electors-returns.csv: ${line}`);
     return { use, ret, contest, area, figure: Number(figure), basis, page };
   });
 }
@@ -103,10 +123,12 @@ export const agreement = (row) => ({
 /** @param {Row} row */
 export function fill(row) {
   const counts = countsOf(row);
+  const why = row.use === 'corrects' ? CORRECTED[row.contest] : undefined;
   return {
     batch: BATCH,
     sourceFile: `${PREFIX}${BODY}/${row.contest}.json`,
     source: { ...sourceOf(row), accessed: READ },
+    ...(why ? { additionalSources: why.also.map((s) => ({ ...s, accessed: READ })), figureSources: { electorate: 1 }, reason: why.reason } : {}),
     category: 'electorate',
     operations: [
       { op: 'set', path: 'Constituency.countInfo.Total_Electorate', value: String(row.figure) },
@@ -169,12 +191,13 @@ function main() {
     if (now === undefined) wrong.push(`${row.contest}: not in the records build`);
     else if (row.use === 'agrees' && now !== row.figure) wrong.push(`${row.contest}: the site shows ${now}, the return ${row.figure}`);
     else if (row.use === 'fills' && now !== null && !(ours.has(file) && now === row.figure)) wrong.push(`${row.contest}: the site shows ${now} already`);
-    if (row.use === 'fills' && corrected.has(file)) wrong.push(`${row.contest}: another batch corrects it`);
+    else if (row.use === 'corrects' && now !== CORRECTED[row.contest]?.was && !(ours.has(file) && now === row.figure)) wrong.push(`${row.contest}: the site shows ${now}, not the figure corrected`);
+    if (row.use !== 'agrees' && corrected.has(file)) wrong.push(`${row.contest}: another batch corrects it`);
   }
   if (wrong.length) throw new Error(`${wrong.length} rows do not fit the site:\n  ${wrong.join('\n  ')}`);
   const agrees = rows.filter((r) => r.use === 'agrees').map(agreement);
-  const fills = rows.filter((r) => r.use === 'fills').map(fill);
-  console.log(`${agrees.length} electorates agree with a return; ${fills.length} contests without one are given it.`);
+  const fills = rows.filter((r) => r.use !== 'agrees').map(fill);
+  console.log(`${agrees.length} electorates agree with a return; ${fills.length} contests without one, or with a wrong one, are given it.`);
   if (!process.argv.includes('--write')) return;
   web.batches = [...web.batches.filter((/** @type {{ id: string }} */ b) => b.id !== BATCH), { id: BATCH, note: AGREES_NOTE }];
   web.records = [...web.records.filter((/** @type {{ batch: string }} */ r) => r.batch !== BATCH), ...agrees];
