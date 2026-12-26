@@ -1,4 +1,4 @@
-"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-2/<county>-<table>.csv,
+"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-3/<county>-<table>.csv,
 table = people, houses, land or about (males and females, barony, and the
 printed pages), one row a townland of the site's townland maps.
 
@@ -8,6 +8,7 @@ Read from the county books of 1851, 1891, 1901 and 1911 (CSO historical reports)
   TOWNLAND_AREAS    each map townland's area in acres (json: county file -> id -> acres)
 
   TOWNLAND_READINGS second and third readings by eye (history_townland_readings.py); may be left out
+  TOWNLAND_GAPS     readings made to fill gaps, and the townlands of lines nobody had (history_townland_gaps.py); may be left out
   TOWNLAND_1881     figures of the 1881 book by townland id, read by eye (<county>.csv); may be left out
   TOWNLAND_VOLUMES  the lines of the 1861, 1871 and 1881 volumes by townland id, read by a machine reader (<county>.json:
                     history_townland_volumes.py); may be left out. They bear a figure out (borne_out()), and show where
@@ -49,6 +50,7 @@ import sys
 from pathlib import Path
 
 from history_deds_1911 import titled
+import history_townland_gaps as gaps
 import history_townland_readings as readings
 
 HERE = Path(__file__).resolve().parent
@@ -118,6 +120,10 @@ class Row:
         self.houses_by_eye = set()        # the years whose houses two readers made out alike
         self.acres_with_another, self.book_of_1881, self.paired = False, {}, False
         self.printed_in, self.partial, self.sound = '', False, False
+        self.nil = set()        # the years whose dot was read by eye as nobody
+        self.misprint = set()   # the measures the book itself misprints (history_townland_gaps.py): shown, never sure
+        self.beside_name = set()    # acres or valuation read by eye beside the townland's own printed name (history_townland_gaps.py)
+        self.proved = set()     # the columns of a volume's line that the page itself proves (history_townland_gaps.py)
         self.doubt, self.added_up, self.sheets, self.lines = False, {}, {}, {}
         self.id = re.sub(r'\.0$', '', (cross or {}).get('townland_id', ''))
         self.match = (cross or {}).get('match', '')
@@ -165,7 +171,8 @@ class Row:
     def settle(self, m):
         """(figure, whether it stands, what it stands on) of one measure: 'two readings', 'total' or ''."""
         v, good, on = self.reading(m)
-        return v, good and not self.doubt, on
+        doubt = self.doubt and (self.partial or m not in self.beside_name)      # its people may be a neighbour's: not these
+        return v, good and not doubt and m not in self.misprint, on
 
     def reading(self, m):
         eye = [c[m] for c in self.reads.values() if m in c]
@@ -940,7 +947,7 @@ def only_a_part(r, parts):
 def whole_townland(rows, i, g, sizes, elsewhere, parts_known, others=()):
     """Which of several lines given one townland are that townland: all, where the book splits it; one; or none."""
     once = once_each(rows)
-    if len(once) == 1:
+    if len(once) == 1 or all(r.match == gaps.BY_HAND for r in once):
         return once
     # the lines that together have the people most other books print for the townland, with its acres or near
     ways = [(the_whole_of_another(pick, others), len(pick), pick) for pick in ways_to_take(once) if min(name_score(r, g) for r in pick) >= .6]
@@ -1086,8 +1093,21 @@ def figure(own, year, kind, ground, differ=None):
     """The figure of a year and whether it stands: as the county books have it or, where they do not settle it, as the
     townland volumes of 1861, 1871 and 1881 bear it out."""
     v, ok = figure_in_books(own, year, kind, ground, differ)
-    again = None if ok else borne_out(own, year, kind)
+    if ok:
+        return v, ok
+    if (sure := proved(own, year, kind)) is not None:
+        return sure, True
+    again = borne_out(own, year, kind)
     return (again, True) if again else (v, ok)
+
+
+def proved(own, year, kind):
+    """The figure of a line of the 1861 or 1871 volume read twice by eye and proved on the page (gaps.lines_of_volumes), if no
+    book has another."""
+    column = f'{kind}{year}'
+    found = {r.values[column] for b in TOWNLAND_VOLUMES for r in own.get(b, ()) if column in r.proved}
+    seen = votes(own, year, kind) if found else None
+    return min(found) if seen and {v for v, _ in seen.values()} == found else None
 
 
 def votes(own, year, kind):
@@ -1217,9 +1237,12 @@ def sudden(mine, p, un, one_place=lambda a, b: False, late=()):
     """The years beside a change of more than three times that no book shows on its own lines: two books' lines may not be
     one place's. A figure two books print alike stays, and so does one whose lines are plainly one place's, unless another
     book prints another figure for the year (Doon Lower and Doon Upper, 1851: 154 and 6 in one book, 6 and 154 in the next).
-    late: the years only the townland volumes settle. Beside one of them the county books' own figure stays."""
+    late: the years only the townland volumes or a line read to fill a gap settle. Beside one of them the county books' own figure stays."""
     out, people = set(), whole_people(mine)
     books = {b: q for b, q in people.items() if b not in TOWNLAND_VOLUMES}
+    if mine.get('1881'):        # the 1881 book read by eye has the years side by side too
+        people['1881'] = {f'p{y}': sum(got) for y in TOWNLAND_VOLUMES[IMAGES]
+                          if None not in (got := [r.settle(f'p{y}')[0] for r in mine['1881']])}
     for a, v, b, w in neighbours(p, un):
         if any(q.get(f'p{a}') == v and q.get(f'p{b}') == w for q in people.values()):
             continue
@@ -1245,7 +1268,10 @@ def jumps_in_one_book(mine, p, un, tally):
 
 def no_count(p, mine):
     """The years whose nought may only mean the people were counted elsewhere: a dot in the book, where the townland had
-    20 people or more at the census before or after, or its line is in a town or urban district or under a bracket."""
+    20 people or more at the census before or after, or its line is in a town or urban district or under a bracket. But a dot
+    read by eye in the 1881 book, on a line with its own acres and no letter to a note, is nobody, unless 20 people or more
+    stand both before and after it: a townland that emptied and stayed empty, or was empty until it was settled. So is a dot
+    proved in the 1861 or 1871 volume."""
     known = [(y, p[f'Population_{y}']) for y in YEARS if p[f'Population_{y}'] != '']
     out = []
     for k, (y, v) in enumerate(known):
@@ -1257,6 +1283,10 @@ def no_count(p, mine):
         before = next((n for _, n in reversed(known[:k]) if n), 0)
         after = next((n for _, n in known[k + 1:] if n), 0)
         town = any(re.search(r'(?i)urban|\bu\.? ?d\b|\btown\b(?!land)', f'{r.label} {r.eye_name} {r.ded}') for r in lines)
+        nil = any(y in r.nil for r in mine.get('1881', ())) or any(f'p{y}' in r.proved for b in TOWNLAND_VOLUMES for r in mine.get(b, ()))
+        nil = nil and min(before, after) < 20 and not town
+        if nil and not any(c.get(f'p{y}', (None, False))[1] for r in lines for c in r.reads.values()):
+            continue
         if max([*beside, before, after], default=0) >= 20 or town or any(joint for r in lines for c in r.reads.values() for _, joint in c.values()):
             out.append(y)
     return out
@@ -1508,7 +1538,10 @@ def county(slug, series, land_dir, sizes):
     n.update(settle_places(books, gaz, sizes))
     if folder:
         take_pairs(Path(folder) / 'left' / f'{COUNTIES.get(slug, slug).lower()}.pairs.csv', books, gaz, n, slug, lambda other: other_books(series, land_dir, Path(folder), other))
+    if os.environ.get('TOWNLAND_GAPS'):
+        gaps.take(os.environ['TOWNLAND_GAPS'], slug, books, gaz, n, Row.by_eye)
     n.update(own_lines(books, gaz, sizes))
+    n['one printed line held twice'] += one_line_held_twice(books)
     lines = collections.defaultdict(list)
     for rows in books.values():
         for r in rows:
@@ -1539,6 +1572,11 @@ def county(slug, series, land_dir, sizes):
                 for book in BOOKS:
                     for r in lines.get((e.id, book), ()):
                         r.book_of_1881 = e.reads['book of 1881']
+    if os.environ.get('TOWNLAND_GAPS'):
+        gaps.lines_of_volumes(os.environ['TOWNLAND_GAPS'], slug, volumes, Row.by_eye, in_parts, n)
+        gaps.lines_of_1881(os.environ['TOWNLAND_GAPS'], slug, books.setdefault('1881', []), Row.by_eye, in_parts, n)
+    n['one printed line held twice'] += one_line_held_twice(books)
+    n['acres cut a row out, given back'] = acres_a_line_out(books, sizes)
     own = collections.defaultdict(lambda: collections.defaultdict(list))
     for book, rows in books.items():
         for r in rows:
@@ -1597,7 +1635,9 @@ def county(slug, series, land_dir, sizes):
             tally['noughts withheld'] += 1
         # a volume's line is the place's where it prints the same people as a book's sound line
         known = sound | {b for b in TOWNLAND_VOLUMES if mine.get(b) and any(same_place(r, o) for r in mine[b] for k in sound if len(mine[k]) == 1 for o in mine[k])}
-        late = {y for y in YEARS if p[f'Population_{y}'] != '' and str(y) not in un and not figure_in_books(mine, y, 'p', ground)[1]}
+        # the years only a townland volume, or a line read to fill a gap, settles
+        first = {b: rows for b, rows in mine.items() if b != '1881' or any(r.match != gaps.BY_HAND for r in rows)}
+        late = {y for y in YEARS if p[f'Population_{y}'] != '' and str(y) not in un and not figure_in_books(first, y, 'p', ground)[1]}
         for screen, years in (('books', books_disagree(mine, differ, areas)), ('jump', sudden(mine, p, un, lambda a, b: {a, b} <= known, late))):
             for y in years:
                 if str(y) not in un and p[f'Population_{y}'] != '':
@@ -1665,18 +1705,96 @@ def county(slug, series, land_dir, sizes):
             tally[f'area {b}'] += a is not None; tally[f'area {b} stands'] += a is not None and ok
             tally[f'val {b}'] += v is not None; tally[f'val {b} stands'] += v is not None and vok
         ld['Unclear'] = ', '.join(un)
-        about['Pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in (*BOOKS, '1881') if mine.get(b))
+        about['Pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in (*BOOKS, '1881')
+                                  if mine.get(b) and (b in BOOKS or mine[b][0].match != gaps.BY_HAND))
         about['Same_ground_as'] = twice.get(i, '')
         about['Books_differ'] = '; '.join(f'{y}: {v}' for y, v in sorted(differ.items()))
         # by themselves: the townland page cites every book in Pages, and has no wording yet for the volumes
         if volumes:
-            about['Volume_pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in TOWNLAND_VOLUMES if mine.get(b)).replace(IMAGES, '1881')
+            to_fill = [r for r in mine.get('1881', ()) if r.match == gaps.BY_HAND]
+            about['Volume_pages'] = ' '.join(pages_of(slug, b, lines) for b in TOWNLAND_VOLUMES
+                                             if (lines := [*mine.get(b, ()), *(to_fill if b == IMAGES else ())])).replace(IMAGES, '1881')
         tally['books differ'] += bool(differ)
         for table, row in zip(tables, (p, h, ld, about)):
             table.append(row)
         tally['townlands'] += 1
         tally['with any figure'] += bool(mine)
     return (*tables, unsettled(slug, own, tables)), n, tally
+
+
+def one_line_held_twice(books):
+    """Takes off a line read by eye that is a line already there, read again under another page number: one townland, one book,
+    the same acres, roods and perches, and no people that differ. Its readings go to the line that stays. Two parts of a
+    townland do not have the same extent to the perch. Returns how many."""
+    n = 0
+    for rows in books.values():
+        placed = collections.defaultdict(list)
+        for r in sorted(rows, key=lambda r: not r.y):
+            if not r.id or r.town:
+                continue
+            area = r.settle('area')[0]
+            people = shared_people([r])
+            for o in placed[r.id] if area and not r.y else ():
+                theirs = shared_people([o])
+                if o.settle('area')[0] == area and all(theirs.get(k, v) == v for k, v in people.items()):
+                    o.reads.update({f'{k} again': cells for k, cells in r.reads.items()})
+                    r.id = ''
+                    n += 1
+                    break
+            else:
+                placed[r.id].append(r)
+    return n
+
+
+def like_acres(area, known):
+    return sum(abs(acres(area) - a) <= max(1, .15 * a) for a in known)
+
+
+def acres_a_line_out(books, sizes):
+    """Gives a line the acres of its own row where the page lay askew and the program cut the columns up to three rows out:
+    the acres it has are near no other book's for its townland, and those of a row beside it are another book's, to the perch,
+    not that row's own townland's, and like those of more of the other books and the map. Its people must be those of another
+    book: if they differ the whole line is another townland's. Returns how many."""
+    peopled = collections.defaultdict(list)
+    for book, rows in books.items():
+        for r in rows:
+            if r.id and not r.town and book in readings.PEOPLE:
+                peopled[r.id].append((book, shared_people([r])))
+    printed = collections.defaultdict(lambda: collections.defaultdict(list))
+    for book, rows in books.items():
+        for r in rows:
+            if r.id and not r.town:
+                printed[r.id][book].append(r.settle('area')[0])
+
+    def others(i, book):
+        return {v[0] for b, v in printed[i].items() if b != book and len(v) == 1} - {None} if i else set()
+
+    out = []
+    for book, rows in books.items():
+        pages = collections.defaultdict(list)
+        for r in rows:
+            if r.y:
+                pages[r.page, r.part].append(r)
+        for lines in pages.values():
+            lines.sort(key=lambda r: r.y)
+            has = [r.settle('area')[0] for r in lines]
+            for k, r in enumerate(lines):
+                if not r.id or r.town or len(printed[r.id][book]) > 1 or not has[k]:
+                    continue
+                theirs = others(r.id, book)
+                if any(close(acres(has[k]), acres(a)) for a in theirs):
+                    continue
+                beside = {has[m] for m in range(max(0, k - 3), min(len(lines), k + 4)) if m != k and has[m] in theirs - others(lines[m].id, book)}
+                known = [acres(v[0]) for b, v in printed[r.id].items() if b != book and len(v) == 1 and v[0]] + [sizes[r.id]] * (r.id in sizes)
+                people = dict(peopled[r.id]).get(book, {})
+                same = [v == q[c] for b, q in peopled[r.id] if b != book for c, v in people.items() if c in q]
+                if same and all(same) and len(beside) == 1 and like_acres(min(beside), known) > like_acres(has[k], known):
+                    out.append((r, beside.pop()))
+    for r, area in out:
+        for cells in r.reads.values():
+            cells.pop('area', None)
+        r.area, r.area_ok = area, True
+    return len(out)
 
 
 def one_line_read_twice(r, i, name, cells):

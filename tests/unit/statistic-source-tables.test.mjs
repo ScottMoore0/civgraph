@@ -17,7 +17,7 @@ test('each table by its publisher\'s code, or its codes', () => {
   assert.deepEqual(tables('1936 Volume 1 Table 11').tables, ['1936 Volume 1 Table 11']); // a printed census volume
   assert.deepEqual(tables('1936 Volume 1').unknown, ['1936 Volume 1']);
   assert.deepEqual(tables('Harrison 1972 p. xvi').tables, ['Harrison 1972 p. xvi']); // the Boundaries Commissioner's report (w64-harrison)
-  assert.deepEqual(tables('Ulster street directories').tables, ['Ulster street directories']); // the towns of the street directories (w64-directories)
+  assert.deepEqual(tables('Ulster street directories').unknown, ['Ulster street directories']); // no statistic draws on them since the county books took their place (w69-fill-gaps)
 });
 
 test('a Small Area table once for each census, a Flexible Table Builder table by its variable', () => {
