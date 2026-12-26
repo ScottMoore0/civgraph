@@ -15,12 +15,17 @@ Who is joined to whom. A person Civgraph holds is used only where the name and t
 registered from 940001, a run of numbers for each council, so that a council added later moves nobody. The pairs that rest on less are in the
 stream's report, not joined here.
 
+A person of the yearly directories (import_council_directories.py, data/offices/tenures/council-directories.json) may be shown here in the same
+post at the same time. That is one term, not two: the minutes' dates, note and citations are added to the directories' term, in that step's
+file. The directories step writes its file anew, so this step is run again after it.
+
 Input (outside the repository):
   --rows   the people and tenures the w68-minute-books stream prepared (import.json)
 
 Writes (with --write):
   data/offices/tenures/council-minute-books.json, data/offices/offices.json (its institutions and offices, those of other steps left as they
-  are) and data/elections/persons/non-candidate-persons.json (940001 to 944999). A second run writes the same files.
+  are), data/offices/tenures/council-directories.json (the terms both sources show) and
+  data/elections/persons/non-candidate-persons.json (940001 to 944999). A second run writes the same files.
 
   python scripts/ingest/facts/import_council_minutes.py --rows <import.json> [--write]
 """
@@ -32,12 +37,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from import_journal_offices import tenure_id   # noqa: E402
-from import_ulster_directories import OFFICES_FILE, TENURES_DIR, in_place   # noqa: E402
+from import_journal_offices import known_end, merge_into, tenure_id   # noqa: E402
+from import_ulster_directories import OFFICES_FILE, TENURES_DIR, dump, in_place   # noqa: E402
 from council_facts import current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
 from import_irish_parliament import precision   # noqa: E402
 
 OUT_FILE = os.path.join(TENURES_DIR, 'council-minute-books.json')
+DIRECTORIES_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
@@ -52,6 +58,7 @@ COUNCILS = {
     'leitrim': ('Leitrim County Council', 'council-leitrim', 'Leitrim County Library', 941001),
     'donegal': ('Donegal County Council', 'council-donegal', 'Donegal County Archives', 941501),
     'galway-county': ('Galway County Council', 'council-galway-county', 'Galway County Council Archives', 942001),
+    'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
 }
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official')}
@@ -99,6 +106,43 @@ def numbers(people):
     return ids
 
 
+def years(t):
+    """The first and the last year a term is shown; a member whose death was reported to the council sat until about then."""
+    dead = re.search(r'Reported dead: [^;]*(\d{4})', t.get('note') or '')
+    return int((t.get('startBy') or t['start'])[:4]), int(dead[1] if dead else known_end(t)[:4])
+
+
+def one_term(h, seen, t):
+    """The directories and the minutes show the man in the same post at the same time, or in one year and the next: the directories are printed
+    late in the year before the one they are named for. `seen` is the directories' own years; a term already added to is known by the citations."""
+    if (h['personId'], h['officeId']) != (t['personId'], t['officeId']):
+        return False
+    if any(c['fact'].endswith(TAG) for c in h['citations']):
+        return any(c in h['citations'] for c in t['citations'])
+    t0, t1 = years(t)
+    return seen[0] <= t1 + 1 and t0 <= seen[1] + 1
+
+
+def add_to_directories(tenures):
+    """The terms the directories do not have. The others are added to the directories' own, whose document is returned with them."""
+    doc = json.load(open(DIRECTORIES_FILE, encoding='utf-8'))
+    pairs = []
+    for t in tenures:
+        same = [h for h in doc['tenures'] if one_term(h, years(h), t)]
+        if len(same) > 1 or same and any(h is same[0] for h, _ in pairs):
+            sys.exit(f'FAIL: which term of the directories is {t["officeId"]} {t["personId"]} {years(t)}?')
+        pairs += [(same[0], t)] if same else []
+    for h, t in pairs:
+        note, how = t.pop('note', None), t['matchedBy']
+        merge_into(h, t)
+        if note and note not in (h.get('note') or ''):
+            h['note'] = f'{h["note"]}; {note}' if h.get('note') else note
+        if how not in h['matchedBy']:
+            h['matchedBy'] = f'{h["matchedBy"]}; in the minutes, {how}'
+        h.update({k: h.pop(k) for k in ('matchedBy', 'citations')})   # the two last, as in every term
+    return [t for t in tenures if not any(t is x for _, x in pairs)], doc
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--rows', required=True)
@@ -120,8 +164,11 @@ def main():
                 t[field] = value
         t['matchedBy'] = matched_by(p)
         t['citations'] = [citation(r['person'].split(':')[0], c) for c in r['cites']]
-        t['id'] = tenure_id(t, taken)
         tenures.append(t)
+    shown = len(tenures)
+    tenures, directories = add_to_directories(tenures)
+    for t in tenures:
+        t['id'] = tenure_id(t, taken)
     since = lambda t: t.get('startBy') or t['start']
     tenures.sort(key=lambda t: (t['officeId'], since(t), int(t['personId']), t['id']))
 
@@ -149,10 +196,11 @@ def main():
             continue
         own = [t for t in tenures if t['personId'] == ids[p['key']]]
         persons[ids[p['key']]] = registered(p, ids[p['key']], own)
-    print(f'{len(tenures)} tenures in {len(keep)} offices, {len(districts)} district councils, {len(persons)} persons registered, '
+    print(f'{shown - len(tenures)} tenures added to those of the directories; {len(tenures)} tenures in {len(keep)} offices, {len(districts)} district councils, {len(persons)} persons registered, '
           f'{sum(1 for p in rows["people"] if p["id"])} joined to persons held')
     if not a.write:
         return
+    dump(DIRECTORIES_FILE, directories)
     write_step(OUT_FILE, DESCRIPTION, tenures, off, persons, lambda i: REGISTER_FROM <= int(i) <= REGISTER_TO)
 
 
