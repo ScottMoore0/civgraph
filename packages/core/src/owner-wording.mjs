@@ -29,6 +29,8 @@
  *   page-meta:<page>:<field>         a page's title or description (the head of site/pages/<page>.html)
  *   table-text:<table>:<path>        the words at a dotted path of data/tables/<table>.json, "*" for every
  *                                    member, a line each; table-forms gives their forms, numbers as {n}
+ *   body-facts:<path>                the words at a dotted path of every fact about a council
+ *                                    (data/offices/body-facts.json), numbers as {n}
  *   election-body:<id>:<field>       a field of an election body (data/registries/election-bodies.json)
  *   office-name:<id>                 an office's name (data/offices/offices.json)
  *   tenure-text:<file>:<field>       a field of a file of tenures and their citations (data/offices/tenures)

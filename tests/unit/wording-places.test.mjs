@@ -25,8 +25,8 @@ test('each kind reads its words, several a line each; a missing place is null, a
   assert.equal(textAt('i18n:a'), undefined);
 });
 
-test('every word of the two table pages, every passage and every note on a town contest is held by the sign-off', () => {
-  for (const [, key] of readFileSync('data/i18n/strings/pages.txt', 'utf8').matchAll(/^@(pages\.(?:town_councils|boundary_commission)\.\S+)/gm)) assert.ok(held.has(`i18n:${key}`), key);
+test('every word of the three table pages, every passage and every note on a town contest is held by the sign-off', () => {
+  for (const [, key] of readFileSync('data/i18n/strings/pages.txt', 'utf8').matchAll(/^@(pages\.(?:town_councils|boundary_commission|boroughs_1835)\.\S+)/gm)) assert.ok(held.has(`i18n:${key}`), key);
   json('data/tables/boundary-commission-1925.json').reasons.forEach((/** @type {unknown} */ _, /** @type {number} */ i) => assert.ok(held.has(`table-text:boundary-commission-1925:reasons.${i}`), String(i)));
   const root = 'data/elections-source/data/elections/ireland-local-towns';
   for (const date of readdirSync(root)) for (const file of readdirSync(`${root}/${date}`)) {
@@ -34,8 +34,8 @@ test('every word of the two table pages, every passage and every note on a town 
   }
 });
 
-test('every office the Nealon guides added is held by the sign-off', () => {
+test('every office the Nealon guides (90) and the report on boroughs of 1835 (34) added is held by the sign-off', () => {
   const offices = new Map(json('data/offices/offices.json').offices.map((/** @type {{ id: string, name: string }} */ o) => [o.id, o.name]));
   for (const place of held) if (place.startsWith('office-name:')) assert.ok(offices.has(place.slice(12)), place);
-  assert.equal([...held].filter((p) => p.startsWith('office-name:')).length, 90);
+  assert.equal([...held].filter((p) => p.startsWith('office-name:')).length, 124);
 });

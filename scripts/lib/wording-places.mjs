@@ -59,6 +59,7 @@ export function wordingPlaces(root) {
     },
     'table-text': ([file, at]) => lines(valuesAt(json(`data/tables/${file}.json`), String(at).split('.'))),
     'table-forms': ([file, at]) => lines(valuesAt(json(`data/tables/${file}.json`), String(at).split('.')).map(form)),
+    'body-facts': ([at]) => lines(valuesAt(json('data/offices/body-facts.json')?.facts, ['*', ...String(at).split('.')]).map(form)),
     'election-body': ([id, field]) => {
       const body = json('data/registries/election-bodies.json')?.bodies?.find((/** @type {{ id: string }} */ b) => b.id === id);
       return typeof body?.[String(field)] === 'string' ? body[String(field)] : null;

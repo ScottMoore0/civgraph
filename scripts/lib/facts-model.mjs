@@ -31,6 +31,7 @@ import path from 'node:path';
  * @typedef {import('@civgraph/types').NonCandidatePersonsDocument} NonCandidatePersonsDocument
  * @typedef {import('@civgraph/types').HonoursDocument} HonoursDocument
  * @typedef {import('@civgraph/types').PartyStrengthDocument} PartyStrengthDocument
+ * @typedef {import('@civgraph/types').BodyFactsDocument} BodyFactsDocument
  * @typedef {import('@civgraph/types').Institution} Institution
  * @typedef {import('@civgraph/types').Office} Office
  * @typedef {import('@civgraph/types').Tenure} Tenure
@@ -39,6 +40,7 @@ import path from 'node:path';
  * @typedef {NonCandidatePersonsDocument['persons'][number]} NonCandidatePerson
  * @typedef {HonoursDocument['honours'][number]} Honour
  * @typedef {PartyStrengthDocument['snapshots'][number]} PartyStrength
+ * @typedef {BodyFactsDocument['facts'][number]} BodyFact
  *
  * @typedef {object} FactsModel
  * @property {Partial<OfficesDocument>} officesDoc
@@ -48,6 +50,7 @@ import path from 'node:path';
  * @property {Partial<NonCandidatePersonsDocument>} nonCandidatesDoc
  * @property {Partial<HonoursDocument>} [honoursDoc]
  * @property {Partial<PartyStrengthDocument>} [strengthDoc]
+ * @property {Partial<BodyFactsDocument>} [bodyFactsDoc]
  * @property {Institution[]} institutions
  * @property {Office[]} offices
  * @property {Tenure[]} tenures
@@ -56,6 +59,7 @@ import path from 'node:path';
  * @property {NonCandidatePerson[]} nonCandidates
  * @property {Honour[]} [honours]
  * @property {PartyStrength[]} [strength]
+ * @property {BodyFact[]} [bodyFacts]
  */
 
 export const FACT_PATHS = {
@@ -66,6 +70,7 @@ export const FACT_PATHS = {
   nonCandidates: 'data/elections/persons/non-candidate-persons.json',
   honours: 'data/elections/persons/honours.json',
   partyStrength: 'data/elections/parties/party-strength.json',
+  bodyFacts: 'data/offices/body-facts.json',
   schemas: 'data/schemas',
 };
 
@@ -105,8 +110,10 @@ export function loadFactsModel(root = process.cwd()) {
   const honoursDoc = readJson(at(FACT_PATHS.honours), { honours: [] });
   /** @type {Partial<PartyStrengthDocument>} */
   const strengthDoc = readJson(at(FACT_PATHS.partyStrength), { snapshots: [] });
+  /** @type {Partial<BodyFactsDocument>} */
+  const bodyFactsDoc = readJson(at(FACT_PATHS.bodyFacts), { facts: [] });
   return {
-    officesDoc, tenureDocs, eventsDoc, affiliationsDoc, nonCandidatesDoc, honoursDoc, strengthDoc,
+    officesDoc, tenureDocs, eventsDoc, affiliationsDoc, nonCandidatesDoc, honoursDoc, strengthDoc, bodyFactsDoc,
     institutions: officesDoc.institutions || [],
     offices: officesDoc.offices || [],
     tenures: Object.values(tenureDocs).flatMap((doc) => doc.tenures || []),
@@ -115,6 +122,7 @@ export function loadFactsModel(root = process.cwd()) {
     nonCandidates: nonCandidatesDoc.persons || [],
     honours: honoursDoc.honours || [],
     strength: strengthDoc.snapshots || [],
+    bodyFacts: bodyFactsDoc.facts || [],
   };
 }
 
@@ -374,8 +382,42 @@ export function checkFactsModel(model, refs = {}) {
     if (held !== s.total) err(`${what}: seats and vacancies add up to ${held}, not the total ${s.total}`);
     if (!(s.citations || []).length) err(`${what}: no citation`);
   }
+  bodyFactErrors(model).forEach(err);
   return errors;
 }
+
+/**
+ * The rules of the facts about councils (data/offices/body-facts.json) a schema cannot state.
+ * @param {FactsModel} model
+ * @returns {string[]}
+ */
+export function bodyFactErrors(model) {
+  /** @type {string[]} */
+  const errors = [];
+  const bodies = new Set([...model.institutions.map((i) => i.id), ...model.offices.map((o) => o.id).filter((id) => id.startsWith('irish-commons-'))]);
+  const seen = new Set();
+  for (const f of model.bodyFacts || []) {
+    const err = (/** @type {string} */ text) => errors.push(`body fact ${f.id}: ${text}`);
+    if (seen.has(f.id)) err('id used twice');
+    seen.add(f.id);
+    const stem = `${f.body}:${f.kind}:${f.date || 'undated'}`;
+    if (f.id !== stem && !(f.id.startsWith(`${stem}:`) && /^\d+$/.test(f.id.slice(stem.length + 1)))) err('id is not body:kind:date');
+    if (!bodies.has(f.body)) err(`unknown body ${f.body}`);
+    if (!model.bodyFactsDoc?.sources?.[f.source]) err(`unknown source ${f.source}`);
+    if (!f.date === !f.when) err('needs a date, or when it holds, and not both');
+    if (f.date && precisionOf(f.date) !== f.precision) err(`date ${f.date} recorded as ${f.precision}`);
+    const counts = [f.number, f.numberPrinted, f.definite, f.indefinite, f.total].some((n) => n !== undefined);
+    if (!counts && !f.money && !f.quote) err('says nothing');
+    if (f.money && !MONEY_KINDS.has(f.kind)) err(`money of ${f.kind}`);
+    if (counts && (MONEY_KINDS.has(f.kind) || f.kind === 'patron')) err(`a number of ${f.kind}`);
+    if (f.definite !== undefined && f.indefinite !== undefined && f.total !== undefined && f.definite + f.indefinite !== f.total) err(`${f.definite} and ${f.indefinite} are not ${f.total}`);
+    if (f.quote && /[;,:]$/.test(f.quote)) err('the quotation stops at a comma');
+  }
+  return errors;
+}
+
+/** The facts about a council that are sums of money. */
+const MONEY_KINDS = new Set(['revenue', 'expenditure', 'debt']);
 
 /**
  * Validate every document against its JSON schema (data/schemas). Returns error strings.
@@ -386,7 +428,7 @@ export async function schemaErrors(model, root = process.cwd()) {
   const { default: Ajv } = await import('ajv');
   const ajv = new Ajv({ allErrors: true, jsonPointers: true });
   const dir = path.join(root, FACT_PATHS.schemas);
-  for (const name of ['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours', 'party-strength']) {
+  for (const name of ['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours', 'party-strength', 'body-facts']) {
     ajv.addSchema(JSON.parse(readFileSync(path.join(dir, `${name}.schema.json`), 'utf8')), name);
   }
   /** @type {string[]} */
@@ -403,6 +445,7 @@ export async function schemaErrors(model, root = process.cwd()) {
   run('non-candidate-persons', model.nonCandidatesDoc, FACT_PATHS.nonCandidates);
   if (model.honoursDoc) run('honours', model.honoursDoc, FACT_PATHS.honours);
   if (model.strengthDoc) run('party-strength', model.strengthDoc, FACT_PATHS.partyStrength);
+  if (model.bodyFactsDoc) run('body-facts', model.bodyFactsDoc, FACT_PATHS.bodyFacts);
   return errors;
 }
 

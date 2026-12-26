@@ -2,7 +2,7 @@
 // @ts-check
 /**
  * npm run build:table-pages -- write the pages that give one work's facts as tables (owner, 23 Dec
- * 2026: the town councils since 1700 and the figures of the Boundary Commission of 1925).
+ * 2026: the town councils since 1700 and the figures of the Boundary Commission of 1925; and, 26 Dec 2026, the boroughs of 1833).
  *
  * Each page (site/pages/<name>.html) carries a region
  *
@@ -10,7 +10,8 @@
  *   ...generated...
  *   <!-- /table-page:body -->
  *
- * which this fills from data/tables/<name>.json (scripts/lib/table-pages-html.mjs). The page's own
+ * which this fills from data/tables/<name>.json (scripts/lib/table-pages-html.mjs) and from the
+ * records a page names under `reads`. The page's own
  * words are keyed lines of data/i18n/strings/pages.txt (pages.<page>.*), drafts in
  * data/owner-wording.json until the owner approves them.
  *
@@ -20,8 +21,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCsv } from '@civgraph/core/csv.mjs';
 import { parseStringFile } from '../i18n/string-files.mjs';
-import { boundaryCommissionHtml, townCouncilsHtml } from '../lib/table-pages-html.mjs';
+import { boroughs1835Html, boundaryCommissionHtml, townCouncilsHtml } from '../lib/table-pages-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REGION = /(<!-- table-page:body -->)[\s\S]*?(<!-- \/table-page:body -->)/;
@@ -29,10 +31,15 @@ const STRINGS = 'data/i18n/strings/pages.txt';
 
 /** @typedef {import('../lib/table-pages-html.mjs').Words} Words */
 
-/** The pages: their name, the prefix of their words and the function that draws them. */
+/**
+ * The pages: their name, the prefix of their words, the function that draws them, and the records it draws besides its own file, by name.
+ * @type {{ name: string, words: string, html: (data: any, w: Words) => string, reads?: Record<string, string> }[]}
+ */
 export const TABLE_PAGES = [
   { name: 'town-councils', words: 'pages.town_councils.', html: townCouncilsHtml },
   { name: 'boundary-commission-1925', words: 'pages.boundary_commission.', html: boundaryCommissionHtml },
+  { name: 'boroughs-1835', words: 'pages.boroughs_1835.', html: boroughs1835Html,
+    reads: { bodyFacts: 'data/offices/body-facts.json', electors: 'data/census/derived/ireland-1835-westminster-constituency.csv' } },
 ];
 
 /** The words under a prefix, with {values} filled; a missing key stops the build. @param {string} prefix @returns {Words} */
@@ -48,14 +55,21 @@ export function pageWords(prefix) {
   };
 }
 
+/** A record a page draws: JSON as it is, a CSV as its rows. @param {string} file */
+function record(file) {
+  const text = readFileSync(path.join(ROOT, file), 'utf8');
+  return file.endsWith('.csv') ? parseCsv(text).rows : JSON.parse(text);
+}
+
 /** Every page as it should be: [file, html now, html fresh]. @returns {[string, string, string][]} */
 export function builtPages() {
-  return TABLE_PAGES.map(({ name, words, html }) => {
+  return TABLE_PAGES.map(({ name, words, html, reads = {} }) => {
     const file = `site/pages/${name}.html`;
     const page = readFileSync(path.join(ROOT, file), 'utf8');
     if (!REGION.test(page)) throw new Error(`${file} has no <!-- table-page:body --> region`);
     const eol = page.includes('\r\n') ? '\r\n' : '\n';
-    const body = html(JSON.parse(readFileSync(path.join(ROOT, 'data/tables', `${name}.json`), 'utf8')), pageWords(words));
+    const data = { ...record(`data/tables/${name}.json`), ...Object.fromEntries(Object.entries(reads).map(([key, from]) => [key, record(from)])) };
+    const body = html(data, pageWords(words));
     return [file, page, page.replace(REGION, (_, open, close) => `${open}\n${body}\n${close}`.replace(/\n/g, eol))];
   });
 }
