@@ -55,9 +55,17 @@ test('Donegal County Council: a vice-chairman who resigns his seat ends both; th
 test('Drogheda Corporation: six aldermen and eighteen councillors in 1899, 1914 and 1925, but for the seats the books do not account for', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date && !(t.end === date && t.ended === 'term-ended')).length;
-  // the old council's terms end on the day the new one first met; 1899: the sixth alderman, T. A. Dickson, may be the member of Parliament and is not entered
-  assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[5, 18], [6, 18], [6, 18]]);
+  // the old council's terms end on the day the new one first met
+  assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[6, 18], [6, 18], [6, 18]]);
   assert.deepEqual(both.filter((t) => t.officeId === 'mayor-drogheda-corporation' && t.start === '1915-01-23').map((t) => t.personId), ['918478'], 'Luke J. Elcock, once');
+});
+
+test('the rural councils of County Louth: twenty-five members in Ardee No. 1 by April 1919, and nine in Drogheda from 14 June 1920, three of them co-opted', () => {
+  assert.equal(tenures.filter((t) => t.officeId === 'councillor-ardee-rural-district-council').length, 25);
+  const nine = sitting('councillor-drogheda-rural-district-council', '1920-06-14');
+  assert.deepEqual([nine.length, nine.filter((t) => t.note === 'Additional member').length], [9, 3]);
+  assert.deepEqual(tenures.filter((t) => t.officeId === 'chair-drogheda-rural-district-council' && t.start).map((t) => [t.personId, t.start]), [['918555', '1920-06-14']], 'Andrew Collier, after Patrick Donegan');
+  assert.deepEqual(tenures.filter((t) => t.officeId === 'chair-ardee-rural-district-council').map((t) => [t.personId, t.end || t.stillInPostOn]), [['918420', '1919-06-09'], ['918554', '1922-06-20']]);
 });
 
 /** The last day a term is shown: its end, the day his death or the empty seat was reported, or the last meeting that names him. @param {typeof tenures[number]} t */

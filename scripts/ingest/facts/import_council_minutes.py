@@ -72,7 +72,10 @@ COUNCILS = {
     'ballinasloe-no-1-rural-district-council': ('Ballinasloe No. 1 Rural District Council', 'ballinasloe-no-1-rural-district-council', 'Galway County Council Archives', 944701),
     'ballinasloe-no-2-rural-district-council': ('Ballinasloe No. 2 Rural District Council', 'ballinasloe-no-2-rural-district-council', 'Galway County Council Archives', 944791),
     'ballinasloe-town-commissioners': ('Ballinasloe Town Commissioners', 'ballinasloe-town-commissioners', 'Galway County Council Archives', 944821),
+    'ardee-rural-district-council': ('Ardee Rural District Council', 'ardee-rural-district-council', 'Louth County Archives', 944930),
+    'drogheda-rural-district-council': ('Drogheda Rural District Council', 'drogheda-rural-district-council', 'Louth County Archives', 944960),
 }
+BOOKS = {'ardee-rural-district-council': 'Ardee No. 1 Rural District Council'}   # the name on the books, where the site's is shorter
 SECOND_RUN = {'drogheda-corporation': 944601}   # a council whose people outgrow the run above goes on from here
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
@@ -86,7 +89,7 @@ def citation(council, c):
     year, month, day = c['date'].split('-')
     where = f'{c["vol"]}, {"p. " + c["page"] + ", " if c["page"] else ""}image {c["image"]}'
     when = c.get('when') or f'{int(day)} {MONTHS[int(month) - 1]} {year}'   # `when`: a meeting whose own date is not in the book
-    title = f'Minutes of {name}, {when}'
+    title = f'Minutes of {BOOKS.get(council, name)}, {when}'
     slug = re.sub(r'[^A-Za-z0-9]+', '-', f'{c["vol"]}-{c["image"]}')
     return {'kind': 'official', 'title': f'{title} ({holder}, {where})', 'publisher': holder, 'url': c['url'], **({'page': c['page']} if c['page'] else {}),
             'citation': f'{title}, {where}', 'fact': f'{slug}{TAG}'}
@@ -210,7 +213,7 @@ def main():
             if value:
                 t[field] = value
         t['matchedBy'] = matched_by({**p, 'how': r.get('how') or p['how']})
-        t['citations'] = [citation(r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
+        t['citations'] = [citation(c.get('council') or r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
         tenures.append(t)
     shown = len(tenures)
     tenures, directories = add_to_directories(tenures)
