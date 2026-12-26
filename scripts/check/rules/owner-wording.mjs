@@ -20,6 +20,7 @@ import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
 import { NO_MAP_SENTENCE } from '../../lib/listed-sources.mjs';
 import { sourceTextHtml } from '../../lib/source-text-html.mjs';
+import { wordingPlaces } from '../../lib/wording-places.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const REGISTER = 'data/owner-wording.json';
@@ -49,6 +50,9 @@ const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }}
 const rowFacts = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/row-facts.json'), 'utf8')).rows;
 /** Every kind of source's label by id. */
 const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [kind.id, kind.label]));
+
+/** Words that are neither keyed nor in the places below: tables, page descriptions, offices, notes on contests. */
+const morePlaces = wordingPlaces(ROOT);
 
 /** @param {string} place */
 function textAt(place) {
@@ -100,7 +104,7 @@ function textAt(place) {
     const text = readFileSync(path.join(ROOT, 'data/texts', `${file}.md`), 'utf8');
     return sourceTextHtml(text).notes.find((n) => n.startsWith(start.join(':'))) ?? null;
   }
-  return null;
+  return morePlaces(place) ?? null;
 }
 
 if (process.argv.includes('--list')) {

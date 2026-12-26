@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id>, source-kind:<kind> or contest-source-check:<body>/<date>/<contest file> (the check note of the contest's own source). The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id>, source-kind:<kind> or contest-source-check:<body>/<date>/<contest file> (the check note of the contest's own source); every kind is listed in packages/core/src/owner-wording.mjs. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs).",
  "patterns": [
   {
    "id": "A",
@@ -542,10 +542,17 @@
    ]
   },
   {
-   "id": "w65-town-councils-intro",
+   "id": "w65-town-councils-key-towns",
    "status": "draft",
    "at": [
-    "i18n:pages.town_councils.intro"
+    "i18n:pages.town_councils.key_towns"
+   ]
+  },
+  {
+   "id": "w65-town-councils-key-source",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.key_source"
    ]
   },
   {
@@ -556,10 +563,87 @@
    ]
   },
   {
-   "id": "w65-town-councils-reading",
+   "id": "w65-town-councils-key-page",
    "status": "draft",
    "at": [
-    "i18n:pages.town_councils.reading"
+    "i18n:pages.town_councils.key_page"
+   ]
+  },
+  {
+   "id": "w65-town-councils-key-no-start",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.key_no_start"
+   ]
+  },
+  {
+   "id": "w65-town-councils-no-start",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.no_start"
+   ]
+  },
+  {
+   "id": "w65-town-councils-key-or-later",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.key_or_later"
+   ]
+  },
+  {
+   "id": "w65-town-councils-or-later",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.or_later"
+   ]
+  },
+  {
+   "id": "w65-town-councils-key-kind",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.key_kind"
+   ]
+  },
+  {
+   "id": "w65-town-councils-no-kind",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.no_kind"
+   ]
+  },
+  {
+   "id": "w65-town-councils-key-ni",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.key_ni"
+   ]
+  },
+  {
+   "id": "w65-town-councils-ni-kind",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.ni_kind"
+   ]
+  },
+  {
+   "id": "w65-town-councils-col-town",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.col_town"
+   ]
+  },
+  {
+   "id": "w65-town-councils-col-county",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.col_county"
+   ]
+  },
+  {
+   "id": "w65-town-councils-col-years",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.col_years"
    ]
   },
   {
@@ -567,6 +651,13 @@
    "status": "draft",
    "at": [
     "i18n:pages.town_councils.col_kind"
+   ]
+  },
+  {
+   "id": "w65-town-councils-col-page",
+   "status": "draft",
+   "at": [
+    "i18n:pages.town_councils.col_page"
    ]
   },
   {
@@ -633,10 +724,87 @@
    ]
   },
   {
+   "id": "w65-boundary-commission-key-source",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.key_source"
+   ]
+  },
+  {
    "id": "w65-boundary-commission-source",
    "status": "draft",
    "at": [
     "i18n:pages.boundary_commission.source"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-people-year",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.people_year"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-reasons",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.reasons"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-area",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_area"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-proposed",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_proposed"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-reason",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_reason"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-decision-free",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.decision_free"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-decision-part-free",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.decision_part_free"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-decision-north",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.decision_north"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-decision-part-north",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.decision_part_north"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-decision-none",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.decision_none"
    ]
   },
   {
@@ -654,17 +822,52 @@
    ]
   },
   {
-   "id": "w65-boundary-commission-reading",
+   "id": "w65-boundary-commission-key-named",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.reading"
+    "i18n:pages.boundary_commission.key_named"
    ]
   },
   {
-   "id": "w65-boundary-commission-nearly",
+   "id": "w65-boundary-commission-means-named",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.nearly"
+    "i18n:pages.boundary_commission.means_named"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-key-worked-out",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.key_worked_out"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-means-worked-out",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.means_worked_out"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-key-divided",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.key_divided"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-means-divided",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.means_divided"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-means-nearly",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.means_nearly"
    ]
   },
   {
@@ -766,6 +969,41 @@
    ]
   },
   {
+   "id": "w65-boundary-commission-share-page",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.share_page"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-division",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_division"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-county",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_county"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-acres",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_acres"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-people",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_people"
+   ]
+  },
+  {
    "id": "w65-boundary-commission-col-catholics",
    "status": "draft",
    "at": [
@@ -787,6 +1025,27 @@
    ]
   },
   {
+   "id": "w65-boundary-commission-col-place",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_place"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-col-page",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.col_page"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-total",
+   "status": "draft",
+   "at": [
+    "i18n:pages.boundary_commission.total"
+   ]
+  },
+  {
    "id": "w65-boundary-commission-note-keady",
    "status": "draft",
    "at": [
@@ -801,52 +1060,1195 @@
    ]
   },
   {
-   "id": "w65-boundary-commission-reasons",
+   "id": "w65-town-councils-page-title",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.reasons"
+    "page-meta:town-councils:title"
    ]
   },
   {
-   "id": "w65-boundary-commission-col-proposed",
+   "id": "w65-town-councils-page-description",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.col_proposed"
+    "page-meta:town-councils:description"
    ]
   },
   {
-   "id": "w65-boundary-commission-col-reason",
+   "id": "w65-town-councils-kinds",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.col_reason"
+    "table-text:town-councils:towns.*.periods.*.kind"
    ]
   },
   {
-   "id": "w65-boundary-commission-decision-free",
+   "id": "w65-town-councils-years",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.decision_free"
+    "table-forms:town-councils:towns.*.periods.*.years"
    ]
   },
   {
-   "id": "w65-boundary-commission-decision-part-free",
+   "id": "w65-boundary-commission-page-title",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.decision_part_free"
+    "page-meta:boundary-commission-1925:title"
    ]
   },
   {
-   "id": "w65-boundary-commission-decision-north",
+   "id": "w65-boundary-commission-page-description",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.decision_north"
+    "page-meta:boundary-commission-1925:description"
    ]
   },
   {
-   "id": "w65-boundary-commission-decision-none",
+   "id": "w65-boundary-commission-passage-city-of-londonderry",
    "status": "draft",
    "at": [
-    "i18n:pages.boundary_commission.decision_none"
+    "table-text:boundary-commission-1925:reasons.0"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-east-donegal",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.1"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-killeter",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.2"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-the-rest-of-co-tyrone",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.3"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-pettigo",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.4"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-belleek",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.5"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-south-east-fermanagh",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.6"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-glasslough",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.7"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-mullyash",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.8"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-keady-and-newtownhamilton",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.9"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-south-armagh",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.10"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-passage-newry-and-south-down",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:reasons.11"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-place-names",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:places.*.place"
+   ]
+  },
+  {
+   "id": "w65-boundary-commission-share-names",
+   "status": "draft",
+   "at": [
+    "table-text:boundary-commission-1925:catholicShare.areas.*.place"
+   ]
+  },
+  {
+   "id": "w65-town-elections-name",
+   "status": "draft",
+   "at": [
+    "election-body:ireland-local-towns:name"
+   ]
+  },
+  {
+   "id": "w65-town-elections-short-label",
+   "status": "draft",
+   "at": [
+    "election-body:ireland-local-towns:shortLabel"
+   ]
+  },
+  {
+   "id": "w65-town-elections-title",
+   "status": "draft",
+   "at": [
+    "election-body:ireland-local-towns:title"
+   ]
+  },
+  {
+   "id": "w65-town-elections-contest-noun",
+   "status": "draft",
+   "at": [
+    "election-body:ireland-local-towns:contestNoun"
+   ]
+  },
+  {
+   "id": "w65-town-elections-type-label",
+   "status": "draft",
+   "at": [
+    "election-body:ireland-local-towns:typeLabel"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-agriculture",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-agriculture"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-arts-heritage-gaeltacht-and-the-islands",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-arts-heritage-gaeltacht-and-the-islands"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-defence",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-defence"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-education",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-education"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-enterprise-trade-and-employment",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-enterprise-trade-and-employment"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-environment",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-environment"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-finance",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-finance"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-foreign-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-foreign-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-health-and-children",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-health-and-children"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-justice-equality-and-law-reform",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-justice-equality-and-law-reform"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-marine",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-marine"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-public-enterprise",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-public-enterprise"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-social-community-and-family-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-social-community-and-family-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-taoiseach",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-taoiseach"
+   ]
+  },
+  {
+   "id": "w65-office-democratic-left-spokesperson-tourism-and-sport",
+   "status": "draft",
+   "at": [
+    "office-name:democratic-left-spokesperson-tourism-and-sport"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-food-safety-consumer-affairs-and-health-promotion",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-food-safety-consumer-affairs-and-health-promotion"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-foreign-affairs-and-northern-ireland",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-foreign-affairs-and-northern-ireland"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-gaeltacht-and-the-islands",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-gaeltacht-and-the-islands"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-international-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-international-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-natural-resources",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-natural-resources"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-equality-and-law-reform",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-equality-and-law-reform"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-older-persons-issues",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-older-persons-issues"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-science-and-technology",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-science-and-technology"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-social-welfare",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-social-welfare"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-agriculture-and-rural-development",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-agriculture-and-rural-development"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-culture-gaeilge-and-gaeltacht",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-culture-gaeilge-and-gaeltacht"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-employment-trade-and-consumer-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-employment-trade-and-consumer-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-environment-and-local-government",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-environment-and-local-government"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-health-and-children",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-health-and-children"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-international-affairs-and-defence",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-international-affairs-and-defence"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-marine-and-natural-resources",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-marine-and-natural-resources"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-peace-process-and-the-six-counties",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-peace-process-and-the-six-counties"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-social-and-community-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-social-and-community-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-tourism-and-sport",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-tourism-and-sport"
+   ]
+  },
+  {
+   "id": "w65-office-sinn-fein-spokesperson-transport-and-communications",
+   "status": "draft",
+   "at": [
+    "office-name:sinn-fein-spokesperson-transport-and-communications"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-adult-education-youth-affairs-and-school-transport",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-adult-education-youth-affairs-and-school-transport"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-agriculture-and-food",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-agriculture-and-food"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-aquaculture-and-forestry",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-aquaculture-and-forestry"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-arts-sport-and-tourism",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-arts-sport-and-tourism"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-children",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-children"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-communications-marine-and-natural-resources",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-communications-marine-and-natural-resources"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-community-rural-and-gaeltacht-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-community-rural-and-gaeltacht-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-criminal-law-reform",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-criminal-law-reform"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-defence-peacekeeping-and-humanitarian-relief",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-defence-peacekeeping-and-humanitarian-relief"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-education-and-science",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-education-and-science"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-energy",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-energy"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-environment-and-local-government",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-environment-and-local-government"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-environmental-information-and-protection",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-environmental-information-and-protection"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-equity-and-disabilities",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-equity-and-disabilities"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-finance",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-finance"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-food",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-food"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-food-safety-and-older-people",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-food-safety-and-older-people"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-health-and-children",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-health-and-children"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-housing-house-prices-and-urban-renewal",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-housing-house-prices-and-urban-renewal"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-islands-gaeltacht-and-western-development",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-islands-gaeltacht-and-western-development"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-justice-equality-and-law-reform",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-justice-equality-and-law-reform"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-labour-affairs-consumer-rights-and-trade",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-labour-affairs-consumer-rights-and-trade"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-livestock-breeding-and-horticulture",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-livestock-breeding-and-horticulture"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-local-development-national-drugs-strategy-and-dublin-traffic",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-local-development-national-drugs-strategy-and-dublin-traffic"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-northern-ireland",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-northern-ireland"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-office-of-public-works",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-office-of-public-works"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-overseas-development-assistance-and-human-rights",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-overseas-development-assistance-and-human-rights"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-science-technology-small-business-and-enterprise-and-border-counties",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-science-technology-small-business-and-enterprise-and-border-counties"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-junior-spokesperson-transport",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-junior-spokesperson-transport"
+   ]
+  },
+  {
+   "id": "w65-office-fine-gael-spokesperson-northern-ireland",
+   "status": "draft",
+   "at": [
+    "office-name:fine-gael-spokesperson-northern-ireland"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-agriculture-food-and-rural-development",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-agriculture-food-and-rural-development"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-arts-and-heritage",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-arts-and-heritage"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-defence",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-defence"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-education-and-science",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-education-and-science"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-enterprise-trade-and-employment",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-enterprise-trade-and-employment"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-environment-and-local-government",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-environment-and-local-government"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-finance",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-finance"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-foreign-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-foreign-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-gaeltacht",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-gaeltacht"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-health-and-children",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-health-and-children"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-justice-equality-and-law-reform",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-justice-equality-and-law-reform"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-marine-and-natural-resources",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-marine-and-natural-resources"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-northern-ireland",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-northern-ireland"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-public-enterprise-and-transport",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-public-enterprise-and-transport"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-social-community-and-family-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-social-community-and-family-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-taoiseach",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-taoiseach"
+   ]
+  },
+  {
+   "id": "w65-office-green-ie-spokesperson-tourism-sport-and-recreation",
+   "status": "draft",
+   "at": [
+    "office-name:green-ie-spokesperson-tourism-sport-and-recreation"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-agriculture",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-agriculture"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-arts-and-heritage",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-arts-and-heritage"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-arts-sport-and-tourism",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-arts-sport-and-tourism"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-communications-and-natural-resources",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-communications-and-natural-resources"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-consumer-affairs",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-consumer-affairs"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-education",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-education"
+   ]
+  },
+  {
+   "id": "w65-office-irish-labour-spokesperson-enterprise-and-employment",
+   "status": "draft",
+   "at": [
+    "office-name:irish-labour-spokesperson-enterprise-and-employment"
+   ]
+  },
+  {
+   "id": "w65-office-green-ni-leader",
+   "status": "draft",
+   "at": [
+    "office-name:green-ni-leader"
+   ]
+  },
+  {
+   "id": "w65-green-ni-leaders-notes",
+   "status": "draft",
+   "at": [
+    "tenure-text:green-ni-leaders:note"
+   ]
+  },
+  {
+   "id": "w65-green-ni-leaders-source-notes",
+   "status": "draft",
+   "at": [
+    "tenure-text:green-ni-leaders:readerNote"
+   ]
+  },
+  {
+   "id": "w65-nealon-source-notes",
+   "status": "draft",
+   "at": [
+    "tenure-text:nealon-guides:readerNote"
+   ]
+  },
+  {
+   "id": "w65-nealon-councils",
+   "status": "draft",
+   "at": [
+    "person-fact:offices:w65-nealon"
+   ]
+  },
+  {
+   "id": "w65-nealon-occupations",
+   "status": "draft",
+   "at": [
+    "person-fact:occupations:w65-nealon"
+   ]
+  },
+  {
+   "id": "w65-nealon-relations",
+   "status": "draft",
+   "at": [
+    "person-fact:relations:w65-nealon"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-athy-urban-district-council-elected",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/athy-urban-district-council:elected"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-carrickmacross-urban-district-council-michael-birdy",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/carrickmacross-urban-district-council:Michael Birdy"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-carrickmacross-urban-district-council-t-j-finlay",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/carrickmacross-urban-district-council:T. J. Finlay"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-clonmel-corporation-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/clonmel-corporation:votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-ennis-urban-district-council-o-j-linnane",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/ennis-urban-district-council:O. J. Linnane"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-ennis-urban-district-council-t-f-smyth",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/ennis-urban-district-council:T. F. Smyth"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-kinsale-urban-district-council-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/kinsale-urban-district-council:votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-loughrea-town-commissioners-elected",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/loughrea-town-commissioners:elected"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-macroom-urban-district-council-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/macroom-urban-district-council:votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-newbridge-town-commissioners-elected",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/newbridge-town-commissioners:elected"
+   ]
+  },
+  {
+   "id": "w65-town-note-1967-tuam-town-commissioners-elected",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1967-06-28/tuam-town-commissioners:elected"
+   ]
+  },
+  {
+   "id": "w65-town-note-1974-tuam-town-commissioners-names",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1974-06-18/tuam-town-commissioners:names"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-bray-no-1-bray-urban-district-council-spoilt-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/bray-no-1-bray-urban-district-council:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/bray-no-2-bray-urban-district-council:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/bray-no-3-bray-urban-district-council:Spoilt votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-drogheda-no-1-drogheda-corporation-spoilt-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/drogheda-no-1-drogheda-corporation:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/drogheda-no-2-drogheda-corporation:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/drogheda-no-3-drogheda-corporation:Spoilt votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-dundalk-no-1-dundalk-urban-district-council-spoilt-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/dundalk-no-1-dundalk-urban-district-council:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/dundalk-no-2-dundalk-urban-district-council:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/dundalk-no-3-dundalk-urban-district-council:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/dundalk-no-4-dundalk-urban-district-council:Spoilt votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-dundalk-no-4-dundalk-urban-district-council-tom-bellew",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/dundalk-no-4-dundalk-urban-district-council:Tom Bellew"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-gorey-town-commissioners-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/gorey-town-commissioners:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-kells-urban-district-council-john-maguire",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/kells-urban-district-council:John Maguire"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-kilrush-urban-district-council-hillery-saunders",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/kilrush-urban-district-council:Hillery Saunders"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-sligo-no-1-sligo-corporation-spoilt-votes",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/sligo-no-1-sligo-corporation:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/sligo-no-2-sligo-corporation:Spoilt votes",
+    "contest-note:ireland-local-towns/1994-06-09/sligo-no-3-sligo-corporation:Spoilt votes"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-sligo-no-2-sligo-corporation-roddy-mcguinn",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/sligo-no-2-sligo-corporation:Roddy McGuinn"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-tralee-urban-district-council-norma-foley",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/tralee-urban-district-council:Norma Foley"
+   ]
+  },
+  {
+   "id": "w65-town-note-1994-tramore-town-commissioners-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1994-06-09/tramore-town-commissioners:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-athy-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/athy-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-bandon-town-commissioners-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/bandon-town-commissioners:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-carrickmacross-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/carrickmacross-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-enniscorthy-urban-district-council-electorate",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/enniscorthy-urban-district-council:Electorate"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-fermoy-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/fermoy-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-kilkenny-corporation-valid-poll",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/kilkenny-corporation:Valid poll"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-kilrush-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/kilrush-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-kinsale-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/kinsale-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-navan-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/navan-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-tipperary-urban-district-council-electorate",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/tipperary-urban-district-council:Electorate"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-wicklow-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/wicklow-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-1999-youghal-urban-district-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/1999-06-11/youghal-urban-district-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-ballyshannon-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/ballyshannon-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-bandon-town-council-electorate",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/bandon-town-council:Electorate"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-birr-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/birr-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-carrick-on-suir-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/carrick-on-suir-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-carrickmacross-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/carrickmacross-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-castleblayney-town-council-valid-poll",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/castleblayney-town-council:Valid poll"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-cobh-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/cobh-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-enniscorthy-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/enniscorthy-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-letterkenny-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/letterkenny-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-sligo-north-sligo-borough-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/sligo-north-sligo-borough-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-note-2009-templemore-town-council-counts",
+   "status": "draft",
+   "at": [
+    "contest-note:ireland-local-towns/2009-06-05/templemore-town-council:Counts"
+   ]
+  },
+  {
+   "id": "w65-town-sources",
+   "status": "draft",
+   "at": [
+    "contest-source-forms:ireland-local-towns"
+   ]
+  },
+  {
+   "id": "w65-council-gaps-sources",
+   "status": "draft",
+   "at": [
+    "fix-source-forms:w65-council-gaps-2026-12-24"
    ]
   },
   {

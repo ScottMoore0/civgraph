@@ -26,6 +26,18 @@
  *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
  *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
+ *   page-meta:<page>:<field>         a page's title or description (the head of site/pages/<page>.html)
+ *   table-text:<table>:<path>        the words at a dotted path of data/tables/<table>.json, "*" for every
+ *                                    member, a line each; table-forms gives their forms, numbers as {n}
+ *   election-body:<id>:<field>       a field of an election body (data/registries/election-bodies.json)
+ *   office-name:<id>                 an office's name (data/offices/offices.json)
+ *   tenure-text:<file>:<field>       a field of a file of tenures and their citations (data/offices/tenures)
+ *   person-fact:<file>:<batch>       what one import says of people (data/elections/persons/reference-<file>.json)
+ *   contest-note:<contest>:<label>   a labelled note of a contest (its noteFields)
+ *   contest-source-forms:<body>      what the sources of a body's contests are said to give, in the brackets
+ *                                    that end their titles, numbers as {n}; fix-source-forms:<batch> those
+ *                                    of a batch of source-checked fixes
+ *   (from page-meta on: scripts/lib/wording-places.mjs)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  *
