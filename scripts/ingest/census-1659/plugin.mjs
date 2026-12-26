@@ -15,7 +15,7 @@ export default definePlugin({
     parishes: { description: 'the civil parishes map with its area ids (civil-parishes-area-ids-2026-12-08.fgb)' },
   },
   helpers: ['names_as_printed.py'],
-  data: ['readings.txt'],
+  data: ['readings.txt', 'commissioners.txt', 'surnames.txt'],
   steps: {
     returns: {
       title: 'The map tables, the four statistics, and a file a county for the box',

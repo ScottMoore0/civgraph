@@ -78,3 +78,78 @@ def apply(rows, path):
     for at in dropped:
         del rows[at]
     return dropped
+
+
+def commissioners(rows, path):
+    """The commissioners' lists as printed: every reading of commissioners.txt applied, and none left to check."""
+    before, after, dropped = {}, {}, set()
+    for line in open(path, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        at, what = (x.strip() for x in line.rstrip('\n').split(' | ', 1))
+        first, last = (int(x) for x in (at.split('-') if '-' in at else (at, at)))
+        row = rows[first]
+        if what in ('ok', 'drop'):
+            if what == 'drop':
+                dropped.add(first)
+        else:
+            was, now = (x.strip() for x in what.split(' => ', 1))
+            now, _, rest = now.partition(' | ')
+            if was in ('before', 'after'):
+                (before if was == 'before' else after).setdefault(first, []).append({**row, 'name_as_printed': now, 'rank': '', 'office': '', 'check': ''})
+                continue
+            if was == 'area':
+                for r in rows[first:last + 1]:
+                    r['area_type'], r['area'] = now, rest
+                continue
+            if was == 'office':
+                row['office'] = now
+            elif row['name_as_printed'] != was:
+                raise SystemExit(f"commissioners.txt {first}: the table has {row['name_as_printed']!r}, not {was!r}")
+            else:
+                row['name_as_printed'] = now
+                if rest:
+                    row['rank'] = '' if rest == '-' else rest
+        row['check'] = ''
+    left = [i for i, r in enumerate(rows) if r['check'] and i not in dropped]
+    if left:
+        raise SystemExit(f'commissioners still to check: {left}')
+    out = [x for i, r in enumerate(rows) for x in (*before.get(i, []), *([] if i in dropped else [r]), *after.get(i, []))]
+    # The book gives one rank for the names before it ("Moses Hill, William Hill, Esqs."): it stands once, after the last.
+    for r, following in zip(out, out[1:]):
+        if r['rank'] and all(r[k] == following[k] for k in ('ordinance', 'area_type', 'area', 'rank')):
+            r['rank'] = ''
+    return out
+
+
+def surnames(rows, path):
+    """The common surnames by barony as printed: every reading of surnames.txt applied, and none left to check."""
+    after, dropped = {}, set()
+
+    def entry(row, text, page=None):
+        name, _, number = text.strip().rpartition(' ')
+        if not name or not number.isdigit():
+            raise SystemExit(f'surnames.txt: no number in {text!r}')
+        return {**row, 'name': name, 'number': number, 'page': page or row['page'], 'check': ''}
+    for line in open(path, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        at, what = (x.strip() for x in line.rstrip('\n').split(' | ', 1))
+        at = int(at)
+        if what == 'drop':
+            dropped.add(at)
+        elif what == 'ok':
+            rows[at]['check'] = ''
+        else:
+            was, now = (x.strip() for x in what.split(' => ', 1))
+            if was.startswith('after '):
+                after.setdefault(at, []).extend(entry(rows[at], x, was[6:]) for x in now.split(';'))
+                continue
+            has = f"{rows[at]['name']} {rows[at]['number']}".strip()
+            if has != was:
+                raise SystemExit(f'surnames.txt {at}: the table has {has!r}, not {was!r}')
+            rows[at] = entry(rows[at], now)
+    left = [i for i, r in enumerate(rows) if (r['check'] or not r['number'].isdigit()) and i not in dropped]
+    if left:
+        raise SystemExit(f'surnames still to check: {left}')
+    return [x for i, r in enumerate(rows) for x in (*([] if i in dropped else [r]), *after.get(i, []))]

@@ -6,7 +6,7 @@ Reads (--tables, outside the repository): the tables read from the page images o
   places-1659.csv, baronies-1659.csv, parishes-1659.csv, principal-names-1659.csv, poll-money-commissioners.csv and the
   two joins to today's baronies and civil parishes, site-table-baronies-1659.csv and site-table-parishes-1659.csv
   --parishes: the civil parishes map with its area ids (FlatGeobuf), for the parish map's join
-  readings.txt: what was read by eye from the images, applied to the names
+  readings.txt, commissioners.txt, surnames.txt: what was read by eye from the images, applied to the names and the lists
 
 Writes:
   data/census/derived/ireland-1659-barony.csv, ireland-1659-parish.csv   the four maps
@@ -17,8 +17,7 @@ Writes:
     places.csv parishes.csv baronies.csv surnames.csv commissioners.csv  everything read, matched or not
 
 Figures are as printed: a figure the book leaves out is blank, never zero, and a slip of the print is kept and marked.
-Only a firm match is put on a map or a place's page. A name or number not read for certain has "yes" under Not_certain,
-and is left out of the boxes. A second run writes every file byte for byte.
+Only a firm match is put on a map or a place's page. A name or number still to be read stops the build. A second run writes every file byte for byte.
 """
 import argparse
 import collections
@@ -218,7 +217,8 @@ def main():
     # --- a file a county, for a place's box ---
     index = dict(counties={}, baronies={}, parishes={p: {} for p in ('connacht', 'leinster', 'munster', 'ulster')}, townlands={'ni': {}, 'roi': {}}, files=[])
     counties = [c['county'] for c in read('counties-1659.csv')]
-    surnames, commissioners = read('principal-names-1659.csv'), read('poll-money-commissioners.csv')
+    surnames = names_as_printed.surnames(read('principal-names-1659.csv'), os.path.join(here, 'surnames.txt'))
+    commissioners = names_as_printed.commissioners(read('poll-money-commissioners.csv'), os.path.join(here, 'commissioners.txt'))
     for county in sorted(counties + MISSING):
         file = slug(county)
         at = len(index['files'])
@@ -235,7 +235,7 @@ def main():
             b, d = by_unit[u], joined_to.get(u)
             lists = collections.OrderedDict()
             for s in surnames:
-                if s['county'] == county and unit_of.get((county, s['barony_unit'])) == u and not s['check']:
+                if s['county'] == county and unit_of.get((county, s['barony_unit'])) == u:
                     lists.setdefault(s['list_heading'], []).append([s['name'], int(s['number'])])
             unit_at[u] = len(doc['units'])
             entry = dict(name=b['barony_1659'], heading=b['settler_heading'], figures=[printed[u][k] for k in ('people', 'settlers', 'irish')], pages=pages(b['pages']) if b.get('pages') else '', surnames=[[k, v] for k, v in lists.items()])
@@ -283,7 +283,7 @@ def main():
         # the two lists of commissioners of the poll money
         lists = collections.OrderedDict()
         for c in commissioners:
-            if c['county'] == county and not c['check']:
+            if c['county'] == county:
                 area = f"{c['area_type']} {c['area']}".replace(' of of ', ' of ')
                 lists.setdefault((c['ordinance'], area, c['page']), []).append(', '.join(x for x in (f"{c['name_as_printed']} {c['rank']}".strip(), c['office']) if x))
         grouped = collections.OrderedDict()
@@ -307,8 +307,8 @@ def main():
         [[y['county'], y['barony_unit'], y['parish_1659'], y['rows'], y['people'], y['english_or_scots'], y['irish'], pages(y['pages']), y['civil_parish'], ('part of the parish' if y['is_part'] else 'matched') if y['match'] == 'firm' else 'unmatched' if y['match'] == 'none' else 'unmatched (likely)'] for y in read('parishes-1659.csv')])
     out('baronies.csv', ['County', 'Barony_1659', 'Barony_today', 'Settlers_headed', 'English_or_Scots', 'Irish', 'Total', 'Figures_from', 'Sum_of_places', 'On_the_map'],
         [[b['county'], b['barony_1659'], b['barony_modern_spelling'], b['settler_heading'], printed[u]['settlers'], printed[u]['irish'], printed[u]['people'], printed[u]['basis'], b['rows_people'], 'yes' if u in joined_to else 'no'] for u, b in by_unit.items()])
-    out('surnames.csv', ['County', 'Barony_1659', 'List', 'Name', 'Number', 'Page', 'Not_certain'], [[s['county'], s['barony_unit'], s['list_heading'], s['name'], s['number'], s['page'], 'yes' if s['check'] else ''] for s in surnames])
-    out('commissioners.csv', ['Ordinance', 'Area_type', 'Area', 'County', 'Name', 'Rank', 'Office', 'Page', 'Not_certain'], [[c['ordinance'], c['area_type'], c['area'], c['county'], c['name_as_printed'], c['rank'], c['office'], c['page'], c['check']] for c in commissioners])
+    out('surnames.csv', ['County', 'Barony_1659', 'List', 'Name', 'Number', 'Page'], [[s['county'], s['barony_unit'], s['list_heading'], s['name'], s['number'], s['page']] for s in surnames])
+    out('commissioners.csv', ['Ordinance', 'Area_type', 'Area', 'County', 'Name', 'Rank', 'Office', 'Page'], [[c['ordinance'], c['area_type'], c['area'], c['county'], c['name_as_printed'], c['rank'], c['office'], c['page']] for c in commissioners])
 
     report = dict(places=len(rows), people=sum(number(r['people']) or 0 for r in rows), matched_places=sum(r['townland_match'] == 'firm' for r in rows), townlands=sum(len(v) for v in index['townlands'].values()), places_with_names=sum(bool(r['tituladoes']) for r in rows), baronies_on_the_map=len(barony_rows), barony_units=len(drawn), returns=len(returns), parishes_on_the_map=len(parish_rows), parish_figures=len(parish_groups), parish_figures_left_out=len(drawn_parishes) - sum(len(g['parts']) > 0 for g in parish_groups.values()), people_in_drawn_parishes=sum(g['figures'][0] for g in parish_groups.values()), bytes=sum(size.values()), largest=max(size.items(), key=lambda kv: kv[1]))
     print(json.dumps(report, ensure_ascii=False))
