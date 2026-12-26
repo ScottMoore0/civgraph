@@ -83,7 +83,7 @@ export default definePlugin({
         '--out', '{out:render/source-cache/vector-intake/eds-munster-1997-2026-12-23.fgb}', '--layer', 'eds-munster-1997-2026-12-23'],
     },
     'council-maps-1930-80': {
-      title: `Write the tile sources of the ${COUNCIL_YEARS.length} Republic council maps of 1930 to 1980 from Phelim's files of 25 July 2026 (corrected Dublin shoreline), the words as the site has them (owner, 26 Dec 2026)`,
+      title: `Write the tile sources of the ${COUNCIL_YEARS.length} Republic council maps of 1930 to 1980 from Phelim's files of 25 July 2026 (corrected Dublin shoreline), Laoighis kept for his Leix (owner, 26 Dec 2026)`,
       argv: ['python', 'scripts/ingest/idb-phelim/council_maps_1930_80_sources.py', '--july', '{input:councilsJuly2026}', '--out-dir', 'render/source-cache/vector-intake'],
       outputs: COUNCIL_YEARS.map((year) => `render/source-cache/vector-intake/local-authorities-${year}-2026-12-26.fgb`),
     },

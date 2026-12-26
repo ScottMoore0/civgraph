@@ -7,18 +7,22 @@ from working copies that still held his files of May, which undid his corrected 
 (reports of 24 and 26 Dec 2026). The owner approved redrawing them (26 Dec 2026). Every line here is his:
 the script moves, joins and simplifies nothing.
 
-The words are the ones the site showed before, not the July files': KEPT_WORDS holds each cell that
-differs, and why. Phelim is to be asked about them. A July file that does not say what the table
-expects stops the run, and so does a file that is not the one his delivery records
-(data/intake/2026-07-26-phelim-delivery.json, SHA-256).
+The words are his too, but for the name of the Laois council up to 1957, which stays as the site has it
+until he answers: KEPT_WORDS holds it, and why. So his three other corrections of names are taken
+(1953 to 1980: County Dublin's Irish name and county name, Louth's county name). A July file that does
+not say what the table expects stops the run, and so does a file that is not the one his delivery
+records (data/intake/2026-07-26-phelim-delivery.json, SHA-256).
 
     python scripts/ingest/idb-phelim/council_maps_1930_80_sources.py --july <folder> --out-dir <folder>
+
+From 1965 no word is kept, so the source is his file, byte for byte.
 
 --july holds 1930.fgb to 1980.fgb as he sent them. Refuses to write over a file.
 """
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -34,11 +38,6 @@ KEPT_WORDS = (
     # The census of 1936 (p. 60) and of 1956 (p. 64) print Laoighis; the council's own name was Leix.
     (1930, 1957, 'LEIX COUNTY COUNCIL', 'COUNTYNAME', 'Leix County', 'Laoighis County'),
     (1930, 1957, 'LEIX COUNTY COUNCIL', 'ENGLISH', 'LEIX COUNTY COUNCIL', 'LAOIGHIS COUNTY COUNCIL'),
-    # The July files also correct a stray bracket and a county's name, and fill in a blank. The owner had
-    # not been told of these when he approved the lines.
-    (1955, 1980, 'DUBLIN COUNTY COUNCIL', 'COUNTYNAME', 'Dublin County', 'Dublin County Council'),
-    (1953, 1980, 'DUBLIN COUNTY COUNCIL', 'GAEILGE', 'Comhairle Contae Bhaile Átha Cliath', 'Comhairle Contae Bhaile Átha Cliath)'),
-    (1953, 1966, 'LOUTH COUNTY COUNCIL', 'COUNTYNAME', 'Louth County', None),
 )
 
 
@@ -48,7 +47,7 @@ def delivered_checksums():
 
 
 def keep_words(areas, year):
-    """The July file's rows with the site's present words. Exits where a cell is not as KEPT_WORDS says."""
+    """The July file's rows with the words the site keeps. Exits where a cell is not as KEPT_WORDS says."""
     for first, last, council, column, july, kept in KEPT_WORDS:
         if not first <= year <= last:
             continue
@@ -74,11 +73,17 @@ def main():
         out = a.out_dir / f'{name}.fgb'
         if out.exists():
             sys.exit(f'{out} exists: a source file is not overwritten')
-        areas = keep_words(pyogrio.read_dataframe(source), year)
+        areas = pyogrio.read_dataframe(source)
+        kept = any(first <= year <= last for first, last, *_ in KEPT_WORDS)
+        if kept:
+            areas = keep_words(areas, year)
         if len(areas) != COUNCILS or areas.ENGLISH.nunique() != COUNCILS:
             sys.exit(f'{year}: {len(areas)} areas, not {COUNCILS} of different names')
-        pyogrio.write_dataframe(areas, out, driver='FlatGeobuf', layer=name)
-        print(f'{out.name}: {len(areas)} areas')
+        if kept:
+            pyogrio.write_dataframe(areas, out, driver='FlatGeobuf', layer=name)
+        else:
+            shutil.copyfile(source, out)
+        print(f"{out.name}: {len(areas)} areas{'' if kept else ', his file as it is'}")
 
 
 if __name__ == '__main__':
