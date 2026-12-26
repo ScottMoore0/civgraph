@@ -233,6 +233,8 @@ Added 26 December 2026 (owner approvals of that day, stream w68-offices). Steps 
 - **`import_reference_dates.py --set dib | whos-who | officials`**, in that order: `data/elections/persons/reference-dates.json`. A date that a second work adds to an entry stands under `also`, with its own citation.
 - **Whose date of birth is shown** (`birth_date_rule.py`; owner, "Show dates of birth"): in full for every office-holder and elected member, living or not. A candidate never elected who held no office keeps the earlier rule.
 - **Where two works disagree**, only the part both give is held (1895, or April 1699), or no date where they share nothing.
+- **A more exact date** (`exact` in the rows): the Dictionary's day for a year already shown. The date and its citation become the Dictionary's; the first work's own reading stays in the entry (`also.<field>.first`), and `preferOver` and `hopGives` name what was shown before.
+- **`oneSource`** marks a date of someone who may be living that rests on Wikipedia or Wikidata alone (owner, "Include them, don't leave them out").
 - **`DECIDED_ENDS`** (`import_irish_parliament.py`): seats that an article ends with the parliament, though the member died in it.
 
 ## The heads of government, and the papers of stage 6 (23 December 2026)

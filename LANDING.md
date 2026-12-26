@@ -1,37 +1,32 @@
-# w68-offices: bishops, high sheriffs, and officials' dates of birth
+# w68-offices-2: the held officials' dates, the Dictionary's exact dates, Viscount Morpeth
 
-Owner approvals of 26 December 2026: bishops and High Sheriffs ("Yeah why not. Go for it"), the Dictionary of Irish Biography's life dates ("I approve"), and full dates of birth for officials ("Show dates of birth").
+Owner answers of 26 December 2026: "Include them, don't leave them out" (24 officials who may be living), and "I approve" (the Dictionary of Irish Biography's dates that do not disagree). Follows w68-offices, which is joined.
 
 ## What it adds
-- Bishops, 1981 directory and 1973 Who's Who: 78 terms, 64 new people. High Sheriffs of Northern Ireland counties after 1946: 12 terms, 7 new people.
-- Bishops, Dictionary of Irish Biography: 239 terms of 81 sees (46 new), 144 new people.
-- Limerick from 1197: 1,201 terms (643 bailiffs, 479 sheriffs, 79 high sheriffs), 1,116 new people.
-- Life dates: reference-dates.json goes from 540 people to 1,409. Registered office-holders with a date of birth: 44 to 609, of 5,456.
-- 13 registered office-holders joined to people already held, two facts besides the name each (person_id_confirmed_merges.csv).
-- Thomas Clutterbuck's and Walter Carey's Irish seats end at their deaths, not in 1760.
+- 24 dates of birth, each marked `oneSource`: 21 cite the revision of the Wikipedia article, 3 cite Wikidata, because no Wikipedia article gives them (Richard Henderson, Aidan Eames, Frank Wall).
+- 151 more exact dates for 113 people. History of Parliament gives another day for four: three are cut to the month, and John Bagwell's death stays at 1816.
+- Viscount Morpeth: 900529 joined into 125093.
 
-## Joined branches
-- w65-directory-whoswho: all of it. w65-potter-boundary: the mayors part only; its other parts still have to be landed.
-- w66-pipeline as it stood at 61dcbbfce6. It has moved on since, so merge it again before landing.
+## Not in it
+- Tony Bromell's day of birth: it is from Potter's book on the mayors of Limerick, not the Dictionary.
+- Bishops before 1536: proposed in the report, not imported.
 
-## Before and at landing
-- Rebuild the person registry. Until then check:facts fails with 1,639 lines, all of them about the registry: 1,625 new people not in it, and 14 people joined to others still in it.
-- Combine the almanac's duplicates of the Limerick mayors Leddin and Harrington at that rebuild.
-- Do not run `import_heads_of_government.py --write` again: it drops citations added later.
+## Found, not changed
+- Walter Carey is held twice (901387 and 901389): the same dates, the Clogher seat and the office of Chief Secretary.
+- Thomas Burgh (901307) died in 1730 but holds seats of 1731-59, which belong to one or two other men.
 
-## For the owner
-- The w68 drafts in data/owner-wording.json block a publish until approved.
-- 194 rows for the disagreement log are proposed, not entered.
+## At landing
+- Rebuild the person registry, as for w68-offices.
 
 ## Architecture rules
-- Rules touched: R6 (new offices by data, no new kind of record), R10 (reader-facing words are drafts in owner-wording.json), R11 and R12 (importers as plugin steps with tests), R13 (additions; the ids that go are redirected)
+- Rules touched: R12 (importer extended, with tests), R13 (one id redirected)
 - Exceptions added: none; baseline entries added: none
 - check:architecture: new findings 0; baseline unchanged
-- R2 no copies: yes (the two importers were extended, not copied; `referenceDate` moved to scripts/lib and is imported from there)
+- R2 no copies: yes
 - R3 real seams, no new dependencies: yes
 - R4 one data door: yes
 - R8 cleanup beyond listeners (maps, workers, timers): none needed
-- R10 text keyed: no new interface text; source notes await the owner
+- R10 text keyed: no new interface text
 - R12 logic pure and tested: yes
-- New sources recorded in the holdings list: no; a row for Potter (2007) is proposed
+- New sources recorded in the holdings list: none used
 - Prototype deferrals (R14): none
