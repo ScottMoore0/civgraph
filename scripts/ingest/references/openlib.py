@@ -1,15 +1,17 @@
 """Scan the Open Library works dump we hold (read only) for the titles in references.sqlite. usage: openlib.py <references.sqlite> <out ol-hits.sqlite>
 Exact normalised title only; a hit without a year is kept but never used as a link."""
-import os, sys, gzip, json, re, sqlite3
+import os, sys, gzip, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_STORAGE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'storage', 'src', 'sqlite.py'))
+open_sqlite_handle = _STORAGE['open_sqlite_handle']
 from refs_norm import *
 from settings import setting
 D = setting("openLibraryDump")
 out = sys.argv[2]
 if "--link-only" not in sys.argv:          # with --link-only: use the hits of an earlier scan
-    W = {r[0] for r in sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True).execute("select distinct title_norm from works where type<>'article' or type is null") if r[0] and len(r[0]) > 7}
+    W = {r[0] for r in open_sqlite_handle(sys.argv[1], read_only=True).execute("select distinct title_norm from works where type<>'article' or type is null") if r[0] and len(r[0]) > 7}
     if os.path.exists(out): os.remove(out)
-    db = sqlite3.connect(out); db.execute("create table ol(id text, tn text, year int, title text, subtitle text)"); n = h = 0; print("titles", len(W), flush=True)
+    db = open_sqlite_handle(out); db.execute("create table ol(id text, tn text, year int, title text, subtitle text)"); n = h = 0; print("titles", len(W), flush=True)
     T = re.compile(rb'"title": ?"((?:[^"\\]|\\.)*)"')
     try:
         with gzip.open(D, "rb") as g:
@@ -28,7 +30,7 @@ if "--link-only" not in sys.argv:          # with --link-only: use the hits of a
     except EOFError: print("the dump ends early at line", n)
     db.execute("create index o1 on ol(tn,year)"); db.commit(); print("DONE", n, h, flush=True)
 # into the reference tables: title and year alike, author not compared -> 'possible'
-r = sqlite3.connect(sys.argv[1]); r.execute("pragma synchronous=off"); r.execute("attach ? as o", (out,))
+r = open_sqlite_handle(sys.argv[1]); r.execute("pragma synchronous=off"); r.execute("attach ? as o", (out,))
 r.execute("create temp table hit as select w.work_key k, min(o.id) id, w.family f from works w join o.ol o on o.tn=w.title_norm and o.year=cast(w.year as int) where w.year glob '[12][0-9][0-9][0-9]' and (w.type<>'article' or w.type is null) and length(w.title_norm)>7 group by 1")
 r.execute("alter table hit add column basis text default 'title and year'")
 r.execute("create index temp.h0 on hit(k)"); r.execute("insert into hit select w.work_key, min(o.id), w.family, 'long title alike; Open Library gives no year' from works w join o.ol o on o.tn=w.title_norm and o.year is null where length(w.title_norm)>=30 and w.title_norm like '% % % % %' and (w.type<>'article' or w.type is null) and w.work_key not in (select k from hit) group by 1")

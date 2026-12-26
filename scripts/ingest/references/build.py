@@ -1,7 +1,9 @@
 """Stage 2: join the shards, add the typed book lists, make works, link them to what is held, rank what is wanted.
 usage: build.py <work folder on fast disk> <prefix> <out sqlite>     (the inputs that stay private are named in the settings file, settings.py)"""
-import sys, os, re, csv, json, gzip, sqlite3, glob, time, difflib
+import sys, os, re, csv, json, gzip, glob, time, difflib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); csv.field_size_limit(10**9)
+_STORAGE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'storage', 'src', 'sqlite.py'))
+open_sqlite_handle = _STORAGE['open_sqlite_handle']
 from collections import defaultdict, Counter
 from refs_norm import norm, main, surname, years
 from classes import parlpapers, roman, find_all, newspapers
@@ -10,7 +12,7 @@ from settings import setting
 SVC = os.path.join(BASE, "svc.sqlite")                  # snapshot of the Crossref/OpenAlex tables, if there is one
 t0 = time.time(); say = lambda *a: print(f"{time.time() - t0:6.0f}s", *a, flush=True)
 if os.path.exists(OUT): os.remove(OUT)
-db = sqlite3.connect(OUT); db.executescript("pragma journal_mode=off; pragma synchronous=off; pragma cache_size=-400000;")
+db = open_sqlite_handle(OUT); db.executescript("pragma journal_mode=off; pragma synchronous=off; pragma cache_size=-400000;")
 for i, f in enumerate(sorted(glob.glob(f"{BASE}/{PRE}_[0-9].sqlite"))):
     db.execute("attach ? as s", (f,))
     if i == 0:
@@ -96,7 +98,7 @@ for p, d, t, a, y, dt in db.execute("select paper,doi,title,authors,year,doc_typ
     if dt != "review" and norm(t) and y and surname(a): ours[(norm(t), str(y), surname(a))].add(p)
 have_svc = os.path.exists(SVC)
 if have_svc:
-    sv = sqlite3.connect(f"file:{SVC}?mode=ro", uri=True)
+    sv = open_sqlite_handle(SVC, read_only=True)
     for d, t, a, y in sv.execute("select doi,title_norm,author,year from works where doi is not null and title_norm is not null and year is not null"):
         if surname(a): pool[(t, str(y), surname(a))].add(d.lower())
 bk = defaultdict(set)
@@ -159,7 +161,7 @@ def heldsource(w):
     for sid, sn, rx in BOOKMAP:
         if (not sn or re.fullmatch(sn, w["sn"] or "")) and re.search(rx, w["tn"]): return sid
 hp = {k: ourpaper(k) for k in live}; hs = {k: heldsource(W[k]) for k in live}
-ht = sqlite3.connect(f"file:{BASE}/held-titles.sqlite?mode=ro", uri=True); lib = {}
+ht = open_sqlite_handle(f"{BASE}/held-titles.sqlite", read_only=True); lib = {}
 for k in live:
     w = W[k]
     if not w["year"] or len(w["tn"]) < 6 or w["type"] == "article": continue
@@ -172,7 +174,7 @@ for k in live:
 say("library catalogue matches", len(lib))
 olf = os.path.join(BASE, "ol-hits.sqlite"); OL = {}
 if os.path.exists(olf):
-    o = sqlite3.connect(olf)
+    o = open_sqlite_handle(olf)
     for tn, y, i in o.execute("select tn,year,id from ol where year is not null"): OL.setdefault((tn, str(y)), i)
 from scope import scope
 db.executescript("""create table works(work_key text primary key, title text, author text, year text, container text, type text, doi text, place_publisher text, title_norm text, surname text, only_as_host_book int, citing_papers int, times_cited int, family text, our_paper text, our_paper_basis text, held_source text, library_catalogues text, open_library text, scope text, scope_why text);
