@@ -4,6 +4,7 @@
  * and matches a stylesheet in assets/ui/components/.
  */
 import { attrs, html } from '../../../../core/src/html.js';
+import { dateText } from '../../../../core/src/format.js';
 import { citationLine, link, present } from './parts.js';
 
 export { link };
@@ -58,6 +59,49 @@ export function citations(items) {
   const shown = /** @type {Citation[]} */ ((items || []).filter((item) => item && (item.label || item.url)));
   if (!shown.length) return '';
   return html`<ol class="cg-citations">${shown.map((item) => html`<li>${citationLine(item)}</li>`)}</ol>`;
+}
+
+/**
+ * One quotation with its source, as data/catalogue/election-context-quotations.json holds it and
+ * scripts/lib/election-about.mjs hands it on, its licence spelt out so that no copy loses it.
+ * @typedef {object} Quotation
+ * @property {'wikipedia' | 'uk-commons' | 'ni-commons' | 'official-report'} source
+ * @property {string} text  copied exactly; … marks a cut
+ * @property {string} by  the speaker or author
+ * @property {string} [role]  the party or office the speaker held then
+ * @property {string} work  the article, debates or book
+ * @property {string} [date]
+ * @property {string} [column]  as printed: "354" or "1039–1040"
+ * @property {string} [page]
+ * @property {number} [revision]  the Wikipedia revision quoted
+ * @property {string} url
+ * @property {{ name: string, url?: string }} licence
+ */
+
+/** "column 354", "pages 22–23", or nothing. @param {string} word @param {string | undefined} value */
+const placeInWork = (word, value) => (value ? html`, <span>${/\d\D+\d/.test(value) ? `${word}s` : word}</span> ${value}` : '');
+
+/**
+ * A quotation's source line: Wikipedia is named first and its exact revision linked; a speech has its
+ * speaker, party, day and column; a book its publisher and page. The licence comes last, linked.
+ * @param {Quotation} q
+ */
+function quotationSource(q) {
+  const { licence } = q;
+  const terms = html`<span class="cg-quotation__licence">${licence.url ? link(licence.url, licence.name, { rel: 'license noopener' }) : html`<span>${licence.name}</span>`}</span>`;
+  if (q.source === 'wikipedia') return html`Wikipedia, “${link(q.url, q.work)}”, <span>revision</span> ${String(q.revision)}. ${terms}`;
+  const book = q.source === 'official-report';
+  const who = book ? '' : html`${q.by}${q.role ? ` (${q.role})` : ''}, `;
+  return html`${who}${link(q.url, q.work)}${book ? `, ${q.by}` : ''}${q.date ? `, ${dateText(q.date)}` : ''}${placeInWork('column', q.column)}${placeInWork('page', q.page)}. ${terms}`;
+}
+
+/**
+ * Quotations, each with its source line under it.
+ * @param {readonly Quotation[] | null | undefined} list
+ */
+export function quotations(list) {
+  if (!list?.length) return '';
+  return html`${list.map((q) => html`<figure class="cg-quotation"><blockquote class="cg-citation-block"${attrs({ cite: q.url })}><p>${q.text}</p></blockquote><figcaption class="cg-quotation__source">${quotationSource(q)}</figcaption></figure>`)}`;
 }
 
 /**

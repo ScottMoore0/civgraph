@@ -2,6 +2,7 @@
 // (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
+import { quotations } from '../pkg/ui/src/templates/components/index.js';
 import { listPage } from './browse-api.js';
 import { LIST_VIEWS, listApiQuery, parseListAddress } from './list-view.js';
 import { els, inSection, pageLifetime, SECTION_COPY, SECTION_LAYER, state } from './context.js';
@@ -249,12 +250,13 @@ function renderPortalSection(section) {
 }
 
 /**
- * The Context section of an election, in its author's words (data/catalogue/election-contexts.json); nothing without one.
- * @param {{ text: string[], by: string } | undefined} context
+ * The Context section of an election: its author's words (data/catalogue/election-contexts.json), then
+ * quotations (election-context-quotations.json); nothing without either.
+ * @param {{ text?: string[], by?: string, quotations?: import('../pkg/ui/src/templates/components/index.js').Quotation[] } | undefined} context
  */
 function contextHtml(context) {
-  if (!context?.text?.length) return '';
-  return `<div class="browse-context"><h2>Context</h2>${context.text.map((p) => `<p class="browse-description">${escapeHtml(p)}</p>`).join('')}<p class="browse-description-by">Context: ${escapeHtml(context.by)}</p></div>`;
+  if (!context?.text?.length && !context?.quotations?.length) return '';
+  return `<div class="browse-context"><h2>Context</h2>${(context.text || []).map((p) => `<p class="browse-description">${escapeHtml(p)}</p>`).join('')}${context.by ? `<p class="browse-description-by">Context: ${escapeHtml(context.by)}</p>` : ''}${quotations(context.quotations)}</div>`;
 }
 
 /** @param {{ label: string, singular: string }} config @param {BrowseItem | null} item */
