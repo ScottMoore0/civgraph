@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""People, electors and seats of each constituency at each census, 1891 and 1926 to 1991, from the printed reports.
+"""People, electors and seats of each constituency at each census, 1891 and 1926 to 1991, and the electors of 1835, from the printed reports.
 
 census-seats.txt holds the tables as printed: the Dail's from the CSO's Census of Population reports (1926 to
 1991), Stormont's and Westminster's from the Registrar General for Northern Ireland's (1926 to 1966), and all Ireland's
-Westminster constituencies of 1885 from a parliamentary paper of 1894 (people in 1891, electors in 1893). The figures
-were read from the page images, twice.
+Westminster constituencies from two parliamentary papers: those of 1832 (electors in January 1835, paper of 1836) and
+those of 1885 (people in 1891, electors in 1893, paper of 1894). The figures were read from the page images, twice.
 
 Checks, all fatal. Every column adds to its printed total, or where the page prints none, to the State's
 population in the CSO's table F1001 (STATE), and the seats to the number the Act gives (MEMBERS); males and females
@@ -14,7 +14,8 @@ Act, by its name there, and every one on the map has its row. A census is matche
 uses, which may be later than the census (1946, 1961, 1981, 1986 and 1991): the Act is in each row.
 
 What the reports do not print, and is worked out here, is in a column whose name ends in _calculated.
-No map of the Dail constituencies of 1923 and 1935 exists yet, so 1926 and 1936 are tables only.
+No map of the Dail constituencies of 1923 and 1935, or of the Westminster ones of 1832, exists yet, so 1926, 1936 and
+1835 are tables only.
 
     python scripts/ingest/census/build_census_seats.py [--check]
 
@@ -47,8 +48,22 @@ PRINT_ERRORS = {
     (1951, 'stormont', '=', 'Electors'): -8016, (1951, 'stormont', '=', 'Electors_males'): -5761, (1951, 'stormont', '=', 'Electors_females'): -2255,
     (1961, 'stormont', '=', 'Electors'): -12091,
 }
+QUALIFICATIONS = ('Freeholders_50', 'Freeholders_20', 'Freeholders_10', 'Leaseholders_20', 'Leaseholders_10', 'Rent_charges_50', 'Rent_charges_20',
+                  'Freemen', 'Free_burgesses', 'Householders')
+# What the return of 1836 says of a number, in its own words.
+RETURN_NOTES = {
+    'Carrickfergus county town': 'A considerable number of the above are duplicates; but there is not any document in my office by which I can ascertain which are duplicates and which are not.',
+    'Donegal county': 'Number of voters registered under the 2 & 3 Will. 4, c. 88, from 10 October 1832 to 23 June 1834',
+    'Dublin county': 'many of those names, I am convinced, are not now, nor were at the last election, living, independent of there appearing on the books, in many instances, the same name two and three times repeated.',
+    'Galway county': 'Number of freeholders who were registered and qualified to vote at the last general election',
+    'Kilkenny city': 'eight only of said electors voted at said election, the contest having been given up on the first day of the polling.',
+    'Limerick county': 'No Return.',
+    'Tipperary county': 'There was no contest for the county or these two boroughs at the last election.',
+    'Clonmel borough': 'There was no contest for the county or these two boroughs at the last election.',
+    'Cashel borough': 'There was no contest for the county or these two boroughs at the last election.',
+    'New Ross borough': 'The number of electors who had registered as qualified to vote in this borough at the time of the last general election, amounted to 186, of which number 12 died and 17 removed from their residences previous to said general election; but as the clerk of the peace for the county of Wexford is the proper officer with whom the records of such registries are deposited, I beg leave to refer you to his return relative thereto.'}
 RATE_ERRORS = {(1961, 'stormont', 'Antrim'), (1961, 'stormont', 'Oldpark'), (1961, 'stormont', 'City of Londonderry')}
-ALL_IRELAND = 1885  # the Act whose constituencies cover the island
+ALL_IRELAND = (1832, 1885)  # the Acts whose constituencies cover the island
 # The paper of 1894 names a borough by its town alone.
 BOROUGHS_1885 = {**{town: f'{town} City' for town in ('Cork', 'Galway', 'Kilkenny', 'Limerick', 'Londonderry', 'Waterford')},
                  'North Derry': 'NORTH LONDONDERRY', 'South Derry': 'SOUTH LONDONDERRY'}
@@ -136,6 +151,18 @@ def check(table):
             assert abs(r['Population_per_member'] - people / r['Members']) < 1, (where, name)
         if r.get('Residence_per_1000') is not None and (year, kind, name) not in RATE_ERRORS:
             assert abs(r['Residence_per_1000'] - 1000 * r['Electors_residence'] / people) <= 1, (where, name)
+        classes = [r[c] for c in QUALIFICATIONS if r.get(c) is not None]
+        assert not classes or sum(classes) == r['Electors'], (where, name, 'qualifications')
+        assert (r.get('Electors_who_voted') or 0) <= (r.get('Electors') or 0), (where, name, 'voted')
+
+
+def check_1835(tables):
+    """The House of 1832 had 65 county and borough constituencies in Ireland besides Dublin University's: 32 counties, 33 boroughs."""
+    rows = next(t for t in tables if t['year'] == 1835)['rows']
+    counties = [n for n, _ in rows if n.endswith(' county') or n.endswith("'s county")]
+    assert (len(rows), len(counties)) == (65, 32), (len(rows), len(counties))
+    assert set(RETURN_NOTES) <= {n for n, _ in rows}
+    assert [n for n, r in rows if r['Electors'] is None] == ['Limerick county']
 
 
 def check_over_21(tables):
@@ -162,7 +189,7 @@ def map_of(table):
         return DAIL_MAPS.get(scheme)
     if table['kind'] == 'stormont':
         return 'stormont-1929'
-    return {ALL_IRELAND: 'pc-1885-ireland', 1920: 'pc-1920', 1948: 'pc-1948'}[scheme] if table['kind'] == 'westminster' else None
+    return {1885: 'pc-1885-ireland', 1920: 'pc-1920', 1948: 'pc-1948'}.get(scheme) if table['kind'] == 'westminster' else None
 
 
 def names_on_map(geography):
@@ -198,7 +225,7 @@ UNIVERSITY = ("Queen's University", "The Queen's University")
 
 
 def all_ireland(table):
-    return int(table['act'][-4:]) == ALL_IRELAND
+    return int(table['act'][-4:]) in ALL_IRELAND
 
 
 def jurisdiction_of(table):
@@ -216,8 +243,10 @@ def rows_of(table):
     add_people = add_people or (table['kind'] == 'westminster' and (table['year'] == 1937 or all_ireland(table) and 'Electors' not in table['columns']))
     valued = 'Valuation_pounds' in table['columns']
     add_electors = 'Electors' not in table['columns'] and 'Electors_males' in table['columns']
+    quoted = table['year'] == 1835
+    pages = [] if 'Page' in table['columns'] else [table['page']]  # or each row has its own
     header = [*(['Constituency'] if geography else []), 'Geography', *table['columns'], *(['Valuation_note'] if valued else []), *(['Electors_calculated'] if add_electors else []),
-              *(['People_per_seat_calculated'] if add_people else []), 'Act', *(['Register'] if table['register'] else []), 'Table', 'Page']
+              *(['People_per_seat_calculated'] if add_people else []), *(['Return_note'] if quoted else []), 'Act', *(['Register'] if table['register'] else []), 'Table', *(['Page'] if pages else [])]
     out = [header]
     for name, r in table['rows']:
         key = []
@@ -228,7 +257,8 @@ def rows_of(table):
                     *([valuation_note(table['year'], name)] if valued else []),
                     *([r['Electors_males'] + r['Electors_females']] if add_electors else []),
                     *([round(people / r['Members']) if people else ''] if add_people else []),
-                    table['act'], *([table['register']] if table['register'] else []), table['table'], table['page']])
+                    *([RETURN_NOTES.get(name, '')] if quoted else []),
+                    table['act'], *([table['register']] if table['register'] else []), table['table'], *pages])
     assert not left, (table['year'], table['kind'], sorted(left.values()))
     return out
 
@@ -243,7 +273,7 @@ ELECTOR_BREAKS = {'stormont': [10000, 13000, 16000, 19000, 22000, 30000], 'westm
 # Those of 1885, about half the size.
 BREAKS_1885 = {'people-per-seat': [30000, 35000, 40000, 45000, 50000, 55000, 60000], 'parliamentary-electors': [3000, 5000, 6000, 7000, 8000, 9000, 10000]}
 # The same classes at every census, so that a colour means one thing.
-DOMAINS = {('people-per-seat', 'westminster', ALL_IRELAND): [10000, 90000], ('parliamentary-electors', 'westminster', ALL_IRELAND): [1000, 14000],
+DOMAINS = {('people-per-seat', 'westminster', 1885): [10000, 90000], ('parliamentary-electors', 'westminster', 1885): [1000, 14000],
            ('people-per-seat', 'dail'): [14000, 46000], ('people-per-seat', 'stormont'): [11000, 75000], ('people-per-seat', 'westminster'): [83000, 201000],
            ('parliamentary-electors', 'stormont'): [7000, 44000], ('parliamentary-electors', 'westminster'): [43000, 137000]}
 # Printed figures that look wrong, beside the ones to compare them with (packages/map/src/views/statistic-notes.mjs); every other
@@ -302,7 +332,7 @@ def entries_of(table, rows):
 
     def one(topic, label, name, value, breaks, words):
         domain = DOMAINS.get((topic, kind, scheme)) or DOMAINS[topic, kind]
-        breaks = BREAKS_1885[topic] if all_ireland(table) else breaks
+        breaks = BREAKS_1885[topic] if scheme == 1885 else breaks
         assert all(domain[0] <= r[value] <= domain[1] for r in drawn), (year, topic, kind)
         id = f'{jurisdiction}-{year}-{topic}-{kind}'
         return {'id': id, 'name': f'{name} {year} (by {where} constituency)', 'slug': id, **base, 'valueColumn': value, 'valueLabel': label,
@@ -331,6 +361,7 @@ def main():
     tables = read()
     check_valuations(tables)
     check_over_21(tables)
+    check_1835(tables)
     for table in tables:
         check(table)
         rows = rows_of(table)

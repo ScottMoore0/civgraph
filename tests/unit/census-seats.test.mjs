@@ -1,4 +1,4 @@
-// People, electors and seats of each constituency, 1891 and 1926 to 1991 (data/database/data-entries/census-seats.json), read from
+// People, electors and seats of each constituency, 1835, 1891 and 1926 to 1991 (data/database/data-entries/census-seats.json), read from
 // the printed census reports. The build script checks every column against its printed total; here, what the site shows.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,6 +24,17 @@ test('every constituency on the map has its row, once, and the seats are the Act
     assert.equal(rows.reduce((n, r) => n + Number(r.Members ?? r.Members_UK), 0), SEATS[entry.geography], entry.id);
     assert.ok(rows.every((r) => r.Act && r.Table && r.Page), `${entry.id}: a row without its source`);
   }
+});
+
+test('the electors of January 1835 are a table of the 65 counties and boroughs, with a page and no map', () => {
+  const { rows } = parseCsv(read('data/census/derived/ireland-1835-westminster-constituency.csv'));
+  assert.equal(new Set(rows.map((r) => r.Geography)).size, 65);
+  assert.ok(rows.every((r) => Number(r.Page) >= 2 && Number(r.Page) <= 10 && r.Act && r.Table && r.Register));
+  // The return has none for County Limerick, in its own words.
+  assert.deepEqual(rows.filter((r) => !r.Electors).map((r) => [r.Geography, r.Return_note]), [['Limerick county', 'No Return.']]);
+  assert.equal(rows.reduce((n, r) => n + Number(r.Electors), 0), 95193);
+  assert.deepEqual(rows.filter((r) => r.Freeholders_10 || r.Householders).map((r) => r.Geography), ['Cavan county', 'Dungannon borough', 'Wexford county', 'Wexford borough', 'New Ross borough']);
+  assert.ok(!entries.some((e) => e.year === 1835));
 });
 
 test('each council electoral area is listed once a census, with its page, and Civgraph\'s contests are each matched once', () => {
