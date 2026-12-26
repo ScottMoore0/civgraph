@@ -165,6 +165,8 @@ const surname = (name) => String(name).toLowerCase().normalize('NFKD').replace(/
 
 const foldedTo = new Map();
 for (const [target, group] of Object.entries(folds.folds)) for (const label of group.labels) foldedTo.set(label, target);
+// The curated merges fold a label too, into a party with no party-ids label of its own.
+const merged = new Set(Object.values(folds.merges).flatMap((group) => group.labels));
 const notNi = new Set(config.regions.notNi.bodies);
 const isNotNi = (file) => [...notNi].some((body) => file.startsWith(`${body}__`) || file.startsWith(`${body}-`));
 
@@ -257,7 +259,7 @@ test('every ballot-paper label with an occupation, a slip or a doubled party is 
   const unfolded = [];
   for (const party of partyIds.party_ids) {
     const label = party.canonical_name;
-    if (foldedTo.has(label) || GENUINE.has(label) || KEPT.has(label)) continue;
+    if (foldedTo.has(label) || merged.has(label) || GENUINE.has(label) || KEPT.has(label)) continue;
     if (Number(party.occurrence_count) >= 50) continue;   // an established party, never folded
     const faults = labelFaults(label);
     if (faults.length) unfolded.push(`${label}: ${faults.join(', ')}`);
