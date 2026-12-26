@@ -30,7 +30,7 @@ test('each statistic reads columns its table has, says what it cannot, and is bl
     if (entry.unit === 'density') assert.match(entry.legendNote, /^“the Tax .+” \(R\. C\. Simington, p\. iii\) “My own .+” \(S\. Pender, p\. v\)$/, entry.id);
     else assert.equal(entry.legendNote, QUOTATION_1659, entry.id);
     assert.match(entry.noFigureNote, /^Blank: no return/);
-    assert.match(statisticNoteFactsHtml(entry, String), entry.areaType === 'Barony' ? /Combined figure<.*122 of 256 baronies.*Not on the map<.*Kinsale/ : /Combined figure<.*26 of 825 parishes/);
+    assert.match(statisticNoteFactsHtml(entry, String), entry.areaType === 'Barony' ? /Combined figure<.*122 of 256 baronies.*Not on the map<.*Kinsale/ : /Combined figure<.*54 of 807 parishes/);
     // A return of nobody is not a figure the book has: a missing return is no row, or an empty cell.
     assert.ok(rows.every((row) => row.People === '' || Number(row.People) > 0), entry.id);
   }
@@ -38,7 +38,7 @@ test('each statistic reads columns its table has, says what it cannot, and is bl
 
 test('the counties whose returns are lost have no figure on either map', () => {
   for (const file of ['barony', 'parish']) {
-    const { rows } = table(`data/census/derived/ireland-1659-${file}.csv`);
+    const { rows } = table(entries.find((entry) => entry.csv.includes(`1659-${file}`)).csv);
     for (const lost of ['Cavan', 'Galway', 'Mayo', 'Tyrone', 'Wicklow']) assert.equal(rows.filter((row) => row.County === lost && row.People !== '').length, 0, `${file} ${lost}`);
   }
   assert.deepEqual(all.filter((c) => c.returns === 'none').map((c) => c.county).sort(), ['Cavan', 'Galway', 'Mayo', 'Tyrone', 'Wicklow']);
@@ -73,7 +73,7 @@ test('a barony has its figures, its places’ principal people and its surnames;
 test('every barony and parish on a map opens to the figure the map colours', () => {
   const baronies = table('data/census/derived/ireland-1659-barony.csv').rows.filter((row) => row.People !== '');
   for (const row of baronies) assert.ok(look('baronies-all-ireland', { civ_fid: row.civ_fid })?.entries.length, row.Geography);
-  const parishes = table('data/census/derived/ireland-1659-parish.csv').rows;
+  const parishes = table('data/census/derived/ireland-1659-parish-2026-12-26-2.csv').rows;
   for (const row of parishes) {
     for (const province of row.Province.toLowerCase().split(', ')) {
       const found = look(`civil-parishes-${province}`, { id: row.area_id, area_id: row.area_id });
@@ -83,11 +83,27 @@ test('every barony and parish on a map opens to the figure the map colours', () 
 });
 
 test('a parish drawn on two provinces’ maps has one row, and its ground is counted once', () => {
-  const { rows } = table('data/census/derived/ireland-1659-parish.csv');
+  const { rows } = table('data/census/derived/ireland-1659-parish-2026-12-26-2.csv');
   assert.equal(new Set(rows.map((row) => row.area_id)).size, rows.length);
   // Finglas in King's County: 18 people on 2.86 km², drawn by both Leinster and Munster.
   const finglas = rows.find((row) => row.area_id === '2120');
   assert.deepEqual([finglas.Province, finglas.People, finglas.People_per_km2], ['Leinster, Munster', '18', '6.3']);
+});
+
+test('a return is on the parish its barony and its places say, not on another of the same name', () => {
+  const { rows } = table('data/census/derived/ireland-1659-parish-2026-12-26-2.csv');
+  const people = (id) => rows.find((row) => row.area_id === id)?.People;
+  // Two parishes of one name in a county: Cullen, Kilmeen (Cork), Donaghmore (Meath), St. Margaret's (Wexford).
+  assert.deepEqual(['1035', '1108', '2266', '1774'].map(people), ['150', '371', '190', '50']);
+  assert.deepEqual(['1034', '1107', '2265', '1773'].map(people), [undefined, undefined, undefined, undefined]);
+  // One return in each of two baronies: Dysert (Kerry), Clooney (Clare), Killukin (Roscommon).
+  assert.deepEqual(['900', '899', '672', '673', '530', '529'].map(people), ['58', '32', '238', '54', '46', '164']);
+  // Killinchy, returned in two baronies, once with Killyleagh; Killaney has no return.
+  assert.deepEqual(['44', '45', '43'].map(people), ['888', '888', undefined]);
+  // St. Kevin's of Dublin is not St. John's, and the liberties of Kinsale do not reach Killowen.
+  assert.deepEqual(['1927', '1101'].map(people), ['904', undefined]);
+  // Most of Arboe and Derryloran is in Tyrone, whose returns are lost.
+  assert.deepEqual(['150', '163'].map(people), [undefined, undefined]);
 });
 
 test('a county has its baronies and its commissioners; one with no return says so and keeps the commissioners', () => {

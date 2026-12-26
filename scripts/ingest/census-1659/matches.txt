@@ -1,0 +1,85 @@
+# Which civil parish of the map a parish of about 1659 is, where its name alone gave the wrong one or its places lie elsewhere.
+# Applied by build_census_1659.py to the joined table. county | barony or town as printed | parish as printed | civil parish ids, or "blank" | why
+# "places": the townlands of the return that are known for certain, and the parish they are in.
+#
+# Two parishes of one name in a county: the barony says which.
+Cork | Barrony of Kinalea | Cullin | 1035 | Cullen in Kinalea, not Cullen in Duhallow, a barony with no return
+Cork | Barony of Ibawne & Barymore | Kilemine | 1108 | Kilmeen in Carbery, not Kilmeen in Duhallow
+Cork | East Division of Carbery | Killmenne | 1108 | Kilmeen in Carbery, not Kilmeen in Duhallow
+Meath | Ratouth Barrony | Donaghmore | 2266 | Donaghmore in Ratoath, not Donaghmore in Lower Navan, a barony with no return
+Wexford | Barrony of Forth | Iland Peer and St Margret Parish | 1774 | St. Margaret's in Forth; places: 3 of 3 there
+Kerry | Barrony of Trughanac | Disert | 900 | Dysert in Trughanacmy
+Kerry | Barrony of Clanmorice | Desert | 899 | Dysert in Clanmaurice
+Clare | Barony of Bunratty | Cloney | 672 | Clooney in Bunratty
+Clare | Barony of Corcomroe | Cloney | 673 | Clooney in Corcomroe
+Roscommon | Roscomon Barrony | Killuckin | 530 | Killukin in Roscommon
+Roscommon | Boyle Barrony | Killuken | 529 | Killukin in Boyle
+Limerick | Connologh Barony | Ballingary | 759 | Ballingarry in Connello
+Limerick | Costlea Barony | Ballingarvey & Lavaghla P'ishes | blank | Ballingarry in Coshlea with a parish that is not known
+# The parish of another name.
+Cork | Barony of Orrery & Kilmore | Ballintample | 1017 | Churchtown, not Ballintemple in Imokilly; places: 6 of 6 in Churchtown
+Cork | Barrony of Barretts | Templemihill | 1158 | Mourneabbey; places: 4 of 4 there
+Cork | North Liberties | Temple Michell | 1177 | St. Michael's; places: 1 of 1 there
+Cork | Barony of Kinalmeaky | Desert | 1041 | Desertserges, whose part in this barony the census of 1821 also calls Desart
+Limerick | Costlea Barony | Done & Long | 840 | Knocklong, also called Long (Lewis), not Doon; places: 3 of 3 there
+Down | Kinalerty and Duffrane Barronies | Killeleagh | 44;45 | Killyleagh and Killinchy are counted together in the next barony
+Down | Kinalerty and Duffrane Barronies | Killinchy | 44;45 | Killinchy, not Killaney; places: 2 of 2 there
+Down | Castellreagh Barrony | Killileagh and Killinsy | 44;45 | the return names both
+Kilkenny | Barony of Crannagh | Tubred Parish | blank | not Tubbrid in Iverk; its places are in Tubbridbritain, Ballinamara and four other parishes
+Dublin | Barony of Cowlocke | Killeigh | blank | in Coolock, so not Kill in Rathdown; perhaps Killeek
+Clare | Barony of Bunratty | Killynoane | blank | in Bunratty, so not Killonoghan in Burren; places: 2 of 2 in St. Patrick's
+Cork | Libertyes of Kinsale | Kilvoheme | blank | in the liberties of Kinsale, so not Killowen in Kinalmeaky; places: 1 of 1 in Kilroan
+Dublin | Baronys of Newcastle and Uppercrosse | St Keavans | blank | St. Kevin's, not St. John's; its places are Butter Lane, Milltown and Rathmines, and the map has no St. Kevin's
+Dublin | City of Dublin and the Liberties thereof | St Johns Parish | 1927 | St. John's alone
+Tipperary | Barony of Clanwilliam | Sollohodbegg Parish & Kill | blank | Solloghod-beg with a parish that is not known; not Killea in Ikerrin
+# The return takes in a parish beside it that has no return of its own.
+Antrim | Baronyes of Dunluce, Carry and Kilconrie | Donache Clogh, and Killagane | 101;122 | the return names both; places: 4 in Dunaghy, 1 in Killagan, 1 elsewhere
+Donegal | Barrony of Boylagh & Banagh | Templecron, & Letter McAward | 344;357;368 | places: 7 of 7 in Inishkeel
+Donegal | Barrony of Boylagh & Banagh | Enishkiell | 344;357;368 | the rest of Inishkeel is with Templecrone and Lettermacaward
+Roscommon | Boyle Barrony | Kilcola | 517;522 | places: 5 in Estersnow, 3 in Kilcolagh
+Roscommon | Ballimoe half Barrony | Oran | 513;544 | places: 5 in Drumatemple, 3 in Oran, 1 elsewhere
+Clare | Barony of Burren | Dromcreehy | 676;738 | places: 3 in Rathborney, 3 in Drumcreehy, 2 elsewhere
+Kerry | Corcaguiny Barrony | StradBally | 928;955 | places: 3 in Killiney, 1 in Stradbally
+Cork | Barony of Orrery & Kilmore | Coollyney | 970;1030 | places: 3 in Aglishdrinagh, 1 in Cooliney
+Kilkenny | Barony of Galmoy | Fartagh | 1517;1519 | places: 5 in Erke, 2 in Fertagh, 2 elsewhere
+Kilkenny | Barony [of] Ida Igrin and Ibercon | Kilbride | 1509;1537;1556 | places: 4 in Kilmakevoge, 3 in Dunkitt, 1 in Kilbride
+Wexford | Shelbyrne Barrony | Tinterne | 1758;1795 | places: 6 in Owenduff, 5 in Tintern
+Kildare | Reban and Narragh Barronies | Churchtowne | 1973;2002 | places: 5 in Kilberry, 4 in Churchtown, 2 elsewhere
+Westmeath | Clonlonan Barrony | Ballilaughlowe | 2147;2167 | places: 12 in Ballyloughloe, 11 in Kilcleagh, 4 elsewhere
+Westmeath | Kilkenny Barrony | Dromraney | 2150;2159;2169;2186 | places: 8 in Kilkenny West, 5 in Drumraney, 5 in Noughaval, 4 in Bunown
+King's County | Barony of Garriecastell | Rynagh | 2121;2140 | places: 5 in Gallen, 2 in Reynagh
+King's County | Barony of Garriecastell | Gallen | 2121;2140 | the rest of Gallen is with Reynagh
+# Fewer than half of four places or more, or none of three, are in the parish, and they lie in several.
+Wexford | Shelmaleer Barrony | Carrick | blank | places: 4 of 24 in Carrick, the rest in eleven parishes
+Kildare | Reban and Narragh Barronies | St Johns | blank | places: none of 10 in St. John's, 5 in Narraghmore
+Limerick | Conagh Barrony | Ballynecloghy | blank | places: 1 of 6 in Ballynaclogh
+Limerick | Small County Barrony | Ballenlogh | blank | places: none of 3 in Ballinlough
+Armagh | Upper Fewes | Creagan | blank | places: 15 of 34 in Creggan, the rest in six parishes
+Armagh | Oryer Barrony | Loughgilly | blank | places: 3 of 11 in Loughgilly
+Waterford | Barony of Upperthird | Dysart | blank | places: 2 of 6 in Dysert
+Cork | Barrony of Condon and Clangibbon | Kilcrumper | blank | places: 2 of 5 in Kilcrumper; half its ground is in Fermoy, a barony with no return
+Wexford | Goary Barrony | Tome | blank | places: 1 of 6 in Toome
+Wexford | Goary Barrony | Kiltriske | blank | places: none of 3 in Kiltrisk
+Westmeath | Demifoure Barrony | Killpatrick | blank | places: 1 of 4 in Kilpatrick
+# A quarter or more of the parish is in a county or barony whose return is lost, or whose return does not name it.
+Londonderry | Loghinsholin Barrony | Arbo & Derryloran | blank | most of both is in Tyrone, whose returns are lost
+Londonderry | Loghinsholin Barrony | Lisson | blank | 52% is in Tyrone, whose returns are lost
+Londonderry | Loghinsholin Barrony | Ballinderry | blank | 39% is in Tyrone, whose returns are lost
+Armagh | O Neyland Barrony | Killamon and Clankell pte | blank | 70% is in Tyrone, whose returns are lost
+Roscommon | Ballimoe half Barrony | Ballenekill | blank | 86% is in Galway, whose returns are lost
+Roscommon | Athlone Barrony | Athleig | blank | 38% is in Galway, whose returns are lost
+Sligo | Barony of Correnn | Killturrow | blank | 53% is in Mayo, whose returns are lost
+Wexford | Goary Barrony | Kilpipe | blank | 78% is in Wicklow, whose returns are lost
+Cork | Barrony of Kinalea | Knockivilly | blank | 59% is in East Muskerry, which has no return
+Cork | Barrony of Kinalea | Downdurrow | blank | 42% is in East Muskerry, which has no return
+Cork | Barony of Orrery & Kilmore | ballyclogh | blank | 48% is in Duhallow, which has no return
+Monaghan | County of Monaghan (baronies not given) | Clownish | blank | 64% is in Fermanagh, whose return does not name it
+Tipperary | Barony of Iffay and Offay | Killelone | blank | 63% is in Waterford, whose return does not name it
+Tipperary | Barony of Iffay and Offay | Killshelane | blank | half is in Waterford, whose return does not name it
+Tipperary | Barony of Clanwilliam | Temple Ibridon | blank | 58% is in Limerick, whose return does not name it
+Limerick | County of ye Citty of Limericke | St Patricks | blank | 72% is in Clare, whose return does not name it
+Kilkenny | Barony of Gowran | Ullard | blank | 44% is in Carlow, whose return does not name it
+Cork | Barrony of Beere and Bantry | Kilcascane | blank | 32% is in Kerry, whose return does not name it
+Westmeath | May Cashell Barrony | Killcomrearagh | blank | 25% is in King's County, whose return does not name it
+Clare | Barony of Bunratty | Killeilly | blank | 25% is in Limerick, whose return does not name it
+Limerick | Conagh Barrony | Doone | blank | 29% is in Tipperary, whose return does not name it

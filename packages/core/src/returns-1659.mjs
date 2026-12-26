@@ -21,7 +21,7 @@ import { RETURNS_TEXT, returnsTarget } from './census-returns.mjs';
 /** @typedef {{ kind: Target1659['kind'], entries: Entry1659[], people: List1659 | null, surnames: { title: string, names: [string, number][] }[], units: Unit1659[], commissioners: County1659['commissioners'], county: string, returns: County1659['returns'] }} Found1659 */
 
 /** Dated: a file on R2 is never overwritten, so corrected tables take a new folder. */
-export const FOLDER_1659 = 'data/census/derived/1659-2026-12-26';
+export const FOLDER_1659 = 'data/census/derived/1659-2026-12-26-2';
 
 /** The box's words (keys map.returns_1659.* of data/i18n/strings/app.txt): drafts for the owner (data/owner-wording.json). */
 export const TEXT_1659 = Object.freeze({

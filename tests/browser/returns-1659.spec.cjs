@@ -10,7 +10,7 @@ const path = require('node:path');
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 const BOOT_TIMEOUT = 45000;
-const FOLDER = path.join(__dirname, '../../data/census/derived/1659-2026-12-26');
+const FOLDER = path.join(__dirname, '../../data/census/derived/1659-2026-12-26-2');
 const LECALE = { mapId: 'baronies-all-ireland', properties: { civ_fid: 134, ENGLISH: 'Lecale' }, geometry: null };
 
 test.describe('returns of about 1659', () => {
