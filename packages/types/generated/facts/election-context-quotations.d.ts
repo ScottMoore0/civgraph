@@ -5,7 +5,7 @@
 /**
  * Quotations of the Context sections (data/catalogue/election-context-quotations.json)
  *
- * What other people have written or said of an election, copied exactly, each with its source and licence. Checked by npm run check:election-texts (scripts/build/build-election-texts.mjs), which also holds the rules a schema cannot: the pages exist, the licences are listed, a Wikipedia passage names its revision, a speech its day and a book its page.
+ * What other people have written or said of an election, copied exactly, each with its source and licence. Checked by npm run check:election-texts (scripts/build/build-election-texts.mjs), which also holds the rules a schema cannot: the pages exist, the licences are listed, a Wikipedia passage names its revision, a speech its day and a book its page, and no section is one-sided.
  */
 export interface ElectionContextQuotationsDocument {
   schemaVersion: 1;
@@ -19,7 +19,9 @@ export interface ElectionContextQuotationsDocument {
   /** By election key; the quotations in the order shown. */
   elections: {
     [key: string]: Array<{
-      source: "wikipedia" | "uk-commons" | "ni-commons" | "official-report";
+      /** The side of the question of that election that the quoted words take; neutral for an encyclopedia, a historian or an official report. For the check only: pages do not show it. */
+      side: "neutral" | "unionist" | "nationalist" | "labour" | "liberal" | "centre" | "independent" | "government" | "opposition" | "treaty" | "anti-treaty" | "yes" | "no";
+      source: "wikipedia" | "uk-commons" | "ni-commons" | "dail" | "official-report" | "book";
       /** Copied exactly; … marks a cut. */
       text: string;
       /** The speaker or author. */
@@ -28,13 +30,17 @@ export interface ElectionContextQuotationsDocument {
       role?: string;
       /** The article, debates or book. */
       work: string;
+      /** The editor of a book whose chapters have authors of their own, as printed on its title page. */
+      editor?: string;
+      publisher?: string;
       date?: string;
       column?: string;
       page?: string;
       /** The Wikipedia revision quoted. */
       revision?: number;
       retrieved?: string;
-      url: string;
+      /** Where the source can be read; a book may have none. */
+      url?: string;
       /** The speech in the parliamentary record files it was read from. */
       speechId?: string;
       licence: string;

@@ -1,0 +1,48 @@
+"""What the importers of council members share (import_council_directories.py, import_council_minutes.py): the ids other steps hold, an
+office without dates, a person registered on his terms, and the writing of the three files."""
+import json
+import os
+
+from import_ulster_directories import NONCAND_FILE, OFFICES_FILE, TENURES_DIR, dump, in_place
+
+
+def held_elsewhere(out_file):
+    """(tenure ids, office ids) of every tenure file but this step's own"""
+    taken, others = set(), set()
+    for f in sorted(os.listdir(TENURES_DIR)):
+        if f.endswith('.json') and f != os.path.basename(out_file):
+            held = json.load(open(os.path.join(TENURES_DIR, f), encoding='utf-8'))['tenures']
+            taken |= {t['id'] for t in held}
+            others |= {t['officeId'] for t in held}
+    return taken, others
+
+
+def offices_before(out_file):
+    """the offices this step's own file used before the run"""
+    return {t['officeId'] for t in json.load(open(out_file, encoding='utf-8'))['tenures']} if os.path.exists(out_file) else set()
+
+
+def undated_office(oid, name, institution, kind):
+    return {'id': oid, 'name': name, 'institution': institution, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
+            'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []}
+
+
+def matched_by(p):
+    return f'the person Civgraph holds: {p["how"]}' if p['id'] else 'registered by this step: no person Civgraph holds agrees by name and two further facts'
+
+
+def registered(p, person_id, own):
+    """the register's entry for a person of the rows, from his terms; the citation is that of the first"""
+    plain = p['name'][4:] if p['name'].startswith('Sir ') else p['name']
+    first = min(own, key=lambda t: t.get('startBy') or t['start'])
+    return {'personId': person_id, 'key': plain.lower(), 'displayName': plain, 'aliases': list(dict.fromkeys([plain, *p['aliases']])), 'officialPersonIds': [],
+            'basis': sorted({t['officeId'] for t in own}), 'citations': [first['citations'][0]]}
+
+
+def write_step(out_file, description, tenures, offices_doc, persons, is_own):
+    """the tenures, the offices and the register; `persons` by id, `is_own` says which ids are this step's"""
+    dump(out_file, {'schemaVersion': 1, 'description': description, 'tenures': tenures})
+    dump(OFFICES_FILE, offices_doc)
+    nc = json.load(open(NONCAND_FILE, encoding='utf-8'))
+    nc['persons'] = in_place([p for p in nc['persons'] if p['personId'] in persons or not is_own(p['personId'])], persons, 'personId')
+    dump(NONCAND_FILE, nc)

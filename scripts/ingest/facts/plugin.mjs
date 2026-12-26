@@ -22,6 +22,7 @@ export default definePlugin({
     { id: 'whos-who-ireland-1973', title: 'Who\'s Who, What\'s What and Where in Ireland (Geoffrey Chapman, in association with The Irish Times, 1973)', publisher: 'Geoffrey Chapman', rights: 'facts-with-citation', note: 'The owner approved taking facts (23 Dec 2026); names, posts, dates of office and dates of birth only, each cited to its page (dates of birth of office-holders: owner, 26 Dec 2026); no address, family detail or text is taken.' },
     { id: 'ulster-street-directories', title: 'Belfast and Ulster street directories, 1843-1900 (Henderson; the Belfast and Province of Ulster Directory)', publisher: 'Public Record Office of Northern Ireland', url: 'https://www.nidirect.gov.uk/services/search-street-directories', rights: 'facts-with-citation', note: 'Names, offices and dates of office-holders only; no scan, no text, no address and no ordinary resident.' },
     { id: 'council-directories', title: "Directories of Louth, Sligo, Cork, Newry and all Ireland, 1820-1925 (Tempest's Annual, Dundalk; Kilgannon's Almanac, Sligo; Thom's Directories 1857 and 1884; Guy's Cork Directory 1875-76; the Newry directory of 1868; Pigot's Directory 1820)", rights: 'facts-with-citation', note: 'Names, offices, wards and years only, each cited to its book and page; no scan, no text and no address is published. Tempest\'s Annual was read from the scans of Louth County Archives, the rest from the Internet Archive.' },
+    { id: 'roi-council-minute-books', title: 'Minute books of Irish county councils, 1899 on (Limerick County Council, Limerick Archives; Wicklow County Council, Wicklow County Archives; and others)', rights: 'facts-with-citation', note: 'Names, offices, electoral divisions and dates only, each cited to its meeting, volume and image (owner instruction of 26 Dec 2026); no scan and no text is published by this step.' },
     { id: 'academic-papers-stage6', title: 'Journal articles and chapters on Irish elections, parties, offices and census figures (the journal-articles extraction, stage 6)', rights: 'facts-with-citation', note: 'Facts and references only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 23 Dec 2026).' },
     { id: 'dib-2009', title: 'James McGuire and James Quinn (eds), Dictionary of Irish Biography (9 volumes, Cambridge University Press for the Royal Irish Academy, 2009)', publisher: 'Cambridge University Press for the Royal Irish Academy', rights: 'facts-with-citation', note: 'Dates of birth and death only, each cited to its volume and page (owner, 26 Dec 2026); no text is copied.' },
     { id: 'potter-limerick-mayors', title: 'Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick City Council, 2007)', rights: 'facts-with-citation', note: 'Names, terms, dates of birth and death and occupations only, each cited to its page; no text is copied. Dates of birth of holders who may be living are given in full (owner, 26 Dec 2026).' },
@@ -64,6 +65,7 @@ export default definePlugin({
     booksOffices: { env: 'CIVGRAPH_BOOKS_OFFICES', description: 'the office holders of the Northern Ireland Yearbooks (all but the councils), the Ulster Year Books and the Irish Almanacs as w64-yearbooks prepared them (books-offices-import.json: institutions, offices, persons, tenures)' },
     ulsterDirectories: { env: 'CIVGRAPH_ULSTER_DIRECTORIES', description: 'the office-holders of the Belfast and Ulster street directories as w64-directories prepared them (import.json: people, tenures and councils, read by eye)' },
     councilDirectories: { env: 'CIVGRAPH_COUNCIL_DIRECTORIES', description: 'the council members, guardians and office-holders of the Louth, Sligo, Cork, Newry and all-Ireland directories of 1820 to 1925 as w67-council-directories prepared them (import.json: people, tenures and councils, read by eye)' },
+    councilMinutes: { env: 'CIVGRAPH_COUNCIL_MINUTES', description: 'the members, chairmen and secretaries named in county council minute books as w68-minute-books prepared them (import.json: people, tenures and councils, read by eye)' },
     directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
     limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
     oldMayors: { env: 'CIVGRAPH_OLD_MAYORS', description: 'the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 as w68-old-mayors prepared them (old-mayors-import.json: institutions, offices, persons, tenures)' },
@@ -207,6 +209,12 @@ export default definePlugin({
       title: 'Load the council members, guardians and office-holders of the Louth, Sligo, Cork, Newry and all-Ireland directories (data/offices/tenures/council-directories.json, 1,156 offices, persons from 918001 to 919999 and from 923001)',
       argv: ['python', 'scripts/ingest/facts/import_council_directories.py', '--rows', '{input:councilDirectories}', '--write'],
     },
+    // The owner's instruction of 26 Dec 2026 (w68-minute-books): the members, chairmen and secretaries of county councils from 1899, from
+    // the councils' minute books. After council-directories.
+    'council-minutes': {
+      title: 'Load the members, chairmen and secretaries of county councils from their minute books (data/offices/tenures/council-minute-books.json, persons from 940001)',
+      argv: ['python', 'scripts/ingest/facts/import_council_minutes.py', '--rows', '{input:councilMinutes}', '--write'],
+    },
     // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
     // complete from the start, each term on two sources read for this step (the table is in the importer). After every
     // step above that writes a tenure file: it takes the held terms over under their published ids.
@@ -294,5 +302,5 @@ export default definePlugin({
       network: true,
     },
   },
-  helpers: ['birth_date_rule.py', 'ef_offices.py', 'journal_offices_evidence.py', 'journal_offices_national.py', 'polite-fetch.mjs'],
+  helpers: ['birth_date_rule.py', 'council_facts.py', 'ef_offices.py', 'journal_offices_evidence.py', 'journal_offices_national.py', 'polite-fetch.mjs'],
 });
