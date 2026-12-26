@@ -23,6 +23,7 @@ export default definePlugin({
     { id: 'ulster-street-directories', title: 'Belfast and Ulster street directories, 1843-1900 (Henderson; the Belfast and Province of Ulster Directory)', publisher: 'Public Record Office of Northern Ireland', url: 'https://www.nidirect.gov.uk/services/search-street-directories', rights: 'facts-with-citation', note: 'Names, offices and dates of office-holders only; no scan, no text, no address and no ordinary resident.' },
     { id: 'council-directories', title: "Directories of Louth, Sligo, Cork, Dublin and Newry, 1868-1925 (Tempest's Annual, Dundalk; Kilgannon's Almanac, Sligo; Thom's Official Directory 1884; Guy's Cork Directory 1875-76; the Newry directory of 1868)", rights: 'facts-with-citation', note: 'Names, offices, wards and years only, each cited to its book and page; no scan, no text and no address is published. Tempest\'s Annual was read from the scans of Louth County Archives, the rest from the Internet Archive.' },
     { id: 'academic-papers-stage6', title: 'Journal articles and chapters on Irish elections, parties, offices and census figures (the journal-articles extraction, stage 6)', rights: 'facts-with-citation', note: 'Facts and references only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 23 Dec 2026).' },
+    { id: 'dib-2009', title: 'James McGuire and James Quinn (eds), Dictionary of Irish Biography (9 volumes, Cambridge University Press for the Royal Irish Academy, 2009)', publisher: 'Cambridge University Press for the Royal Irish Academy', rights: 'facts-with-citation', note: 'Dates of birth and death only, each cited to its volume and page (owner, 26 Dec 2026); no text is copied.' },
     { id: 'potter-limerick-mayors', title: 'Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick City Council, 2007)', rights: 'facts-with-citation', note: 'Names, terms, dates of birth and death and occupations only, each cited to its page; no text is copied. Dates of birth of holders who may be living are given in full (owner, 26 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
@@ -65,6 +66,8 @@ export default definePlugin({
     limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
+    dibDates: { env: 'CIVGRAPH_DIB_DATES', description: 'the dates of birth and death of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-dates.json: people, also)' },
+    whosWhoBirths: { env: 'CIVGRAPH_WHOS_WHO_BIRTHS', description: 'the dates of birth of office-holders and elected members in the 1973 Who\'s Who as w68-offices prepared them (w68-whos-who-births.json: people)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -225,6 +228,16 @@ export default definePlugin({
     'limerick-sheriffs': {
       title: 'Load the bailiffs, sheriffs and high sheriffs of the city of Limerick 1197-1921 (data/offices/tenures/books-limerick-sheriffs.json, three offices, persons from 921001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'limerick', '--rows', '{input:limerickSheriffs}', '--write'],
+    },
+    // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
+    // living needs an office or an election (birth_date_rule.py).
+    'dib-dates': {
+      title: 'Load the dates of birth and death of the Dictionary of Irish Biography (data/elections/persons/reference-dates.json, source dib-2009)',
+      argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'dib', '--rows', '{input:dibDates}', '--write'],
+    },
+    'whos-who-births': {
+      title: 'Load the dates of birth of office-holders and members in the 1973 Who\'s Who (data/elections/persons/reference-dates.json, source whos-who-ireland-1973)',
+      argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'whos-who', '--rows', '{input:whosWhoBirths}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

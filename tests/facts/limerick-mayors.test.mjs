@@ -37,8 +37,10 @@ test('63 persons registered from 915001, all of whom had died; the held joined o
   assert.ok(held.has('123116') && !held.has('123117'), "the member for Limerick City, not the East Wicklow candidate of 1895");
 });
 
-test('a holder not known to have died has only a year of birth', () => {
+test('a holder who may be living has the date of birth the book prints, to the day (owner, 26 Dec 2026)', () => {
   const mine = Object.entries(dates).filter(([, e]) => e.source === 'potter-2007');
   assert.equal(mine.length, 35);
-  for (const [id, e] of mine) if (!e.died) assert.match(e.born || '', /^\d{4}$/, id);
+  const living = mine.filter(([, e]) => !e.died);
+  assert.equal(living.length, 16);
+  for (const [id, e] of living) assert.match(e.born || '', /^\d{4}-\d{2}-\d{2}$/, id);
 });

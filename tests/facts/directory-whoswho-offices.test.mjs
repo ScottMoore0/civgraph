@@ -98,8 +98,3 @@ test('occupations and family links from the book are cited to its page, each lin
   assert.equal(mine.length, 20);
   for (const [id, r] of mine) assert.ok(relations[r.person].some((back) => back.person === id && back.value !== r.value), `${id} and ${r.person}`);
 });
-
-test('no birth date is taken for a person with no recorded death', () => {
-  const mine = Object.entries(personFacts('dates')).filter(([, d]) => d.source === 'whos-who-ireland-1973').map(([id]) => id).sort();
-  assert.deepEqual(mine, ['100721', '158642', '158645'], 'Joseph Lenehan (died 1981), Patrick Ryan (1993), Fintan Kennedy (1984)');
-});
