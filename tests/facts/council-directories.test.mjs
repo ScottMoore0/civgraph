@@ -10,6 +10,10 @@ const tenures = json('data/offices/tenures/council-directories.json').tenures;
 const offices = json('data/offices/offices.json');
 const persons = json('data/elections/persons/non-candidate-persons.json').persons.filter((/** @type {any} */ p) => (+p.personId >= 918001 && +p.personId <= 919999) || (+p.personId >= 923001 && +p.personId <= 926999));
 const nameOf = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
+/** The numbers of this step whose man the person registry holds as a candidate of 1920, each with the number he has now: none until the persons step has run. @type {Record<string, string>} */
+const candidates = json('data/offices/tenures/council-directories.json').candidates || {};
+/** @type {Map<string, string>} */
+const candidateNames = new Map(json('data/elections/persons/person_registry.json').entities.filter((/** @type {any} */ e) => Object.values(candidates).includes(String(e.personId))).map((/** @type {any} */ e) => [String(e.personId), e.displayName]));
 const YEARS = ['1820', '1856', '1857', '1868', '1875', '1883', '1884', '1906', '1916', '1919', '1920', '1921', '1923', '1924', '1925'];
 // a term the council's own minute books show as well has their dates and citations (scripts/ingest/facts/import_council_minutes.py)
 const ofMinutes = (/** @type {{ fact?: string }} */ c) => /@w68-minute-books$/.test(c.fact || '');
@@ -55,7 +59,8 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length, 5007);
+  assert.equal(persons.length + Object.keys(candidates).length, 5007);
+  assert.ok([0, 17].includes(Object.keys(candidates).length));
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
@@ -63,7 +68,7 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
     if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size, 149);
+  assert.equal(joined.size - new Set(Object.values(candidates)).size, 149);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });
@@ -133,7 +138,7 @@ test("Dundalk's election of 15 January 1920: the return's candidates and members
     assert.equal(c.source.check, 'Members elected: All match · Votes: not given · Party: not given');
     const surnames = (/** @type {string[]} */ names) => names.map((n) => (n.split(' ').at(-1) || '').toLowerCase().replace(/^m[ac']*/, 'm')).sort();
     const printed = members.filter((t) => (t.note || '').includes(c.constituency.replace('Dundalk ', '')));
-    assert.deepEqual(surnames(printed.map((t) => String(nameOf.get(t.personId) || (t.personId === '100501' ? 'Peter Hughes' : '')))), surnames(elected.map((/** @type {any} */ x) => x.name)), c.constituency);
+    assert.deepEqual(surnames(printed.map((t) => String(nameOf.get(t.personId) || candidateNames.get(t.personId) || (t.personId === '100501' ? 'Peter Hughes' : '')))), surnames(elected.map((/** @type {any} */ x) => x.name)), c.constituency);
   }
 });
 
