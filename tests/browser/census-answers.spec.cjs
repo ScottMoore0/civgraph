@@ -43,5 +43,5 @@ test('the address opens a list, Back returns, and a table that does not load say
   await page.goBack();
   await expect(page.locator('#ca-count')).toHaveText('Nothing found.');
   await page.getByLabel('County', { exact: true }).selectOption('kildare');
-  await expect(page.getByRole('alert')).toHaveText('The answers could not be loaded. Please try again.');
+  await expect(page.getByRole('alert')).toHaveText('The census figures could not be loaded.');
 });

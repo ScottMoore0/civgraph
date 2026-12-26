@@ -4618,7 +4618,7 @@ body.test2-party-strip-open {
 /* A statistic's note as fields and a small table (src/views/statistic-notes.mjs), in the key and on the Details page. */
 .statistic-note { margin: 4px 0; }
 .statistic-note div { display: flex; gap: 6px; }
-.statistic-note dt { font-weight: 600; }
+.statistic-note dt { flex: none; font-weight: 600; }
 .statistic-note dd { margin: 0; }
 .statistic-note__table { width: auto; margin: 4px 0; border-collapse: collapse; }
 .statistic-note__table caption { text-align: start; font-weight: 600; }
