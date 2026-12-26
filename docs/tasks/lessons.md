@@ -2041,7 +2041,7 @@ ode --check ... 2>&1 on every startup-critical module and inspect the edited blo
 
 - Party-label variant guardrail (2026-05-25): when a user names a long-form party label that has already partly appeared in the ranked table, scan for close punctuation/order variants in the same batch. Examples: SDLP long-form labels can appear as `SDLP (...)`, `Social Democratic and Labour Party (SDLP)`, a hyphenated form, or with a missing parenthesis; Workers' Party can appear as a bare possessive plus `Lozenge`.
 
-- Zip/map review temp-space guardrail (2026-05-25): when reviewing external archives in this repo, use a repo-local scratch folder such as `tasks/idb-review-temp` unless the user explicitly asks for a system temp path. Do not depend on `C:\tmp` being usable just because it appears in writable roots.
+- Zip/map review temp-space guardrail (2026-05-25): when reviewing external archives in this repo, use a repo-local scratch folder such as `tasks/idb-review-temp` unless the user explicitly asks for a system temp path. Do not depend on a fixed temporary folder being usable just because it appears in writable roots.
 
 - County catalogue ingestion guardrail (2026-05-26): when adding historically distinct county datasets, do not hide them solely as variants of the modern all-island county map. Add them as direct members of the County catalogue class when the user expects separate catalogue entries, then verify the class `maps` array and rendered card membership rather than only checking `getMapById()` resolution.
 - Heavy map asset cache guardrail (2026-05-26): when regenerating chunked/LOD assets that are already public behind Cloudflare/R2, use versioned filenames for the regenerated base, LOD, and chunk files or explicitly purge the CDN. Verify public range GET sizes, not only R2 HEAD or local file existence, before asking for production/mobile testing.
@@ -2653,13 +2653,13 @@ ode --check ... 2>&1 on every startup-critical module and inspect the edited blo
   2) do not describe a task as fully extracted unless each requested format has row-level extraction or a clearly accepted exception,
   3) validators for document extraction tasks should include per-format structured-row coverage, not only source-record coverage.
 
-### 199) Sensitive address-source holdings must not be implied by public artifacts
+### 199) Sensitive source holdings must not be implied by public artifacts
 - Mistake pattern: Recording private/source-discovery details in tracked task logs or generated public review sidecars while holding the source out of publication.
-- Impact: even without publishing the dataset, public metadata can imply possession or availability of a sensitive/proprietary address-level source.
+- Impact: even without publishing the dataset, public metadata can imply possession or availability of a sensitive or proprietary source.
 - Guardrail:
   1) redact sensitive held rows from generated public review outputs,
   2) keep tracked task logs generic about the hold reason,
-  3) do not publish source names, field schemas, local paths, provider app internals, or possession claims for sensitive address-level material,
+  3) do not publish source names, field schemas, local paths, provider app internals, or possession claims for sensitive material,
   4) validators should assert the sensitive row is withheld and that public outputs do not mention sensitive address schema fields.
 
 ### 200) Dirty-tree cleanup advice must respect the requested packaging mode
@@ -2699,7 +2699,7 @@ ode --check ... 2>&1 on every startup-critical module and inspect the edited blo
 
 ### 204) Private-source scans must include scripts and ignored local review packs
 - Mistake pattern: scanning only generated public data and task logs while local scripts or ignored review packs still contain private source paths or possession clues.
-- Impact: a repo cleanup can leave publishable-looking helper files that imply possession of private address-level material, even if the source data itself is never copied.
+- Impact: a repo cleanup can leave publishable-looking helper files that imply possession of private material, even if the source data itself is never copied.
 - Guardrail:
   1) run private-source marker scans with `--no-ignore` across scripts, task packs, public data, and generated outputs before finalizing cleanup,
   2) archive repo-local private-source helpers and local review packs outside the repository instead of deleting them,

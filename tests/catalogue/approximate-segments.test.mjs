@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import {
   APPROXIMATE_REASONS, approximateSegmentIds, approximateSegmentLabel, resolveApproximateSegmentsUrl
 } from '@civgraph/map/renderer/approximate-segments.js';
+import { PRIVATE_WORDS, privateWordsIn } from '../../scripts/lib/private-words.mjs';
 
 const maps = JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps;
 const render = JSON.parse(readFileSync('render/metadata/maps-test.json', 'utf8')).layers;
@@ -40,7 +41,8 @@ test('each patch entry is well formed and named after its own file', () => {
     assert.ok(Number.isInteger(a.count) && a.count > 0, `${m.id} count`);
     assert.ok(typeof a.totalKm === 'number' && a.totalKm > 0, `${m.id} totalKm`);
     assert.match(a.note, /^Some lines on this map are approximate: .+\.$/, `${m.id} note`);
-    assert.doesNotMatch(a.note, /PRONI viewer|iPhone|notes scan|overlay/i, `${m.id} note cites no private material`);
+    assert.doesNotMatch(a.note, /overlay/i, `${m.id} note cites no private material`);
+    assert.deepEqual(privateWordsIn(a.note, PRIVATE_WORDS.mapNotes), [], `${m.id} note cites no private material`);
   }
 });
 

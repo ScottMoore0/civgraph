@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { resolveBrowseSourceItems } from '../../lib/browse-source-index.mjs';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 import { resolveApprovedPublicationSources } from '../../lib/approved-publication-index.mjs';
 import { BROWSE_DIR, localPathForUrl } from '@civgraph/loader/paths.mjs';
 
@@ -67,7 +68,6 @@ const SAFE_DAIL_CLASSIFICATIONS = new Set([
 // looked up with an optional field, which is simply absent from it
 /** @type {Set<string | undefined>} */
 const APPROVED_ACTIONS = new Set(['publish', 'merge as variant']);
-const LOCAL_PATH_RE = /(?:[A-Z]:\\|\\\\|C:\/Users\/|D:\/)/i;
 
 main();
 
@@ -245,7 +245,7 @@ function validateApprovedSources(validationReport, approvedSources) {
     assert(!ids.has(source.id), `Duplicate approved source id: ${source.id}`);
     ids.add(source.id);
     assert(APPROVED_ACTIONS.has(source.approval?.recommendedAction), `Unexpected approved source action: ${source.id} / ${source.approval?.recommendedAction}`);
-    assert(!LOCAL_PATH_RE.test(JSON.stringify(source)), `Approved source leaks a local filesystem path: ${source.id}`);
+    assert(!namesLocalPlace(source), `Approved source leaks a local filesystem path: ${source.id}`);
     const links = [...(source.references || []), ...(source.downloads || [])];
     for (const link of links) {
       assert(!link.url || /^https?:\/\//i.test(link.url), `Approved source has non-public URL ${source.id}: ${link.url}`);

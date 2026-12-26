@@ -151,6 +151,59 @@ class SameGround(unittest.TestCase):
         T.placed_by_people({'1851': [a], '1891': [b]}, {'1': {'id': '1', 'name': 'Foulkstown', 'parish': 'Fethard'}}, {'1': 300})
         self.assertEqual(a.id, '')
 
+    def test_misread_acres_do_not_keep_a_line_from_its_place(self):
+        for label, parish, acres, people, found in (('Gower North', 'Killaloe', 30, {'p1851': 14, 'p1891': 42}, '1'), ('Gower North', 'Killaloe', 30, {'p1891': 42}, ''), ('Gower North', 'Tulla', 30, {'p1851': 14, 'p1891': 42}, ''),
+                                                    ('Gower', 'Killaloe', 30, {'p1851': 14, 'p1891': 42}, ''), ('Gower North', 'Killaloe', 1200, {'p1851': 14, 'p1891': 42}, '')):
+            a = line('1891', '', label, parish, (acres, 1, 24), people)
+            b = line('1901', '1', 'Gower North', 'Killaloe', (319, 1, 24), {'p1891': 42, 'p1901': 40})
+            c = line('1851', '1', 'Gower North', 'Killaloe', (319, 1, 24), {'p1841': 9, 'p1851': 14})
+            T.placed_by_people({'1851': [c], '1891': [a], '1901': [b]}, {'1': {'id': '1', 'name': 'Gower North', 'parish': 'Killaloe', 'county_parishes': {'Killaloe', 'Tulla'}}}, {'1': 319})
+            self.assertEqual(a.id, found)
+
+    def test_a_line_that_lost_its_name_is_found_by_acres_and_people(self):
+        for area, people, found in (((330, 0, 32), {'p1851': 14, 'p1891': 42}, '1'), ((330, 0, 32), {'p1851': 15, 'p1891': 42}, ''), ((328, 0, 0), {'p1851': 14, 'p1891': 42}, '')):
+            a = line('1891', '', 'Upper', 'Kilkeel', area, people)
+            b = line('1901', '1', 'Glenloughan Upper', 'Kilkeel', (330, 0, 32), {'p1891': 42, 'p1901': 40})
+            c = line('1851', '1', 'Glenloughan Upper', 'Kilkeel', (330, 0, 32), {'p1841': 9, 'p1851': 14})
+            T.placed_by_acres_and_people({'1851': [c], '1891': [a], '1901': [b]}, {'1': {'id': '1', 'name': 'Glenloughan Upper', 'parish': 'Kilkeel'}})
+            self.assertEqual(a.id, found)
+
+
+class Volumes(unittest.TestCase):
+    """The 1861 and 1871 volumes, whose copies are blurred, only bear a figure out."""
+
+    def volume(self, book, first, second=None):
+        r = T.Row.by_eye(book, 'volume', '1', 'X', 'Y', 1, {})
+        r.reads, r.values, r.second = {}, first, second or {}
+        return [r]
+
+    def test_one_reading_of_one_volume_settles_nothing(self):
+        self.assertEqual(T.figure({'1861': self.volume('1861', {'p1861': 38})}, 1861, 'p', {}), (None, False))
+
+    def test_two_volumes_or_two_readings_that_agree_settle_it(self):
+        a, b = self.volume('1861', {'p1851': 38}), self.volume('1871', {'p1851': 38})
+        self.assertEqual(T.figure({'1861': a, '1871': b}, 1851, 'p', {}), (38, True))
+        self.assertEqual(T.figure({'1861': self.volume('1861', {'p1851': 38}, {'p1851': 38})}, 1851, 'p', {}), (38, True))
+        self.assertEqual(T.figure({'1861': self.volume('1861', {'h1851': 8}, {'h1851': 8})}, 1851, 'h', {}), (8, True))
+
+    def test_a_volume_bears_out_a_figure_the_county_book_left_open(self):
+        held = [line('1891', '1', 'X', 'Y', None, {'p1861': 38}, passed=False)]
+        self.assertEqual(T.figure({'1891': held}, 1861, 'p', {}), (38, False))
+        self.assertEqual(T.figure({'1891': held, '1861': self.volume('1861', {'p1861': 38})}, 1861, 'p', {}), (38, True))
+        self.assertEqual(T.figure({'1891': held, '1871': self.volume('1871', {'h1861': 7})}, 1861, 'p', {}), (38, False))
+
+    def test_any_reading_that_differs_leaves_it_open(self):
+        held = [line('1891', '1', 'X', 'Y', None, {'p1861': 33}, passed=False)]
+        both = {'1861': self.volume('1861', {'p1861': 38}), '1871': self.volume('1871', {'p1861': 38})}
+        self.assertEqual(T.figure({'1891': held, **both}, 1861, 'p', {}), (33, False))
+        self.assertEqual(T.figure({'1861': self.volume('1861', {'p1861': 38}, {'p1861': 33}), '1871': both['1871']}, 1861, 'p', {}), (None, False))
+        sure = [line('1891', '1', 'X', 'Y', None, {'p1861': 33}, passed=True)]
+        self.assertEqual(T.figure({'1891': sure, **both}, 1861, 'p', {}), (33, True))
+
+    def test_a_figure_printed_once_for_several_lines_stays_out(self):
+        r = T.Row.by_eye('1891', 'eye', '1', 'X', 'Y', 1, {'p1861': (38, True)})
+        self.assertEqual(T.figure({'1891': [r], '1861': self.volume('1861', {'p1861': 38}, {'p1861': 38})}, 1861, 'p', {}), (None, False))
+
 
 class SecondReader(unittest.TestCase):
     HOUSES = {'h1841': 26, 'hi1841': 25, 'hu1841': 1, 'hb1841': 0}

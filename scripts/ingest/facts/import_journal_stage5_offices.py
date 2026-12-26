@@ -4,7 +4,7 @@ the journal-offices source class he approved on 3-5 Dec 2026): facts only, each 
 journal, volume, year, page and DOI; no text of an article is held.
 
 Inputs (outside the repository):
-  --stage5     core-pdfs-catalogue/stage5: facts.csv and comparison.csv (the matcher's status and the review's
+  --stage5     journal-articles-catalogue/stage5: facts.csv and comparison.csv (the matcher's status and the review's
                verdict for each fact) of the 100 works extracted on 12 Dec 2026
   --catalogue  the articles' catalogue (catalogue.sqlite), for DOIs
   --records    a records build (its SQLite file): the persons Civgraph holds, to match by evidence

@@ -8,8 +8,7 @@ checking Civgraph's figures against them.
 
 ## The books are not in this repository
 
-Both are in copyright. They are held privately as page scans; point `WALKER_DIR` at the
-folder containing them. Election results are facts and carry no copyright, so the figures
+Both are in copyright. Point `WALKER_DIR` at the folder containing page scans of them. Election results are facts and carry no copyright, so the figures
 may be used and cited — Walker's own prose, notes and maps may not, and nothing here
 reproduces them.
 
