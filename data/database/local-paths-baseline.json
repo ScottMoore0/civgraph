@@ -1,6 +1,6 @@
 {
   "description": "Files under scripts/ and analysis/ known to contain machine-specific absolute paths. Only NEW entries fail validate-local-paths.mjs. This list should only ever shrink.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "files": [
     "scripts/ingest/census/build-census-explorer-bundle.mjs",
     "scripts/ingest/census/build-cso-historical-reports-ia-manifest.mjs",
@@ -14,7 +14,6 @@
     "scripts/ingest/proni/proni-browse-async-fetch.mjs",
     "scripts/ingest/proni/proni-detail-quick-scan.mjs",
     "scripts/ingest/proni/proni-direct-endpoint-probe.mjs",
-    "scripts/ingest/proni/proni-fast-indexer.mjs",
-    "scripts/lib/local-places.mjs"
+    "scripts/ingest/proni/proni-fast-indexer.mjs"
   ]
 }

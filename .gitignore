@@ -397,7 +397,7 @@ _probe.mjs
 # two named here. The full list is in .git/info/exclude, which is not published.
 *.geojson
 !scripts/ingest/ni-local/ward-lines-1972-review.geojson
-!tests/browser/fixtures/approximate-segments-sample.geojson
+!approximate-segments-sample.geojson
 l?s_*.csv
 download*prop*.py
 download*prop*.txt

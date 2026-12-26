@@ -1,7 +1,7 @@
 // @ts-check
 /**
- * Whether a text names a place on somebody's own computer: a drive ("X:\folder", "X:/folder", "X:
- * drive"), a drive audit, a user's folder or a synced folder. No public record may (owner, 25 Dec
+ * Whether a text names a place on somebody's own computer: a drive letter (before a
+ * folder, or the word "drive"), a drive audit, a user's folder or a synced folder. No public record may (owner, 25 Dec
  * 2026: "ensure that no records are put publicly which mention a D: drive audit"). Web addresses,
  * labels that end in a colon ("Atlas: ...") and a letter before a line break are not places.
  */
@@ -27,7 +27,7 @@ const IN_TEXT = new RegExp(`${DRIVE}(?:\\\\|/(?!/))`, 'g');
  * Paths that are not ours: the values of a publisher's own attribute table, shown as published, and
  * the folder every Windows computer has.
  */
-const NOT_OURS = [/^I:\\\\lcatext\\\\/, /^Z:\/WIP_Staff_Folders\//, /^C:\\{1,2}Program Files/];
+const NOT_OURS = [/^.:\\\\lcatext\\\\/, /^.:\/WIP_Staff_Folders\//, /^.:\\{1,2}Program Files/];
 
 /**
  * The local places a text names.
