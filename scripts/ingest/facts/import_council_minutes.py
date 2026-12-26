@@ -61,6 +61,7 @@ COUNCILS = {
     'donegal': ('Donegal County Council', 'council-donegal', 'Donegal County Archives', 941501),
     'galway-county': ('Galway County Council', 'council-galway-county', 'Galway County Council Archives', 942001),
     'loughrea-town-commissioners': ('Loughrea Town Commissioners', 'loughrea-town-commissioners', 'Galway County Council Archives', 942401),
+    'tuam-town-commissioners': ('Tuam Town Commissioners', 'council-tuam-town-commissioners', 'Galway County Council Archives', 942501),
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
     'dundalk-town-commissioners': ('Dundalk Town Commissioners', 'dundalk-town-commissioners', 'Louth County Archives', 943701),
@@ -147,12 +148,19 @@ def one_term(h, seen, t):
     return seen[0] <= t1 + apart and t0 <= seen[1] + apart
 
 
+def nearer(h, t, tenures):
+    """Another term of the man in this post was running in the very year the directories name; this one only ran in the year beside it."""
+    at = years(h)[1]
+    runs = lambda x: years(x)[0] <= at <= years(x)[1]
+    return not runs(t) and any(runs(x) for x in tenures if (x['personId'], x['officeId']) == (t['personId'], t['officeId']))
+
+
 def add_to_directories(tenures):
     """The terms the directories do not have. The others are added to the directories' own, whose document is returned with them."""
     doc = json.load(open(DIRECTORIES_FILE, encoding='utf-8'))
     pairs = []
     for t in tenures:
-        same = [h for h in doc['tenures'] if one_term(h, years(h), t)]
+        same = [h for h in doc['tenures'] if one_term(h, years(h), t) and not nearer(h, t, tenures)]
         first = next((x for h, x in pairs if same and h is same[0]), None)
         if len(same) == 1 and first and first['end'] and years(same[0])[1] <= int(first['end'][:4]) and (t.get('startBy') or t['start'])[:4] >= first['end'][:4]:
             continue   # he left, and came back later: the directories' year is that of his first term

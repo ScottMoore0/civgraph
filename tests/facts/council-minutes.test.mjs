@@ -93,6 +93,17 @@ test('Loughrea: twelve town commissioners in each of the years 1910 to 1934 that
   assert.deepEqual(hagarty.map((t) => t.officeId).sort(), ['chair-dundalk-town-commissioners', 'councillor-dundalk-town-commissioners']);
 });
 
+test('Tuam: fifteen town commissioners at the elections of 1859 and 1899 and in 1920, never more, and the thirteen men the directory of 1884 lists found in the minutes', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures].filter((t) => t.officeId.endsWith('-tuam-town-commissioners'));
+  const on = (/** @type {string} */ date) => new Set(both.filter((t) => t.officeId.startsWith('councillor-') && (t.start || t.startBy || '9') <= date && until(t) >= date).map((t) => t.personId)).size;
+  assert.equal(on('1843-12-10'), 21);
+  for (const d of ['1859-12-31', '1861-12-31', '1888-12-31', '1893-12-31', '1899-02-20', '1905-02-20', '1910-02-20', '1920-02-20', '1926-06-30', '1929-06-30']) assert.equal(on(d), 15, d);
+  for (let y = 1856; y < 1934; y++) assert.ok(on(`${y}-08-31`) <= 15, String(y));
+  assert.equal(both.filter((t) => /^9250(9[2-9]|10[0-5])$/.test(t.personId) || /^92510[0-5]$/.test(t.personId)).filter((t) => t.id.endsWith(':by-1884') && t.citations.some((c) => /^Minutes/.test(c.title))).length, 13);
+  assert.deepEqual(both.filter((t) => t.personId === '159005').map((t) => [t.officeId.split('-tuam')[0], t.start || t.startBy]).sort(), [['chair', '1921-01-24'], ['councillor', '1920-01-23']], 'Eileen Costello, senator');
+  assert.deepEqual(both.filter((t) => t.officeId.startsWith('vice-chair-')).map((t) => t.start).sort(), ['1928-07-07', '1929-06-29', '1930-06-27', '1931-06-27', '1932-08-30', '1933-11-21', '1934-07-06']);
+});
+
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const on = (/** @type {string} */ office, /** @type {string} */ date) => both.filter((t) => t.officeId === office && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || t.start || '') >= date);
