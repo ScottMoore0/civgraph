@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { fetchConstituencyDetail, useElectionsApi } from './transport.mjs';
-import { normalizeName, resultKeys } from './result-match.mjs';
+import { contestIndex, normalizeName } from './result-match.mjs';
 import { planAnimationFit } from './animation-fit.mjs';
 import { transfersEngine } from './transfers-engine.mjs';
 import { withMethods } from './manager-this.mjs';
@@ -137,14 +137,10 @@ export class AnimationMethods {
     if (!useElectionsApi()) return null;
     const key = bundle?.key;
     const rows = bundle?.results || [];
-    let seq = rows.indexOf(result);
-    if (seq < 0) {
-      // currentResults() hands out copies merged with the previous election, so a selection
-      // restored from a link is not the bundle's own object and indexOf missed it: the
-      // request went unmade and Transfers sat on "Loading" for ever. Match it by key.
-      const keys = new Set(resultKeys(result));
-      seq = rows.findIndex((row) => resultKeys(row).some((rowKey) => keys.has(rowKey)));
-    }
+    // currentResults() hands out copies merged with the previous election, so a selection
+    // restored from a link is not the bundle's own object and indexOf alone missed it: the
+    // request went unmade and Transfers sat on "Loading" for ever.
+    const seq = contestIndex(rows, result);
     if (!key || seq < 0) return null;
     if (/** @type {import("./election-manager.js").BundleResult} */ (rows[seq]).animationPayload && rows[seq] !== result) {
       result.animationPayload = /** @type {import("./election-manager.js").BundleResult} */ (rows[seq]).animationPayload;

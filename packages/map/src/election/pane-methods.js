@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { normalizeName, resultKeys } from './result-match.mjs';
+import { contestIndex, normalizeName } from './result-match.mjs';
 import { fetchCitations } from './transport.mjs';
 import { sourceListCount, sourceListHtml } from './source-list.mjs';
 import { contestAsideSummary, contestSourceCount } from './contest-aside.mjs';
@@ -40,9 +40,7 @@ export class PaneMethods {
     if (!slot || !key) return;
     let seq = null;
     if (selectedResult) {
-      const rows = bundle.results || [];
-      const keys = new Set(resultKeys(selectedResult));
-      const at = rows.indexOf(selectedResult) >= 0 ? rows.indexOf(selectedResult) : rows.findIndex((row) => resultKeys(row).some((rowKey) => keys.has(rowKey)));
+      const at = contestIndex(bundle.results || [], selectedResult);
       if (at < 0) return;
       seq = at;
     }
