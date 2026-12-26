@@ -20,7 +20,7 @@ test('a list of members gives no start; a co-option, a chairman and a resignatio
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
     if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
-      assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
+      assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
     }
   }
@@ -167,11 +167,15 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
 
 test('Limerick: a mayor and the member the directories print are one number, and every join states its two facts', () => {
   const rows = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((r) => /w68-minute-books, 26 Dec 2026.*Limerick Corporation/.test(r));
-  assert.equal(rows.length, 29);
-  for (const r of rows) assert.match(r, /two facts besides the name\): Limerick Corporation(, and the | in his year as mayor, and the ward\. | in 1857, and the office of mayor ).+L\/MIN\/\d, p\. \d+/, r.slice(0, 60));
+  const byRule2 = rows.filter((r) => r.includes('; standing rule 2 of 26 Dec 2026)'));   // the three members of the Dail of the councils of 1955 and 1960
+  assert.deepEqual(byRule2.map((r) => r.split(',').slice(0, 2).join(',')), ['101106,179714', '101929,155755', '100140,179625']);
+  for (const r of byRule2) assert.match(r, /the full name, the council and the service on it.+L\/MIN\/\d+, p+\. \d+/, r.slice(0, 60));
+  const byTwoFacts = rows.filter((r) => !byRule2.includes(r));
+  assert.equal(byTwoFacts.length, 29);
+  for (const r of byTwoFacts) assert.match(r, /two facts besides the name\): Limerick Corporation(, and the | in his year as mayor, and the ward\. | in 1857, and the office of mayor ).+L\/MIN\/\d, p\. \d+/, r.slice(0, 60));
   const directories = json('data/offices/tenures/council-directories.json').tenures;
   const mayors = new Set(json('data/offices/tenures/books-limerick-mayors.json').tenures.map((/** @type {any} */ t) => t.personId));
-  for (const r of rows) {
+  for (const r of byTwoFacts) {
     const [keep, drop] = r.split(',');
     assert.ok(mayors.has(keep) && !names.has(drop), r.slice(0, 60));
     assert.ok(directories.some((/** @type {any} */ t) => t.personId === keep && t.officeId.endsWith('-limerick-corporation')), keep);
