@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { candidacyRows, partyTotals } from '../../site/apps/elections/lib/candidacies.js';
+import { TOOLS } from '@civgraph/core/elections-app-routes.mjs';
 import { keyOfSlug } from '../../site/apps/elections/lib/format.js';
 import { FAILURE_TEXT, isNetworkError } from '../../site/apps/elections/lib/lifecycle.js';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
@@ -39,6 +40,8 @@ test('candidacies: the Seanad\'s vocational panels are left out, as in the extra
 test('an election address gives its record key', () => {
   assert.equal(keyOfSlug('dail-eireann-2024-11-29'), 'dail-eireann__2024-11-29');
   assert.equal(keyOfSlug('no-date'), 'no-date');
+  assert.equal(keyOfSlug('strabane-urban-district-council-1899'), 'strabane-urban-district-council__1899', 'a council dated to its year only');
+  assert.equal(keyOfSlug('ireland-referendum-1999-06-11-recognition-for-local-government'), 'ireland-referendum__1999-06-11-recognition-for-local-government');
 });
 
 test('a connection failure has its own words', () => {
@@ -52,6 +55,8 @@ test('the page asks for each view\'s modules together: every view, every module 
   const files = Object.keys(expectedImports('/apps/elections/app.js'));
   const of = viewModules(read('site/apps/elections/app.js'));
   assert.ok(Object.keys(of).length >= 17, 'the VIEWS table of app.js is read');
+  // Every tool of the address rules is a view with a list: one without is taken for an election's name and asked for.
+  for (const tool of TOOLS) assert.ok(views[tool], tool);
   const shell = new Set((views['shell'] || []).map((i) => files[i]));
   for (const [view, file] of Object.entries(of)) {
     const got = new Set((views[view] || []).map((i) => files[i]));

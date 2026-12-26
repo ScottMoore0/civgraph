@@ -26,7 +26,7 @@ const ALWAYS = Object.freeze({
 
 /** The app's views and their modules, from app.js's VIEWS table. @param {string} source */
 export function viewModules(source) {
-  return Object.fromEntries([...source.matchAll(/^\s{2}(\w+): \(\) => import\('\.\/(views\/[\w-]+\.js)'\)/gm)].map((m) => [String(m[1]), String(m[2])]));
+  return Object.fromEntries([...source.matchAll(/^\s{2}'?([\w-]+)'?: \(\) => import\('\.\/(views\/[\w-]+\.js)'\)/gm)].map((m) => [String(m[1]), String(m[2])]));
 }
 
 /**
