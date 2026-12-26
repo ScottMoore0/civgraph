@@ -265,7 +265,7 @@ export default definePlugin({
     // The appointments printed in the Belfast Gazette (w68-gazette). After every step above that writes the ministers, judges and high sheriffs of
     // Northern Ireland: it gives their terms the day the notice prints, in the file each term is in. Its rows are in the repository.
     'belfast-gazette': {
-      title: 'Load the ministers, lieutenants, high sheriffs, senators and judges of Northern Ireland from the Belfast Gazette 1922-2026 (data/offices/tenures/belfast-gazette.json, seventeen new offices, the dates of 131 terms held, persons from 950001)',
+      title: 'Load the ministers, lieutenants, high sheriffs, senators, judges and council commissioners of Northern Ireland from the Belfast Gazette 1922-2026 (data/offices/tenures/belfast-gazette.json, 35 new offices, the dates of 142 terms held, the notices of seven senators in honours.json, persons from 950001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette', '--rows', 'data/facts/belfast-gazette-offices.json', '--write'],
     },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be

@@ -79,7 +79,9 @@ test('a post covering several is shown by its own name', () => {
 
 test('every registered person is in the committed register and holds an office here; nobody is joined on the name alone', () => {
   assert.equal(new Set(Object.values(register)).size, Object.keys(register).length);
-  assert.deepEqual(persons.map((p) => p.personId), Object.values(register).sort((a, b) => a - b));
+  // Lancelot Ernest Curran (916217) is the member of Parliament 104024 (person_id_confirmed_merges.csv, w68-gazette-2)
+  assert.deepEqual(persons.map((p) => p.personId), Object.values(register).filter((id) => id !== '916217').sort((a, b) => a - b));
+  assert.ok(tenures.some((t) => t.personId === '104024' && t.officeId === 'lord-justice-of-appeal-ni' && t.start === '1956-09-28'));
   const holding = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holding.has(p.personId), p.displayName);
   for (const t of tenures) assert.ok(t.matchedBy && !/^name(?: only| alone)?$/i.test(t.matchedBy.trim()), `${t.id}: ${t.matchedBy}`);

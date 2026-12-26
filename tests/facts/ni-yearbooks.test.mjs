@@ -26,8 +26,13 @@ test('the owner\'s 166 clearest entries, the committee chairs and the chief exec
   assert.equal(tenures.length, 531);
 });
 
+const byGazette = (/** @type {any} */ t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w68-gazette'));
+
 test('a yearbook gives no start and no end: every tenure is in post by its year, cited to the edition and page with the note on its date', () => {
+  // the Belfast Gazette gives one term its year and a second source (tests/facts/belfast-gazette.test.mjs)
+  assert.deepEqual(tenures.filter(byGazette).map((t) => t.id), ['high-sheriff-belfast:97296:by-2004']);
   for (const t of tenures) {
+    if (byGazette(t)) continue;
     assert.equal(t.start, null, t.id);
     assert.equal(t.end, null, t.id);
     assert.match(t.startBy, /^(2002|2004|2007)$/, t.id);
@@ -45,7 +50,7 @@ test('a yearbook gives no start and no end: every tenure is in post by its year,
 test('two editions make one tenure only for the same person in the same post', () => {
   const plans = of('council-committee-belfast-contract-services');
   assert.deepEqual(plans.map((t) => [t.startBy, t.role]).sort(), [['2002', 'chair'], ['2002', 'vice-chair'], ['2004', 'chair'], ['2004', 'deputy-chair']]);
-  for (const t of tenures) assert.equal(t.citations.length > 1, Boolean(t.stillInPostOn), t.id);
+  for (const t of tenures.filter((x) => !byGazette(x))) assert.equal(t.citations.length > 1, Boolean(t.stillInPostOn), t.id);
   // A council changes its head each year: the 2008 edition never extends an earlier term.
   for (const t of tenures) if (t.stillInPostOn === '2007') assert.equal(kindOf(t), 'council-chief-executive', t.id);
 });
