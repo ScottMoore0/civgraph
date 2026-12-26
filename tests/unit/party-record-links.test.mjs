@@ -3,14 +3,18 @@
 // (George Seawright, 1985), and each must open its own page wherever the link is made.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { partyPageSlug } from '@civgraph/core/party-browse-slugs.mjs';
+import { DatabaseSync } from 'node:sqlite';
+import { partyMembers } from '@civgraph/api/handlers/parties/members.js';
+import { polls } from '@civgraph/api/handlers/elections/outgoing.js';
+import { outgoingMembers } from '@civgraph/core/outgoing-members.mjs';
+import { partyPageSlug, partyRecordKey, personPartyPages } from '@civgraph/core/party-browse-slugs.mjs';
 import { partyAbbrHtml, partyAbbreviation, partyFullName, partyLabelHtml } from '@civgraph/core/party-names.mjs';
 import { decodeMembers, memberEncoder } from '@civgraph/core/party-members.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { TableCellsMethods } from '../../packages/map/src/election/table-cells-methods.js';
 import { leadingPartyOf } from '../../packages/map/src/entity-detail-data.mjs';
-import { buildParties } from '../../scripts/build/browse-indexes/parties.mjs';
+import { addListFacets, buildParties } from '../../scripts/build/browse-indexes/parties.mjs';
 import { buildPersons } from '../../scripts/build/browse-indexes/persons.mjs';
 import { stampCandidateParties } from '../../scripts/build/election-manifest/corrections.mjs';
 import { idsByName, partyHref } from '../../site/apps/elections/lib/party-links.js';
@@ -132,4 +136,83 @@ test('a party\'s member list carries the record a contest is counted under', () 
   assert.equal(/** @type {any} */ (member[2][1]).length, 7);
   const [decoded] = decodeMembers({ dictionaries: encoder.dictionaries, members: [member] });
   assert.deepEqual(decoded?.elections.map((r) => [r.party, r.partySlug, r.title]), [['Protestant Unionist', NEW, undefined], ['DUP', undefined, undefined]]);
+});
+
+test('Browse lists a person under the party each contest is counted under, not every party with the wording', () => {
+  const card = (/** @type {any[]} */ elections, /** @type {string[]} */ ...others) => ({ elections, parties: [...elections.map((e) => ({ name: e.party })), ...others.map((name) => ({ name }))] });
+  assert.deepEqual(personPartyPages(card([{ party: 'Protestant Unionist', partySlug: NEW }]), partyNames), [NEW]);
+  assert.deepEqual(personPartyPages(card([{ party: 'Protestant Unionist' }]), partyNames), [OLD]);
+  assert.deepEqual(personPartyPages(card([{ party: 'Protestant Unionist', partySlug: NEW }, { party: 'Protestant Unionist' }], 'Sinn Féin', 'Nobody'), partyNames), [NEW, OLD, 'sinn-fein']);
+  assert.deepEqual(personPartyPages({}, partyNames), []);
+});
+
+test('the People filter counts and asks by the record', () => {
+  const twice = new Map([...elections, election('local-government-belfast', '1987-01-08', 'Protestant Unionist', 'Person Six', '900006')]);
+  const built = buildParties(/** @type {any} */ ({ party_ids: [] }), twice);
+  const { persons } = buildPersons(/** @type {any} */ (twice), built.parties, built.partyNames);
+  const { party } = addListFacets(/** @type {any} */ (built.parties), /** @type {any} */ (built.partyDetails), persons, twice, built.partyNames);
+  assert.deepEqual(party.find((p) => p.value === NEW), { value: NEW, label: 'Protestant Unionist', count: 2, key: `id:${NEW}`, names: ['Protestant Unionist'] });
+  // One person each: below the two a menu entry needs, and Persons One and Six are not Paisley's party's.
+  assert.equal(party.find((p) => p.value === OLD), undefined);
+  assert.deepEqual(/** @type {any} */ (built.parties.find((p) => p.slug === OLD))?.decades, ['1960s']);
+});
+
+test('a party\'s member list is read by the record, and by the names from a records load without it', async () => {
+  const sqlite = new DatabaseSync(':memory:');
+  sqlite.exec('CREATE TABLE person_card_parties (party TEXT, slug TEXT, PRIMARY KEY (party, slug)); CREATE TABLE person_cards (slug TEXT PRIMARY KEY, ord INTEGER, card TEXT); CREATE TABLE party_cards (slug TEXT PRIMARY KEY, card TEXT, detail TEXT)');
+  for (const [slug, title] of [[NEW, 'Protestant Unionist'], [OLD, 'Protestant Unionist Party']]) sqlite.prepare('INSERT INTO party_cards VALUES (?, ?, NULL)').run(String(slug), JSON.stringify({ title, observedNames: ['Protestant Unionist'] }));
+  const people = [{ slug: 'one', page: NEW }, { slug: 'two', page: OLD }];
+  people.forEach(({ slug }, ord) => {
+    sqlite.prepare('INSERT INTO person_cards VALUES (?, ?, ?)').run(slug, ord, JSON.stringify({ name: slug, elections: [] }));
+    sqlite.prepare('INSERT INTO person_card_parties VALUES (?, ?)').run('Protestant Unionist', slug);
+  });
+  const db = /** @type {any} */ ({
+    first: async (/** @type {string} */ sql, /** @type {any[]} */ args = []) => sqlite.prepare(sql).get(...args) || null,
+    all: async (/** @type {string} */ sql, /** @type {any[]} */ args = []) => sqlite.prepare(sql).all(...args),
+  });
+  const found = async (/** @type {string} */ slug) => {
+    const { body } = /** @type {any} */ (await partyMembers(db, new URL('https://example.test/?limit=10'), slug));
+    return [body.total, body.members.map((/** @type {any[]} */ m) => m[0])];
+  };
+  assert.deepEqual(await found(NEW), [2, ['one', 'two']]);
+  for (const { slug, page } of people) sqlite.prepare('INSERT INTO person_card_parties VALUES (?, ?)').run(partyRecordKey(page), slug);
+  assert.deepEqual(await found(NEW), [1, ['one']]);
+  assert.deepEqual(await found(OLD), [1, ['two']]);
+  sqlite.close();
+});
+
+test('a sitting member who lost or did not stand carries the party record', () => {
+  const seat = (/** @type {string} */ electionKey, /** @type {any} */ candidate) => polls(
+    [{ key: electionKey, date: electionKey, kind: 'general' }],
+    [{ electionKey, seq: 0, name: 'A', slug: 'a', seats: 1, notes: null, area: null }],
+    [{ electionKey, seq: 0, personSlug: null, colour: null, unopposed: null, status: null, sourceId: null, officialIds: null, elected: 1, ...candidate }],
+  )[0];
+  const previous = seat('1985-05-15', { name: 'Person One', personId: '1', party: 'Protestant Unionist', partyId: NEW });
+  const current = seat('1989-05-17', { name: 'Person Two', personId: '2', party: 'DUP', partyId: 'dup' });
+  const out = outgoingMembers(/** @type {any} */ ({ previous, between: [], current }));
+  assert.deepEqual(out.notStanding.map((m) => [m.name, m.party, m.partyId]), [['Person One', 'Protestant Unionist', NEW]]);
+});
+
+test('the Christian Centrist Party is the Christian Solidarity Party under its name until October 1994', () => {
+  const CSP = 'comhar-criostai-christian-solidarity';
+  const registry = /** @type {any} */ (loadRegistry('parties'));
+  const resolver = createPartyResolver(registry);
+  for (const label of ['Christian Centrist Party', 'Christian Centrist', 'Christian Solidarity Party', 'C.S.P.', 'Comhar Criostai/Christian Solidarity', 'christian-centrist']) {
+    assert.equal(resolver.resolve(label, { body: 'dail-eireann', date: '1992-11-25' }).id, CSP, label);
+  }
+  const party = registry.entities.entities.find((/** @type {any} */ e) => e.id === CSP);
+  assert.deepEqual(party.nameHistory.map((/** @type {any} */ n) => [n.name, n.from, n.until]), [
+    ['Christian Principles Party', '1991-04', '1992-10-23'], ['Christian Centrist Party', '1992-10-23', '1994-10'], ['Comhar Críostaí–Christian Solidarity Party', '1994-10', undefined]]);
+  for (const n of party.nameHistory) assert.ok(n.citations.length, n.name);
+  // One page: the old one's addresses open it, and it has no record or colour of its own.
+  const built = buildParties(/** @type {any} */ ({ party_ids: [] }), new Map([
+    election('dail-eireann', '1992-11-25', 'Christian Centrist Party', 'Person Seven', '900007'),
+    election('dail-eireann', '1997-06-06', 'Comhar Criostai/Christian Solidarity', 'Person Eight', '900008')]));
+  const page = /** @type {any} */ (built.partyDetails[CSP]);
+  assert.deepEqual([page.firstYear, page.lastYear, page.totals.stood, page.colour], [1992, 1997, 2, '#ffff99']);
+  for (const slug of ['christian-centrist', 'christian-centrist-party']) {
+    assert.ok(page.previousSlugs.includes(slug), slug);
+    assert.equal(built.partyDetails[slug], undefined, slug);
+  }
+  assert.equal(built.partyNames['christian centrist party'], CSP);
 });

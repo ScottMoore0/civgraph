@@ -1,5 +1,5 @@
 // The House of Commons returns of electors in Ireland, 1830 to 1884 (stream w67-electors-1803-87; owner, 25 Dec 2026):
-// what electors-returns.csv says is what the citations, the 46 filled electorates and the 2 corrected ones carry, and nothing else.
+// what electors-returns.csv says is what the citations, the 47 filled electorates and the 2 corrected ones carry, and nothing else.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -26,9 +26,9 @@ test('PRET-01 400 electorates cite the return they agree with, in the form the s
   }
 });
 
-test('PRET-02 46 contests that held no electorate have it: 14 from the register in force, 21 from the last count before, 11 boroughs of 1830', () => {
+test('PRET-02 47 contests that held no electorate have it: 14 from the register in force, 21 from the last count before, 12 boroughs of 1830', () => {
   const fills = rows.filter((r) => ['fills', 'last', 'entitled'].includes(r.use));
-  assert.deepEqual(['fills', 'last', 'entitled'].map((u) => fills.filter((r) => r.use === u).length), [14, 21, 11]);
+  assert.deepEqual(['fills', 'last', 'entitled'].map((u) => fills.filter((r) => r.use === u).length), [14, 21, 12]);
   assert.deepEqual(inBatch(JSON.parse(read(FIXES))), own.map(fill));
   for (const r of fills.map(fill)) {
     const contest = JSON.parse(read(r.sourceFile));

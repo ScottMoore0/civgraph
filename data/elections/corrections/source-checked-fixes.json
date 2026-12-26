@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
-    "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 11 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
+    "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
     "roi-local-2026-10-18": "Irish local elections checked against IrelandElection.com (the independent check) and ElectionsIreland.org (the site Civgraph's figures were first taken from): winners not marked as elected, seat counts, quotas, and contests imported with no candidates or no votes, filled only where every candidate has a first preference that adds up to the page's valid poll and the winners equal the seats. Fills for 1974, 1979 and 1985 apply when those years are published.",
     "dail-byelections-2026-10-18": "D\u00e1il by-elections 2009-2021 imported with second-count figures as first preferences, missing candidates or a stray row, checked against ElectionsIreland.org and Wikipedia.",
@@ -484302,6 +484302,80 @@
       "internalNote": "Read on the page image. Owner's \"I approve\", 26 Dec 2026."
     },
     {
+      "batch": "w67-ballot-names-3-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/fermanagh-and-south-tyrone.json",
+      "source": {
+        "title": "UK Parliamentary election, 1979: results (PDF p. 17: \"Currie, Joseph Austin\", \"Independent S.D.L.P.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112621/http://www.eoni.org.uk/getmedia/23c06d0b-e88b-40be-a44b-9965be02ed0a/parliamentary_election_results_1979",
+        "kind": "official",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, UK Parliamentary election of 3 May 1979, read from the page image",
+          "publisher": "Irish News, 23 April 1979, p. 6 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 32: \"Ind SDLP\"",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Austin Currie",
+          "set": {
+            "Party_Name": "Independent SDLP",
+            "Party_As_Printed": "Independent S.D.L.P.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "internalNote": "Imported as Independent Nationalist. The result booklet, the notice and Walker's volume agree; read on the page images. Owner's \"Yes\", 26 Dec 2026."
+    },
+    {
+      "batch": "w67-ballot-names-3-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1987-06-11/belfast-north.json",
+      "source": {
+        "title": "UK Parliamentary election, 1987: results (PDF p. 20: \"Seawright, George\", \"Protestant Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112334/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987",
+        "kind": "official",
+        "accessed": "2026-12-26"
+      },
+      "additionalSources": [
+        {
+          "title": "Statement of Persons Nominated, UK Parliamentary election of 11 June 1987, read from the page image",
+          "publisher": "Belfast Telegraph, 29 May 1987, p. 19 (page supplied by Phelim Birch)",
+          "accessed": "2026-12-26"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 37: \"Prot U\"",
+          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
+          "accessed": "2026-12-26",
+          "kind": "book"
+        }
+      ],
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "George Seawright",
+          "set": {
+            "Party_Name": "Protestant Unionist",
+            "Party_As_Printed": "Protestant Unionist",
+            "Party_Colour": "#d46a4c"
+          }
+        }
+      ],
+      "internalNote": "Imported as Independent Unionist. The result booklet, the notice and Walker's volume agree; read on the page images. A description on the ballot of 1985 to 1997, not the Protestant Unionist Party that became the Democratic Unionist Party in 1971 (party_registry.json protestant-unionist-1985). Owner's \"Yes\", 26 Dec 2026."
+    },
+    {
       "batch": "parliamentary-returns-2026-12-25",
       "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-04-14/antrim.json",
       "source": {
@@ -485119,6 +485193,30 @@
     },
     {
       "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/armagh.json",
+      "source": {
+        "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244687-1001",
+        "kind": "official",
+        "accessed": "2026-12-25"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Persons entitled to vote, as returned on 25 March 1830 (House of Commons return, H.C. 1830 (522), xxxi, 321, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
       "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/athlone.json",
       "source": {
         "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321), p. 3",
@@ -485357,80 +485455,6 @@
           "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
         }
       ]
-    },
-    {
-      "batch": "w67-ballot-names-3-2026-12-26",
-      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1979-05-03/fermanagh-and-south-tyrone.json",
-      "source": {
-        "title": "UK Parliamentary election, 1979: results (PDF p. 17: \"Currie, Joseph Austin\", \"Independent S.D.L.P.\")",
-        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
-        "url": "https://web.archive.org/web/20170401112621/http://www.eoni.org.uk/getmedia/23c06d0b-e88b-40be-a44b-9965be02ed0a/parliamentary_election_results_1979",
-        "kind": "official",
-        "accessed": "2026-12-26"
-      },
-      "additionalSources": [
-        {
-          "title": "Statement of Persons Nominated, UK Parliamentary election of 3 May 1979, read from the page image",
-          "publisher": "Irish News, 23 April 1979, p. 6 (page supplied by Phelim Birch)",
-          "accessed": "2026-12-26"
-        },
-        {
-          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 32: \"Ind SDLP\"",
-          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
-          "accessed": "2026-12-26",
-          "kind": "book"
-        }
-      ],
-      "category": "party-labels",
-      "operations": [
-        {
-          "op": "candidate",
-          "name": "Austin Currie",
-          "set": {
-            "Party_Name": "Independent SDLP",
-            "Party_As_Printed": "Independent S.D.L.P.",
-            "Party_Colour": "#888888"
-          }
-        }
-      ],
-      "internalNote": "Imported as Independent Nationalist. The result booklet, the notice and Walker's volume agree; read on the page images. Owner's \"Yes\", 26 Dec 2026."
-    },
-    {
-      "batch": "w67-ballot-names-3-2026-12-26",
-      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1987-06-11/belfast-north.json",
-      "source": {
-        "title": "UK Parliamentary election, 1987: results (PDF p. 20: \"Seawright, George\", \"Protestant Unionist\")",
-        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
-        "url": "https://web.archive.org/web/20170401112334/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987",
-        "kind": "official",
-        "accessed": "2026-12-26"
-      },
-      "additionalSources": [
-        {
-          "title": "Statement of Persons Nominated, UK Parliamentary election of 11 June 1987, read from the page image",
-          "publisher": "Belfast Telegraph, 29 May 1987, p. 19 (page supplied by Phelim Birch)",
-          "accessed": "2026-12-26"
-        },
-        {
-          "title": "Parliamentary Election Results in Ireland, 1918-92, p. 37: \"Prot U\"",
-          "publisher": "B. M. Walker (ed.), Royal Irish Academy, 1992",
-          "accessed": "2026-12-26",
-          "kind": "book"
-        }
-      ],
-      "category": "party-labels",
-      "operations": [
-        {
-          "op": "candidate",
-          "name": "George Seawright",
-          "set": {
-            "Party_Name": "Protestant Unionist",
-            "Party_As_Printed": "Protestant Unionist",
-            "Party_Colour": "#d46a4c"
-          }
-        }
-      ],
-      "internalNote": "Imported as Independent Unionist. The result booklet, the notice and Walker's volume agree; read on the page images. A description on the ballot of 1985 to 1997, not the Protestant Unionist Party that became the Democratic Unionist Party in 1971 (party_registry.json protestant-unionist-1985). Owner's \"Yes\", 26 Dec 2026."
     }
   ]
 }
