@@ -4220,6 +4220,101 @@
      }
     }
    ]
+  },
+  {
+   "id": "census-1926-density-name",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-population-density-ded:name"
+   ]
+  },
+  {
+   "id": "census-1926-female-name",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-female-share-ded:name"
+   ]
+  },
+  {
+   "id": "census-1926-female-label",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-female-share-ded:valueLabel"
+   ]
+  },
+  {
+   "id": "census-1926-female-topic",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-female-share-ded:topicLabel"
+   ]
+  },
+  {
+   "id": "census-1926-under-15-name",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-under-15-returns-ded:name"
+   ]
+  },
+  {
+   "id": "census-1926-aged-65-name",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-aged-65-returns-ded:name"
+   ]
+  },
+  {
+   "id": "census-1926-returns-source",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-under-15-returns-ded:source.title",
+    "data-entry:roi-1926-aged-65-returns-ded:source.title"
+   ]
+  },
+  {
+   "id": "census-1926-no-figure-note",
+   "status": "draft",
+   "at": [
+    "data-entry:roi-1926-under-15-returns-ded:noFigureNote",
+    "data-entry:roi-1926-aged-65-returns-ded:noFigureNote"
+   ]
+  },
+  {
+   "id": "note-roi-1926-population-density-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1926-population-density-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "B",
+     "from": "table"
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1926-under-15-returns-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1926-under-15-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    }
+   ]
+  },
+  {
+   "id": "note-roi-1926-aged-65-returns-ded",
+   "status": "generated",
+   "at": [
+    "data-entry:roi-1926-aged-65-returns-ded:legendNote"
+   ],
+   "parts": [
+    {
+     "pattern": "K"
+    }
+   ]
   }
  ]
 }

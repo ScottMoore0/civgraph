@@ -18,7 +18,7 @@
  *   - a table of the census county books of 1851 to 1911 by its census, which the source's title
  *     names: the townland table (1851 townland table) or a numbered one (Table XXIX of 1901).
  * A spreadsheet that is not a publisher's table (irish.xlsx, Phelim Birch's own from the census
- * reports) is not one, nor are the census household returns of 1901 and 1911, which Civgraph
+ * reports) is not one, nor are the census household returns of 1901, 1911 and 1926, which Civgraph
  * totalled from the forms (w64-returns), nor the returns of about 1659, printed place by place. Anything else is a problem the catalogue check reports, never a guess. Pure.
  */
 
@@ -26,8 +26,8 @@
 
 /** Sources that are a file of figures gathered from tables, not a table. */
 const NOT_TABLES = new Set(['irish.xlsx']);
-/** Sources, by address, that are returns rather than tables: the National Archives' 1901 and 1911 household returns, and the returns of about 1659. */
-const NOT_TABLE_SOURCES = new Set(['https://nationalarchives.ie/collections/search-the-census/', 'https://archive.org/details/censusofirelandc0000seam']);
+/** Sources, by address, that are returns rather than tables: the National Archives' 1901, 1911 and 1926 household returns, and the returns of about 1659. */
+const NOT_TABLE_SOURCES = new Set(['https://nationalarchives.ie/collections/search-the-census/', 'https://nationalarchives.ie/collections/search-the-1926-census/', 'https://archive.org/details/censusofirelandc0000seam']);
 /** The censuses a county-book source names: "Census of Ireland, 1851 and 1911, county books: ...". */
 const COUNTY_BOOK_YEARS = /^Census of Ireland, (\d{4})(?: and (\d{4}))?, county books/;
 /** The builder's variables an all-island entry gives by name (scripts/ingest/census/build_island_stats.py). @type {Record<string, string>} */
