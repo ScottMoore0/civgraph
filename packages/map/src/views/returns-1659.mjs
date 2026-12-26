@@ -19,7 +19,7 @@ export const returns1659BoxHtml = () => `<details class="feature-info__details c
 export const returns1659FailedHtml = '<p>The figures could not be loaded. Close this and open it again to retry.</p>';
 
 /** Where the figures are from, with the page, and the table of every place. @param {string} table its address @param {string} [page] */
-export const returns1659SourceHtml = (table, page = '') => `<p class="feature-info__statistic-source" data-i18n-phrase>Source: Séamus Pender (ed.), <cite>A Census of Ireland, circa 1659</cite> (Dublin, 1939)${page ? `, p. ${escapeHtml(page)}` : ''}. <a href="${escapeHtml(table)}" download>${escapeHtml(TEXT_1659.all_places)}</a></p>`;
+export const returns1659SourceHtml = (table, page = '') => `<p class="feature-info__statistic-source" data-i18n-phrase>Source: Séamus Pender (ed.), <cite>A Census of Ireland, circa 1659</cite> (Dublin, 1939)${page ? `, ${/[–,]/.test(page) ? 'pp.' : 'p.'} ${escapeHtml(page)}` : ''}. <a href="${escapeHtml(table)}" download>${escapeHtml(TEXT_1659.all_places)}</a></p>`;
 
 /** One return: its people under the book's own headings. @param {Entry1659} entry */
 function entryHtml(entry) {
@@ -37,7 +37,7 @@ export function returns1659Html(found, table) {
   const people = found.people ? closed(found.people.title, found.people.count, `<dl class="returns-1659__people">${found.people.rows.map(({ name, text }) => `<dt>${printed(name)}</dt><dd>${printed(text)}</dd>`).join('')}</dl>`) : '';
   const surnames = found.surnames.length ? closed(TEXT_1659.surnames, found.surnames.reduce((n, list) => n + list.names.length, 0), found.surnames.map(({ title, names }) => `<h4>${printed(title)}</h4><p>${names.map(([name, count]) => `${printed(name)} ${siteNumber(count)}`).join(', ')}</p>`).join('')) : '';
   const units = found.units.length ? closed(TEXT_1659.returns, found.units.length, `<table class="census-returns__table"><thead><tr><td></td><th scope="col">${escapeHtml(TEXT_1659.people)}</th><th scope="col">${escapeHtml(found.entries[0]?.settlers || TEXT_1659.settlers)}</th><th scope="col">${escapeHtml(TEXT_1659.irish)}</th></tr></thead><tbody>${found.units.map((unit) => `<tr><th scope="row">${printed(unit.name)}</th>${unit.figures.map((value) => `<td>${figure(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`) : '';
-  const commissioners = found.commissioners.map(([ordinance, areas]) => closed(`${TEXT_1659.commissioners}, ${ordinance}`, areas.reduce((n, [, , names]) => n + names.length, 0), areas.map(([area, page, names]) => `<h4>${printed(area)}</h4><p>${names.map(printed).join('; ')} (p. ${escapeHtml(page)})</p>`).join(''))).join('');
+  const commissioners = found.commissioners.map(([ordinance, areas]) => closed(`${TEXT_1659.commissioners}, ${ordinance}`, areas.reduce((n, [, , names]) => n + names.length, 0), areas.map(([area, page, names]) => `<h4>${printed(area)}</h4><p>${names.map(printed).join('; ')} (${/[–,]/.test(String(page)) ? 'pp.' : 'p.'} ${escapeHtml(page)})</p>`).join(''))).join('');
   const own = found.entries.length ? found.entries.map(entryHtml).join('') + note(TEXT_1659.caution) : note(found.returns === 'none' ? noReturn(found.county) : TEXT_1659.none);
   return `${own}${people}${surnames}${units}${commissioners}${returns1659SourceHtml(table, pages)}`;
 }

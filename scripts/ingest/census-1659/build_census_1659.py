@@ -44,7 +44,7 @@ SOURCE = dict(title='A Census of Ireland, circa 1659, edited by Séamus Pender (
 AGE = 'These returns may count only people over 15.'
 CAUTION = 'The editor advised “the greatest caution” in using the English and Irish figures (p. xviii).'
 TOGETHER = {'barony': 'Baronies returned together have one combined figure. Towns with a return of their own are left out.', 'parish': 'Parishes returned together have one combined figure.'}
-BLANK = {'barony': 'No return survives for blank baronies.', 'parish': 'Blank parishes have no return, or none we could match for certain.'}
+BLANK = {'barony': 'No return survives for blank baronies.', 'parish': 'Blank parishes have no return, are not named in it, or could not be matched for certain.'}
 MEASURES = [
     dict(topic='people-returned-1659', label='People returned about 1659', column='People_per_km2', value='People per km²', unit='density', domain=[0, 60], breaks=[2, 4, 6, 8, 10, 15, 25], note=AGE, words=['population']),
     dict(topic='english-or-scots-1659', label='English or Scots about 1659', column='English_or_Scots_pct', value='English or Scots (%)', unit='percent', domain=[0, 100], breaks=[2, 5, 10, 20, 30, 40, 50], note=CAUTION, words=['english', 'scots', 'irish'],
