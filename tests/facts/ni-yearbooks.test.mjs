@@ -29,7 +29,7 @@ test('the owner\'s 166 clearest entries, the committee chairs and the chief exec
 const byGazette = (/** @type {any} */ t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w68-gazette'));
 
 test('a yearbook gives no start and no end: every tenure is in post by its year, cited to the edition and page with the note on its date', () => {
-  // the Belfast Gazette gives one term its year and a second source (tests/facts/belfast-gazette.test.mjs)
+  // the Belfast Gazette gives one term its year and a second source (belfast-gazette.test.mjs)
   assert.deepEqual(tenures.filter(byGazette).map((t) => t.id), ['high-sheriff-belfast:97296:by-2004']);
   for (const t of tenures) {
     if (byGazette(t)) continue;

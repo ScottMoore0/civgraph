@@ -15,7 +15,7 @@ const register = readJson('data/facts/directory-whoswho-register.json').persons;
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 916001 && +p.personId <= 916999);
 const personFacts = (kind) => readJson(`data/elections/persons/reference-${kind}.json`).people;
 const officeById = new Map(offices.map((o) => [o.id, o]));
-// The Belfast Gazette's notices give some of these terms their day (tests/facts/belfast-gazette.test.mjs).
+// The Belfast Gazette's notices give some of these terms their day (belfast-gazette.test.mjs).
 const byGazette = (t) => t.citations.some((c) => (c.fact || '').endsWith('@w68-gazette'));
 const BOOK = "Who's Who, What's What and Where in Ireland";
 /** The Dictionary of Irish Biography gives some of these bishops an exact start or an end (w68-offices; owner, 26 Dec 2026). */
