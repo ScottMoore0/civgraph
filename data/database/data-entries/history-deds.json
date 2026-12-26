@@ -1474,6 +1474,336 @@
     30
    ],
    "legendNote": "Both figures are from the 1981 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray, Drogheda, Dundalk and Wexford have one figure each, and so do the areas added to Waterford City."
+  },
+  {
+   "id": "roi-1986-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1986 (by District Electoral Division)",
+   "slug": "roi-1986-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1986",
+    "Males_1986",
+    "Females_1986",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1986"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1986, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1986results/volume1/C_1986_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1986-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1986 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1986,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Bray, Clones, Dublin, Enniscorthy, Galway, Killarney and Waterford’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1981-1986-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1981 to 1986 (by District Electoral Division)",
+   "slug": "roi-1981-1986-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1981_1986_pct",
+   "valueLabel": "Change 1981 to 1986 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1981",
+    "Population_1986",
+    "Page",
+    "Change_1981_1986_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1981",
+    "1986"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1986, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1986results/volume1/C_1986_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1986-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1986 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1981–1986",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1986 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1991-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1991 (by District Electoral Division)",
+   "slug": "roi-1991-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1991",
+    "Males_1991",
+    "Females_1991",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1991"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1991, Volume 1, Table 13: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1991results/volume1/C1991_V1_T13.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1991-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1991 Volume 1 Table 13",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1991,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Bray, Clones, Dublin, Enniscorthy, Galway, Killarney and Waterford’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1986-1991-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1986 to 1991 (by District Electoral Division)",
+   "slug": "roi-1986-1991-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1986_1991_pct",
+   "valueLabel": "Change 1986 to 1991 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1986",
+    "Population_1991",
+    "Page",
+    "Change_1986_1991_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1986",
+    "1991"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1991, Volume 1, Table 13: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1991results/volume1/C1991_V1_T13.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1991-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1991 Volume 1 Table 13",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1986–1991",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1991 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
   }
  ]
 }
