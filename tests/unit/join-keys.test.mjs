@@ -6,8 +6,8 @@ import test from 'node:test';
 import { parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { joinKeyProblems, keysOf, repeatedKeys, statisticJoins, tableProblems } from '../../scripts/check/rules/join-keys.mjs';
 
-/** The tables only the CDN held on 26 Dec 2026. Lower it as they are tested; never raise it. */
-const UNREAD_CEILING = 180;
+/** The tables nobody has tested: none since 26 Dec 2026. Never raise it. */
+const UNREAD_CEILING = 0;
 
 /** @param {string} rel */
 const read = (rel) => readFileSync(rel, 'utf8');

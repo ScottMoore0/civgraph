@@ -77,11 +77,10 @@ DED_1911 = {
     'parts': [{'geography': 'eds-connacht-1911', 'csvKeyColumn': 'fid_connacht'}, {'geography': 'eds-1911-leinster', 'csvKeyColumn': 'fid_leinster'},
               {'geography': 'eds-munster-1911', 'csvKeyColumn': 'fid_munster'}, {'geography': 'eds-ulster-1911', 'csvKeyColumn': 'fid_ulster'}]}
 DED_1926 = {
-    'geography': 'eds-1926', 'csv': 'data/census/derived/roi-1926-ded.csv', 'joinKey': 'CSO_ID', 'areaType': 'DED 1926', 'jurisdiction': 'roi', 'provider': 'CSO',
-    'parts': [{'geography': f'eds-{p}-1926'} for p in ('connacht', 'leinster', 'munster', 'ulster')]}
+    'geography': 'eds-1926', 'csv': 'data/census/derived/roi-1926-ded-2026-12-26.csv', 'joinKey': 'civ_fid', 'areaType': 'DED 1926', 'jurisdiction': 'roi', 'provider': 'CSO',
+    'parts': [{'geography': f'eds-{p}-1926', 'csvKeyColumn': f'fid_{p}'} for p in ('connacht', 'leinster', 'munster', 'ulster')]}
 POPULATION = {'topic': 'population-present-change', 'topicLabel': 'Change in population present on census night', 'theme': 'population',
               'unit': 'change', 'ramp': 'change', 'domain': [-50, 250], 'breaks': [-30, -20, -10, 0, 10, 30]}
-TWO_AS_ONE = 'Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork.'
 # (topic, label, CSV column, class limits), the same in both years.
 RELIGIONS = [('roman-catholics-historic', 'Roman Catholics (early censuses)', 'Catholic', [10, 25, 50, 75, 90, 95, 99]),
              ('church-of-ireland-historic', 'Church of Ireland (early censuses)', 'ChurchOfIreland', [1, 5, 10, 20, 30, 50]),
@@ -137,21 +136,21 @@ def deds_1926():
         'roi-1911-1926-population-change-ded', 'Population change 1911 to 1926 (by District Electoral Division)', value='Change_1911_1926_pct', label='Change 1911 to 1926 (%)',
         columns=['District', 'County', 'Population_1911', 'Population_1926', 'Change_1911_1926_pct'], keywords=['population change', 'ded', '1911', '1926'],
         source=ded_source({'HCA25': 'population'}), **DED_1926, period='1911–1926', table='HCA25', **POPULATION,
-        legendNote=f'The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured. {TWO_AS_ONE}'),
-        *ded_religions(1926, DED_1926, 'roi', 'HCA29', TWO_AS_ONE)]
+        legendNote='The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured.'),
+        *ded_religions(1926, DED_1926, 'roi', 'HCA29', '')]
     for year in (1911, 1926):
         out.append(entry(
             f'roi-{year}-irish-speakers-ded', f'Irish speakers {year} (by District Electoral Division of 1926)', value=f'Irish_speakers_{year}_pct', label=f'Irish speakers {year} (%)',
             columns=['District', 'County', f'Irish_speakers_{year}', f'Population_{year}', f'Irish_speakers_{year}_pct'], keywords=['irish language', 'gaeltacht', 'ded', str(year)],
             source=source, **irish, year=year, topic='irish-speakers-historic', topicLabel='Irish speakers (early censuses)', unit='percent', ramp='viridis', domain=[0, 100],
             breaks=[2, 5, 10, 25, 50, 75], numeratorColumn=f'Irish_speakers_{year}', denominator={'column': f'Population_{year}', 'label': 'people'},
-            legendNote=' '.join([*(['On the boundaries of 1926.', gaps] if year == 1911 else []), TWO_AS_ONE])))
+            **({'legendNote': f'On the boundaries of 1926. {gaps}'} if year == 1911 else {})))
     out.append(entry(
         'roi-1911-1926-irish-speakers-change-ded', 'Change in Irish speakers 1911 to 1926 (by District Electoral Division)', value='Irish_speakers_change_points',
         label='Change 1911 to 1926 (percentage points)', columns=['District', 'County', 'Irish_speakers_1911_pct', 'Irish_speakers_1926_pct', 'Irish_speakers_change_points'],
         keywords=['irish language', 'gaeltacht', 'ded', '1911', '1926'], source=source, **irish, period='1911–1926', topic='irish-speakers-historic-change',
         topicLabel='Change in Irish speakers (early censuses)', unit='change', ramp='change', domain=[-41, 35], breaks=[-20, -10, -5, 0, 5, 10],
-        legendNote=f'Both years on the boundaries of 1926. {gaps} {TWO_AS_ONE}'))
+        legendNote=f'Both years on the boundaries of 1926. {gaps}'))
     return out
 
 

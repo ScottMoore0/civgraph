@@ -1381,23 +1381,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "period": "1911–1926",
@@ -1419,7 +1423,7 @@
     10,
     30
    ],
-   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured."
   },
   {
    "id": "roi-1926-roman-catholics-historic-ded",
@@ -1457,23 +1461,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "year": 1926,
@@ -1500,8 +1508,7 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   },
-   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   }
   },
   {
    "id": "roi-1926-church-of-ireland-historic-ded",
@@ -1539,23 +1546,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "year": 1926,
@@ -1582,7 +1593,7 @@
     "column": "Population_1926",
     "label": "people"
    },
-   "legendNote": "The census calls them Protestant Episcopalians. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "The census calls them Protestant Episcopalians."
   },
   {
    "id": "roi-1926-presbyterians-historic-ded",
@@ -1620,23 +1631,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "year": 1926,
@@ -1662,8 +1677,7 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   },
-   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   }
   },
   {
    "id": "roi-1911-irish-speakers-ded",
@@ -1701,23 +1715,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "theme": "language",
@@ -1744,7 +1762,7 @@
     "column": "Population_1911",
     "label": "people"
    },
-   "legendNote": "On the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "On the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank."
   },
   {
    "id": "roi-1926-irish-speakers-ded",
@@ -1782,23 +1800,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "theme": "language",
@@ -1824,8 +1846,7 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   },
-   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   }
   },
   {
    "id": "roi-1911-1926-irish-speakers-change-ded",
@@ -1864,23 +1885,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "theme": "language",
@@ -1902,7 +1927,7 @@
     5,
     10
    ],
-   "legendNote": "Both years on the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "Both years on the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank."
   },
   {
    "id": "ireland-1901-electors-per-100-people-ded",
