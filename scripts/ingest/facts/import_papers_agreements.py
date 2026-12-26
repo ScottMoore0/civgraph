@@ -14,7 +14,8 @@ page and what of it agrees. Facts and references only; no text of an article is 
   * a party's founding, split, merger, renaming or end, and its leaders: on the held party event or the leader's tenure.
 
 A row is left out, and listed in the report with the reason, where the article names another person than the record it
-was matched to, where its dates fall outside the tenure, or where no single contest can be found for it. Citations of
+was matched to, where its dates fall outside the tenure, or where no single contest can be found for it. Rows whose
+passage was read again and settled by hand are in DECIDED, with the reason; the rules never override it. Citations of
 this step carry the fact id with TAG, and are taken out first, so a second run writes the same files. Run after
 heads-of-government.
 
@@ -23,6 +24,7 @@ heads-of-government.
 import argparse
 import collections
 import csv
+import difflib
 import glob
 import json
 import os
@@ -54,8 +56,13 @@ def fold(s):
     return unicodedata.normalize('NFKD', str(s or '').replace('’', "'")).encode('ascii', 'ignore').decode().lower()
 
 
+# a title before a name or a place (Duke of Richmond, Baron Talbot, 4th Earl); H. E. Duke keeps his surname
+TITLE = re.compile(r'\b(?:Duke|Marquess|Marquis|Baron|Archbishop|Bishop)\b(?= of\b| [A-Z])|\b\d+(?:st|nd|rd|th)\b')
+
+
 def words_of(s):
-    drop = ('sir', 'dr', 'mr', 'mrs', 'ms', 'lord', 'the', 'of', 'earl', 'viscount', 'later')
+    drop = ('sir', 'dr', 'mr', 'mrs', 'ms', 'lord', 'the', 'of', 'earl', 'viscount', 'later', 'junior', 'senior')
+    s = TITLE.sub('', str(s or ''))
     return [w for w in re.findall(r'[a-z]+', fold(s).replace("'", '')) if len(w) > 1 and w not in drop]
 
 
@@ -326,26 +333,65 @@ def dated(row):
     return bool(row.get('start') or row.get('end') or row.get('date'))
 
 
+# years a paper's date may lie outside what is held of a term with an open side, before it must be another man's
+SPAN = 40
+
+
 def within(t, row):
-    """Do the article's dates fit the tenure, to the year? A tenure with no date to compare fits only an undated row."""
-    lo, hi = year(t['start'] or t.get('startBy')), year(t['end'] or t.get('stillInPostOn'))
-    given = [y for y in (year(row.get('start') or row.get('date')), year(row.get('end'))) if y]
+    """Do the article's dates fit the tenure, to the year? A tenure with no date to compare fits only an undated row.
+
+    A term held only as "in post by" a year has no start to compare: the article's own term must then take in that year,
+    and on an open side no date may lie more than SPAN years from what is held.
+    """
+    start, by, end = year(t['start']), year(t.get('startBy')), year(t['end'] or t.get('stillInPostOn'))
+    first, last = year(row.get('start') or row.get('date') or row.get('as_at')), year(row.get('end'))
+    given = [y for y in (first, last) if y]
     if not given:
         return True
-    if lo is None and hi is None:
+    known = [y for y in (start, by, end) if y]
+    if not known:
         return False
-    return all((not t['start'] or y >= lo) and (not t['end'] or y <= hi) for y in given)
+    if start is None and by and row.get('start') and last and not first <= by <= last:
+        return False
+    return all((min(known) - SPAN if start is None else start) <= y <= (year(t['end']) or max(known) + SPAN) for y in given)
 
 
 def name_agrees(printed, slug):
-    """The article's surname is a word of the record's name; a peer's title may stand for it."""
+    """The article's surname is a word of the record's name; a peer's title may stand for it.
+
+    A given name counts only beside a surname spelt nearly alike (Audley Mervyn, Audley Mervin)."""
     held = set(re.sub(r'-\d+$', '', slug).replace('o-', 'o').split('-')) | set(slug.split('-'))
-    printed_words = words_of(printed)
-    return bool(printed_words) and bool(held & {w for w in printed_words[-2:] + printed_words[1:] if len(w) > 3 or w == printed_words[-1]})
+    before = words_of(printed.split(',')[0])
+    words = words_of(printed)
+    if ',' in printed and len(before) == 1:
+        words = before
+    elif len(before) > 1:
+        words = words[1:]
+    if held & {w for w in words if len(w) > 3 or w == words[-1]}:
+        return True
+    return len(before) > 1 and before[0] in held and any(difflib.SequenceMatcher(None, before[-1], w).ratio() >= 0.8 for w in held)
 
 
-# Rows whose passage was read again: the tenure each supports, or None where it supports none held, and why.
+# Rows whose passage was read again on 26 Dec 2026: the tenure each supports, or None where it supports none held, and why.
+CLERMONT = 'the member for Louth 1745-60 and Monaghan 1761-70 who became Earl of Clermont, not William Fortescue of Whiterath'
+MINISTER = 'J. M. O\'Sullivan, the Cumann na nGaedheal minister to 1932, not Jan O\'Sullivan, minister from 2014'
+RICHMOND = 'the Duke of Richmond, Lord Lieutenant 1807-13: his own term is in academic-papers.json (papers-new-facts)'
+ADVENTURER = 'one name in a list of adventurers who sat in 1661; no seat or other fact given'
 DECIDED = {
+    'eir.2012.0015#22': ('ie-minister-for-education:100093:1925', MINISTER),
+    'eir.2014.0019#55': ('ie-minister-for-education:100093:1925', MINISTER),
+    'nhr.2001.0029#8': (None, RICHMOND),
+    'nhr.2001.0029#18': (None, RICHMOND),
+    'S0018246X00027436#37': (None, RICHMOND),
+    'nhr.2001.0029#10': (None, 'Earl Talbot, Lord Lieutenant to 1821, not the Duke of Shrewsbury of 1713: his own term is in academic-papers.json'),
+    '27695431#7': (None, 'Sir William Russell, Lord Deputy in 1594: his own term is in academic-papers.json'),
+    '27729676#26': (None, 'Thomas Howard, Earl of Surrey, 1520-22, not Archbishop Thomas Jones'),
+    's002112140003399x#2': (None, 'Sir Henry Sidney, Lord Deputy 1565-71 and 1575-78, not Viscount Sidney of 1690'),
+    '27699539#14': (None, 'Sir Henry Sidney, Lord Deputy from 1565, not Viscount Sidney of 1690'),
+    '27729877#3': ('irish-commons-monaghan:901451:1761', CLERMONT),
+    '27729877#13': (None, 'James Fortescue, member for Dundalk 1757-60, not William Henry Fortescue; no Dundalk term of James is held'),
+    's0021121400022744#22': (None, f'{ADVENTURER}: Anthony Morgan of 1661 is not Marcus Anthony Morgan, member in 1736 and 1749'),
+    's0021121400022744#26': (None, f'{ADVENTURER}: Henry Tichborne, Baron Ferrard, was born in 1662'),
     '13689880208413069#48': ('ni-first-minister:84615:1998-07-01', 'First Minister at the election of June 2001, before he resigned on 1 July'),
 }
 
@@ -382,7 +428,7 @@ def tenure_rows(rows, by_office, names, report):
         if not dated(r) and office.startswith(('irish-commons-', 'protectorate-')):
             report(r, 'left out', 'undated, and namesakes held such seats')
             continue
-        if not fits or (len(fits) > 1 and not dated(r)):
+        if not fits or (len(mine) > 1 and not dated(r)):
             report(r, 'left out', 'its dates fall outside the held term' if not fits else 'undated, and the person held the office more than once')
             continue
         said = year(r.get('start') or r.get('date') or r.get('end')) or 0
