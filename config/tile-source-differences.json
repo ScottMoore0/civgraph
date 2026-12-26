@@ -189,10 +189,6 @@
    "source": "c835b2fc49e3418475f0c5cc6b5ced2bb4451c374c1ee2fdf3ab637ecf8f455f",
    "why": "The same areas and columns as the download; the file was written another time."
   },
-  "roi-1938-vector": {
-   "source": "aa36a3e2e9c40475b2424fc98f5062b3c8f488bbd5a4755f1acfecc709a1a37e",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (25 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
   "roi-gaeltacht-areas-vector": {
    "source": "70bb5e03f77288d89926558fa0ba8de3134053deef0eda13307dab3b45389d0f",
    "why": "The same areas and columns as the download, as GeoJSON."
