@@ -8,7 +8,7 @@
  * stay there word for word, because the disagreement log and the figure statements read their sentences
  * (scripts/lib/correction-disagreements.mjs, scripts/lib/figure-claims.mjs) and other work edits that
  * file. What readers get is data/elections/corrections/note-tables.json, which holds only fields:
- * scripts/build/build-note-tables.mjs writes it from the notes, and tests/unit/note-tables.test.mjs
+ * scripts/build/build-note-tables.mjs writes it from the notes, and note-tables.test.mjs
  * refuses it when a note has changed since.
  *
  * A note is read by strict patterns from its first word to its last. A sentence no pattern fits is
