@@ -43,15 +43,10 @@ export const TEXT_1659 = Object.freeze({
 /** A missing figure's words, the 1901 and 1911 box's. */
 export const NO_FIGURE_1659 = RETURNS_TEXT.noFigure;
 /**
- * What the book's introduction says of the figures, word for word, with who says it and the page. Simington took the
- * returns for the poll tax's, whose payers were over 15; Pender did not. The statistics' notes have the same three
- * (scripts/ingest/census-1659/build_census_1659.py).
+ * What the book's introduction says of the figures, word for word, with who says it and the page: the one quotation
+ * the box shows. The statistics' notes are in scripts/ingest/census-1659/build_census_1659.py.
  */
-export const QUOTATIONS_1659 = Object.freeze([
-  '“the Tax referred to specifically as ‘Pole-money’—on those above 15 years of age … It is from these Ordinances … that a definite conclusion may be drawn as to the true source of origin of the hitherto called Census Returns.” (R. C. Simington, p. iii)',
-  '“My own point of view is that the Returns here printed are not Poll Tax Returns” (S. Pender, p. v)',
-  '“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)',
-]);
+export const QUOTATION_1659 = '“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)';
 export const noReturn = (/** @type {string} */ county) => TEXT_1659.none_for.replace('{county}', county);
 const oneFigure = (/** @type {string[]} */ names) => TEXT_1659.one_figure.replace('{places}', names.join(', '));
 

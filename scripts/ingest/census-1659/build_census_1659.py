@@ -42,7 +42,7 @@ OLD_ENGLISH = {'wexford/bargy'}
 SOURCE = dict(title='A Census of Ireland, circa 1659, edited by Séamus Pender (Dublin, Irish Manuscripts Commission, 1939)', url='https://archive.org/details/censusofirelandc0000seam',
               licence=dict(name='Public domain (returns of about 1659); facts only from the edition of 1939', short='Public domain', url='https://creativecommons.org/publicdomain/mark/1.0/'))
 # What the introduction says of the figures, word for word (images 0009, 0011 and 0024 of the scan). Simington took the
-# returns for the poll tax's, whose payers were over 15; Pender did not. packages/core/src/returns-1659.mjs has the same three.
+# returns for the poll tax's, whose payers were over 15; Pender did not. The box shows only CAUTION (packages/core/src/returns-1659.mjs).
 POLL_TAX = '“the Tax referred to specifically as ‘Pole-money’—on those above 15 years of age … It is from these Ordinances … that a definite conclusion may be drawn as to the true source of origin of the hitherto called Census Returns.” (R. C. Simington, p. iii)'
 NOT_POLL_TAX = '“My own point of view is that the Returns here printed are not Poll Tax Returns” (S. Pender, p. v)'
 CAUTION = '“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)'

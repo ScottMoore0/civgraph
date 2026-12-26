@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseCsv } from '@civgraph/map/census-overlay.mjs';
-import { filesOf, find1659, FOLDER_1659, QUOTATIONS_1659, target1659, TEXT_1659 } from '@civgraph/core/returns-1659.mjs';
+import { filesOf, find1659, FOLDER_1659, QUOTATION_1659, target1659, TEXT_1659 } from '@civgraph/core/returns-1659.mjs';
 import { returns1659Html } from '@civgraph/map/views/returns-1659.mjs';
 import { statisticNoteFactsHtml } from '@civgraph/map/views/statistic-notes.mjs';
 import { parseStringFile } from '../../scripts/i18n/string-files.mjs';
@@ -26,8 +26,9 @@ test('each statistic reads columns its table has, says what it cannot, and is bl
   for (const entry of entries) {
     const { header, rows } = table(entry.csv);
     for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns, ...(entry.parts || []).map((part) => part.csvKeyColumn || entry.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
-    // The notes are the introduction's own words, the box's three, and the rest are fields.
-    assert.equal(entry.legendNote, (entry.unit === 'density' ? QUOTATIONS_1659.slice(0, 2) : QUOTATIONS_1659.slice(2)).join(' '), entry.id);
+    // The notes are the introduction's own words, and the rest are fields.
+    if (entry.unit === 'density') assert.match(entry.legendNote, /^“the Tax .+” \(R\. C\. Simington, p\. iii\) “My own .+” \(S\. Pender, p\. v\)$/, entry.id);
+    else assert.equal(entry.legendNote, QUOTATION_1659, entry.id);
     assert.match(entry.noFigureNote, /^Blank: no return/);
     assert.match(statisticNoteFactsHtml(entry, String), entry.areaType === 'Barony' ? /Combined figure<.*122 of 256 baronies.*Not on the map<.*Kinsale/ : /Combined figure<.*26 of 825 parishes/);
     // A return of nobody is not a figure the book has: a missing return is no row, or an empty cell.
@@ -66,6 +67,7 @@ test('a barony has its figures, its places’ principal people and its surnames;
   assert.match(found.entries.flatMap((entry) => entry.notes).join(' '), /^Combined figure: .+, .+/);
   const html = returns1659Html(found, 'https://data.example/places.csv');
   for (const words of [TEXT_1659.principal, TEXT_1659.surnames, 'the greatest caution', 'Séamus Pender']) assert.ok(html.includes(words), words);
+  assert.doesNotMatch(html, /Simington|not Poll Tax Returns/, 'one quotation only');
 });
 
 test('every barony and parish on a map opens to the figure the map colours', () => {
