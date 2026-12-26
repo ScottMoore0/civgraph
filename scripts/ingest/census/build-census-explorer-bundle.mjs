@@ -14,7 +14,7 @@
  *                                           dimension names that search reads, and map links
  *   data/census/explorer-dz-series-<EDITION>.json  small-area series on the 2021 Data Zone frame
  *                                           (1971-2021, mostly ESTIMATED; each year says how)
- *   data/census/derived/ireland-<year>-counties-<BUNDLE_EDITION>.csv  the counties of Ireland in 1821 and 1831
+ *   data/census/derived/ireland-<year>-<counties|baronies|parishes>-<BUNDLE_EDITION>.csv  Ireland in 1821 and 1831
  *                                           (explorer-ireland.mjs)
  *   data/census/explorer/ftb/*.json         the NISRA 2021 flexible-table index (147,492 tables)
  *                                           split into per-dataset, per-geography, per-variable
@@ -41,7 +41,7 @@
  *                                              taken from <bundle> (the published one), unchanged
  *   --dz-only <bundle>                         rebuild only the small-area series and the link to the
  *                                              1991 district table, the rest as in <bundle>
- *   --ireland-only <bundle>                    add only the 1821 and 1831 county tables, the rest as in <bundle>
+ *   --ireland-only <bundle>                    add only the 1821 and 1831 tables, the rest as in <bundle>
  *
  * Every outside request carries the User-Agent "civgraph-research (+https://civgraph.net)" and
  * goes only to data.civgraph.net (Civgraph's own bucket).
@@ -56,7 +56,7 @@ import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
-import { countyTable } from './explorer-ireland.mjs';
+import { baronyTable, countyTable, differenceRows, placeTable } from './explorer-ireland.mjs';
 
 /**
  * @typedef {Record<string, string>} CsvRow
@@ -93,7 +93,7 @@ const INPUTS = 'scripts/ingest/census/explorer';
 // The date in the names of the files this writes (see the header): new R2 keys, never overwritten.
 const EDITION = '2026-12-24';
 // 26 Dec 2026: the counties of Ireland in 1821 and 1831 were added to the bundle of 25 Dec
-const BUNDLE_EDITION = '2026-12-26';
+const BUNDLE_EDITION = '2026-12-26-2';
 /** The ROI list's own date: it is as published on 9 Dec 2026. */
 const ROI_EDITION = '2026-12-09';
 /** The 1991 tables' date (build_1991_sas_dz_frame.py EDITION). */
@@ -970,7 +970,7 @@ async function buildDzSeries() {
 }
 
 // ---------------------------------------------------------------------------------------
-// 7. The counties of Ireland in 1821 and 1831, from the printed abstracts.
+// 7. Ireland in 1821 and 1831 from the printed abstracts: counties, baronies, and parishes and towns.
 // ---------------------------------------------------------------------------------------
 /** @type {Record<number, { label: string, url: string }>} */
 const IRELAND_ABSTRACTS = {
@@ -978,12 +978,23 @@ const IRELAND_ABSTRACTS = {
   1831: { label: 'Abstract of answers and returns, 1831 (HC 1833 (634) xxxix)', url: 'https://archive.org/details/op1245030-1001' },
 };
 function buildIreland() {
-  const readings = /** @type {import('./explorer-ireland.mjs').Reading[]} its header is that type's fields */ (/** @type {unknown} */ (readCsv(`${INPUTS}/ireland-1821-1831-counties.csv`)));
-  return [1821, 1831].map((year) => {
-    const { csv, areas, measures, pages, differences } = countyTable(readings, year);
-    const file = `${DERIVED}/ireland-${year}-counties-${BUNDLE_EDITION}.csv`;
-    writeFileSync(file, csv);
-    return { year, file, kb: Math.max(1, Math.round(csv.length / 1024)), areas: areas.length, measures: measures.length, source: IRELAND_ABSTRACTS[year], pages, differences };
+  /** @template T @param {string} name @returns {T[]} the CSV's header is that type's fields */
+  const readings = (name) => /** @type {T[]} */ (/** @type {unknown} */ (readCsv(`${INPUTS}/ireland-1821-1831-${name}.csv`)));
+  const counties = /** @type {import('./explorer-ireland.mjs').Reading[]} */ (readings('counties'));
+  const baronies = /** @type {import('./explorer-ireland.mjs').BaronyRow[]} */ (readings('baronies'));
+  const rows = /** @type {import('./explorer-ireland.mjs').PrintedRow[]} */ (readings('rows'));
+  const printed = /** @type {import('./explorer-ireland.mjs').BookDifference[]} */ (readings('printed-differences'));
+  return [1821, 1831].flatMap((year) => {
+    const county = countyTable(counties, year);
+    return [
+      { level: 'counties', ...county, differences: [...county.differences.map((d) => [d.area, d.measure, d.used, d.countyPage, 'County page']), ...differenceRows(printed, year, 'county')] },
+      { level: 'baronies', ...baronyTable(baronies, rows, counties, printed, year), differences: differenceRows(printed, year, 'barony') },
+      { level: 'parishes', ...placeTable(rows, year), differences: [] },
+    ].map(({ level, csv, areas, measures, pages, differences }) => {
+      const file = `${DERIVED}/ireland-${year}-${level}-${BUNDLE_EDITION}.csv`;
+      writeFileSync(file, csv);
+      return { year, level, file, kb: Math.max(1, Math.round(csv.length / 1024)), areas: areas.length, measures: measures.length, source: IRELAND_ABSTRACTS[year], pages, differences };
+    });
   });
 }
 

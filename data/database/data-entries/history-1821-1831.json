@@ -1,0 +1,368 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1821-population-density-barony",
+   "type": "data-entry",
+   "name": "Population density 1821 (by barony)",
+   "slug": "ireland-1821-population-density-barony",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1821",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Barony_1821",
+    "Population_1821",
+    "Males_1821",
+    "Females_1821",
+    "Families_1821",
+    "Houses_inhabited_1821",
+    "Houses_uninhabited_1821",
+    "Houses_being_built_1821",
+    "Area_km2",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "barony",
+    "all-island",
+    "1821"
+   ],
+   "source": {
+    "title": "Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)",
+    "url": "https://archive.org/details/op1244109-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "baronies-all-ireland-ungeneralised",
+   "csv": "data/census/derived/ireland-1821-barony-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "areaType": "Barony",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Barony_1821": "As returned",
+    "Area_km2": "Area (km²)"
+   },
+   "year": 1821,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    110000
+   ],
+   "breaks": [
+    25,
+    50,
+    65,
+    80,
+    100,
+    150,
+    500
+   ],
+   "noFigureNote": "Blank baronies have no confirmed figure.",
+   "noteFields": [
+    [
+     "combined",
+     "91 of 307 baronies"
+    ],
+    [
+     "notOnMap",
+     "Cork City; Barretts, Cork; Muskerry East, Cork; Newcastle, Dublin; Upper Cross, Dublin; Rathdown Half, Dublin; Naas South, Kildare; Castleknock, Dublin; Nethercross, Dublin; Ophaly West, Kildare; Philipstown Upper, King's County; St. Mullins, Carlow; Idrone East, Carlow; Tiranny, Armagh; Galway Town; Athenry, Galway; Bantry, Cork; Narragh and Rheban West, Kildare; Coolock, Dublin; Donore, Dublin; St. Sepulchre, Dublin; Dublin City; Salt North, Kildare; Salt South, Kildare; Abbeyshruel, Longford; Kerrycurrihy, Cork; Kinnalmeaky, Cork; Kinnatalloon, Cork; Gaultier, Waterford; Waterford City; Kinelarty, Down; Magheraboy, Fermanagh; Tiaquin, Galway"
+    ]
+   ]
+  },
+  {
+   "id": "ireland-1821-population-density-parish",
+   "type": "data-entry",
+   "name": "Population density 1821 (by civil parish)",
+   "slug": "ireland-1821-population-density-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1821",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Returned_as_1821",
+    "Counted_with",
+    "Population_1821",
+    "Males_1821",
+    "Females_1821",
+    "Families_1821",
+    "Houses_inhabited_1821",
+    "Houses_uninhabited_1821",
+    "Houses_being_built_1821",
+    "Area_km2",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "civil parish",
+    "all-island",
+    "1821"
+   ],
+   "source": {
+    "title": "Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)",
+    "url": "https://archive.org/details/op1244109-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1821-parish-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Returned_as_1821": "As returned",
+    "Counted_with": "Combined figure",
+    "Area_km2": "Area (km²)"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1821,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    110000
+   ],
+   "breaks": [
+    25,
+    50,
+    65,
+    80,
+    100,
+    150,
+    500
+   ],
+   "noFigureNote": "Blank parishes have no confirmed figure.",
+   "noteFields": [
+    [
+     "combined",
+     "159 of 1,943 parishes"
+    ]
+   ]
+  },
+  {
+   "id": "ireland-1831-population-density-barony",
+   "type": "data-entry",
+   "name": "Population density 1831 (by barony)",
+   "slug": "ireland-1831-population-density-barony",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1831",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Barony_1831",
+    "Population_1831",
+    "Males_1831",
+    "Females_1831",
+    "Families_1831",
+    "Houses_inhabited_1831",
+    "Houses_uninhabited_1831",
+    "Houses_being_built_1831",
+    "Area_km2",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "barony",
+    "all-island",
+    "1831"
+   ],
+   "source": {
+    "title": "Abstract of answers and returns under the Population Acts: enumeration 1831, Ireland (HC 1833 (634) xxxix)",
+    "url": "https://archive.org/details/op1245030-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "baronies-all-ireland-ungeneralised",
+   "csv": "data/census/derived/ireland-1831-barony-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "areaType": "Barony",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Barony_1831": "As returned",
+    "Area_km2": "Area (km²)"
+   },
+   "year": 1831,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    110000
+   ],
+   "breaks": [
+    25,
+    50,
+    65,
+    80,
+    100,
+    150,
+    500
+   ],
+   "noFigureNote": "Blank baronies have no confirmed figure.",
+   "noteFields": [
+    [
+     "combined",
+     "89 of 308 baronies"
+    ],
+    [
+     "notOnMap",
+     "Cork City; Barretts, Cork; Muskerry East, Cork; Newcastle, Dublin; Upper Cross, Dublin; Rathdown Half, Dublin; Naas South, Kildare; Castleknock, Dublin; Nethercross, Dublin; Ophaly West, Kildare; Philipstown Upper, King's County; St. Mullins, Carlow; Idrone East, Carlow; Tiranny, Armagh; Coole, Fermanagh; Galway Town; Athenry, Galway; Narragh and Rheban West, Kildare; Coolock, Dublin; Dublin City; Donore, Dublin; St. Sepulchre, Dublin; Salt North, Kildare; Galmoy, Kilkenny; Kerrycurrihy, Cork; Waterford City; Gaultier, Waterford; Kilconway, Antrim; Kinelarty, Down; Magheraboy, Fermanagh; Coleraine Town and Liberties, Londonderry; Tiaquin, Galway"
+    ]
+   ]
+  },
+  {
+   "id": "ireland-1831-population-density-parish",
+   "type": "data-entry",
+   "name": "Population density 1831 (by civil parish)",
+   "slug": "ireland-1831-population-density-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1831",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Returned_as_1831",
+    "Counted_with",
+    "Population_1831",
+    "Males_1831",
+    "Females_1831",
+    "Families_1831",
+    "Houses_inhabited_1831",
+    "Houses_uninhabited_1831",
+    "Houses_being_built_1831",
+    "Area_km2",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "civil parish",
+    "all-island",
+    "1831"
+   ],
+   "source": {
+    "title": "Abstract of answers and returns under the Population Acts: enumeration 1831, Ireland (HC 1833 (634) xxxix)",
+    "url": "https://archive.org/details/op1245030-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1831-parish-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Returned_as_1831": "As returned",
+    "Counted_with": "Combined figure",
+    "Area_km2": "Area (km²)"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1831,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    110000
+   ],
+   "breaks": [
+    25,
+    50,
+    65,
+    80,
+    100,
+    150,
+    500
+   ],
+   "noFigureNote": "Blank parishes have no confirmed figure.",
+   "noteFields": [
+    [
+     "combined",
+     "153 of 2,067 parishes"
+    ]
+   ]
+  }
+ ]
+}

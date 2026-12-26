@@ -161,6 +161,9 @@
     table.data th, table.data td { padding: 5px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
     table.data th:first-child, table.data td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); max-width: 46vw; white-space: normal; min-width: 140px; }
     table.data thead th { background: var(--surface-alt); color: var(--heading); font-weight: 600; vertical-align: bottom; white-space: normal; min-width: 70px; }
+    .book-differences { margin-top: 14px; }
+    .book-differences caption { text-align: left; font-weight: 600; padding: 6px 9px; }
+    .book-differences td:last-child, .book-differences td:nth-child(2) { text-align: left; }
     table.data thead th:first-child { background: var(--surface-alt); }
     table.data .est { background: var(--est-bg); color: var(--est-text); }
     .est-badge { display: inline-block; background: var(--est-bg); color: var(--est-text); border-radius: 5px; padding: 1px 6px; font-size: .74rem; font-weight: 700; }
@@ -450,7 +453,7 @@
     })();
     // Dated: R2 keys are never overwritten, so a rebuilt bundle takes a new name
     // (scripts/ingest/census/build-census-explorer-bundle.mjs, EDITION).
-    var BUNDLE = 'data/census/explorer-bundle-2026-12-26.json';
+    var BUNDLE = 'data/census/explorer-bundle-2026-12-26-2.json';
     var PAGE_SIZE = 48;
     var ROW_LIMIT = 300;
     var LARGE_BYTES = 5 * 1024 * 1024;
@@ -917,35 +920,50 @@
     }
 
     // ---------------------------------------------------------------- Ireland, 1821 and 1831
-    function irelandTitle(t) { return 'Persons, families and houses by county, ' + t.year; }
+    var IRELAND_LEVELS = {
+      counties: { title: 'Persons, families and houses by county, ', area: 'County, city or town', note: function (y) { return 'Counties, cities and towns are as they were in ' + y + '.'; } },
+      baronies: { title: 'Persons, families, houses and occupations by barony, ', area: 'Barony' },
+      parishes: { title: 'Persons, families and houses by parish, town and village, ', area: 'Parish, town or village' }
+    };
+    function irelandTitle(t) { return IRELAND_LEVELS[t.level].title + t.year; }
     function renderIreland() {
       var mount = clear($('irelandCards')); mount.classList.remove('loading');
       (B.earlyCounties || []).forEach(function (t) {
         mount.appendChild(el('article', { class: 'card' }, [
           el('div', { class: 'card-top' }, [el('span', { class: 'year-tag', text: String(t.year) })]),
           el('h3', { text: irelandTitle(t) }),
-          el('div', { class: 'meta', text: kb(t.kb) }),
+          el('div', { class: 'meta', text: t.areas.toLocaleString('en-GB') + ' rows · ' + kb(t.kb) }),
           el('div', { class: 'actions' }, [
-            el('button', { type: 'button', class: 'btn primary', text: 'Figures here', 'aria-label': 'Show the figures for ' + t.year, on: { click: function () { openViewer('ireland:' + t.year, true); } } }),
+            el('button', { type: 'button', class: 'btn primary', text: 'Figures here', 'aria-label': 'Show the figures for ' + irelandTitle(t), on: { click: function () { openViewer('ireland:' + t.year + ':' + t.level, true); } } }),
             el('a', { href: t.source.url, text: t.source.label })
           ])
         ]));
       });
     }
-    function viewIreland(year) {
-      var t = (B.earlyCounties || []).find(function (x) { return x.year === year; });
+    // The other figures the book prints or adds up to, each beside the one in the table above.
+    function bookDifferences(rows) {
+      return el('div', { class: 'data-scroll', tabindex: '0', role: 'region', 'aria-label': 'Other figures in the book' }, [el('table', { class: 'data book-differences' }, [
+        el('caption', { text: 'Other figures in the book' }),
+        el('thead', {}, [el('tr', {}, ['Area', 'Measure', 'In this table', 'Other figure', 'Where'].map(function (h) { return el('th', { scope: 'col', text: h }); }))]),
+        el('tbody', {}, rows.map(function (r) { return el('tr', {}, r.map(function (c, i) { return i ? el('td', { text: typeof c === 'number' ? fmt(c) : c }) : el('th', { scope: 'row', text: c }); })); }))
+      ])]);
+    }
+    function viewIreland(year, level) {
+      var t = (B.earlyCounties || []).find(function (x) { return x.year === year && x.level === level; });
       if (!t) return Promise.reject(new Error(year + ' is not in the list'));
+      var words = IRELAND_LEVELS[level];
       var body = viewerShell({ code: String(t.year), years: 'Census ' + t.year, title: irelandTitle(t) });
       var status = el('p', { class: 'loading', text: 'Loading ' + kb(t.kb) + '…' }); body.appendChild(status);
       return fetchText(t.file).then(function (tx) {
         status.remove();
         var url = DATA + t.file;
-        renderCube(body, cubeFromWide(tx, 'County, city or town'), {
-          name: 'ireland-' + t.year + '-counties',
+        renderCube(body, cubeFromWide(tx, words.area), {
+          name: 'ireland-' + t.year + '-' + t.level,
           cite: t.source.label + ', pp. ' + t.pages.join(', ') + '. Civgraph copy: ' + url + ' (retrieved ' + new Date().toISOString().slice(0, 10) + ').',
           links: [el('a', { href: url, text: 'Civgraph\'s copy (' + kb(t.kb) + ')' }), el('a', { href: t.source.url, text: t.source.label })],
-          note: 'Counties, cities and towns are as they were in ' + t.year + '.' + (t.differences.length ? ' The county\'s own page prints another figure for: ' + t.differences.map(function (d) { return d.area + ', ' + d.measure.toLowerCase() + ', ' + fmt(d.countyPage); }).join('; ') + '.' : '')
+          note: words.note ? words.note(t.year) : ''
         });
+        if (t.differences.length) body.appendChild(bookDifferences(t.differences));
       });
     }
 
@@ -1013,7 +1031,7 @@
       if (parts[0] === 'ni') p = viewNi(+parts[1], parts.slice(2).join(':'));
       else if (parts[0] === 'roi') p = loadRoi().then(function () { return viewRoi(parts[1]); });
       else if (parts[0] === 'ftb') p = (FTB ? Promise.resolve() : fetchJson(B.ftb.index).then(function (ix) { FTB = ix; FTB.vi = {}; ix.variables.forEach(function (v, i) { FTB.vi[v.id] = i; }); })).then(function () { return viewFtb(parts.slice(1).join(':')); });
-      else if (parts[0] === 'ireland') p = viewIreland(+parts[1]);
+      else if (parts[0] === 'ireland') p = viewIreland(+parts[1], parts[2]);
       else p = Promise.reject(new Error('Unknown table ' + id));
       p.catch(function (e) { clear(box).appendChild(retry('Could not open this table: ' + e.message, function () { openViewer(id); })); box.appendChild(el('button', { type: 'button', class: 'btn', text: 'Close', on: { click: function () { closeViewer(true); } } })); });
     }
@@ -1153,7 +1171,7 @@
       }
       var fixed = dims.map(defaultCat);
       String(S.vf || '').split(',').forEach(function (p) { var q = p.split('.'); if (q.length === 2 && +q[0] < n && +q[1] < dims[+q[0]].cats.length) fixed[+q[0]] = +q[1]; });
-      V = { cube: cube, r: r, c: c, fixed: fixed, o: o, limit: ROW_LIMIT };
+      V = { cube: cube, r: r, c: c, fixed: fixed, o: o, limit: ROW_LIMIT, find: '' };
 
       clear(body);
       body.appendChild(el('div', { class: 'links' }, o.links.filter(Boolean)));
@@ -1180,6 +1198,12 @@
         if (n > 1) {
           pick.appendChild(dimSelect('vRows', 'Rows', V.r, function (v) { if (v === V.c) V.c = V.r; V.r = v; sync(); drawPickers(); draw(); }));
           pick.appendChild(dimSelect('vCols', 'Columns', V.c, function (v) { if (v === V.r) V.r = V.c; V.c = v; sync(); drawPickers(); draw(); }));
+        }
+        if (dims[V.r].cats.length > ROW_LIMIT) {
+          var find = el('input', { type: 'search', id: 'vFind', autocomplete: 'off' });
+          find.value = V.find;
+          find.addEventListener('input', function () { V.find = find.value; draw(); });
+          pick.appendChild(el('label', { for: 'vFind' }, ['Search', find]));
         }
         dims.forEach(function (d, i) {
           if (i === V.r || i === V.c || d.cats.length < 2) return;
@@ -1208,8 +1232,11 @@
         tbl.appendChild(el('caption', { class: 'visually-hidden', text: rd.label + ' by ' + (V.c === V.r ? 'value' : cd.label) + (u ? ' (' + u + ')' : '') }));
         tbl.appendChild(el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', text: rd.label + (u ? ' · ' + u : '') })].concat(cols.map(function (k) { return el('th', { scope: 'col', text: k.label }); })))]));
         var tb = el('tbody');
-        var shown = Math.min(rd.cats.length, V.limit);
-        for (var i = 0; i < shown; i++) {
+        var wanted = rd.cats.length > ROW_LIMIT ? matcher(V.find) : null;
+        var kept = rd.cats.map(function (_, i) { return i; }).filter(function (i) { return !wanted || wanted(String(rd.cats[i].label).toLowerCase()); });
+        var shown = Math.min(kept.length, V.limit);
+        for (var s = 0; s < shown; s++) {
+          var i = kept[s];
           var tr = el('tr', {}, [el('th', { scope: 'row', text: rd.cats[i].label })]);
           for (var j = 0; j < cols.length; j++) tr.appendChild(el('td', { text: fmt(cube.get(tuple(i, j))) }));
           tb.appendChild(tr);
@@ -1217,9 +1244,9 @@
         tbl.appendChild(tb); wrap.appendChild(tbl);
         tableBox.appendChild(cue); tableBox.appendChild(wrap);
         cueWhenWide(wrap, cue);
-        if (rd.cats.length > shown) tableBox.appendChild(el('p', { class: 'pager' }, [
-          'Showing ' + shown.toLocaleString('en-GB') + ' of ' + rd.cats.length.toLocaleString('en-GB') + ' rows. ',
-          el('button', { type: 'button', class: 'btn', text: 'Show ' + Math.min(rd.cats.length - shown, ROW_LIMIT * 4).toLocaleString('en-GB') + ' more', on: { click: function () { V.limit += ROW_LIMIT * 4; draw(); } } })
+        if (kept.length > shown) tableBox.appendChild(el('p', { class: 'pager' }, [
+          'Showing ' + shown.toLocaleString('en-GB') + ' of ' + kept.length.toLocaleString('en-GB') + ' rows. ',
+          el('button', { type: 'button', class: 'btn', text: 'Show ' + Math.min(kept.length - shown, ROW_LIMIT * 4).toLocaleString('en-GB') + ' more', on: { click: function () { V.limit += ROW_LIMIT * 4; draw(); } } })
         ]));
         drawChart();
       }
