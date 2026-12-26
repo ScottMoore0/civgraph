@@ -16,7 +16,7 @@ import { paperValueOf } from '@civgraph/registries/election-types.mjs';
  * @returns {{ results: ContestResult[], mixed: boolean, validPoll: number } | null}
  */
 export function resultsInPapers(results, body, registry) {
-  const values = results.map((r) => paperValueOf(registry, { body, votingSystem: r['votingSystem'], contest: r.constituency }));
+  const values = results.map((r) => paperValueOf(registry, { body, votingSystem: r['votingSystem'], contest: r.constituency, validPoll: r.validPoll }));
   if (!values.some((v) => v > 1)) return null;
   const scaled = results.map((r, i) => {
     const value = values[i] ?? 1;
