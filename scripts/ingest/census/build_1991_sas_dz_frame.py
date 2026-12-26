@@ -18,11 +18,16 @@ Pipeline:
   4. Emit derived DZ/SA 1991-census frames + the ward table + the crosswalks.
 
 Outputs (data/census/derived/):
-  ward1984-census-1991.csv     566 wards x derived 1991 covariates (+ raw bases)
+  ward1984-census-1991-<EDITION>.csv   566 wards x derived 1991 covariates (+ raw bases)
+  census-1991-lgd-full-<EDITION>.csv   the 26 districts x the same covariates
   dz2021_to_ward1984.csv       DZ  -> 1984 ward key
   sa2011_to_ward1984.csv       SA  -> 1984 ward key
-  dz21-census-1991.csv         DZ  x 1991 covariates (ward resolution)
-  sa2011-census-1991.csv       SA  x 1991 covariates (ward resolution)
+  dz21-census-1991-<EDITION>.csv       DZ  x 1991 covariates (ward resolution)
+  sa2011-census-1991-<EDITION>.csv     SA  x 1991 covariates (ward resolution)
+
+The covariate tables carry a date because R2 files are never overwritten. The first edition (no
+date in the name) has irish_speak_pct wrong: it counted only the people who speak but neither
+read nor write Irish, over everyone of any age. Every other column is the same in both.
 """
 import sys, csv, re, gzip, difflib
 from pathlib import Path
@@ -33,16 +38,25 @@ SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("scratchpad/xwalk")
 SAS = Path("data/census/1991/sas/sas91ni_wards_full.csv.gz")
 OUT = Path("data/census/derived"); OUT.mkdir(parents=True, exist_ok=True)
 
+EDITION = "2026-12-24"
+
 def norm(s): return re.sub(r"[^a-z0-9]", "", str(s).lower())
 
 # ---- model-relevant SAS cells -------------------------------------------------
-# each covariate = (numerator cell-ids, denominator cell-ids); value = 100*num/den
+# each covariate = (numerator cell-ids, denominator cell-ids); value = 100*num/den.
+# A cell written "-S67:15" is taken away.
+#
+# Irish (table S67): each skill group is a cell of its own, so all who speak Irish are the sum of
+# "Irish speakers" (who speak only: 3, 4), "Speaks and reads" (9, 10) and "Speaks, reads and
+# writes" (11, 12). The table has no cell for the 1,031 who speak and write but do not read; they
+# are only in its total of any skill (13, 14). The question was asked of people aged 3 and over,
+# so ages 0-2 (15, 16) come off the base. 2001 (KS24) and 2021 are counted on the same three groups.
 COVARS = {
     "rc_pct":            (["S06:2"], ["S06:1"]),
     "protestant_pct":    (["S06:3","S06:4","S06:5","S06:6"], ["S06:1"]),
     "none_relig_pct":    (["S06:7"], ["S06:1"]),          # 'None' (no religion)
     "relig_notstated_pct": (["S06:8"], ["S06:1"]),
-    "irish_speak_pct":   (["S67:3","S67:4"], ["S67:1","S67:2"]),
+    "irish_speak_pct":   (["S67:3","S67:4","S67:9","S67:10","S67:11","S67:12"], ["S67:1","S67:2","-S67:15","-S67:16"]),
     "econ_active_pct":   (["S08:12","S08:166"], ["S08:1","S08:155"]),
     "unemployment_pct":  (["S08:78","S08:232"], ["S08:12","S08:166"]),
     "owner_occ_pct":     (["S20:2","S20:3"], ["S20:1"]),
@@ -65,7 +79,7 @@ def load_sas():
             if m: cell_col[m.group(1)] = i
         rows = list(r)
     def cellsum(row, ids):
-        return sum(float(row[cell_col[c]] or 0) for c in ids)
+        return sum((-1 if c.startswith("-") else 1) * float(row[cell_col[c.lstrip("-")]] or 0) for c in ids)
     recs = []
     for row in rows:
         rec = {"sas_name": row[1], "sas_code": row[2], "prefix": row[2].split("_")[0]}
@@ -74,6 +88,10 @@ def load_sas():
             d = cellsum(row, den)
             rec[name] = round(100 * cellsum(row, num) / d, 2) if d else np.nan
         recs.append(rec)
+    # The printed Irish Language Report (Table 1): 130,943 in these three groups of 1,502,385 aged 3+.
+    speakers, aged3 = (sum(cellsum(row, ids) for row in rows) for ids in COVARS["irish_speak_pct"])
+    print(f"Irish speakers {speakers:,.0f} of {aged3:,.0f} aged 3+ = {100 * speakers / aged3:.2f}% (printed 8.72%)")
+    assert abs(100 * speakers / aged3 - 8.72) < 0.05, "Irish speakers do not match the printed report"
     return pd.DataFrame(recs), rows, cell_col
 
 def ward_lgd_frame():
@@ -157,7 +175,7 @@ def main():
 
     # NI-aggregate validation (population-weighted over wards)
     print("\nNI aggregates (pop-weighted over wards):")
-    checks = {"rc_pct": 38.4, "protestant_pct": 50.6, "irish_speak_pct": None,
+    checks = {"rc_pct": 38.4, "protestant_pct": 50.6, "irish_speak_pct": 8.7,
               "unemployment_pct": None, "owner_occ_pct": None, "no_car_pct": None,
               "llti_pct": None, "degree_pct": None}
     for c in COVARS:
@@ -166,8 +184,8 @@ def main():
     print(f"  total_pop sum = {int(sas['total_pop'].sum()):,}  (NI 1991 = 1,577,836)")
 
     ward_cols = ["ward_key", "sas_code", "sas_name", "lgd"] + list(BASES) + list(COVARS)
-    sas[ward_cols].to_csv(OUT / "ward1984-census-1991.csv", index=False)
-    print(f"\nwrote ward1984-census-1991.csv ({len(sas)} wards)")
+    sas[ward_cols].to_csv(OUT / f"ward1984-census-1991-{EDITION}.csv", index=False)
+    print(f"\nwrote ward1984-census-1991-{EDITION}.csv ({len(sas)} wards)")
 
     # LGD-level pop-weighted aggregate (26 councils) -- full 1991 SAS covariates
     # for the historical council backtest (supersedes religion-only Tier A table).
@@ -180,8 +198,8 @@ def main():
             rec[c] = round((d[c] * d["w"]).sum() / d["w"].sum(), 2) if len(d) else np.nan
         agg[lgd] = rec
     lgd_full = pd.DataFrame(agg.values()).sort_values("lgd")
-    lgd_full.to_csv(OUT / "census-1991-lgd-full.csv", index=False)
-    print(f"wrote census-1991-lgd-full.csv ({len(lgd_full)} LGDs x {len(COVARS)} covariates)")
+    lgd_full.to_csv(OUT / f"census-1991-lgd-full-{EDITION}.csv", index=False)
+    print(f"wrote census-1991-lgd-full-{EDITION}.csv ({len(lgd_full)} LGDs x {len(COVARS)} covariates)")
 
     key = sas.set_index("ward_key")[list(BASES) + list(COVARS)]
     for cfg, (fgb, ids) in {"dz2021": ("DZ2021.fgb", ["DZ2021_cd", "DZ2021_nm"]),
@@ -189,7 +207,7 @@ def main():
         xw = crosswalk(fgb, ids, wards)
         xw.to_csv(OUT / f"{cfg}_to_ward1984.csv", index=False)
         joined = xw.join(key, on="ward_key")
-        out = "dz21-census-1991.csv" if cfg == "dz2021" else "sa2011-census-1991.csv"
+        out = f"{'dz21' if cfg == 'dz2021' else cfg}-census-1991-{EDITION}.csv"
         joined.to_csv(OUT / out, index=False)
         cov = joined["rc_pct"].notna().mean() * 100
         print(f"{cfg}: {len(xw)} units -> {xw['ward_key'].nunique()} wards, "

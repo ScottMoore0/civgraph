@@ -15,6 +15,8 @@
  *                                    facts it loads (the Northern Ireland Yearbooks' source notes)
  *   map-reference:<map>:<label>      the note of a map's reference (data/database/maps.json),
  *                                    named by the start of its label
+ *   map-data-note:<map>              a map's data note (data/database/maps.json, dataNote)
+ *   source-kind:<kind>               a kind of source's label (data/registries/source-kinds.json)
  *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
  *                                    (data/texts/<file>.md), named by its first words
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json

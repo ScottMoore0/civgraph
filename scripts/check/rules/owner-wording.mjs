@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
 import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
 import { sourceTextHtml } from '../../lib/source-text-html.mjs';
@@ -37,10 +38,13 @@ for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
   for (const entry of doc.dataEntries) entries.set(String(entry['id']), entry);
 }
 
-/** @type {Map<string, { id: string, references?: { label: string, note?: string }[] }>} every map by id */
-const maps = new Map((/** @type {{ maps: { id: string, references?: { label: string, note?: string }[] }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
+/** @type {Map<string, { id: string, dataNote?: string, references?: { label: string, note?: string }[] }>} every map by id */
+const maps = new Map((/** @type {{ maps: { id: string, dataNote?: string, references?: { label: string, note?: string }[] }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
 /** @type {Map<string, Record<string, unknown>>} the notes on electorates by id */
 const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/electorate-notes.json'), 'utf8'))).notes.map((note) => [String(note['id']), note]));
+
+/** Every kind of source's label by id. */
+const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [kind.id, kind.label]));
 
 /** @param {string} place */
 function textAt(place) {
@@ -72,6 +76,8 @@ function textAt(place) {
     // A reference's facts as fields (packages/core/src/reference-fields.mjs) are its text: "Label: value" each.
     return reference?.note || referenceFieldsText(/** @type {{ fields?: import('@civgraph/core/reference-fields.mjs').ReferenceFields }} */ (reference || {}).fields) || null;
   }
+  if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
+  if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
   if (kind === 'source-text') {
     // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.
     const [file, ...start] = rest;
