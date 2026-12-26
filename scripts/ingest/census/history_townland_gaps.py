@@ -13,6 +13,7 @@ townland, never by its name alone; `parts` where the townland is printed in seve
 book prints a letter for the cell and gives one figure with another place's in a note. `new`: the program has no such line;
 `printed_in` names the county in whose book it stands, where that is another.
 `misprint`: the measures read rightly but misprinted, as the other books and the map show: the figure is marked unclear.
+So is one figure printed for the townland's parts in two parishes, which the map draws apart. `why` says which.
 `unsettled`: measures looked at again whose print cannot be made out for certain: marked unclear too.
 `anew`: measures looked at again on a larger picture of the line: these readings take the place of every earlier one.
 `beside_name`: acres or valuation read beside the townland's own printed name, on acres that another book prints or the map
