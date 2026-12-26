@@ -41,8 +41,8 @@ test('people, men and women are the printed figures (Volume 3, page 2), and so i
 
 test('no age group of under ten people, nor one that leaves under ten outside it', () => {
   for (const r of rows) {
-    const known = num(r, 'Age_answered_1926');
-    for (const group of ['Under_15', 'Aged_65_and_over']) {
+    for (const [group, base] of [['Under_15', 'Under_15_or_not_1926'], ['Aged_65_and_over', 'Age_answered_1926']]) {
+      const known = num(r, base);
       const n = num(r, `${group}_1926`);
       assert.equal(n === null, num(r, `${group}_pct_1926`) === null, r.DED);
       if (n !== null) assert.ok(n >= 10 && known - n >= 10, `${r.DED} ${group}`);
@@ -52,21 +52,23 @@ test('no age group of under ten people, nor one that leaves under ten outside it
 });
 
 test('ages are blank where the returns cannot give them, and the same in divisions filed together', () => {
-  const blank = rows.filter((r) => r.Age_answered_1926 === '').map((r) => r.DED);
-  assert.equal(blank.length, 22);
+  const without = (column) => rows.filter((r) => r[column] === '').map((r) => r.DED);
+  assert.deepEqual([without('Under_15_or_not_1926').length, without('Age_answered_1926').length], [10, 28]);
   // Clifden's ages were not copied, and Anglesborough lacks a townland's forms.
-  for (const code of ['GW04005', 'LK06001']) assert.ok(blank.includes(code), code);
+  for (const code of ['GW04005', 'LK06001']) assert.ok(without('Under_15_or_not_1926').includes(code) && without('Age_answered_1926').includes(code), code);
   const together = Map.groupBy(rows.filter((r) => r.Shown_with_1926), (r) => r.Shown_with_1926);
   assert.equal(together.size, 5);
-  for (const pair of together.values()) assert.equal(new Set(pair.map((r) => `${r.Under_15_1926} ${r.Aged_65_and_over_1926} ${r.Age_answered_1926}`)).size, 1);
+  for (const pair of together.values()) assert.equal(new Set(pair.map((r) => `${r.Under_15_1926} ${r.Under_15_or_not_1926} ${r.Aged_65_and_over_1926} ${r.Age_answered_1926}`)).size, 1);
 });
 
 test('the ages are near the printed census: 29.2% under 15 and 9.1% aged 65 and over', () => {
-  const once = [...new Map(rows.filter((r) => r.Age_answered_1926).map((r) => [r.Shown_with_1926 || r.DED, r])).values()];
-  const share = (column) => (100 * once.reduce((n, r) => n + (num(r, column) ?? 0), 0)) / once.reduce((n, r) => n + num(r, 'Age_answered_1926'), 0);
-  // Volume 5, Table 4A. The Archives' copies are short of ages 7 to 9, so under 15 runs low.
-  assert.ok(Math.abs(share('Under_15_1926') - 29.2) < 1, String(share('Under_15_1926')));
-  assert.ok(Math.abs(share('Aged_65_and_over_1926') - 9.1) < 0.5, String(share('Aged_65_and_over_1926')));
+  const once = [...new Map(rows.map((r) => [r.Shown_with_1926 || r.DED, r])).values()];
+  const total = (column) => once.reduce((n, r) => n + (num(r, column) ?? 0), 0);
+  const share = (column, base) => (100 * total(column)) / total(base);
+  // Volume 5, Table 4A. Some children's misread ages cannot be told, so under 15 still runs a little low.
+  const [young, old] = [share('Under_15_1926', 'Under_15_or_not_1926'), share('Aged_65_and_over_1926', 'Age_answered_1926')];
+  assert.ok(Math.abs(young - 29.2) < 0.5, String(young));
+  assert.ok(Math.abs(old - 9.1) < 0.3, String(old));
 });
 
 test('the table holds totals only: nothing of a person, a household, a townland or a language', () => {

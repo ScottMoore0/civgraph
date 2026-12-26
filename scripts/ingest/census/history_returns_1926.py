@@ -7,8 +7,14 @@ privately from the National Archives' returns (CIVGRAPH_CENSUS_1926_DIR: totals-
 
 People, males, females and acres are the printed figures: a count from the returns never replaces one. Only ages, which print
 does not give by division, are counted. They are blank where the count is more than 10% from the printed population, where
-fewer than 85% of people have an age, and where the age group, or everybody outside it, is under ten people. TOGETHER names
+fewer than 85% of people can be counted, and where the age group, or everybody outside it, is under ten people. TOGETHER names
 the divisions the Archives file with each other, which share one figure (Shown_with).
+
+The Archives' copy lacks 4% of ages, children's most of all, and an age that the form contradicts (a wife of 4, a child of 71
+whose parents' being alive was asked only of under-15s) is a misreading and is not used. Where there is no age, the other
+answers say whether the person is under 15: yes for one who answered the parents question and gave no work; no for the
+married, widowed, a head, wife or parent, and for one who gave work. Each was right for 97% or more of the people whose age is
+known. The rest (1%) are left out. Aged 65 and over needs an age, so its share is of the people whose age is known.
 """
 import csv
 import json
@@ -28,14 +34,21 @@ FEWEST, NEAR, ANSWERED = 10, 0.10, 0.85
 
 
 def ages(counted, printed):
-    """(under 15, 65 and over, people whose age is known) of one figure's divisions, None where it is not shown."""
+    """(under 15, people known to be under 15 or not, 65 and over, people whose age is known) of one figure's divisions, None where it is not shown."""
     people, population = sum(whole(r['people']) for r in counted), sum(printed)
+    if abs(people - population) > NEAR * population:
+        return None, None, None, None
     bands = [sum(whole(r[f'age_{b}']) for r in counted) for b in BANDS]
+    young, grown = (sum(whole(r[c]) for r in counted) for c in ('under_15_no_age', 'over_15_no_age'))
     known = sum(bands)
-    if abs(people - population) > NEAR * population or known < ANSWERED * people:
-        return None, None, None
-    young, old = (n if min(n, known - n) >= FEWEST else None for n in (sum(bands[:3]), sum(bands[8:])))
-    return young, old, known
+    return *shown(sum(bands[:3]) + young, known + young + grown, people), *shown(sum(bands[8:]), known, people)
+
+
+def shown(count, base, people):
+    """(count, base) as they may be shown: no base with too few of the people in it, no count that points at a person."""
+    if base < ANSWERED * people:
+        return None, None
+    return count if min(count, base - count) >= FEWEST else None, base
 
 
 def divisions(folder):
@@ -52,15 +65,15 @@ def divisions(folder):
         # The census gives Arklow's and Ennis's areas for the town alone.
         measured = not acres
         acres = acres or round(float(m['map_acres']))
-        shown = group.get(code, (code,))
-        young, old, known = ages([counted[c] for c in shown if c in counted], [whole(base[c]['Population in 1926']) for c in shown])
+        shown_as = group.get(code, (code,))
+        young, placed, old, known = ages([counted[c] for c in shown_as if c in counted], [whole(base[c]['Population in 1926']) for c in shown_as])
         district, county = place_of(labels[code])
         out.append({
             'DED': code, **{f'fid_{p}': m['fid'] if m['province'] == p else None for p in PROVINCES}, 'Geography': names[code], 'District': district, 'County': county,
             'Population_1926': people, 'Males_1926': males, 'Females_1926': females, 'Females_pct_1926': share(females, people),
             'Acres': acres, 'Area_from': 'Map' if measured else 'Census', 'People_per_km2': round(people / (acres * SQ_KM), 1),
-            'Shown_with_1926': ' and '.join(names[c] for c in shown) if len(shown) > 1 and known else None, 'Age_answered_1926': known,
-            'Under_15_1926': young, 'Under_15_pct_1926': share(young, known), 'Aged_65_and_over_1926': old, 'Aged_65_and_over_pct_1926': share(old, known)})
+            'Shown_with_1926': ' and '.join(names[c] for c in shown_as) if len(shown_as) > 1 and (placed or known) else None,
+            'Under_15_1926': young, 'Under_15_or_not_1926': placed, 'Under_15_pct_1926': share(young, placed), 'Aged_65_and_over_1926': old, 'Age_answered_1926': known, 'Aged_65_and_over_pct_1926': share(old, known)})
     assert len(out) == 3048 and [sum(r[c] for r in out) for c in ('Population_1926', 'Males_1926', 'Females_1926')] == [2971992, 1506889, 1465103]
     return out
 
@@ -78,29 +91,30 @@ WORDS = ['ded', 'irish free state', '1926']
 
 def statistics():
     """The words a reader sees are the 1911 maps', with the year changed; what is new is a draft in data/owner-wording.json."""
-    def aged(slug, name, column, words, topic, breaks):
+    def aged(slug, name, column, base, counted, words, topic, breaks, **rest):
         return entry(
             f'roi-1926-{slug}-returns-ded', f'{name} 1926 (by District Electoral Division)', value=f'{column}_pct_1926', label=f'{name.removeprefix("People ").capitalize()} (%)',
-            columns=['District', 'County', f'{column}_1926', 'Age_answered_1926', 'Shown_with_1926', f'{column}_pct_1926'], keywords=[*words, *WORDS, 'national archives'], source=RETURNS, references=[STATEMENT],
+            columns=['District', 'County', f'{column}_1926', base, 'Shown_with_1926', f'{column}_pct_1926'], keywords=[*words, *WORDS, 'national archives'], source=RETURNS, references=[STATEMENT],
             **{**CSV, 'provider': 'The National Archives, Ireland'}, topic=topic, topicLabel=f'{name} (early censuses)', theme='age', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
-            numeratorColumn=f'{column}_1926', denominator={'column': 'Age_answered_1926', 'label': 'people whose age is known'}, noFigureNote='No figure, or fewer than ten people in the group.')
+            numeratorColumn=f'{column}_1926', denominator={'column': base, 'label': counted}, noFigureNote='No figure, or fewer than ten people in the group.', **rest)
     return [
         entry('roi-1926-population-density-ded', 'Population density 1926 (by District Electoral Division)', value='People_per_km2', label='People per km²',
               columns=['District', 'County', 'Population_1926', 'Acres', 'People_per_km2'], keywords=['population density', *WORDS], source=PRINT, **CSV, table='HCA25',
               topic='population-density-historic', topicLabel='Population density per km² (early censuses)', theme='population', unit='density', ramp='viridis', domain=[0.5, 50000], breaks=[15, 25, 35, 50, 100, 1000, 10000]),
         entry('roi-1926-female-share-ded', 'Female population share 1926 (by District Electoral Division)', value='Females_pct_1926', label='Female (%)',
               columns=['District', 'County', 'Males_1926', 'Females_1926', 'Population_1926', 'Females_pct_1926'], keywords=['female population share', 'women', 'sex', *WORDS], source=PRINT, **CSV, table='HCA25',
-              topic='female-share-historic', topicLabel='Female population share (early censuses)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
+              topic='female-share-historic', topicLabel='Female population share (1926)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
               numeratorColumn='Females_1926', denominator={'column': 'Population_1926', 'label': 'people'}),
-        aged('under-15', 'People aged under 15', 'Under_15', ['age', 'children'], 'under-15-historic', [23, 26, 28, 30, 32, 35]),
-        aged('aged-65', 'People aged 65 and over', 'Aged_65_and_over', ['age', 'older people'], 'aged-65-historic', [4, 6, 8, 10, 12, 15]),
+        aged('under-15', 'People aged under 15', 'Under_15', 'Under_15_or_not_1926', 'people known to be under 15 or not', ['age', 'children'], 'under-15-historic', [23, 26, 28, 30, 32, 35],
+             legendNote='Divisions are blank where the returns do not match the printed population, and some share one figure. Where no age can be read, the other answers on the form show whether someone is under 15.'),
+        aged('aged-65', 'People aged 65 and over', 'Aged_65_and_over', 'Age_answered_1926', 'people whose age is known', ['age', 'older people'], 'aged-65-historic', [4, 6, 8, 10, 12, 15]),
     ]
 
 
 if __name__ == '__main__':
     rows = divisions(Path(os.environ['CIVGRAPH_CENSUS_1926_DIR']))
     write_csv(TABLE, rows)
-    print('  no share under 15:', sum(r['Under_15_pct_1926'] is None for r in rows), '| none 65 and over:', sum(r['Aged_65_and_over_pct_1926'] is None for r in rows), '| no age at all:', [r['Geography'] for r in rows if r['Age_answered_1926'] is None])
+    print('  no share under 15:', sum(r['Under_15_pct_1926'] is None for r in rows), '| none 65 and over:', sum(r['Aged_65_and_over_pct_1926'] is None for r in rows), '| neither:', sum(r['Under_15_or_not_1926'] is None and r['Age_answered_1926'] is None for r in rows))
     made = statistics()
     OUT_ENTRIES.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT_ENTRIES.name}: {len(made)} statistics')

@@ -146,7 +146,7 @@
    "year": 1926,
    "table": "HCA25",
    "topic": "female-share-historic",
-   "topicLabel": "Female population share (early censuses)",
+   "topicLabel": "Female population share (1926)",
    "theme": "population",
    "unit": "percent",
    "ramp": "viridis",
@@ -182,7 +182,7 @@
     "District",
     "County",
     "Under_15_1926",
-    "Age_answered_1926",
+    "Under_15_or_not_1926",
     "Shown_with_1926",
     "Under_15_pct_1926"
    ],
@@ -257,11 +257,11 @@
    ],
    "numeratorColumn": "Under_15_1926",
    "denominator": {
-    "column": "Age_answered_1926",
-    "label": "people whose age is known"
+    "column": "Under_15_or_not_1926",
+    "label": "people known to be under 15 or not"
    },
    "noFigureNote": "No figure, or fewer than ten people in the group.",
-   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. Where no age can be read, the other answers on the form show whether someone is under 15."
   },
   {
    "id": "roi-1926-aged-65-returns-ded",
