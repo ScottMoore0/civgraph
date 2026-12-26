@@ -55,11 +55,11 @@ test('a small number is shown, and a share is its count over the people it is of
 
 test('ages are blank where the returns cannot give them, and the same in divisions filed together', () => {
   const without = (column) => rows.filter((r) => r[column] === '').map((r) => r.DED);
-  assert.deepEqual([without('Under_15_or_not_1926').length, without('Age_answered_1926').length], [10, 28]);
+  assert.deepEqual([without('Under_15_or_not_1926').length, without('Age_answered_1926').length], [9, 27]);
   // Clifden's ages were not copied, and Anglesborough lacks a townland's forms.
   for (const code of ['GW04005', 'LK06001']) assert.ok(without('Under_15_or_not_1926').includes(code) && without('Age_answered_1926').includes(code), code);
   const together = Map.groupBy(rows.filter((r) => r.Shown_with_1926), (r) => r.Shown_with_1926);
-  assert.equal(together.size, 5);
+  assert.equal(together.size, 6);
   for (const pair of together.values()) assert.equal(new Set(pair.map((r) => `${r.Under_15_1926} ${r.Under_15_or_not_1926} ${r.Aged_65_and_over_1926} ${r.Age_answered_1926}`)).size, 1);
 });
 
@@ -88,7 +88,7 @@ test('each townland and street has its people, under a division of the map', () 
   const people = places.rows.map((r) => num(r, 'People_counted_1926'));
   assert.ok(people.every((n) => n === null || n > 0));
   const blank = [...new Set(places.rows.filter((r) => r.People_counted_1926 === '').map((r) => r.DED))];
-  assert.deepEqual([people.filter((n) => n === null).length, blank.length], [112, 8]);
+  assert.deepEqual([people.filter((n) => n === null).length, blank.length], [100, 7]);
   // Those are divisions with no age figure either, and every other division's places add up to within a tenth of print.
   assert.ok(blank.every((code) => print[code].Under_15_or_not_1926 === ''));
   const counted = Map.groupBy(places.rows, (r) => print[r.DED].Shown_with_1926 || r.DED);
