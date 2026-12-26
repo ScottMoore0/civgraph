@@ -76,3 +76,26 @@ test('the ages are near the printed census: 29.2% under 15 and 9.1% aged 65 and 
 test('the table holds totals only: nothing of a person, a household, a townland or a language', () => {
   assert.ok(!header.some((column) => /Name|Townland|Street|Home|House|Irish|Religion|Head/i.test(column)), header.join());
 });
+
+// history_places_1926.py: every townland and street, and nothing but how many people were counted in it.
+test('each townland and street has its people, under a division of the map', () => {
+  const places = parseCsv(read('data/census/derived/roi-1926-place-people-2026-12-26.csv'));
+  assert.deepEqual(places.header, ['DED', 'Place', 'Geography', 'District', 'County', 'People_counted_1926']);
+  assert.equal(places.rows.length, 56886);
+  assert.equal(new Set(places.rows.map((r) => `${r.DED} ${r.Place}`)).size, 56886);
+  const print = Object.fromEntries(rows.map((r) => [r.DED, r]));
+  assert.ok(places.rows.every((r) => r.Place && print[r.DED]?.Geography === r.Geography));
+  const people = places.rows.map((r) => num(r, 'People_counted_1926'));
+  assert.ok(people.every((n) => n === null || n > 0));
+  const blank = [...new Set(places.rows.filter((r) => r.People_counted_1926 === '').map((r) => r.DED))];
+  assert.deepEqual([people.filter((n) => n === null).length, blank.length], [112, 8]);
+  // Those are divisions with no age figure either, and every other division's places add up to within a tenth of print.
+  assert.ok(blank.every((code) => print[code].Under_15_or_not_1926 === ''));
+  const counted = Map.groupBy(places.rows, (r) => print[r.DED].Shown_with_1926 || r.DED);
+  for (const [key, own] of counted) {
+    if (own.some((r) => r.People_counted_1926 === '')) continue;
+    const total = own.reduce((n, r) => n + num(r, 'People_counted_1926'), 0);
+    const printed = rows.filter((r) => (r.Shown_with_1926 || r.DED) === key).reduce((n, r) => n + num(r, 'Population_1926'), 0);
+    assert.ok(Math.abs(total - printed) <= printed / 10, key);
+  }
+});
