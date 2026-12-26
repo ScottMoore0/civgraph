@@ -25,7 +25,8 @@ export default {
    "ireland-local",
    "ireland-european",
    "ireland-president",
-   "limerick-mayor"
+   "limerick-mayor",
+   "udaras-na-gaeltachta"
   ],
   "contests": {
    "bodies": [

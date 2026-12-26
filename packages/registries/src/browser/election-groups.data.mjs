@@ -132,7 +132,8 @@ export default {
    "label": "Irish local",
    "bodies": [
     "ireland-local",
-    "limerick-mayor"
+    "limerick-mayor",
+    "udaras-na-gaeltachta"
    ],
    "icon": "irish-local"
   },

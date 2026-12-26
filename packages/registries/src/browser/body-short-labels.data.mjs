@@ -5,6 +5,7 @@ export default {
  "seanad-eireann": "Seanad",
  "dail-eireann": "Dáil",
  "ireland-local": "Irish local",
+ "udaras-na-gaeltachta": "Údarás na Gaeltachta",
  "irish-house-of-commons": "Irish Commons",
  "house-of-commons-of-the-united-kingdom": "UK House of Commons",
  "northern-ireland-assembly": "NI Assembly",
