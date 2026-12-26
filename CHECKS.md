@@ -223,6 +223,9 @@ These run only when someone names them. They are not part of any gate.
   against `src/libs/elections-app-vendor.json`; `test:unit` holds the same), and
   `check:elections-go-public` (`docs/tasks/elections-go-public.patch` still applies; run it before
   the owner's go-public review, not in a tier, since other work moves its context).
+- Real clicks on the map: `map-click-hit.spec.cjs` (in `test:browser:maps`: councils, parishes, small islands,
+  points and lines, by mouse and by touch) and `election-panel-values.spec.cjs` (in `test:browser:elections`: a
+  body and period each, an area whose name is ambiguous, the panel's votes against the records).
 - **The owner's wording (22 Dec 2026, w62-1901-cork).** `check:owner-wording`
   (`scripts/check/rules/owner-wording.mjs`) fails while any text in `data/owner-wording.json` is a
   draft the owner has not approved, or has changed since he approved it; `--list` prints them.
