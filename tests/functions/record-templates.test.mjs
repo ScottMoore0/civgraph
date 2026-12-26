@@ -15,7 +15,7 @@ import { toHtmlString } from '@civgraph/core/html.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
 import { partyBody, partyLeaders, profileDateText, profileDateWithEvent } from '@civgraph/ui/templates/records/party.js';
-import { catalogueDescription, sourceBody } from '@civgraph/ui/templates/records/source.js';
+import { catalogueDescription, relatedRecords, sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';
 import { holdersByDate, officeBody } from '@civgraph/ui/templates/records/office.js';
 import { downloadName, mapBody, mapFiles, mapYears } from '@civgraph/ui/templates/records/map.js';
@@ -664,6 +664,12 @@ test('page facts: sources by publisher, card references, neighbours, publisher l
     { name: 'Someone Else', href: '' },
   ]);
   assert.deepEqual(publisherLinks(['OSNI Open Data'], ['osni']), [{ name: 'OSNI Open Data', href: '/browse/publishers/osni' }], 'one provider, one link');
+});
+
+test('related records: each once, the linked one kept, and no guess by word match (No. of Children Referred for Domestic Adoption: Ulsterbus routes)', () => {
+  const map = { kind: 'browse-map', id: 'a', title: 'Adult Learning Centres' };
+  assert.deepEqual(relatedRecords([{ ...map, kind: 'database-map' }, map, { kind: 'browse-map', id: 'b', title: 'Ulsterbus & Goldliner Bus Routes', score: 0.18 }]), [map]);
+  assert.deepEqual(relatedRecords(undefined), []);
 });
 
 test('a map\'s tile address is shown to copy, and is neither a link nor a file to download', () => {
