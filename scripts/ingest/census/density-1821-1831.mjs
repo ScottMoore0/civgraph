@@ -7,6 +7,9 @@
  * (-barony-areas.csv and -parish-areas.csv: km2 is the ground of the boundary, without Lough Neagh).
  * A parish or barony whose bounds were not then what our map draws is in the areas files with shown "no" and has
  * no figure here; its people are in the Census Explorer's tables. Areas returned together share one figure.
+ * Parishes changed barony between the counts and the map's boundaries (6 & 7 Will. IV c. 84 and later Acts): such a
+ * printed row is counted in the barony that has its ground on the map (rows_added), not in the one it was returned
+ * in (rows_left_out). A row in neither shown barony is inside a city the boundary file leaves out.
  *
  *   node scripts/ingest/census/density-1821-1831.mjs      then npm run build:owner-notes and build:data-entries
  */
@@ -19,11 +22,11 @@ import { MEASURES, baronyName, csvOf, figure, placeName } from './explorer-irela
 
 /** @typedef {import('./explorer-ireland.mjs').PrintedRow} PrintedRow */
 /** @typedef {import('./explorer-ireland.mjs').BaronyRow} BaronyRow */
-/** @typedef {{ census: string, baronies: string, civ_fid: string, map_names: string, km2: string, shown: string, why: string }} BaronyArea */
+/** @typedef {{ census: string, baronies: string, civ_fid: string, map_names: string, km2: string, shown: string, why: string, rows_added: string, rows_left_out: string }} BaronyArea */
 /** @typedef {{ census: string, rows: string, area_id: string, map_names: string, land_km2: string, shown: string, matched_by: string }} ParishArea */
 
 const YEARS = [1821, 1831];
-const EDITION = '2026-12-26';
+const EDITION = '2026-12-26-2';
 const SHOWN = ['persons', 'males', 'females', 'families', 'houses_inhabited', 'houses_uninhabited', 'houses_building'];
 const ABSTRACTS = /** @type {Record<number, { title: string, url: string }>} */ ({
   1821: { title: 'Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
@@ -50,8 +53,23 @@ const together = (values) => [...new Set(values)].join(', ');
 /** @param {number} year */
 const measureColumns = (year) => SHOWN.map((measure) => `${{ persons: 'Population' }[measure] ?? /** @type {string} */ (MEASURES[measure]).replace(/ /g, '_')}_${year}`);
 
-/** One line for each barony boundary. @param {BaronyArea[]} areas @param {BaronyRow[]} baronies @param {number} year */
-export function baronyLines(areas, baronies, year) {
+/** The parts less the rows left out. @param {Record<string, string>[]} parts @param {Record<string, string>[]} less @param {string} measure */
+const net = (parts, less, measure) => {
+  const [sum, out] = [total(parts, measure), total(less, measure)];
+  return sum === '' || out === '' ? '' : String(Number(sum) - Number(out));
+};
+
+/** The baronies as printed, with the places counted elsewhere and those counted here: "Idrone East − Clonegoose". @param {string} printed @param {PrintedRow[]} added @param {PrintedRow[]} less */
+const composed = (printed, added, less) => [printed, ...[...new Set(less.map((r) => r.name))].map((name) => `− ${name}`), ...[...new Set(added.map((r) => r.name))].map((name) => `+ ${name}`)].join(' ');
+
+/** One line for each barony boundary. @param {BaronyArea[]} areas @param {BaronyRow[]} baronies @param {PrintedRow[]} rows @param {number} year */
+export function baronyLines(areas, baronies, rows, year) {
+  const row = new Map(rows.filter((r) => Number(r.census) === year).map((r) => [r.row, r]));
+  const rowsOf = (/** @type {string} */ ids) => ids.split(' ').filter(Boolean).map((id) => {
+    const found = row.get(id);
+    if (!found) throw new Error(`${year} row ${id}: not in the readings`);
+    return found;
+  });
   const by = new Map(baronies.filter((b) => Number(b.census) === year).map((b) => [`${b.county}|${b.barony}`, b]));
   const lines = [['civ_fid', 'Geography', 'County', `Barony_${year}`, ...measureColumns(year), `People_per_km2_${year}`, 'Area_km2', 'Pages']];
   for (const area of areas.filter((a) => Number(a.census) === year && a.shown === 'yes')) {
@@ -60,9 +78,12 @@ export function baronyLines(areas, baronies, year) {
       if (!barony) throw new Error(`${year} ${key}: no such barony in the readings`);
       return barony;
     });
+    const [added, less] = [rowsOf(area.rows_added), rowsOf(area.rows_left_out)];
+    for (const r of less) if (!parts.some((p) => p.county === r.county && p.barony === r.barony)) throw new Error(`${year} row ${r.row} (${r.name}) is not in ${area.baronies}`);
+    const figureOf = (/** @type {string} */ m) => net([...parts, ...added], less, m);
     const names = area.map_names.split(';');
-    area.civ_fid.split(';').forEach((fid, i) => lines.push([fid, baronyLabel(String(names[i])), together(parts.map((p) => p.county)), parts.map((p) => (parts.every((q) => q.county === p.county) ? p.barony : baronyName(p))).join(', '),
-      ...SHOWN.map((m) => total(parts, m)), density(total(parts, 'persons'), area.km2), area.km2, together(parts.map((p) => p.pages))]));
+    area.civ_fid.split(';').forEach((fid, i) => lines.push([fid, baronyLabel(String(names[i])), together(parts.map((p) => p.county)), composed(parts.map((p) => (parts.every((q) => q.county === p.county) ? p.barony : baronyName(p))).join(', '), added, less),
+      ...SHOWN.map(figureOf), density(figureOf('persons'), area.km2), area.km2, together([...parts.map((p) => p.pages), ...added.map((r) => r.page)])]));
   }
   return lines;
 }
@@ -120,7 +141,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const year of YEARS) {
     for (const level of /** @type {const} */ (['barony', 'parish'])) {
       const csv = `data/census/derived/ireland-${year}-${level}-${EDITION}.csv`;
-      const lines = level === 'barony' ? baronyLines(baronyAreas, baronies, year) : parishLines(parishAreas, rows, year);
+      const lines = level === 'barony' ? baronyLines(baronyAreas, baronies, rows, year) : parishLines(parishAreas, rows, year);
       writeFileSync(path.join(REPO_ROOT, csv), csvOf(lines));
       const missing = baronyAreas.filter((a) => Number(a.census) === year && a.shown !== 'yes').flatMap((a) => a.baronies.split(';')).map((key) => { const [county = '', barony = ''] = key.split('|'); return baronyName({ county, barony }); });
       entries.push(statistic(year, level, csv, level === 'barony'

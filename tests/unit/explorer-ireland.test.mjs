@@ -92,15 +92,33 @@ test('the density tables: each area once, its people those of the printed rows, 
     const { header, rows: lines } = parseCsv(readFileSync(entry.csv, 'utf8'));
     for (const column of [entry.valueColumn, entry.csvKeyColumn, ...entry.tableColumns]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
     assert.equal(new Set(lines.map((r) => r[entry.csvKeyColumn])).size, lines.length, entry.id);
-    const made = level === 'barony' ? baronyLines(areas.barony, baronies, year) : parishLines(areas.parish, rows, year);
+    const made = level === 'barony' ? baronyLines(areas.barony, baronies, rows, year) : parishLines(areas.parish, rows, year);
     assert.deepEqual(lines.map((r) => header.map((h) => r[h])), made.slice(1).map((l) => l.map(String)));
     const used = areas[level].filter((a) => a.census === String(year)).flatMap((a) => (level === 'barony' ? a.baronies.split(';') : a.rows.split(' ')));
     assert.equal(new Set(used).size, used.length, entry.id);
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-2.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
+});
+
+test('a parish that changed barony is counted with its ground: out of one barony, into one other at most', () => {
+  for (const census of ['1821', '1831']) {
+    const of = areas.barony.filter((a) => a.census === census);
+    const home = new Map(rows.filter((r) => r.census === census).map((r) => [r.row, of.find((a) => a.baronies.split(';').includes(`${r.county}|${r.barony}`))]));
+    const [added, less] = ['rows_added', 'rows_left_out'].map((k) => of.flatMap((a) => a[k].split(' ').filter(Boolean)));
+    for (const list of [added, less]) assert.equal(new Set(list).size, list.length);
+    for (const row of added) assert.ok(less.includes(row) || home.get(row).shown === 'no', `${census} ${row}: counted twice`);
+    // Every printed barony is in the file once, so together they make the country.
+    const total = of.flatMap((a) => a.baronies.split(';')).reduce((sum, key) => sum + Number(baronies.find((b) => b.census === census && `${b.county}|${b.barony}` === key).persons), 0);
+    assert.equal(total, census === '1821' ? 6801827 : 7767401);
+    const shown = baronyLines(areas.barony, baronies, rows, Number(census)).slice(1);
+    assert.equal(shown.length, 333);
+  }
+  const idrone = baronyLines(areas.barony, baronies, rows, 1831).find((l) => l[1] === 'Idrone East');
+  assert.deepEqual([idrone[3], idrone[4]], ['Idrone East − Clonegoose − Borris', String(19694 - 671 - 1723)]);
+  assert.throws(() => baronyLines(areas.barony.map((a) => (a.map_names === 'IDRONE EAST' ? { ...a, rows_left_out: '40.31' } : a)), baronies, rows, 1831), /is not in Carlow/);
 });
 
 test('a barony named in capitals on the map reads as a name', () => {
