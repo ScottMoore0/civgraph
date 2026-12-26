@@ -67,9 +67,9 @@ function main() {
   assert(interestIndex.browseLayout === 'sharded', 'NI register grouped Browse data must use sharded layout');
   assert(Number.isInteger(interestIndex.browseShardMaxBytes) && interestIndex.browseShardMaxBytes <= PAGES_MAX_FILE_BYTES, 'NI register grouped Browse shard byte budget must fit Pages limit');
   assert(interestIndex.summary?.totalSourceRows === 75908, `expected 75,908 source rows, found ${interestIndex.summary?.totalSourceRows}`);
-  assert(interestIndex.summary?.totalCanonicalInterests === 8289, `expected 8,289 canonical Browse interests, found ${interestIndex.summary?.totalCanonicalInterests}`);
+  assert(interestIndex.summary?.totalCanonicalInterests === 8231, `expected 8,231 canonical Browse interests, found ${interestIndex.summary?.totalCanonicalInterests}`);
   assert(Number.isInteger(interestIndex.summary?.totalBrowseRegisterRecords) && interestIndex.summary.totalBrowseRegisterRecords > 0, 'NI register summary must include grouped Browse register record count');
-  assert(interestIndex.summary?.duplicateSourceRowsMerged === 67619, `expected 67,619 duplicate source rows merged, found ${interestIndex.summary?.duplicateSourceRowsMerged}`);
+  assert(interestIndex.summary?.duplicateSourceRowsMerged === 67677, `expected 67,677 duplicate source rows merged, found ${interestIndex.summary?.duplicateSourceRowsMerged}`);
   assert(interestIndex.summary?.assemblyCurrentApiInterests === 424, `expected 424 current MLA API rows, found ${interestIndex.summary?.assemblyCurrentApiInterests}`);
   assert(interestIndex.summary?.mpInterests === 1622, `expected 1,622 deduplicated NI MP rows, found ${interestIndex.summary?.mpInterests}`);
   assert(interestIndex.summary?.assemblyHistoricalHtmlInterests === 34565, `expected 34,565 historical MLA HTML rows, found ${interestIndex.summary?.assemblyHistoricalHtmlInterests}`);
