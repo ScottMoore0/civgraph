@@ -94,12 +94,12 @@ test('the density tables: each area once, its people those of the printed rows, 
     assert.equal(new Set(lines.map((r) => r[entry.csvKeyColumn])).size, lines.length, entry.id);
     const made = level === 'barony' ? baronyLines(areas.barony, baronies, rows, year) : parishLines(areas.parish, corrected(rows, file('corrections')), year);
     assert.deepEqual(lines.map((r) => header.map((h) => r[h])), made.slice(1).map((l) => l.map(String)));
-    const used = areas[level].filter((a) => a.census === String(year)).flatMap((a) => (level === 'barony' ? a.baronies.split(';') : a.rows.split(' ')));
+    const used = areas[level].filter((a) => a.census === String(year)).flatMap((a) => (level === 'barony' ? a.baronies.split(';').filter(Boolean) : a.rows.split(' ')));
     assert.equal(new Set(used).size, used.length, entry.id);
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-4.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-5.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
 });
 
@@ -131,6 +131,28 @@ test('no parish is shown on its name alone, each printed row is used once, and p
   assert.equal(barnane.map_names, 'Barnane-Ely;Killoskehan;Borrisnafarney');
 });
 
+test('1821 and 1831: a printed row is with the parish whose ground it is, not the one its place in the list or its name suggests', () => {
+  const at = (census, names) => areas.parish.filter((a) => a.census === census && a.map_names === names);
+  const people = (census, names) => at(census, names).map((a) => a.rows.split(' ').reduce((sum, row) => sum + Number(rows.find((r) => r.census === census && r.row === row).persons), 0));
+  for (const [census, names, figure] of [
+    // Carrick-on-Bannow is in Bannow; Kilcommon in Erris had been given Kilcummin's row; Dungarvan lacked a part.
+    ['1831', 'Bannow', 2188], ['1831', 'Carrick', 1054], ['1831', 'Kilcommon', 13667], ['1831', 'Kilcummin', 2653], ['1831', 'Dungarvan', 12450],
+    ['1821', 'Bannow', 2047], ['1821', 'Carrick', 956], ['1821', 'Kilcommon', 10320], ['1821', 'Kilcummin', 2315], ['1821', 'Dungarvan', 10142],
+    // The Grange of Doagh is with Ballyeaston in both years; St Doulagh's is in the Balgriffin of the map (the Gazetteer's 604).
+    ['1831', 'Ballycor;Grange of Doagh;Rashee', 5892], ['1821', 'Ballycor;Grange of Doagh;Rashee', 5290], ['1831', 'Balgriffin', 604],
+    // The census prints a row of Whitechurch twice, and Tara Hill apart from Kilkevin: its own notes give the whole parishes.
+    ['1831', 'Whitechurch', 2856], ['1831', 'Kilcavan', 2593],
+    // Notes in the 1821 census: Clones takes in Ballytraboyne, Kilgeever Inishbofin, and part of Myshall is counted in Fennagh.
+    ['1821', 'Clones', 20167], ['1821', 'Inishbofin;Kilgeever', 10243], ['1821', 'Ardoyne;Fennagh;Myshall', 6911],
+    // The Commissioners of 1834 divide the same total in another way: 5,218 and 1,491.
+    ['1831', 'Killea;Templemore', 5218 + 1491], ['1831', 'Killowen', 928 + 1978],
+  ]) assert.ok(people(census, names).includes(figure), `${census} ${names}`);
+  // Parishes joined in one year for a boundary that moved are joined in the other.
+  for (const names of ['Ardstraw;Urney', 'Currin;Drummully;Galloon', 'Clogher;Errigal Trough']) for (const census of ['1821', '1831']) assert.deepEqual(at(census, names).map((a) => a.shown), ['yes']);
+  // Rows that hold more, or less, than the parish on the map show nothing in either year.
+  for (const names of ['Killahan', 'Derrybrusk', 'Bailieborough']) for (const census of ['1821', '1831']) assert.ok(at(census, names).every((a) => a.shown === 'no'), `${census} ${names}`);
+});
+
 test('a parish that changed barony is counted with its ground: out of one barony, into one other at most', () => {
   for (const census of ['1821', '1831']) {
     const of = areas.barony.filter((a) => a.census === census);
@@ -139,10 +161,12 @@ test('a parish that changed barony is counted with its ground: out of one barony
     for (const list of [added, less]) assert.equal(new Set(list).size, list.length);
     for (const row of added) assert.ok(less.includes(row) || home.get(row).shown === 'no', `${census} ${row}: counted twice`);
     // Every printed barony is in the file once, so together they make the country.
-    const total = of.flatMap((a) => a.baronies.split(';')).reduce((sum, key) => sum + Number(baronies.find((b) => b.census === census && `${b.county}|${b.barony}` === key).persons), 0);
+    const total = of.flatMap((a) => a.baronies.split(';').filter(Boolean)).reduce((sum, key) => sum + Number(baronies.find((b) => b.census === census && `${b.county}|${b.barony}` === key).persons), 0);
     assert.equal(total, census === '1821' ? 6801827 : 7767401);
     const shown = baronyLines(areas.barony, baronies, rows, Number(census)).slice(1);
-    assert.equal(shown.length, 333);
+    assert.equal(shown.length, 334);
+    // Kilculliheen is one parish, printed under Waterford city: the whole of it is the barony our map draws.
+    assert.deepEqual(shown.find((l) => l[1] === 'Kilculliheen').slice(2, 5), ['Waterford City', 'Kilculliheen', census === '1821' ? '1085' : '1353']);
   }
   const idrone = baronyLines(areas.barony, baronies, rows, 1831).find((l) => l[1] === 'Idrone East');
   assert.deepEqual([idrone[3], idrone[4]], ['Idrone East − Clonegoose − Borris', String(19694 - 671 - 1723)]);
