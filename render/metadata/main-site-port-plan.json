@@ -28263,12 +28263,12 @@
       "aliasTargetLayerId": null,
       "bounds": [
         [
-          51.4199027,
-          -10.5803779
+          51.4198973,
+          -10.6812354
         ],
         [
-          55.3829318,
-          -5.9945041
+          55.4469322,
+          -5.9962778
         ]
       ],
       "style": {
@@ -28280,10 +28280,16 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland.fgb"
+          "file": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland_2026-12-25.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null

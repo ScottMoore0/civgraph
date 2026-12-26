@@ -1,5 +1,5 @@
 // Tailte Eireann / Ordnance Survey boundary derivations: the 1920s NI DED files and the county
-// electoral divisions drawn from them.
+// electoral divisions drawn from them; and the outline of the Republic, joined from Tailte's counties.
 import { definePlugin } from '@civgraph/intake/plugins.mjs';
 
 const ED = 'data/maps/electoral-divisions';
@@ -45,15 +45,19 @@ const LARNE_DISTRICTS = [
 
 export default definePlugin({
   id: 'tailte-osi',
-  title: 'NI DED and county electoral division derivations',
+  title: 'NI DED and county electoral division derivations, and the outline of the Republic',
   kinds: ['maps'],
   personalData: { contains: false, handling: 'none' },
   sources: [
     { id: 'civgraph-deds-1920s', title: "Civgraph's 1920s Northern Ireland DED layers (ded-1925-06-24, ded-1930-04-01)", rights: 'CC-BY', licence: 'CC BY 4.0 (from Tailte Eireann / OSi electoral divisions)' },
     { id: 'belfast-gazette-128', title: 'Belfast Gazette issue 128, 7 Dec 1923, pp. 536-540 (county electoral division orders)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/128', rights: 'OGL', licence: 'Open Government Licence' },
+    { id: 'tailte-counties-2019', title: 'Counties - National Statutory Boundaries - 2019', publisher: 'Tailte Éireann', url: 'https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019', rights: 'CC-BY', licence: 'CC BY 4.0' },
     { id: 'census-ni-1926', title: 'Census of Northern Ireland 1926, Topographical Index and General Report', publisher: 'HMSO Belfast', rights: 'facts-with-citation' },
   ],
-  inputs: { srcDir: { default: ED, description: 'folder holding the published DED files' } },
+  inputs: {
+    srcDir: { default: ED, description: 'folder holding the published DED files' },
+    counties: { default: 'data/maps/baronies-parishes/Counties_Ireland.fgb', description: 'the Counties of Ireland map: Tailte Éireann\'s 26 counties of 2019, unaltered, with the six of Northern Ireland' },
+  },
   steps: {
     'newcastle-merge': {
       title: 'Merge Newcastle North and South into one DED in the 1920s NI DED files and their LODs',
@@ -78,6 +82,10 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/tailte-osi/county_eds_1911_ids.py', '--src-dir', '{input:srcDir}'],
       outputs: [`${ED}/County_Electoral_Divisions_1911_v3.fgb`, `${CACHE}/county-ed-1911.fgb`],
       needs: [`${ED}/County_Electoral_Divisions_1911_v2.fgb`],
+    },
+    'roi-outline': {
+      title: 'Join Tailte Éireann\'s 26 counties into the outline of the Republic (roi-1938); needs geopandas',
+      argv: ['python', 'scripts/ingest/tailte-osi/roi_outline.py', '--counties', '{input:counties}', '--out', `{out:${CACHE}/roi-1938-2026-12-25.fgb}`],
     },
     'county-eds-1924': {
       title: 'Draw the county electoral divisions of the December 1923 schemes from the 1930 DEDs',

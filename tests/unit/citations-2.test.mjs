@@ -53,7 +53,8 @@ test('S08: a contest lists its own citations, not the whole-article ones', async
 test('P07: descriptions name their author, and the catalogue credits it under each', () => {
   const descriptions = JSON.parse(readFileSync(new URL('../../data/catalogue/descriptions.json', import.meta.url), 'utf8'));
   assert.equal(descriptions.author, 'Phelim Birch');
-  assert.equal(descriptions.rows['census-itl-regions'], undefined, 'the ITL Regions text is removed');
+  // The first ITL Regions text was removed; Phelim Birch's wording of the owner's own is credited to the owner (26 Dec 2026).
+  assert.equal(descriptions.rows['census-itl-regions'].by, 'Scott Moore', 'ITL Regions is not credited to the document\'s author');
   const html = aboutHtml({ text: ['A paragraph.'], by: 'Phelim Birch' });
   assert.match(html, /<p class="cn-about__by">Description: Phelim Birch<\/p><\/div>$/);
   assert.doesNotMatch(aboutHtml({ text: ['A paragraph.'] }), /Description:/);
