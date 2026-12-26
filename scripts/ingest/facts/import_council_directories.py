@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_journal_offices import tenure_id   # noqa: E402
 from import_ulster_directories import COUNTIES, COUNTY_OFFICES, OFFICES_FILE, RENAMED, REPO, TENURES_DIR, council_name, in_place, renamed   # noqa: E402
-from council_facts import held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
+from council_facts import current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
 
 REGISTRY_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'person_registry.json')
 OUT_FILE = os.path.join(TENURES_DIR, 'council-directories.json')
@@ -140,18 +140,19 @@ def main():
         rows = json.load(fh)
 
     stood = {k: str(e['personId']) for e in json.load(open(REGISTRY_FILE, encoding='utf-8'))['entities'] for k in e.get('sourceIds') or []}
+    current = current_ids()
     ids, n, room = {}, 0, [i for a, b in BLOCKS for i in range(a, b + 1)]
     if len(rows['people']) > len(room):
         sys.exit('FAIL: more people than the blocks hold')
     for p in rows['people']:
         if p['id']:
-            ids[p['key']] = p['id']
+            ids[p['key']] = current(p['id'])
             n += bool(p.get('reserved'))   # registered once, since joined to a person held: the number stays his, unused
             continue
         ids[p['key']] = str(room[n])
         n += 1
         if p.get('candidacy') in stood:   # the number stays his, unused, so no other person's moves
-            p['id'] = ids[p['key']] = stood[p['candidacy']]
+            p['id'] = ids[p['key']] = current(stood[p['candidacy']])
             p['how'] = CANDIDATE
     people = {p['key']: p for p in rows['people']}
 

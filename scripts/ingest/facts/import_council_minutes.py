@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_journal_offices import tenure_id   # noqa: E402
 from import_ulster_directories import OFFICES_FILE, TENURES_DIR, in_place   # noqa: E402
-from council_facts import held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
+from council_facts import current_ids, held_elsewhere, matched_by, offices_before, registered, undated_office, write_step   # noqa: E402
 from import_irish_parliament import precision   # noqa: E402
 
 OUT_FILE = os.path.join(TENURES_DIR, 'council-minute-books.json')
@@ -80,13 +80,14 @@ def office_of(oid, districts):
 
 
 def numbers(people):
-    """key -> person id: the person held, or the next number of his council's run"""
+    """key -> person id: the person held, by the number he has now, or the next number of his council's run"""
+    current = current_ids()
     ids, following = {}, {c: v[3] for c, v in COUNCILS.items()}
     ends = [*sorted(following.values())[1:], REGISTER_TO + 1]
     end_of = dict(zip(sorted(following, key=following.get), ends))
     for p in people:
         if p['id']:
-            ids[p['key']] = p['id']
+            ids[p['key']] = current(p['id'])
             following[p['key'].split(':')[0]] += bool(p.get('reserved'))   # registered once, since joined to a person held: the number stays his, unused
             continue
         council = p['key'].split(':')[0]

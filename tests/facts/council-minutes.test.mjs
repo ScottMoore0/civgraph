@@ -72,3 +72,13 @@ test('every office has its council', () => {
     assert.ok(o && offices.institutions.some((/** @type {any} */ i) => i.id === o.institution), id);
   }
 });
+
+test('no term is held by a number an accepted join retired', () => {
+  const [head, ...rows] = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/);
+  assert.match(head, /^keep,drop,/);
+  const retired = new Set(rows.map((r) => r.split(',')[1]));
+  assert.ok(retired.has('122928') && retired.has('122840'), 'Denis Cogan, Hugh Law');
+  for (const file of ['council-minute-books', 'council-directories']) {
+    assert.deepEqual(json(`data/offices/tenures/${file}.json`).tenures.filter((/** @type {any} */ t) => retired.has(t.personId)), [], file);
+  }
+});
