@@ -5,15 +5,16 @@
  * and writes the answer on its row (`watch.seen`). It downloads nothing
  * (packages/intake/src/source-watch.mjs says what is asked and how politely).
  *
- *   npm run holdings:watch                    ask the sources whose month, quarter or year is up
+ *   npm run holdings:watch                    ask the sources whose week, month, quarter or year is up
  *   npm run holdings:watch -- --list          what it would ask, and what it knows; no request
  *   npm run holdings:watch -- --ids a,b       ask these now, due or not
  *   npm run holdings:watch -- --all           ask every source with a watch now
  *
- * A row is looked at when it has a `watch`; one marked by-hand is only listed. Each answer is
+ * A row is looked at when it has a `watch`; one marked by-hand is only listed, and one that needs no
+ * watch (a book, a past census) has its id under the list's `settled`. Each answer is
  * written as it comes, so a run that is stopped loses nothing.
  */
-import { readMaster } from '../lib/holdings.mjs';
+import { readMaster, watchDecisions } from '../lib/holdings.mjs';
 import { updateMaster } from '../lib/holdings-write.mjs';
 import { afterLook, isDue, newVersion, watcher } from '@civgraph/intake/source-watch.mjs';
 
@@ -36,8 +37,14 @@ const chosen = sources.filter((s) => s.watch && s.watch.how !== 'by-hand' && (id
 
 /** @param {import('../lib/holdings.mjs').Watch | undefined} w */
 const state = (w) => (w?.seen ? `${w.seen.value} (seen ${w.seen.date}${w.seen.held ? `; held ${w.seen.held}` : ''})${newVersion(w) ? '  NEW VERSION' : ''}` : 'never asked');
+/** How many sources are asked, looked at by hand, need no watch, or have had no decision. */
+function sayDecisions() {
+  const { asked, byHand, settled, undecided } = watchDecisions(/** @type {NonNullable<typeof held>} */ (held).master);
+  console.log(`${sources.length} sources: ${asked.length} asked by this program, ${byHand.length} by hand, ${settled.length} settled (need no watch), ${undecided.length} not decided${undecided.length ? `: ${undecided.slice(0, 20).map((s) => s.id).join(', ')}${undecided.length > 20 ? ', ...' : ''}` : ''}.`);
+}
 if (has('--list')) {
   for (const s of sources) if (s.watch) console.log(`${s.watch.how === 'by-hand' ? 'by hand' : chosen.includes(s) ? 'ask    ' : 'not due'}  ${s.id}  ${s.watch.how === 'by-hand' ? s.watch.note ?? '' : `${s.watch.how} ${s.watch.url}  ${state(s.watch)}`}`);
+  sayDecisions();
   console.log(`${chosen.length} would be asked. No request was made.`);
   process.exit(0);
 }
@@ -63,4 +70,5 @@ for (const s of chosen) {
   console.log(`${s.id}: ${look.kind === 'answer' ? state(result) : `${look.kind}: ${look.why}`}`);
 }
 console.log(`holdings-watch: ${run.asked()} requests; ${count.answer} answered, ${count.barred + count.refused} now by hand, ${count.failed + count.skipped} without an answer. Nothing was downloaded.`);
+sayDecisions();
 if (fresh.length) console.log(`New versions:\n  ${fresh.join('\n  ')}`);

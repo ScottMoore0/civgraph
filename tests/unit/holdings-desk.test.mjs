@@ -127,6 +127,7 @@ test('new versions: newer than ours, and the ones to look at by hand', () => {
   assert.deepEqual(list.groups[0].items.map((i) => i.text), ['Now: 20 December 2026. Ours: 1 December 2026.', 'Now: v12. Ours: not recorded.']);
   assert.equal(list.groups[1].items[0].when, 'Every three months');
   assert.match(desk([row('none')]).of('versions').missing, /No source is being watched/);
+  assert.match(desk([row('book'), row('none')], { settled: [{ why: 'finished', ids: ['book'] }] }).of('versions').intro, /1 need no watching.*1 are not decided/);
 });
 
 const used = (month = '2026-12') => ({ asOf: TODAY, sources: [{ id: 'a', state: 'used', found: {}, examples: ['citations: x/1973/y.json'], words: '3 contests', differs: 'the list says no' }], unused: { month, picks: [{ id: 'a', use: 'A use', size: 'S', needs: 'A look' }] } });

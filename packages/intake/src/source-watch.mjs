@@ -10,6 +10,13 @@
  *             in its first MAX_BYTES
  *   arcgis    an ArcGIS layer, service or item as JSON: when its data or details last changed
  *   version   a small JSON answer about a product: its `version`
+ *   json      the same of any key, named by the watch's `key`: its latest date, else its first value
+ *   feed      an RSS or Atom feed: the date of its newest entry
+ *   links     a release page: how many files it links to, and a short checksum of their addresses,
+ *             so a file added, renamed or taken away shows and a change of wording does not. With a
+ *             `key`, the links that contain it instead, for a page that leads to pages
+ *   page      a page that prints its date: the latest date just after the words in `key`
+ *   text      a small file with no date of its own: a short checksum of its text
  *   by-hand   never asked by a program
  *
  * Politeness (owner's rules): one request at a time with a pause between, robots.txt read first for
@@ -19,6 +26,7 @@
  *
  * The network is injected (`deps.fetch`, `deps.sleep`), so all of this is tested without one.
  */
+import { createHash } from 'node:crypto';
 import { crawlHeaders } from '@civgraph/config/node';
 import { isRefusal, looksLikeChallenge } from './crawl-guard.mjs';
 
@@ -28,15 +36,17 @@ const TIMEOUT_MS = 45_000;
 /** Far more than any of these answers; a list or a file by mistake stops here. */
 export const MAX_BYTES = 2_000_000;
 const MAX_HOPS = 4;
+/** The kinds whose answer is read as text, not JSON. */
+const TEXT = Object.freeze(['pxstat', 'feed', 'links', 'page', 'text']);
 /** Hosts no program of ours asks: they refused, bar it, or the owner said so. Subdomains count. */
 export const NEVER_ASKED = Object.freeze([
   'data.gov.ie', 'townlands.ie', 'logainm.ie', 'britishnewspaperarchive.co.uk', 'irishnewsarchive.com',
   'irelandvotes.com', 'irelandelection.com',
 ]);
-const PERIOD_DAYS = Object.freeze({ month: 28, quarter: 85, year: 360 });
+const PERIOD_DAYS = Object.freeze({ week: 6, month: 28, quarter: 85, year: 360 });
 
 /** @typedef {{ date: string, value: string, held?: string, changed?: string }} Seen */
-/** @typedef {{ how: 'ckan' | 'arcgis' | 'http' | 'pxstat' | 'version' | 'by-hand', url?: string, every: 'month' | 'quarter' | 'year', note?: string, seen?: Seen }} Watch */
+/** @typedef {{ how: 'ckan' | 'arcgis' | 'http' | 'pxstat' | 'version' | 'json' | 'feed' | 'links' | 'page' | 'text' | 'by-hand', url?: string, key?: string, every: 'week' | 'month' | 'quarter' | 'year', note?: string, seen?: Seen }} Watch */
 /** @typedef {{ status: number, headers: { get: (name: string) => string | null }, body: ReadableStream<Uint8Array> | null }} Answer */
 /**
  * @typedef {object} WatchDeps
@@ -57,12 +67,17 @@ export const neverAsked = (host) => NEVER_ASKED.some((h) => host === h || host.e
 
 /** @typedef {{ allow: boolean, path: string }[]} RobotRules */
 
+/** The names a site bars Claude by. The weekly look is run by Claude, so they bind it, though no name is sent. */
+const CLAUDE = /claude|anthropic/i;
+
 /**
- * The rules of a robots.txt for a program that gives no name (the `*` groups), and its crawl delay.
+ * The rules of a robots.txt for some programs (by default the `*` groups, for one that gives no
+ * name), and its crawl delay.
  * @param {string} text
+ * @param {(agent: string) => boolean} [isUs]
  * @returns {{ rules: RobotRules, delayMs: number }}
  */
-export function readRobots(text) {
+export function readRobots(text, isUs = (agent) => agent === '*') {
   /** @type {RobotRules} */
   const rules = [];
   let delayMs = 0;
@@ -72,7 +87,7 @@ export function readRobots(text) {
     const [, field = '', value = ''] = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(raw.replace(/#.*/, '')) ?? [];
     const name = field.toLowerCase();
     if (name === 'user-agent') {
-      ours = (naming && ours) || value === '*';
+      ours = (naming && ours) || isUs(value);
       naming = true;
       continue;
     }
@@ -127,14 +142,37 @@ function valuesOf(v, key) {
   if (!v || typeof v !== 'object') return [];
   return Object.entries(v).flatMap(([k, x]) => (k === key ? [x] : valuesOf(x, key)));
 }
+/** @param {string} text */
+const shortSum = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
+const FILE = /\.(?:pdf|docx?|xlsx?|xlsm|ods|csv|zip|7z|json|geojson|gpkg|kmz|px|txt)$|\/getmedia\//i;
+/** What a page links to, once each, without what follows a `?` (often a new number at every visit): its files, or the links that contain `key`. @param {string} html @param {string} key */
+const pageLinks = (html, key) => [...new Set([...html.matchAll(/\bhref\s*=\s*["']([^"'?#]+)/gi)].map((m) => String(m[1])))].filter((to) => (key ? to.includes(key) : FILE.test(to))).sort();
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/**
+ * The latest date a page prints within 40 characters of some words: 5 December 2026, 05/12/2026 (the
+ * day first, as here) or 2026-12-05.
+ * @param {string} html @param {string} words
+ */
+function dateAfter(html, words) {
+  if (!words) return '';
+  const text = html.replace(/<script[\s\S]*?<\/script>|<[^>]*>|&nbsp;/gi, ' ').replace(/\s+/g, ' ');
+  const days = text.split(new RegExp(words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')).slice(1).flatMap((after) => {
+    const near = after.slice(0, 60);
+    const [, d, m = '', y] = /^.{0,40}?\b(\d{1,2})(?:st|nd|rd|th)? ([a-z]{3,9})\.?,? (\d{4})\b/i.exec(near) ?? /^.{0,40}?\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/.exec(near) ?? [];
+    const month = /^\d/.test(m) ? Number(m) : MONTHS.indexOf(m.slice(0, 3).toLowerCase()) + 1;
+    if (d && y && month >= 1 && month <= 12) return [`${y}-${String(month).padStart(2, '0')}-${d.padStart(2, '0')}`];
+    return /^.{0,40}?\b(\d{4}-\d{2}-\d{2})/.exec(near)?.slice(1) ?? [];
+  });
+  return days.sort().pop() ?? '';
+}
 /** @param {unknown[]} values */
 const newest = (values) => values.map(stamp).filter(Boolean).sort().pop() ?? '';
 
 /**
  * The version an answer gives, or '' when it gives none.
- * @param {Watch['how']} how @param {{ get: (name: string) => string | null }} headers @param {unknown} body of a GET: parsed, or as text for pxstat, whose list may be cut short
+ * @param {Pick<Watch, 'how' | 'key'>} watch @param {{ get: (name: string) => string | null }} headers @param {unknown} body of a GET: parsed, or as text for the kinds in TEXT (pxstat's list may be cut short)
  */
-export function versionOf(how, headers, body) {
+export function versionOf({ how, key = '' }, headers, body) {
   if (how === 'http') {
     const size = headers.get('content-length');
     const tag = headers.get('etag')?.replace(/^W\//, '').replace(/"/g, '');
@@ -143,7 +181,17 @@ export function versionOf(how, headers, body) {
   if (how === 'ckan') return newest(valuesOf(body, 'metadata_modified'));
   if (how === 'pxstat') return newest([...String(body).matchAll(/"updated"\s*:\s*"([^"]+)"/g)].map((m) => m[1]));
   if (how === 'arcgis') return newest([...valuesOf(body, 'dataLastEditDate'), ...valuesOf(body, 'lastEditDate'), ...valuesOf(body, 'modified')]);
-  if (how === 'version') return String(valuesOf(body, 'version').find((v) => typeof v === 'string' || typeof v === 'number') ?? '');
+  if (how === 'version' || how === 'json') {
+    const values = valuesOf(body, how === 'version' ? 'version' : key).filter((v) => typeof v === 'string' || typeof v === 'number');
+    // A count or a version number is not a date, though it could be read as one.
+    const dates = values.filter((v) => (typeof v === 'number' ? v > 1e11 : /\d{4}-\d{2}-\d{2}|\b[A-Z][a-z]{2} \d{4}\b/.test(v)));
+    return (how === 'json' && newest(dates)) || String(values[0] ?? '');
+  }
+  const text = String(body);
+  if (how === 'feed') return newest([...text.matchAll(/<(?:pubDate|published|updated|dc:date|lastBuildDate)>\s*([^<]+?)\s*</gi)].map((m) => m[1]));
+  if (how === 'links') { const files = pageLinks(text, key); return files.length ? `${files.length} ${key ? 'links' : 'files'}, ${shortSum(files.join('\n'))}` : ''; }
+  if (how === 'page') return dateAfter(text, key);
+  if (how === 'text') return text.trim() ? `sum ${shortSum(text.trim())}` : '';
   return '';
 }
 
@@ -178,7 +226,7 @@ async function smallText(answer, part) {
  * @param {WatchDeps} deps
  */
 export function watcher(deps) {
-  /** @type {Map<string, { rules: RobotRules, delayMs: number } | null>} null: robots.txt could not be read */
+  /** @type {Map<string, { rules: RobotRules, claude: RobotRules, delayMs: number } | null>} null: robots.txt could not be read */
   const robots = new Map();
   /** @type {Map<string, string>} host to why it was stopped */
   const stopped = new Map();
@@ -208,7 +256,8 @@ export function watcher(deps) {
         const rules = await robotsOf(url.origin);
         if (stopped.has(host)) return { stop: { kind: 'refused', why: `${host}: ${stopped.get(host)}` } };
         if (!rules) return { stop: { kind: 'failed', why: `${host}: robots.txt could not be read, so nothing was asked` } };
-        if (!robotsAllow(rules.rules, `${url.pathname}${url.search}`)) return { stop: { kind: 'barred', why: `${host}: robots.txt does not allow it` } };
+        const at = `${url.pathname}${url.search}`;
+        if (!robotsAllow(rules.rules, at) || !robotsAllow(rules.claude, at)) return { stop: { kind: 'barred', why: `${host}: robots.txt does not allow it` } };
         pauseMs = Math.min(MAX_PAUSE_MS, Math.max(MIN_PAUSE_MS, rules.delayMs));
       }
       const answer = await send(method, url);
@@ -231,11 +280,14 @@ export function watcher(deps) {
   async function robotsOf(origin) {
     const known = robots.get(origin);
     if (known !== undefined) return known;
-    /** @type {{ rules: RobotRules, delayMs: number } | null} */
+    /** @type {{ rules: RobotRules, claude: RobotRules, delayMs: number } | null} */
     let rules = null;
     try {
       const got = await ask('GET', `${origin}/robots.txt`, { forRobots: true });
-      if ('answer' in got && got.answer.status < 500) rules = got.answer.status === 200 ? readRobots(got.text) : { rules: [], delayMs: 0 };
+      if ('answer' in got && got.answer.status < 500) {
+        const text = got.answer.status === 200 ? got.text : '';
+        rules = { ...readRobots(text), claude: readRobots(text, (agent) => CLAUDE.test(agent)).rules };
+      }
     } catch { /* could not be read */ }
     robots.set(origin, rules);
     return rules;
@@ -252,9 +304,9 @@ export function watcher(deps) {
       if (got.answer.status !== 200) return { kind: 'failed', why: `HTTP ${got.answer.status}` };
       /** @type {unknown} */
       let body = got.text;
-      if (method === 'GET' && !pxstat) { try { body = JSON.parse(got.text); } catch { return { kind: 'failed', why: 'its answer is not JSON' }; } }
+      if (method === 'GET' && !TEXT.includes(watch.how)) { try { body = JSON.parse(got.text); } catch { return { kind: 'failed', why: 'its answer is not JSON' }; } }
       if (pxstat && !/^\s*\{/.test(got.text)) return { kind: 'failed', why: 'its answer is not JSON' };
-      const value = versionOf(watch.how, got.answer.headers, body);
+      const value = versionOf(watch, got.answer.headers, body);
       // A list cut short, or an empty one, may show nothing as late as the last look did.
       if (pxstat && watch.seen && value <= watch.seen.value) return { kind: 'answer', value: watch.seen.value };
       return value ? { kind: 'answer', value } : { kind: 'failed', why: 'its answer gives no date, size or version' };
