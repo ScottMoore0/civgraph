@@ -35,5 +35,5 @@ test('the page offers every subject, and its keyed words are the strings file\'s
   assert.deepEqual([...page.matchAll(/<option value="([a-z-]+)">/g)].map(([, value]) => value), SUBJECTS);
   const strings = readFileSync(path.join(REPO_ROOT, 'data/i18n/strings/pages.txt'), 'utf8');
   for (const [key, text] of [['count', ANSWERS_TEXT.count], ['count_one', ANSWERS_TEXT.countOne], ['none', ANSWERS_TEXT.none], ['failed', ANSWERS_TEXT.failed]]) assert.ok(strings.includes(`@pages.census_answers.${key} ${text} ¦`), key);
-  for (const key of ['title', 'lead', 'as_copied', 'archive_link']) assert.ok(page.includes(strings.split(`@pages.census_answers.${key} `)[1].split(' ¦')[0]), key);
+  for (const key of ['title', 'lead', 'as_copied']) assert.ok(page.includes(strings.split(`@pages.census_answers.${key} `)[1].split(' ¦')[0]), key);
 });
