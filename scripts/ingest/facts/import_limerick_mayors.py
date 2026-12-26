@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Load the mayors of Limerick, 1842-2008, from Matthew Potter's First Citizens of the Treaty City (2007).
+
+The owner's approval of 23 Dec 2026 ("Extract the facts and data from these in full, and for those appropriate to
+bring onto the website, bring them onto the website"; stream w65-potter-boundary). Facts only, each cited to its page:
+179 terms as mayor and 2 as deputy mayor, the dates of birth and death of the 113 holders, and an occupation where the
+book gives one. No sentence of the book is held.
+
+A holder is joined to a person Civgraph holds only on two facts besides the name (HELD gives them for each); the rest
+are registered from 915001, in the book's order. Of a holder alive when the book was printed only the YEAR of birth is
+taken, and no occupation: the prepared rows carry no more, and this step stops if they do. A date is written only where
+the person's page shows none.
+
+Inputs (outside the repository, prepared from the page images):
+  --people   people.csv: name, person_id, born, died, living_in_2007, occupation, page
+  --terms    terms.csv: name, office (mayor, deputy), start, end, began, ended, page
+Writes (with --write):
+  data/offices/tenures/books-limerick-mayors.json, data/offices/offices.json (one institution, two offices),
+  data/elections/persons/non-candidate-persons.json (915001-915099), reference-dates.json, reference-occupations.json
+
+A second run writes every file byte for byte.
+"""
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+OFFICES_FILE = os.path.join(REPO, 'data', 'offices', 'offices.json')
+TENURES_DIR = os.path.join(REPO, 'data', 'offices', 'tenures')
+OUT_FILE = os.path.join(TENURES_DIR, 'books-limerick-mayors.json')
+PERSONS = os.path.join(REPO, 'data', 'elections', 'persons')
+NONCAND_FILE = os.path.join(PERSONS, 'non-candidate-persons.json')
+DATES_FILE = os.path.join(PERSONS, 'reference-dates.json')
+OCC_FILE = os.path.join(PERSONS, 'reference-occupations.json')
+OFFICIAL_IDS_FILE = os.path.join(PERSONS, 'official-person-ids.json')
+CROSSWALK_FILE = os.path.join(PERSONS, 'official-person-crosswalk.json')
+WIKIDATA_FILE = os.path.join(PERSONS, 'wikidata-persons.json')
+REGISTER_FROM, REGISTER_TO = 915001, 915099   # this step's block of registered ids (frozen: never reused or moved)
+TAG = '@w65-limerick-mayors'
+SOURCE = 'potter-2007'
+WORK = 'First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007'
+AUTHOR = 'Matthew Potter'
+PUBLISHER = 'Limerick City Council'
+YEAR = 2007
+LIST_PAGES = '265-269'
+# The ids and names of w64-yearbooks, which files two of these terms from the Irish Almanac.
+INSTITUTION = {'id': 'council-limerick-city', 'name': 'Limerick City Council', 'kind': 'council', 'jurisdiction': 'ireland'}
+OFFICES = {'mayor': ('mayor-limerick-city', 'Mayor of Limerick', 'mayor'),
+           'deputy': ('deputy-mayor-limerick-city', 'Deputy Mayor of Limerick', 'deputy-mayor')}
+DESCRIPTION = (
+    'The mayors of Limerick from the reformed corporation of 1842 to 2008, one tenure a term, and two deputy or acting mayors of 1921, '
+    'from Matthew Potter, First Citizens of the Treaty City (Limerick City Council, 2007), each cited to the page of the holder\'s '
+    'entry and checked against the list on pp. 265-269. Written by scripts/ingest/facts/import_limerick_mayors.py '
+    '(w65-potter-boundary, owner approval of 23 Dec 2026).')
+HELD = {   # person id -> two facts the book and Civgraph share, besides the name
+    '125022': 'stood for Limerick City in 1852, as a Conservative, as the book says',
+    '123783': 'member for Limerick City from 1858 and a Conservative, as the book says',
+    '124122': 'stood for Limerick City in 1868 and 1874; the book gives his contest of 1874',
+    '138183': 'returned for Ossory at the by-election of February 1886, while mayor, as the book says; Irish Party',
+    '123116': 'member for Limerick City, 1888 to 1900, as the book says',
+    '123332': 'returned for Limerick City in 1895 while in prison, as the book says',
+    '122792': 'member for Limerick City from 1900, of the Irish Party, as the book says',
+    '100046': 'Labour TD for Limerick, and Limerick East to 1957, as the book says',
+    '179235': 'on the Limerick council to 1960, as an Independent, as the book says',
+    '100087': 'Fianna Fail TD for Limerick from 1927 to 1952, as the book says',
+    '100140': 'TD for Limerick from 1932, Cumann na nGaedheal and then Fine Gael, as the book says',
+    '179237': 'Limerick council, Fianna Fail, as the book says',
+    '100789': 'TD for Limerick East, Clann na Poblachta and then Labour, as the book says',
+    '101929': 'Fine Gael TD for Limerick East, 1952 to 1961, as the book says',
+    '100686': 'Limerick East, Clann na Poblachta and then Independent; senator, as the book says',
+    '179715': 'Limerick council, Labour, not returned in 1960, as the book says',
+    '131536': 'Limerick council, 1960 to 1974, Fianna Fail, as the book says',
+    '132354': 'Limerick council, 1960 to 1967, Labour, as the book says',
+    '101106': 'Fianna Fail TD for Limerick East, 1954 to 1968, as the book says',
+    '155171': 'Limerick council, 1960 and 1967, Fianna Fail, as the book says',
+    '179236': 'elected to the Limerick council in 1960, for the Ratepayers, whose association the book places her in',
+    '179239': 'Limerick council, Clann na Poblachta, as the book says',
+    '121372': 'Limerick council, 1960 to 1991, Labour, as the book says',
+    '130844': 'Limerick council, 1967 to 1974, Fianna Fail, as the book says',
+    '118009': 'Limerick council, 1967 to 2004, Fianna Fail, as the book says',
+    '121358': 'Limerick council from 1967, Fine Gael, as the book says',
+    '118827': 'Limerick council, to 1985, Fianna Fail, as the book says',
+    '110118': 'Limerick council, Labour; TD for Limerick East, as the book says',
+    '102051': 'Limerick council from 1967, Fine Gael and then Independent, as the book says',
+    '131553': 'Limerick council, 1974, Labour, as the book says',
+    '120838': 'Limerick council from 1974, Labour; TD for Limerick East, as the book says',
+    '121376': 'Limerick council from 1974, Fine Gael, as the book says',
+    '130637': 'Limerick council, 1967 to 1985, Fianna Fail, as the book says',
+    '130640': 'Limerick council, elected in 1979, Labour, as the book says',
+    '158781': 'Limerick council, 1967 to 1985, Fianna Fail, as the book says',
+    '131566': 'Limerick council, elected in 1979, Fine Gael, as the book says',
+    '121365': 'Limerick council, lost in 1974 and 1979 and elected in 1985, Fine Gael, as the book says',
+    '121359': 'Limerick council, elected in 1979 and 1985, Fianna Fail, as the book says',
+    '109578': 'Limerick council from 1974; TD for Limerick East, Democratic Socialist and then Labour, as the book says',
+    '130699': 'Limerick council, elected in 1979, Fianna Fail, as the book says',
+    '100698': 'Limerick council from 1985, Democratic Socialist and then Labour, as the book says',
+    '118351': 'Limerick council from 1991, Progressive Democrats and then Fianna Fail, as the book says',
+    '117775': 'Limerick council from 1991, Progressive Democrats, as the book says',
+    '112383': 'Limerick council, 1985 and 1991, Independent, as the book says',
+    '109743': 'Limerick council from 1991, Workers\' Party and then Labour, as the book says',
+    '118468': 'Limerick council from 1999, Fianna Fail, as the book says',
+    '118001': 'Limerick council from 1999, Fine Gael, as the book says',
+    '118014': 'Limerick council from 1999, Fine Gael, as the book says',
+    '109611': 'Limerick council from 1999, Labour, as the book says',
+    '118012': 'Limerick council from 1985, Fine Gael, as the book says',
+}
+
+
+def precision(d):
+    return None if not d else {4: 'year', 7: 'month', 10: 'day'}[len(d)]
+
+
+def load(path):
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def dump(path, doc):
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+
+
+def read_rows(path):
+    with open(path, encoding='utf-8-sig', newline='') as fh:
+        return list(csv.DictReader(fh))
+
+
+def display(name):
+    """The name without a style or the book's (senior), (junior)."""
+    return re.sub(r'\s*\((?:senior|junior)\)', '', re.sub(r'^Sir ', '', name))
+
+
+def citation(page):
+    return {'kind': 'book', 'title': f'{AUTHOR}, {WORK} (Limerick: {PUBLISHER}, {YEAR}), p. {page}', 'publisher': PUBLISHER, 'url': None,
+            'page': str(page), 'citation': f'Potter, First Citizens (2007), p. {page}; list, pp. {LIST_PAGES}'}
+
+
+def shown_dates():
+    """Person id -> the fields whose date the person's page already takes from Wikidata."""
+    people = load(CROSSWALK_FILE)['people']
+    out = {}
+    for pid, link in load(WIKIDATA_FILE)['persons'].items():
+        item = people.get(link['qid']) or {}
+        out[pid] = {f: item[f] for f in ('born', 'died') if item.get(f)}
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--people', required=True)
+    ap.add_argument('--terms', required=True)
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    from import_journal_offices import tenure_id   # noqa: E402
+    people, terms = read_rows(a.people), read_rows(a.terms)
+    if len(people) != 113 or len(terms) != 181 or {p['person_id'] for p in people if p['person_id']} != set(HELD):
+        sys.exit(f'FAIL: the rows are not the 113 holders and 181 terms prepared: {len(people)}, {len(terms)}')
+    for p in people:
+        if p['living_in_2007'] and (len(p['born']) > 4 or p['died'] or p['occupation']):
+            sys.exit(f"FAIL: {p['name']} was alive when the book was printed: only a year of birth may be given")
+
+    ids, fresh = {}, 0
+    for p in people:
+        if not p['person_id']:
+            fresh += 1
+        ids[p['name']] = p['person_id'] or str(REGISTER_FROM + fresh - 1)
+
+    taken = set()
+    for f in sorted(os.listdir(TENURES_DIR)):
+        if f.endswith('.json') and f != os.path.basename(OUT_FILE):
+            taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
+    tenures = []
+    for r in terms:
+        pid = ids[r['name']]
+        start, end = r['start'] or None, r['end'] or None
+        t = {'id': None, 'personId': pid, 'officeId': OFFICES[r['office']][0], 'start': start, 'startPrecision': precision(start),
+             'end': end, 'endPrecision': precision(end), 'began': r['began'] or None, 'ended': r['ended'] or None,
+             'matchedBy': (f'the person Civgraph holds: {HELD[pid]}' if pid in HELD
+                           else 'registered by this step: no person Civgraph holds is this man or woman on two facts besides the name'),
+             'citations': [citation(r['page'])]}
+        t['id'] = tenure_id(t, taken)
+        tenures.append(t)
+    tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['end'], t['id']))
+
+    off = load(OFFICES_FILE)
+    if INSTITUTION['id'] not in {i['id'] for i in off['institutions']}:
+        off['institutions'].append(INSTITUTION)
+    have = {o['id'] for o in off['offices']}
+    for oid, name, kind in OFFICES.values():
+        if oid not in have:
+            off['offices'].append({'id': oid, 'name': name, 'institution': INSTITUTION['id'], 'jurisdiction': 'ireland', 'kind': kind,
+                                   'start': None, 'startPrecision': None, 'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []})
+
+    persons = []
+    for p in people:
+        pid = ids[p['name']]
+        if pid in HELD:
+            continue
+        name = display(p['name'])
+        entry = {'personId': pid, 'key': name.lower(), 'displayName': name,
+                 'aliases': [name] + ([p['name']] if p['name'].startswith('Sir ') else []), 'officialPersonIds': []}
+        if p['born']:
+            entry['born'] = p['born']
+        if p['died']:
+            entry['died'] = p['died']
+        if p['born'] or p['died']:
+            entry['lifeSource'] = 'the cited sources'
+        entry['basis'] = sorted({t['officeId'] for t in tenures if t['personId'] == pid})
+        entry['citations'] = [citation(p['page'])]
+        persons.append(entry)
+
+    # ---- dates of held persons, where the page shows none (one work per person)
+    ref, wikidata = load(DATES_FILE), shown_dates()
+    ref['people'] = {k: e for k, e in ref['people'].items() if e['source'] != SOURCE}
+    dated, checks = 0, []
+    for p in people:
+        pid = p['person_id']
+        if not pid or not (p['born'] or p['died']):
+            continue
+        shown = wikidata.get(pid, {})
+        other = ref['people'].get(pid, {})
+        for f in ('born', 'died'):
+            had = shown.get(f) or other.get(f)
+            if had and p[f]:
+                n = min(len(had), len(p[f]))
+                checks.append((had[:n] == p[f][:n], pid, p['name'], f, p[f], had))
+        new = {f: p[f] for f in ('born', 'died') if p[f] and not shown.get(f)}
+        if not new or other:
+            continue
+        ref['people'][pid] = {'source': SOURCE, 'entry': display(p['name']), **new, 'page': p['page'],
+                              'matchedBy': HELD[pid], 'facts': ['limerick-mayors' + TAG]}
+        dated += 1
+    ref['sources'][SOURCE] = {'title': f'{AUTHOR}, {WORK}', 'publisher': PUBLISHER, 'year': YEAR}
+    ref['people'] = dict(sorted(ref['people'].items(), key=lambda kv: int(kv[0])))
+
+    # ---- occupations
+    occ = load(OCC_FILE)
+    mine = lambda row: (row.get('source') or {}).get('title') == WORK   # noqa: E731
+    occ['people'] = {k: rows for k, rows in ((k, [r for r in v if not mine(r)]) for k, v in occ['people'].items()) if rows}
+    worked = 0
+    for p in people:
+        if not p['occupation']:
+            continue
+        occ['people'].setdefault(ids[p['name']], []).append({'value': p['occupation'], 'source': {'title': WORK, 'author': AUTHOR, 'year': YEAR, 'page': p['page']}})
+        worked += 1
+    occ['people'] = dict(sorted(occ['people'].items(), key=lambda kv: int(kv[0])))
+
+    print(f'{len(tenures)} tenures, {len(HELD)} held persons, {len(persons)} registered, {dated} date entries, {worked} occupations')
+    for ok, pid, name, f, book, had in checks:
+        print(f"  {'agrees' if ok else 'DIFFERS'}: {pid} {name}, {f}: the book {book}, held {had}")
+    if not a.write:
+        return
+    dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
+    dump(OFFICES_FILE, off)
+    nc = load(NONCAND_FILE)
+    nc['persons'] = [q for q in nc['persons'] if not REGISTER_FROM <= int(q['personId']) <= REGISTER_TO] + persons
+    dump(NONCAND_FILE, nc)
+    dump(DATES_FILE, ref)
+    dump(OCC_FILE, occ)
+
+
+if __name__ == '__main__':
+    main()
