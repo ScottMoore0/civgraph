@@ -21,10 +21,10 @@
  *
  * The defect is in the vendored source, not in this repo's ingest: the source rows carry
  * `"Firstname": ""` with the fragment already sitting in `Surname`, so the real name is
- * absent rather than mangled. It is not recoverable from anything held locally. These
- * candidacies are therefore real results with an unknown candidate, which is why the
- * candidate rows are left alone and only the PERSON is suppressed. Deleting the rows
- * would discard genuine votes, several of them winning ones.
+ * absent rather than mangled. The 67 rows are listed in data/elections/persons/
+ * unnamed-candidacies.csv, and all have since been named from the result sheets and ARK
+ * (source-checked fixes; the last, Downpatrick 2023, on 26 Dec 2026). Should another be
+ * imported, its row stays and only the PERSON is suppressed: the votes are genuine.
  *
  * scripts/check/rules/candidate-name-party.mjs guards the candidate rows themselves and
  * stops new fragments appearing. This governs the separate question of whether a name
@@ -32,12 +32,14 @@
  *
  * WHY THE RULE IS SHAPED THIS WAY
  *
- * A name is only a fragment if it is a SINGLE WORD and that word belongs to a MULTI-WORD
- * party name. Both halves are load-bearing, and the reason is Denis Ireland, a real
+ * A name is only a fragment if it is a SINGLE WORD and that word is the LAST of a MULTI-WORD
+ * party name. The last, since the fault leaves the tail: any word of any party took a Labour
+ * candidate printed "King" (Drogheda, 1974) for the "Reverend Juan King All Night Party", and
+ * his name linked to a page that was not there. The rest is load-bearing too, and the reason is Denis Ireland, a real
  * Northern Ireland senator, alongside Boyd Ireland. A rule matching any name CONTAINING
  * a party word deletes them both. A rule rejecting single-word names deletes the bare
- * surnames that are common in older sources. Measured against the current index, the
- * rule matches four distinct names: Party, Ireland, Voice and Féin.
+ * surnames that are common in older sources. The names it was made for are Party, Ireland,
+ * Voice and Féin.
  *
  * Two kinds are deliberately NOT treated as non-people, because they are real entities
  * with unresolved modelling questions rather than junk:
@@ -66,7 +68,7 @@ export const NEEDS_DECISION = new Set([
 ]);
 
 export const RULE_NOTES = {
-  'party-name-fragment': 'a single word that is part of a multi-word party name',
+  'party-name-fragment': 'a single word that ends a multi-word party name',
   'bare-disambiguator': 'the whole name is a parenthesised qualifier',
   'name-is-a-party': 'the name is exactly a known party name',
   'candidate-list': 'this is a list name, not a person',
@@ -76,7 +78,7 @@ export const RULE_NOTES = {
 /**
  * A party-shaped record (parties registry entry, Browse party): the name fields read here.
  * @typedef {{ title?: string, canonicalName?: string, name?: string, observedNames?: string[] }} PartyLike
- * @typedef {{ partyNames: Set<string>, partyWords: Set<string> }} PartyVocabulary
+ * @typedef {{ partyNames: Set<string>, partyTails: Set<string> }} PartyVocabulary
  */
 
 /**
@@ -96,16 +98,16 @@ export function buildPartyVocabulary(records) {
       if (value) partyNames.add(String(value).toLowerCase().trim());
     }
   }
-  // Only words of MULTI-word party names, and only longer ones: a short token like "of"
-  // or "na" would match far too much, and a single-word party name is handled by the
-  // exact-match rule instead.
+  // Only the last word of MULTI-word party names, and only longer ones: a short token would
+  // match far too much, and a single-word party name is handled by the exact-match rule instead.
   /** @type {Set<string>} */
-  const partyWords = new Set();
+  const partyTails = new Set();
   for (const name of partyNames) {
     const words = name.split(/\s+/);
-    if (words.length > 1) for (const word of words) if (word.length > 3) partyWords.add(word);
+    const tail = words.at(-1) || '';
+    if (words.length > 1 && tail.length > 3) partyTails.add(tail);
   }
-  return { partyNames, partyWords };
+  return { partyNames, partyTails };
 }
 
 /**
@@ -120,10 +122,10 @@ export function classifyPersonName(rawName, vocabulary) {
   if (!name) return null;
   const lower = name.toLowerCase();
   const partyNames = vocabulary?.partyNames || new Set();
-  const partyWords = vocabulary?.partyWords || new Set();
+  const partyTails = vocabulary?.partyTails || new Set();
 
   if (partyNames.has(lower)) return 'name-is-a-party';
-  if (!name.includes(' ') && partyWords.has(lower)) return 'party-name-fragment';
+  if (!name.includes(' ') && partyTails.has(lower)) return 'party-name-fragment';
   if (/^\(.*\)$/.test(name)) return 'bare-disambiguator';
   if (/\(.*\)/.test(name) && /\blist\b/i.test(name)) return 'candidate-list';
   if (/\((politician|Northern Irish politician|Northern Ireland politician)\)/i.test(name)) {

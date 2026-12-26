@@ -120,7 +120,8 @@
     "area-names-2026-12-26": "Two electoral areas of the Irish council elections whose names the import misspelt, as the Department's results books of 1974 to 1999 head them (Skibbereen; Muinebheag in 1974, Muinebeag from 1979) and, for 1960 and 1967, as the census tables of 1961 and 1971 print them. Spellings the books themselves used in a given year (Castleblaney 1979, Ennistymon 1974 to 1985) are left.",
     "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
     "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
-    "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026)."
+    "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026).",
+    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own."
   },
   "records": [
     {
@@ -309025,11 +309026,24 @@
       },
       "reason": "The stage totals had been cut to whole votes while the transfers kept their fractions (a total of 1,089.95 shown as 1,089); they are rebuilt from the transfers, and 51 of the 56 rebuilt figures were found on the Electoral Office's result sheet.",
       "category": "arithmetic",
+      "alsoBatches": [
+        "w68-testing-2-names-2026-12-26"
+      ],
       "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "210432448",
+          "set": {
+            "candidateName": "Cadogan Enright",
+            "Firstname": "Cadogan",
+            "Surname": "Enright"
+          }
+        },
         {
           "op": "restoreStageFractions"
         }
-      ]
+      ],
+      "internalNote": "The import left the last word of \"Alliance Party of Northern Ireland\" as the name. The result sheet, read on the page image on 26 Dec 2026, prints \"ENRIGHT, CADOGAN\", Alliance, 1,124 first preferences, elected; the candidate id is his of Downpatrick 2019."
     },
     {
       "batch": "arith-audit-2026-11-11",
