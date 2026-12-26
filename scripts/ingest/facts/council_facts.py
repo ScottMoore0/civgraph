@@ -1,9 +1,33 @@
-"""What the importers of council members share (import_council_directories.py, import_council_minutes.py): the ids other steps hold, an
-office without dates, a person registered on his terms, and the writing of the three files."""
+"""What the importers of council members share (import_council_directories.py, import_council_minutes.py): the ids other steps hold, the
+number a person joined to another has now, an office without dates, a person registered on his terms, and the writing of the three files."""
+import csv
 import json
 import os
 
 from import_ulster_directories import NONCAND_FILE, OFFICES_FILE, TENURES_DIR, dump, in_place
+
+PERSONS_DIR = os.path.dirname(NONCAND_FILE)
+
+
+def current_ids():
+    """A function: the number a person held has now. A number the rows give may since have been joined to another
+    (Denis Cogan's 122928 into 109025, Hugh Law's 122840 into 113156): an accepted join is followed at once, also before
+    the persons step has retired the number; a join the merge pass made by itself is followed once the number is no person."""
+    joins = {}
+    for name in ('person_id_confirmed_merges.csv', 'person_id_merges.csv'):
+        with open(os.path.join(PERSONS_DIR, name), encoding='utf-8', newline='') as fh:
+            joins[name] = {r['drop'].strip(): r['keep'].strip() for r in reversed(list(csv.DictReader(fh)))}   # the first row of a number wins
+    accepted, logged = joins.values()
+    with open(os.path.join(PERSONS_DIR, 'person_registry.json'), encoding='utf-8') as fh:
+        live = {str(e['personId']) for e in json.load(fh)['entities']}
+
+    def current(pid):
+        seen = set()
+        while pid not in seen:
+            seen.add(pid)
+            pid = accepted.get(pid) or (logged.get(pid) if pid not in live else None) or pid
+        return pid
+    return current
 
 
 def held_elsewhere(out_file):
