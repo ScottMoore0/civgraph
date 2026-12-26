@@ -29,6 +29,17 @@ test('the field decides, not the text: a townland called like its county or baro
   assert.deepEqual(townlandFacts('Clarbane', 'ARMAGH', ''), { names: ['Clarbane'], within: { county: 'Armagh' } });
 });
 
+test('Belfast is no county: the barony says which, or none is shown', () => {
+  assert.deepEqual(townlandFacts('Strandtown', 'BELFAST', 'LOWER CASTLEREAGH').within, { county: 'Down', barony: 'Lower Castlereagh' });
+  assert.deepEqual(townlandFacts('Ballymacarret', 'BELFAST', 'BELFAST').within, { barony: 'Belfast' });
+  assert.deepEqual(townlandFacts('Legoniel', 'BELFAST', 'UPPER BELFAST').within, { county: 'Antrim', barony: 'Upper Belfast' });
+  const index = indexOf(TOWNLANDS);
+  const within = index.items.filter((/** @type {any} */ item) => item.aliases[1] === 'BELFAST').map((/** @type {any} */ item) => placeFacts(TOWNLANDS, index, item).within.county);
+  assert.equal(within.length, 32);
+  assert.equal(within.filter((/** @type {string | undefined} */ county) => county === 'Down').length, 11);
+  assert.equal(within.filter((/** @type {string | undefined} */ county) => county === undefined).length, 21);
+});
+
 test('a settlement code and a web address are not names', () => {
   assert.deepEqual(placeFacts('tailte-settlements-generalised-20m', { nameFields: ['SETTL_NAME', 'SETTLEMENT'] }, { aliases: ['Donegal', '33004'] }), { names: ['Donegal'], within: {} });
   const barony = { aliases: ['Oneilland East', 'Clanbrassil', 'Placenamesni.org', 'Armagh'], nameFields: [0, 3, 4, 5] };

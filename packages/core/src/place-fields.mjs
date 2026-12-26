@@ -23,6 +23,16 @@ export const PLACE_FIELDS = {
   'tailte-geographical-names': { NAMN1: 'name' },
 };
 
+/**
+ * The townland map gives the county of 32 townlands as BELFAST, which is a city and no county. The
+ * barony of the same record says which county instead, where it lies wholly in one. Eleven say
+ * LOWER CASTLEREAGH; the other 21 say only BELFAST, whose townlands lie on both sides of the
+ * Lagan, in Antrim and in Down, so those show no county.
+ */
+const NOT_A_COUNTY = 'BELFAST';
+/** @type {Readonly<Record<string, string>>} */
+const COUNTY_OF_BARONY = { 'UPPER BELFAST': 'Antrim', 'LOWER BELFAST': 'Antrim', 'UPPER CASTLEREAGH': 'Down', 'LOWER CASTLEREAGH': 'Down' };
+
 /** A web address in a name field is the name's source, not a name ("Placenamesni.org"). */
 const WEB_ADDRESS = /^(https?:\/\/|www\.)|^[\w-]+\.(org|com|net|ie)$/i;
 
@@ -63,5 +73,9 @@ export function placeFacts(mapId, index, item) {
     if (role !== 'name') within[role] = titleCaseCaps(value);
     else if (!WEB_ADDRESS.test(value)) names.push(value);
   });
+  if (within.county?.toUpperCase() === NOT_A_COUNTY) {
+    const county = COUNTY_OF_BARONY[(within.barony || '').toUpperCase()];
+    if (county) within.county = county; else delete within.county;
+  }
   return { names, within };
 }
