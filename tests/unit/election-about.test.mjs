@@ -7,8 +7,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
-import { CONTEXTS_FILE, contextOf, electionAbouts, HOLDS_FILE, readElectionAbouts, RESULTS_TEXTS_FILE } from '../../scripts/lib/election-about.mjs';
-import { changedTexts, contextKeys, contextProblems, textsToShow } from '../../scripts/build/build-election-texts.mjs';
+import { CONTEXTS_FILE, contextOf, electionAbouts, HOLDS_FILE, QUOTATIONS_FILE, quotationsOf, readElectionAbouts, RESULTS_TEXTS_FILE } from '../../scripts/lib/election-about.mjs';
+import { changedTexts, contextKeys, contextProblems, quotationProblems, QUOTATIONS_SCHEMA, textsToShow } from '../../scripts/build/build-election-texts.mjs';
 
 const CREDIT = "Generated from Civgraph's records";
 const read = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
@@ -96,4 +96,67 @@ test('the committed files: each text has its credit, no text is held or a person
   for (const key of Object.keys(results.elections)) assert.equal(about(key)?.credit, CREDIT, key);
   // A council year before 1973: the councils and the dates, no party and no count of missing results.
   for (const [key, text] of Object.entries(results.elections)) if (key.startsWith('ni-local__')) assert.doesNotMatch(String(text), /Party|Unionist|Nationalist|missing|incomplete|%/, key);
+});
+
+// ---- the quotations of the Context sections (owner, 25 December 2026: "No need for samples, just do it.")
+const LICENCES = { 'CC-BY-SA-4.0': { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }, 'OPL-3.0': { name: 'Open Parliament Licence v3.0', url: 'https://example.org/opl' } };
+/** @type {import('../../scripts/lib/election-about.mjs').QuotationEntry} */
+const ARTICLE = { source: 'wikipedia', text: 'Why it was … held.', by: 'Wikipedia contributors', work: 'An election', revision: 7, retrieved: '2026-12-25', url: 'https://en.wikipedia.org/w/index.php?title=An_election&oldid=7', licence: 'CC-BY-SA-4.0' };
+/** @type {import('../../scripts/lib/election-about.mjs').QuotationEntry} */
+const SPEECH = { source: 'uk-commons', text: 'I say so.', by: 'A member', role: 'Labour', work: 'House of Commons debates', date: '1922-11-27', column: '354', url: 'https://example.org/x', licence: 'OPL-3.0' };
+/** @param {Record<string, import('../../scripts/lib/election-about.mjs').QuotationEntry[]>} elections @param {Record<string, string>} [none] */
+const quoted = (elections, none = {}) => ({ schemaVersion: 1, about: 'a', licences: LICENCES, elections, none });
+
+test('a quotation reaches the page with its licence spelt out, after a person\'s own text where there is one', () => {
+  const about = electionAbouts({ contexts: { elections: { a: { text: ['Why.'], by: 'Scott Moore' } } }, quotations: quoted({ a: [ARTICLE], b: [SPEECH] }) });
+  assert.equal(about('a')?.context?.by, 'Scott Moore');
+  assert.deepEqual(about('a')?.context?.quotations?.[0]?.licence, LICENCES['CC-BY-SA-4.0']);
+  assert.deepEqual(Object.keys(about('b')?.context || {}), ['quotations'], 'quotations alone make a Context section');
+  assert.equal(about('c'), undefined);
+  assert.throws(() => quotationsOf(quoted({ a: [{ ...SPEECH, licence: 'none' }] }), 'a'), /no licence/);
+});
+
+test('a quotation needs a page, a licence, its place in the source, and no stray marks', () => {
+  const keys = new Set(['a', 'b']);
+  const schema = read(QUOTATIONS_SCHEMA);
+  const problems = (/** @type {ReturnType<typeof quoted>} */ file) => quotationProblems(file, keys, schema).join('\n');
+  assert.equal(problems(quoted({ a: [ARTICLE, SPEECH] }, { b: 'nothing found' })), '');
+  assert.match(problems(quoted({ z: [ARTICLE] })), /z is not a Northern Ireland election/);
+  assert.match(problems(quoted({ a: [ARTICLE] }, { a: 'nothing' })), /also listed as having none/);
+  assert.match(problems(quoted({ a: [{ ...ARTICLE, revision: 8 }] })), /address of that revision/);
+  assert.match(problems(quoted({ a: [{ ...ARTICLE, licence: 'OPL-3.0' }] })), /CC-BY-SA-4\.0/);
+  assert.match(problems(quoted({ a: [{ ...SPEECH, role: undefined }] })), /role|party or office/);
+  assert.match(problems(quoted({ a: [{ ...SPEECH, text: 'Cut ... so.[3]' }] })), /footnote number/);
+  assert.match(problems(quoted({ a: [{ ...SPEECH, text: 'word '.repeat(66).trim() }] })), /66 words/);
+  assert.match(problems(quoted({ a: [SPEECH, SPEECH] })), /same quotation twice/);
+  assert.match(problems(quoted({ a: [{ ...SPEECH, url: 'http://example.org' }] })), /url/);
+});
+
+test('the committed quotations pass their check, and every one under CC BY-SA says so where it is shown', () => {
+  const file = read(QUOTATIONS_FILE);
+  const { otherPolls } = read('tests/fixtures/election-text/facts.json');
+  const keys = new Set([...Object.keys(read(RESULTS_TEXTS_FILE).elections), ...Object.keys(read(HOLDS_FILE).elections), ...Object.keys(read('data/catalogue/descriptions.json').elections), ...otherPolls.map((/** @type {{ body: string, date: string }} */ p) => `${p.body}__${p.date}`)]);
+  assert.deepEqual(quotationProblems(file, keys, read(QUOTATIONS_SCHEMA)), []);
+  const about = readElectionAbouts(REPO_ROOT);
+  for (const [key, list] of Object.entries(file.elections)) {
+    const shown = about(key)?.context?.quotations || [];
+    assert.equal(shown.length, /** @type {unknown[]} */ (list).length, key);
+    for (const q of shown) if (q.source === 'wikipedia') assert.deepEqual(q.licence, LICENCES['CC-BY-SA-4.0'], key);
+  }
+});
+
+test('a year book is quoted as Civgraph\'s own text of it has the words', () => {
+  const flat = (/** @type {string} */ words) => words.replace(/\[p\. \d+\]/g, ' ').replace(/\s+/g, ' ');
+  const file = read(QUOTATIONS_FILE);
+  const books = /** @type {import('../../scripts/lib/election-about.mjs').QuotationEntry[]} */ (Object.values(file.elections).flat()).filter((q) => q.source === 'official-report');
+  assert.ok(books.length);
+  for (const q of books) {
+    const source = flat(readFileSync(path.join(REPO_ROOT, 'data/texts', `${q.url.split('/').pop()}-government.md`), 'utf8'));
+    let from = 0;
+    for (const part of q.text.split('…').map((words) => words.trim()).filter(Boolean)) {
+      const at = source.indexOf(part, from);
+      assert.ok(at >= 0, part);
+      from = at + part.length;
+    }
+  }
 });

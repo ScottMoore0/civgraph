@@ -2,6 +2,7 @@
 // pipeline wrote (owner, 29 Nov 2026): scripts/lib/source-description.mjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { NO_MAP_SENTENCE } from '../../scripts/lib/listed-sources.mjs';
 import { htmlText, publisherDescription, wholeSentences } from '../../scripts/lib/source-description.mjs';
 
 const ODNI_LEAD = 'Open data dataset published on Open Data NI (opendatani.gov.uk) by Department of Agriculture, Environment and Rural Affairs, licensed UK Open Government Licence (OGL). Catalogue reference record; the data is served from Open Data NI.';
@@ -24,6 +25,13 @@ test('the pipeline\'s own descriptions are never shown', () => {
     ['raw-source:data-gov-ie:x', 'X is staged as a document source record from Dublinked.ie, data.gov.ie.'],
     ['reference-work:walker', 'The results of the general elections. How Civgraph uses it: cited.'],
   ]) assert.equal(publisherDescription({ id, description }), '', id);
+});
+
+test("the listed sources: the owner's sentence exactly, or nothing (owner, 26 Dec 2026)", () => {
+  const id = 'medium-priority:5-x:y:00001';
+  assert.equal(publisherDescription({ id, description: NO_MAP_SENTENCE }), 'Civgraph lists this source; it has no map of it yet.');
+  assert.equal(publisherDescription({ id, description: `${NO_MAP_SENTENCE} Runtime review pending.` }), '');
+  assert.equal(publisherDescription({ id: 'raw-source:x', description: NO_MAP_SENTENCE }), '', 'only on the listed sources');
 });
 
 test("Internet Archive scans: the item's own description between the template's sentences", () => {

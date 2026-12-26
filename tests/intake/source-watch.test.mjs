@@ -43,6 +43,7 @@ test('each kind of portal gives its latest date', () => {
   const none = new Headers();
   assert.equal(versionOf('ckan', none, { success: true, result: { count: 9, results: [{ metadata_modified: '2026-12-02T09:00:00.123456' }] } }), '2026-12-02T09:00:00Z');
   assert.equal(versionOf('pxstat', none, '{"link":{"item":[{"updated": "2026-12-01T11:00:00Z"},{"updated":"2026-12-22T11:00:00Z"},{"upd'), '2026-12-22T11:00:00Z');
+  assert.equal(versionOf('pxstat', none, '{"updated":"2026-12-16T11:54:30Z"},{"updated":"2026-12-24T9:30:00Z"}'), '2026-12-24T09:30:00Z', 'an hour of one figure, as NISRA writes it');
   assert.equal(versionOf('arcgis', none, { editingInfo: { lastEditDate: Date.UTC(2026, 11, 3) } }), '2026-12-03T00:00:00Z');
   assert.equal(versionOf('arcgis', none, { layers: [] }), '');
   assert.equal(versionOf('version', none, { id: 'p', version: '2026-11' }), '2026-11');

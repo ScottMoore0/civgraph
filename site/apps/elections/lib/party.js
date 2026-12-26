@@ -19,9 +19,10 @@ export const partyColour = (colour) => (/^#[0-9a-f]{3,8}$/i.test(String(colour |
  * party recorded", in the neutral colour.
  * @param {unknown} name
  * @param {unknown} colour
+ * @param {string | null} [partyId]  the party's record where the row carries it: the chip links to its page (party-links.js)
  */
-export function partyChip(name, colour) {
-  return String(chip(String(name || 'No party recorded'), partyColour(colour)));
+export function partyChip(name, colour, partyId) {
+  return String(chip(String(name || 'No party recorded'), partyColour(colour), partyId));
 }
 
 /**
@@ -30,10 +31,12 @@ export function partyChip(name, colour) {
  * the party has no abbreviation of its own.
  * @param {unknown} name
  * @param {unknown} colour
+ * @param {string | null} [partyId]  as partyChip's
+ * @param {string} [date]  the election's (core's partyInfo)
  */
-export function partyChipShort(name, colour) {
+export function partyChipShort(name, colour, partyId, date) {
   if (!name) return partyChip(name, colour);
-  return String(chip(raw(partyAbbrHtml(name, escapeHtml)), partyColour(colour)));
+  return String(chip(raw(partyAbbrHtml(name, escapeHtml, date)), partyColour(colour), partyId));
 }
 
 /** A party's full name, and its abbreviation as HTML with the full name kept (core's party-names). */

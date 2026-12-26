@@ -1,6 +1,6 @@
-"""Check the election figures of the owner's journal articles against the held contests (owner's go of 12 Dec 2026).
+"""Check the election figures of journal articles against the held contests (owner's go of 12 Dec 2026).
 
-The staged extraction of the core PDFs (core-pdfs-catalogue stages 2 and 4) gives candidate figures (a
+The staged extraction of the journal articles (journal-articles-catalogue stages 2 and 4) gives candidate figures (a
 candidate's votes, whether elected) and aggregates (a party's or an area's votes, share, seats,
 candidates, electorate, turnout). This compares each, mechanically, with the contests in a records build:
 
@@ -530,13 +530,13 @@ def check_note(agree, scope):
 
 
 NOTES = {
-    BATCH: ("Figures in the owner's journal articles (the core-PDFs extraction, stages 2 and 4) compared "
+    BATCH: ("Figures in journal articles (the journal-articles extraction, stages 2 and 4) compared "
             'mechanically with the held contests on 12 Dec 2026: candidates\' votes and who was elected, and '
             "parties' votes, shares, seats and candidates by contest or for the whole election. A record is "
             'written only where every figure the article gives for that contest agrees; figures that differ '
             'are listed for the owner and change nothing. Subscription works: cited by author, title, journal, '
             'volume, year, page and DOI; figures only.'),
-    BATCH5: ("Figures in 100 more of the owner's journal articles (the core-PDFs extraction, stage 5, 12 Dec 2026) "
+    BATCH5: ("Figures in 100 more journal articles (the journal-articles extraction, stage 5, 12 Dec 2026) "
              'compared mechanically with the held contests on 13 Dec 2026, as in journal-figures-2026-12-12; rows '
              "the stage-5 review set aside are not compared. The winners list of Irish Political Studies' Northern "
              'Ireland yearbook for 2016, printed under the Assembly election of 2016, is compared with the Assembly '

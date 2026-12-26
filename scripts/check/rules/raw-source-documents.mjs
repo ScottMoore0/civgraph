@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { resolveBrowseSourceItems } from '../../lib/browse-source-index.mjs';
+import { namesLocalPlace } from '../../lib/local-places.mjs';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
 
 const ROOT = process.cwd();
@@ -25,7 +26,7 @@ function main() {
 
   const sidecar = readJson(SIDE_CAR);
   assert(sidecar.schemaVersion === 1, 'raw-source-documents must use schemaVersion 1');
-  assert(!containsLocalPath(sidecar), 'raw-source-documents sidecar leaks a local filesystem path');
+  assert(!namesLocalPlace(sidecar), 'raw-source-documents sidecar leaks a local filesystem path');
   const sources = normalizeArray(sidecar.sources);
   assert(sources.length === 252, `expected 252 raw source-document records, found ${sources.length}`);
   const iaMirrors = existsSync(IA_MIRRORS) ? readJson(IA_MIRRORS) : null;
@@ -46,7 +47,7 @@ function main() {
     assert(source.shortCitation && source.fullCitation, `raw source ${source.id} needs citation text`);
     assert(normalizeArray(source.sourceItems).length === 1, `raw source ${source.id} should preserve one source item`);
     assert(!source.sourceItems[0].dPath, `raw source ${source.id} must not expose dPath`);
-    assert(!containsLocalPath(source), `raw source ${source.id} leaks a local filesystem path`);
+    assert(!namesLocalPlace(source), `raw source ${source.id} leaks a local filesystem path`);
     if (mirroredSourceIds.has(source.id)) {
       assert(source.viewport?.internetArchiveUrl, `mirrored raw source ${source.id} is missing viewport.internetArchiveUrl`);
       assert(normalizeArray(source.statusChips).includes('Mirror available'), `mirrored raw source ${source.id} needs Mirror available status chip`);
@@ -73,7 +74,7 @@ function main() {
     assert(detail.fullCitation, `detail ${source.id} lost full citation`);
     assert(detail.viewport?.status, `detail ${source.id} lost viewport metadata`);
     assert(normalizeArray(detail.sourceItems).length === 1, `detail ${source.id} lost source item`);
-    assert(!containsLocalPath(detail), `detail ${source.id} leaks a local filesystem path`);
+    assert(!namesLocalPlace(detail), `detail ${source.id} leaks a local filesystem path`);
     if (mirroredSourceIds.has(source.id)) {
       assert(detail.viewport?.internetArchiveUrl, `mirrored detail ${source.id} is missing viewport.internetArchiveUrl`);
       assert(normalizeArray(detail.statusChips).includes('Mirror available'), `mirrored detail ${source.id} needs Mirror available status chip`);
@@ -92,7 +93,7 @@ function main() {
 function validateIaMirrors(iaMirrors, sourceIds) {
   if (!iaMirrors) return new Set();
   assert(iaMirrors.schemaVersion === 1, 'raw-source IA mirrors must use schemaVersion 1');
-  assert(!containsLocalPath(iaMirrors), 'raw-source IA mirror sidecar leaks a local filesystem path');
+  assert(!namesLocalPlace(iaMirrors), 'raw-source IA mirror sidecar leaks a local filesystem path');
   const mirrored = new Set();
   for (const source of normalizeArray(iaMirrors.sources)) {
     assert(sourceIds.has(source.sourceId), `IA mirror sidecar references unknown raw source ${source.sourceId}`);
@@ -102,7 +103,7 @@ function validateIaMirrors(iaMirrors, sourceIds) {
     for (const file of normalizeArray(source.files)) {
       assert(file.downloadUrl && /archive\.org\/download\//.test(file.downloadUrl), `mirrored raw source ${source.sourceId} file needs archive.org download URL`);
       assert(file.verifiedAt, `mirrored raw source ${source.sourceId} file needs verifiedAt`);
-      assert(!containsLocalPath(file), `mirrored raw source ${source.sourceId} file leaks a local filesystem path`);
+      assert(!namesLocalPlace(file), `mirrored raw source ${source.sourceId} file leaks a local filesystem path`);
     }
     mirrored.add(source.sourceId);
   }
@@ -127,11 +128,6 @@ function readDetail(detailUrl, cache, id) {
 function readJson(/** @type {string} */ filePath) {
   assert(existsSync(filePath), `missing required file: ${path.relative(ROOT, filePath)}`);
   return JSON.parse(readFileSync(filePath, 'utf8'));
-}
-
-function containsLocalPath(/** @type {unknown} */ value) {
-  const text = JSON.stringify(value);
-  return /[A-Z]:\\|\\\\|\/Users\/scomo|D:\s*drive|d-drive-content-blocker|local D:/i.test(text);
 }
 
 function normalizeArray(/** @type {unknown} */ value) {

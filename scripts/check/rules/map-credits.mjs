@@ -12,7 +12,7 @@
  *
  * data/database/map-credit-pending.json lists the maps that still lack one, each with what is known.
  * The list only shrinks: a map that gains its source must leave it (a stale row fails), and
- * tests/unit/map-credits.test.mjs pins the most rows it may hold.
+ * map-credits.test.mjs pins the most rows it may hold.
  *
  *   node scripts/check/rules/map-credits.mjs
  */

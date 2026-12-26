@@ -126,6 +126,8 @@ export function browserSlices(root = REPO_ROOT) {
     'parties.json': {
       // [abbreviation, full name, ...other spellings], as the table was written.
       abbreviations: parties.abbreviations.map(({ abbreviation, fullName, spellings = [] }) => [abbreviation, fullName, ...spellings]),
+      // [spelling, date]: from the date the spelling is another record's own label, not this party's.
+      spellingsUntil: parties.abbreviations.flatMap(({ spellingsUntil = {} }) => Object.entries(spellingsUntil)),
       // [abbreviation, ...the short ways result sheets write the party's name] (party-names.mjs printedPartyWording).
       printedForms: parties.abbreviations.flatMap(({ abbreviation, printedForms = [] }) => (printedForms.length ? [[abbreviation, ...printedForms]] : [])),
       notParties: [...parties.notParties],

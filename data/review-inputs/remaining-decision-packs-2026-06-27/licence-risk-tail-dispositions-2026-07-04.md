@@ -31,8 +31,7 @@ here warrants publication.
 
 ## B. No public provider URL (28) — remain hard-gated source-only
 
-- **Sensitive / personal data — permanent hold, never publish:** row 555
-  `properties` (EONI standalone) and any Pointer/UPRN/address-bearing layer.
+- **Sensitive / personal data — permanent hold, never publish:** row 555.
   Preserve the local source file; never mirror, convert, or upload.
 - **Tellus airborne geophysics rasters — RESOLVED 2026-07-04, already published.**
   The review's `tellus-*-merc/-rgba` / `Tellus_*_ESRIGRID` rows are the raw/intermediate
@@ -46,7 +45,7 @@ here warrants publication.
   datasets. **GSNI Tellus is Open Government Licence (user-confirmed).** OGL v3.0 has
   now been attached (`license` + `licenseUrl`) to all 24 Tellus layers in `maps.json`
   and their 21 `maps-test.json` entries. Disposition: **published, OGL v3.0** — closed.
-- **OSNI Fusion `shard0`/`shard1`:** local standalone shards, no URL → source-only.
+- **`shard0`/`shard1`:** local standalone shards, no URL → source-only.
 
 ## C. Blocked local-source rights review (19) — source-only
 

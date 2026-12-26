@@ -23,6 +23,7 @@
  */
 import { html } from '@civgraph/core/html.js';
 import { dateText, numberText, slugify } from '@civgraph/core/format.js';
+import { quotations } from '../components/index.js';
 
 /** ni-local-1946, ni-local__1946, ireland-local-1911, ireland-local__1911. */
 export const GROUPED_YEAR = /^(ni-local|ireland-local)(?:-|__)(\d{4})$/;
@@ -39,7 +40,7 @@ export const GROUPED_YEAR = /^(ni-local|ireland-local)(?:-|__)(\d{4})$/;
  *   one council poll of the round (the card's `councils`)
  * @typedef {{ polls?: number, contests?: number, unopposed?: number, candidacies?: number, seats?: number }} RoundFigures
  * @typedef {{
- *   title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text: string[], by: string }, interactiveUrl?: string,
+ *   title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text?: string[], by?: string, quotations?: import('../components/index.js').Quotation[] }, interactiveUrl?: string,
  *   scopeNote?: string, councils?: YearPoll[], roundFigures?: RoundFigures
  * }} YearCard  election_cards.card
  */
@@ -140,7 +141,7 @@ export function groupedYearHero({ card, yearFile = null, coverage = null }) {
 <h1 class="browse-title">${card.title}</h1>
 ${card.description ? html`<p class="browse-description">${card.description}</p>` : ''}
 ${card.description && (card.descriptionBy || card.descriptionCredit) ? html`<p class="browse-description-by">${card.descriptionBy ? `Description: ${card.descriptionBy}` : card.descriptionCredit}</p>` : ''}
-${card.context ? html`<div class="browse-context"><h2>Context</h2>${card.context.text.map((p) => html`<p class="browse-description">${p}</p>`)}<p class="browse-description-by">Context: ${card.context.by}</p></div>` : ''}
+${card.context ? html`<div class="browse-context"><h2>Context</h2>${(card.context.text || []).map((p) => html`<p class="browse-description">${p}</p>`)}${card.context.by ? html`<p class="browse-description-by">Context: ${card.context.by}</p>` : ''}${quotations(card.context.quotations)}</div>` : ''}
 ${card.scopeNote ? html`<p class="browse-note browse-scope-note" role="note">${card.scopeNote}</p>` : ''}
 ${figures ? html`<p class="browse-round-figures">${figures}.</p>` : ''}
 ${summary ? html`<p class="browse-note browse-completeness-note" role="note">${summary}.</p>` : ''}

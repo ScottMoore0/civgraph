@@ -276,6 +276,7 @@
       <button type="button" role="tab" id="tab-ftb" aria-controls="panel-ftb" aria-selected="false" tabindex="-1">NI 2021 flexible tables</button>
       <button type="button" role="tab" id="tab-roi" aria-controls="panel-roi" aria-selected="false" tabindex="-1">Republic of Ireland (CSO)</button>
       <button type="button" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare over time</button>
+      <button type="button" role="tab" id="tab-ireland" aria-controls="panel-ireland" aria-selected="false" tabindex="-1">Ireland, 1821 and 1831</button>
     </div>
 
     <section id="viewer" class="viewer" hidden aria-labelledby="viewerTitle" tabindex="-1"></section>
@@ -349,6 +350,11 @@
       which values are as published and which are <span class="est-badge">estimated</span> onto a fixed set of areas,
       and how.</p>
       <div id="compareMount" class="loading">Loading…</div>
+    </section>
+
+    <section id="panel-ireland" role="tabpanel" aria-labelledby="tab-ireland" tabindex="0" hidden>
+      <h2>Ireland, 1821 and 1831</h2>
+      <div id="irelandCards" class="cards loading">Loading…</div>
     </section>
 
     <div class="credit">
@@ -444,11 +450,11 @@
     })();
     // Dated: R2 keys are never overwritten, so a rebuilt bundle takes a new name
     // (scripts/ingest/census/build-census-explorer-bundle.mjs, EDITION).
-    var BUNDLE = 'data/census/explorer-bundle-2026-12-25.json';
+    var BUNDLE = 'data/census/explorer-bundle-2026-12-26.json';
     var PAGE_SIZE = 48;
     var ROW_LIMIT = 300;
     var LARGE_BYTES = 5 * 1024 * 1024;
-    var TAB_IDS = ['topics', 'tables', 'ftb', 'roi', 'compare'];
+    var TAB_IDS = ['topics', 'tables', 'ftb', 'roi', 'compare', 'ireland'];
 
     var B = null; // the bundle
     var ROI = null; var FTB = null; var DZ = null;
@@ -588,7 +594,7 @@
     function renderTab(t) {
       if (rendered[t]) return;
       rendered[t] = true;
-      ({ topics: renderTopics, tables: renderTables, ftb: renderFtb, roi: renderRoi, compare: renderCompare })[t]();
+      ({ topics: renderTopics, tables: renderTables, ftb: renderFtb, roi: renderRoi, compare: renderCompare, ireland: renderIreland })[t]();
     }
 
     // ---------------------------------------------------------------- paging
@@ -910,6 +916,39 @@
       ]);
     }
 
+    // ---------------------------------------------------------------- Ireland, 1821 and 1831
+    function irelandTitle(t) { return 'Persons, families and houses by county, ' + t.year; }
+    function renderIreland() {
+      var mount = clear($('irelandCards')); mount.classList.remove('loading');
+      (B.earlyCounties || []).forEach(function (t) {
+        mount.appendChild(el('article', { class: 'card' }, [
+          el('div', { class: 'card-top' }, [el('span', { class: 'year-tag', text: String(t.year) })]),
+          el('h3', { text: irelandTitle(t) }),
+          el('div', { class: 'meta', text: kb(t.kb) }),
+          el('div', { class: 'actions' }, [
+            el('button', { type: 'button', class: 'btn primary', text: 'Figures here', 'aria-label': 'Show the figures for ' + t.year, on: { click: function () { openViewer('ireland:' + t.year, true); } } }),
+            el('a', { href: t.source.url, text: t.source.label })
+          ])
+        ]));
+      });
+    }
+    function viewIreland(year) {
+      var t = (B.earlyCounties || []).find(function (x) { return x.year === year; });
+      if (!t) return Promise.reject(new Error(year + ' is not in the list'));
+      var body = viewerShell({ code: String(t.year), years: 'Census ' + t.year, title: irelandTitle(t) });
+      var status = el('p', { class: 'loading', text: 'Loading ' + kb(t.kb) + '…' }); body.appendChild(status);
+      return fetchText(t.file).then(function (tx) {
+        status.remove();
+        var url = DATA + t.file;
+        renderCube(body, cubeFromWide(tx, 'County, city or town'), {
+          name: 'ireland-' + t.year + '-counties',
+          cite: t.source.label + ', pp. ' + t.pages.join(', ') + '. Civgraph copy: ' + url + ' (retrieved ' + new Date().toISOString().slice(0, 10) + ').',
+          links: [el('a', { href: url, text: 'Civgraph\'s copy (' + kb(t.kb) + ')' }), el('a', { href: t.source.url, text: t.source.label })],
+          note: 'Counties, cities and towns are as they were in ' + t.year + '.' + (t.differences.length ? ' The county\'s own page prints another figure for: ' + t.differences.map(function (d) { return d.area + ', ' + d.measure.toLowerCase() + ', ' + fmt(d.countyPage); }).join('; ') + '.' : '')
+        });
+      });
+    }
+
     // ---------------------------------------------------------------- the table viewer
     // A "cube" is { dims: [{ label, cats: [{ id, label }], time, geo }], get(tuple) }.
     function cubeFromJsonStat(j) {
@@ -974,6 +1013,7 @@
       if (parts[0] === 'ni') p = viewNi(+parts[1], parts.slice(2).join(':'));
       else if (parts[0] === 'roi') p = loadRoi().then(function () { return viewRoi(parts[1]); });
       else if (parts[0] === 'ftb') p = (FTB ? Promise.resolve() : fetchJson(B.ftb.index).then(function (ix) { FTB = ix; FTB.vi = {}; ix.variables.forEach(function (v, i) { FTB.vi[v.id] = i; }); })).then(function () { return viewFtb(parts.slice(1).join(':')); });
+      else if (parts[0] === 'ireland') p = viewIreland(+parts[1]);
       else p = Promise.reject(new Error('Unknown table ' + id));
       p.catch(function (e) { clear(box).appendChild(retry('Could not open this table: ' + e.message, function () { openViewer(id); })); box.appendChild(el('button', { type: 'button', class: 'btn', text: 'Close', on: { click: function () { closeViewer(true); } } })); });
     }

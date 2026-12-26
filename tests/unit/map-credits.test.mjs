@@ -6,7 +6,7 @@ import test from 'node:test';
 import { creditProblems, isShown, missingCredit } from '../../scripts/check/rules/map-credits.mjs';
 
 /** The maps with no source on 25 Dec 2026. Lower it as maps leave the list; never raise it. */
-const CEILING = 3;
+const CEILING = 2;
 
 /** @param {string} rel */
 const read = (rel) => JSON.parse(readFileSync(rel, 'utf8'));

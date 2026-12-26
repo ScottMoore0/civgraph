@@ -14,7 +14,7 @@ export default definePlugin({
   sources: [
     { id: 'walker-1801-1922', title: 'B. M. Walker, Parliamentary Election Results in Ireland, 1801-1922 (Royal Irish Academy, 1978)', rights: 'facts-with-citation' },
     { id: 'walker-1918-92', title: 'B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (Royal Irish Academy, 1992)', rights: 'facts-with-citation' },
-    { id: 'walker-ihs-1973', title: "B. M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18 (71) (1973), pp. 359-406", url: 'https://doi.org/10.1017/s0021121400025864', rights: 'facts-with-citation', note: 'Held privately by the owner (the journal articles); figures only, each cited to its table and page; no text is copied (owner, 12 Dec 2026).' },
+    { id: 'walker-ihs-1973', title: "B. M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18 (71) (1973), pp. 359-406", url: 'https://doi.org/10.1017/s0021121400025864', rights: 'facts-with-citation', note: 'Figures only, each cited to its table and page; no text is copied (owner, 12 Dec 2026).' },
     { id: 'hc-1864-350', title: 'Number of electors, according to the registers of 1862 and 1863, in every county, city and borough in Ireland, H.C. 1864 (350), xlviii, 235', url: 'https://archive.org/details/op1248875-1001', rights: 'public-domain', note: 'Its 1863 column is cited on the nine 1863 contests (owner, 13 Dec 2026).' },
     { id: 'dod-1881', title: "Dod's Parliamentary Companion (1881)", url: 'https://archive.org/details/dodsparliamenta13dodgoog', rights: 'public-domain', note: 'Cited beside the 1880 electorates where Walker 1973 and Walker 1978 differ.' },
     { id: 'census-ireland-1891-ulster', title: 'Census of Ireland 1891, vol. III (Ulster)', url: 'https://archive.org/details/op1252987-1001', rights: 'public-domain', note: "Cited where Walker's 1891 Donegal electors differ from the county report's." },
@@ -24,9 +24,9 @@ export default definePlugin({
   inputs: {
     gallagherPdf: { description: 'the Gallagher 1922-44 PDF' },
     articles: { description: 'the constituency article list JSON' },
-    walker1973: { env: 'CIVGRAPH_WALKER_1973_STAGED', description: 'the staged extraction of Walker\'s electorate tables, IHS 1973 (core-pdfs-catalogue stage3/import/walker-electorates.csv)' },
-    walker1973T13: { env: 'CIVGRAPH_WALKER_1973_T13_STAGED', description: 'the staged Tables 1-3 of the same article (core-pdfs-catalogue stage3/import/walker-electorates-t1-3.csv)' },
-    walker1973Checks: { env: 'CIVGRAPH_WALKER_1973_CHECKS', description: 'the second sources and the owner\'s decisions for those tables (core-pdfs-catalogue stage3/import/walker-1973-checks.json)' },
+    walker1973: { env: 'CIVGRAPH_WALKER_1973_STAGED', description: 'the staged extraction of Walker\'s electorate tables, IHS 1973 (journal-articles-catalogue stage3/import/walker-electorates.csv)' },
+    walker1973T13: { env: 'CIVGRAPH_WALKER_1973_T13_STAGED', description: 'the staged Tables 1-3 of the same article (journal-articles-catalogue stage3/import/walker-electorates-t1-3.csv)' },
+    walker1973Checks: { env: 'CIVGRAPH_WALKER_1973_CHECKS', description: 'the second sources and the owner\'s decisions for those tables (journal-articles-catalogue stage3/import/walker-1973-checks.json)' },
     recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the contest electorates held' },
     walker1973Report: { env: 'CIVGRAPH_WALKER_1973_REPORT', description: 'where the low-confidence, differing and unmatched rows are written for review' },
   },

@@ -20,18 +20,21 @@
  * content. Both would have passed that day, because source and archive agreed with each
  * other. They were agreeing on the wrong thing.
  *
- * HOW THIS IS CHEAP ENOUGH TO RUN
+ * IT THEN MISSED THIRTEEN MORE. R2's ETag is the MD5 of a file uploaded in one part, so one
+ * HEAD request and one local MD5 settle it. A file uploaded in several parts has another form
+ * ("<md5>-<parts>"), which this check could not read: it called those maps unverifiable and
+ * passed. The Republic's council maps of 1930 to 1980 were among them. Their working copies
+ * held the contributor's files of May 2026, so the rebuilds of 23 August and 30 October drew
+ * those and undid the shoreline he had corrected in July. Both forms are read now
+ * (packages/maps-pipeline/src/etag.mjs), and the verdict is the tile build's own
+ * (source-download.mjs): the download byte for byte, or the one file
+ * config/tile-source-differences.json accepts and says why. "Could not check" fails.
  *
- * Not by downloading 671 archives. R2 returns the content MD5 as the ETag for any
- * single-part upload, so one HEAD request and one local md5sum settles a layer exactly.
- * Verified against two files before relying on it, including the corrected 1915 layer:
+ * A working copy already known to be out of date is on that file's `stale` list. It is never
+ * built from; the list only shrinks.
  *
- *   East and West of the Bann.fgb    ETag 843c2558…  local md5 843c2558…
- *   ROI_Local_Authorities_1915.fgb   ETag abc360d6…  local md5 abc360d6…
- *
- * A multipart upload produces "<md5>-<partcount>" instead, which cannot be compared this
- * way. Those are reported as unverifiable rather than passed, because "could not check"
- * and "matches" must never look the same in this file of all files.
+ * Together with check:tile-content (the tiles were built from the working copy) this holds
+ * what is drawn to what is published, for every map whose working copy is on this machine.
  *
  * THE HOP BEFORE THIS ONE IS NOT GUARDED, AND CANNOT BE FROM HERE.
  *
@@ -57,161 +60,89 @@
  * hash of the file as received, in the catalogue entry at the time it is added. That
  * makes this hop checkable going forward without pretending to have checked the past.
  *
- * Network-dependent: verify:, never check:.
- *
- *   npm run verify:source-cache
- *   npm run verify:source-cache -- --ids <id,id>
+ *   npm run check:source-cache     against what is recorded of R2 (data/database/download-checksums.json);
+ *                                  no network. Nothing to compare on a checkout without the files.
+ *   npm run verify:source-cache    against R2 itself: one HEAD request a map
+ *   ... -- --ids <map or layer id,...>  --source-root <the checkout that holds the files>
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { SITE } from '@civgraph/config/node';
+import { assertKnownFlags } from '@civgraph/maps-pipeline/safe-artefact-write.mjs';
+import { fgbDownloads, sourceVerdict } from '@civgraph/maps-pipeline/source-download.mjs';
 
-const CATALOGUE = 'data/database/maps.json';
-const RENDER = 'render/metadata/maps-test.json';
+/** @typedef {import('@civgraph/maps-pipeline/source-download.mjs').DownloadChecksum} DownloadChecksum */
+/** @typedef {import('@civgraph/maps-pipeline/source-download.mjs').WrittenDifference} WrittenDifference */
+/** @typedef {{ id: string, sourceMapId?: string, sourceFile?: string, aliasOf?: string, cloneOf?: string }} DrawnLayer */
+
+assertKnownFlags(['--ids', '--recorded', '--source-root']);
 const CONCURRENCY = 8;
+const RECORDED = process.argv.includes('--recorded');
+/** @param {string} name */
+const argValue = (name) => { const at = process.argv.indexOf(name); return at < 0 ? undefined : String(process.argv[at + 1] || ''); };
+const ids = argValue('--ids');
+const ONLY = new Set(String(ids || '').split(',').map((s) => s.trim()).filter(Boolean));
+if (ids !== undefined && !ONLY.size) { console.error('FAIL: --ids was given with no map ids.'); process.exit(2); }
+const SOURCE_ROOT = resolve(argValue('--source-root') || '.');
+const readJson = (/** @type {string} */ path) => JSON.parse(readFileSync(path, 'utf8'));
 
-const argv = process.argv.slice(2);
-const idsAt = argv.indexOf('--ids');
-const ONLY = new Set(idsAt === -1 ? [] : String(argv[idsAt + 1] || '').split(',').map((s) => s.trim()).filter(Boolean));
-if (idsAt !== -1 && !ONLY.size) {
-  console.error('FAIL: --ids was given with no map ids.');
-  process.exit(2);
+const downloads = fgbDownloads(readJson('data/database/maps.json'), SITE.dataOrigin);
+/** @type {Record<string, DownloadChecksum>} */
+const checksums = readJson('data/database/download-checksums.json').downloads;
+/** @type {{ layers: Record<string, WrittenDifference>, stale?: Record<string, string> }} */
+const { layers: written, stale = {} } = readJson('config/tile-source-differences.json');
+/** @type {{ layers: DrawnLayer[] }} */
+const render = readJson('render/metadata/maps-test.json');
+
+const work = render.layers.flatMap((layer) => {
+  const download = downloads.get(layer.sourceMapId || layer.id);
+  if (!layer.sourceFile || layer.aliasOf || layer.cloneOf || !download) return [];
+  if (ONLY.size && !ONLY.has(layer.id) && !ONLY.has(String(layer.sourceMapId))) return [];
+  return [{ id: layer.id, download, local: resolve(SOURCE_ROOT, layer.sourceFile) }];
+});
+
+/** What R2 says of a download now. @param {string} url @returns {Promise<DownloadChecksum>} */
+async function asked(url) {
+  const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+  const etag = res.headers.get('etag');
+  if (!res.ok || !etag) throw new Error(res.ok ? 'no ETag returned' : `HTTP ${res.status}`);
+  return { bytes: Number(res.headers.get('content-length')), etag: etag.replace(/^W\/|"/g, '') };
 }
 
-/** @type {import('@civgraph/types').MapCatalogue} */
-const catalogue = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
-/** @type {{ layers?: Array<import('@civgraph/types').LayerEntry & { sourceFile?: string }> }} */
-const render = JSON.parse(readFileSync(RENDER, 'utf8'));
-
-// sourceMapId is the join between the catalogue's published download and the render
-// pipeline's local copy of the same geometry.
-/** @type {Map<string, string>} map id -> local source file */
-const sourceByMapId = new Map();
-for (const layer of render.layers || []) {
-  const mapId = layer.sourceMapId || layer.id;
-  if (layer.sourceFile && !sourceByMapId.has(mapId)) sourceByMapId.set(mapId, layer.sourceFile);
-}
-
-/** @typedef {{ id: string, published: string, local: string }} ParityItem  a published download (URL) and its local copy */
-/** @type {ParityItem[]} */
-const work = [];
+const count = { same: 0, writtenDown: 0, noLocal: 0 };
 /** @type {string[]} */
-const derived = [];
+const faults = [];
 /** @type {string[]} */
-const differentFormat = [];
-/** @type {string[]} */
-const relativePaths = [];
-for (const map of catalogue.maps || []) {
-  if (ONLY.size && !ONLY.has(map.id)) continue;
-  const published = /** @type {string | undefined} */ (map.files?.['fgb']); // a URL or (8 entries) a repo-relative path
-  if (!published) continue;
-  const local = sourceByMapId.get(map.id);
-  if (!local) continue;
+const known = [];
 
-  // A -lod0/-lod1 local file is a DERIVED simplification, not a copy of the download,
-  // so it is supposed to differ and comparing them says nothing. Caught by this check
-  // reporting habitat-deciduous-woodland and habitat-wetland-grouped as mismatched on
-  // its first run, when both were correct.
-  if (/-lod\d+\.fgb$/i.test(local)) { derived.push(map.id); continue; }
-
-  // Only compare like with like. Several layers keep their local copy as GeoJSON while
-  // the published download is FlatGeobuf; those bytes are supposed to differ, and this
-  // check reported five such layers as mismatched before the guard existed. Comparing a
-  // conversion against its input is not a staleness test, it is a format test.
-  const localExt = (local.match(/\.([a-z0-9]+)$/i) || [])[1] || '';
-  const publishedExt = (/** @type {string} split gives at least one part */ (String(published).split('?')[0]).match(/\.([a-z0-9]+)$/i) || [])[1] || '';
-  if (localExt.toLowerCase() !== publishedExt.toLowerCase()) { differentFormat.push(`${map.id} (${localExt} vs ${publishedExt})`); continue; }
-
-  // 8 of 671 catalogue entries store a repo-relative path where the rest store a full
-  // https URL. That is a real defect in data/database/maps.json rather than a quirk to
-  // absorb quietly -- anything treating files.fgb as a URL breaks on those 8 -- so it is
-  // resolved here AND reported.
-  let url = published;
-  if (!/^https?:\/\//i.test(published)) {
-    relativePaths.push(map.id);
-    url = `${SITE.dataOrigin}/${String(published).replace(/^\/+/, '')}`;
-  }
-  work.push({ id: map.id, published: url, local });
+/** @param {{ id: string, download: string, local: string }} item */
+async function check({ id, download, local }) {
+  if (!existsSync(local)) { count.noLocal += 1; return; }
+  const bytes = readFileSync(local);
+  let checksum;
+  try { checksum = RECORDED ? checksums[download] : await asked(download); }
+  catch (error) { faults.push(`${id}: ${download} could not be read: ${/** @type {Error} */ (error).message}`); return; }
+  const { state, why } = sourceVerdict({
+    layerId: id, bytes, sha256: createHash('sha256').update(bytes).digest('hex'), download, checksum, written: written[id]
+  });
+  if (state === 'refused' && stale[id]) { known.push(id); return; }
+  if (state === 'refused') { faults.push(`${id}: ${why}`); return; }
+  if (stale[id]) faults.push(`${id}: its working copy is no longer out of date. Take it off "stale" in config/tile-source-differences.json`);
+  if (state === 'same') count.same += 1; else count.writtenDown += 1;
 }
 
-console.log(`Comparing ${work.length} published download(s) against the local source cache.\n`);
+const queue = [...work];
+await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+  for (let item = queue.shift(); item; item = queue.shift()) await check(item);
+}));
 
-/** @type {string[]} */
-const mismatched = [];
-/** @type {string[]} */
-const unverifiable = [];
-/** @type {string[]} */
-const unreachable = [];
-let matched = 0;
-let noLocal = 0;
-let done = 0;
-
-/**
- * @param {ParityItem} item
- */
-async function check(item) {
-  if (!existsSync(item.local)) { noLocal += 1; return; }
-  let etag;
-  try {
-    const res = await fetch(item.published, { method: 'HEAD', cache: 'no-store' });
-    if (!res.ok) { unreachable.push(`${item.id}: HTTP ${res.status}`); return; }
-    etag = String(res.headers.get('etag') || '').replace(/^"|"$/g, '');
-  } catch (error) {
-    unreachable.push(`${item.id}: ${/** @type {Error} */ (error).message}`);
-    return;
-  }
-  if (!etag) { unverifiable.push(`${item.id}: no ETag returned`); return; }
-  if (/-\d+$/.test(etag)) { unverifiable.push(`${item.id}: multipart ETag (${etag}), not a plain content md5`); return; }
-  const localMd5 = createHash('md5').update(readFileSync(item.local)).digest('hex');
-  if (localMd5 === etag) { matched += 1; return; }
-  mismatched.push(`${item.id}\n      published ${etag}\n      local     ${localMd5}\n      local file: ${item.local}`);
-}
-
-for (let i = 0; i < work.length; i += CONCURRENCY) {
-  await Promise.all(work.slice(i, i + CONCURRENCY).map(check));
-  done = Math.min(i + CONCURRENCY, work.length);
-  if (done % 80 === 0 || done === work.length) {
-    console.log(`  ... ${done}/${work.length} checked, ${mismatched.length} mismatched`);
-  }
-}
-
-if (relativePaths.length) {
-  console.log(`
-${relativePaths.length} catalogue entr(ies) store a relative path where the other ${work.length + derived.length - relativePaths.length} store a URL:`);
-  for (const id of relativePaths.slice(0, 10)) console.log(`  - ${id}`);
-  console.log('  Resolved against data.civgraph.net here, but data/database/maps.json should be fixed.');
-}
-if (differentFormat.length) {
-  console.log(`
-${differentFormat.length} skipped: local copy is a different format from the published download.`);
-  for (const d of differentFormat.slice(0, 6)) console.log(`  - ${d}`);
-}
-if (derived.length) {
-  console.log(`
-${derived.length} skipped: local source is a derived -lod file, not a copy of the download.`);
-}
-if (unverifiable.length) {
-  console.log(`\n${unverifiable.length} could not be verified this way:`);
-  for (const u of unverifiable.slice(0, 10)) console.log(`  - ${u}`);
-}
-if (unreachable.length) {
-  console.log(`\n${unreachable.length} unreachable:`);
-  for (const u of unreachable.slice(0, 10)) console.log(`  - ${u}`);
-}
-
-console.log(`\nMatched ${matched}. Mismatched ${mismatched.length}. `
-  + `No local copy ${noLocal}. Unverifiable ${unverifiable.length}. Unreachable ${unreachable.length}.`);
-
-if (mismatched.length) {
-  console.error(`\nFAIL: ${mismatched.length} published download(s) differ from the local source cache:`);
-  for (const m of mismatched.slice(0, 20)) console.error(`  - ${m}`);
-  if (mismatched.length > 20) console.error(`  ... and ${mismatched.length - 20} more`);
-  console.error('');
-  console.error('  The map renders from tiles built from the LOCAL copy. If the published');
-  console.error('  download is the corrected one, the map is drawing the old geometry and');
-  console.error('  every other check will pass. Copy the download over the source cache,');
-  console.error('  rebuild the tiles, and upload:');
-  console.error('    node packages/maps-pipeline/src/tiles/pmtiles.mjs --force --ids <layer-id>');
-  console.error('    node scripts/publish/r2-upload-pmtiles.mjs --ids <layer-id>');
+if (known.length) console.log(`note: ${known.length} working copies are known to be out of date and are never built from: ${known.sort().join(', ')}`);
+for (const fault of faults.sort()) console.error(`FAIL ${fault}`);
+if (faults.length) {
+  console.error('\nA map is drawn from its working copy. Put the download in the working copy\'s place under a new');
+  console.error('dated name, point the layer\'s sourceFile at it, rebuild the tiles and upload them under a new name.');
   process.exitCode = 1;
 }
+console.log(`source-cache${faults.length ? '' : ' OK'}: ${count.same} working copies are the download, ${count.writtenDown} differ for a written reason, `
+  + `${known.length} known out of date, ${faults.length} at fault; ${count.noLocal} have no working copy here`);

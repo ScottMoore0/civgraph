@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """New facts of the stage-6 papers that fit a record the site has (owner approval of 23 Dec 2026; w64-papers).
 
-From core-pdfs-catalogue/stage6/import/new-facts-safest.csv and the facts read on page images: office terms, party
+From journal-articles-catalogue/stage6/import/new-facts-safest.csv and the facts read on page images: office terms, party
 dates and life dates. Every row was looked at by hand; the tables below say which were taken, for which person, and
 why he is the man (a namesake check: his seats or candidacies, never the name alone). Values as printed. What was not
 taken is in the report of w64-papers: men the site does not hold, dates that differ from the held ones, census figures

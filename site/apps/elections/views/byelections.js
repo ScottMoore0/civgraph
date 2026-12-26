@@ -80,7 +80,7 @@ export async function render(root, route, ctx) {
   })));
 
   const name = (/** @type {string | null | undefined} */ p) => (p ? table.parties[p]?.name || p : null);
-  const chip = (/** @type {string | null | undefined} */ p) => partyChip(name(p), p ? table.parties[p]?.colour : null);
+  const chip = (/** @type {string | null | undefined} */ p) => partyChip(name(p), p ? table.parties[p]?.colour : null, p);
   /** @param {Row} r */
   const rowHtml = (r) => {
     const unit = table.units[r.unit];

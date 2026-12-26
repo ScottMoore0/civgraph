@@ -12,8 +12,7 @@
  *     validators, it masked the fact that the rest had begun passing.
  *   - publish-converted-vector-layers.mjs carried the same path as an .env.local
  *     fallback, publishing a username and directory layout in a public repo.
- *   - analysis/border-poll-dry-run/v9 names the local path of the Pointer
- *     address dataset, which is never-public data.
+ *   - a research script named the local path of a data set that is not public.
  *
  * Two distinct harms: code that cannot run anywhere but one machine, and
  * disclosure of local layout in a public repository.

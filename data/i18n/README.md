@@ -107,7 +107,7 @@ node tools/dev-site/server.mjs --port 4177
 | `assets/i18n/names.ga.json` | English map / layer / Dáil constituency name to Irish, from the overlay. |
 | `assets/i18n/place-name-fields.json` | Layer id to the tile property holding its features' Irish names (generated). |
 | `data/i18n/review/` | **Review lists:** `strings-ga.tsv`, `strings-sco.tsv`, `map-names.tsv`, `place-name-fields.tsv`, `untranslated-ui.txt` (with its triage, `untranslated-ui-triage.tsv`), `coverage.json`. |
-| `data/i18n/place-names/` | Summary and sample of the Irish place-name crosswalk (the full crosswalk is in `E:\civgraph-i18n`). |
+| `data/i18n/place-names/` | Summary and sample of the Irish place-name crosswalk (the full crosswalk is kept outside the repository). |
 | `scripts/i18n/` | The build, check, harvest and fetch scripts (below). |
 | `tests/i18n/` | Playwright tests (`npm run test:i18n`). |
 

@@ -1,0 +1,2089 @@
+{
+ "dataEntries": [
+  {
+   "id": "roi-1946-people-per-seat-dail",
+   "name": "People per seat 1946 (by Dáil constituency)",
+   "slug": "roi-1946-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1947",
+   "csv": "data/census/derived/roi-1946-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1947",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1946 Volume 1 Table 5",
+   "year": 1946,
+   "source": {
+    "title": "CSO, Census of Population 1946, Volume 1, Table 5, p. 8: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T5.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "People_per_seat_calculated",
+   "valueLabel": "People per seat (calculated by Civgraph)",
+   "tableColumns": [
+    "Geography",
+    "Population_1936",
+    "Population_1946",
+    "Members",
+    "Area_acres",
+    "Valuation_pounds",
+    "Valuation_note",
+    "People_per_seat_calculated",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Area_acres": "Area (acres)",
+    "Valuation_pounds": "Rateable valuation (£)",
+    "Valuation_note": "Note on the valuation",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1946"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1947."
+  },
+  {
+   "id": "roi-1951-people-per-seat-dail",
+   "name": "People per seat 1951 (by Dáil constituency)",
+   "slug": "roi-1951-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1947",
+   "csv": "data/census/derived/roi-1951-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1947",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1951 Volume 1 Table 5",
+   "year": 1951,
+   "source": {
+    "title": "CSO, Census of Population 1951, Volume 1, Table 5, p. 8: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1951results/volume1/C_1951_V1_T5.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "People_per_seat_calculated",
+   "valueLabel": "People per seat (calculated by Civgraph)",
+   "tableColumns": [
+    "Geography",
+    "Population_1946",
+    "Population_1951",
+    "Members",
+    "Area_acres",
+    "Valuation_pounds",
+    "Valuation_note",
+    "People_per_seat_calculated",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Area_acres": "Area (acres)",
+    "Valuation_pounds": "Rateable valuation (£)",
+    "Valuation_note": "Note on the valuation",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1951"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1947."
+  },
+  {
+   "id": "roi-1956-people-per-seat-dail",
+   "name": "People per seat 1956 (by Dáil constituency)",
+   "slug": "roi-1956-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1947",
+   "csv": "data/census/derived/roi-1956-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1947",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1956 Volume 1 Table 5",
+   "year": 1956,
+   "source": {
+    "title": "CSO, Census of Population 1956, Volume 1, Table 5, p. 8: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1956results/volume1/C_1956_VOL_1_T5.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1956",
+    "Males_1956",
+    "Females_1956",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1956"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1947."
+  },
+  {
+   "id": "roi-1961-people-per-seat-dail",
+   "name": "People per seat 1961 (by Dáil constituency)",
+   "slug": "roi-1961-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1961",
+   "csv": "data/census/derived/roi-1961-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1961",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1961 Volume 1 Table 5",
+   "year": 1961,
+   "source": {
+    "title": "CSO, Census of Population 1961, Volume 1, Table 5, p. 8: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1961results/volume1/C_1961_VOL_1_T5.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1956",
+    "Population_1961",
+    "Males_1961",
+    "Females_1961",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1961"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ]
+  },
+  {
+   "id": "roi-1966-people-per-seat-dail",
+   "name": "People per seat 1966 (by Dáil constituency)",
+   "slug": "roi-1966-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1961",
+   "csv": "data/census/derived/roi-1966-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1961",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1966 Volume 1 Table 14",
+   "year": 1966,
+   "source": {
+    "title": "CSO, Census of Population 1966, Volume 1, Table 14, p. 148: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1966results/volume1/C_1966_VOL_1_T14.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1961",
+    "Population_1966",
+    "Males_1966",
+    "Females_1966",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1966"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1961."
+  },
+  {
+   "id": "roi-1971-people-per-seat-dail",
+   "name": "People per seat 1971 (by Dáil constituency)",
+   "slug": "roi-1971-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1969",
+   "csv": "data/census/derived/roi-1971-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1969",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1971 Volume 1 Table 14",
+   "year": 1971,
+   "source": {
+    "title": "CSO, Census of Population 1971, Volume 1, Table 14, p. 142: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1971results/volume1/C_1971_V1_T14.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1971",
+    "Males_1971",
+    "Females_1971",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1971"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1969."
+  },
+  {
+   "id": "roi-1979-people-per-seat-dail",
+   "name": "People per seat 1979 (by Dáil constituency)",
+   "slug": "roi-1979-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1974",
+   "csv": "data/census/derived/roi-1979-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1974",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1979 Volume 1 Table 10",
+   "year": 1979,
+   "source": {
+    "title": "CSO, Census of Population 1979, Volume 1, Table 10, p. 76: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1979results/volume1/C_1979_V1_T10.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1979",
+    "Males_1979",
+    "Females_1979",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1979"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1974."
+  },
+  {
+   "id": "roi-1981-people-per-seat-dail",
+   "name": "People per seat 1981 (by Dáil constituency)",
+   "slug": "roi-1981-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1980",
+   "csv": "data/census/derived/roi-1981-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1980",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1981 Volume 1 Table 15",
+   "year": 1981,
+   "source": {
+    "title": "CSO, Census of Population 1981, Volume 1, Table 15, p. 144: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1981results/volume1/C_1981_V1_T15.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1981",
+    "Males_1981",
+    "Females_1981",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1981"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1980."
+  },
+  {
+   "id": "roi-1986-people-per-seat-dail",
+   "name": "People per seat 1986 (by Dáil constituency)",
+   "slug": "roi-1986-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1983",
+   "csv": "data/census/derived/roi-1986-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1983",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1986 Volume 1 Table 15",
+   "year": 1986,
+   "source": {
+    "title": "CSO, Census of Population 1986, Volume 1, Table 15, p. 158: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1986results/volume1/C_1986_V1_T15.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1986",
+    "Males_1986",
+    "Females_1986",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1986"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1983."
+  },
+  {
+   "id": "roi-1991-people-per-seat-dail",
+   "name": "People per seat 1991 (by Dáil constituency)",
+   "slug": "roi-1991-people-per-seat-dail",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "dail-1990",
+   "csv": "data/census/derived/roi-1991-dail-constituency.csv",
+   "joinKey": "CON_NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Dáil constituency 1990",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "theme": "population",
+   "table": "1991 Volume 1 Table 16",
+   "year": 1991,
+   "source": {
+    "title": "CSO, Census of Population 1991, Volume 1, Table 16, p. 154: population of each constituency",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1991results/volume1/C1991_V1_T16.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "valueColumn": "Population_per_member",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Population_1991",
+    "Males_1991",
+    "Females_1991",
+    "Members",
+    "Population_per_member",
+    "Page"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "Population_per_member": "People per seat",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "dáil",
+    "population",
+    "seats",
+    "representation",
+    "1991"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    14000,
+    46000
+   ],
+   "breaks": [
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    25000
+   ],
+   "legendNote": "The boundaries are those of 1990."
+  },
+  {
+   "id": "ni-1926-parliamentary-electors-westminster",
+   "name": "Parliamentary electors 1926 (by Westminster constituency)",
+   "slug": "ni-1926-parliamentary-electors-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1920",
+   "csv": "data/census/derived/ni-1926-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1920",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1926 General Report Table VII",
+   "year": 1926,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, General Report, Table VII, p. xxix: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors_calculated",
+   "valueLabel": "Electors, register of December 1925 (men and women added by Civgraph)",
+   "tableColumns": [
+    "Geography",
+    "Males_21_and_over",
+    "Females_30_and_over",
+    "Electors_males",
+    "Electors_females",
+    "Male_pct",
+    "Female_pct",
+    "Members_NI",
+    "Members_UK",
+    "Electors_calculated",
+    "Page"
+   ],
+   "columnLabels": {
+    "Males_21_and_over": "Men aged 21 and over",
+    "Females_30_and_over": "Women aged 30 and over",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Members_NI": "Seats at Stormont",
+    "Members_UK": "Seats at Westminster",
+    "Electors_calculated": "Electors (men and women added by Civgraph)",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1926"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    43000,
+    137000
+   ],
+   "breaks": [
+    60000,
+    70000,
+    80000,
+    100000,
+    120000
+   ],
+   "legendNote": "The boundaries are those of 1920."
+  },
+  {
+   "id": "ni-1937-people-per-seat-stormont",
+   "name": "People per seat 1937 (by Stormont constituency)",
+   "slug": "ni-1937-people-per-seat-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1937-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1937 General Summary Table 12",
+   "year": 1937,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, General Summary, Table 12, p. 8: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_males",
+    "Electors_females",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "population",
+    "seats",
+    "representation",
+    "1937"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    11000,
+    75000
+   ],
+   "breaks": [
+    20000,
+    25000,
+    30000,
+    35000,
+    45000,
+    60000
+   ],
+   "legendNote": "The boundaries are those of 1929."
+  },
+  {
+   "id": "ni-1937-parliamentary-electors-stormont",
+   "name": "Parliamentary electors 1937 (by Stormont constituency)",
+   "slug": "ni-1937-parliamentary-electors-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1937-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1937 General Summary Table 12",
+   "year": 1937,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, General Summary, Table 12, p. 8: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 1937",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_males",
+    "Electors_females",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1937"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    7000,
+    44000
+   ],
+   "breaks": [
+    10000,
+    13000,
+    16000,
+    19000,
+    22000,
+    30000
+   ],
+   "legendNote": "The boundaries are those of 1929."
+  },
+  {
+   "id": "ni-1937-people-per-seat-westminster",
+   "name": "People per seat 1937 (by Westminster constituency)",
+   "slug": "ni-1937-people-per-seat-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1920",
+   "csv": "data/census/derived/ni-1937-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1920",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1937 General Summary Table 12",
+   "year": 1937,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, General Summary, Table 12, p. 9: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "People_per_seat_calculated",
+   "valueLabel": "People per seat (calculated by Civgraph)",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_males",
+    "Electors_females",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "People_per_seat_calculated",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "population",
+    "seats",
+    "representation",
+    "1937"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    83000,
+    201000
+   ],
+   "breaks": [
+    90000,
+    100000,
+    110000,
+    120000,
+    140000,
+    170000
+   ],
+   "legendNote": "The boundaries are those of 1920."
+  },
+  {
+   "id": "ni-1937-parliamentary-electors-westminster",
+   "name": "Parliamentary electors 1937 (by Westminster constituency)",
+   "slug": "ni-1937-parliamentary-electors-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1920",
+   "csv": "data/census/derived/ni-1937-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1920",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1937 General Summary Table 12",
+   "year": 1937,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, General Summary, Table 12, p. 9: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 1937",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_males",
+    "Electors_females",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "People_per_seat_calculated",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1937"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    43000,
+    137000
+   ],
+   "breaks": [
+    60000,
+    70000,
+    80000,
+    100000,
+    120000
+   ],
+   "legendNote": "The boundaries are those of 1920."
+  },
+  {
+   "id": "ni-1951-people-per-seat-stormont",
+   "name": "People per seat 1951 (by Stormont constituency)",
+   "slug": "ni-1951-people-per-seat-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1951-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1951 General Report Table 11",
+   "year": 1951,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, General Report, Table 11, p. 14: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_males",
+    "Electors_females",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "population",
+    "seats",
+    "representation",
+    "1951"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    11000,
+    75000
+   ],
+   "breaks": [
+    20000,
+    25000,
+    30000,
+    35000,
+    45000,
+    60000
+   ],
+   "legendNote": "The boundaries are those of 1929."
+  },
+  {
+   "id": "ni-1951-parliamentary-electors-stormont",
+   "name": "Parliamentary electors 1951 (by Stormont constituency)",
+   "slug": "ni-1951-parliamentary-electors-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1951-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1951 General Report Table 11",
+   "year": 1951,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, General Report, Table 11, p. 14: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 1 April 1949",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_males",
+    "Electors_females",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_males": "Electors, men",
+    "Electors_females": "Electors, women",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1951"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    7000,
+    44000
+   ],
+   "breaks": [
+    10000,
+    13000,
+    16000,
+    19000,
+    22000,
+    30000
+   ],
+   "legendNote": "The boundaries are those of 1929."
+  },
+  {
+   "id": "ni-1951-people-per-seat-westminster",
+   "name": "People per seat 1951 (by Westminster constituency)",
+   "slug": "ni-1951-people-per-seat-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1948",
+   "csv": "data/census/derived/ni-1951-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1948",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1951 General Report Table 11",
+   "year": 1951,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, General Report, Table 11, p. 15: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "population",
+    "seats",
+    "representation",
+    "1951"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    83000,
+    201000
+   ],
+   "breaks": [
+    90000,
+    100000,
+    110000,
+    120000,
+    140000,
+    170000
+   ],
+   "legendNote": "The boundaries are those of 1948."
+  },
+  {
+   "id": "ni-1951-parliamentary-electors-westminster",
+   "name": "Parliamentary electors 1951 (by Westminster constituency)",
+   "slug": "ni-1951-parliamentary-electors-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1948",
+   "csv": "data/census/derived/ni-1951-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1948",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1951 General Report Table 11",
+   "year": 1951,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, General Report, Table 11, p. 15: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 1 April 1951",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1951"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    43000,
+    137000
+   ],
+   "breaks": [
+    60000,
+    70000,
+    80000,
+    100000,
+    120000
+   ],
+   "legendNote": "The boundaries are those of 1948."
+  },
+  {
+   "id": "ni-1961-people-per-seat-stormont",
+   "name": "People per seat 1961 (by Stormont constituency)",
+   "slug": "ni-1961-people-per-seat-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1961-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1961 General Report Table 10",
+   "year": 1961,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, General Report, Table 10, p. 17: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "population",
+    "seats",
+    "representation",
+    "1961"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    11000,
+    75000
+   ],
+   "breaks": [
+    20000,
+    25000,
+    30000,
+    35000,
+    45000,
+    60000
+   ],
+   "legendNote": "The boundaries are those of 1929."
+  },
+  {
+   "id": "ni-1961-parliamentary-electors-stormont",
+   "name": "Parliamentary electors 1961 (by Stormont constituency)",
+   "slug": "ni-1961-parliamentary-electors-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1961-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1961 General Report Table 10",
+   "year": 1961,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, General Report, Table 10, p. 17: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 15 February 1961",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1961"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    7000,
+    44000
+   ],
+   "breaks": [
+    10000,
+    13000,
+    16000,
+    19000,
+    22000,
+    30000
+   ],
+   "legendNote": "The boundaries are those of 1929. The printed rates per 1,000 people for Antrim and Oldpark do not match their electors."
+  },
+  {
+   "id": "ni-1961-people-per-seat-westminster",
+   "name": "People per seat 1961 (by Westminster constituency)",
+   "slug": "ni-1961-people-per-seat-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1948",
+   "csv": "data/census/derived/ni-1961-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1948",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1961 General Report Table 10",
+   "year": 1961,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, General Report, Table 10, p. 18: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "population",
+    "seats",
+    "representation",
+    "1961"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    83000,
+    201000
+   ],
+   "breaks": [
+    90000,
+    100000,
+    110000,
+    120000,
+    140000,
+    170000
+   ],
+   "legendNote": "The boundaries are those of 1948."
+  },
+  {
+   "id": "ni-1961-parliamentary-electors-westminster",
+   "name": "Parliamentary electors 1961 (by Westminster constituency)",
+   "slug": "ni-1961-parliamentary-electors-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1948",
+   "csv": "data/census/derived/ni-1961-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1948",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1961 General Report Table 10",
+   "year": 1961,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, General Report, Table 10, p. 18: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 15 February 1961",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1961"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    43000,
+    137000
+   ],
+   "breaks": [
+    60000,
+    70000,
+    80000,
+    100000,
+    120000
+   ],
+   "legendNote": "The boundaries are those of 1948."
+  },
+  {
+   "id": "ni-1966-people-per-seat-stormont",
+   "name": "People per seat 1966 (by Stormont constituency)",
+   "slug": "ni-1966-people-per-seat-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1966-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1966 General Report Table 9",
+   "year": 1966,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1966, General Report, Table 9, p. 42: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "population",
+    "seats",
+    "representation",
+    "1966"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    11000,
+    75000
+   ],
+   "breaks": [
+    20000,
+    25000,
+    30000,
+    35000,
+    45000,
+    60000
+   ],
+   "legendNote": "The boundaries are those of 1929."
+  },
+  {
+   "id": "ni-1966-parliamentary-electors-stormont",
+   "name": "Parliamentary electors 1966 (by Stormont constituency)",
+   "slug": "ni-1966-parliamentary-electors-stormont",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "stormont-1929",
+   "csv": "data/census/derived/ni-1966-stormont-constituency.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Stormont constituency 1929",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1966 General Report Table 9",
+   "year": 1966,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1966, General Report, Table 9, p. 42: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 15 February 1966",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "stormont",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1966"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    7000,
+    44000
+   ],
+   "breaks": [
+    10000,
+    13000,
+    16000,
+    19000,
+    22000,
+    30000
+   ],
+   "legendNote": "The boundaries are those of 1929. The electors printed for South Tyrone and West Tyrone seem to have been exchanged: South Tyrone had 17,807 at the election of November 1965."
+  },
+  {
+   "id": "ni-1966-people-per-seat-westminster",
+   "name": "People per seat 1966 (by Westminster constituency)",
+   "slug": "ni-1966-people-per-seat-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1948",
+   "csv": "data/census/derived/ni-1966-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1948",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1966 General Report Table 9",
+   "year": 1966,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1966, General Report, Table 9, p. 43: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Persons",
+   "valueLabel": "People per seat",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "population",
+    "seats",
+    "representation",
+    "1966"
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "domain": [
+    83000,
+    201000
+   ],
+   "breaks": [
+    90000,
+    100000,
+    110000,
+    120000,
+    140000,
+    170000
+   ],
+   "legendNote": "The boundaries are those of 1948."
+  },
+  {
+   "id": "ni-1966-parliamentary-electors-westminster",
+   "name": "Parliamentary electors 1966 (by Westminster constituency)",
+   "slug": "ni-1966-parliamentary-electors-westminster",
+   "type": "data-entry",
+   "category": "data-population",
+   "description": "",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "unit": "count",
+   "geography": "pc-1948",
+   "csv": "data/census/derived/ni-1966-westminster-constituency.csv",
+   "joinKey": "Name",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1948",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "theme": "population",
+   "table": "1966 General Report Table 9",
+   "year": 1966,
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1966, General Report, Table 9, p. 43: parliamentary constituencies",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, register of 15 February 1966",
+   "tableColumns": [
+    "Geography",
+    "Persons",
+    "Males",
+    "Females",
+    "Electors",
+    "Electors_residence",
+    "Residence_per_1000",
+    "Other_per_1000",
+    "Members",
+    "Page"
+   ],
+   "columnLabels": {
+    "Persons": "People",
+    "Electors_residence": "Electors by residence",
+    "Residence_per_1000": "Electors by residence per 1,000 people",
+    "Other_per_1000": "Other electors per 1,000 people",
+    "Members": "Seats",
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "electors",
+    "electorate",
+    "voters",
+    "register",
+    "1966"
+   ],
+   "topic": "parliamentary-electors",
+   "topicLabel": "Parliamentary electors",
+   "domain": [
+    43000,
+    137000
+   ],
+   "breaks": [
+    60000,
+    70000,
+    80000,
+    100000,
+    120000
+   ],
+   "legendNote": "The boundaries are those of 1948."
+  }
+ ]
+}

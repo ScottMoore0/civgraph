@@ -18,6 +18,7 @@ import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
 import { aboutFor, alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
+import { quotations } from '../../../ui/src/templates/components/index.js';
 import { referenceFieldsHtml } from '../../../core/src/reference-fields.mjs';
 import { setHidden } from '../state-helpers.mjs';
 
@@ -526,7 +527,8 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
  * @param {{ heading?: string, sources?: boolean }} [options]
  */
 export function aboutHtml(about, { heading = '', sources = false } = {}) {
-  const context = about?.context?.text?.length ? `<span class="cn-label">Context</span>${about.context.text.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="cn-about__by">Context: ${esc(about.context.by)}</p>` : '';
+  const why = about?.context;
+  const context = why?.text?.length || why?.quotations?.length ? `<span class="cn-label">Context</span>${(why.text || []).map((p) => `<p>${esc(p)}</p>`).join('')}${why.by ? `<p class="cn-about__by">Context: ${esc(why.by)}</p>` : ''}${quotations(why.quotations)}` : '';
   if (!about?.text?.length) return context && `<div class="cn-about">${context}</div>`;
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';

@@ -69,6 +69,21 @@ export class TableCellsMethods {
   }
 
   /**
+   * The key a party's button opens: the record the open election counts the label under (its party
+   * summary's partyId), else the label. One label can be two records' ("Protestant Unionist" in
+   * 1969 and in 1985), so the wording alone may open the other's page; within an election a label
+   * is always one party's.
+   * @param {unknown} party  a label, or a party's name
+   * @returns {string}
+   * @this {ElectionManager}
+   */
+  partyRecordKey(party) {
+    const rows = this.activeBundle?.mainLikePartySummary || this.activeBundle?.partySummary || [];
+    const row = rows.find((r) => r.party === party) || rows.find((r) => Array.isArray(r['labels']) && r['labels'].includes(/** @type {string} */ (party)));
+    return String(row?.['partyId'] || party || '');
+  }
+
+  /**
    * @param {string} kind
    * @param {unknown} key
    * @param {unknown} labelHtml
@@ -79,6 +94,7 @@ export class TableCellsMethods {
     // A candidate with no label has no party to open: the label is plain text.
     if (kind === 'party' && (!String(key || '').trim() || key === NO_LABEL)) return `<span class="${extraClass}">${labelHtml}</span>`;
     const safeKind = escapeHtml(kind);
+    if (kind === 'party') key = this.partyRecordKey(key);
     return `<button type="button" class="election-entity-link ${extraClass}" data-election-entity="${safeKind}" data-election-entity-kind="${safeKind}" data-election-entity-key="${escapeHtml(key || '')}">${labelHtml}</button>`;
   }
 
@@ -104,7 +120,7 @@ export class TableCellsMethods {
   partyLabel(party) {
     // Nothing printed and nothing inferred: "No label", in grey, never "Independent".
     if (!String(party || '').trim() || party === NO_LABEL) return `<span class="election-no-label">${escapeHtml(NO_LABEL)}</span>`;
-    return partyLabelHtml(party, escapeHtml);
+    return partyLabelHtml(party, escapeHtml, this.activeBundle?.date);
   }
 
   /**

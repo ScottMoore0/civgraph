@@ -1,6 +1,6 @@
 """Alma SRU catalogue harvest for one institution (PRIVATE research intake; nothing published).
 
-Generalised 28 Nov 2026 from the QUB harvester of 20 Nov 2026 (the QUB harvest folder on the E: drive, scripts\\harvest.py): the same
+Generalised 28 Nov 2026 from the QUB harvester of 20 Nov 2026: the same
 phases, partitions, storage and resume logic, parameterised by institution (institutions.py).
 
 Usage:  python -I harvest.py <inst> run          plan (if needed) + harvest every phase, resumable

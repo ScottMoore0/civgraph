@@ -993,6 +993,22 @@ export const RETIRED_CONTEST_SLUGS = [
   // Armagh County Council 1967 'Killyman', the Portadown News's local name, is the Drumcree county
   // division (w49-labels, 8 Dec 2026; owner approval of 8 Dec 2026).
   ['armagh-county-council-1967-06-01-killyman', 'armagh-county-council-1967-06-01-drumcree'],
+  // Skibbereen and Muinebeag, misspelt by the import, take the names the Department's results books
+  // and the census print (area-names-2026-12-26, source-checked-fixes.json).
+  ['ireland-local-1960-06-23-mhuinebeag', 'ireland-local-1960-06-23-muinebeag'],
+  ['ireland-local-1967-06-28-mhuinebeag', 'ireland-local-1967-06-28-muinebeag'],
+  ['ireland-local-1974-06-18-muinebhheag', 'ireland-local-1974-06-18-muinebheag'],
+  ['ireland-local-1974-06-18-skibereen', 'ireland-local-1974-06-18-skibbereen'],
+  ['ireland-local-1979-06-07-muinebhheag', 'ireland-local-1979-06-07-muinebeag'],
+  ['ireland-local-1979-06-07-skibereen', 'ireland-local-1979-06-07-skibbereen'],
+  ['ireland-local-1985-06-20-muinebhheag', 'ireland-local-1985-06-20-muinebeag'],
+  ['ireland-local-1985-06-20-skibereen', 'ireland-local-1985-06-20-skibbereen'],
+  ['ireland-local-1991-06-27-muinebhheag', 'ireland-local-1991-06-27-muinebeag'],
+  ['ireland-local-1991-06-27-skibereen', 'ireland-local-1991-06-27-skibbereen'],
+  ['ireland-local-1999-06-10-muinebhheag', 'ireland-local-1999-06-11-muinebeag'],
+  ['ireland-local-1999-06-10-skibereen', 'ireland-local-1999-06-11-skibbereen'],
+  ['ireland-local-1999-06-11-muinebhheag', 'ireland-local-1999-06-11-muinebeag'],
+  ['ireland-local-1999-06-11-skibereen', 'ireland-local-1999-06-11-skibbereen'],
 ];
 
 /** An election's source record is this prefix and the election's or contest's slug. */
