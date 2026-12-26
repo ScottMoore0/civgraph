@@ -21,6 +21,8 @@
  *   - a Context quotation without its source, licence or place, or for no election with a page (those
  *     here, and the Republic's: Dáil general elections, presidential and European elections, and
  *     referendums), or a third quotation from one book in a section;
+ *   - a Context quotation of a Westminster election after partition that is about the United Kingdom, unless
+ *     it says how or when the election was called;
  *   - (--check) texts that are not what the records give now: run the build.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -144,6 +146,7 @@ export function quotationProblems(file, keys, schema) {
     for (const book of new Set(list.filter((q) => q.source === 'book').map((q) => q.work))) if (list.filter((q) => q.work === book).length > QUOTATIONS_OF_A_BOOK_MOST) say(`${key} quotes ${book} more than ${QUOTATIONS_OF_A_BOOK_MOST} times`);
     const unfair = oneSided(key, list);
     if (unfair) say(`${key} ${unfair}`);
+    for (const fault of placeFaults(key, list)) say(`${key}, ${fault}`);
     list.forEach((q, i) => {
       const at = `${key}, quotation ${i + 1}`;
       const words = wordsOf(q.text);
@@ -159,6 +162,32 @@ export function quotationProblems(file, keys, schema) {
     });
   }
   return problems;
+}
+
+const WESTMINSTER = 'house-of-commons-of-the-united-kingdom__';
+/** The first year whose Westminster elections came after partition (the Parliament of Northern Ireland opened in June 1921). */
+const AFTER_PARTITION = '1922';
+/**
+ * Three quotations about the United Kingdom that were there when the rule came and stay: a Member for a Northern
+ * Ireland seat, and two laws of the whole Kingdom that held in Northern Ireland too. Election's day and author.
+ */
+const UK_KEPT = new Set(['1931-10-27 Sir William Allen', '1970-06-18 Wikipedia contributors', '2001-06-07 Wikipedia contributors']);
+
+/**
+ * The quotations of a Westminster election after partition that are not about Northern Ireland or Ireland (owner,
+ * 26 December 2026: "I agree"): each says what it covers, and words about the United Kingdom only say how or when
+ * the election was called. Pure.
+ * @param {string} key @param {{ covers?: string, called?: boolean, by: string }[]} list
+ * @returns {string[]}
+ */
+export function placeFaults(key, list) {
+  const day = key.startsWith(WESTMINSTER) ? key.slice(WESTMINSTER.length) : '';
+  if (day < AFTER_PARTITION) return [];
+  return list.flatMap((q, i) => {
+    if (!q.covers) return [`quotation ${i + 1} does not say what it covers (ni, ireland or uk)`];
+    if (q.covers !== 'uk' || q.called || UK_KEPT.has(`${day} ${q.by}`)) return [];
+    return [`quotation ${i + 1} is about the United Kingdom, not Northern Ireland; only words on how the election was called may be ("called": true)`];
+  });
 }
 
 /** How much more room one side may have than the next: twice; one and a half times where the question is Yes or No. */

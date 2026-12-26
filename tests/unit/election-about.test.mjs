@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
 import { CONTEXTS_FILE, contextOf, electionAbouts, HOLDS_FILE, QUOTATIONS_FILE, quotationsOf, readElectionAbouts, RESULTS_TEXTS_FILE } from '../../scripts/lib/election-about.mjs';
-import { changedTexts, contextKeys, contextProblems, oneSided, QUOTED_BODIES, quotationKeys, quotationProblems, QUOTATIONS_SCHEMA, textsToShow } from '../../scripts/build/build-election-texts.mjs';
+import { changedTexts, contextKeys, contextProblems, oneSided, placeFaults, QUOTED_BODIES, quotationKeys, quotationProblems, QUOTATIONS_SCHEMA, textsToShow } from '../../scripts/build/build-election-texts.mjs';
 
 const CREDIT = "Generated from Civgraph's records";
 const read = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
@@ -155,6 +155,19 @@ test('no Context section is one-sided: a second side with comparable room, both 
   assert.equal(oneSided(poll, [neutral]), '');
 });
 
+test('a Westminster section after partition is about Northern Ireland: words about the United Kingdom only say how the election was called', () => {
+  const after = 'house-of-commons-of-the-united-kingdom__1950-02-23';
+  const q = (/** @type {string | undefined} */ covers, /** @type {true | undefined} */ called) => ({ covers, called, by: 'A member' });
+  assert.deepEqual(placeFaults(after, [q('ni'), q('ireland'), q('uk', true)]), []);
+  assert.match(placeFaults(after, [q('ni'), q('uk')]).join(), /^quotation 2 is about the United Kingdom/);
+  assert.match(placeFaults(after, [q(undefined)]).join(), /does not say what it covers/);
+  assert.deepEqual(placeFaults('house-of-commons-of-the-united-kingdom__1918-12-14', [q('uk')]), [], 'before partition');
+  assert.deepEqual(placeFaults('dail-eireann__1932-02-16', [q(undefined)]), [], 'another body');
+  const kept = 'house-of-commons-of-the-united-kingdom__1970-06-18';
+  assert.deepEqual(placeFaults(kept, [{ covers: 'uk', by: 'Wikipedia contributors' }]), [], 'one of the three kept');
+  assert.equal(placeFaults(kept, [q('uk')]).length, 1, 'a new one is not');
+});
+
 test('a book in copyright is quoted at most twice in a section, with its publisher, year and page', () => {
   const book = { side: 'neutral', source: /** @type {const} */ ('book'), text: 'One sentence.', by: 'An author', work: 'A book', publisher: 'A publisher', date: '1978', page: 'xiii', licence: 'OPL-3.0' };
   const problems = (/** @type {Parameters<typeof quoted>[0][string]} */ list) => quotationProblems(quoted({ a: list }), new Set(['a']), read(QUOTATIONS_SCHEMA)).join('\n');
@@ -181,7 +194,7 @@ test('the committed quotations pass their check, and every one under CC BY-SA sa
   for (const [key, list] of Object.entries(file.elections)) {
     const shown = about(key)?.context?.quotations || [];
     assert.equal(shown.length, /** @type {unknown[]} */ (list).length, key);
-    for (const q of shown) assert.equal('side' in q, false, 'the side is for the check: no page or download gives it');
+    for (const q of shown) for (const field of ['side', 'covers', 'called']) assert.equal(field in q, false, `${field} is for the check: no page or download gives it`);
     for (const q of shown) if (q.source === 'wikipedia') assert.deepEqual(q.licence, LICENCES['CC-BY-SA-4.0'], key);
   }
 });

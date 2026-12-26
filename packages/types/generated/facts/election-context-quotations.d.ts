@@ -5,7 +5,7 @@
 /**
  * Quotations of the Context sections (data/catalogue/election-context-quotations.json)
  *
- * What other people have written or said of an election, copied exactly, each with its source and licence. Checked by npm run check:election-texts (scripts/build/build-election-texts.mjs), which also holds the rules a schema cannot: the pages exist, the licences are listed, a Wikipedia passage names its revision, a speech its day and a book its page, and no section is one-sided.
+ * What other people have written or said of an election, copied exactly, each with its source and licence. Checked by npm run check:election-texts (scripts/build/build-election-texts.mjs), which also holds the rules a schema cannot: the pages exist, the licences are listed, a Wikipedia passage names its revision, a speech its day and a book its page, no section is one-sided, and a Westminster section after partition is about Northern Ireland.
  */
 export interface ElectionContextQuotationsDocument {
   schemaVersion: 1;
@@ -21,6 +21,10 @@ export interface ElectionContextQuotationsDocument {
     [key: string]: Array<{
       /** The side of the question of that election that the quoted words take; neutral for an encyclopedia, a historian or an official report. For the check only: pages do not show it. */
       side: "neutral" | "unionist" | "nationalist" | "labour" | "liberal" | "centre" | "independent" | "government" | "opposition" | "treaty" | "anti-treaty" | "yes" | "no";
+      /** The place the quoted words are about. Every quotation of a Westminster election after partition has it (owner, 26 December 2026: "I agree"). For the check only: pages do not show it. */
+      covers?: "ni" | "ireland" | "uk";
+      /** Words about the United Kingdom that say how or when the election was called: a Westminster section after partition may have them. For the check only. */
+      called?: true;
       source: "wikipedia" | "uk-commons" | "ni-commons" | "dail" | "official-report" | "book";
       /** Copied exactly; … marks a cut. */
       text: string;

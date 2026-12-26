@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Quotations shown in the Context section of election pages: what other people have written or said about why an election was held, what was at stake, the system or the franchise, and what it changed (owner, 25 December 2026: \"No need for samples, just do it.\"). Each text is copied exactly; … marks every cut. No words here are Civgraph's. No section is one-sided (owner, 26 December 2026: \"Ensure that context sections are not one-sided\"): side is the side of the question of that election that the quoted words take, or neutral (an encyclopedia, a historian, an official report or paper); a section with a side has a second one with comparable room, or rests on neutral sources only. elections: by election key, in the order shown. source: wikipedia (the exact revision, and only passages the article cites a source for), uk-commons (the House of Commons), ni-commons (the House of Commons of Northern Ireland, 1921 to 1945, from a transcription of the printed volumes), dail (Dáil Éireann, from the Houses of the Oireachtas’ open data, held since 1 November 2026), official-report and book (books in copyright: at most two sentences or so, and two quotations of one book a section; owner, 26 December 2026). by: the speaker or author; editor and publisher: of a book; role: the party or office the speaker held then; column and page: as printed. licence: a key of licences; every copy of a quotation carries its own. none: elections looked at for which nothing suitable was found, and why. Checked by npm run check:election-texts against data/schemas/election-context-quotations.schema.json.",
+ "about": "Quotations shown in the Context section of election pages: what other people have written or said about why an election was held, what was at stake, the system or the franchise, and what it changed (owner, 25 December 2026: \"No need for samples, just do it.\"). Each text is copied exactly; … marks every cut. No words here are Civgraph's. No section is one-sided (owner, 26 December 2026: \"Ensure that context sections are not one-sided\"): side is the side of the question of that election that the quoted words take, or neutral (an encyclopedia, a historian, an official report or paper); a section with a side has a second one with comparable room, or rests on neutral sources only. elections: by election key, in the order shown. covers: the place the quoted words are about (ni, ireland or uk); after partition a Westminster section is about Northern Ireland (owner, 26 December 2026: \"I agree\"), so words about the United Kingdom stand there only with called, for how or when the election was called. source: wikipedia (the exact revision, and only passages the article cites a source for), uk-commons (the House of Commons), ni-commons (the House of Commons of Northern Ireland, 1921 to 1945, from a transcription of the printed volumes), dail (Dáil Éireann, from the Houses of the Oireachtas’ open data, held since 1 November 2026), official-report and book (books in copyright: at most two sentences or so, and two quotations of one book a section; owner, 26 December 2026). by: the speaker or author; editor and publisher: of a book; role: the party or office the speaker held then; column and page: as printed. licence: a key of licences; every copy of a quotation carries its own. none: elections looked at for which nothing suitable was found, and why. Checked by npm run check:election-texts against data/schemas/election-context-quotations.schema.json.",
  "licences": {
   "CC-BY-SA-4.0": {
    "name": "CC BY-SA 4.0",
@@ -29,6 +29,7 @@
   "house-of-commons-of-the-united-kingdom__1922-11-15": [
    {
     "side": "anti-treaty",
+    "covers": "ireland",
     "source": "uk-commons",
     "text": "Our express hostility to the Treaty has been on the ground that it has interfered seriously with the interests of Ulster. … I refer first to the fact that as the Treaty was drawn up Ulster was included in it, in spite of the fact that every man who signed that document knew well that we would never consent.",
     "by": "Captain Charles Craig",
@@ -42,6 +43,7 @@
    },
    {
     "side": "treaty",
+    "covers": "ireland",
     "source": "uk-commons",
     "text": "… we have just had the verdict of the country as a whole, and … no political party, and, so far as I know, no individual Member or candidate, took any other view than that this Treaty must be given a chance …",
     "by": "Andrew Bonar Law",
@@ -55,6 +57,7 @@
    },
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… Mr. Cahir Healy, who, according to a statement in the Press, has been elected as a Member of Parliament for the Tyrone and Fermanagh Division, was interned on 19th June, 1922, and is still so interned.",
     "by": "S. Watt, letter to the Speaker",
@@ -70,19 +73,24 @@
   "house-of-commons-of-the-united-kingdom__1923-12-06": [
    {
     "side": "neutral",
-    "source": "wikipedia",
-    "text": "The Conservative manifesto said that action would be taken to \"impose duties on imported manufactured goods\" in order \"to raise revenue\" and \"give special assistance\" to industries facing unfair foreign competition while negotiating for \"a reduction of foreign tariffs\" to help British exports …",
-    "by": "Wikipedia contributors",
-    "work": "1923 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1388055570,
-    "url": "https://en.wikipedia.org/w/index.php?title=1923_United_Kingdom_general_election&oldid=1388055570",
-    "licence": "CC-BY-SA-4.0"
+    "covers": "ni",
+    "source": "uk-commons",
+    "text": "… Mr. Cahir Healy, elected as one of the Imperial Members for Tyrone and Fermanagh, is subject to an Internment Order under the Civil Authorities (Special Powers) Act.",
+    "by": "W. B. Spender, letter to the Speaker",
+    "role": "Secretary to the Cabinet, Northern Ireland",
+    "work": "House of Commons debates",
+    "date": "1924-01-15",
+    "column": "56",
+    "url": "https://api.parliament.uk/historic-hansard/commons/1924/jan/15/internment-of-a-member-mr-cahir-h-ealy#S5CV0169P0_19240115_HOC_74",
+    "speechId": "uk.org.publicwhip/debate/1924-01-15a.56.9",
+    "licence": "OPL-3.0"
    }
   ],
   "house-of-commons-of-the-united-kingdom__1924-10-29": [
    {
     "side": "neutral",
+    "covers": "uk",
+    "called": true,
     "source": "wikipedia",
     "text": "A general election was held in the United Kingdom on Wednesday 29 October 1924, as a result of the defeat of the Labour minority government, led by Prime Minister Ramsay MacDonald, in the House of Commons on a motion of no confidence. It was the third general election to be held in less than two years.",
     "by": "Wikipedia contributors",
@@ -94,6 +102,7 @@
    },
    {
     "side": "government",
+    "covers": "ireland",
     "source": "uk-commons",
     "text": "When, therefore, we were driven to recognise that a settlement by consent was impossible, we found ourselves confronted by our clear obligations under the Treaty to submit the boundary between ourselves and the Free State to arbitration. We are bound to make Article 12 work.",
     "by": "Ramsay MacDonald",
@@ -107,6 +116,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ireland",
     "source": "uk-commons",
     "text": "… this House, while desirous of forwarding a constitutional and lasting settlement of the question of the boundary … declines to proceed with a Bill which might enable territory to be transferred … from Northern Ireland to the Irish Free State without the consent of the Parliament to whom jurisdiction over that territory has been granted by the Imperial Parliament.",
     "by": "David Reid",
@@ -119,33 +129,10 @@
     "licence": "OPL-3.0"
    }
   ],
-  "house-of-commons-of-the-united-kingdom__1929-05-30": [
-   {
-    "side": "neutral",
-    "source": "wikipedia",
-    "text": "The election was fought against a background of rising unemployment, with the memory of the 1926 general strike still fresh in voters' minds.",
-    "by": "Wikipedia contributors",
-    "work": "1929 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1388054979,
-    "url": "https://en.wikipedia.org/w/index.php?title=1929_United_Kingdom_general_election&oldid=1388054979",
-    "licence": "CC-BY-SA-4.0"
-   }
-  ],
   "house-of-commons-of-the-united-kingdom__1931-10-27": [
    {
-    "side": "neutral",
-    "source": "wikipedia",
-    "text": "It saw a landslide election victory for the National Government, a three-party coalition which had been formed two months previously after the collapse of the second Labour government.",
-    "by": "Wikipedia contributors",
-    "work": "1931 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1390139556,
-    "url": "https://en.wikipedia.org/w/index.php?title=1931_United_Kingdom_general_election&oldid=1390139556",
-    "licence": "CC-BY-SA-4.0"
-   },
-   {
     "side": "unionist",
+    "covers": "uk",
     "source": "uk-commons",
     "text": "… the late Socialist Government. They have been weighed in the balance by the people of the country and have been found wanting. The reason why so few of them are here is that they have one idea of Socialism, and the Prime Minister has another.",
     "by": "Sir William Allen",
@@ -159,6 +146,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… I was denounced as a Socialist during my late election in an agricultural constituency in Northern Ireland. … It only shows how profoundly dishonest this election was, that I, who am not a Socialist, was denounced as a Socialist during my election, a fortnight ago, by the party opposite, who are following a Socialist leader …",
     "by": "Joseph Devlin",
@@ -173,31 +161,38 @@
   ],
   "house-of-commons-of-the-united-kingdom__1935-11-14": [
    {
-    "side": "neutral",
-    "source": "wikipedia",
-    "text": "As in 1931, the election was dominated by the impact of the Great Depression – in particular, persistently high unemployment – and the National Government sought to continue its program of reforms designed to repair the economy. However, foreign policy and defence were significantly more important than in the previous election …",
-    "by": "Wikipedia contributors",
-    "work": "1935 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1389207892,
-    "url": "https://en.wikipedia.org/w/index.php?title=1935_United_Kingdom_general_election&oldid=1389207892",
-    "licence": "CC-BY-SA-4.0"
+    "side": "labour",
+    "covers": "ni",
+    "source": "uk-commons",
+    "text": "In 1935, for example, two people were elected for the constituency of Fermanagh and Tyrone. They were not Sinn Fein but Nationalist Members, and they refused to come here for ten years.",
+    "by": "Hugh Delargy",
+    "role": "Labour",
+    "work": "House of Commons debates",
+    "date": "1955-07-18",
+    "column": "58",
+    "url": "https://hansard.parliament.uk/Commons/1955-07-18",
+    "speechId": "uk.org.publicwhip/debate/1955-07-18a.58.1",
+    "licence": "OPL-3.0"
+   },
+   {
+    "side": "unionist",
+    "covers": "ni",
+    "source": "uk-commons",
+    "text": "… the hon. Members for Tyrone and Fermanagh (Mr. Mulvey and Mr. Cunningham). … The two hon. Members concerned have been Members of this House for over 10 years. To-day, for the first time, I saw with great pleasure that they took the oath and took their seats.",
+    "by": "Sir Ronald Ross",
+    "role": "Ulster Unionist",
+    "work": "House of Commons debates",
+    "date": "1945-08-21",
+    "column": "543",
+    "url": "https://hansard.parliament.uk/Commons/1945-08-21",
+    "speechId": "uk.org.publicwhip/debate/1945-08-21a.543.1",
+    "licence": "OPL-3.0"
    }
   ],
   "house-of-commons-of-the-united-kingdom__1945-07-05": [
    {
-    "side": "neutral",
-    "source": "wikipedia",
-    "text": "Held less than two months following VE Day, this was the first general election since 1935, as general elections had been suspended by Parliament during the Second World War. Clement Attlee, the leader of the Labour Party, refused Winston Churchill's offer of continuing the wartime coalition until the Allied defeat of Japan.",
-    "by": "Wikipedia contributors",
-    "work": "1945 United Kingdom general election in Northern Ireland",
-    "retrieved": "2026-12-26",
-    "revision": 1386519953,
-    "url": "https://en.wikipedia.org/w/index.php?title=1945_United_Kingdom_general_election_in_Northern_Ireland&oldid=1386519953",
-    "licence": "CC-BY-SA-4.0"
-   },
-   {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… the hon. Members for Tyrone and Fermanagh (Mr. Mulvey and Mr. Cunningham). … The two hon. Members concerned have been Members of this House for over 10 years. To-day, for the first time, I saw with great pleasure that they took the oath and took their seats.",
     "by": "Sir Ronald Ross",
@@ -211,6 +206,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "The constituency of Fermanagh and Tyrone, which my colleague and myself represent, comprises more than one-third of the area of the whole six counties, and of the people of the two counties practically 60 per cent. are opposed to the partition of our country.",
     "by": "Anthony Mulvey",
@@ -226,6 +222,7 @@
   "house-of-commons-of-the-united-kingdom__1950-02-23": [
    {
     "side": "government",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… the Select Committee of this House appointed to consider whether the election of the Reverend James Godfrey MacManaway to this Parliament as Member for Belfast West, is void … felt that the arguments on both sides of the question were evenly balanced and that they were unable to arrive at a unanimous decision on their merits …",
     "by": "Herbert Morrison",
@@ -239,6 +236,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "We should have preferred the recommendation of the Select Committee to have been carried out, namely that the Government should introduce immediately legislation to clarify the position of the hon. Member.",
     "by": "Sir Hugh O'Neill",
@@ -254,17 +252,7 @@
   "house-of-commons-of-the-united-kingdom__1951-10-25": [
    {
     "side": "neutral",
-    "source": "wikipedia",
-    "text": "… the Labour government called the election in hopes of increasing its parliamentary majority. However, this backfired, as even though Labour won the most votes, it was the Conservatives who won a majority.",
-    "by": "Wikipedia contributors",
-    "work": "1951 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1390135088,
-    "url": "https://en.wikipedia.org/w/index.php?title=1951_United_Kingdom_general_election&oldid=1390135088",
-    "licence": "CC-BY-SA-4.0"
-   },
-   {
-    "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "The Ulster Unionists lost one seat to Jack Beattie, formerly an Independent Labour MP but now standing for the Irish Labour Party. Four Ulster Unionist candidates were returned unopposed, the last UK general election in which any candidates were so returned.",
     "by": "Wikipedia contributors",
@@ -278,6 +266,7 @@
   "house-of-commons-of-the-united-kingdom__1955-05-26": [
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… Mr. Mitchell not only announced his intention of boycotting this House if he was elected, but made it known to the electors that that was his intention. The electors were also advised by the unsuccessful candidate that any votes cast for Mr. Mitchell would be void and thrown away.",
     "by": "Montgomery Hyde",
@@ -291,6 +280,7 @@
    },
    {
     "side": "labour",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… other Members elected for the same constituency have followed the same policy, and the electors, if they wish to elect persons who will abstain from attending this House, are quite entitled to do so.",
     "by": "Hugh Delargy",
@@ -306,6 +296,7 @@
   "house-of-commons-of-the-united-kingdom__1959-10-08": [
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… in the 1959 elections for the Westminster Parliament, held under Statutes passed by this House with boundaries fixed by the Speaker's Conference, Ulster Unionist Members were returned for all twelve Northern Irish seats.",
     "by": "Stratton Mills",
@@ -319,6 +310,7 @@
    },
    {
     "side": "labour",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… twelve Northern Ireland Unionist Members are returned for the twelve seats in this Parliament. Some of us happen to believe that there are special reasons for that. Quite frankly, we think that it is because the same kind of democracy does not prevail in Northern Ireland as prevails in this country.",
     "by": "Ernest Fernyhough",
@@ -334,17 +326,7 @@
   "house-of-commons-of-the-united-kingdom__1964-10-15": [
    {
     "side": "neutral",
-    "source": "wikipedia",
-    "text": "The party also suffered from internal policy disputes over unilateral nuclear disarmament and Clause IV of its constitution, which committed it to nationalisation of industry.",
-    "by": "Wikipedia contributors",
-    "work": "1964 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1392164433,
-    "url": "https://en.wikipedia.org/w/index.php?title=1964_United_Kingdom_general_election&oldid=1392164433",
-    "licence": "CC-BY-SA-4.0"
-   },
-   {
-    "side": "neutral",
+    "covers": "ni",
     "source": "book",
     "text": "PAISLEY, REVEREND IAN RICHARD KYLE … In 1964, during the Westminster general election campaign in W. Belfast, he made a big issue of the display of a tricolour flag in the window of the Republican HQ in Divis Street, adjoining the Catholic Falls Road. The RUC broke into the premises and removed the flag.",
     "by": "Sydney Elliott and W. D. Flackes",
@@ -357,31 +339,38 @@
   ],
   "house-of-commons-of-the-united-kingdom__1966-03-31": [
    {
-    "side": "neutral",
-    "source": "wikipedia",
-    "text": "Despite setbacks and a small majority, Labour believed it had an advantage due to the disorientation from the change of leadership at the Conservative Party, the improvement of economic conditions under its brief government, and a victory at the 1966 Kingston upon Hull North by-election.",
-    "by": "Wikipedia contributors",
-    "work": "1966 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1390138713,
-    "url": "https://en.wikipedia.org/w/index.php?title=1966_United_Kingdom_general_election&oldid=1390138713",
-    "licence": "CC-BY-SA-4.0"
+    "side": "nationalist",
+    "covers": "ni",
+    "source": "uk-commons",
+    "text": "In Northern Ireland, at every succeeding election there are no economic issues involved. … I make an appeal … to ensure that we in Northern Ireland are afforded the same opportunity to fight elections on the economic issues involved and that we will be free from all threats of physical violence.",
+    "by": "Gerry Fitt",
+    "role": "Republican Labour",
+    "work": "House of Commons debates",
+    "date": "1966-04-25",
+    "column": "437",
+    "url": "https://hansard.parliament.uk/Commons/1966-04-25",
+    "speechId": "uk.org.publicwhip/debate/1966-04-25a.437.3",
+    "licence": "OPL-3.0"
    },
    {
-    "side": "neutral",
-    "source": "wikipedia",
-    "text": "For the Liberal Party, money was an issue: two elections in the space of just two years had left the party in a tight financial position and had to field fewer candidates.",
-    "by": "Wikipedia contributors",
-    "work": "1966 United Kingdom general election",
-    "retrieved": "2026-12-26",
-    "revision": 1390138713,
-    "url": "https://en.wikipedia.org/w/index.php?title=1966_United_Kingdom_general_election&oldid=1390138713",
-    "licence": "CC-BY-SA-4.0"
+    "side": "unionist",
+    "covers": "ni",
+    "source": "uk-commons",
+    "text": "… the police in Northern Ireland, during the course of the election, did not receive one official or unofficial complaint of any attempt or any suggested attempt at intimidation, either from the hon. Member or his agent, or, indeed, from anybody else.",
+    "by": "Captain Lawrence Orr",
+    "role": "Ulster Unionist",
+    "work": "House of Commons debates",
+    "date": "1966-04-26",
+    "column": "575",
+    "url": "https://hansard.parliament.uk/Commons/1966-04-26",
+    "speechId": "uk.org.publicwhip/debate/1966-04-26a.575.3",
+    "licence": "OPL-3.0"
    }
   ],
   "house-of-commons-of-the-united-kingdom__1970-06-18": [
    {
     "side": "neutral",
+    "covers": "uk",
     "source": "wikipedia",
     "text": "This was the first general election in which people could vote from the age of eighteen years, after passage of the Representation of the People Act the previous year, and the first UK general election in which party affiliations of candidates were put on the ballot papers.",
     "by": "Wikipedia contributors",
@@ -393,6 +382,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "It is clear from the last election that there has been a definite swing towards Paisleyism. The Orange Order was not staunch enough, and the civil rights movement came along and cracked the great edifice of the Orange Order.",
     "by": "Frank McManus",
@@ -406,6 +396,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… it had been a peacefully conducted General Election and, in spite of the disturbed state of Northern Ireland, not one stone had been thrown.",
     "by": "Stanley McMaster",
@@ -421,6 +412,7 @@
   "house-of-commons-of-the-united-kingdom__1974-02-28": [
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "There were only two issues before the electorate at the election—Sunningdale and the power-sharing Executive—and 11 of the 12 constituencies, by sizeable majorities, rejected both.",
     "by": "William Craig",
@@ -434,6 +426,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… the election did not take place at the best time for Northern Ireland. The new Executive had been in operation for only five or six weeks and it had not had an opportunity to prove that it was acting in the interests of all the people of Northern Ireland.",
     "by": "Gerry Fitt",
@@ -449,6 +442,7 @@
   "house-of-commons-of-the-united-kingdom__1974-10-10": [
    {
     "side": "government",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "The proposed Constitutional Convention will provide a means by which those elected to it can consider what provision for the government of Northern Ireland is likely to command the most widespread acceptance throughout the community; any solution must, if it is to work, provide for some form of genuine power sharing and participation by both communities …",
     "by": "The Queen's Speech",
@@ -462,6 +456,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "The people of Northern Ireland would welcome an immediate election to this Convention. … There is no reason why there should not be an immediate election to the Convention, because at present the people of Northern Ireland are living in a political vacuum.",
     "by": "Ian Paisley",
@@ -477,6 +472,8 @@
   "house-of-commons-of-the-united-kingdom__1979-05-03": [
    {
     "side": "neutral",
+    "covers": "uk",
+    "called": true,
     "source": "wikipedia",
     "text": "The election was held following the defeat of the Labour government in a no-confidence motion on 28 March 1979, six months before the Parliament was due for dissolution in October 1979.",
     "by": "Wikipedia contributors",
@@ -488,6 +485,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… we should be failing in our elementary duty to the Province and to those who elected us if we did not use our votes tonight to mark … our sense, and that of those whom we represent, that Ulster has a right to local democracy and that Ulster is still being denied that right.",
     "by": "James Molyneaux",
@@ -501,6 +499,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… because of what the Government have done in the past five years—disregarded the minority and appeased the blackmailers of the Northern Ireland Unionist majority—I cannot go into the Lobby with them tonight.",
     "by": "Gerry Fitt",
@@ -516,6 +515,7 @@
   "house-of-commons-of-the-united-kingdom__1983-06-09": [
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "Following boundary changes in 1983, the number of seats in Northern Ireland was increased from 12 to 17.",
     "by": "Wikipedia contributors",
@@ -527,6 +527,7 @@
    },
    {
     "side": "opposition",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "We welcome the decision of Mr. Speaker's Conference to increase the number of seats for Northern Ireland to 17.",
     "by": "Margaret Thatcher",
@@ -540,6 +541,7 @@
    },
    {
     "side": "government",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… the addition of seats to this House in order to correct an under-representation should in no way and in no circumstances be taken as a substitute for devolved government in Northern Ireland …",
     "by": "James Callaghan",
@@ -555,6 +557,7 @@
   "house-of-commons-of-the-united-kingdom__1986-01-23": [
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… it would be better for the House to accept that there has been a change of status and to test it with a referendum. That is why Unionist Members must resign and go to the country.",
     "by": "Ian Paisley",
@@ -568,6 +571,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "Unionists once again are prepared to defy the sovereign will of this Parliament. When they come back after their elections and Parliament says that it refuses to back down, what will they do? Where will that lead us?",
     "by": "John Hume",
@@ -583,6 +587,7 @@
   "house-of-commons-of-the-united-kingdom__1987-06-11": [
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "I am a representative of the people of Mid-Ulster, and unionism will not rest until the Anglo-Irish Agreement is obliterated. The agreement is not in the interests of the people or of the unionist population.",
     "by": "William McCrea",
@@ -596,6 +601,7 @@
    },
    {
     "side": "government",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "It is also interesting to note that in the election in Northern Ireland, support for Sinn Fein fell by just under 20 per cent.",
     "by": "Tom King",
@@ -611,6 +617,7 @@
   "house-of-commons-of-the-united-kingdom__1992-04-09": [
    {
     "side": "government",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "I think that there is hope and expectation on the part of us all that we shall be able to come back into talks after the general election.",
     "by": "Peter Brooke",
@@ -624,6 +631,7 @@
    },
    {
     "side": "opposition",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "The Leader of the Opposition has made it clear that, if talks are still continuing when the election is called, a Labour Government will reconvene the talks on exactly the same basis as they had been taking place before the election.",
     "by": "Kevin McNamara",
@@ -639,6 +647,7 @@
   "house-of-commons-of-the-united-kingdom__1997-05-01": [
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "The Fourth periodic review of Westminster constituencies was conducted prior to the election, with the adoption of the review increasing the number of seats in Northern Ireland from the 17 seats used between 1983 to 1992, to 18 seats.",
     "by": "Wikipedia contributors",
@@ -650,6 +659,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… has he noticed the proportionally greater mandate received by the Unionist party in Northern Ireland … It is a mandate opposed to the Anglo-Irish Agreement, opposed to the framework document and opposed to sitting down with IRA-Sinn Fein with guns on the table …",
     "by": "William Thompson",
@@ -663,6 +673,7 @@
    },
    {
     "side": "government",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "The imminence of the elections here was an increasing drag on the ability of the talks to function … Now that the elections are out of the way, it is vital that we make the greatest effort to move the political process forward.",
     "by": "Mo Mowlam",
@@ -678,6 +689,7 @@
   "house-of-commons-of-the-united-kingdom__2001-06-07": [
    {
     "side": "neutral",
+    "covers": "uk",
     "source": "wikipedia",
     "text": "This was the general election following the passing of the Registration of Political Parties Act 1998, which introduced a party registration system. … Rather, a candidate either had to stand as an official candidate of a registered party or simply stand labelled as an Independent.",
     "by": "Wikipedia contributors",
@@ -691,6 +703,7 @@
   "house-of-commons-of-the-united-kingdom__2005-05-05": [
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "… both moderate unionist and nationalist parties continued to lose support as the electorate turned towards the DUP and Sinn Féin. … The devolved government in Northern Ireland was suspended in October 2002 after an alleged Provisional IRA spy ring was uncovered at Stormont.",
     "by": "Wikipedia contributors",
@@ -702,6 +715,7 @@
    },
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "At the last election, my party increased its representation in this House by 50 per cent. and there is now one solitary Member of the Ulster Unionist party sitting in this House … I believe that that is a result of a sea change in the politics in Northern Ireland …",
     "by": "Sammy Wilson",
@@ -715,6 +729,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "Does the Prime Minister accept that the methods used by the Government over the past couple of years to resolve the political crisis in Northern Ireland have played a substantive part in getting us to where we are now, in terms of placing the community under the dictates of the IRA army council and the extremes of Unionism and republicanism?",
     "by": "Eddie McGrady",
@@ -730,6 +745,7 @@
   "house-of-commons-of-the-united-kingdom__2010-05-06": [
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "In 2009, the UUP formed an alliance with the Conservatives to contest the 2009 European elections and maintained that pact for the 2010 elections. The UUP's sole MP, Sylvia Hermon chose not to enter under that grouping and instead stood in the election as an independent for North Down.",
     "by": "Wikipedia contributors",
@@ -743,6 +759,7 @@
   "house-of-commons-of-the-united-kingdom__2015-05-07": [
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "Prior to the election, the two main unionist parties – the Democratic Unionist Party (DUP) and the Ulster Unionist Party (UUP) – had agreed not to stand against each other in certain seats. The DUP stood aside in Fermanagh and South Tyrone, and in Newry and Armagh, while the UUP did not contest Belfast East and Belfast North.",
     "by": "Wikipedia contributors",
@@ -754,6 +771,7 @@
    },
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "This election saw the return of Ulster Unionists to the House of Commons, after they targeted 4 seats but secured 2.",
     "by": "Wikipedia contributors",
@@ -767,6 +785,7 @@
   "house-of-commons-of-the-united-kingdom__2017-06-08": [
    {
     "side": "unionist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "… the people of Northern Ireland recognise that they have a clear choice between a party that has walked away and abandoned its responsibilities on a number of fronts and a party that will enter Government in Northern Ireland, that takes its seats here …",
     "by": "Nigel Dodds",
@@ -780,6 +799,7 @@
    },
    {
     "side": "nationalist",
+    "covers": "ni",
     "source": "uk-commons",
     "text": "Of course, this general election has been called without regard to the sensitive ongoing negotiations in Northern Ireland, and it is hard to see how it will not have an impact on those negotiations.",
     "by": "Mark Durkan",
@@ -793,6 +813,7 @@
    },
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "Nationally, the governing Conservative Party fell 8 seats short of a parliamentary majority after the election … The DUP thus held the balance of power, and announced on 10 June that it would support the Conservative government on a \"confidence and supply\" basis.",
     "by": "Wikipedia contributors",
@@ -806,6 +827,8 @@
   "house-of-commons-of-the-united-kingdom__2019-12-12": [
    {
     "side": "neutral",
+    "covers": "uk",
+    "called": true,
     "source": "wikipedia",
     "text": "The election was called on 29 October 2019 under the Early Parliamentary General Election Act 2019.",
     "by": "Wikipedia contributors",
@@ -817,6 +840,7 @@
    },
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "For the first time in history, nationalist parties won more seats than unionist parties.",
     "by": "Wikipedia contributors",
@@ -830,6 +854,8 @@
   "house-of-commons-of-the-united-kingdom__2024-07-04": [
    {
     "side": "neutral",
+    "covers": "uk",
+    "called": true,
     "source": "wikipedia",
     "text": "On 22 May 2024, Prime Minister Rishi Sunak announced 4 July 2024 as the election date.",
     "by": "Wikipedia contributors",
@@ -841,6 +867,7 @@
    },
    {
     "side": "neutral",
+    "covers": "ni",
     "source": "wikipedia",
     "text": "In the run up to the election, there was speculation to the extent at which unionist electoral pacts would be active in some constituencies. … The TUV leader Jim Allister said that in seats held by non-unionists where the sitting MP could potentially be ousted, it would support an \"agreed single unionist candidate\".",
     "by": "Wikipedia contributors",
@@ -5764,6 +5791,7 @@
   ]
  },
  "none": {
+  "house-of-commons-of-the-united-kingdom__1929-05-30": "No passage about this election in Northern Ireland was found in the debates of the House of Commons and the other sources held.",
   "parliament-of-northern-ireland__1953-10-22": "No passage giving more than one side was found: the two in the Dáil debates are both from critics of partition, and the Wikipedia article only states the result.",
   "ni-local__1932": "No passage about these elections was found in the sources that may be quoted: Wikipedia, the debates of the two Houses of Commons and of the Dáil, the Ulster Year Books, and the books held.",
   "ni-local__1933": "No passage about these elections was found in the sources that may be quoted: Wikipedia, the debates of the two Houses of Commons and of the Dáil, the Ulster Year Books, and the books held.",
