@@ -175,6 +175,8 @@ def main():
     for f in sorted(os.listdir(TENURES_DIR)):
         if f.endswith('.json') and f != os.path.basename(OUT_FILE):
             taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
+    # What another source has added to a term stays (the Irish Almanac's, w64-yearbooks).
+    others = {t['id']: [c for c in t['citations'] if WORK not in c['title']] for t in load(OUT_FILE)['tenures']} if os.path.exists(OUT_FILE) else {}
     tenures = []
     for r in terms:
         pid = ids[r['name']]
@@ -185,6 +187,7 @@ def main():
                            else 'registered by this step: no person Civgraph holds is this man or woman on two facts besides the name'),
              'citations': [citation(r['page'])]}
         t['id'] = tenure_id(t, taken)
+        t['citations'] += others.get(t['id'], [])
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['end'], t['id']))
 

@@ -476,3 +476,63 @@ Find an answer ¦ ¦
 Answer or class ¦ ¦
 Reading and writing ¦ ¦
 Answer ¦ ¦
+# The pages that give one work's facts as tables (scripts/build/build-table-pages.mjs, 23 Dec 2026).
+# DRAFTS for the owner (data/owner-wording.json).
+@pages.town_councils.title Town councils of Ireland since 1700 ¦ ¦
+@pages.town_councils.intro The {count} cities and towns of Ireland that have had a council since 1700, with the years and the kind of each council. ¦ ¦
+@pages.town_councils.source From Matthew Potter, The Municipal Revolution in Ireland (Irish Academic Press, 2011), Tables 2, 4, 10 and 11. The page is the page of Table 2. ¦ ¦
+@pages.town_councils.reading The book stops at 2010. “Middle Ages” and “Not known” mark a start for which it gives no year. “Not given” means its tables do not say what kind of council it was. For a council that changed, the last kind is given. The kind of a Northern Ireland council that closed by 1973 is from Civgraph’s own list of councils. ¦ ¦
+@pages.town_councils.col_town Town ¦ ¦
+@pages.town_councils.col_county County ¦ ¦
+@pages.town_councils.col_years Years ¦ ¦
+@pages.town_councils.col_kind Kind of council ¦ ¦
+@pages.town_councils.col_page Page ¦ ¦
+@pages.town_councils.not_given Not given ¦ ¦
+@pages.town_councils.note_whitehead Census reports give a town from 1925 and an urban district from 1927. ¦ ¦
+@pages.town_councils.note_kilkeel Census reports give a town from 1934 and an urban district from 1937. ¦ ¦
+@pages.town_councils.note_portstewart The 1926 census gives an urban district from 1 April 1916. ¦ ¦
+@pages.town_councils.note_ballycastle The 1926 census gives an urban district from 1 April 1921. ¦ ¦
+@pages.town_councils.note_duleek Table 7 of the book gives 1800. ¦ ¦
+@pages.town_councils.note_castlereagh Table 9 of the book gives 1973. ¦ ¦
+@pages.boundary_commission.title The Irish Boundary Commission, 1925 ¦ ¦
+@pages.boundary_commission.intro In 1925 the Commission proposed to move {free_acres} acres and {free_people} people to the Irish Free State, and {north_acres} acres and {north_people} people to Northern Ireland. The border was not changed. ¦ ¦
+@pages.boundary_commission.source From the Report of the Irish Boundary Commission, 1925, edited by G. J. Hand (Irish University Press, 1969). The people are those of the 1911 census. ¦ ¦
+@pages.boundary_commission.reasons The Commission’s reasons, in its own words ¦ ¦
+@pages.boundary_commission.col_area Area ¦ ¦
+@pages.boundary_commission.col_proposed Proposed ¦ ¦
+@pages.boundary_commission.col_reason From the report ¦ ¦
+@pages.boundary_commission.decision_free To the Irish Free State ¦ ¦
+@pages.boundary_commission.decision_part_free Part to the Irish Free State ¦ ¦
+@pages.boundary_commission.decision_north To Northern Ireland ¦ ¦
+@pages.boundary_commission.decision_none No change ¦ ¦
+@pages.boundary_commission.to_free_state Proposed to go to the Irish Free State ¦ ¦
+@pages.boundary_commission.to_northern_ireland Proposed to go to Northern Ireland ¦ ¦
+@pages.boundary_commission.reading The report prints the acres and people of each district electoral division. It names only the townlands along the line. Civgraph worked out the others from those acres and people, and the 1911 census. ¦ ¦
+@pages.boundary_commission.nearly * The townlands listed do not add up exactly to the acres or people printed. ¦ ¦
+@pages.boundary_commission.named Named: {names}. ¦ ¦
+@pages.boundary_commission.worked_out Worked out: {names}. ¦ ¦
+@pages.boundary_commission.divided Divided by the line: {names}. ¦ ¦
+@pages.boundary_commission.whole_division The whole division. ¦ ¦
+@pages.boundary_commission.whole_but The whole division. Not settled: {names}, which the line leaves in Northern Ireland. ¦ ¦
+@pages.boundary_commission.listed_above Townlands listed above. ¦ ¦
+@pages.boundary_commission.places People by place, 1911 ¦ ¦
+@pages.boundary_commission.places_claim The area Nationalists of several counties asked to join the Free State ¦ ¦
+@pages.boundary_commission.places_londonderry Londonderry and East Donegal ¦ ¦
+@pages.boundary_commission.places_tyrone Tyrone ¦ ¦
+@pages.boundary_commission.places_fermanagh Fermanagh and Drummully ¦ ¦
+@pages.boundary_commission.places_armagh_down Armagh and Down ¦ ¦
+@pages.boundary_commission.places_newry The area that would have gone with Newry ¦ ¦
+@pages.boundary_commission.share Catholics as a percentage of the population ¦ ¦
+@pages.boundary_commission.share_page Page {page}. ¦ ¦
+@pages.boundary_commission.col_division Division ¦ ¦
+@pages.boundary_commission.col_county County ¦ ¦
+@pages.boundary_commission.col_acres Acres ¦ ¦
+@pages.boundary_commission.col_people People ¦ ¦
+@pages.boundary_commission.col_catholics Catholics ¦ ¦
+@pages.boundary_commission.col_others Others ¦ ¦
+@pages.boundary_commission.col_townlands Townlands ¦ ¦
+@pages.boundary_commission.col_place Place ¦ ¦
+@pages.boundary_commission.col_page Page ¦ ¦
+@pages.boundary_commission.total Total ¦ ¦
+@pages.boundary_commission.note_keady Page 114 and the census give 1,434. ¦ ¦
+@pages.boundary_commission.note_claim_sum The parts printed add up to 463,455. ¦ ¦

@@ -1,0 +1,107 @@
+// @ts-check
+/**
+ * The pages that give one work's facts as tables (/pages/town-councils, /pages/boundary-commission-1925)
+ * as HTML, from data/tables/*.json and the pages' keyed words. Pure: unit test table-pages.test.mjs.
+ * Read by scripts/build/build-table-pages.mjs.
+ */
+import { siteNumber } from '@civgraph/core/format.js';
+
+/**
+ * @typedef {{ years: string, kind?: string }} Period
+ * @typedef {{ town: string, county: string, periods: Period[], page: string, note?: string }} Town
+ * @typedef {{ source: Record<string, string | number>, towns: Town[] }} TownCouncils
+ * @typedef {{ section: string, area: string, to: string, county: string, division: string, whole: boolean, acres?: number, catholics?: number,
+ *   others?: number, page: string, named?: string[], workedOut?: string[], divided?: string[], notSettled?: string[], nearly?: boolean, listedAbove?: boolean }} Division
+ * @typedef {{ set: string, place: string, county?: string, total: number, catholics: number, others: number, page: string, note?: string, sum?: boolean }} Place
+ * @typedef {{ area: string, decision: string, page: string, quote: string }} Reason  a short passage of the report, as printed
+ * @typedef {{ source: Record<string, string | number>, reasons: Reason[], divisions: Division[], places: Place[],
+ *   catholicShare: { years: number[], page: string, areas: { place: string, shares: number[] }[] } }} BoundaryCommission
+ * @typedef {(key: string, values?: Record<string, string | number>) => string} Words  the page's words, by the last part of their key
+ */
+
+/** @param {string | number} s */
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** @param {number | undefined} n */
+const num = (n) => (n === undefined ? '' : siteNumber(n));
+
+/** @param {string} label @param {string[]} heads @param {number[]} numeric  the columns of figures @param {string[]} rows */
+function table(label, heads, numeric, rows) {
+  const th = heads.map((h, i) => `<th scope="col"${numeric.includes(i) ? ' class="cg-num"' : ''}>${esc(h)}</th>`).join('');
+  return `<div class="cg-table-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table class="cg-table cg-table--compact">\n<thead><tr>${th}</tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody></table></div>`;
+}
+
+/** @param {TownCouncils} data @param {Words} w */
+export function townCouncilsHtml(data, w) {
+  const rows = data.towns.map((t) => {
+    const span = t.periods.length > 1 ? ` rowspan="${t.periods.length}"` : '';
+    const note = t.note ? `<br><span class="table-page__note">${esc(w(t.note))}</span>` : '';
+    return t.periods.map((p, i) => `<tr>${i ? '' : `<th scope="row"${span}>${esc(t.town)}${note}</th><td${span}>${esc(t.county)}</td>`}`
+      + `<td>${esc(p.years)}</td><td>${esc(p.kind || w('not_given'))}</td>${i ? '' : `<td class="cg-num"${span}>${esc(t.page)}</td>`}</tr>`).join('\n');
+  });
+  return [
+    `<h1>${esc(w('title'))}</h1>`,
+    `<p>${esc(w('intro', { count: siteNumber(data.towns.length) }))}</p>`,
+    `<p>${esc(w('source'))}</p>`,
+    `<p>${esc(w('reading'))}</p>`,
+    table(w('title'), [w('col_town'), w('col_county'), w('col_years'), w('col_kind'), w('col_page')], [4], rows),
+  ].join('\n');
+}
+
+/** The totals of the divisions that would have moved one way. @param {Division[]} divisions */
+export function totals(divisions) {
+  /** @param {'acres' | 'catholics' | 'others'} f */
+  const sum = (f) => divisions.reduce((n, d) => n + (d[f] || 0), 0);
+  return { acres: sum('acres'), catholics: sum('catholics'), others: sum('others'), people: sum('catholics') + sum('others') };
+}
+
+/** What the report says of a division's townlands. @param {Division} d @param {Words} w */
+function townlands(d, w) {
+  if (d.whole) return w(d.notSettled ? 'whole_but' : 'whole_division', { names: (d.notSettled || []).join(', ') });
+  if (d.listedAbove) return w('listed_above');
+  const parts = /** @type {[string, string[] | undefined][]} */ ([['named', d.named], ['worked_out', d.workedOut], ['divided', d.divided]]);
+  return parts.filter(([, names]) => names?.length).map(([key, names]) => w(key, { names: (names || []).join(', ') })).join(' ');
+}
+
+/** @param {Division[]} divisions @param {string} label @param {Words} w */
+function divisionTable(divisions, label, w) {
+  const t = totals(divisions);
+  const rows = divisions.map((d) => `<tr><th scope="row">${esc(d.division)}${d.nearly ? '*' : ''}</th><td>${esc(d.county)}</td><td class="cg-num">${num(d.acres)}</td>`
+    + `<td class="cg-num">${num(d.catholics)}</td><td class="cg-num">${num(d.others)}</td><td class="table-page__names">${esc(townlands(d, w))}</td><td class="cg-num">${esc(d.page)}</td></tr>`);
+  rows.push(`<tr class="table-page__total"><th scope="row">${esc(w('total'))}</th><td></td><td class="cg-num">${num(t.acres)}</td><td class="cg-num">${num(t.catholics)}</td><td class="cg-num">${num(t.others)}</td><td></td><td class="cg-num">146</td></tr>`);
+  return table(label, [w('col_division'), w('col_county'), w('col_acres'), w('col_catholics'), w('col_others'), w('col_townlands'), w('col_page')], [2, 3, 4, 6], rows);
+}
+
+/** @param {BoundaryCommission} data @param {Words} w */
+export function boundaryCommissionHtml(data, w) {
+  const free = data.divisions.filter((d) => d.to === 'Irish Free State');
+  const north = data.divisions.filter((d) => d.to === 'Northern Ireland');
+  const [f, n] = [totals(free), totals(north)];
+  const sets = [...new Set(data.places.map((p) => p.set))];
+  const placeTables = sets.map((set) => {
+    const key = `places_${set.replace(/-/g, '_')}`;
+    const rows = data.places.filter((p) => p.set === set).map((p) => `<tr${p.sum ? ' class="table-page__total"' : ''}><th scope="row">${esc(p.place)}${p.note ? `<br><span class="table-page__note">${esc(w(p.note))}</span>` : ''}</th>`
+      + `<td>${esc(p.county || '')}</td><td class="cg-num">${num(p.total)}</td><td class="cg-num">${num(p.catholics)}</td><td class="cg-num">${num(p.others)}</td><td class="cg-num">${esc(p.page)}</td></tr>`);
+    return `<h3>${esc(w(key))}</h3>\n${table(w(key), [w('col_place'), w('col_county'), w('col_people'), w('col_catholics'), w('col_others'), w('col_page')], [2, 3, 4, 5], rows)}`;
+  });
+  const share = data.catholicShare;
+  const percent = (/** @type {number} */ v) => siteNumber(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return [
+    `<h1>${esc(w('title'))}</h1>`,
+    `<p>${esc(w('intro', { free_acres: num(f.acres), free_people: num(f.people), north_acres: num(n.acres), north_people: num(n.people) }))}</p>`,
+    `<p>${esc(w('source'))}</p>`,
+    `<h2 id="reasons">${esc(w('reasons'))}</h2>`,
+    table(w('reasons'), [w('col_area'), w('col_proposed'), w('col_reason'), w('col_page')], [3],
+      data.reasons.map((r) => `<tr><th scope="row">${esc(r.area)}</th><td>${esc(w(`decision_${r.decision}`))}</td><td class="table-page__names">“${esc(r.quote)}”</td><td class="cg-num">${esc(r.page)}</td></tr>`)),
+    `<h2 id="to-the-free-state">${esc(w('to_free_state'))}</h2>`,
+    `<p>${esc(w('reading'))} ${esc(w('nearly'))}</p>`,
+    divisionTable(free, w('to_free_state'), w),
+    `<h2 id="to-northern-ireland">${esc(w('to_northern_ireland'))}</h2>`,
+    divisionTable(north, w('to_northern_ireland'), w),
+    `<h2 id="people-by-place">${esc(w('places'))}</h2>`,
+    ...placeTables,
+    `<h2 id="catholic-share">${esc(w('share'))}</h2>`,
+    table(w('share'), [w('col_place'), ...share.years.map(String)], share.years.map((_, i) => i + 1),
+      share.areas.map((a) => `<tr><th scope="row">${esc(a.place)}</th>${a.shares.map((v) => `<td class="cg-num">${percent(v)}</td>`).join('')}</tr>`)),
+    `<p class="table-page__note">${esc(w('share_page', { page: share.page }))}</p>`,
+  ].join('\n');
+}

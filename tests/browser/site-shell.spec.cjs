@@ -28,6 +28,8 @@ const PAGES = [
   { name: 'submit', url: '/pages/submit.html' },
   { name: 'ulster-year-book-1962', url: '/pages/ulster-year-book-1962.html' },
   { name: 'ulster-year-book-1973', url: '/pages/ulster-year-book-1973.html' },
+  { name: 'town-councils', url: '/pages/town-councils.html' },
+  { name: 'boundary-commission-1925', url: '/pages/boundary-commission-1925.html' },
   { name: 'privacy', url: '/pages/privacy.html' },
   { name: 'downloads', url: '/pages/downloads.html' },
   { name: 'apps', url: '/apps/' },
