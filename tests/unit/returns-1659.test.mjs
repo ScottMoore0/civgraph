@@ -101,7 +101,7 @@ test('a county has its baronies and its commissioners; one with no return says s
 
 test('a map the returns are not about has no box; a place without a match says so', () => {
   assert.equal(target1659('lgd-2014', { civ_fid: 1 }), null);
-  assert.match(returns1659Html(null, 'x.csv'), /Return: not matched/);
+  assert.match(returns1659Html(null, 'x.csv'), /No figure/);
 });
 
 test('what the book prints is escaped, and the box’s words are the keyed ones', () => {
