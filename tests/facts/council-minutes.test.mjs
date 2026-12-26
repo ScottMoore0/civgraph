@@ -83,6 +83,16 @@ test('Ardee: thirteen commissioners of 1843, nine in every third year from 1860 
   assert.deepEqual(both.filter((t) => t.personId === '924118' || t.personId === '926012').map((t) => [t.officeId.split('-ardee')[0], t.start]), [['councillor', '1871-03-13'], ['town-clerk', '1880-05-06']]);
 });
 
+test('Loughrea: twelve town commissioners in each of the years 1910 to 1934 that the books hold, and Michael Hagarty of Dundalk is the commissioner of 1884', () => {
+  const ours = tenures.filter((t) => t.officeId.endsWith('-loughrea-town-commissioners'));
+  const on = (/** @type {string} */ date) => new Set(ours.filter((t) => t.officeId.startsWith('councillor-') && (t.start || t.startBy || '9') <= date && until(t) >= date).map((t) => t.personId)).size;
+  for (const d of ['1910-02-01', '1912-02-01', '1913-02-01', '1914-02-01', '1916-02-01', '1917-02-01', '1918-02-01', '1919-04-01', '1920-02-05', '1923-02-06', '1924-02-01', '1926-07-01', '1928-10-20', '1931-02-01', '1932-07-05', '1933-08-01', '1934-07-07']) assert.equal(on(d), d === '1934-07-07' ? 0 : 12, d);
+  assert.deepEqual(ours.filter((t) => t.officeId.startsWith('chair-') && t.start).map((t) => t.start).sort(), ['1919-01-23', '1920-01-30', '1923-02-05', '1923-04-16']);
+  assert.equal(new Set(ours.filter((t) => t.officeId.startsWith('chair-') && (t.start || '') > '1923').map((t) => t.personId)).size, 1, 'Patrick Cahill');
+  const hagarty = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures].filter((t) => t.personId === '925296');
+  assert.deepEqual(hagarty.map((t) => t.officeId).sort(), ['chair-dundalk-town-commissioners', 'councillor-dundalk-town-commissioners']);
+});
+
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const on = (/** @type {string} */ office, /** @type {string} */ date) => both.filter((t) => t.officeId === office && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || t.start || '') >= date);

@@ -60,6 +60,7 @@ COUNCILS = {
     'leitrim': ('Leitrim County Council', 'council-leitrim', 'Leitrim County Library', 941001),
     'donegal': ('Donegal County Council', 'council-donegal', 'Donegal County Archives', 941501),
     'galway-county': ('Galway County Council', 'council-galway-county', 'Galway County Council Archives', 942001),
+    'loughrea-town-commissioners': ('Loughrea Town Commissioners', 'loughrea-town-commissioners', 'Galway County Council Archives', 942401),
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
     'dundalk-town-commissioners': ('Dundalk Town Commissioners', 'dundalk-town-commissioners', 'Louth County Archives', 943701),
