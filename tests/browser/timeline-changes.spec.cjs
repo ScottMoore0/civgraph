@@ -48,6 +48,24 @@ const changes = (page) => page.evaluate(() => window.__civgraphTest2.timeline.ge
 test.describe('boundary changes on the timeline', () => {
   test.setTimeout(120000);
 
+  test('the 1 April 1944 divisions are a stop, and the AV counting areas have no slider', async ({ page }) => {
+    await bootApp(page);
+    // The 1944 map opened on the slider's last date, 2019: it was never one of its stops.
+    await openSeries(page, 'eds-roi-1944');
+    const i1944 = await indexOf(page, 'eds-roi-1944');
+    expect(await indexOf(page, 'eds-roi-1943')).toBe(i1944 - 1);
+    expect(await indexOf(page, 'eds-roi-1946')).toBe(i1944 + 1);
+    await expect(page.locator('#timelineRange')).toHaveValue(String(i1944));
+
+    // The other referendum maps are off the catalogue (owner, 9 Oct 2026), so this one has no series.
+    await page.evaluate(async () => {
+      const { app } = window.__civgraphTest2;
+      await app.unloadMap('eds-roi-1944');
+      await app.loadMap('av-referendum-2011');
+    });
+    await expect(page.locator('#timelineSlider')).toBeHidden();
+  });
+
   test('stepping the slider highlights the changes, forwards and backwards', async ({ page }) => {
     await bootApp(page);
     await page.evaluate(() => { try { localStorage.removeItem('civgraph:timelineHighlightChanges'); } catch {} });

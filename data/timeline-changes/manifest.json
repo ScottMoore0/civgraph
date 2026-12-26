@@ -10,10 +10,10 @@
   "minLineM": 150.0,
   "redrawnShiftM": 15.0
  },
- "pairCount": 293,
+ "pairCount": 289,
  "kinds": {
   "none": 132,
-  "changes": 158,
+  "changes": 154,
   "unavailable": 3
  },
  "pairs": [
@@ -6050,25 +6050,55 @@
    "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
   },
   {
-   "id": "eds-roi-1943__eds-roi-1946",
+   "id": "eds-roi-1943__eds-roi-1944",
    "chainId": "roi-electoral-divisions",
    "column": null,
    "fromMapId": "eds-roi-1943",
-   "toMapId": "eds-roi-1946",
+   "toMapId": "eds-roi-1944",
    "fromDate": "1943-10-13",
+   "toDate": "1944-04-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/eds-roi-1943__eds-roi-1944.json",
+   "bytes": 298,
+   "signature": "09e6a1fdcd2549a5",
+   "fromSources": [
+    "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
+    "render/source-cache/vector-intake/eds-leinster-1943-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
+    "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/Wards_DEDs_Munster_1944.fgb",
+    "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
+    "render/source-cache/vector-intake/eds-leinster-1943-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
+   ],
+   "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+  },
+  {
+   "id": "eds-roi-1944__eds-roi-1946",
+   "chainId": "roi-electoral-divisions",
+   "column": null,
+   "fromMapId": "eds-roi-1944",
+   "toMapId": "eds-roi-1946",
+   "fromDate": "1944-04-01",
    "toDate": "1946-07-15",
    "kind": "changes",
    "count": 34,
    "text": "34 changes (3 renames), 2,037 ha in all.",
    "redrawn": false,
    "meanShiftM": 0.1,
-   "path": "data/timeline-changes/eds-roi-1943__eds-roi-1946.json",
+   "path": "data/timeline-changes/eds-roi-1944__eds-roi-1946.json",
    "bytes": 40746,
-   "signature": "96e69c6b2c960a12",
+   "signature": "858d291917e08bb9",
    "fromSources": [
+    "render/source-cache/vector-intake/Wards_DEDs_Munster_1944.fgb",
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1943-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
@@ -7131,121 +7161,6 @@
    "labelVariants": {
     "code": 15473
    }
-  },
-  {
-   "id": "border-poll-1973__common-market-1975",
-   "chainId": "referendums",
-   "column": null,
-   "fromMapId": "border-poll-1973",
-   "toMapId": "common-market-1975",
-   "fromDate": "1973-01-01",
-   "toDate": "1975-01-01",
-   "kind": "none",
-   "count": 0,
-   "text": "Drawn from the same data as the previous edition: no boundary changes.",
-   "redrawn": false,
-   "meanShiftM": null,
-   "path": null,
-   "bytes": 0,
-   "signature": "822e0f5919a5b866",
-   "fromSources": [
-    "render/source-cache/vector-intake/ni-1921.fgb"
-   ],
-   "toSources": [
-    "render/source-cache/vector-intake/ni-1921.fgb"
-   ]
-  },
-  {
-   "id": "common-market-1975__belfast-agreement-1998",
-   "chainId": "referendums",
-   "column": null,
-   "fromMapId": "common-market-1975",
-   "toMapId": "belfast-agreement-1998",
-   "fromDate": "1975-01-01",
-   "toDate": "1998-01-01",
-   "kind": "changes",
-   "count": 1,
-   "text": "1 change, 1,123,467 ha in all. A reorganisation: 79% of the area changed hands, so the new and former lines are drawn rather than every area.",
-   "redrawn": false,
-   "meanShiftM": 0.1,
-   "path": "data/timeline-changes/common-market-1975__belfast-agreement-1998.json",
-   "bytes": 296333,
-   "signature": "a7a5a7a41ceb2d74",
-   "fromSources": [
-    "render/source-cache/vector-intake/ni-1921.fgb"
-   ],
-   "toSources": [
-    "render/source-cache/vector-intake/pc-1995.fgb"
-   ]
-  },
-  {
-   "id": "belfast-agreement-1998__av-turnout-2011",
-   "chainId": "referendums",
-   "column": null,
-   "fromMapId": "belfast-agreement-1998",
-   "toMapId": "av-turnout-2011",
-   "fromDate": "1998-01-01",
-   "toDate": "2011-01-01",
-   "kind": "changes",
-   "count": 10,
-   "text": "10 changes, 55,476 ha in all.",
-   "redrawn": false,
-   "meanShiftM": 0.5,
-   "path": "data/timeline-changes/belfast-agreement-1998__av-turnout-2011.json",
-   "bytes": 89546,
-   "signature": "c0e57154c5f9bd5f",
-   "fromSources": [
-    "render/source-cache/vector-intake/pc-1995.fgb"
-   ],
-   "toSources": [
-    "render/source-cache/vector-intake/pc-2008.fgb"
-   ]
-  },
-  {
-   "id": "av-turnout-2011__av-referendum-2011",
-   "chainId": "referendums",
-   "column": null,
-   "fromMapId": "av-turnout-2011",
-   "toMapId": "av-referendum-2011",
-   "fromDate": "2011-01-01",
-   "toDate": "2011-05-05",
-   "kind": "changes",
-   "count": 8,
-   "text": "8 changes, 593,002 ha in all.",
-   "redrawn": false,
-   "meanShiftM": 0.1,
-   "path": "data/timeline-changes/av-turnout-2011__av-referendum-2011.json",
-   "bytes": 215720,
-   "signature": "c0cffc6a4434b595",
-   "fromSources": [
-    "render/source-cache/vector-intake/pc-2008.fgb"
-   ],
-   "toSources": [
-    "render/source-cache/vector-intake/av-referendum-2011.fgb"
-   ]
-  },
-  {
-   "id": "av-referendum-2011__eu-referendum-2016",
-   "chainId": "referendums",
-   "column": null,
-   "fromMapId": "av-referendum-2011",
-   "toMapId": "eu-referendum-2016",
-   "fromDate": "2011-01-01",
-   "toDate": "2016-01-01",
-   "kind": "changes",
-   "count": 8,
-   "text": "8 changes, 593,002 ha in all.",
-   "redrawn": false,
-   "meanShiftM": 0.1,
-   "path": "data/timeline-changes/av-referendum-2011__eu-referendum-2016.json",
-   "bytes": 215872,
-   "signature": "883c0b1663a7afd8",
-   "fromSources": [
-    "render/source-cache/vector-intake/av-referendum-2011.fgb"
-   ],
-   "toSources": [
-    "render/source-cache/vector-intake/pc-2008.fgb"
-   ]
   }
  ]
 }
