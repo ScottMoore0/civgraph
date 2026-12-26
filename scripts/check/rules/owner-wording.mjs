@@ -85,6 +85,14 @@ function textAt(place) {
   if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
   // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
   if (kind === 'listed-source-note') return NO_MAP_SENTENCE;
+  if (kind === 'contest-source-check') {
+    // contest-source-check:<body>/<date>/<contest file, without .json>: the check note of the contest's own source.
+    const contest = rest.join(':');
+    const at = path.join(ROOT, 'data/elections-source/data/elections', `${contest}.json`);
+    if (!/^[a-z0-9-]+\/[0-9-]+\/[a-z0-9-]+$/.test(contest) || !existsSync(at)) return null;
+    const check = /** @type {{ source?: { check?: string } }} */ (JSON.parse(readFileSync(at, 'utf8'))).source?.check;
+    return typeof check === 'string' ? check : null;
+  }
   if (kind === 'source-text') {
     // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.
     const [file, ...start] = rest;
