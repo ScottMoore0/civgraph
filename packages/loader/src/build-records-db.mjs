@@ -58,7 +58,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { closeSync, existsSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { createDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
@@ -345,6 +345,8 @@ async function transform(s, ledger, { wait = true } = {}) {
   // Units (units.mjs): a generator that builds by units reads the plan; the others ignore it.
   const decision = ledger.unitDecision(s);
   const unitRun = randomBytes(6).toString('hex');
+  // A fresh checkout (GitHub's run) has no build folder yet, and this is its first write.
+  mkdirSync(BUILD_ABS, { recursive: true });
   const planFile = path.join(BUILD_ABS, `units-plan-${s.id}.json`);
   writeFileSync(planFile, `${JSON.stringify({ step: s.id, readRun: decision ? ledger.steps[s.id]?.unitRun || null : null, writeRun: unitRun, known: decision?.known || [], stale: decision?.stale || [] })}\n`);
   const units = decision ? ` (units: ${decision.stale.length} stale of ${decision.known.length}, ${decision.changed} path(s) changed; commands ${decision.modes.join(', ')})` : '';
