@@ -51,6 +51,7 @@ COUNCILS = {
     'wicklow': ('Wicklow County Council', 'council-wicklow', 'Wicklow County Archives', 940501),
     'leitrim': ('Leitrim County Council', 'council-leitrim', 'Leitrim County Library', 941001),
     'donegal': ('Donegal County Council', 'council-donegal', 'Donegal County Archives', 941501),
+    'galway-county': ('Galway County Council', 'council-galway-county', 'Galway County Council Archives', 942001),
 }
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official')}
