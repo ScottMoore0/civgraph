@@ -49,6 +49,21 @@ After a build, check or upload script reports success, treat the verdict as a
 fact for the rest of that logical step. Re-run only when new evidence (a later
 failure, a baseline that may have masked a regression) requires it.
 
+### 4. Make fewer calls
+
+Every call re-reads the whole conversation, so the number of calls costs more
+than the length of any one answer.
+
+- Send calls that don't depend on each other together: all the searches, then
+  all the reads, then the edits to different files.
+- Don't read a file or line range again while it is still in context and
+  unchanged.
+- Run long jobs in the background and wait for the notice that they have ended.
+  Don't look in on them. Where nothing can give notice (a lock, an outside
+  service), use one wait that ends when the condition is met.
+- Saving tokens is never a reason to drop or shorten a test, a check or a
+  sample review, or to explain less than the owner asked for.
+
 ### Anti-patterns to avoid
 
 - Reading whole large files reflexively.
