@@ -160,16 +160,20 @@ export function sameAreaName(a, b) {
 export function compareElection(shown, contests) {
   /** @type {Array<{ check: string, shown: string, stored: string }>} */
   const out = [];
-  const cast = contests.reduce((n, c) => n + c.parties.reduce((m, p) => m + p.votes, 0), 0);
+  // A contest that repeats the others' votes adds its seats only.
+  const polls = contests.filter((c) => !c.repeats);
+  const cast = polls.reduce((n, c) => n + c.parties.reduce((m, p) => m + p.votes, 0), 0);
   const poll = Number(shown.totals?.['validPoll']) || 0;
-  const valid = contests.reduce((n, c) => n + (c.facts['valid'] || 0), 0);
+  const valid = polls.reduce((n, c) => n + (c.facts['valid'] || 0), 0);
   // A thousandth out, or a contest's poll left out or counted twice: not a printed total that differs by a few.
   if (poll && (cast || valid) && ![cast, valid].some((v) => v && Math.abs(v - poll) <= Math.max(2, v * 0.005))) out.push({ check: 'election-valid', shown: String(poll), stored: `${valid} valid, ${cast} first preferences` });
   /** @type {Map<string, { stood: number, elected: number, votes: number }>} */
   const parties = new Map();
-  for (const p of contests.flatMap((c) => c.parties)) {
+  for (const c of contests) for (const p of c.parties) {
     const row = parties.get(p.id) || { stood: 0, elected: 0, votes: 0 };
-    row.stood += p.stood; row.elected += p.elected; row.votes += p.votes;
+    // A party list returns as many members as it won seats.
+    row.elected += p.seats ?? p.elected;
+    if (!c.repeats) { row.stood += p.stood; row.votes += p.votes; }
     parties.set(p.id, row);
   }
   const noPoll = contests.reduce((n, c) => n + c.candidates.filter((p) => p.elected && !p.votes).length, 0);

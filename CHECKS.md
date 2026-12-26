@@ -64,6 +64,12 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
   each. `-- --only <election keys>` runs some; the whole list, with the address a reader would use, is
   in `tmp/screen-results.json`. `config/screen-results-known.json` holds the differences left, by
   election: it only falls (`-- --write-known` after a fix).
+- `check:pages` (`scripts/check/pages.mjs`, 26 Dec 2026): every address of the sitemaps, and every
+  address of ours that those pages link to, answered by the site's own page Functions over
+  `tmp/records` in Node. It reports pages that fail, dead links, codes or "undefined" shown as text,
+  headings with nothing under them and repeated ids, in `tmp/pages-report.json`. Run it after a
+  records build and before a publish (`-- --types browse-persons` or `-- --every 20` for a part). It
+  runs no page scripts: the browser tests do that.
 - `test:browser:shell` (`tests/browser/site-shell.spec.cjs`) holds every page type to the
   shared shell (`packages/ui/src/templates/shell.js`) at 375 px and 1280 px, in light and dark:
   48 cases, each saving a screenshot to `test-results/site-shell/`. Run it after changing

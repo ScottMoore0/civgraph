@@ -46,6 +46,11 @@ test('an election\'s own totals against its contests: the by-election of 2014 wa
   assert.deepEqual(compareElection(page(193, 2), stored).map((d) => d.check), ['election-party']);
   const speaker = [...stored, contest([person('B', 0, true)])];
   assert.deepEqual(compareElection({ partySummary: [{ partyId: 'a', stood: 1, seats: 2, votes: 193 }] }, speaker), [], 'returned without a poll, and not counted as standing');
+  // The Forum of 1996: a list's seats, and the regional lists that repeat the constituencies' votes.
+  const list = (seats, more = {}) => contest([person('UUP list', 500, true)], { parties: [{ id: 'uup', party: 'UUP', stood: 1, elected: 1, seats, votes: 500 }], ...more });
+  const forum = (votes) => ({ totals: { validPoll: votes }, partySummary: [{ partyId: 'uup', stood: 2, seats: 5, votes }] });
+  assert.deepEqual(compareElection(forum(1000), [list(2), list(1), list(2, { repeats: true })]), []);
+  assert.deepEqual(compareElection(forum(1500), [list(2), list(1), list(2, { repeats: true })]).map((d) => d.check), ['election-valid', 'election-party'], 'the votes counted twice');
 });
 
 test('names and figures as the screens write them', () => {
