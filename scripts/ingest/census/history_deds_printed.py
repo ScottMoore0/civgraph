@@ -11,6 +11,7 @@ Cities, and four towns with ground added to them); Census and map where a divisi
 where the 1991 book gives none and the 1986 book does. Page is the printed page. Geography is the name as that census
 prints it, without its footnote marks and "(pt.)"; a figure for several divisions together carries our own label.
 In 1986 and 1991 a division printed in two parts, one in a town and one outside it, is their sum, and Page gives both pages.
+One digit is unreadable: the females of Howth in 1991, printed 4,7?0; 4,750 is its persons less its males.
 """
 import json
 
