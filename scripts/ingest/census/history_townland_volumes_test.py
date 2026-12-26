@@ -28,6 +28,15 @@ class WhoseLine(unittest.TestCase):
         rows = [rows[0], row('Total, .', p1841=900), row('Ballyfinegan', 120, p1841=20)]
         self.assertEqual(V.by_name(rows, V.by_figures(rows, self.PLACES), self.PLACES), {})
 
+    def test_a_column_of_a_page_that_was_cut_wrongly_is_left_out(self):
+        places = {str(i): {'figures': {'p1861': 50 + i, 'h1861': i}} for i in range(1, 6)}
+        lines = {str(i): {'page': 1, 'label': 'X', 'first': {'p1861': 50 + i, 'h1861': 90 + i}, 'second': {'h1861': 90 + i}} for i in range(1, 6)}
+        out, gone = V.without_misplaced_columns({'1861': lines}, places)
+        self.assertEqual((gone, out['1861']['1']['first'], out['1861']['1']['second']), ([('1861', 1, 'h1861')], {'p1861': 51}, {}))
+        self.assertEqual(V.without_misplaced_columns({'1861': lines, '1871': lines}, places)[1], [])
+        lines['1']['first']['h1861'], lines['2']['first']['h1861'], lines['3']['first']['h1861'] = 1, 2, 3
+        self.assertEqual(V.without_misplaced_columns({'1861': lines}, places)[1], [])
+
     def test_a_total_is_no_townland(self):
         self.assertEqual(V.by_figures([row('Total, .', p1841=253, p1851=129, h1841=49)], self.PLACES), {})
 

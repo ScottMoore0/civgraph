@@ -200,6 +200,57 @@ class Volumes(unittest.TestCase):
         sure = [line('1891', '1', 'X', 'Y', None, {'p1861': 33}, passed=True)]
         self.assertEqual(T.figure({'1891': sure, **both}, 1861, 'p', {}), (33, True))
 
+    def test_beside_a_sharp_change_the_volumes_figure_gives_way(self):
+        p = {f'Population_{y}': '' for y in T.YEARS} | {'Population_1861': 31, 'Population_1881': 6}
+        mine = {'1861': self.volume('1861', {'p1851': 70, 'p1861': 31}, {'p1861': 31}), '1901': [line('1901', '1', 'X', 'Y', None, {'p1881': 6, 'p1891': 14})]}
+        self.assertEqual(T.sudden(mine, p, [], late={1861}), {1861})
+        self.assertEqual(T.sudden(mine, p, [], lambda a, b: True, late={1861}), set())
+
+    def test_a_lone_reading_of_a_volume_casts_no_doubt(self):
+        p = {f'Population_{y}': '' for y in T.YEARS} | {'Population_1851': 33, 'Population_1861': 124}
+        mine = {'1851': [line('1851', '1', 'X', 'Y', None, {'p1851': 33})], '1891': [line('1891', '1', 'X', 'Y', None, {'p1861': 124})], '1861': self.volume('1861', {'p1861': 128})}
+        self.assertEqual(T.sudden(mine, p, [], lambda a, b: True), set())
+
+    def two(self, one, other):
+        rows = [T.Row.by_eye('1861', 'volume', i, 'X', 'Y', 1, {}) for i in '12']
+        for r, v in zip(rows, (one, other)):
+            r.reads, r.values, r.second = {}, v, dict(v)
+        return {'1861': rows}
+
+    def test_two_lines_taken_for_each_other_change_places_in_every_book(self):
+        gaz = {i: {'id': i, 'name': 'Mullyera', 'parish': 'Y', 'barony': '', 'lon': '0', 'lat': '0'} for i in '12'}
+        vols = self.two({'p1851': 55, 'p1861': 49}, {'p1851': 27, 'p1861': 24})
+        a, b = (line('1891', i, 'Mullyera', 'Y', None, v) for i, v in (('1', {'p1851': 27, 'p1861': 24, 'p1881': 17, 'p1891': 12}), ('2', {'p1851': 55, 'p1861': 49, 'p1881': 21, 'p1891': 10})))
+        c, d = line('1901', '1', 'Mullyera', 'Y', None, {'p1881': 17, 'p1891': 12, 'p1901': 12}), line('1911', '2', 'Mullyera', 'Y', None, {'p1891': 10, 'p1901': 15, 'p1911': 15})
+        out = T.put_right_by_volumes({'1891': [a, b], '1901': [c], '1911': [d]}, vols, gaz)
+        self.assertEqual((len(out), a.id, b.id, c.id, d.id), (4, '2', '1', '2', '1'))
+
+    def test_a_line_stays_where_its_printed_name_says(self):
+        gaz = {i: {'id': i, 'name': n, 'parish': 'Y', 'barony': '', 'lon': '0', 'lat': '0'} for i, n in (('1', 'Annaduff Glebe'), ('2', 'Annaduff'))}
+        vols = self.two({'p1851': 187, 'p1861': 133}, {'p1851': 108, 'p1861': 89})
+        r = line('1891', '1', 'Annaduff Glebe', 'Y', None, {'p1851': 108, 'p1861': 89})
+        self.assertEqual(T.put_right_by_volumes({'1891': [r]}, vols, gaz), [])
+
+    def test_a_line_counted_again_or_misread_is_not_another_townlands(self):
+        vols = self.two({'p1851': 877, 'p1861': 708}, {'p1851': 27, 'p1861': 24})
+        printed = {'2': [{'p1851': 27, 'p1861': 24}]}
+        r = line('1891', '1', 'X', 'Y', None, {'p1851': 877, 'p1861': 896})
+        self.assertEqual(T.let_go({'1891': [r]}, T.settled_by_volumes(vols), printed, {}), [])
+        r = line('1891', '1', 'X', 'Y', None, {'p1851': 870, 'p1861': 896})
+        self.assertEqual(T.let_go({'1891': [r]}, T.settled_by_volumes(vols), printed, {}), [])
+
+    def test_houses_that_are_the_next_lines_are_left_out(self):
+        def vol(i, v):
+            r = self.volume('1861', {'h1861': v}, {'h1861': v})[0]
+            r.id = i
+            return r
+        vols = {'1861': [vol('1', 13), vol('2', 7)]}
+        a, b = line('1891', '1', 'A', 'Y', None, {'h1861': 7, 'p1861': 71}, y=100), line('1891', '2', 'B', 'Y', None, {'h1861': 7}, y=150)
+        self.assertEqual(T.houses_a_line_out({'1891': [a, b]}, vols), [a])
+        self.assertEqual((a.values, b.values), ({'h1861': None, 'p1861': 71}, {'h1861': 7}))
+        c = line('1891', '1', 'A', 'Y', None, {'h1861': 12}, y=100)
+        self.assertEqual(T.houses_a_line_out({'1891': [c, b]}, vols), [])
+
     def test_a_figure_printed_once_for_several_lines_stays_out(self):
         r = T.Row.by_eye('1891', 'eye', '1', 'X', 'Y', 1, {'p1861': (38, True)})
         self.assertEqual(T.figure({'1891': [r], '1861': self.volume('1861', {'p1861': 38}, {'p1861': 38})}, 1861, 'p', {}), (None, False))
