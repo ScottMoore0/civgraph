@@ -24,7 +24,7 @@ test.describe('returns of about 1659', () => {
     });
   });
 
-  test('a barony: nothing is fetched until its box is opened, then its figures, cautions, people and surnames', async ({ page }) => {
+  test('a barony: nothing is fetched until its box is opened, then its figures, one caution, people and surnames', async ({ page }) => {
     const asked = [];
     page.on('request', (request) => { if (request.url().includes('derived/1659-')) asked.push(request.url()); });
     await page.goto('/maps/', { waitUntil: 'domcontentloaded' });
@@ -36,7 +36,8 @@ test.describe('returns of about 1659', () => {
     expect(asked).toEqual([]);
     await box.locator('summary').first().click();
     await expect(box.getByRole('row', { name: /^People [\d,]+$/ }).first()).toBeVisible();
-    await expect(box).toContainText('on those above 15 years of age');
+    await expect(box).toContainText('the greatest caution');
+    await expect(box).not.toContainText('on those above 15 years of age');
     await expect(box).toContainText('Common surnames');
     expect(asked).toHaveLength(2);
   });
