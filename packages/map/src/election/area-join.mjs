@@ -246,14 +246,39 @@ export function resultOwnLabels(result) {
  * The keys a result's area is followed by from one election to another (the trend chart): its own
  * labels and its name, within its council where it has one ("belfast::victoria"), never an alias
  * (a county would find the first area of that county in every election).
+ * Each name whole first, with what its brackets hold ("Dublin North (East)"), then as `normalize`
+ * leaves it without them, unless another of the election's areas (`sharedKeys`) is left the same.
  * @param {JoinResult} result
  * @param {(value: unknown) => string} normalize
+ * @param {Set<string>} [shared]
  * @returns {string[]}
  */
-export function resultAreaKeys(result, normalize) {
+export function resultAreaKeys(result, normalize, shared = new Set()) {
   const scope = normalize(result.localBody || result.council || '');
-  const names = [...resultOwnLabels(result), result.constituency].map(normalize).filter(Boolean);
-  return [...new Set(names.map((name) => (scope ? `${scope}::${name}` : name)))];
+  const keyed = (/** @type {unknown[]} */ names) => names.map(normalize).filter(Boolean).map((name) => (scope ? `${scope}::${name}` : name));
+  const names = [...resultOwnLabels(result), result.constituency];
+  const whole = keyed(names.map((name) => String(name ?? '').replace(/[()]/g, ' ')));
+  return [...new Set([...whole, ...keyed(names).filter((key) => !shared.has(key))])];
+}
+
+/**
+ * The keys that areas of an election with different names are left with once the brackets go.
+ * @param {JoinResult[]} results
+ * @param {(value: unknown) => string} normalize
+ */
+export function sharedAreaKeys(results, normalize) {
+  /** @type {Map<string, string>} */
+  const names = new Map();
+  /** @type {Set<string>} */
+  const shared = new Set();
+  for (const result of results) {
+    const name = String(result.constituency ?? '');
+    for (const key of resultAreaKeys(result, normalize)) {
+      if (names.has(key) && names.get(key) !== name) shared.add(key);
+      names.set(key, name);
+    }
+  }
+  return shared;
 }
 
 /**
@@ -394,8 +419,11 @@ export function resultMatchExpression(results, valueForResult, fallback, options
 }
 
 /**
- * The result of a clicked or hovered feature: by its id first (the results joined by id), then by
- * its own label among the results whose label is theirs alone. `normalize` is the caller's name key.
+ * The result of a clicked or hovered feature: by its id first (the results joined by id), then, among
+ * the results whose label is theirs alone, by its label exactly as the tiles print it, then by that
+ * label or the contest's name as `normalize` (the caller's name key) reads them. That key drops what
+ * is in brackets, all that tells "Dublin North (East)" from "Dublin North (Central)" on the Dail maps
+ * of 1947 to 1974: a key two differently labelled areas have finds neither.
  * @template {JoinResult} R
  * @param {R[]} results
  * @param {{ idProperty?: string | null, properties?: Record<string, unknown> | null, featureId?: unknown, names: unknown[], normalize: (value: unknown) => string }} feature
@@ -407,18 +435,31 @@ export function resultForFeature(results, feature) {
     const byId = results.find((result) => joinsResultById(result, feature.idProperty) && resultFeatureIds(result).includes(id));
     if (byId) return byId;
   }
-  /** @type {Map<string, R>} */
-  const byName = new Map();
-  for (const result of results) {
-    if (result.featureNameShared) continue;
-    for (const name of [...resultOwnLabels(result), result.constituency]) {
-      const key = feature.normalize(name);
-      if (key && !byName.has(key)) byName.set(key, result);
+  const own = results.filter((result) => !result.featureNameShared);
+  const exact = (/** @type {unknown} */ value) => String(value ?? '').trim();
+  /** @type {Array<[(value: unknown) => string, (result: R) => unknown[]]>} */
+  const passes = [
+    [exact, resultOwnLabels],
+    [feature.normalize, resultOwnLabels],
+    [feature.normalize, (result) => [result.constituency]],
+  ];
+  for (const [keyOf, labelsOf] of passes) {
+    /** The result each key finds, with the label it has there. @type {Map<string, { result: R | null, label: string }>} */
+    const byName = new Map();
+    for (const result of own) {
+      for (const name of labelsOf(result)) {
+        const key = keyOf(name);
+        if (!key) continue;
+        const at = byName.get(key);
+        // Two contests of one area (a ward's alderman and its councillors) have one label: the first.
+        if (!at) byName.set(key, { result, label: exact(name) });
+        else if (at.result !== result && at.label !== exact(name)) at.result = null;
+      }
     }
-  }
-  for (const name of feature.names) {
-    const found = byName.get(feature.normalize(name));
-    if (found) return found;
+    for (const name of feature.names) {
+      const found = byName.get(keyOf(name))?.result;
+      if (found) return found;
+    }
   }
   return null;
 }

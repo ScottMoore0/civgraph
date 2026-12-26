@@ -280,7 +280,8 @@ function wikipediaLayer() {
       for (const s of list ?? []) {
         if (!s?.url) continue;
         addSource(sources, {
-          title: s.title ?? null,
+          // Wikipedia writes a bar inside a citation as its {{!}} template.
+          title: s.title?.replaceAll('{{!}}', '|') ?? null,
           publisher: s.publisher ?? null,
           url: s.url,
           archiveUrl: s.archiveUrl ?? null,

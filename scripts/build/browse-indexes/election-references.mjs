@@ -62,7 +62,7 @@ function addBibliographyReferences(refs, bodySlug, date, scope) {
       source: v.publisher,
       role: refs.length ? 'corroboration' : 'result-source',
       scope: scope || '',
-      note: `Printed source, ${v.year}. ${r.section}. Not reproduced here; consult the volume.`,
+      note: `Printed source${v.year ? `, ${v.year}` : ''}. ${r.section}. Not reproduced here; consult the volume.`,
     });
   }
 }

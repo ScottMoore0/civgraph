@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { averageNumbers, buildCandidateDelta as modelBuildCandidateDelta, buildCouncilSummary, candidateDeltaAreaKey as modelCandidateDeltaAreaKey, candidateDeltaLookupKey as modelCandidateDeltaLookupKey, candidateDeltasEligible as modelCandidateDeltasEligible, candidateFirstPrefPct as modelCandidateFirstPrefPct, candidateFirstPrefValue as modelCandidateFirstPrefValue, isCouncilAggregateResult as modelIsCouncilAggregateResult, isForumResult as modelIsForumResult, isLocalGovernmentElection as modelIsLocalGovernmentElection, isPluralityElection as modelIsPluralityElection, isPluralityResult as modelIsPluralityResult, isReferendumElection as modelIsReferendumElection, isSingleSeatFptpResult as modelIsSingleSeatFptpResult, numberOrZero, previousResultsForCouncil as modelPreviousResultsForCouncil, referendumOutcomeRows as modelReferendumOutcomeRows, referendumStats as modelReferendumStats, pollOfResults, sumNumbers, withCandidateDeltas as modelWithCandidateDeltas, withCouncilDeltas as modelWithCouncilDeltas, withLocalPartyDeltas as modelWithLocalPartyDeltas, withPartyDeltas as modelWithPartyDeltas } from './results-model.mjs';
-import { contestIndex, councilFeatureAliases, normalizeName, resultKeys } from './result-match.mjs';
+import { contestMatcher, councilFeatureAliases, normalizeName, resultKeys } from './result-match.mjs';
 import { formatNumber, formatPercent, formatSignedPercent } from './pane-format.mjs';
 import { buildPartySummary } from '../../../core/src/election-domain.mjs';
 
@@ -19,6 +19,11 @@ import { buildPartySummary } from '../../../core/src/election-domain.mjs';
 /** @typedef {import('../../app/election-manager.js').PartyRow} PartyRow */
 /** @typedef {import('../../app/election-manager.js').CouncilSummaryRow} CouncilSummaryRow */
 /** @typedef {import('../../app/election-manager.js').CouncilRow} CouncilRow */
+
+/** @type {BundleResult[]} */
+const NO_RESULTS = [];
+/** The last matcher made for each previous election's rows. @type {WeakMap<BundleResult[], { peers: BundleResult[], at: ReturnType<typeof contestMatcher> }>} */
+const matchers = new WeakMap();
 
 export class ResultsModelMethods {
   /**
@@ -93,8 +98,12 @@ export class ResultsModelMethods {
    * @this {ElectionManager}
    */
   findPreviousSelectedResult(result = {}) {
-    const rows = this.previousBundle?.results || [];
-    return rows[contestIndex(rows, result, this.activeBundle?.results || [])] || null;
+    const rows = this.previousBundle?.results || NO_RESULTS;
+    const peers = this.activeBundle?.results || NO_RESULTS;
+    // Asked for every candidate of every table drawn: the rows are indexed once for each election open.
+    let known = matchers.get(rows);
+    if (known?.peers !== peers) matchers.set(rows, known = { peers, at: contestMatcher(rows, peers) });
+    return rows[known.at(result)] || null;
   }
 
   /** @this {ElectionManager} */

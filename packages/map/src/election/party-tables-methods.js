@@ -6,11 +6,12 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { numberOrZero, papersAreVotes, pollOfResults, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
-import { buildPartySummary, NO_LABEL, normalizeParty } from '../../../core/src/election-domain.mjs';
+import { buildPartySummary, countRowCandidateId, isNonTransferableRow, NO_LABEL, normalizeParty } from '../../../core/src/election-domain.mjs';
 import { candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from './pane-figures.mjs';
 import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../../core/src/unopposed.mjs';
 import { escapeHtml, formatChange, formatFixedPercent, formatNumber, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
+import { paperValueOfResult } from './count-words.mjs';
 import { normalizeName } from './result-match.mjs';
 import { safeCssColour } from './palette.mjs';
 import { siteNumber } from '../../../core/src/format.js';
@@ -58,9 +59,9 @@ export function overallPoll(totals, results) {
 
 /** @param {ResultRow} [row] */
 function isMainStyleCandidateRow(row = {}) {
-  const candidateId = String(row['Candidate_Id'] || '').trim();
-  if (!candidateId || candidateId.toLowerCase() === 'nontransferable') return false;
+  // The older files leave Candidate_Id blank; the name below says whether the row is a candidate's.
   const candidateName = mainStyleCandidateDisplayName(row);
+  if (isNonTransferableRow(row, String(row['Candidate_Id'] || ''), candidateName, String(row['Party_Name'] || ''))) return false;
   if (!candidateName) return false;
   if (candidateName.toLowerCase() === 'party') return false;
   const party = String(row['Party_Name'] || '').trim().toLowerCase();
@@ -396,8 +397,8 @@ export class PartyTablesMethods {
       };
     });
     return `
+      ${this.printedLabelsToggle()}
       <div class="test2-fptp-results-layout">
-        ${this.printedLabelsToggle()}
         <div class="test2-fptp-results-layout__table election-party-wrapper election-party-wrapper--pane-inline">
           <table class="election-party-table election-party-table--grouped election-party-table--candidate-sticky3 election-results-table--fixed election-results-table--nonlocal election-results-table--single-seat-fptp">
             <thead>
@@ -620,7 +621,10 @@ export class PartyTablesMethods {
       ? result.countGroup
       : (result?.animationPayload?.Constituency?.countGroup || []);
     const countInfo = result?.countInfo || {};
-    const validPoll = numberOrZero(countInfo['Valid_Poll']) || numberOrZero(result?.validPoll);
+    const printedPoll = numberOrZero(countInfo['Valid_Poll']) || numberOrZero(result?.validPoll);
+    // The Seanad panels value each paper at 1,000: votes here, as in the count table.
+    const paperValue = paperValueOfResult(this.activeBundle || this.activeEntry, { votingSystem: result?.['votingSystem'], validPoll: printedPoll });
+    const validPoll = printedPoll / paperValue;
     const { totalPoll, electorate, spoiled, didNotVote, turnoutPct, validPct, spoiledPct, didNotVotePct } = turnoutFigures({
       electorate: numberOrZero(countInfo['Total_Electorate']) || numberOrZero(result?.electorate),
       totalPoll: numberOrZero(countInfo['Total_Poll']) || numberOrZero(result?.totalPoll),
@@ -653,7 +657,7 @@ export class PartyTablesMethods {
     }));
     for (const row of rows) {
       if (!isMainStyleCandidateRow(row)) continue;
-      const candidateId = String(row.Candidate_Id || '');
+      const candidateId = String(countRowCandidateId(row));
       const candidate = candidateById.get(candidateId);
       const label = normalizeParty(row.Party_Name) || NO_LABEL;
       // Grouped by the canonical party when the records give one (owner, O3), shown by its
@@ -661,7 +665,7 @@ export class PartyTablesMethods {
       const display = candidate?.partyId ? candidatePartyDisplay(candidate) : null;
       const party = display?.name || label;
       const partyKey = normalizeName(candidate?.partyId ? candidatePartyKey(candidate) : label);
-      const totalVotes = numberOrZero(row.Total_Votes);
+      const totalVotes = numberOrZero(row.Total_Votes) / paperValue;
       // parseInt reads its argument as a string.
       const countNumber = parseInt(/** @type {string} */ (row.Count_Number), 10) || 1;
       if (!partyMap.has(partyKey)) {
@@ -688,7 +692,8 @@ export class PartyTablesMethods {
       /** @type {import('./results-model.mjs').SelectedPaneStatusKind} */
       const status = selectedPaneStatusKind(row.Status);
       if (status === 'excluded') candidateMetaById.get(candidateId).excluded = true;
-      if (status === 'elected' && !electedCandidates.has(candidateId)) {
+      // Or the candidate's own record says so: some count sheets stop before the last seats are given.
+      if ((status === 'elected' || candidate?.elected) && !electedCandidates.has(candidateId)) {
         electedCandidates.add(candidateId);
         partyRow.seats += 1;
       }

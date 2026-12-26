@@ -1,0 +1,22 @@
+{
+ "about": "The differences left between the result screens and the records (npm run check:screen-results), by screen, check and election. It only falls: --write-known after a fix.",
+ "why": {
+  "elections-app source": "the app corrects a place's spelling inside two source titles",
+  "map click": "County Cork's three divisions of the 1999 referendum share one area on the map",
+  "map previous-other-name": "the same area under another spelling or name last time: shown as its earlier result"
+ },
+ "differences": {
+  "elections-app source": {
+   "ireland-local__2014-05-23": 2
+  },
+  "map click": {
+   "ireland-referendum__1999-06-11-recognition-for-local-government": 2
+  },
+  "map previous-other-name": {
+   "dail-eireann__1918-12-14": 2,
+   "local-government-local-government-districts__1997-05-21": 2,
+   "local-government-local-government-districts__2001-06-07": 2,
+   "local-government-local-government-districts__2014-05-22": 3
+  }
+ }
+}

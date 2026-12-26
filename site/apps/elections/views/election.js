@@ -118,9 +118,9 @@ export async function render(root, route, ctx) {
   const withVotes = results.filter((r) => pollOf.get(r) === 'polled').length;
   const unopposed = results.filter((r) => pollOf.get(r) === 'unopposed').length;
   // A Seanad panel's printed figures give each paper 1,000 votes: shown as votes, as its own page does.
-  const papers = (/** @type {{ constituency: string }} */ r, /** @type {unknown} */ v) => {
+  const papers = (/** @type {{ constituency: string, validPoll?: unknown }} */ r, /** @type {unknown} */ v) => {
     const n = num(v);
-    return n === null || !pagesOnlyContest(detail.bodySlug, r.constituency) ? n : n / paperValueFor({ bodySlug: detail.bodySlug, votingSystem: detail.votingSystem, contest: r.constituency });
+    return n === null || !pagesOnlyContest(detail.bodySlug, r.constituency) ? n : n / paperValueFor({ bodySlug: detail.bodySlug, votingSystem: detail.votingSystem, contest: r.constituency, validPoll: r.validPoll });
   };
   const apart = separatePolls(detail.bodySlug, results, (r) => papers(r, r.validPoll));
   const polls = withVotes > 0;

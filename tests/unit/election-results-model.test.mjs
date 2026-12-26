@@ -268,3 +268,20 @@ test('STV transfer helpers', () => {
   assert.deepEqual(nonTransferable.get(3), { count: 3, total: 10, transfers: 5, inferred: true });
   assert.equal(nonTransferable.get(1).total, 0);
 });
+
+test('a surplus is inferred only where the source does not say what became of it', () => {
+  const row = (count, total, transfers = 0) => [count, { count, total, transfers }];
+  const elected = { electedAt: 1, excludedAt: null };
+  const contest = { quota: 100 };
+  const shown = (candidate, rows, count) => {
+    const counts = new Map(rows);
+    return terminalTransferOutDisplayRow(candidate, count, counts, contest, [1, 2, 3, 4], counts.get(count))?.total;
+  };
+  // Given out two counts later (Hugh O'Neill, Antrim 1921: count 3), it stays at its total till then.
+  const later = [row(1, 150), row(2, 150), row(3, 100, -50), row(4, 100)];
+  assert.deepEqual([2, 3, 4].map((count) => shown(elected, later, count)), [150, 100, 100]);
+  // Never given out: the source goes on printing the total.
+  assert.equal(shown(elected, [row(1, 103), row(2, 103), row(3, 103)], 2), 103);
+  // The source stops giving the candidate: the quota is what is left.
+  assert.equal(shown(elected, [row(1, 150)], 2), 100);
+});

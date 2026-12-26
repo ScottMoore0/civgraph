@@ -57,11 +57,11 @@ export function nonTransferableNote(election, result) {
 
 /**
  * The value one ballot paper carries in a contest's printed figures (the Seanad panels: 1,000).
- * @param {{ bodySlug?: unknown, key?: unknown } | null | undefined} election @param {{ votingSystem?: unknown } | null | undefined} result
+ * @param {{ bodySlug?: unknown, key?: unknown } | null | undefined} election @param {{ votingSystem?: unknown, validPoll?: unknown } | null | undefined} result
  */
 export function paperValueOfResult(election, result) {
   const slug = election?.bodySlug || String(election?.key || '').split('__')[0];
-  return paperValueFor({ bodySlug: slug, votingSystem: result?.votingSystem || /** @type {{ votingSystem?: unknown }} */ (election || {}).votingSystem });
+  return paperValueFor({ bodySlug: slug, votingSystem: result?.votingSystem || /** @type {{ votingSystem?: unknown }} */ (election || {}).votingSystem, validPoll: result?.validPoll });
 }
 
 /**

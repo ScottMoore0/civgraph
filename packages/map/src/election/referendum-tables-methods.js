@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { normalizeName } from './result-match.mjs';
+import { contestKey, normalizeName } from './result-match.mjs';
 import { escapeHtml, formatFixedPercent, formatNumber, rankLabel } from './pane-format.mjs';
 import { numberOrZero } from './results-model.mjs';
 
@@ -201,7 +201,7 @@ export class ReferendumTablesMethods {
               return `
                 <tr>
                   <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
-                  <td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(normalizeName(name))}">${escapeHtml(name)}</button></td>
+                  <td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(contestKey({ constituency: name }))}">${escapeHtml(name)}</button></td>
                   <td${winner ? this.partyCellAttrs(winner.colour) : ''}>${winner ? escapeHtml(this.referendumProposalResultText(winner)) : '-'}</td>
                   <td class="election-num">${row.yes ? formatNumber(row.yes.votes) : '-'}</td>
                   <td class="election-num">${row.yes?.share === null || row.yes?.share === undefined ? '-' : formatFixedPercent(row.yes.share)}</td>

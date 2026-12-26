@@ -14,7 +14,7 @@ import { publisherLinks } from './page-facts.js';
 /**
  * The browse_sources record fields this page reads (every one may be absent).
  * @typedef {string | { name?: string, status?: string, note?: string, url?: string } | null} SourceLicence
- * @typedef {{ kind?: string, slug?: string, id?: string, title?: string, group?: string }} RelatedRecord  group: the heading it is listed under
+ * @typedef {{ kind?: string, slug?: string, id?: string, title?: string, group?: string, score?: number }} RelatedRecord  group: the heading it is listed under
  * @typedef {object} SourceRecord
  * @property {string} [title]
  * @property {string} [slug]
@@ -88,6 +88,17 @@ export function catalogueDescription(description) {
   return /[a-z]/i.test(text) && text.split(/\s+/).length > 2 ? text : '';
 }
 
+/**
+ * The records a reader is offered as related: each title once, and none that a word match only guessed
+ * at (those carry its score: a report on adoption was "related" to the bus routes).
+ * @param {RelatedRecord[] | undefined} items
+ */
+export function relatedRecords(items) {
+  const titles = new Set();
+  const linked = asList(items).filter((item) => item.score == null).sort((a, b) => Number(!relatedHref(a)) - Number(!relatedHref(b)));
+  return linked.filter((item) => { const name = `${item.group || ''}|${item.title || item.id}`; return !titles.has(name) && titles.add(name); });
+}
+
 /** Where a related record lives on the site, when that is known. */
 /** @param {RelatedRecord} item */
 function relatedHref(item) {
@@ -116,6 +127,7 @@ function relatedLists(items) {
 export function sourceBody(record, { canonical, links } = {}) {
   const title = record.title || record.slug || '';
   const refs = createRefs();
+  const related = relatedRecords(record.relatedRecords);
   const providers = publisherLinks(asList(record.provider), linkedSlugs(links, 'publishers'));
   const viewport = record.viewport || {};
   const description = catalogueDescription(record.description);
@@ -189,8 +201,8 @@ export function sourceBody(record, { canonical, links } = {}) {
     recordSection({
       id: 'related',
       title: 'Related records',
-      count: record.relatedRecords?.length || null,
-      body: relatedLists(asList(record.relatedRecords)),
+      count: related.length || null,
+      body: relatedLists(related),
     }),
     recordSection({
       id: 'merged',

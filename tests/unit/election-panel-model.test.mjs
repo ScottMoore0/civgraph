@@ -73,10 +73,12 @@ test('a fresh pane, and a cleared selection', () => {
   assert.deepEqual(clearedSelection(), { activeSelectedResultKey: null, activeEntityKind: null, activeEntityKey: null, activeEntityReturnView: 'party' });
 });
 
-test('a selected result is keyed by its normalised match name, else its constituency', () => {
+test('a selected result is keyed by its own name, not its map label, which other contests can share', () => {
   assert.equal(selectedResultKey(null), null);
-  assert.equal(selectedResultKey({ matchName: 'Fermanagh & South Tyrone', constituency: 'x' }), 'fermanagh and south tyrone');
-  assert.equal(selectedResultKey({ constituency: 'Belfast North (1922)' }), 'belfast north');
+  assert.equal(selectedResultKey({ matchName: 'Fermanagh & South Tyrone', constituency: 'x' }), 'x');
+  assert.equal(selectedResultKey({ matchName: 'Fermanagh & South Tyrone' }), 'fermanagh and south tyrone');
+  // What is in brackets is kept: it is all that tells Athlone (Roscommon) from Athlone (Westmeath).
+  assert.equal(selectedResultKey({ constituency: 'Belfast North (1922)' }), 'belfast north 1922');
   assert.equal(selectedResultKey({}), '');
 });
 

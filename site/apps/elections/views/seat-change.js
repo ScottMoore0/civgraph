@@ -213,7 +213,7 @@ export async function mountContestChange(root, o, ctx) {
       if (!slug) html = `<p class="el-muted">${esc(fill(T.contestNoPrevious, { previous }))}</p>`;
       else {
         const res = await contestResult(prevDetail.key, slug);
-        const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (res.candidates || []), { bodySlug: prevDetail.bodySlug, votingSystem: prevDetail.votingSystem });
+        const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (res.candidates || []), { bodySlug: prevDetail.bodySlug, votingSystem: prevDetail.votingSystem, validPoll: res.constituency?.['validPoll'] });
         before = votesByParty(sheet.rows);
         if (byName) seats = seatsSentence(wonRow(o.name, o.rows), wonRow(o.name, sheet.rows));
       }

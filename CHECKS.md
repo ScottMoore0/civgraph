@@ -29,8 +29,10 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
 
 **2. Full local.**
 - `check:full` is tier 1, then `records:check` (the records database tests in
-  `tests/records/`), `test:browser:maps` (the map app at `/maps/`, and the retired apps' service workers), `test:catalogue` and
-  `test:i18n`. The last two serve the tree through `tools/dev-site/server.mjs`, which
+  `tests/records/`), `test:browser:maps` (the map app at `/maps/`, and the retired apps' service workers), `test:browser:engines` (the main tasks
+  in Chromium, Firefox and WebKit, which is Safari's engine, at computer and phone width; once: `npx playwright install firefox
+  webkit`; it reads the maps' published layers, so it is not in CI), `test:catalogue` and
+  `test:i18n`. The last two suites serve the tree through `tools/dev-site/server.mjs`, which
   answers the map APIs (`/_api/layers`, `/_api/catalogue`) from the working tree and the
   records API (`/_api/parties`, `/_api/persons`, `/_api/elections` and the other routes that
   read only the records database) from `tmp/records` through `packages/loader/src/local-api.mjs`,
@@ -52,6 +54,22 @@ the published ids, and `test:unit`, in a few minutes; a data-only stream runs it
   answers with the entity it became. `npm run graph:ids` adds what a records build publishes
   (after each records build with the graph; commit the file); `-- --check` also fails while the
   build publishes ids it lacks.
+- `check:screen-results` (`scripts/check/screen-results.mjs`, 26 Dec 2026; run in `records:check` by
+  `screen-results.test.mjs`, so in CI and in the rebuild before each publish): what the
+  result screens show, against the records. Every contest of every election (23,029) goes through the
+  site's own code in Node (the map's results panel, the Elections app's contest page, Browse's contest
+  panel: `scripts/check/screen/screens.mjs`, no copies), and each screen's area, candidates, votes,
+  winners, counts, seats, polls, turnout, quota, party totals, changes since last time and sources are
+  compared with the contest's own rows in `tmp/records`. About three minutes on four workers, 350 MB
+  each. `-- --only <election keys>` runs some; the whole list, with the address a reader would use, is
+  in `tmp/screen-results.json`. `config/screen-results-known.json` holds the differences left, by
+  election: it only falls (`-- --write-known` after a fix).
+- `check:pages` (`scripts/check/pages.mjs`, 26 Dec 2026): every address of the sitemaps, and every
+  address of ours that those pages link to, answered by the site's own page Functions over
+  `tmp/records` in Node. It reports pages that fail, dead links, codes or "undefined" shown as text,
+  headings with nothing under them and repeated ids, in `tmp/pages-report.json`. Run it after a
+  records build and before a publish (`-- --types browse-persons` or `-- --every 20` for a part). It
+  runs no page scripts: the browser tests do that.
 - `test:browser:shell` (`tests/browser/site-shell.spec.cjs`) holds every page type to the
   shared shell (`packages/ui/src/templates/shell.js`) at 375 px and 1280 px, in light and dark:
   48 cases, each saving a screenshot to `test-results/site-shell/`. Run it after changing
@@ -205,6 +223,9 @@ These run only when someone names them. They are not part of any gate.
   against `src/libs/elections-app-vendor.json`; `test:unit` holds the same), and
   `check:elections-go-public` (`docs/tasks/elections-go-public.patch` still applies; run it before
   the owner's go-public review, not in a tier, since other work moves its context).
+- Real clicks on the map: `map-click-hit.spec.cjs` (in `test:browser:maps`: councils, parishes, small islands,
+  points and lines, by mouse and by touch) and `election-panel-values.spec.cjs` (in `test:browser:elections`: a
+  body and period each, an area whose name is ambiguous, the panel's votes against the records).
 - **The owner's wording (22 Dec 2026, w62-1901-cork).** `check:owner-wording`
   (`scripts/check/rules/owner-wording.mjs`) fails while any text in `data/owner-wording.json` is a
   draft the owner has not approved, or has changed since he approved it; `--list` prints them.

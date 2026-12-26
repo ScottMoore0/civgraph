@@ -7,7 +7,7 @@
  */
 import { withMethods } from './manager-this.mjs';
 import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
-import { normalizeName } from './result-match.mjs';
+import { contestKey } from './result-match.mjs';
 import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../views/election-hover-card.mjs';
 import { isStvResult } from './results-model.mjs';
 import { HOVER_CARD } from './panel-model.mjs';
@@ -98,7 +98,7 @@ export class HoverCardMethods {
    */
   showAreaHoverCard(result, { point = null, anchor = null } = {}) {
     if (!anchor && !this.canHoverCards()) return;
-    const key = `area:${normalizeName(result.matchName || result.constituency || '')}`;
+    const key = `area:${contestKey(result)}`;
     const card = this.ensureHoverCard();
     if (!card) return;
     if (this.hoverCardKey !== key) {

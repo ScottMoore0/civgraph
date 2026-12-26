@@ -72,9 +72,9 @@ export function checkElectionTypes(registry) {
 // The contest rules (count words, pages-only contests) live in the browser slice's own module, so a
 // served page can import them; the registry's Node readers take them from here as before.
 export { contestCountWordOf, contestNameKey, countWordOf, isPagesOnlyContest, pagesOnlyBodies } from './browser/count-rules.mjs';
-import { countWordOf } from './browser/count-rules.mjs';
+import { countWordOf, paperValueInFigures } from './browser/count-rules.mjs';
 
-/** A contest a count rule is matched against. @typedef {{ body?: unknown, votingSystem?: unknown, contest?: unknown }} CountContest */
+/** A contest a count rule is matched against. @typedef {{ body?: unknown, votingSystem?: unknown, contest?: unknown, validPoll?: unknown }} CountContest */
 /** @typedef {'ni' | 'irish' | 'seanad-panels'} NonTransferableNote */
 
 /**
@@ -105,7 +105,7 @@ export function nonTransferableNoteOf(registry, contest) {
  * @returns {number}
  */
 export function paperValueOf(registry, contest) {
-  return matchCountRule(registry.paperValues?.rules, contest, countWordOf(registry, contest.body, contest.contest))?.value ?? 1;
+  return paperValueInFigures(matchCountRule(registry.paperValues?.rules, contest, countWordOf(registry, contest.body, contest.contest))?.value ?? 1, contest.validPoll);
 }
 
 /**

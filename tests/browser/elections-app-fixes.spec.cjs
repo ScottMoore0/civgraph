@@ -9,7 +9,7 @@ const path = require('path');
 // (scripts/build/build-test2-election-summaries.mjs, 14 Nov 2026), and the swingometer and pivot
 // cases the extracts and DuckDB's WebAssembly.
 const ROOT = path.join(__dirname, '..', '..');
-const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite')) || Boolean(process.env['PARITY_BASE_URL']);
 const EXTRACTS = fs.existsSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'));
 const WASM = fs.existsSync(path.join(ROOT, 'src', 'libs', 'duckdb-wasm-1.29.0', 'duckdb-eh.wasm'));
 const NI_2022 = 'northern-ireland-assembly-2022-05-05';
@@ -225,4 +225,18 @@ test.describe('Civgraph Elections: el-fixes', () => {
       expect(fill.alpha, `${theme}: ${fill.colour}`).toBe(1);
     }
   });
+
+  for (const slug of [
+    'belfast-county-borough-council-1960-03-02/duncairn', // returned unopposed
+    'local-government-newry-and-mourne-1988-09-07/newry-town', // a long party name
+    'northern-ireland-assembly-2003-11-26/belfast-east', // the transfers' parties
+  ]) {
+    test(`a phone reads a contest without sliding the page sideways: ${slug}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/elections/${slug}/`);
+      await page.locator('#el-result').waitFor();
+      await page.waitForLoadState('networkidle');
+      expect(await overflow(page)).toBe(0);
+    });
+  }
 });

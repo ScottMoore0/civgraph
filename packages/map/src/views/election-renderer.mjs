@@ -5,6 +5,7 @@ import {
   numberOrZero,
   partyColour
 } from '../../../core/src/election-domain.mjs';
+import { contestKey } from '../../../core/src/contest-match.mjs';
 import {
   buildCouncilSummary,
   buildElectionViewModelFromTest2Manager,
@@ -342,7 +343,7 @@ export class SharedElectionRenderer {
           <thead><tr><th>Constituency/DEA</th><th>Winner/lead</th><th>Party</th><th>Seats</th><th>Change</th><th>Turnout</th><th>Majority</th></tr></thead>
           <tbody>${results.map((result) => `
             <tr>
-              <td><button type="button" class="test2-election-link" data-election-result-key="${escapeHtml(normalizeName(result['matchName'] || result['constituency'] || ''))}">${escapeHtml(result['constituency'] || result['matchName'] || '')}</button></td>
+              <td><button type="button" class="test2-election-link" data-election-result-key="${escapeHtml(contestKey(result))}">${escapeHtml(result['constituency'] || result['matchName'] || '')}</button></td>
               <td>${escapeHtml(result['winnerName'] || result['leadingName'] || '')}</td>${winnerPartyCell(result, partyColour)}<td>${formatNumber(result['seatsWon'] ?? result['seatsTotal'] ?? '')}</td><td>${result.deltas ? formatSigned(result.deltas['seatsWon']) : ''}</td><td>${formatPercent(result['turnoutPct'])}</td><td>${formatNumber(result['majority'])}</td>
             </tr>`).join('')}</tbody>
         </table>
@@ -402,7 +403,7 @@ export class SharedElectionRenderer {
           const signed = petition['signed'] ?? petition['signatures'] ?? result['leadingVotes'] ?? null;
           const threshold = petition['threshold'] ?? petition['required'] ?? null;
           const shortfall = Number.isFinite(Number(signed)) && Number.isFinite(Number(threshold)) ? Number(signed) - Number(threshold) : null;
-          return `<tr><td><button type="button" class="test2-election-link" data-election-result-key="${escapeHtml(normalizeName(result['matchName'] || result['constituency'] || ''))}">${escapeHtml(result['constituency'] || '')}</button></td><td>${formatNumber(signed)}</td><td>${formatNumber(threshold)}</td><td>${shortfall === null ? '' : formatSigned(shortfall)}</td><td>${escapeHtml(petition['outcome'] || (recallTriggered(result) ? 'By-election triggered' : 'Petition not successful'))}</td></tr>`;
+          return `<tr><td><button type="button" class="test2-election-link" data-election-result-key="${escapeHtml(contestKey(result))}">${escapeHtml(result['constituency'] || '')}</button></td><td>${formatNumber(signed)}</td><td>${formatNumber(threshold)}</td><td>${shortfall === null ? '' : formatSigned(shortfall)}</td><td>${escapeHtml(petition['outcome'] || (recallTriggered(result) ? 'By-election triggered' : 'Petition not successful'))}</td></tr>`;
         }).join('')}</tbody></table></div>
       </section>`;
   }
@@ -474,7 +475,7 @@ export class SharedElectionRenderer {
   /** @param {RenderResult} result */
   renderAnimationNotice(result) {
     if (result['hasCountDetail'] && result['animationPayload']) {
-      const key = normalizeName(result['matchName'] || result['constituency'] || '');
+      const key = contestKey(result);
       return `<div class="test2-election-animation-ready"><div class="election-animation-actions"><button type="button" class="btn btn-primary" data-election-animation="${escapeHtml(key)}">Run transfer animation</button></div><div id="test2ElectionAnimationStatus" class="election-no-data" aria-live="polite"></div><div id="electionAnimationContainer" class="election-animation-container" style="display:none;"><div id="menuBar"><div id="controls"><a href="#" id="again" title="Restart"><i class="fa fa-backward"></i></a><a href="#" id="pause-replay" class="fa fa-pause" title="Play/Pause"></a><a href="#" id="step" title="Step"><i class="fa fa-forward"></i></a></div><div id="stageNumbers"></div><div id="quota"></div><div style="clear:both;"></div><div class="election-animation-seats">Seats: <span id="seats-span"></span></div></div><div id="animation"></div><div id="count_matrix"></div><div id="transfers"></div><div id="transfers_constituency"></div></div>${STV_ANIMATION_CREDIT}</div>`;
     }
     return '<p class="election-no-data">No transfer animation data is available for this entry.</p>';

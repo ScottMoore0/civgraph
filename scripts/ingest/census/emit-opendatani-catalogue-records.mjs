@@ -14,6 +14,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { repairedText } from '@civgraph/ui/templates/records/page-facts.js';
 import { resolveApprovedPublicationSources } from '../../lib/approved-publication-index.mjs';
 
 const harvestPath = process.argv[2];
@@ -60,7 +61,7 @@ for (const d of datasets) {
     id,
     slug: slugify(`approved-publication-opendata-ni-${slug}`),
     type: 'approved-source-reference-source',
-    title: d.title || slug,
+    title: repairedText(d.title || slug),
     subtitle: `${org} / Open Data NI / Browse/Tables plus Sources`,
     category: 'Approved open data (Open Data NI)',
     date: year(d.modified),

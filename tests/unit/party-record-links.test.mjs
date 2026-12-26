@@ -12,8 +12,8 @@ import { partyAbbrHtml, partyAbbreviation, partyFullName, partyLabelHtml } from 
 import { decodeMembers, memberEncoder } from '@civgraph/core/party-members.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
-import { TableCellsMethods } from '../../packages/map/src/election/table-cells-methods.js';
-import { leadingPartyOf } from '../../packages/map/src/entity-detail-data.mjs';
+import { TableCellsMethods } from '@civgraph/map/election/table-cells-methods.js';
+import { leadingPartyOf } from '@civgraph/map/entity-detail-data.mjs';
 import { addListFacets, buildParties } from '../../scripts/build/browse-indexes/parties.mjs';
 import { buildPersons } from '../../scripts/build/browse-indexes/persons.mjs';
 import { stampCandidateParties } from '../../scripts/build/election-manifest/corrections.mjs';

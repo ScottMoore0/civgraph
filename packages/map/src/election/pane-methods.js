@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { contestIndex, normalizeName } from './result-match.mjs';
+import { contestIndex, contestKey } from './result-match.mjs';
 import { fetchCitations } from './transport.mjs';
 import { sourceListCount, sourceListHtml } from './source-list.mjs';
 import { contestAsideSummary, contestSourceCount } from './contest-aside.mjs';
@@ -334,7 +334,7 @@ export class PaneMethods {
       .map((ref) => `<a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener">${escapeHtml(ref.label || ref.url)}</a>${ref.note ? ` (${escapeHtml(ref.note)})` : ''}`)
       .join('; ');
     const rows = results.map((result) => {
-      const key = normalizeName(result.matchName || result.constituency || '');
+      const key = contestKey(result);
       const leader = (result.candidates || []).find((candidate) => candidate.name === result.leadingName);
       const colour = leader?.colour || result.leadingColour || '';
       return `

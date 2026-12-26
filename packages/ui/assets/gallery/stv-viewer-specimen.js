@@ -28,7 +28,12 @@
  * }} ViewerWindow
  */
 
-const SCRIPTS = ['/app/js/jquery-shim.js', '/app/election-viewer-package/js/stages2.js'];
+/**
+ * The viewer's scripts at paths served from the source tree (packages/served.json). The map app asks
+ * for the shim at /app/js/jquery-shim.js, a copy npm run build makes: the gallery must draw without
+ * that build (CI's visual job makes none, and failed on it from 6 to 26 Dec 2026).
+ */
+export const SCRIPTS = ['/src/jquery-shim.js', '/app/election-viewer-package/js/stages2.js'];
 /** How many times fast the frame's clock runs while the count plays. */
 const SPEED = 8;
 /** How long (real time) nothing in the animation may move, once the count has finished, before the frame counts as still. */
