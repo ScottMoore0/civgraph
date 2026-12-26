@@ -21,7 +21,7 @@ test('a list of members gives no start; a co-option, a chairman and a resignatio
     if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.officeId.endsWith('-limerick-corporation') && t.start < '1899' ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
-      assert.match(c.url, /^https:\/\//, t.id);
+      assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
     }
   }
 });
@@ -58,6 +58,19 @@ test('Drogheda Corporation: six aldermen and eighteen councillors in 1899, 1914 
   // 1899: the sixth alderman, T. A. Dickson, may be the member of Parliament and is not entered
   assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[5, 18], [6, 18], [6, 18]]);
   assert.deepEqual(both.filter((t) => t.officeId === 'mayor-drogheda-corporation' && t.start === '1915-01-23').map((t) => t.personId), ['918478'], 'Luke J. Elcock, once');
+});
+
+test('Dundalk: eighteen town commissioners in eight of the years 1886 to 1896, and the eighteen members of the first Urban District Council', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+  const months = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+  const until = (/** @type {typeof tenures[number]} */ t) => {
+    const gone = /(?:Reported dead|Seat vacant): (\d+) (\w{3})\w* (\d{4})/.exec(t.note || '');
+    return t.end || (gone ? `${gone[3]}-${String(months.indexOf(gone[2]) / 3 + 1).padStart(2, '0')}-${gone[1].padStart(2, '0')}` : t.stillInPostOn || t.startBy || t.start || '');
+  };
+  const on = (/** @type {string} */ body, /** @type {string} */ date) => both.filter((t) => t.officeId === `councillor-dundalk-${body}` && t.citations.some((c) => /^Minutes/.test(c.title)) && (t.start || t.startBy || '9') <= date && until(t) >= date);
+  for (const y of [1886, 1887, 1889, 1891, 1893, 1894, 1895, 1896]) assert.equal(new Set(on('town-commissioners', `${y}-03-01`).map((t) => t.personId)).size, 18, String(y));
+  assert.equal(on('urban-district-council', '1899-01-23').length, 18);
+  assert.deepEqual(both.filter((t) => t.officeId === 'chair-dundalk-town-commissioners' && t.start).map((t) => t.start).sort(), ['1887-06-15', '1889-06-19', '1891-06-17', '1892-10-28', '1895-06-19', '1897-06-16']);
 });
 
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {

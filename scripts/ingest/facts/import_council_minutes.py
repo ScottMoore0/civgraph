@@ -62,6 +62,7 @@ COUNCILS = {
     'galway-county': ('Galway County Council', 'council-galway-county', 'Galway County Council Archives', 942001),
     'louth': ('Louth County Council', 'council-louth', 'Louth County Archives', 943001),
     'dundalk-urban-district-council': ('Dundalk Urban District Council', 'dundalk-urban-district-council', 'Louth County Archives', 943501),
+    'dundalk-town-commissioners': ('Dundalk Town Commissioners', 'dundalk-town-commissioners', 'Louth County Archives', 943701),
     'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
     'limerick-corporation': ('Limerick Corporation', 'limerick-corporation', 'Limerick Archives', 944201),
     'ballinasloe-no-1-rural-district-council': ('Ballinasloe No. 1 Rural District Council', 'ballinasloe-no-1-rural-district-council', 'Galway County Council Archives', 944701),
@@ -140,7 +141,8 @@ def one_term(h, seen, t):
     if any(c['fact'].endswith(TAG) for c in h['citations']):
         return any(c in h['citations'] for c in t['citations'])
     t0, t1 = years(t)
-    return seen[0] <= t1 + 1 and t0 <= seen[1] + 1
+    apart = 2 if h['officeId'].startswith('town-clerk-') else 1   # one clerk at a time, and named in the books only now and then
+    return seen[0] <= t1 + apart and t0 <= seen[1] + apart
 
 
 def add_to_directories(tenures):
@@ -149,6 +151,9 @@ def add_to_directories(tenures):
     pairs = []
     for t in tenures:
         same = [h for h in doc['tenures'] if one_term(h, years(h), t)]
+        first = next((x for h, x in pairs if same and h is same[0]), None)
+        if len(same) == 1 and first and first['end'] and years(same[0])[1] <= int(first['end'][:4]) and (t.get('startBy') or t['start'])[:4] >= first['end'][:4]:
+            continue   # he left, and came back later: the directories' year is that of his first term
         if len(same) > 1 or same and any(h is same[0] for h, _ in pairs):
             sys.exit(f'FAIL: which term of the directories is {t["officeId"]} {t["personId"]} {years(t)}?')
         pairs += [(same[0], t)] if same else []
@@ -186,7 +191,7 @@ def main():
         for field, value in (('startBy', r['startBy']), ('stillInPostOn', r['still']), ('note', r['note'])):
             if value:
                 t[field] = value
-        t['matchedBy'] = matched_by(p)
+        t['matchedBy'] = matched_by({**p, 'how': r.get('how') or p['how']})
         t['citations'] = [citation(r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
         tenures.append(t)
     shown = len(tenures)
