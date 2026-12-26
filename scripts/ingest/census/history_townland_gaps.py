@@ -10,7 +10,8 @@ volumes print it. For an island, a dot in every column: it cannot be counted wit
 page and y say which line of the program's; a line read by eye has no y, and is found by its sheet and name. `id` is given
 where the line was found to be that townland's by its printed name with its parish or the acres another book prints for the
 townland, never by its name alone; `parts` where the townland is printed in several lines. `readings` are further readings by eye, each made without sight of any other. `in_note`: the
-book prints a letter for the cell and gives one figure with another place's in a note. `new`: the program has no such line."""
+book prints a letter for the cell and gives one figure with another place's in a note. `new`: the program has no such line.
+`misprint`: the measures read rightly but misprinted, as the other books and the map show: the figure is marked unclear."""
 import json
 from pathlib import Path
 
@@ -95,6 +96,7 @@ def take(folder, slug, books, gaz, n, by_eye):
                 setattr(r, m, None)
             else:
                 r.values.pop(m, None)
+        r.misprint |= {*x.get('misprint', ())}
         for k, cells in enumerate(x['readings'], 1):
             r.reads.setdefault(f'gap{k}', {}).update({m: cell(m, v) for m, v in cells.items()})
             n['gaps: readings'] += len(cells)

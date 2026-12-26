@@ -61,6 +61,11 @@ class Gaps(unittest.TestCase):
             self.take({'1891': [r]}, entry(readings=[{'area': [40, 0, 0]}] * 2, misread=misread))
             self.assertEqual(r.settle('area')[1], stands)
 
+    def test_acres_the_book_misprints_are_shown_as_unclear(self):
+        r = line('1901', '1', 'Rathdrumin', 'Rath', (342, 0, 0), {})
+        self.take({'1901': [r]}, entry(book='1901', readings=[{'area': [342, 0, 0]}] * 2, misprint=['area']))
+        self.assertEqual(r.settle('area')[:2], ((342, 0, 0), False))
+
     def test_only_the_figures_the_program_has_otherwise_are_dropped(self):
         r = line('1891', '1', 'Rathdrumin', 'Rath', (46, 0, 0), {'p1881': 7, 'p1891': 1})
         self.take({'1891': [r]}, entry(readings=[{'p1881': 7, 'p1891': 11}], misread='where unlike'))
