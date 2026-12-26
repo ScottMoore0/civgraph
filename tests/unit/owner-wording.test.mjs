@@ -29,7 +29,7 @@ test('a draft, a changed text, places that differ and a missing place each refus
   assert.deepEqual(wordingList({ schemaVersion: 1, items: [{ id: 'draft', status: 'draft', at: ['i18n:a'] }] }, textAt), [{ id: 'draft', status: 'draft', at: ['i18n:a'], text: 'One.' }]);
 });
 
-test('the register finds every place it names, and refuses the publish while the w62 drafts wait', () => {
+test('the register finds every place it names, and refuses the publish while any of them is a draft', () => {
   const register = JSON.parse(readFileSync(new URL('../../data/owner-wording.json', import.meta.url), 'utf8'));
   assert.ok(register.items.length >= 11);
   let out = '';
@@ -37,8 +37,9 @@ test('the register finds every place it names, and refuses the publish while the
     execFileSync(process.execPath, ['scripts/check/rules/owner-wording.mjs'], { cwd: new URL('../../', import.meta.url), encoding: 'utf8', stdio: 'pipe' });
   } catch (error) { out = String(/** @type {{ stderr?: string }} */ (error).stderr || ''); }
   assert.doesNotMatch(out, /no text at|different texts|used nowhere/);
-  // While an item is a draft the check refuses: this test changes when the owner approves them all.
-  if (register.items.some((/** @type {{ status: string }} */ i) => i.status !== 'approved')) assert.match(out, /stop the publish/);
+  // A draft is refused; an approved text, or a note made from approved patterns ("generated"), is not.
+  if (register.items.some((/** @type {{ status: string }} */ i) => i.status === 'draft')) assert.match(out, /stop the publish/);
+  else assert.equal(out, '');
 });
 
 test('the publish runs the check before it builds, loads or pushes anything', () => {
