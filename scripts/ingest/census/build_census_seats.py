@@ -220,10 +220,16 @@ ELECTOR_BREAKS = {'stormont': [10000, 13000, 16000, 19000, 22000, 30000], 'westm
 # The same classes at every census, so that a colour means one thing.
 DOMAINS = {('people-per-seat', 'dail'): [14000, 46000], ('people-per-seat', 'stormont'): [11000, 75000], ('people-per-seat', 'westminster'): [83000, 201000],
            ('parliamentary-electors', 'stormont'): [7000, 44000], ('parliamentary-electors', 'westminster'): [43000, 137000]}
-# Drafts for the owner (data/owner-wording.json); every other note is made of his approved patterns by owner-notes.mjs.
-DRAFT_NOTES = {
-    'ni-1961-parliamentary-electors-stormont': 'The boundaries are those of 1929. The printed rates per 1,000 people for Antrim and Oldpark do not match their electors.',
-    'ni-1966-parliamentary-electors-stormont': 'The boundaries are those of 1929. The electors printed for South Tyrone and West Tyrone seem to have been exchanged: South Tyrone had 17,807 at the election of November 1965.'}
+# Printed figures that look wrong, beside the ones to compare them with (packages/map/src/views/statistic-notes.mjs); every other
+# note is made of the owner's approved patterns by owner-notes.mjs. 1961: the rate worked out from the printed electors by
+# residence and people. 1966: the census of 1961 and the electorate of the Stormont election of November 1965 (West Tyrone's is not held).
+NOTE_FACTS = {
+    'ni-1961-parliamentary-electors-stormont': {
+        'noteFields': [['boundaries', '1929']],
+        'noteTable': {'of': 'Electors by residence per 1,000 people', 'columns': ['asPrinted', 'calculated'], 'rows': [['Antrim', '554', '544'], ['Oldpark', '590', '596']]}},
+    'ni-1966-parliamentary-electors-stormont': {
+        'noteFields': [['boundaries', '1929']],
+        'noteTable': {'of': 'Electors', 'columns': ['1961', 'November 1965', '1966'], 'rows': [['South Tyrone', '17,518', '17,807', '15,646'], ['West Tyrone', '15,209', '', '17,408']]}}}
 LABELS = {
     'Valuation_pounds': 'Rateable valuation (£)', 'Valuation_note': 'Note on the valuation',
     'Population_per_member': 'People per seat', 'People_per_seat_calculated': 'People per seat (calculated by Civgraph)', 'Members': 'Seats',
@@ -268,7 +274,7 @@ def entries_of(table, rows):
         id = f'{JURISDICTION[kind]}-{year}-{topic}-{kind}'
         return {'id': id, 'name': f'{name} {year} (by {where} constituency)', 'slug': id, **base, 'valueColumn': value, 'valueLabel': label,
                 'tableColumns': shown, 'columnLabels': {c: LABELS[c] for c in shown if c in LABELS}, 'keywords': ['census', 'historic', 'data', 'constituency', where.lower(), *words, str(year)],
-                'topic': topic, 'topicLabel': name, 'domain': DOMAINS[topic, kind], 'breaks': breaks, **({'legendNote': DRAFT_NOTES[id]} if id in DRAFT_NOTES else {})}
+                'topic': topic, 'topicLabel': name, 'domain': DOMAINS[topic, kind], 'breaks': breaks, **NOTE_FACTS.get(id, {})}
     out = []
     value = next((c for c in ('Population_per_member', 'People_per_seat_calculated') if c in header), 'Persons' if 'Persons' in header else None)
     if value:
@@ -303,7 +309,7 @@ def main():
     # The notes scripts/build/owner-notes.mjs wrote stay.
     held = {e['id']: e.get('legendNote') for e in json.loads(ENTRIES.read_text(encoding='utf8'))['dataEntries']} if ENTRIES.exists() else {}
     for entry in entries:
-        if held.get(entry['id']) and entry['id'] not in DRAFT_NOTES:
+        if held.get(entry['id']) and entry['id'] not in NOTE_FACTS:
             entry['legendNote'] = held[entry['id']]
     files[ENTRIES] = json.dumps({'dataEntries': entries}, ensure_ascii=False, indent=1) + '\n'
     for path, text in files.items():

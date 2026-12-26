@@ -34,8 +34,8 @@ OGL = {'name': 'Open Government Licence v3.0', 'short': 'OGL v3.0', 'url': 'http
 LABELS = {'Persons': 'People', 'Inhabited_houses': 'Inhabited houses', 'Private_families': 'Private families', 'Rooms': 'Rooms occupied by private families',
           'Area_acres': 'Area (acres)', 'Valuation_pounds': 'Rateable valuation (£)', 'Persons_1911': 'People, 1911', 'Persons_1926': 'People, 1926',
           'County_electoral_division': 'Division', 'Page': 'Page in the county report'}
-# A draft for the owner (data/owner-wording.json); the note of 1926 is made of his approved pattern by owner-notes.mjs.
-DRAFT_NOTES = {1937: 'The boundaries are those of 1935. Glenarm, Larne and Omagh Urban are not on this map.'}
+# Fields in place of a note (packages/map/src/views/statistic-notes.mjs); the note of 1926 is made of his approved pattern by owner-notes.mjs.
+NOTE_FACTS = {1937: {'noteFields': [['boundaries', '1935'], ['notOnMap', 'Glenarm, Larne, Omagh Urban']]}}
 
 
 def read():
@@ -122,7 +122,7 @@ def entry_of(table):
             'source': {'title': f'Registrar General for Northern Ireland, Census of Population of Northern Ireland {year}, the report of each county, Table {table["table"]}: county electoral divisions', 'licence': OGL},
             'topic': 'enumerated-population', 'topicLabel': 'Enumerated population', 'theme': 'population', 'year': year, 'areaType': f'County electoral division {table["date"][:4]}',
             'jurisdiction': 'ni', 'provider': 'Registrar General for Northern Ireland', 'table': f'{year} County Reports Table {table["table"]}', 'unit': 'count',
-            **({'legendNote': DRAFT_NOTES[year]} if year in DRAFT_NOTES else {})}
+            **NOTE_FACTS.get(year, {})}
 
 
 def main():
@@ -137,7 +137,7 @@ def main():
     # The notes scripts/build/owner-notes.mjs wrote stay.
     held = {e['id']: e.get('legendNote') for e in json.loads(ENTRIES.read_text(encoding='utf8'))['dataEntries']} if ENTRIES.exists() else {}
     for entry in entries:
-        if held.get(entry['id']) and 'legendNote' not in entry:
+        if held.get(entry['id']) and 'noteFields' not in entry:
             entry['legendNote'] = held[entry['id']]
     files[ENTRIES] = json.dumps({'dataEntries': entries}, ensure_ascii=False, indent=1) + '\n'
     for path, text in files.items():

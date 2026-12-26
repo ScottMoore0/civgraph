@@ -62,6 +62,8 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
  *   breaks?: number[],
  *   legendNote?: string,
  *   noFigureNote?: string,
+ *   noteFields?: import('./views/statistic-notes.mjs').StatisticNoteFacts['noteFields'],
+ *   noteTable?: import('./views/statistic-notes.mjs').StatisticNoteFacts['noteTable'],
  *   columnLabels?: Record<string, string>,
  *   cellText?: Record<string, Record<string, string>>,
  *   topic?: string,

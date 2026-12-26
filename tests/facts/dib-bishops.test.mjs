@@ -12,6 +12,8 @@ const { tenures } = readJson('data/offices/tenures/dictionary-of-irish-biography
 const officeById = new Map(readJson('data/offices/offices.json').offices.map((o) => [o.id, o]));
 const { texts } = readJson('data/facts/books-offices-wording.json');
 const persons = readJson('data/elections/persons/non-candidate-persons.json').persons.filter((p) => +p.personId >= 920001 && +p.personId <= 920999);
+/** "1669-12-01" as the citation prints it: "1 December 1669"; a month or a year alone likewise. */
+const dateWords = (date) => new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', year: 'numeric', ...(date.length > 4 ? { month: 'long' } : {}), ...(date.length > 7 ? { day: 'numeric' } : {}) });
 const of = (name) => {
   const id = persons.find((p) => p.displayName === name)?.personId;
   return tenures.filter((t) => t.personId === id).sort((a, b) => (a.start || a.startBy).localeCompare(b.start || b.startBy)).map((t) => [t.officeId, t.start || `by ${t.startBy}`, t.end]);
@@ -31,8 +33,8 @@ test('bishops of Irish sees from the Reformation on, each with a printed date an
   }
 });
 
-test('where the entry gives only the consecration, the term says "in post by" and the citation says why', () => {
-  for (const t of tenures) assert.equal(t.citations[0].readerNote, t.startBy ? texts.source_dib2009 : undefined, t.id);
+test('where the entry gives only the consecration, the term says "in post by" and the citation gives it as "Consecrated: 1 December 1669"', () => {
+  for (const t of tenures) assert.equal(t.citations[0].readerNote, t.startBy ? texts.source_dib2009.replace('{date}', dateWords(t.startBy)) : undefined, t.id);
 });
 
 test('a move from see to see, a change of church, and three sees held at once', () => {

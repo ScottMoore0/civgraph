@@ -11,6 +11,7 @@
 import { escapeHtml } from '../../../core/src/html.js';
 import { MAP_COLOURS } from './colours.mjs';
 import { statisticChoicesHtml } from './statistic-choices.mjs';
+import { statisticNoteFactsHtml } from './statistic-notes.mjs';
 
 /**
  * A class of a statistic: its colour, its exact range, how many areas are in it, and the limit it
@@ -26,6 +27,7 @@ import { statisticChoicesHtml } from './statistic-choices.mjs';
  * @property {string} [unit] what its figures count ("%", "people", "per 1,000")
  * @property {string} [credit] who published it
  * @property {string[]} [notes] what a reader needs to know not to misread it
+ * @property {import('./statistic-notes.mjs').StatisticNoteFacts} [noteFacts] the same as fields and a table
  * @property {boolean} [estimate]
  * @property {KeyClass[]} classes
  * @property {number} [areaCount]
@@ -114,12 +116,12 @@ export const statisticStripHtml = (statistics, { folded = false } = {}) => stati
 
 /** The key: the exact ranges, what is counted, by which areas, and the notes. @param {CensusLegend} stat */
 export function statisticKeyHtml(stat) {
-  const { classes, noFigure, notes = [], unit, credit, card } = stat;
+  const { classes, noFigure, notes = [], noteFacts = {}, unit, credit, card } = stat;
   const about = [card?.choices.official, card?.choices.note].filter(Boolean).join('. ');
   return `<h2 class="test2-statistic-key__name">${esc(stat.title)}</h2>`
     + (about ? `<p>${esc(about)}</p>` : '')
     + (unit && unit !== '%' ? `<p>${esc(unit)}</p>` : '')
     + `<ul class="test2-map-legend__list">${classes.map((cls) => `<li><span class="test2-map-legend__swatch" style="background:${esc(cls.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(cls.label)}</span><span class="test2-map-legend__count">${cls.count}</span></li>`).join('')}`
     + (noFigure ? `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line" style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></span><span class="test2-map-legend__name">No figure</span></li>` : '')
-    + `</ul>${notes.map((note) => `<p>${esc(note)}</p>`).join('')}${credit ? `<p>${esc(credit)}</p>` : ''}`;
+    + `</ul>${notes.map((note) => `<p>${esc(note)}</p>`).join('')}${statisticNoteFactsHtml(noteFacts, esc)}${credit ? `<p>${esc(credit)}</p>` : ''}`;
 }

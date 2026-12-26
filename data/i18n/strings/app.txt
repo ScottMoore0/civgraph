@@ -794,11 +794,14 @@ votes not recorded ¦ ¦
 some votes not recorded ¦ ¦
 
 # The 1901 and 1911 census returns of a townland or electoral division (packages/core/src/census-returns.mjs RETURNS_TEXT):
-# "No figure" and "Source" approved by the owner, 24 Dec 2026; the two sources are drafts (data/owner-wording.json).
+# approved by the owner, 24 and 26 Dec 2026 (data/owner-wording.json).
 @map.census_returns.no_figure No figure ¦ ¦
 @map.census_returns.source Source ¦ ¦
 @map.census_returns.from_returns Census returns ¦ ¦
 @map.census_returns.from_printed 1901 returns, 1911 printed census ¦ ¦
+
+# A statistic's printed figures beside those worked out from them (packages/map/src/views/statistic-notes.mjs); a draft for the owner.
+@map.statistic_note.calculated Calculated by Civgraph ¦ ¦
 Census returns, 1901 and 1911 ¦ ¦
 People in 1901 and 1911 ¦ ¦
 Census figures from 1841 to 1911 ¦ ¦
@@ -848,7 +851,7 @@ Marriage, aged 15 and over ¦ ¦
 Children of married women ¦ ¦
 
 # A map reference's facts as fields (packages/core/src/reference-fields.mjs REFERENCE_FIELD_TEXT; owner, 24 Dec 2026, 45-49).
-# Submitted, Pages and Scale are the table's; the others are drafts (data/owner-wording.json).
+# Submitted, Pages and Scale are the table's; the others were approved on 26 Dec 2026 (data/owner-wording.json).
 @catalogue.reference_field.submitted Submitted ¦ ¦
 @catalogue.reference_field.pages Pages ¦ ¦
 @catalogue.reference_field.scale Scale ¦ ¦

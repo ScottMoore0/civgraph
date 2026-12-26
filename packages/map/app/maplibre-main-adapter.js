@@ -1981,6 +1981,7 @@ export class Test2MapLibreMainAdapter {
       unit: statisticUnitShort(entry),
       credit: [entry.provider || []].flat().join(', '),
       notes: statisticNotes(entry),
+      noteFacts: entry,
       estimate: Boolean(entry.estimate),
       classes: overlay.classes.map((cls, i) => ({ ...cls, count: overlay.counts[i] || 0 })),
       areaCount: overlay.areaCount,
