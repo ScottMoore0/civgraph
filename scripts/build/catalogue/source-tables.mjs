@@ -9,7 +9,6 @@
  *     same codes again (T1_1 of 2011, 2016 and 2022 are three tables);
  *   - a Census 2021 Flexible Table Builder table by the variable it was made for;
  *   - a deprivation measure's published results once for each measure (NIMDM2005, 2010 and 2017);
- *   - the census figures the Belfast and Ulster street directories repeat, once for every year they are drawn;
  *   - a printed census volume's table by its census, volume and number (1936 Volume 1 Table 11);
  *   - a table of the Northern Ireland censuses' general volume by its census and number (1951 General Report Table 11),
  *     and one the six county reports share by its census and number (1926 County Reports Table 5);
@@ -77,8 +76,6 @@ export function sourceTables(entry) {
     else if (/^\d{4} (County Reports|General (Report|Summary)) Table (\d+|[IVXLC]+)$/.test(code)) tables.push(code);
     // The Local Government Boundaries Commissioner's report of 1972, by the page its table starts on.
     else if (/^Harrison 1972 p\. [ivxlc]+$/.test(code)) tables.push(code);
-    // The town figures of the censuses of 1851 to 1891, as the street directories repeat them (history_town_populations.py).
-    else if (code === 'Ulster street directories') tables.push(code);
     // The census county books of 1851 to 1911 (w64-townlands): a census's townland table, or a
     // numbered table of the census the title names (Table XXIX is in 1901 and in 1911).
     else if (/^\d{4} townland table$/.test(code)) tables.push(code);

@@ -1,5 +1,5 @@
-// Population of towns in Ulster, 1851 to 1891 (data/database/data-entries/history-towns.json), read by eye from the street directories
-// that repeat the censuses (owner, 23 Dec 2026, stream w64-directories).
+// Population of towns in Ulster, 1851 to 1891 (data/database/data-entries/history-towns.json), read twice from the page images
+// of the census county books (w69-fill-gaps, 26 Dec 2026), in place of the street directories' copies of them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,14 +27,20 @@ test('a town is drawn once; Lurgan and Portadown, which the 2015 map draws as Cr
   assert.deepEqual(rows.filter((r) => !r.Settlement).map((r) => r.Town), ['Lurgan', 'Portadown']);
 });
 
-test('a figure is given only where every directory agrees, and it is the one they print', () => {
+test('a figure is the sum of the lines the county books print, and only Desertmartin of 1881 and 1891 is blank', () => {
+  const blank = [];
   for (const row of rows) for (const { year } of entries) {
-    const printed = row[`Printed_${year}`];
-    const figure = row[`Population_${year}`];
-    if (!figure) continue;
-    assert.ok(!printed.includes(');'), `${row.Town} ${year}: ${printed}`);
-    assert.equal(printed.split(' ')[0].replace(/,/g, ''), figure, `${row.Town} ${year}`);
+    const lines = row[`Printed_${year}`].split(' + ').filter(Boolean).map((n) => Number(n.replace(/,/g, '')));
+    if (!lines.length) blank.push(`${row.Town} ${year}`);
+    assert.equal(row[`Population_${year}`], lines.length ? String(lines.reduce((a, b) => a + b, 0)) : '', `${row.Town} ${year}`);
   }
-  const ballybay = rows.find((r) => r.Town === 'Ballybay');
-  assert.equal(ballybay?.Population_1881, '', 'printed for 1871 and again for 1881: which census it is cannot be told');
+  assert.deepEqual(blank, ['Desertmartin 1881', 'Desertmartin 1891']);
+});
+
+test('the whole towns Table V of the county books prints', () => {
+  const of = (/** @type {string} */ town) => { const row = rows.find((r) => r.Town === town); return [row?.Population_1881, row?.Population_1891]; };
+  assert.deepEqual(of('Londonderry'), ['29162', '33200']);
+  assert.deepEqual(of('Ballymena'), ['8883', '8655']);
+  assert.deepEqual(of('Strabane'), ['5367', '5013']);
+  assert.deepEqual(of('Enniskillen'), ['5712', '5570']);
 });
