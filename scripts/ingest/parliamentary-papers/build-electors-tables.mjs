@@ -152,7 +152,7 @@ const cell = (/** @type {string} */ v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g
 const file = (/** @type {string} */ table, /** @type {string} */ kind) => `data/census/derived/ireland-${table}${kind}-${EDITION}.csv`;
 
 /** What the two parts of an area's name are, "Antrim / Doagh", where they are not a union and its county. @type {Record<string, string[]>} */
-const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'] };
+const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'], 'union-order-part': ['Geography', 'Order_date'] };
 
 /** The tables as files: the county seats apart from the boroughs, since only the counties have a map. @param {Return} r @returns {{ file: string, header: string[], rows: string[][] }[]} */
 export function tablesOf(r) {
