@@ -29,6 +29,7 @@ import { MEASURES, baronyName, csvOf, figure, placeName } from './explorer-irela
 /** @typedef {import('./explorer-ireland.mjs').PrintedRow} PrintedRow */
 /** @typedef {import('./explorer-ireland.mjs').BaronyRow} BaronyRow */
 /** @typedef {{ census: string, baronies: string, civ_fid: string, map_names: string, km2: string, shown: string, why: string, rows_added: string, rows_left_out: string }} BaronyArea */
+/** @typedef {{ census: string, row: string, measure: string, printed: string, used: string }} Correction */
 /** @typedef {{ census: string, rows: string, area_id: string, map_names: string, land_km2: string, shown: string, matched_by: string }} ParishArea */
 
 const YEARS = [1821, 1831];
@@ -43,15 +44,17 @@ const PAPERS = { 1821: 'HC 1824 (577)', 1831: 'HC 1833 (634)' };
 /** @param {string} name */
 const read = (name) => /** @type {Record<string, string>[]} */ (parseCsv(readFileSync(path.join(REPO_ROOT, `scripts/ingest/census/explorer/ireland-1821-1831-${name}.csv`), 'utf8')).rows);
 
-/** The rows with the slips of the press put right. @param {PrintedRow[]} rows @param {Record<string, string>[]} corrections */
+const corrections = () => /** @type {Correction[]} */ (/** @type {unknown} */ (read('corrections')));
+
+/** The rows with the slips of the press put right. @param {PrintedRow[]} rows @param {Correction[]} corrections */
 export function corrected(rows, corrections) {
   const by = new Map(corrections.map((c) => [`${c.census}|${c.row}`, c]));
   return rows.map((row) => {
     const c = by.get(`${row.census}|${row.row}`);
     if (!c) return row;
-    const measure = String(c.measure);
+    const measure = c.measure;
     if (/** @type {Record<string, string>} */ (/** @type {unknown} */ (row))[measure] !== c.printed) throw new Error(`${c.census} row ${c.row}: the reading is not ${c.printed}`);
-    return { ...row, [measure]: String(c.used), misprint: `${placeName(row).split(',')[0]}: ${Number(c.printed).toLocaleString('en-GB')} printed, ${Number(c.used).toLocaleString('en-GB')} used` };
+    return { ...row, [measure]: c.used, misprint: `${placeName(row).split(',')[0]}: ${Number(c.printed).toLocaleString('en-GB')} printed, ${Number(c.used).toLocaleString('en-GB')} used` };
   });
 }
 
@@ -135,7 +138,7 @@ function combined(areas, key, year, places) {
 /** @param {number} year @param {'barony' | 'parish'} level @param {string} csv @param {[string, string][]} noteFields */
 function statistic(year, level, csv, noteFields) {
   const barony = level === 'barony';
-  const misprint = !barony && read('corrections').some((c) => Number(c.census) === year);
+  const misprint = !barony && corrections().some((c) => Number(c.census) === year);
   const id = `ireland-${year}-population-density-${level}`;
   const own = barony ? `Barony_${year}` : `Returned_as_${year}`;
   return {
@@ -155,7 +158,7 @@ function statistic(year, level, csv, noteFields) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const rows = corrected(/** @type {PrintedRow[]} */ (/** @type {unknown} */ (read('rows'))), read('corrections'));
+  const rows = corrected(/** @type {PrintedRow[]} */ (/** @type {unknown} */ (read('rows'))), corrections());
   const baronies = /** @type {BaronyRow[]} */ (/** @type {unknown} */ (read('baronies')));
   const baronyAreas = /** @type {BaronyArea[]} */ (/** @type {unknown} */ (read('barony-areas')));
   const parishAreas = /** @type {ParishArea[]} */ (/** @type {unknown} */ (read('parish-areas')));
