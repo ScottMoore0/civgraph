@@ -3,11 +3,11 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { faults, outputs, parseReturns } from '../../scripts/ingest/parliamentary-papers/build-electors-tables.mjs';
+import { faults, outputs, parseReturns, readTables } from '../../scripts/ingest/parliamentary-papers/build-electors-tables.mjs';
 import { byBarony } from '../../scripts/ingest/parliamentary-papers/electors-by-barony.mjs';
 
 const at = (/** @type {string} */ file) => new URL(`../../${file}`, import.meta.url);
-const text = readFileSync(at('scripts/ingest/parliamentary-papers/electors-tables.txt'), 'utf8');
+const text = readTables();
 const returns = parseReturns(text);
 const table = (/** @type {string} */ name) => /** @type {ReturnType<typeof parseReturns>[number]} */ (returns.find((r) => r.table === name));
 
@@ -45,4 +45,11 @@ test('ELTAB-03 a barony is the one of its name in the 1831 census: the men the p
 test('ELTAB-04 no county has a barony figure on the map where its baronies add up to far more than its electors', () => {
   const map = outputs(text).get('data/census/derived/ireland-1846-electors-barony-map-2026-12-27.csv');
   assert.doesNotMatch(String(map), /,(Mayo|Londonderry),/);
+});
+
+test('ELTAB-05 the parts of the unions in two or more counties add up to each union, and each line to its area and valuation', () => {
+  const r = table('1872-union-county-parts');
+  assert.deepEqual([r.lines.length, r.totals.length], [152, 69]);
+  const wrong = text.replace('Ardee / Louth|2|65909 31 ', 'Ardee / Louth|2|65909 32 ');
+  assert.deepEqual(parseReturns(wrong).flatMap(faults), ['1872-union-county-parts Ardee / Louth Land_acres: adds to 65941, 65940 printed', '1872-union-county-parts Land_exempt_acres: adds to 39, 38 printed']);
 });

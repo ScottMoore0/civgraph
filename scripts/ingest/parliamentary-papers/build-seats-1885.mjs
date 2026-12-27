@@ -38,6 +38,7 @@ const DENOMINATIONS = /** @type {const} */ (['catholic', 'episcopalian', 'presby
 
 /** @param {Record<string, string>[]} rows @returns {string[]} what does not add up */
 export function religionFaults(rows) {
+  /** @type {string[]} */
   const out = [];
   let from = 0;
   rows.forEach((r, i) => {

@@ -14,7 +14,7 @@ export default definePlugin({
     { id: 'uk-pp-ireland-eppi', title: 'Parliamentary Papers on Ireland (EPPI series)', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
     { id: 'uk-pp-ireland-eppi-2', title: 'Parliamentary Papers on Ireland (EPPI series): rest of the worklist', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
   ],
-  data: ['electors-returns.csv', 'electors-tables.txt', 'electors-baronies.csv', 'voters-returns.csv', 'ulster-seats-1881.csv', 'illiterate-voters-1885.csv'],
+  data: ['electors-returns.csv', 'electors-tables.txt', 'union-tables.txt', 'electors-baronies.csv', 'voters-returns.csv', 'ulster-seats-1881.csv', 'illiterate-voters-1885.csv'],
   inputs: { recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the electorate each contest shows' } },
   steps: {
     'electors-1833-84': {

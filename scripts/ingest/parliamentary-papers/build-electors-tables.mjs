@@ -3,6 +3,7 @@
 /**
  * The House of Commons returns of electors in Ireland, 1825 to 1884, as tables, and the county figures as statistics.
  *
+ * union-tables.txt holds, in the same form, the returns on the poor law unions, which have no map of their own here.
  * electors-tables.txt holds every table as read from the page images, one block a table:
  *
  *   # table|year|areas|paper|what the electors were|its columns
@@ -49,6 +50,7 @@ export const PAPERS = {
   '1853-957': { item: 'op1247322', title: 'Abstract of return of the number of electors on the register of 1852-53 in each county, city and borough in Ireland', cite: 'H.C. 1852-3 (957), lxxxiii, 413' },
   '1859-140': { item: 'op1248227', title: 'Return of the number of electors in every county, city and borough in Ireland', cite: 'H.C. 1859 (140-I), xxiii, 145' },
   '1860-128': { item: 'op1248367', title: 'Returns relating to the electors of the counties, cities and boroughs of Ireland', cite: 'H.C. 1860 (128), lv, 261' },
+  '1872-399': { item: 'op1249892', title: 'Return of unions and electoral divisions in Ireland which extend into two or more counties; map', cite: 'H.C. 1872 (399), li, 827' },
   '1874-45': { item: 'op1250128', title: 'Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland', cite: 'H.C. 1874 (45), liii, 557' },
   '1884-164': { item: 'op1251800', title: 'Return of the population, area, valuation, voters and holdings of the counties and boroughs of Ireland', cite: 'H.C. 1884 (164), lxii, 221' },
 };
@@ -82,6 +84,12 @@ export function parseReturns(text) {
 }
 
 const number = (/** @type {string | undefined} */ f) => (f && /^\d+$/.test(f) ? Number(f) : 0);
+/** The columns that are the sum of others on the line. @type {Record<string, string[]>} */
+const SUMS = {
+  Land_acres: ['Land_rateable_acres', 'Land_exempt_acres'],
+  Total_area_acres: ['Land_acres', 'Water_acres'],
+  Valuation_pounds: ['Land_rateable_pounds', 'Land_exempt_pounds', 'Buildings_rateable_pounds', 'Buildings_exempt_pounds', 'Other_rateable_pounds', 'Other_exempt_pounds'],
+};
 const known = (/** @type {string | undefined} */ f) => f !== undefined && f !== '?' && f !== '.';
 
 /** What does not add up in a table and is not explained there. @param {Return} r */
@@ -93,6 +101,12 @@ export function faults(r) {
     if (seen.has(l.area)) out.push(`${r.table} ${l.area}: twice`);
     seen.add(l.area);
     if (!l.figures.every((f) => /^(\d+|[-.?])$/.test(f))) out.push(`${r.table} ${l.area}: not a figure`);
+    const at = (/** @type {string} */ column) => l.figures[r.columns.indexOf(column)];
+    for (const [column, parts] of Object.entries(SUMS)) {
+      if (!r.columns.includes(column) || !parts.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || l.note) continue;
+      const adds = parts.reduce((n, p) => n + number(at(p)), 0);
+      if (adds !== number(at(column))) out.push(`${r.table} ${l.area} ${column}: adds to ${adds}, ${at(column)} printed`);
+    }
     const sum = classSum(r, l);
     const total = l.figures[totalColumn(r)];
     if (sum !== null && known(total) && sum !== number(total) && !l.note) out.push(`${r.table} ${l.area}: classes add to ${sum}, ${total} printed`);
@@ -134,6 +148,7 @@ export function tablesOf(r) {
     return [...figures, l.page, [added ? 'No total printed: the classes added' : '', l.note].filter(Boolean).join('; '), r.basis, `${paper.cite}`, `https://archive.org/details/${paper.item}-1001`];
   };
   const rest = [...r.columns, 'Page', 'Note', 'Register', 'Paper', 'Scan'];
+  if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: ['Geography', 'County', ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
   if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: ['Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
   const counties = r.lines.filter((l) => / county$/.test(l.area));
   const boroughs = r.lines.filter((l) => !/ county$/.test(l.area));
@@ -197,11 +212,14 @@ function statistic(r, counties) {
   };
 }
 
-/** Every file this step writes. @param {string} text electors-tables.txt */
+/** Every table read, as text. */
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+
+/** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {
   const returns = parseReturns(text);
   const wrong = returns.flatMap(faults);
-  if (wrong.length) throw new Error(`electors-tables.txt:\n  ${wrong.join('\n  ')}`);
+  if (wrong.length) throw new Error(`the tables read:\n  ${wrong.join('\n  ')}`);
   /** @type {Map<string, string>} */
   const files = new Map();
   const entries = [];
@@ -226,7 +244,7 @@ export function outputs(text) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const files = outputs(readFileSync(path.join(REPO_ROOT, HERE, 'electors-tables.txt'), 'utf8'));
+  const files = outputs(readTables());
   const check = process.argv.includes('--check');
   const changed = [...files].filter(([name, body]) => { const at = path.join(REPO_ROOT, name); return !existsSync(at) || readFileSync(at, 'utf8') !== body; });
   if (!check) for (const [name, body] of changed) writeFileSync(path.join(REPO_ROOT, name), body);
