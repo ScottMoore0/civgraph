@@ -157,3 +157,10 @@ test('ELTAB-14 every table without a map is listed for the Downloads page, once,
   assert.equal(loans.source.title, 'Local Government Board for Ireland, reports of 1883, 1884, 1885, 1886, 1887, 1888, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897');
   for (const t of tables) assert.match(t.source.url, /^https:\/\/archive\.org\/details\/op\d+-1001$/, t.id);
 });
+
+test('ELTAB-15 the count of blank baronies under a map takes in those with a row but no figure', () => {
+  const { dataEntries } = JSON.parse(String(outputs(text).get('data/database/data-entries/electors-1825-1884.json')));
+  const blank = (/** @type {string} */ id) => dataEntries.find((/** @type {{ id: string }} */ e) => e.id === id).noteFields.find((/** @type {string[]} */ n) => n[0] === 'blank')[1];
+  assert.equal(blank('ireland-1842-tenements-valued-barony'), '12 of 339 baronies');
+  assert.equal(blank('ireland-1842-parliamentary-electors-barony'), '7 of 339 baronies');
+});

@@ -74,7 +74,7 @@ export function baronyTable(r, of) {
   const together = [...shared.values()].filter((s) => s.length > 1).reduce((n, s) => n + s.length, 0);
   return {
     header: ['civ_fid', 'Geography', 'County', 'Baronies_in_the_return', ...columns, ...(share ? ['Under_5_pct'] : []), 'Page', 'Paper', 'Scan'], rows,
-    notes: [['combined', `${together} of ${total} baronies`], ['blank', blankOf('barony', total, 'baronies')], ['notOnMap', missing.filter((m) => !used.has(m)).join('; ')]].filter((n) => n[1] && !String(n[1]).startsWith('0 ')),
+    notes: [['combined', `${together} of ${total} baronies`], ['blank', blankOf('barony', rows.filter((row) => row[4]).length, 'baronies')], ['notOnMap', missing.filter((m) => !used.has(m)).join('; ')]].filter((n) => n[1] && !String(n[1]).startsWith('0 ')),
   };
 }
 
