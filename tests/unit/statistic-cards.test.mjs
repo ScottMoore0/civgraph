@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove, statisticYears } from '@civgraph/map/views/statistic-choices.mjs';
-import { censusExplorerUrl, statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
+import { canRank, censusExplorerUrl, statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
 import { topicsOf } from '../helpers/statistic-topics.mjs';
 
 const AREAS = [['Council', 'Local Government Districts 2014', 1], ['Council before 2015', 'Local Government Districts 1993', 1], ['County', 'Counties', 1], ['Ward', 'Wards 2014', 3], ['Small area', 'Data Zones 2021', 5]];
@@ -137,4 +137,58 @@ test('the Census Explorer is linked from the census figures it has tables for', 
   assert.equal(censusExplorerUrl(census), '/pages/census-explorer#tab=tables&top=transport&y=2021');
   assert.equal(censusExplorerUrl({ ...census, jurisdiction: 'roi', provider: 'CSO', year: 2016 }), '/pages/census-explorer#tab=roi&rt=transport&ry=2016');
   for (const other of [{ year: 2014 }, { theme: 'crime' }, { jurisdiction: 'ireland' }, { source: { title: 'Mid-year estimates' } }]) assert.equal(censusExplorerUrl({ ...census, ...other }), '');
+});
+
+// Religion: Catholic (0), its most common (1), an average (2); a card that answers the same question.
+const SHOWN = [
+  { id: 'cath-ni', at: [0, '2021', 0, 0], measure: 0 }, { id: 'most-ni', at: [0, '2021', 0, 0], measure: 1 }, { id: 'mean-ni', at: [0, '2021', 0, 0], measure: 2 },
+  { id: 'cath-ni-ward', at: [0, '2021', 3, 0], measure: 0 }, { id: 'most-ni-01', at: [0, '2001', 1, 0], measure: 1 }, { id: 'cath-roi', at: [1, '2022', 2, 0], measure: 0 }, { id: 'most-roi', at: [1, '2022', 2, 0], measure: 1 },
+];
+const OTHER = { name: 'Background', items: [{ id: 'brought-up', at: [0, '2021', 0, 0], measure: 0 }, { id: 'most-brought-up', at: [0, '2021', 0, 0], measure: 1 }], shows: [0, 1] };
+const NAMES = ['Catholic', 'Most common', 'Mean'];
+const shown = (id, versions = []) => statisticChoices(SHOWN, AREAS, id, NAMES, { shows: [0, 1, 2], name: 'Religion', versions });
+
+test('Show offers one category, the most common and an average, only where the place, year and area have them', () => {
+  const show = (id) => shown(id).shows.map((o) => [o.label, o.id]);
+  assert.deepEqual(show('cath-ni'), [['One category', 'cath-ni'], ['Most common', 'most-ni'], ['Average', 'mean-ni']]);
+  assert.deepEqual(show('most-ni'), show('cath-ni'));
+  // Only one category for wards: no menu. Only the most common for 2001: the menu says so.
+  assert.deepEqual([show('cath-ni-ward'), show('most-ni-01')], [[], [['Most common', 'most-ni-01']]]);
+  assert.deepEqual(show('cath-roi').map(([label]) => label), ['One category', 'Most common']);
+});
+
+test('two official groupings: Show names each one\'s "Most common", whichever is on the map', () => {
+  const labels = shown('cath-ni', [OTHER]).shows.map((o) => [o.label, o.id]);
+  assert.deepEqual(labels, [['One category', 'cath-ni'], ['Most common: Religion', 'most-ni'], ['Most common: Background', 'most-brought-up'], ['Average: Mean', 'mean-ni']]);
+  // The other has none for the Republic.
+  assert.deepEqual(shown('cath-roi', [OTHER]).shows.map((o) => o.id), ['cath-roi', 'most-roi']);
+});
+
+test('a card of nothing but the most common offers one category from the card it goes with', () => {
+  const most = { id: 'heating', at: [0, '2021', 0, 0], measure: 0 };
+  const oil = { name: 'Oil Heating', items: [{ id: 'oil', at: [0, '2021', 0, 0], measure: 0 }], shows: [0] };
+  const { shows } = statisticChoices([most], AREAS, 'heating', ['Most common'], { shows: [1], name: 'Central Heating', versions: [oil] });
+  assert.deepEqual(shows.map((o) => [o.id, o.label]), [['oil', 'One category'], ['heating', 'Most common: Central Heating']]);
+});
+
+test('the kind shown holds when the place, year or area changes, and its menu of measures lists its kind only', () => {
+  const c = shown('most-ni');
+  assert.deepEqual([c.places[1].id, c.years.map((y) => y.id), c.measures], ['most-roi', ['most-ni', 'most-ni-01'], []]);
+  assert.deepEqual(shown('cath-ni').measures, []);
+  const html = statisticChoicesHtml(c, 'Religion');
+  assert.match(html, /<select data-statistic-choice="show" data-from="most-ni" aria-label="Show">/);
+  // A card opens on one category.
+  assert.equal(startingStatistic(SHOWN, AREAS).id, 'cath-ni');
+});
+
+test('the shares of different categories are not put in order', () => {
+  assert.equal(canRank({ unit: 'percent' }), true);
+  assert.equal(canRank({ unit: 'percent', mode: 'most-common' }), false);
+});
+
+test('two official groupings, or two averages, in one card: Show gives each by its own name', () => {
+  const at = [1, '2022', 2, 0];
+  const items = [{ id: 'one', at, measure: 0 }, { id: 'group', at, measure: 1 }, { id: 'class', at, measure: 2 }, { id: 'median', at, measure: 3 }, { id: 'mean', at, measure: 4 }];
+  const { shows } = statisticChoices(items, AREAS, 'class', ['ABC1', 'Most common socio-economic group', 'Most common social class', 'Median', 'Mean'], { shows: [0, 1, 1, 2, 2], name: 'Class' });
+  assert.deepEqual(shows.map((o) => [o.id, o.label]), [['one', 'One category'], ['group', 'Most common socio-economic group'], ['class', 'Most common social class'], ['median', 'Average: Median'], ['mean', 'Average: Mean']]);
 });

@@ -598,6 +598,10 @@ export interface FeatureStatisticView {
   denominatorText?: string | null;
   summary?: string;
   other?: Array<{ column?: string; label?: string; text?: string }>;
+  /** A "Most common" map's second category, where it is near the first. */
+  near?: { label: string; text: string } | null;
+  /** A "Most common" map's categories, the largest first. */
+  breakdown?: Array<{ label: string; count: string; share: string; colour: string }>;
   sourceTitle?: string;
   sourceUrl?: string;
   licence?: { url?: string; short?: string; name?: string } | null;

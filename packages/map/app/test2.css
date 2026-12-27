@@ -984,6 +984,15 @@ body.test2-election-pane-resizing * {
   font-weight: 700;
 }
 
+/* The hue of a category, before its name (a "Most common" map). */
+#featureInfo .feature-info__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+
 #featureInfo .feature-info__statistic-source {
   margin: 4px 0 6px;
   color: var(--color-text-muted);

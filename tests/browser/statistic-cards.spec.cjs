@@ -30,6 +30,9 @@ const detailsFor = (page, series) => card(page, series).locator('.cn-picker sele
 const panelChoice = (page, series, kind) => card(page, series).locator(`[data-cn-choice="${kind}"]`);
 const panelStatistic = (page, series) => card(page, series).locator('[data-statistic]').getAttribute('data-statistic');
 const strip = (page) => page.locator('#statisticStrip');
+// Measure, place, year and area; and Show, where the statistic has a "Most common" map or an average too
+// (at 320 px its options are in the "More" menu instead: statistic-modes.spec.cjs).
+const MENUS = { 'data-2021-religion-catholic-lgd': 5 };
 const choice = (box, kind) => box.locator(`[data-statistic-choice="${kind}"]`);
 const height = async (locator) => (await locator.boundingBox()).height;
 
@@ -65,7 +68,7 @@ for (const [width, use] of Object.entries(SIZES)) {
       // 2026); the measures of a topic are in its menus.
       const row = card(page, IDENTITY);
       await expect(row.locator('.cn-row__name')).toHaveText('Birthplace & Identity');
-      await expect(row).toContainText('7 topics');
+      await expect(row).toContainText('8 topics');
       await expect(row).not.toContainText('Presbyterian');
       await expect(row.locator('.cn-row__meta')).toHaveText(/NI, ROI, All-island·\d{4}–\d{4}/);
       const layout = (row) => row.evaluate((el) => {
@@ -84,7 +87,7 @@ for (const [width, use] of Object.entries(SIZES)) {
       await add.click();
       await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['data-2021-religion-catholic-lgd']);
       if (phone) await expect.poll(() => page.evaluate(() => window.uiController.currentStateId)).toBe('map-full');
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4);
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(Number(width) === 320 ? 4 : 5);
       expect(await height(strip(page))).toBeLessThanOrEqual(small ? 76 : 42);
       if (small) for (const control of await strip(page).locator('select, button').all()) { const box = await control.boundingBox(); expect(Math.round(Math.min(box.height, box.width))).toBeGreaterThanOrEqual(44); }
       await expectClear(page);
@@ -147,7 +150,7 @@ for (const [width, use] of Object.entries(SIZES)) {
     test('beside an election: both strips where wide, the colours until tapped where not, and neither under a full results pane', async ({ page }) => {
       await page.goto('/maps/#layers=data-2021-religion-catholic-lgd,election-house-of-commons-of-the-united-kingdom-2024-07-04');
       await expect(page.locator('#electionPartyStrip')).toBeVisible({ timeout: 90000 });
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 60000 });
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(5, { timeout: 60000 });
       const unfold = strip(page).locator('[data-statistic-unfold]');
       if (small) {
         await expect(choice(strip(page), 'year')).toBeHidden();
@@ -155,7 +158,8 @@ for (const [width, use] of Object.entries(SIZES)) {
         expect(await height(unfold)).toBeGreaterThanOrEqual(44);
         await expectClear(page);
         await unfold.click();
-        await expect(choice(strip(page), 'measure')).toBeFocused();
+        // The first menu; at 320 px Show has gone to the "More" menu.
+        await expect(choice(strip(page), Number(width) === 320 ? 'measure' : 'show')).toBeFocused();
       } else await expect(unfold).toBeHidden();
       await expect(choice(strip(page), 'year')).toBeVisible();
       await expectClear(page);
@@ -272,7 +276,7 @@ test.describe('the menus on a phone', () => {
     test(`every menu of ${id} is whole and clear of the others, from 320 to 600 px`, async ({ page }) => {
       test.setTimeout(180000);
       await page.goto(`/maps/#layers=${id}`);
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(MENUS[id] || 4, { timeout: 90000 });
       for (const [width, height] of Object.entries(most)) {
         await page.setViewportSize({ width: Number(width), height: 812 });
         await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${width} wide` }).toBe(Number(width));
@@ -309,7 +313,7 @@ test.describe('the menus on a phone', () => {
     for (const [id, moves] of [['ireland-2022-born-outside-ireland-uk-county-lgd', true], ['data-2021-religion-catholic-lgd', false]]) {
       await page.goto('about:blank');
       await page.goto(`/maps/#layers=${id}`);
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(MENUS[id] || 4, { timeout: 90000 });
       for (const width of [601, 640]) {
         await page.setViewportSize({ width, height: 400 });
         await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${id} ${width} wide` }).toBe(width);
@@ -370,11 +374,11 @@ test('the list and the strip by keyboard', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(row.locator('.cn-add')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 30000 });
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(5, { timeout: 30000 });
   await expect(row.locator('.cn-add')).toBeFocused();
-  // Name, measure, place, year, area, more, colours.
+  // Name, show, measure, place, year, area, more, colours.
   await strip(page).locator('[data-statistic-key]').focus();
-  for (const next of ['[data-statistic-choice="measure"]', '[data-statistic-choice="place"]', '[data-statistic-choice="year"]', '[data-statistic-choice="area"]', '[data-statistic-more]', '.test2-statistic-strip__scale']) {
+  for (const next of ['[data-statistic-choice="show"]', '[data-statistic-choice="measure"]', '[data-statistic-choice="place"]', '[data-statistic-choice="year"]', '[data-statistic-choice="area"]', '[data-statistic-more]', '.test2-statistic-strip__scale']) {
     await page.keyboard.press('Tab');
     await expect(strip(page).locator(next)).toBeFocused();
   }
@@ -665,7 +669,7 @@ for (const [width, height] of [[375, 812], [390, 844]]) {
       await expect(row.locator('.cn-picker')).toBeVisible();
       expect(await axe('#catalogueFlatView')).toEqual([]);
       await row.locator('.cn-add').click();
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 60000 });
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(5, { timeout: 60000 });
       // Irish speakers by county, the second measure.
       await choice(strip(page), 'measure').selectOption({ label: 'Irish speakers by county' });
       await expect.poll(async () => (await onMap(page)).join(), { timeout: 30000 }).toMatch(/irish-speakers-by-county/);

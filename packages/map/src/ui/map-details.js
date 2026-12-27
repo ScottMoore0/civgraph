@@ -373,17 +373,19 @@ export class MapDetailsMethods {
         // The variants and members listed are the map's parts, which have no pages of their own
         // (data-service.js detailPageId): they are listed, not linked.
 
-        // A statistic's boundary maps open their own pages.
-        detailView.querySelectorAll('[data-statistic-boundary]').forEach((a) => a.addEventListener('click', (event) => {
-            event.preventDefault();
-            this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['statisticBoundary']));
-        }));
-        // So does a source that is another Civgraph map (catalogue/view-maps.js sourcesHtml), also
+        // A source that is another Civgraph map (catalogue/view-maps.js sourcesHtml) opens its own page, also
         // once the descriptions have come and been drawn in.
         const aboutBox = /** @type {HTMLElement | null} */ (detailView.querySelector('[data-catalogue-about]'));
         const metaBox = /** @type {HTMLElement} */ (detailView.querySelector('[data-map-meta]'));
         const sourcesBox = /** @type {HTMLElement} */ (detailView.querySelector('[data-map-sources]'));
         if (!sourcesBox.innerHTML) sourcesBox.remove();
+        // A statistic's boundary maps open their own pages: heard on the box, whose rows are drawn again below.
+        metaBox.addEventListener('click', (event) => {
+            const a = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-statistic-boundary]'));
+            if (!a) return;
+            event.preventDefault();
+            this.showCatalogueDetailView(String(a.dataset['statisticBoundary']));
+        });
         const follow = (/** @type {Event} */ event) => {
             // Words that name another row of the catalogue (view-maps.js wordsHtml) open that row in the list.
             const row = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-cn-goto]'));

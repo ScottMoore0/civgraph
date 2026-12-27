@@ -606,6 +606,32 @@
      "note": "The exported image's quota (or highest-average) line and its label."
     }
    }
+  },
+  "mostCommon": {
+   "about": "The statistics maps' \"Most common\" mode (packages/map/src/most-common.mjs): a hue a category, named by data/registries/statistic-groupings.json, the same in every census and mixed with white by the share. After Paul Tol's muted scheme, chosen to be told apart by colour-blind readers.",
+   "colours": {
+    "hues": {
+     "table": {
+      "indigo": "#332288",
+      "green": "#117733",
+      "teal": "#44aa99",
+      "yellow": "#e6c229",
+      "olive": "#7d7d1e",
+      "rose": "#cc6677",
+      "wine": "#6e1a44",
+      "purple": "#aa4499",
+      "orange": "#dd7711",
+      "slate": "#6f767d",
+      "brown": "#7a5230",
+      "pink": "#ef9ac0",
+      "lime": "#98b84a",
+      "steel": "#4c7db3",
+      "violet": "#8877dd",
+      "gold": "#b39b2e"
+     },
+     "note": "None is a party's colour (tests/unit/most-common.test.mjs)."
+    }
+   }
   }
  }
 }

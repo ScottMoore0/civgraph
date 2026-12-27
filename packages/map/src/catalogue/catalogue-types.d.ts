@@ -200,6 +200,8 @@ export interface CatalogueRow extends CatalogueSeries {
   topics?: CatalogueTopic[];
   /** The measures of a series' topics, one topic's after another's. */
   measures?: string[];
+  /** The measures that are not one category: 1 the most common category, 2 an average (views/statistic-choices.mjs SHOWS). */
+  shows?: Record<number, number>;
   /** Each old row that is now a measure of a topic, and that measure (an index into `measures`), which the old row's links open on. */
   formerly?: Record<string, number>;
   /** The derived-from lines of the row's maps, each once. */
@@ -223,6 +225,8 @@ export interface CatalogueTopic {
   name: string;
   /** Its first measure in the row's `measures`; its last is the one before the next topic's first. */
   from: number;
+  /** The topics of its series that answer the same question another way (Religion, Religious Community Background). */
+  versions?: string[];
   /** Its name with the place that sets it apart from a topic of the same name in another series. */
   fullName?: string;
   /** The words and the old names a search finds it by. */

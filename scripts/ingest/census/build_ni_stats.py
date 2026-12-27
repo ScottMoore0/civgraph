@@ -100,8 +100,8 @@ MISALIGNED = {'ks17', 'ks18', 'ks24'}
 with open(f'{HERE}/ni-stats-ward1993.json', encoding='utf-8') as ids:
     WARD93_IDS = json.load(ids)
 KS_PAGES = {
-    2001: {'demography': '1 2', 'ethnicity-identity-language-and-religion': '5 6 7 24', 'health': '8', 'labour-market': '9 11', 'qualifications': '13', 'housing': '16 17 18 19 20'},
-    2011: {'demography': '10', 'ethnicity-identity-language-and-religion': '20 21', 'health': '30', 'housing-and-accommodation': '40', 'qualifications': '50', 'labour-market': '60', 'travel-work-or-study': '70'},
+    2001: {'demography': '1 2 4', 'ethnicity-identity-language-and-religion': '5 6 7 24', 'health': '8', 'labour-market': '9 11 14', 'travel-work': '15', 'qualifications': '13', 'housing': '16 17 18 19 20'},
+    2011: {'demography': '10', 'ethnicity-identity-language-and-religion': '20 21', 'health': '30', 'housing-and-accommodation': '40', 'qualifications': '50', 'labour-market': '60 61', 'travel-work-or-study': '70'},
 }
 PHASES = {'a': 1, 'b': 1, 'd': 2, 'e': 2, 'g': 3, 'h': 3, 'i': 3, 'a24': 3, 'a26': 3, 'e01': 1, 'e02': 1}
 QUESTIONNAIRE = ('nisra.gov.uk — Census 2021 Household Questionnaire (specimen)', f'{SITE}files/nisra/publications/2021-census-household-questionnaire.pdf')

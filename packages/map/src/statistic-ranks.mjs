@@ -64,8 +64,8 @@ function overallFigure(entry, areas) {
   return Number.isFinite(share) ? formatNumber(share, { decimals: 1, percent: true }) : '';
 }
 
-/** Whether a statistic's areas can be put in order: deprivation tenths and scores tie, or mean nothing side by side. @param {CensusEntry} entry */
-export const canRank = (entry) => entry.unit !== 'index';
+/** Whether a statistic's areas can be put in order: deprivation tenths and scores tie, or mean nothing side by side, as do the shares of different categories. @param {CensusEntry} entry */
+export const canRank = (entry) => entry.unit !== 'index' && entry.mode !== 'most-common';
 
 /** @param {CensusEntry} entry @param {Map<string, CsvRow[]>} tables @returns {StatisticRanks} */
 export function statisticRanks(entry, tables) {

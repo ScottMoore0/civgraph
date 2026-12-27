@@ -25,16 +25,19 @@ import { countSourceTables } from './source-tables.mjs';
 
 export const STATISTICS_SUBJECT = 'census-statistics';
 
-/** @typedef {{ id: string, hidden?: boolean, table?: string, source?: { title?: string }, topic: string, topicLabel: string, theme: string, year?: number, period?: string, areaType: string, jurisdiction: string, estimate?: boolean }} Statistic */
+/** @typedef {{ id: string, hidden?: boolean, table?: string, source?: { title?: string }, topic: string, topicLabel: string, theme: string, year?: number, period?: string, areaType: string, jurisdiction: string, estimate?: boolean, mode?: string }} Statistic */
 /** Where a statistic sits among its card's choices. @typedef {import('@civgraph/map/views/statistic-choices.mjs').StatisticAt} StatisticAt */
-/** @typedef {{ id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, members: string[], toBeAdded?: string[], labels?: Record<string, string>, moreYears?: Record<string, number[]>, aliases?: string[], at?: Record<string, StatisticAt>, measure?: Record<string, number>, measures?: string[], formerly?: Record<string, number>, topics?: Topic[] }} Row */
-/** A topic of a series' row: its measures start at `from` in the row's. @typedef {{ id: string, name: string, from: number, scope: string, aliases?: string[] }} Topic */
-/** One statistic of a series: the rows it holds, in order; an id of its own where it holds two or more. @typedef {{ id?: string, name: string, rows: string[] }} StatisticPlan */
+/** @typedef {{ id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, members: string[], toBeAdded?: string[], labels?: Record<string, string>, moreYears?: Record<string, number[]>, aliases?: string[], at?: Record<string, StatisticAt>, measure?: Record<string, number>, measures?: string[], formerly?: Record<string, number>, topics?: Topic[], shows?: Record<number, number>, versions?: string[] }} Row */
+/** A topic of a series' row: its measures start at `from` in the row's. @typedef {{ id: string, name: string, from: number, scope: string, aliases?: string[], versions?: string[] }} Topic */
+/** One statistic of a series: the rows it holds, in order; an id of its own where it holds two or more; the ids of the statistics that answer the same question another way (Religion, Religious Community Background), whose "Most common" and averages its Show menu names beside its own. @typedef {{ id?: string, name: string, rows: string[], versions?: string[] }} StatisticPlan */
 /** A heading (a series of a category): the themes (of the entries) whose unplaced rows fall under it, and its statistics in order. @typedef {{ id: string, name: string, category?: string, themes: string[], statistics?: StatisticPlan[] }} Theme */
 /** @typedef {{ id: string, name: string }} Category */
-/** @typedef {{ topic: string, name?: string, with?: string[], words?: string[] }} Card */
+/** `show`: its figures are averages, for the Show menu. @typedef {{ topic: string, name?: string, with?: string[], words?: string[], show?: 'average' }} Card */
 /** @typedef {{ type: string, name: string, official: string, size: number }} Area */
 /** @typedef {{ id: string, series?: string[], themes?: Theme[], categories?: (Category & { series?: string[] })[], cards?: Card[], areas?: Area[], tables?: number }} Subject */
+
+/** What a measure shows (views/statistic-choices.mjs SHOWS): one category, the most common, an average. */
+const [MOST_COMMON, AVERAGE] = [1, 2];
 
 /** The places, in the order the card lists them, with their names (data/registries/jurisdictions.json). */
 const { jurisdictions } = loadRegistry('jurisdictions');
@@ -183,9 +186,10 @@ function seriesRow(id, name, parts) {
   if (scopes.size > 1) row.scopes = [...SCOPES.values()].filter((s) => scopes.has(s));
   for (const part of parts) {
     const from = row.measures.length;
-    row.topics.push({ id: part.id, name: part.name, from, scope: part.scope || '', ...(part.aliases?.length ? { aliases: part.aliases } : {}) });
+    row.topics.push({ id: part.id, name: part.name, from, scope: part.scope || '', ...(part.aliases?.length ? { aliases: part.aliases } : {}), ...(part.versions ? { versions: part.versions } : {}) });
     row.measures.push(...(part.measures || [part.name]));
     for (const [old, i] of Object.entries(part.formerly || {})) row.formerly[old] = from + i;
+    for (const [i, show] of Object.entries(part.shows || {})) row.shows = { ...row.shows, [from + Number(i)]: show };
     for (const m of part.members) {
       row.members.push(m);
       row.measure[m] = from + (part.measure?.[m] ?? 0);
@@ -277,6 +281,8 @@ export function withTopics(source, entries) {
     row.arrangement = 'set';
     row.members = own.map((e) => e.id);
     row.labels = Object.fromEntries(own.map((e) => [e.id, labelOf(e, areas.get(e.areaType)?.name || e.areaType, countries.length > 1)]));
+    const shows = own.every((e) => e.mode === 'most-common') ? MOST_COMMON : card?.show === 'average' ? AVERAGE : 0;
+    if (shows) row.shows = { 0: shows };
     if (!areas.size) continue;
     row.at = Object.fromEntries(own.map((e) => {
       const counted = labels.get(rowTopic(e.topic, topics));
@@ -311,6 +317,7 @@ export function withTopics(source, entries) {
       if (parts.length > 1 && !plan.id) problems.push(`statistic "${plan.name}" (${theme.id}) holds ${parts.length} rows but has no id`);
       if (parts.length === 1 || !plan.id) {
         for (const r of parts) now.set(r, r);
+        if (plan.versions) first.versions = plan.versions;
         if (plan.name && first.name !== plan.name) { first.aliases = [...new Set([...(first.aliases || []), first.name])]; first.name = plan.name; }
         continue;
       }
@@ -324,6 +331,7 @@ export function withTopics(source, entries) {
       parts.forEach((part, i) => {
         const label = measureLabel(part.name, plan.name);
         row.measures.push(label);
+        if (part.shows?.[0]) row.shows = { ...row.shows, [i]: part.shows[0] };
         if (part.id !== row.id) row.formerly[part.id] = i;
         for (const id of part.members) {
           const e = byId.get(id);
@@ -340,6 +348,7 @@ export function withTopics(source, entries) {
       row.aliases = [...new Set(parts.flatMap((r) => [r.name, ...(r.aliases || [])]).concat(row.measures))].filter((a) => a !== row.name);
       if (!Object.keys(row.at).length) delete (/** @type {Partial<typeof row>} */ (row)).at;
       if (!Object.keys(row.formerly).length) delete (/** @type {Partial<typeof row>} */ (row)).formerly;
+      if (plan.versions) row.versions = plan.versions;
       topicOf.set(row, String(topicOf.get(first)));
       for (const part of parts) {
         now.set(part, row);
@@ -365,6 +374,10 @@ export function withTopics(source, entries) {
   }).filter((t) => t.series.length);
   const unplanned = subject?.themes?.some((t) => t.statistics) ? rows.filter((r) => !planned.has(r)).map((r) => r.id) : [];
   if (left.size && subject?.themes) themes.push({ id: 'other', name: 'Other statistics', series: [...left].map((r) => r.id) });
+  for (const theme of subject?.themes || []) {
+    const here = new Set(themes.find((t) => t.id === theme.id)?.series);
+    for (const plan of theme.statistics || []) for (const id of plan.versions || []) if (!here.has(id)) problems.push(`statistic "${plan.name}" (${theme.id}) names the version ${id}, which is not a statistic of its series`);
+  }
   const listed = themes.length ? themes.flatMap((t) => t.series) : rows.map((r) => r.id);
 
   const added = rows.filter((r) => !series.includes(r));
