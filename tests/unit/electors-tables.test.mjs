@@ -153,5 +153,7 @@ test('ELTAB-14 every table without a map is listed for the Downloads page, once,
   assert.deepEqual([...files.keys()].filter((f) => f.endsWith('.csv') && !mapped.has(f) && !listed.includes(f)), []);
   assert.equal(new Set(listed).size, listed.length);
   assert.equal(new Set(tables.map((/** @type {{ id: string }} */ t) => t.id)).size, listed.length);
+  const loans = tables.find((/** @type {{ id: string }} */ t) => t.id === 'ireland-1883-1897-sanitary-loans');
+  assert.equal(loans.source.title, 'Local Government Board for Ireland, reports of 1883, 1884, 1885, 1886, 1887, 1888, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897');
   for (const t of tables) assert.match(t.source.url, /^https:\/\/archive\.org\/details\/op\d+-1001$/, t.id);
 });

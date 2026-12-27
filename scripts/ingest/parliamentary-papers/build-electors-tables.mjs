@@ -275,12 +275,17 @@ export function outputs(text) {
   files.set(loansFile, [loans.header, ...loans.rows].map((l) => l.map(cell).join(',')).join('\n') + '\n');
   const mapped = new Set(entries.map((e) => e.csv));
   const board = (/** @type {{ item: string, title: string, cite: string }} */ paper) => (paper.cite.startsWith('Local Government Board') ? 'Local Government Board for Ireland' : 'House of Commons');
-  const listing = (/** @type {string} */ csv, /** @type {{ item: string, title: string, cite: string }} */ paper, /** @type {string} */ year) => tableListing(csv, sourceOf(paper, year), board(paper));
+  /** A table drawn from several reports names each by its year; its lines cite their own. */
+  const listing = (/** @type {string} */ csv, /** @type {{ item: string, title: string, cite: string }} */ paper, /** @type {string} */ year) => {
+    const used = Object.entries(LGB_PAPERS).filter(([, p]) => String(files.get(csv)).includes(p.cite)).map(([key]) => key.slice(4));
+    const title = `Local Government Board for Ireland, reports of ${used.join(', ')}`;
+    return tableListing(csv, sourceOf(used.length > 1 ? { ...paper, title, cite: title } : paper, year), board(paper));
+  };
   const last = LGB_PAPERS['lgb-1897'];
   if (!last) throw new Error('no report of 1897');
   files.set(TABLES, `${JSON.stringify({ about: 'Tables with no map of their own, listed on the Downloads page with the statistics. Written by scripts/ingest/parliamentary-papers/build-electors-tables.mjs.', tables: [
     ...[...from].filter(([csv]) => !mapped.has(csv)).map(([csv, r]) => listing(csv, paperOf(r), r.paper.startsWith('lgb-') ? r.paper.slice(4) : r.paper.slice(0, 4))),
-    listing(loansFile, { ...last, title: 'Local Government Board', cite: 'Local Government Board for Ireland, eleventh to sixteenth and eighteenth to twenty-fifth reports, 1883 to 1897' }, '1897'), listing(`data/census/derived/ireland-1885-illiterate-voters-westminster-constituency-${EDITION}.csv`, ILLITERATE, '1886'),
+    listing(loansFile, last, '1897'), listing(`data/census/derived/ireland-1885-illiterate-voters-westminster-constituency-${EDITION}.csv`, ILLITERATE, '1886'),
   ] }, null, 1)}\n`);
   files.set(ENTRIES, `${JSON.stringify({ dataEntries: entries }, null, 2)}\n`);
   return files;
