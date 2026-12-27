@@ -13,6 +13,7 @@
  *   ! column|why the printed total, or a printed line, is not the sum of its parts
  *
  * A sum of money is 23.15.1 for £23 15s. 1d.; the files give it in pounds, 23.7542, which is exact to the penny.
+ * Tons and hundredweights are written the same way, 23.15.3 for 23 tons 15¼ cwt: a quarter is 3 of 12.
  * "-" is a dash or nothing in the return (none), "." no figure printed, "?" one that could not be settled.
  * The run stops where a column does not add up to its printed total, or a line's classes to its electors, and
  * no "!" or note says why: so a misread figure cannot pass unseen, and a slip of the press is kept and named.
@@ -152,7 +153,7 @@ const cell = (/** @type {string} */ v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g
 const file = (/** @type {string} */ table, /** @type {string} */ kind) => `data/census/derived/ireland-${table}${kind}-${EDITION}.csv`;
 
 /** What the two parts of an area's name are, "Antrim / Doagh", where they are not a union and its county. @type {Record<string, string[]>} */
-const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'], 'union-order-part': ['Geography', 'Order_date'] };
+const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'], 'union-order-part': ['Geography', 'Order_date'], 'union-loan-part': ['Geography', 'County', 'Loan'] };
 
 /** The tables as files: the county seats apart from the boroughs, since only the counties have a map. @param {Return} r @returns {{ file: string, header: string[], rows: string[][] }[]} */
 export function tablesOf(r) {
