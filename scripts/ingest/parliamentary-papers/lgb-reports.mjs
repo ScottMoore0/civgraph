@@ -75,5 +75,6 @@ export const LGB_SUMS = {
   ...Object.fromEntries(['men', 'women'].map((w) => [`Lunatics_and_idiots_${w}`, ['Lunatics', 'Idiots'].flatMap((c) => [`${c}_not_epileptic_${w}`, `${c}_epileptic_${w}`])])),
   Lunatics_and_idiots: ['Lunatics_and_idiots_men', 'Lunatics_and_idiots_women'],
   Children_at_nurse: ['Boys', 'Girls'],
+  Share_of_grant_pounds: ['Paid_to_guardians_pounds', 'Paid_to_Board_of_Works_pounds', 'Deposited_with_Paymaster_General_pounds'],
   Cases_notified: ['Smallpox', 'Diphtheria', 'Membranous_croup', 'Erysipelas', 'Scarlet_fever', 'Typhus', 'Typhoid', 'Enteric_fever', 'Continued_fever', 'Puerperal_fever', 'Other_diseases'],
 };
