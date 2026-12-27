@@ -81,10 +81,10 @@ export function baronyTable(r, of) {
 /** What a barony map shows: the electors, or the tenements valued under £5 as a share of all valued for the poor rate. */
 const KINDS = {
   electors: { topic: 'parliamentary-electors', topicLabel: 'Parliamentary electors', value: 'County electors', keywords: ['westminster', 'electors', 'electorate', 'voters', 'register'], domain: [0, 1500], breaks: [50, 100, 150, 200, 300, 450, 700] },
-  tenements: { topic: 'tenements-valued', topicLabel: 'Tenements valued under £5', value: 'Share of tenements valued under £5 for the poor rate', keywords: ['tenements', 'holdings', 'poor rate', 'valuation'], domain: [0, 100], breaks: [30, 40, 45, 50, 55, 60, 70] },
+  tenements: { topic: 'tenements-valued', topicLabel: 'Tenements valued under £5', value: 'Tenements valued under £5 for the poor rate', keywords: ['tenements', 'holdings', 'poor rate', 'valuation'], domain: [0, 100], breaks: [30, 40, 45, 50, 55, 60, 70] },
 };
 
-/** @param {{ year: number, column: string, columns: string[], csv: string, cite: string, basis: string, source: object, labels: Record<string, string>, notes: string[][] }} of */
+/** @param {{ year: number, column: string, columns: string[], csv: string, cite: string, basis: string, source: { title: string }, labels: Record<string, string>, notes: string[][] }} of */
 export function baronyStatistic(of) {
   const share = of.column === 'Tenements';
   const kind = KINDS[share ? 'tenements' : 'electors'];
@@ -92,8 +92,8 @@ export function baronyStatistic(of) {
   const tableColumns = ['County', 'Baronies_in_the_return', of.column, ...of.columns, 'Page'];
   return {
     id, type: 'data-entry', name: `${kind.topicLabel} ${of.year} (by barony)`, slug: id, category: 'data-population', description: '',
-    valueColumn: share ? 'Under_5_pct' : of.column, valueLabel: `${kind.value}, outside the boroughs${share ? ' (calculated by Civgraph)' : `, ${of.basis}`}${of.column === 'Electors_1845' ? ' 1845' : of.year === 1846 ? ' 1846' : ''}`, logarithmic: false, tableColumns,
-    keywords: ['historic', 'data', 'barony', ...kind.keywords, String(of.year)], table: of.cite.replace(/,.*$/, ''), source: of.source,
+    valueColumn: share ? 'Under_5_pct' : of.column, valueLabel: `${kind.value}, outside the boroughs${share ? ' (%)' : `, ${of.basis}`}${of.column === 'Electors_1845' ? ' 1845' : of.year === 1846 ? ' 1846' : ''}`, logarithmic: false, tableColumns,
+    keywords: ['historic', 'data', 'barony', ...kind.keywords, String(of.year)], table: of.cite.replace(/,.*$/, ''), source: share ? { ...of.source, title: `${of.source.title}. Percentages calculated by Civgraph` } : of.source,
     geography: 'baronies-all-ireland-ungeneralised', csv: of.csv, joinKey: 'civ_fid', csvKeyColumn: 'civ_fid', areaType: 'Barony', jurisdiction: 'ireland', provider: 'House of Commons',
     columnLabels: { Baronies_in_the_return: 'As returned', Page: 'Page in the paper', ...(of.column === 'Electors_1845' ? { Electors_1845: 'Electors' } : {}), ...Object.fromEntries(of.columns.flatMap((c) => (of.labels[c] ? [[c, of.labels[c]]] : []))) },
     year: of.year, topic: kind.topic, topicLabel: kind.topicLabel, theme: 'population', unit: share ? 'percent' : 'count', ramp: 'viridis', domain: kind.domain, breaks: kind.breaks,
