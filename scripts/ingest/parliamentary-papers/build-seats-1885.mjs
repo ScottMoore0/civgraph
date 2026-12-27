@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * Two House of Commons returns on the constituencies of 1885, as statistics on their map:
+ * Two House of Commons returns on the constituencies of 1885, the first as statistics on their map, the second as a
+ * table only: 21 constituencies had no contest, so nobody voted there:
  *
  *   ulster-seats-1881.csv        the religion, by the census of 1881, of the people of each new constituency of Ulster
  *                                (H.C. 1884-85 (335), lxii, 339), with the total printed for each county ("= Antrim")
@@ -24,7 +25,8 @@ const ENTRIES = 'data/database/data-entries/seats-1885.json';
 const CONTESTS = 'data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1885-11-24';
 const RELIGION_CSV = 'data/census/derived/ireland-1881-westminster-constituency-ulster-religion-2026-12-27.csv';
 const ILLITERATE_CSV = 'data/census/derived/ireland-1885-illiterate-voters-westminster-constituency-2026-12-27.csv';
-const SEATS = 101;
+/** The constituencies of Ulster in 1885: all of them are in the return. */
+const ULSTER_SEATS = 33;
 
 const read = (/** @type {string} */ name) => /** @type {Record<string, string>[]} */ (parseCsv(readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).rows);
 const csvOf = (/** @type {string[][]} */ rows) => `${rows.map((r) => r.map((v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)).join(',')).join('\n')}\n`;
@@ -79,7 +81,6 @@ const SHARED = {
   areaType: 'Westminster constituency 1885', jurisdiction: 'ireland', provider: 'House of Commons', unit: 'percent', ramp: 'viridis', legendNote: 'The boundaries are those of 1885.',
 };
 const licence = (/** @type {string} */ year) => ({ name: `Public domain (a parliamentary paper of ${year}); facts only from the scan, which is CC BY-NC-ND 3.0`, short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' });
-const blank = (/** @type {number} */ shown) => [['blank', `${SEATS - shown} of ${SEATS} constituencies`]];
 
 const FAITHS = [
   { column: 'Roman_Catholic', from: 'catholic', topic: 'roman-catholics-historic', label: 'Roman Catholics', word: 'roman catholics', id: 'catholic', breaks: [10, 25, 50, 75, 90, 95, 99] },
@@ -98,6 +99,7 @@ export function outputs() {
   if (wrong.length) throw new Error(wrong.join('\n'));
 
   const seats = printed.filter((r) => !r['constituency']?.startsWith('= '));
+  if (seats.length !== ULSTER_SEATS) throw new Error(`${seats.length} constituencies of Ulster; there were ${ULSTER_SEATS}`);
   const religion = [['Constituency', 'Geography', 'Population_1881', ...FAITHS.flatMap((f) => [f.column, `${f.column}_pct`]), 'Other', 'Not_stated', 'Page'],
     ...seats.map((r) => [String(r['constituency']), nameOf(String(r['constituency'])), String(r['population']), ...FAITHS.flatMap((f) => [String(r[f.from]), percent(Number(r[f.from]), Number(r['population']))]), String(r['other']), String(r['refused']), String(r['page'])])];
   const illiterate = [['Constituency', 'Geography', 'Illiterate_voters_1885', 'Votes_cast_1885', 'Illiterate_voters_pct', 'Page', 'Note']];
@@ -105,7 +107,8 @@ export function outputs() {
     const seat = String(v['constituency']);
     const { votes, seats: members } = contest(seat);
     if ((votes > 0) !== (v['illiterate_voters'] !== '')) throw new Error(`${seat}: the return and the site do not agree on whether there was a contest`);
-    const share = members === 1 && votes ? percent(Number(v['illiterate_voters']), votes) : '';
+    // The site's file of the Cork City contest gives one seat; the return and the two elected say two.
+    const share = members === 1 && v['note'] !== 'Two seats' && votes ? percent(Number(v['illiterate_voters']), votes) : '';
     illiterate.push([seat, nameOf(seat), String(v['illiterate_voters']), votes ? String(votes) : '', share, String(v['page']), String(v['note'])]);
   }
   const entries = [
@@ -114,14 +117,8 @@ export function outputs() {
       tableColumns: ['Geography', 'Population_1881', ...FAITHS.map((x) => x.column), 'Other', 'Not_stated', 'Page'], columnLabels: { Not_stated: 'Information refused', Page: 'Page in the paper' },
       keywords: ['census', 'historic', 'data', 'religion', f.word, 'constituency', 'westminster', 'ulster', '1881'], table: 'H.C. 1884-85 (335)',
       source: { title: 'Return of the religious denominations of the population in each constituency formed in Ulster by the Redistribution of Seats Act, 1885 (H.C. 1884-85 (335), lxii, 339), pp. 2–3', url: 'https://archive.org/details/op1251623-1001', licence: licence('1885') },
-      csv: RELIGION_CSV, year: 1881, topic: f.topic, topicLabel: `${f.label} (early censuses)`, theme: 'religion', domain: [0, 100], breaks: f.breaks, numeratorColumn: f.column, denominator: { column: 'Population_1881', label: 'people' }, noteFields: blank(seats.length),
+      csv: RELIGION_CSV, year: 1881, topic: f.topic, topicLabel: `${f.label} (early censuses)`, theme: 'religion', domain: [0, 100], breaks: f.breaks, numeratorColumn: f.column, denominator: { column: 'Population_1881', label: 'people' }, noteFields: [['noReturn', 'the constituencies outside Ulster']],
     })),
-    {
-      ...SHARED, id: 'ireland-1885-illiterate-voters-westminster', slug: 'ireland-1885-illiterate-voters-westminster', name: 'Illiterate voters 1885 (by Westminster constituency)', valueColumn: 'Illiterate_voters_pct', valueLabel: 'Illiterate voters, % of votes cast (calculated by Civgraph)',
-      tableColumns: ['Geography', 'Illiterate_voters_1885', 'Votes_cast_1885', 'Page', 'Note'], columnLabels: { Page: 'Page in the paper' }, keywords: ['historic', 'data', 'literacy', 'illiterate', 'voters', 'election', 'constituency', 'westminster', '1885'], table: 'H.C. 1886 (113)',
-      source: { title: 'Return showing the number of illiterate voters who recorded their votes at the last general election in Ireland (H.C. 1886 (113), lii, 619), pp. 1–5', url: 'https://archive.org/details/op1251966-1001', licence: licence('1886') },
-      csv: ILLITERATE_CSV, year: 1885, topic: 'illiterate-voters', topicLabel: 'Illiterate voters', theme: 'population', domain: [0, 60], breaks: [5, 10, 15, 20, 25, 30, 40], numeratorColumn: 'Illiterate_voters_1885', denominator: { column: 'Votes_cast_1885', label: 'votes cast' }, noteFields: blank(illiterate.slice(1).filter((r) => r[4]).length),
-    },
   ];
   return new Map([[RELIGION_CSV, csvOf(religion)], [ILLITERATE_CSV, csvOf(illiterate)], [ENTRIES, `${JSON.stringify({ dataEntries: entries }, null, 2)}\n`]]);
 }
