@@ -144,3 +144,14 @@ test('ELTAB-12 the assets, seed potatoes and loans add up to the penny, a halfpe
 test('ELTAB-13 no table of the Local Government Board names a person', () => {
   for (const r of returns.filter((t) => t.paper.startsWith('lgb-'))) assert.doesNotMatch(r.columns.join(' '), /name|officer$|pension/i, r.table);
 });
+
+test('ELTAB-14 every table without a map is listed for the Downloads page, once, with its paper', () => {
+  const files = outputs(text);
+  const { tables } = JSON.parse(String(files.get('data/database/statistic-tables.json')));
+  const mapped = new Set(JSON.parse(String(files.get('data/database/data-entries/electors-1825-1884.json'))).dataEntries.map((/** @type {{ csv: string }} */ e) => e.csv));
+  const listed = tables.map((/** @type {{ csv: string }} */ t) => t.csv);
+  assert.deepEqual([...files.keys()].filter((f) => f.endsWith('.csv') && !mapped.has(f) && !listed.includes(f)), []);
+  assert.equal(new Set(listed).size, listed.length);
+  assert.equal(new Set(tables.map((/** @type {{ id: string }} */ t) => t.id)).size, listed.length);
+  for (const t of tables) assert.match(t.source.url, /^https:\/\/archive\.org\/details\/op\d+-1001$/, t.id);
+});

@@ -29,12 +29,15 @@ import { REPO_ROOT } from '@civgraph/config/node';
 import { baronyStatistic, baronyTable } from './electors-by-barony.mjs';
 import { loansTable } from './lgb-loans.mjs';
 import { LGB_PAPERS, LGB_SUMS } from './lgb-reports.mjs';
+import { tableListing } from './table-names.mjs';
 
 /** @typedef {{ area: string, page: string, figures: string[], note: string }} Line */
 /** @typedef {{ table: string, year: number, areas: string, paper: string, basis: string, columns: string[], lines: Line[], totals: string[][], slips: Map<string, string> }} Return */
 
 const HERE = 'scripts/ingest/parliamentary-papers';
 const ENTRIES = 'data/database/data-entries/electors-1825-1884.json';
+/** The tables without a map, for the Downloads page's list of statistics. */
+const TABLES = 'data/database/statistic-tables.json';
 export const EDITION = '2026-12-27';
 
 /** The papers: its archive item, its title, the citation. @type {Record<string, { item: string, title: string, cite: string }>} */
@@ -61,6 +64,9 @@ export const PAPERS = {
   ...LGB_PAPERS,
   '1884-164': { item: 'op1251800', title: 'Return of the population, area, valuation, voters and holdings of the counties and boroughs of Ireland', cite: 'H.C. 1884 (164), lxii, 221' },
 };
+
+/** The return whose table build-seats-1885.mjs makes. */
+const ILLITERATE = { item: 'op1251966', title: 'Return showing the number of illiterate voters who recorded their votes at the last general election in Ireland', cite: 'H.C. 1886 (113), lii, 619' };
 
 /** The classes of elector: a line's electors are the sum of those it has. */
 const CLASS = /^(Freeholders|Leaseholders|Rent_charges|Clergy|Householders|Freemen|Burgesses|Of_|Other|Rated_occupiers$|Lodgers|Mortgagees|Fee_|Ecclesiastical)/;
@@ -210,7 +216,7 @@ const LABELS = {
 
 const paperOf = (/** @type {Return} */ r) => /** @type {{ item: string, title: string, cite: string }} */ (PAPERS[r.paper]);
 const sourceOf = (/** @type {{ item: string, title: string, cite: string }} */ paper, /** @type {string} */ year) => ({
-  title: `${paper.title} (${paper.cite})`, url: `https://archive.org/details/${paper.item}-1001`,
+  title: paper.cite.startsWith(paper.title) ? paper.cite : `${paper.title} (${paper.cite})`, url: `https://archive.org/details/${paper.item}-1001`,
   licence: { name: `Public domain (a parliamentary paper of ${year}); facts only from the scan, which is CC BY-NC-ND 3.0`, short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' },
 });
 
@@ -245,10 +251,13 @@ export function outputs(text) {
   /** @type {Map<string, string>} */
   const files = new Map();
   const entries = [];
+  /** @type {Map<string, Return>} */
+  const from = new Map();
   for (const r of returns) {
     const tables = tablesOf(r);
     for (const t of tables) {
       if (files.has(t.file)) throw new Error(`${t.file}: two tables of one name`);
+      from.set(t.file, r);
       files.set(t.file, [t.header, ...t.rows].map((l) => l.map(cell).join(',')).join('\n') + '\n');
     }
     const counties = tables.find((t) => t.header[0] === 'COUNTY');
@@ -262,7 +271,17 @@ export function outputs(text) {
     }
   }
   const loans = loansTable(readFileSync(path.join(REPO_ROOT, HERE, 'lgb-loans.txt'), 'utf8'));
-  files.set(`data/census/derived/ireland-1883-1897-sanitary-loans-${EDITION}.csv`, [loans.header, ...loans.rows].map((l) => l.map(cell).join(',')).join('\n') + '\n');
+  const loansFile = `data/census/derived/ireland-1883-1897-sanitary-loans-${EDITION}.csv`;
+  files.set(loansFile, [loans.header, ...loans.rows].map((l) => l.map(cell).join(',')).join('\n') + '\n');
+  const mapped = new Set(entries.map((e) => e.csv));
+  const board = (/** @type {{ item: string, title: string, cite: string }} */ paper) => (paper.cite.startsWith('Local Government Board') ? 'Local Government Board for Ireland' : 'House of Commons');
+  const listing = (/** @type {string} */ csv, /** @type {{ item: string, title: string, cite: string }} */ paper, /** @type {string} */ year) => tableListing(csv, sourceOf(paper, year), board(paper));
+  const last = LGB_PAPERS['lgb-1897'];
+  if (!last) throw new Error('no report of 1897');
+  files.set(TABLES, `${JSON.stringify({ about: 'Tables with no map of their own, listed on the Downloads page with the statistics. Written by scripts/ingest/parliamentary-papers/build-electors-tables.mjs.', tables: [
+    ...[...from].filter(([csv]) => !mapped.has(csv)).map(([csv, r]) => listing(csv, paperOf(r), r.paper.startsWith('lgb-') ? r.paper.slice(4) : r.paper.slice(0, 4))),
+    listing(loansFile, { ...last, title: 'Local Government Board', cite: 'Local Government Board for Ireland, eleventh to sixteenth and eighteenth to twenty-fifth reports, 1883 to 1897' }, '1897'), listing(`data/census/derived/ireland-1885-illiterate-voters-westminster-constituency-${EDITION}.csv`, ILLITERATE, '1886'),
+  ] }, null, 1)}\n`);
   files.set(ENTRIES, `${JSON.stringify({ dataEntries: entries }, null, 2)}\n`);
   return files;
 }
@@ -272,6 +291,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const check = process.argv.includes('--check');
   const changed = [...files].filter(([name, body]) => { const at = path.join(REPO_ROOT, name); return !existsSync(at) || readFileSync(at, 'utf8') !== body; });
   if (!check) for (const [name, body] of changed) writeFileSync(path.join(REPO_ROOT, name), body);
-  console.log(`electors tables: ${files.size - 1} tables and ${ENTRIES}; ${changed.length} ${check ? 'not as built' : 'written'}`);
+  console.log(`electors tables: ${files.size - 2} tables, ${TABLES} and ${ENTRIES}; ${changed.length} ${check ? 'not as built' : 'written'}`);
   if (check && changed.length) process.exit(1);
 }

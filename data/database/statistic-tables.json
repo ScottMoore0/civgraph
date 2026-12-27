@@ -1,0 +1,2827 @@
+{
+ "about": "Tables with no map of their own, listed on the Downloads page with the statistics. Written by scripts/ingest/parliamentary-papers/build-electors-tables.mjs.",
+ "tables": [
+  {
+   "id": "ireland-1830-borough",
+   "name": "Persons entitled to vote",
+   "csv": "data/census/derived/ireland-1830-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1830,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of persons entitled to vote at the election of Members for cities and boroughs in Ireland (H.C. 1830 (522), xxxi, 321)",
+    "url": "https://archive.org/details/op1244687-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1830); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1832-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1832-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1832,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289)",
+    "url": "https://archive.org/details/op1244941-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1833); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1836-new-electors-county",
+   "name": "Electors newly registered",
+   "csv": "data/census/derived/ireland-1836-new-electors-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1836,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of electors registered in Ireland at the last registration sessions (H.C. 1836 (321), xliii, 513)",
+    "url": "https://archive.org/details/op1245342-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1836); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1836-new-electors-borough",
+   "name": "Electors newly registered",
+   "csv": "data/census/derived/ireland-1836-new-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1836,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of electors registered in Ireland at the last registration sessions (H.C. 1836 (321), xliii, 513)",
+    "url": "https://archive.org/details/op1245342-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1836); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1836-electors-cork-county",
+   "name": "Electors of County Cork",
+   "csv": "data/census/derived/ireland-1836-electors-cork-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1836,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of electors registered in Ireland at the last registration sessions (H.C. 1836 (321), xliii, 513)",
+    "url": "https://archive.org/details/op1245342-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1836); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1836-electors-cork-borough",
+   "name": "Electors of the boroughs of Cork",
+   "csv": "data/census/derived/ireland-1836-electors-cork-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1836,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of electors registered in Ireland at the last registration sessions (H.C. 1836 (321), xliii, 513)",
+    "url": "https://archive.org/details/op1245342-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1836); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1841-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1841-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1841,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108, 108*), xx, 559, 577)",
+    "url": "https://archive.org/details/op1245778-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1841); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1835-electors-1841-paper-county",
+   "name": "Electors in 1835, as given in 1841",
+   "csv": "data/census/derived/ireland-1835-electors-1841-paper-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1835,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108, 108*), xx, 559, 577)",
+    "url": "https://archive.org/details/op1245778-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1841); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1835-electors-1841-paper-borough",
+   "name": "Electors in 1835, as given in 1841",
+   "csv": "data/census/derived/ireland-1835-electors-1841-paper-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1835,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108, 108*), xx, 559, 577)",
+    "url": "https://archive.org/details/op1245778-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1841); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1835-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1835-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1835,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+    "url": "https://archive.org/details/op1246131-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1837-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1837-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1837,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+    "url": "https://archive.org/details/op1246131-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1844-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1844-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1844,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+    "url": "https://archive.org/details/op1246131-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1843-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1843-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1843,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843 (H.C. 1843 (203), l, 259)",
+    "url": "https://archive.org/details/op1246004-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1843); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1845-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1845-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1845,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+    "url": "https://archive.org/details/op1246370-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1846-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1846-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1846,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+    "url": "https://archive.org/details/op1246370-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1847-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1847-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1847,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189)",
+    "url": "https://archive.org/details/op1246664-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1847); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1848-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1848-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1848,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203)",
+    "url": "https://archive.org/details/op1246518-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1848); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1844-register-lists-county",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1844-register-lists-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1844,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+    "url": "https://archive.org/details/op1246131-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1844-register-lists-borough",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1844-register-lists-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1844,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+    "url": "https://archive.org/details/op1246131-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1846-register-lists-county",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1846-register-lists-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1846,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+    "url": "https://archive.org/details/op1246370-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1846-register-lists-borough",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1846-register-lists-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1846,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+    "url": "https://archive.org/details/op1246370-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1847-electors-entitled-county",
+   "name": "Electors entitled to vote",
+   "csv": "data/census/derived/ireland-1847-electors-entitled-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1847,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189)",
+    "url": "https://archive.org/details/op1246664-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1847); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1847-register-lists-county",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1847-register-lists-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1847,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189)",
+    "url": "https://archive.org/details/op1246664-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1847); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1847-register-lists-borough",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1847-register-lists-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1847,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189)",
+    "url": "https://archive.org/details/op1246664-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1847); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1848-register-lists-county",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1848-register-lists-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1848,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203)",
+    "url": "https://archive.org/details/op1246518-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1848); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1848-register-lists-borough",
+   "name": "Electors on the register lists",
+   "csv": "data/census/derived/ireland-1848-register-lists-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1848,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203)",
+    "url": "https://archive.org/details/op1246518-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1848); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1849-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1849-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1849,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the number of electors on the registries of each county, city and borough in Ireland (H.C. 1849 (210), xlix, 465)",
+    "url": "https://archive.org/details/op1246862-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1849); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1851-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1851-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1851,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879)",
+    "url": "https://archive.org/details/op1247203-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1851); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1853-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1853-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1853,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstract of return of the number of electors on the register of 1852-53 in each county, city and borough in Ireland (H.C. 1852-3 (957), lxxxiii, 413)",
+    "url": "https://archive.org/details/op1247322-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1853); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1859-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1859-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1859,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the number of electors in every county, city and borough in Ireland (H.C. 1859 (140-I), xxiii, 145)",
+    "url": "https://archive.org/details/op1248227-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1859); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1860-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1860-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1860,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns relating to the electors of the counties, cities and boroughs of Ireland (H.C. 1860 (128), lv, 261)",
+    "url": "https://archive.org/details/op1248367-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1860); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1860-rated-occupiers-county",
+   "name": "Occupiers rated to the poor rate",
+   "csv": "data/census/derived/ireland-1860-rated-occupiers-county-2026-12-27.csv",
+   "areaType": "County",
+   "year": 1860,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns relating to the electors of the counties, cities and boroughs of Ireland (H.C. 1860 (128), lv, 261)",
+    "url": "https://archive.org/details/op1248367-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1860); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1873-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1873-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1873,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland (H.C. 1874 (45), liii, 557)",
+    "url": "https://archive.org/details/op1250128-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1874); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1873-boroughs-outside-municipal-borough",
+   "name": "Boroughs, outside the municipal bounds",
+   "csv": "data/census/derived/ireland-1873-boroughs-outside-municipal-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1873,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland (H.C. 1874 (45), liii, 557)",
+    "url": "https://archive.org/details/op1250128-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1874); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1873-electors-towns-5000",
+   "name": "Electors in towns of 5,000 people or more",
+   "csv": "data/census/derived/ireland-1873-electors-towns-5000-2026-12-27.csv",
+   "areaType": "Town",
+   "year": 1873,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland (H.C. 1874 (45), liii, 557)",
+    "url": "https://archive.org/details/op1250128-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1874); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1873-electors-towns-2000",
+   "name": "Electors in towns of 2,000 to 5,000 people",
+   "csv": "data/census/derived/ireland-1873-electors-towns-2000-2026-12-27.csv",
+   "areaType": "Town",
+   "year": 1873,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland (H.C. 1874 (45), liii, 557)",
+    "url": "https://archive.org/details/op1250128-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1874); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1884-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1884,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the population, area, valuation, voters and holdings of the counties and boroughs of Ireland (H.C. 1884 (164), lxii, 221)",
+    "url": "https://archive.org/details/op1251800-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1844-electors-barony",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1844-electors-barony-2026-12-27.csv",
+   "areaType": "Barony",
+   "year": 1844,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+    "url": "https://archive.org/details/op1246131-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1846-electors-barony",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1846-electors-barony-2026-12-27.csv",
+   "areaType": "Barony",
+   "year": 1846,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+    "url": "https://archive.org/details/op1246370-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1842-electors-barony",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1842-electors-barony-2026-12-27.csv",
+   "areaType": "Barony",
+   "year": 1842,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+    "url": "https://archive.org/details/op1246130-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1842-electors-borough",
+   "name": "Parliamentary electors",
+   "csv": "data/census/derived/ireland-1842-electors-borough-2026-12-27.csv",
+   "areaType": "Borough",
+   "year": 1842,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+    "url": "https://archive.org/details/op1246130-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1842-valuation-union",
+   "name": "Poor rate valuation",
+   "csv": "data/census/derived/ireland-1842-valuation-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1842,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+    "url": "https://archive.org/details/op1246130-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1832-electors-barony-wicklow",
+   "name": "Electors of County Wicklow",
+   "csv": "data/census/derived/ireland-1832-electors-barony-wicklow-2026-12-27.csv",
+   "areaType": "Barony",
+   "year": 1832,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289)",
+    "url": "https://archive.org/details/op1244941-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1833); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1832-poll-dublin-city",
+   "name": "Poll for Dublin City",
+   "csv": "data/census/derived/ireland-1832-poll-dublin-city-2026-12-27.csv",
+   "areaType": "Booth",
+   "year": 1832,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289)",
+    "url": "https://archive.org/details/op1244941-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1833); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1872-union-county-parts",
+   "name": "Unions in two or more counties",
+   "csv": "data/census/derived/ireland-1872-union-county-parts-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1872,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of unions and electoral divisions in Ireland which extend into two or more counties; map (H.C. 1872 (399), li, 827)",
+    "url": "https://archive.org/details/op1249892-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1872); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1872-division-county-parts",
+   "name": "Electoral divisions in two or more counties",
+   "csv": "data/census/derived/ireland-1872-division-county-parts-2026-12-27.csv",
+   "areaType": "Electoral division",
+   "year": 1872,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return of unions and electoral divisions in Ireland which extend into two or more counties; map (H.C. 1872 (399), li, 827)",
+    "url": "https://archive.org/details/op1249892-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1872); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1842-tenements-division",
+   "name": "Tenements by value",
+   "csv": "data/census/derived/ireland-1842-tenements-division-2026-12-27.csv",
+   "areaType": "Electoral division",
+   "year": 1842,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+    "url": "https://archive.org/details/op1246130-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1842-tenements-municipal",
+   "name": "Tenements by value",
+   "csv": "data/census/derived/ireland-1842-tenements-municipal-2026-12-27.csv",
+   "areaType": "Municipal borough",
+   "year": 1842,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+    "url": "https://archive.org/details/op1246130-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1882-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1882,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eleventh report, 1883 [C. 3581]",
+    "url": "https://archive.org/details/op1251431-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1883); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1883-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1883,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twelfth report, 1884 [C. 4051]",
+    "url": "https://archive.org/details/op1251786-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1884-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1885-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1885,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fourteenth report, 1886 [C. 4728]",
+    "url": "https://archive.org/details/op1251950-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1886-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1887-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1887-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1887,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, sixteenth report, 1888 [C. 5455]",
+    "url": "https://archive.org/details/op1252285-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1888); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1889-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1889-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1889,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1890-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1890-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1890,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, nineteenth report, 1891 [C. 6439]",
+    "url": "https://archive.org/details/op1252597-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1891); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1891-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twentieth report, 1892 [C. 6801]",
+    "url": "https://archive.org/details/op1252907-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1892); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1892-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1892-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1892,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-first report, 1893 [C. 7073]",
+    "url": "https://archive.org/details/op1253072-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1893); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1893-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1893-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1893,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-second report, 1894 [C. 7454]",
+    "url": "https://archive.org/details/op1253258-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1894-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1895-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-poor-relief-union",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1896-poor-relief-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1888-poor-relief-province",
+   "name": "Persons relieved",
+   "csv": "data/census/derived/ireland-1888-poor-relief-province-2026-12-27.csv",
+   "areaType": "Province",
+   "year": 1888,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1852-1896-workhouse-inmates-year",
+   "name": "Workhouse inmates",
+   "csv": "data/census/derived/ireland-1852-1896-workhouse-inmates-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1852 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1859-1896-workhouse-admissions-year",
+   "name": "Workhouse admissions",
+   "csv": "data/census/derived/ireland-1859-1896-workhouse-admissions-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1859 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1862-1896-poor-law-money-year",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1862-1896-poor-law-money-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1862 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1871-1896-medical-relief-province",
+   "name": "Medical relief",
+   "csv": "data/census/derived/ireland-1871-1896-medical-relief-province-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1871 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1880-1896-medical-charities-money-province",
+   "name": "Medical charities expenditure",
+   "csv": "data/census/derived/ireland-1880-1896-medical-charities-money-province-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1880 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1864-1896-vaccination-smallpox-fever-year",
+   "name": "Vaccination, smallpox and fever",
+   "csv": "data/census/derived/ireland-1864-1896-vaccination-smallpox-fever-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1864 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1849-1897-poor-law-emigration-year",
+   "name": "Emigration paid for by unions",
+   "csv": "data/census/derived/ireland-1849-1897-poor-law-emigration-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1849 to 1897",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1876-1897-daily-relief-year",
+   "name": "Average daily number relieved",
+   "csv": "data/census/derived/ireland-1876-1897-daily-relief-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1876 to 1897",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1897-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1897-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1897,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-unsound-mind-union",
+   "name": "Persons of unsound mind in workhouses",
+   "csv": "data/census/derived/ireland-1896-unsound-mind-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1897-children-at-nurse-union",
+   "name": "Children at nurse",
+   "csv": "data/census/derived/ireland-1897-children-at-nurse-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1897,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-infectious-disease-district",
+   "name": "Infectious disease notified",
+   "csv": "data/census/derived/ireland-1896-infectious-disease-district-2026-12-27.csv",
+   "areaType": "Sanitary district",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1882-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1882,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eleventh report, 1883 [C. 3581]",
+    "url": "https://archive.org/details/op1251431-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1883); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1883-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1883,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twelfth report, 1884 [C. 4051]",
+    "url": "https://archive.org/details/op1251786-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1884-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1885-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1885,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fourteenth report, 1886 [C. 4728]",
+    "url": "https://archive.org/details/op1251950-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1886-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1887-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1887-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1887,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, sixteenth report, 1888 [C. 5455]",
+    "url": "https://archive.org/details/op1252285-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1888); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1889-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1889-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1889,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1888-poor-law-money-province",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1888-poor-law-money-province-2026-12-27.csv",
+   "areaType": "Province",
+   "year": 1888,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1890-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1890-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1890,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, nineteenth report, 1891 [C. 6439]",
+    "url": "https://archive.org/details/op1252597-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1891); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1891-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twentieth report, 1892 [C. 6801]",
+    "url": "https://archive.org/details/op1252907-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1892); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1892-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1892-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1892,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-first report, 1893 [C. 7073]",
+    "url": "https://archive.org/details/op1253072-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1893); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1893-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1893-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1893,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-second report, 1894 [C. 7454]",
+    "url": "https://archive.org/details/op1253258-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1894-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1895-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-poor-law-money-union",
+   "name": "Poor law income and expenditure",
+   "csv": "data/census/derived/ireland-1896-poor-law-money-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1893-poor-law-assets-union",
+   "name": "Poor law assets and liabilities",
+   "csv": "data/census/derived/ireland-1893-poor-law-assets-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1893,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-second report, 1894 [C. 7454]",
+    "url": "https://archive.org/details/op1253258-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-poor-law-assets-union",
+   "name": "Poor law assets and liabilities",
+   "csv": "data/census/derived/ireland-1894-poor-law-assets-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-poor-law-assets-union",
+   "name": "Poor law assets and liabilities",
+   "csv": "data/census/derived/ireland-1895-poor-law-assets-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-poor-law-assets-union",
+   "name": "Poor law assets and liabilities",
+   "csv": "data/census/derived/ireland-1896-poor-law-assets-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1896-workhouse-classes-half-year",
+   "name": "Classes of workhouse inmate",
+   "csv": "data/census/derived/ireland-1882-1896-workhouse-classes-half-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1882 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1896-outdoor-relief-classes-half-year",
+   "name": "Classes of person on outdoor relief",
+   "csv": "data/census/derived/ireland-1882-1896-outdoor-relief-classes-half-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1882 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1896-workhouse-admissions-province",
+   "name": "Workhouse admissions, births and deaths",
+   "csv": "data/census/derived/ireland-1882-1896-workhouse-admissions-province-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1882 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-trim-district-school",
+   "name": "Trim district school",
+   "csv": "data/census/derived/ireland-1894-trim-district-school-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1896-vaccinations-province",
+   "name": "Vaccinations",
+   "csv": "data/census/derived/ireland-1882-1896-vaccinations-province-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1882 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1881-1896-scarlet-fever-smallpox-fever-quarter",
+   "name": "Scarlet fever, smallpox and fever",
+   "csv": "data/census/derived/ireland-1881-1896-scarlet-fever-smallpox-fever-quarter-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1881 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1896-workhouse-deaths-four-weeks",
+   "name": "Workhouse deaths by cause",
+   "csv": "data/census/derived/ireland-1882-1896-workhouse-deaths-four-weeks-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1882 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-1896-workhouse-deaths-four-weeks",
+   "name": "Workhouse deaths by cause",
+   "csv": "data/census/derived/ireland-1895-1896-workhouse-deaths-four-weeks-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1895 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1897-night-lodgers-week",
+   "name": "Night lodgers in workhouses",
+   "csv": "data/census/derived/ireland-1882-1897-night-lodgers-week-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1882 to 1897",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1890-1896-unsound-mind-province",
+   "name": "Persons of unsound mind in workhouses",
+   "csv": "data/census/derived/ireland-1890-1896-unsound-mind-province-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1890 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-poor-relief-act-union",
+   "name": "Relief under the Poor Relief Act 1886",
+   "csv": "data/census/derived/ireland-1886-poor-relief-act-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-state-aided-emigration-union",
+   "name": "State-aided emigration",
+   "csv": "data/census/derived/ireland-1883-state-aided-emigration-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1883,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twelfth report, 1884 [C. 4051]",
+    "url": "https://archive.org/details/op1251786-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-1884-state-aided-emigration-union",
+   "name": "State-aided emigration",
+   "csv": "data/census/derived/ireland-1883-1884-state-aided-emigration-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "period": "1883 to 1884",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-1887-state-aided-emigration-union",
+   "name": "State-aided emigration",
+   "csv": "data/census/derived/ireland-1886-1887-state-aided-emigration-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "period": "1886 to 1887",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, sixteenth report, 1888 [C. 5455]",
+    "url": "https://archive.org/details/op1252285-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1888); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1884-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-labourers-cottage-loans-union",
+   "name": "Labourers’ cottage loans",
+   "csv": "data/census/derived/ireland-1884-labourers-cottage-loans-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-labourers-cottage-petitions-union",
+   "name": "Labourers’ cottage petitions",
+   "csv": "data/census/derived/ireland-1885-labourers-cottage-petitions-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1885,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-labourers-cottage-orders-union",
+   "name": "Labourers’ cottage orders",
+   "csv": "data/census/derived/ireland-1884-labourers-cottage-orders-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-labourers-cottage-orders-union",
+   "name": "Labourers’ cottage orders",
+   "csv": "data/census/derived/ireland-1885-labourers-cottage-orders-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1885,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-labourers-cottage-orders-union",
+   "name": "Labourers’ cottage orders",
+   "csv": "data/census/derived/ireland-1886-labourers-cottage-orders-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1888-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1888-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1888,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, sixteenth report, 1888 [C. 5455]",
+    "url": "https://archive.org/details/op1252285-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1888); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1890-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1890-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1890,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1891-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, nineteenth report, 1891 [C. 6439]",
+    "url": "https://archive.org/details/op1252597-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1891); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1892-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1892-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1892,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twentieth report, 1892 [C. 6801]",
+    "url": "https://archive.org/details/op1252907-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1892); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1893-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1893-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1893,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-first report, 1893 [C. 7073]",
+    "url": "https://archive.org/details/op1253072-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1893); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1894-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-second report, 1894 [C. 7454]",
+    "url": "https://archive.org/details/op1253258-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1895-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-labourers-cottages-union",
+   "name": "Labourers’ cottages",
+   "csv": "data/census/derived/ireland-1896-labourers-cottages-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1897-labourers-cottage-rents-union",
+   "name": "Labourers’ cottage rents",
+   "csv": "data/census/derived/ireland-1897-labourers-cottage-rents-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1897,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-labourers-cottage-schemes",
+   "name": "Labourers’ cottage schemes",
+   "csv": "data/census/derived/ireland-1886-labourers-cottage-schemes-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fourteenth report, 1886 [C. 4728]",
+    "url": "https://archive.org/details/op1251950-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1887-labourers-cottage-schemes",
+   "name": "Labourers’ cottage schemes",
+   "csv": "data/census/derived/ireland-1887-labourers-cottage-schemes-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1887,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-workhouse-unsound-mind-union",
+   "name": "Persons of unsound mind in workhouses",
+   "csv": "data/census/derived/ireland-1895-workhouse-unsound-mind-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-workhouse-spirits-union",
+   "name": "Spirits used in workhouses",
+   "csv": "data/census/derived/ireland-1891-workhouse-spirits-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-first report, 1893 [C. 7073]",
+    "url": "https://archive.org/details/op1253072-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1893); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-infectious-disease-district",
+   "name": "Infectious disease notified",
+   "csv": "data/census/derived/ireland-1894-infectious-disease-district-2026-12-27.csv",
+   "areaType": "Sanitary district",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-infectious-disease-district",
+   "name": "Infectious disease notified",
+   "csv": "data/census/derived/ireland-1895-infectious-disease-district-2026-12-27.csv",
+   "areaType": "Sanitary district",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-port-vessels",
+   "name": "Vessels inwards",
+   "csv": "data/census/derived/ireland-1894-port-vessels-2026-12-27.csv",
+   "areaType": "Port",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-seed-potato-loans-union",
+   "name": "Seed potato loans",
+   "csv": "data/census/derived/ireland-1895-seed-potato-loans-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-seed-potato-loans-union",
+   "name": "Seed potato loans",
+   "csv": "data/census/derived/ireland-1891-seed-potato-loans-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twentieth report, 1892 [C. 6801]",
+    "url": "https://archive.org/details/op1252907-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1892); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-labourers-cottages-grant-union",
+   "name": "Labourers’ cottages grant",
+   "csv": "data/census/derived/ireland-1891-labourers-cottages-grant-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, nineteenth report, 1891 [C. 6439]",
+    "url": "https://archive.org/details/op1252597-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1891); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1876-1897-sanitary-orders-loans-year",
+   "name": "Sanitary orders and loans",
+   "csv": "data/census/derived/ireland-1876-1897-sanitary-orders-loans-year-2026-12-27.csv",
+   "areaType": "Ireland",
+   "period": "1876 to 1897",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1887-labourers-cottage-orders-union",
+   "name": "Labourers’ cottage orders",
+   "csv": "data/census/derived/ireland-1887-labourers-cottage-orders-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1887,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-1896-dispensaries-province",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1882-1896-dispensaries-province-2026-12-27.csv",
+   "areaType": "Province",
+   "period": "1882 to 1896",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1882-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1882,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eleventh report, 1883 [C. 3581]",
+    "url": "https://archive.org/details/op1251431-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1883); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1882-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1882-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1882,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eleventh report, 1883 [C. 3581]",
+    "url": "https://archive.org/details/op1251431-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1883); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1883-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1883,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twelfth report, 1884 [C. 4051]",
+    "url": "https://archive.org/details/op1251786-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1883-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1883,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twelfth report, 1884 [C. 4051]",
+    "url": "https://archive.org/details/op1251786-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1884-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1884-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1884-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1884,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, thirteenth report, 1885 [C. 4400]",
+    "url": "https://archive.org/details/op1251604-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1885-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1885,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fourteenth report, 1886 [C. 4728]",
+    "url": "https://archive.org/details/op1251950-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1885-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1885,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fourteenth report, 1886 [C. 4728]",
+    "url": "https://archive.org/details/op1251950-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1886-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1886-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1886-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1886,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, fifteenth report, 1887 [C. 5124]",
+    "url": "https://archive.org/details/op1252104-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1887); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1887-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1887-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1887,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, sixteenth report, 1888 [C. 5455]",
+    "url": "https://archive.org/details/op1252285-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1888); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1887-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1887-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1887,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, sixteenth report, 1888 [C. 5455]",
+    "url": "https://archive.org/details/op1252285-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1888); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1889-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1889-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1889,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1889-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1889-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1889,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eighteenth report, 1890 [C. 6094]",
+    "url": "https://archive.org/details/op1252760-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1890); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1890-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1890-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1890,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, nineteenth report, 1891 [C. 6439]",
+    "url": "https://archive.org/details/op1252597-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1891); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1890-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1890-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1890,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, nineteenth report, 1891 [C. 6439]",
+    "url": "https://archive.org/details/op1252597-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1891); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1891-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twentieth report, 1892 [C. 6801]",
+    "url": "https://archive.org/details/op1252907-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1892); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1891-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1891-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1891,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twentieth report, 1892 [C. 6801]",
+    "url": "https://archive.org/details/op1252907-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1892); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1892-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1892-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1892,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-first report, 1893 [C. 7073]",
+    "url": "https://archive.org/details/op1253072-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1893); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1892-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1892-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1892,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-first report, 1893 [C. 7073]",
+    "url": "https://archive.org/details/op1253072-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1893); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1893-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1893-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1893,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-second report, 1894 [C. 7454]",
+    "url": "https://archive.org/details/op1253258-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1893-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1893-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1893,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-second report, 1894 [C. 7454]",
+    "url": "https://archive.org/details/op1253258-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1894); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1894-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1894-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1894-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1894,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-third report, 1895 [C. 7818]",
+    "url": "https://archive.org/details/op1253378-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1895); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1895-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1895-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1895-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1895,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fourth report, 1896 [C. 8153]",
+    "url": "https://archive.org/details/op1253508-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1896); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-dispensary-districts",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1896-dispensary-districts-2026-12-27.csv",
+   "areaType": "Dispensary district",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1896-dispensaries-union",
+   "name": "Dispensaries",
+   "csv": "data/census/derived/ireland-1896-dispensaries-union-2026-12-27.csv",
+   "areaType": "Poor law union",
+   "year": 1896,
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, twenty-fifth report, 1897 [C. 8599]",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1883-1897-sanitary-loans",
+   "name": "Sanitary loans sanctioned",
+   "csv": "data/census/derived/ireland-1883-1897-sanitary-loans-2026-12-27.csv",
+   "areaType": "Local authority",
+   "period": "1883 to 1897",
+   "provider": "Local Government Board for Ireland",
+   "source": {
+    "title": "Local Government Board for Ireland, eleventh to sixteenth and eighteenth to twenty-fifth reports, 1883 to 1897",
+    "url": "https://archive.org/details/op1253645-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1897); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  },
+  {
+   "id": "ireland-1885-illiterate-voters-westminster-constituency",
+   "name": "Illiterate voters",
+   "csv": "data/census/derived/ireland-1885-illiterate-voters-westminster-constituency-2026-12-27.csv",
+   "areaType": "Westminster constituency 1885",
+   "year": 1885,
+   "provider": "House of Commons",
+   "source": {
+    "title": "Return showing the number of illiterate voters who recorded their votes at the last general election in Ireland (H.C. 1886 (113), lii, 619)",
+    "url": "https://archive.org/details/op1251966-1001",
+    "licence": {
+     "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   }
+  }
+ ]
+}
