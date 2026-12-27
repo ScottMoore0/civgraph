@@ -19,6 +19,17 @@ const PROVINCES = ['Ulster', 'Munster', 'Leinster', 'Connaught'];
 
 /** @type {Record<string, string[]>} */
 export const LGB_SUMS = {
+  Men: ['Able_bodied_married_men', 'Able_bodied_other_men', 'Not_able_bodied_married_men', 'Not_able_bodied_other_men', 'Lunatics_and_idiots_men'],
+  Women: ['Able_bodied_married_women', 'Able_bodied_other_women', 'Not_able_bodied_married_women', 'Not_able_bodied_other_women', 'Lunatics_and_idiots_women'],
+  Children_under_15: ['Children_of_able_bodied_illegitimate', 'Children_of_able_bodied_other', 'Children_of_not_able_bodied_illegitimate', 'Children_of_not_able_bodied_other', 'Children_without_parents', 'Lunatics_and_idiots_children'],
+  In_workhouses: ['Men', 'Women', 'Children_under_15'],
+  In_institutions_all: ['Blind_men', 'Blind_women', 'Deaf_and_dumb_men', 'Deaf_and_dumb_women'],
+  Under_section_1: ['Men_disabled', 'Wives_of_men_disabled', 'Children_of_men_disabled', 'Men_sick_or_injured', 'Wives_of_men_sick', 'Children_of_men_sick', 'Women_disabled', 'Children_of_women_disabled_legitimate', 'Children_of_women_disabled_illegitimate',
+    'Women_sick_or_injured', 'Children_of_women_sick_legitimate', 'Children_of_women_sick_illegitimate', 'Widows_with_two_or_more_children', 'Children_of_widows', 'Lunatics_and_idiots_men', 'Lunatics_and_idiots_women', 'Lunatics_and_idiots_children'],
+  Outdoor_all_classes: ['Under_section_1', 'Not_under_section_1', 'Under_11_and_12_Vic_c_47', 'Orphans_and_deserted_children_at_nurse', 'Under_special_acts'],
+  ...Object.fromEntries(['at_start', 'new', 'treated'].map((w) => [`Hospital_cases_${w}`, ['Fever', 'Other', 'Injured'].map((c) => `${c}_cases_${w}`)])),
+  School_receipts_pounds: ['From_union_pounds', 'Parliamentary_grant_pounds'],
+  School_expenditure_pounds: ['Children_maintenance_pounds', 'Establishment_pounds', 'Loan_interest_pounds'],
   Persons_relieved: ['In_workhouse', 'Outdoor', 'In_institutions'],
   In_workhouse: ['Workhouse_at_start?', 'Births?', 'Admissions?'],
   Outdoor: ['Outdoor_at_start?', 'Outdoor_in_year?'],

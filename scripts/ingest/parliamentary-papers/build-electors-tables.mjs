@@ -156,8 +156,8 @@ export function tablesOf(r) {
     return [...figures, page, [added ? 'No total printed: the classes added' : '', l.note].filter(Boolean).join('; '), r.basis, `${paper.cite}`, `https://archive.org/details/${paper.item}-1001`];
   };
   const rest = [...r.columns, 'Page', 'Note', 'Register', 'Paper', 'Scan'];
-  if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: ['Geography', 'County', ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
-  if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: [r.areas === 'year' ? 'Year' : 'Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
+  if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: ['Geography', r.areas === 'province-year-part' ? 'Year' : 'County', ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
+  if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: [r.areas.endsWith('year') ? 'Year' : 'Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
   const counties = r.lines.filter((l) => / county$/.test(l.area));
   const boroughs = r.lines.filter((l) => !/ county$/.test(l.area));
   const name = (/** @type {Line} */ l) => l.area.replace(/ county$/, '');
@@ -221,7 +221,7 @@ function statistic(r, counties) {
 }
 
 /** Every table read, as text. */
-export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
 
 /** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {
