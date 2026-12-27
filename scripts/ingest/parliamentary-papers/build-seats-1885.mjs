@@ -107,7 +107,7 @@ export function outputs() {
     const seat = String(v['constituency']);
     const { votes, seats: members } = contest(seat);
     if ((votes > 0) !== (v['illiterate_voters'] !== '')) throw new Error(`${seat}: the return and the site do not agree on whether there was a contest`);
-    // The site's file of the Cork City contest gives one seat; the return and the two elected say two.
+    // The imported file of Cork City gives one seat; walker-seat-corrections.json puts it right later.
     const share = members === 1 && v['note'] !== 'Two seats' && votes ? percent(Number(v['illiterate_voters']), votes) : '';
     illiterate.push([seat, nameOf(seat), String(v['illiterate_voters']), votes ? String(votes) : '', share, String(v['page']), String(v['note'])]);
   }
