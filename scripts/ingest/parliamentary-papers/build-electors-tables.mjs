@@ -4,7 +4,7 @@
  * The House of Commons returns of electors in Ireland, 1825 to 1884, as tables, and the county figures as statistics.
  *
  * union-tables.txt holds, in the same form, the returns on the poor law unions, which have no map of their own here,
- * and lgb-tables.txt and lgb-money-tables.txt the poor relief tables of the Local Government Board.
+ * and the lgb files the poor relief tables of the Local Government Board.
  * electors-tables.txt holds every table as read from the page images, one block a table:
  *
  *   # table|year|areas|paper|what the electors were|its columns
@@ -221,7 +221,7 @@ function statistic(r, counties) {
 }
 
 /** Every table read, as text. */
-export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
 
 /** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {
