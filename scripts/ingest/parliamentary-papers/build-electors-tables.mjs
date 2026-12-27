@@ -13,7 +13,7 @@
  *   ! column|why the printed total, or a printed line, is not the sum of its parts
  *
  * A sum of money is 23.15.1 for £23 15s. 1d.; the files give it in pounds, 23.7542, which is exact to the penny.
- * Tons and hundredweights are written the same way, 23.15.3 for 23 tons 15¼ cwt: a quarter is 3 of 12.
+ * Tons and hundredweights are written the same way, 23.15.3 for 23 tons 15¼ cwt: a quarter is 3 of 12. An h at the end is half a penny.
  * "-" is a dash or nothing in the return (none), "." no figure printed, "?" one that could not be settled.
  * The run stops where a column does not add up to its printed total, or a line's classes to its electors, and
  * no "!" or note says why: so a misread figure cannot pass unseen, and a slip of the press is kept and named.
@@ -89,11 +89,11 @@ export function parseReturns(text) {
   return returns;
 }
 
-/** A figure as a number, and £ s. d. as pence. */
+/** A figure as a number, and £ s. d. as pence (an h is a halfpenny). */
 const number = (/** @type {string | undefined} */ f) => {
-  const [, pounds, s, d] = f?.match(/^(\d+)(?:\.(\d+)\.(\d+))?$/) ?? [];
+  const [, pounds, s, d, half] = f?.match(/^(\d+)(?:\.(\d+)\.(\d+)(h)?)?$/) ?? [];
   if (pounds === undefined) return 0;
-  return s === undefined ? Number(pounds) : Number(pounds) * 240 + Number(s) * 12 + Number(d);
+  return s === undefined ? Number(pounds) : Number(pounds) * 240 + Number(s) * 12 + Number(d) + (half ? 0.5 : 0);
 };
 const written = (/** @type {string} */ f) => (f === '-' ? '0' : /\.\d+\./.test(f) ? (number(f) / 240).toFixed(4) : f);
 /** The columns that are the sum of others on the line. @type {Record<string, string[]>} */
@@ -113,7 +113,7 @@ export function faults(r) {
     if (l.figures.length !== r.columns.length) out.push(`${r.table} ${l.area}: ${l.figures.length} figures for ${r.columns.length} columns`);
     if (seen.has(l.area)) out.push(`${r.table} ${l.area}: twice`);
     seen.add(l.area);
-    if (!l.figures.every((f) => /^(\d+(\.1?\d\.1?\d)?|[-.?])$/.test(f))) out.push(`${r.table} ${l.area}: not a figure`);
+    if (!l.figures.every((f) => /^(\d+(\.1?\d\.1?\dh?)?|[-.?])$/.test(f))) out.push(`${r.table} ${l.area}: not a figure`);
     const at = (/** @type {string} */ column) => l.figures[r.columns.indexOf(column)];
     for (const [column, parts] of Object.entries(SUMS)) {
       // A part ending in "?" is one that not every year, or every province, has.
