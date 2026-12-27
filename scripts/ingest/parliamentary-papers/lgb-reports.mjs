@@ -30,6 +30,8 @@ export const LGB_SUMS = {
   ...Object.fromEntries(['at_start', 'new', 'treated'].map((w) => [`Hospital_cases_${w}`, ['Fever', 'Other', 'Injured'].map((c) => `${c}_cases_${w}`)])),
   School_receipts_pounds: ['From_union_pounds', 'Parliamentary_grant_pounds'],
   School_expenditure_pounds: ['Children_maintenance_pounds', 'Establishment_pounds', 'Loan_interest_pounds'],
+  Vaccinated_in_workhouses: ['Workhouse_successful', 'Workhouse_unsuccessful'],
+  Vaccinated: ['Vaccinated_in_workhouses', 'Vaccinated_in_dispensary_districts'],
   Persons_relieved: ['In_workhouse', 'Outdoor', 'In_institutions'],
   In_workhouse: ['Workhouse_at_start?', 'Births?', 'Admissions?'],
   Outdoor: ['Outdoor_at_start?', 'Outdoor_in_year?'],
