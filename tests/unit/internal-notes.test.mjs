@@ -41,6 +41,31 @@ test('fields for the owner only go, at any depth; what has none is the same valu
   assert.equal(publicText('{"id": "a"}'), '{"id": "a"}', 'its text is not written again');
 });
 
+/** A folder on somebody's computer: any drive letter, /home or /Users. Not the rule's own pattern. */
+const FOLDER = /(?<![A-Za-z0-9%])[A-Za-z]:(?:\\|\/(?!\/))|(?<![\w./:-])\/(?:home|Users)\//;
+/** @param {unknown} value @returns {string[]} every text in a record that names one */
+const folders = (value) => (typeof value === 'string' ? [value].filter((v) => FOLDER.test(v))
+  : value && typeof value === 'object' ? Object.values(value).flatMap(folders) : []);
+
+test("a path on a computer goes, whatever the drive and whoever's it is; a web address stays", () => {
+  assert.deepEqual(publicValue({ a: ['Z:/WIP_Staff/x.shp', 'b'], b: 'I:\\lca\\1.doc', c: '/home/me/x', d: '/Users/me/x', e: 'https://civgraph.net/home/x', f: 'data/maps/x.fgb', g: '/browse/maps/x' }),
+    { a: ['b'], e: 'https://civgraph.net/home/x', f: 'data/maps/x.fgb', g: '/browse/maps/x' });
+});
+
+test('no public layer or map record names a folder on a computer', () => {
+  const read = (/** @type {string} */ file) => JSON.parse(readFileSync(file, 'utf8'));
+  const { layers, ...renderRest } = read('render/metadata/maps-test.json');
+  const { maps, ...catalogueRest } = read('data/database/maps.json');
+  assert.ok(layers.length > 1000 && maps.length > 1000);
+  // As the loader writes each record (TableWriter), and so as /_api/layers and /_api/catalogue answer.
+  for (const record of [...layers, ...maps, renderRest, catalogueRest]) {
+    assert.deepEqual(folders(JSON.parse(publicText(JSON.stringify(record)))), [], record.id);
+  }
+  // None of ours in the files themselves: only two publishers' own attribute values.
+  const held = [...layers, ...maps].filter((r) => folders(r).length).map((r) => r.id).sort();
+  assert.deepEqual(held, ['designated-lca-vector', 'opw-fsu-catchments-gauged-vector']);
+});
+
 test('the loader writes no working note, and the scan finds one that got in another way', () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'civgraph-notes-'));
   const db = createDatabase(path.join(dir, 'records.sqlite'));

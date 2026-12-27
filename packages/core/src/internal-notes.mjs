@@ -20,9 +20,10 @@ export const INTERNAL_FIELDS = Object.freeze(['licenceReview', 'hiddenReason']);
 const DATE = String.raw`(?:\d{1,2} [A-Z][a-z]+ \d{4}|\d{4}-\d{2}-\d{2})`;
 const JOB = String.raw`\b(?:w\d{2}-[a-z][\w-]*|research-[A-Za-z]+\d?(?:-[a-z])?(?: [A-Z]{2}-[A-Z0-9]+)?(?=,))`;
 const OWNER = String.raw`\b[Oo]wner(?:['’]s)?[ -](?:decision|decided|ruling|approv|instruction|rule\b|review|permission)|[(;] ?owner, (?:\d|D\d)|\brepository owner\b|\b(?:is for|until|approved by) the owner\b(?!['’]s photo)`;
-const PATH = String.raw`\b[C-H]:[\\/]{1,2}[A-Za-z]`;
+// Any drive letter (not the end of "https:/"), or a user's folder; a publisher's own paths too (OPW, NIEA).
+const PATH = String.raw`(?:(?<![A-Za-z0-9%])[A-Za-z]:(?:\\{1,2}|/(?!/))[A-Za-z]|(?<![\w./:-])/(?:home|Users)/[\w.])`;
 
-/** A value that is only a path on a computer: its field goes. */
+/** A value that is only a path on a computer: its field, or its place in a list, goes. */
 const LOCAL_PATH = new RegExp(`^${PATH}`);
 
 /** Anything that is a working note: what publicNote takes out, and what must not be in public data. */
@@ -92,8 +93,8 @@ export function publicNote(text) {
 export function publicValue(value) {
   if (typeof value === 'string') return /** @type {T} */ (publicNote(value));
   if (Array.isArray(value)) {
-    const out = value.map(publicValue);
-    return out.some((v, i) => v !== value[i]) ? /** @type {T} */ (out) : value;
+    const out = value.filter((v) => !(typeof v === 'string' && LOCAL_PATH.test(v))).map(publicValue);
+    return out.length !== value.length || out.some((v, i) => v !== value[i]) ? /** @type {T} */ (out) : value;
   }
   if (!value || typeof value !== 'object') return value;
   let changed = false;
