@@ -18,6 +18,7 @@ import { backlinkGroups } from './links.js';
  * @typedef {{ relation?: 'from' | 'to', name?: string, officeSlug?: string, date?: string, citations?: OfficeCitation[] }} OfficeRename
  * @typedef {{ personSlug?: string, name?: string, role?: string, start?: string, startBy?: string, end?: string, held?: string,
  *   inPostBy?: string, stillInPost?: string, note?: string, began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
+ * @typedef {{ dissolved?: string, until?: string, abolished?: boolean, replacedBy?: string, commissioners?: { name?: string, personSlug?: string }[], citations?: OfficeCitation[] }} OfficeDissolution
  * @typedef {object} OfficeRecord
  * @property {string} [slug]
  * @property {string} [title]
@@ -34,6 +35,7 @@ import { backlinkGroups } from './links.js';
  * @property {OfficeHolder[]} [holders]
  * @property {{ name?: string, note?: string }[]} [nameHistory]
  * @property {OfficeRename[]} [renames]   the department renames that join this title to the one before and after it
+ * @property {OfficeDissolution[]} [dissolutions]   when the state dissolved the office's body, and who took its place
  * @property {OfficeCitation[]} [sources]
  * @typedef {import('./links.js').RecordLinks} RecordLinks
  */
@@ -69,6 +71,8 @@ export function officeBody(record, { canonical, links } = {}) {
   const holderRefs = holders.map((h) => (h.citations || []).map((c) => refs.cite({ label: c.title, url: c.url, note: c.note })));
   const renames = record.renames || [];
   const renameRefs = renames.map((r) => (r.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
+  const dissolutions = record.dissolutions || [];
+  const dissolutionRefs = dissolutions.map((d) => (d.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
   for (const s of record.sources || []) refs.cite({ label: s.title, url: s.url });
   const person = (/** @type {OfficeHolder} */ h) => (h.personSlug ? link(recordPagePath('persons', h.personSlug), h.name || h.personSlug) : h.name || '');
 
@@ -122,6 +126,24 @@ export function officeBody(record, { canonical, links } = {}) {
     ]),
   });
 
+  // Who took the place of a dissolved council: the commissioners a source names, or that it names none.
+  const replacedBy = (/** @type {OfficeDissolution} */ d) => {
+    if (d.replacedBy === 'county-council') return 'County council';
+    if (!d.commissioners?.length) return 'Commissioner, not named in the source';
+    return html`Commissioner: ${d.commissioners.map((c, i) => html`${i ? ', ' : ''}${c.personSlug ? link(recordPagePath('persons', c.personSlug), c.name || c.personSlug) : c.name || ''}`)}`;
+  };
+  const dissolutionTable = dataTable({
+    label: 'Dissolutions',
+    cards: true,
+    columns: [{ label: 'Dissolved', rowHeader: true }, { label: 'Until' }, { label: 'Replaced by' }, { label: 'Source' }],
+    rows: dissolutions.map((d, i) => [
+      dateText(d.dissolved),
+      html`${d.until ? dateText(d.until) : ''}${d.abolished ? html` <span class="cg-muted">(abolished)</span>` : ''}`,
+      replacedBy(d),
+      refMarks(dissolutionRefs[i]),
+    ]),
+  });
+
   const facts = statements({
     groups: [{
       property: 'officeholder',
@@ -142,6 +164,7 @@ export function officeBody(record, { canonical, links } = {}) {
     infobox: box,
     main: [
       recordSection({ id: 'holders', title: 'Holders', count: holders.length || null, body: holderTable }),
+      recordSection({ id: 'dissolutions', title: 'Dissolutions', count: dissolutions.length || null, body: dissolutionTable }),
       recordSection({ id: 'names', title: 'Other names', count: record.nameHistory?.length || null, body: names }),
       recordSection({ id: 'renames', title: 'Renames', count: renames.length || null, body: renameTable }),
     ],

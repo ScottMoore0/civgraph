@@ -79,10 +79,18 @@ function main() {
   let missingPeople = 0;
   // the offices that get a page: a rename links to the title before or after only where it has one
   const withPage = new Set(model.offices.filter((o) => (index.tenuresByOffice.get(o.id) || []).length).map((o) => o.id));
+  // a body the state dissolved has one page at least: an office no one is recorded in, where none of its offices has a holder
+  /** @type {Map<string, string>} */
+  const dissolutionPage = new Map();
+  for (const office of model.offices) {
+    if (index.institutionById.get(office.institution)?.dissolutions && !model.offices.some((o) => o.institution === office.institution && withPage.has(o.id))
+      && !dissolutionPage.has(office.institution)) dissolutionPage.set(office.institution, office.id);
+  }
+  for (const id of dissolutionPage.values()) withPage.add(id);
   const renamesDoc = { renames: model.officesDoc.renames || [] };
   for (const office of model.offices) {
     const tenures = index.tenuresByOffice.get(office.id) || [];
-    if (!tenures.length) continue;
+    if (!withPage.has(office.id)) continue;
     const institution = index.institutionById.get(office.institution) || /** @type {Partial<Institution>} */ ({});
     const partyId = office.partyId || institution.partyId;
     const partySlug = partyId ? slugOfParty(partyId) : null;
@@ -107,7 +115,7 @@ function main() {
       slug: office.id,
       type: 'office',
       title: office.name,
-      subtitle: [institution.name, `${holders.length} holder record${holders.length === 1 ? '' : 's'}`, firstYear ? (firstYear === lastYear ? `${firstYear}` : `${firstYear}–${lastYear}`) : null].filter(Boolean).join(' / '),
+      subtitle: [institution.name, holders.length ? `${holders.length} holder record${holders.length === 1 ? '' : 's'}` : null, firstYear ? (firstYear === lastYear ? `${firstYear}` : `${firstYear}–${lastYear}`) : null].filter(Boolean).join(' / '),
       institution: institution.name,
       // a council's committees wait behind a button of the offices list (site/browse/lists.js)
       councilCommittee: office.kind === 'council-committee' || undefined,
@@ -116,7 +124,7 @@ function main() {
       kind: (office.kind === 'official' && OFFICERS_OF[String(institution.kind)]) || KIND_LABELS[office.kind] || office.kind,
       party: partySlug ? partyTitle(partySlug) : undefined,
       partySlug: partySlug || undefined,
-      holderCount: holders.length,
+      holderCount: holders.length || undefined,
       firstYear, lastYear,
       browseUrl: `/browse/offices/${encodeURIComponent(office.id)}`,
     });
@@ -128,6 +136,12 @@ function main() {
       renames: renamesOfOffice(renamesDoc, office.id).map((r) => compact({
         relation: r.relation, name: r.name, officeSlug: r.office && withPage.has(r.office) ? r.office : undefined, date: r.date,
         citations: r.rename.citations.map((c) => compact({ title: c.title, url: c.url })),
+      })),
+      // when the state dissolved the body and who took its place, on every office of it but its committees
+      dissolutions: office.kind === 'council-committee' ? undefined : (institution.dissolutions || []).map((d) => compact({
+        dissolved: d.dissolved, until: d.restored || d.abolished, abolished: d.abolished ? true : undefined, replacedBy: d.replacedBy,
+        commissioners: (d.commissioners || []).map((c) => compact({ name: c.name, personSlug: c.personId ? persons.get(c.personId)?.slug : undefined })),
+        citations: d.citations.map((c) => compact({ title: c.title, url: c.url })),
       })),
       note: office.note,
       existed: formatSpan(office.start, office.end) || undefined,

@@ -247,3 +247,18 @@ test('Louth County Council: a member whose death the minutes report in 1923 is n
   assert.deepEqual([murphy.start, murphy.began, murphy.stillInPostOn], ['1913-07-24', 'co-opted', '1923']);
   assert.match(murphy.note, /Reported dead: 3 December 1923$/);
 });
+
+test('Inishowen Rural District Council: the 45 of the printed list, four co-opted, a chairman and a vice-chairman at a time', () => {
+  const c = 'inishowen-rural-district-council';
+  const members = tenures.filter((t) => t.officeId === `councillor-${c}`);
+  assert.equal(members.filter((t) => t.startBy === '1915-03-08').length, 45);
+  assert.deepEqual(members.filter((t) => t.start).map((t) => t.note), ['In place of: William Quigley', 'In place of: Patrick McConalogue', "In place of: Patrick O'Doherty", 'In place of: Daniel McCarron']);
+  assert.deepEqual(sitting(`chair-${c}`, '1917-06-01').map((t) => names.get(t.personId)), ["William Joseph O'Donnell"]);
+});
+
+test('Ardee Corporation: one portreeve at a time, 1769 to 1841; the terms of two names shared by several burgesses are left out', () => {
+  const terms = tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation').sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
+  terms.slice(1).forEach((t, i) => assert.ok((terms[i].end || '') <= (t.start || ''), t.id));
+  assert.equal(terms.length, 18);
+  assert.deepEqual(['1778-10-01', '1784-10-01'].flatMap((d) => sitting('portreeve-ardee-corporation', d)), []);
+});

@@ -238,6 +238,15 @@ Added 26 December 2026 (owner instruction, stream w68-minute-books). `scripts/in
 - **Notes** are fields of fixed forms: `Elected for: X`, `Additional member`, `In place of: X`, `Named by: grand jury`, `Representative of X Rural District Council` (as in the council directories), `Reported dead: D`, `Seat vacant: D`, `Became chairman: D`.
 - **Towns** (added the same day): Dundalk, Drogheda, Limerick Corporation, the two rural districts of Ballinasloe, and Ballinasloe Town Commissioners from 1841 to 1887. From 1860 a third of the commissioners were elected every October, so a term is three yearly rounds, and a man put up and not elected in between has two terms.
 - **A meeting without a date.** Where the page that dates a meeting is not in the book, its facts are `startBy` the next dated meeting, and the citation names the meeting in words ("the first meeting after the election of 4 June 1914").
+- **27 December 2026.** Inishowen Rural District Council, 1915 to 1918; the portreeves, recorders and town clerks of Ardee Corporation from 1769 to 1841 (a portreeve is elected on 23 April and sworn on 29 September: his term runs from one swearing to the next); and the commissioner who replaced Leitrim County Council in 1923.
+
+## Councils the state dissolved (27 December 2026)
+
+`data/facts/council-dissolutions.json`, loaded by `scripts/ingest/facts/import_council_dissolutions.py` (the `council-dissolutions` step of the `facts` plugin) into `dissolutions` of an institution in `data/offices/offices.json` (owner, 27 December 2026).
+
+- **Fields.** `dissolved`; `restored` (an elected body returned) or `abolished`; `replacedBy`, a commissioner or the county council; `commissioners`, those a source names, with the person Civgraph holds where he is registered; `citations`. Without `commissioners`, the sources read name none, and the page says so.
+- **Source.** The table of local authorities dissolved since 1922 in Matthew Potter, The Municipal Revolution in Ireland (2011), pp. 444-445. Days, months and commissioners are from the pages cited beside it. The bodies of the table that Civgraph has no institution of are in `notHeld`.
+- **Pages.** Every office of the body shows them, but its committees. A body with no holder recorded has one page for them.
 - **Shared with the directories**: `council_facts.py` has what this importer and `import_council_directories.py` both do (registering a person on his terms, the offices without dates, the writing).
 - **Not taken**: members named by surname only, unless one man of the name sat before and after; peers named only by title, unless Civgraph holds them; two men of one name whom the minutes do not tell apart; causes of a vacancy; staff other than the secretary; committees.
 
