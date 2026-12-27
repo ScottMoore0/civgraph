@@ -74,3 +74,11 @@ test('ELTAB-07 the workhouses held in the year what their unions together report
   assert.match(String(file.find((l) => l.startsWith('1859,'))), /,7,.*eleventh report, 1883 \[C\. 3581\]/);
   assert.match(String(file.find((l) => l.startsWith('1896,'))), /,10,.*twenty-fifth report, 1897 \[C\. 8599\]/);
 });
+
+test('ELTAB-08 the four tables of 1896 and 1897 hold every union, or every district and scheme, the report lists', () => {
+  const sizes = ['1897-labourers-cottages-union', '1896-unsound-mind-union', '1897-children-at-nurse-union', '1896-infectious-disease-district'].map((name) => [table(name).lines.length, table(name).totals.length]);
+  assert.deepEqual(sizes, [[111, 4], [159, 4], [159, 4], [37, 2]]);
+  // Unions are spelled one way in every table of the reports.
+  const names = new Set(table('1882-poor-relief-union').lines.map((l) => l.area));
+  assert.deepEqual(returns.filter((r) => r.paper.startsWith('lgb-') && r.areas === 'union-part').flatMap((r) => r.lines.filter((l) => !names.has(l.area)).map((l) => `${r.table} ${l.area}`)), []);
+});

@@ -35,4 +35,7 @@ export const LGB_SUMS = {
   Cases: PROVINCES.map((p) => `${p}_cases`),
   Ireland_pounds: PROVINCES.map((p) => `${p}_pounds`),
   Emigrants: ['Men', 'Women', 'Children_under_15'],
+  Lunatics_and_idiots: ['Lunatics_and_idiots_men', 'Lunatics_and_idiots_women'],
+  Children_at_nurse: ['Boys', 'Girls'],
+  Cases_notified: ['Smallpox', 'Diphtheria', 'Membranous_croup', 'Erysipelas', 'Scarlet_fever', 'Typhus', 'Typhoid', 'Enteric_fever', 'Continued_fever', 'Puerperal_fever', 'Other_diseases'],
 };
