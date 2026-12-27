@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the councils' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the person, stillInPostOn the last of an unbroken run of the councils read. Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).",
+ "description": "Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the councils' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1769 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the person, stillInPostOn the last of an unbroken run of the councils read. Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).",
  "tenures": [
   {
    "id": "alderman-drogheda-corporation:944102:1842-10-25",
@@ -7577,6 +7577,101 @@
    ]
   },
   {
+   "id": "chair-inishowen-rural-district-council:943944:by-1915-03-08",
+   "personId": "943944",
+   "officeId": "chair-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1916-06-01",
+   "note": "Reported dead: 10 July 1916",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 67, image 70)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "67",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1915, RDC/5/1/9 part A, p. 67, image 70",
+     "fact": "RDC-5-1-9-part-A-70@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1916 (Donegal County Archives, RDC/5/1/9 part D, p. 331, image 8)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ax5d1ebn/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partd.pdf",
+     "page": "331",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1916, RDC/5/1/9 part D, p. 331, image 8",
+     "fact": "RDC-5-1-9-part-D-8@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 10 July 1916 (Donegal County Archives, RDC/5/1/9 part D, p. 353, image 30)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ax5d1ebn/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partd.pdf",
+     "page": "353",
+     "citation": "Minutes of Inishowen Rural District Council, 10 July 1916, RDC/5/1/9 part D, p. 353, image 30",
+     "fact": "RDC-5-1-9-part-D-30@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chair-inishowen-rural-district-council:943922:1916-09-11",
+   "personId": "943922",
+   "officeId": "chair-inishowen-rural-district-council",
+   "start": "1916-09-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "stillInPostOn": "1918-01-14",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 September 1916 (Donegal County Archives, RDC/5/1/10 part A, p. 3, image 9)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ljmkdngs/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_parta.pdf",
+     "page": "3",
+     "citation": "Minutes of Inishowen Rural District Council, 11 September 1916, RDC/5/1/10 part A, p. 3, image 9",
+     "fact": "RDC-5-1-10-part-A-9@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1917 (Donegal County Archives, RDC/5/1/10 part B, p. 221, image 130)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/qujbvjd2/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partb.pdf",
+     "page": "221",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1917, RDC/5/1/10 part B, p. 221, image 130",
+     "fact": "RDC-5-1-10-part-B-130@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 14 January 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 353, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "353",
+     "citation": "Minutes of Inishowen Rural District Council, 14 January 1918, RDC/5/1/10 part D, p. 353, image 1",
+     "fact": "RDC-5-1-10-part-D-1@w68-minute-books"
+    }
+   ]
+  },
+  {
    "id": "chair-kilmallock-rural-district-council:940015:by-1899-04-22",
    "personId": "940015",
    "officeId": "chair-kilmallock-rural-district-council",
@@ -12145,6 +12240,73 @@
      "page": "610",
      "citation": "Minutes of Drogheda Rural District Council, 4 February 1922, RDC_DRO_MB_1_010 part B, p. 610, image 25L",
      "fact": "RDC-DRO-MB-1-010-part-B-25L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "clerk-inishowen-rural-district-council:943949:by-1915-03-08",
+   "personId": "943949",
+   "officeId": "clerk-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-01-14",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 10, image 15)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "10",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 10, image 15",
+     "fact": "RDC-5-1-9-part-A-15@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 14 January 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 362, image 10)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "362",
+     "citation": "Minutes of Inishowen Rural District Council, 14 January 1918, RDC/5/1/10 part D, p. 362, image 10",
+     "fact": "RDC-5-1-10-part-D-10@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "commissioner-leitrim:941062:1923-05-30",
+   "personId": "941062",
+   "officeId": "commissioner-leitrim",
+   "start": "1923-05-30",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1924-07-01",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Leitrim County Council, 12 June 1923 (Leitrim County Library, Leitrim County Council Minute Book, May 1920 - July 1924, p. 334, image 393)",
+     "publisher": "Leitrim County Library",
+     "url": "https://leitrimdoc.ie/wp-content/uploads/2023/04/Leitrim-Council-Minute-Book_May1920-July1924.pdf",
+     "page": "334",
+     "citation": "Minutes of Leitrim County Council, 12 June 1923, Leitrim County Council Minute Book, May 1920 - July 1924, p. 334, image 393",
+     "fact": "Leitrim-County-Council-Minute-Book-May-1920-July-1924-393@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Leitrim County Council, 1 July 1924 (Leitrim County Library, Leitrim County Council Minute Book, May 1920 - July 1924, p. 470, image 529)",
+     "publisher": "Leitrim County Library",
+     "url": "https://leitrimdoc.ie/wp-content/uploads/2023/04/Leitrim-Council-Minute-Book_May1920-July1924.pdf",
+     "page": "470",
+     "citation": "Minutes of Leitrim County Council, 1 July 1924, Leitrim County Council Minute Book, May 1920 - July 1924, p. 470, image 529",
+     "fact": "Leitrim-County-Council-Minute-Book-May-1920-July-1924-529@w68-minute-books"
     }
    ]
   },
@@ -47713,6 +47875,1692 @@
    ]
   },
   {
+   "id": "councillor-inishowen-rural-district-council:943900:by-1915-03-08",
+   "personId": "943900",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943901:by-1915-03-08",
+   "personId": "943901",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943902:by-1915-03-08",
+   "personId": "943902",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943903:by-1915-03-08",
+   "personId": "943903",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943904:by-1915-03-08",
+   "personId": "943904",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943905:by-1915-03-08",
+   "personId": "943905",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943906:by-1915-03-08",
+   "personId": "943906",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943907:by-1915-03-08",
+   "personId": "943907",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943908:by-1915-03-08",
+   "personId": "943908",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943909:by-1915-03-08",
+   "personId": "943909",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943910:by-1915-03-08",
+   "personId": "943910",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943911:by-1915-03-08",
+   "personId": "943911",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943912:by-1915-03-08",
+   "personId": "943912",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943913:by-1915-03-08",
+   "personId": "943913",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943914:by-1915-03-08",
+   "personId": "943914",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943915:by-1915-03-08",
+   "personId": "943915",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943916:by-1915-03-08",
+   "personId": "943916",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943917:by-1915-03-08",
+   "personId": "943917",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943918:by-1915-03-08",
+   "personId": "943918",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943919:by-1915-03-08",
+   "personId": "943919",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943920:by-1915-03-08",
+   "personId": "943920",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943921:by-1915-03-08",
+   "personId": "943921",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-02-11",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943922:by-1915-03-08",
+   "personId": "943922",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-01-14",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 14 January 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 353, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "353",
+     "citation": "Minutes of Inishowen Rural District Council, 14 January 1918, RDC/5/1/10 part D, p. 353, image 1",
+     "fact": "RDC-5-1-10-part-D-1@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943923:by-1915-03-08",
+   "personId": "943923",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1918-01-14",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 14 January 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 353, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "353",
+     "citation": "Minutes of Inishowen Rural District Council, 14 January 1918, RDC/5/1/10 part D, p. 353, image 1",
+     "fact": "RDC-5-1-10-part-D-1@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943924:by-1915-03-08",
+   "personId": "943924",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-26",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 26 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 328, image 109)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "328",
+     "citation": "Minutes of Inishowen Rural District Council, 26 November 1917, RDC/5/1/10 part C, p. 328, image 109",
+     "fact": "RDC-5-1-10-part-C-109@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943925:by-1915-03-08",
+   "personId": "943925",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943926:by-1915-03-08",
+   "personId": "943926",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943927:by-1915-03-08",
+   "personId": "943927",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943928:by-1915-03-08",
+   "personId": "943928",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943929:by-1915-03-08",
+   "personId": "943929",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943930:by-1915-03-08",
+   "personId": "943930",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943931:by-1915-03-08",
+   "personId": "943931",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-11-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 November 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 309, image 90)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "309",
+     "citation": "Minutes of Inishowen Rural District Council, 12 November 1917, RDC/5/1/10 part C, p. 309, image 90",
+     "fact": "RDC-5-1-10-part-C-90@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943932:by-1915-03-08",
+   "personId": "943932",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-10-08",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 October 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 287, image 67)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "287",
+     "citation": "Minutes of Inishowen Rural District Council, 8 October 1917, RDC/5/1/10 part C, p. 287, image 67",
+     "fact": "RDC-5-1-10-part-C-67@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943933:by-1915-03-08",
+   "personId": "943933",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-08-13",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 13 August 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 265, image 45)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "265",
+     "citation": "Minutes of Inishowen Rural District Council, 13 August 1917, RDC/5/1/10 part C, p. 265, image 45",
+     "fact": "RDC-5-1-10-part-C-45@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943934:by-1915-03-08",
+   "personId": "943934",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-08-13",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 13 August 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 265, image 45)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "265",
+     "citation": "Minutes of Inishowen Rural District Council, 13 August 1917, RDC/5/1/10 part C, p. 265, image 45",
+     "fact": "RDC-5-1-10-part-C-45@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943935:by-1915-03-08",
+   "personId": "943935",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-07-09",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 9 July 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 243, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "243",
+     "citation": "Minutes of Inishowen Rural District Council, 9 July 1917, RDC/5/1/10 part C, p. 243, image 23",
+     "fact": "RDC-5-1-10-part-C-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943936:by-1915-03-08",
+   "personId": "943936",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-05-14",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 14 May 1917 (Donegal County Archives, RDC/5/1/10 part B, p. 199, image 102)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/qujbvjd2/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partb.pdf",
+     "page": "199",
+     "citation": "Minutes of Inishowen Rural District Council, 14 May 1917, RDC/5/1/10 part B, p. 199, image 102",
+     "fact": "RDC-5-1-10-part-B-102@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943937:by-1915-03-08",
+   "personId": "943937",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1917-02-12",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 February 1917 (Donegal County Archives, RDC/5/1/10 part B, p. 133, image 36)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/qujbvjd2/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partb.pdf",
+     "page": "133",
+     "citation": "Minutes of Inishowen Rural District Council, 12 February 1917, RDC/5/1/10 part B, p. 133, image 36",
+     "fact": "RDC-5-1-10-part-B-36@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943938:by-1915-03-08",
+   "personId": "943938",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1916-11-27",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 27 November 1916 (Donegal County Archives, RDC/5/1/10 part A, p. 62, image 68)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ljmkdngs/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_parta.pdf",
+     "page": "62",
+     "citation": "Minutes of Inishowen Rural District Council, 27 November 1916, RDC/5/1/10 part A, p. 62, image 68",
+     "fact": "RDC-5-1-10-part-A-68@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943939:by-1915-03-08",
+   "personId": "943939",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943940:by-1915-03-08",
+   "personId": "943940",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1915-07-12",
+   "note": "Reported dead: 10 January 1916",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 July 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 89, image 102)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "89",
+     "citation": "Minutes of Inishowen Rural District Council, 12 July 1915, RDC/5/1/9 part A, p. 89, image 102",
+     "fact": "RDC-5-1-9-part-A-102@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 10 January 1916 (Donegal County Archives, RDC/5/1/9 part C, p. 223, image 12)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/tlid3oud/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partc.pdf",
+     "page": "223",
+     "citation": "Minutes of Inishowen Rural District Council, 10 January 1916, RDC/5/1/9 part C, p. 223, image 12",
+     "fact": "RDC-5-1-9-part-C-12@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943941:by-1915-03-08",
+   "personId": "943941",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "note": "Elected for: Whitecastle; Reported dead: 12 April 1915",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 April 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 23, image 28)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "23",
+     "citation": "Minutes of Inishowen Rural District Council, 12 April 1915, RDC/5/1/9 part A, p. 23, image 28",
+     "fact": "RDC-5-1-9-part-A-28@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943942:by-1915-03-08",
+   "personId": "943942",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1915-12-13",
+   "note": "Elected for: Castlecary; Reported dead: 9 July 1917",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 13 December 1915 (Donegal County Archives, RDC/5/1/9 part B, p. 199, image 104)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iaeg5ikv/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partb.pdf",
+     "page": "199",
+     "citation": "Minutes of Inishowen Rural District Council, 13 December 1915, RDC/5/1/9 part B, p. 199, image 104",
+     "fact": "RDC-5-1-9-part-B-104@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 9 July 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 243, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "243",
+     "citation": "Minutes of Inishowen Rural District Council, 9 July 1917, RDC/5/1/10 part C, p. 243, image 23",
+     "fact": "RDC-5-1-10-part-C-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943943:by-1915-03-08",
+   "personId": "943943",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1917-06-01",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "note": "Seat vacant: 1 June 1917",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 222, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "222",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1917, RDC/5/1/10 part C, p. 222, image 1",
+     "fact": "RDC-5-1-10-part-C-1@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943944:by-1915-03-08",
+   "personId": "943944",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1915-03-08",
+   "stillInPostOn": "1916-06-01",
+   "note": "Elected for: Gleneely; Reported dead: 10 July 1916",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 8 March 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 1, image 6)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "1",
+     "citation": "Minutes of Inishowen Rural District Council, 8 March 1915, RDC/5/1/9 part A, p. 1, image 6",
+     "fact": "RDC-5-1-9-part-A-6@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1916 (Donegal County Archives, RDC/5/1/9 part D, p. 331, image 8)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ax5d1ebn/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partd.pdf",
+     "page": "331",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1916, RDC/5/1/9 part D, p. 331, image 8",
+     "fact": "RDC-5-1-9-part-D-8@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 10 July 1916 (Donegal County Archives, RDC/5/1/9 part D, p. 353, image 30)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ax5d1ebn/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partd.pdf",
+     "page": "353",
+     "citation": "Minutes of Inishowen Rural District Council, 10 July 1916, RDC/5/1/9 part D, p. 353, image 30",
+     "fact": "RDC-5-1-9-part-D-30@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943945:1915-04-12",
+   "personId": "943945",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": "1915-04-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "stillInPostOn": "1918-02-11",
+   "note": "In place of: William Quigley",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 12 April 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 23, image 28)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "23",
+     "citation": "Minutes of Inishowen Rural District Council, 12 April 1915, RDC/5/1/9 part A, p. 23, image 28",
+     "fact": "RDC-5-1-9-part-A-28@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943946:1917-06-01",
+   "personId": "943946",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": "1917-06-01",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "stillInPostOn": "1918-02-11",
+   "note": "In place of: Patrick McConalogue",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 222, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "222",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1917, RDC/5/1/10 part C, p. 222, image 1",
+     "fact": "RDC-5-1-10-part-C-1@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943947:1917-06-01",
+   "personId": "943947",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": "1917-06-01",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "stillInPostOn": "1918-02-11",
+   "note": "In place of: Patrick O'Doherty",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 222, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "222",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1917, RDC/5/1/10 part C, p. 222, image 1",
+     "fact": "RDC-5-1-10-part-C-1@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "councillor-inishowen-rural-district-council:943948:1917-07-09",
+   "personId": "943948",
+   "officeId": "councillor-inishowen-rural-district-council",
+   "start": "1917-07-09",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "co-opted",
+   "ended": null,
+   "stillInPostOn": "1918-02-11",
+   "note": "In place of: Daniel McCarron",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 9 July 1917 (Donegal County Archives, RDC/5/1/10 part C, p. 243, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/c0kbp3rb/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partc.pdf",
+     "page": "243",
+     "citation": "Minutes of Inishowen Rural District Council, 9 July 1917, RDC/5/1/10 part C, p. 243, image 23",
+     "fact": "RDC-5-1-10-part-C-23@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 11 February 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 375, image 23)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "375",
+     "citation": "Minutes of Inishowen Rural District Council, 11 February 1918, RDC/5/1/10 part D, p. 375, image 23",
+     "fact": "RDC-5-1-10-part-D-23@w68-minute-books"
+    }
+   ]
+  },
+  {
    "id": "councillor-leitrim:941003:by-1911-06-12",
    "personId": "941003",
    "officeId": "councillor-leitrim",
@@ -70127,8 +71975,8 @@
    ]
   },
   {
-   "id": "councillor-limerick-county:131601:by-1945-06-28",
-   "personId": "131601",
+   "id": "councillor-limerick-county:101228:by-1945-06-28",
+   "personId": "101228",
    "officeId": "councillor-limerick-county",
    "start": null,
    "startPrecision": null,
@@ -70139,7 +71987,7 @@
    "startBy": "1945-06-28",
    "stillInPostOn": "1967-07-12",
    "note": "Elected for: Bruff; Reported dead: 16 August 1971",
-   "matchedBy": "the person Civgraph holds: the council, the area (Bruff) and the elections of 28 June 1960 and 28 June 1967, in the minutes and on the site",
+   "matchedBy": "the person Civgraph holds: the council, the area (Bruff), the elections of 28 June 1960 and 28 June 1967, and his death in August 1971, reported to the council on 16 August as Deputy Clohessy's; the owner's answer of 27 Dec 2026 to question 131",
    "citations": [
     {
      "kind": "official",
@@ -94851,6 +96699,636 @@
    ]
   },
   {
+   "id": "portreeve-ardee-corporation:943970:by-1769-09-28",
+   "personId": "943970",
+   "officeId": "portreeve-ardee-corporation",
+   "start": null,
+   "startPrecision": null,
+   "end": "1769-09-29",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "term-ended",
+   "startBy": "1769-09-28",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 28 September 1769 (Louth County Archives, AC_MB_1_4, p. 1, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "1",
+     "citation": "Minutes of Ardee Corporation, 28 September 1769, AC_MB_1_4, p. 1, image 5R",
+     "fact": "AC-MB-1-4-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1769 (Louth County Archives, AC_MB_1_4, p. 1, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "1",
+     "citation": "Minutes of Ardee Corporation, 29 September 1769, AC_MB_1_4, p. 1, image 5R",
+     "fact": "AC-MB-1-4-5R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943971:1769-09-29",
+   "personId": "943971",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1769-09-29",
+   "startPrecision": "day",
+   "end": "1770-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1769 (Louth County Archives, AC_MB_1_4, p. 1, image 5R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "1",
+     "citation": "Minutes of Ardee Corporation, 29 September 1769, AC_MB_1_4, p. 1, image 5R",
+     "fact": "AC-MB-1-4-5R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1770 (Louth County Archives, AC_MB_1_4, p. 6, image 8L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "6",
+     "citation": "Minutes of Ardee Corporation, 29 September 1770, AC_MB_1_4, p. 6, image 8L",
+     "fact": "AC-MB-1-4-8L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943970:1770-09-29",
+   "personId": "943970",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1770-09-29",
+   "startPrecision": "day",
+   "end": "1771-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1770 (Louth County Archives, AC_MB_1_4, p. 6, image 8L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "6",
+     "citation": "Minutes of Ardee Corporation, 29 September 1770, AC_MB_1_4, p. 6, image 8L",
+     "fact": "AC-MB-1-4-8L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1771 (Louth County Archives, AC_MB_1_4, p. 9, image 9R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "9",
+     "citation": "Minutes of Ardee Corporation, 29 September 1771, AC_MB_1_4, p. 9, image 9R",
+     "fact": "AC-MB-1-4-9R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943972:1771-09-29",
+   "personId": "943972",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1771-09-29",
+   "startPrecision": "day",
+   "end": "1773-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1771 (Louth County Archives, AC_MB_1_4, p. 9, image 9R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "9",
+     "citation": "Minutes of Ardee Corporation, 29 September 1771, AC_MB_1_4, p. 9, image 9R",
+     "fact": "AC-MB-1-4-9R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1773 (Louth County Archives, AC_MB_1_4, p. 13, image 11R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "13",
+     "citation": "Minutes of Ardee Corporation, 29 September 1773, AC_MB_1_4, p. 13, image 11R",
+     "fact": "AC-MB-1-4-11R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:900327:1773-09-29",
+   "personId": "900327",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1773-09-29",
+   "startPrecision": "day",
+   "end": "1775-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: the only burgess of the name from 1772 to 1795, and a member for Ardee in the lists of 1784 and 1785",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1773 (Louth County Archives, AC_MB_1_4, p. 13, image 11R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "13",
+     "citation": "Minutes of Ardee Corporation, 29 September 1773, AC_MB_1_4, p. 13, image 11R",
+     "fact": "AC-MB-1-4-11R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1775 (Louth County Archives, AC_MB_1_4, p. 15, image 12R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "15",
+     "citation": "Minutes of Ardee Corporation, 29 September 1775, AC_MB_1_4, p. 15, image 12R",
+     "fact": "AC-MB-1-4-12R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:900327:1776-09-29",
+   "personId": "900327",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1776-09-29",
+   "startPrecision": "day",
+   "end": "1778-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: the only burgess of the name from 1772 to 1795, and a member for Ardee in the lists of 1784 and 1785",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1776 (Louth County Archives, AC_MB_1_4, p. 17, image 13R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "17",
+     "citation": "Minutes of Ardee Corporation, 29 September 1776, AC_MB_1_4, p. 17, image 13R",
+     "fact": "AC-MB-1-4-13R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1778 (Louth County Archives, AC_MB_1_4, p. 18, image 14L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "18",
+     "citation": "Minutes of Ardee Corporation, 29 September 1778, AC_MB_1_4, p. 18, image 14L",
+     "fact": "AC-MB-1-4-14L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:900327:1779-09-29",
+   "personId": "900327",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1779-09-29",
+   "startPrecision": "day",
+   "end": "1780-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: the only burgess of the name from 1772 to 1795, and a member for Ardee in the lists of 1784 and 1785",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1779 (Louth County Archives, AC_MB_1_4, p. 19, image 14R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "19",
+     "citation": "Minutes of Ardee Corporation, 29 September 1779, AC_MB_1_4, p. 19, image 14R",
+     "fact": "AC-MB-1-4-14R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1780 (Louth County Archives, AC_MB_1_4, p. 20, image 15L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "20",
+     "citation": "Minutes of Ardee Corporation, 29 September 1780, AC_MB_1_4, p. 20, image 15L",
+     "fact": "AC-MB-1-4-15L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:900327:1781-09-29",
+   "personId": "900327",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1781-09-29",
+   "startPrecision": "day",
+   "end": "1782-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: the only burgess of the name from 1772 to 1795, and a member for Ardee in the lists of 1784 and 1785",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1781 (Louth County Archives, AC_MB_1_4, p. 21, image 15R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "21",
+     "citation": "Minutes of Ardee Corporation, 29 September 1781, AC_MB_1_4, p. 21, image 15R",
+     "fact": "AC-MB-1-4-15R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1782 (Louth County Archives, AC_MB_1_4, p. 21, image 15R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "21",
+     "citation": "Minutes of Ardee Corporation, 29 September 1782, AC_MB_1_4, p. 21, image 15R",
+     "fact": "AC-MB-1-4-15R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943973:1789-09-29",
+   "personId": "943973",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1789-09-29",
+   "startPrecision": "day",
+   "end": "1792-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1789 (Louth County Archives, AC_MB_1_4, p. 29, image 20L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "29",
+     "citation": "Minutes of Ardee Corporation, 29 September 1789, AC_MB_1_4, p. 29, image 20L",
+     "fact": "AC-MB-1-4-20L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1792 (Louth County Archives, AC_MB_1_4, p. 32, image 21R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "32",
+     "citation": "Minutes of Ardee Corporation, 29 September 1792, AC_MB_1_4, p. 32, image 21R",
+     "fact": "AC-MB-1-4-21R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:901474:1792-09-29",
+   "personId": "901474",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1792-09-29",
+   "startPrecision": "day",
+   "end": "1796-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: a member for Ardee in the lists of 1791 and 1796",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1792 (Louth County Archives, AC_MB_1_4, p. 32, image 21R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "32",
+     "citation": "Minutes of Ardee Corporation, 29 September 1792, AC_MB_1_4, p. 32, image 21R",
+     "fact": "AC-MB-1-4-21R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1796 (Louth County Archives, AC_MB_1_4, p. 39, image 25L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "39",
+     "citation": "Minutes of Ardee Corporation, 29 September 1796, AC_MB_1_4, p. 39, image 25L",
+     "fact": "AC-MB-1-4-25L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943973:1796-09-29",
+   "personId": "943973",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1796-09-29",
+   "startPrecision": "day",
+   "end": "1801-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1796 (Louth County Archives, AC_MB_1_4, p. 39, image 25L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "39",
+     "citation": "Minutes of Ardee Corporation, 29 September 1796, AC_MB_1_4, p. 39, image 25L",
+     "fact": "AC-MB-1-4-25L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1801 (Louth County Archives, AC_MB_1_4, p. 48, image 29R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "48",
+     "citation": "Minutes of Ardee Corporation, 29 September 1801, AC_MB_1_4, p. 48, image 29R",
+     "fact": "AC-MB-1-4-29R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:901474:1801-09-29",
+   "personId": "901474",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1801-09-29",
+   "startPrecision": "day",
+   "end": "1806-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: a member for Ardee in the lists of 1791 and 1796",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1801 (Louth County Archives, AC_MB_1_4, p. 48, image 29R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "48",
+     "citation": "Minutes of Ardee Corporation, 29 September 1801, AC_MB_1_4, p. 48, image 29R",
+     "fact": "AC-MB-1-4-29R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1806 (Louth County Archives, AC_MB_1_4, p. 58, image 34R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "58",
+     "citation": "Minutes of Ardee Corporation, 29 September 1806, AC_MB_1_4, p. 58, image 34R",
+     "fact": "AC-MB-1-4-34R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943974:1806-09-29",
+   "personId": "943974",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1806-09-29",
+   "startPrecision": "day",
+   "end": "1816-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1806 (Louth County Archives, AC_MB_1_4, p. 58, image 34R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "58",
+     "citation": "Minutes of Ardee Corporation, 29 September 1806, AC_MB_1_4, p. 58, image 34R",
+     "fact": "AC-MB-1-4-34R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1816 (Louth County Archives, AC_MB_1_4, p. 75, image 43L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "75",
+     "citation": "Minutes of Ardee Corporation, 29 September 1816, AC_MB_1_4, p. 75, image 43L",
+     "fact": "AC-MB-1-4-43L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943975:1816-09-29",
+   "personId": "943975",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1816-09-29",
+   "startPrecision": "day",
+   "end": "1820-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1816 (Louth County Archives, AC_MB_1_4, p. 75, image 43L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "75",
+     "citation": "Minutes of Ardee Corporation, 29 September 1816, AC_MB_1_4, p. 75, image 43L",
+     "fact": "AC-MB-1-4-43L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1820 (Louth County Archives, AC_MB_1_4, p. 85, image 47R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "85",
+     "citation": "Minutes of Ardee Corporation, 29 September 1820, AC_MB_1_4, p. 85, image 47R",
+     "fact": "AC-MB-1-4-47R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:901474:1820-09-29",
+   "personId": "901474",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1820-09-29",
+   "startPrecision": "day",
+   "end": "1824-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: a member for Ardee in the lists of 1791 and 1796",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1820 (Louth County Archives, AC_MB_1_4, p. 85, image 47R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "85",
+     "citation": "Minutes of Ardee Corporation, 29 September 1820, AC_MB_1_4, p. 85, image 47R",
+     "fact": "AC-MB-1-4-47R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1824 (Louth County Archives, AC_MB_1_4, p. 94, image 52L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "94",
+     "citation": "Minutes of Ardee Corporation, 29 September 1824, AC_MB_1_4, p. 94, image 52L",
+     "fact": "AC-MB-1-4-52L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943975:1824-09-29",
+   "personId": "943975",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1824-09-29",
+   "startPrecision": "day",
+   "end": "1826-01",
+   "endPrecision": "month",
+   "began": "elected",
+   "ended": "died",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1824 (Louth County Archives, AC_MB_1_4, p. 94, image 52L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "94",
+     "citation": "Minutes of Ardee Corporation, 29 September 1824, AC_MB_1_4, p. 94, image 52L",
+     "fact": "AC-MB-1-4-52L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 2 February 1826 (Louth County Archives, AC_MB_1_4, p. 97, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "97",
+     "citation": "Minutes of Ardee Corporation, 2 February 1826, AC_MB_1_4, p. 97, image 53R",
+     "fact": "AC-MB-1-4-53R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:901474:1826-02-02",
+   "personId": "901474",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1826-02-02",
+   "startPrecision": "day",
+   "end": "1833-09-30",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: a member for Ardee in the lists of 1791 and 1796",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 2 February 1826 (Louth County Archives, AC_MB_1_4, p. 97, image 53R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "97",
+     "citation": "Minutes of Ardee Corporation, 2 February 1826, AC_MB_1_4, p. 97, image 53R",
+     "fact": "AC-MB-1-4-53R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 30 September 1833 (Louth County Archives, AC_MB_1_4, image 59L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "citation": "Minutes of Ardee Corporation, 30 September 1833, AC_MB_1_4, image 59L",
+     "fact": "AC-MB-1-4-59L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "portreeve-ardee-corporation:943976:1833-09-30",
+   "personId": "943976",
+   "officeId": "portreeve-ardee-corporation",
+   "start": "1833-09-30",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "stillInPostOn": "1841-09-29",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 30 September 1833 (Louth County Archives, AC_MB_1_4, image 59L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "citation": "Minutes of Ardee Corporation, 30 September 1833, AC_MB_1_4, image 59L",
+     "fact": "AC-MB-1-4-59L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1841 (Louth County Archives, AC_MB_1_4, image 65L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "citation": "Minutes of Ardee Corporation, 29 September 1841, AC_MB_1_4, image 65L",
+     "fact": "AC-MB-1-4-65L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "recorder-ardee-corporation:943977:1770-09-29",
+   "personId": "943977",
+   "officeId": "recorder-ardee-corporation",
+   "start": "1770-09-29",
+   "startPrecision": "day",
+   "end": "1799-09-30",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1770 (Louth County Archives, AC_MB_1_4, p. 6, image 8L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "6",
+     "citation": "Minutes of Ardee Corporation, 29 September 1770, AC_MB_1_4, p. 6, image 8L",
+     "fact": "AC-MB-1-4-8L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 30 September 1799 (Louth County Archives, AC_MB_1_4, p. 44, image 27R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "44",
+     "citation": "Minutes of Ardee Corporation, 30 September 1799, AC_MB_1_4, p. 44, image 27R",
+     "fact": "AC-MB-1-4-27R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "recorder-ardee-corporation:901474:1799-09-30",
+   "personId": "901474",
+   "officeId": "recorder-ardee-corporation",
+   "start": "1799-09-30",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the borough and the years: a member for Ardee in the lists of 1791 and 1796",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 30 September 1799 (Louth County Archives, AC_MB_1_4, p. 44, image 27R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "44",
+     "citation": "Minutes of Ardee Corporation, 30 September 1799, AC_MB_1_4, p. 44, image 27R",
+     "fact": "AC-MB-1-4-27R@w68-minute-books"
+    }
+   ]
+  },
+  {
    "id": "secretary-galway-county:942207:1899-11-27",
    "personId": "942207",
    "officeId": "secretary-galway-county",
@@ -95377,6 +97855,118 @@
      "page": "15",
      "citation": "Minutes of Wicklow County Council, 13 September 1922, WCCA/WCC/M10 (1922-1923), p. 15, image 12",
      "fact": "WCCA-WCC-M10-1922-1923-12@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "town-clerk-ardee-corporation:943978:by-1772-04-23",
+   "personId": "943978",
+   "officeId": "town-clerk-ardee-corporation",
+   "start": null,
+   "startPrecision": null,
+   "end": "1772-04-23",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "resigned",
+   "startBy": "1772-04-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 23 April 1772 (Louth County Archives, AC_MB_1_4, p. 11, image 10R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "11",
+     "citation": "Minutes of Ardee Corporation, 23 April 1772, AC_MB_1_4, p. 11, image 10R",
+     "fact": "AC-MB-1-4-10R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "town-clerk-ardee-corporation:943979:1772-04-23",
+   "personId": "943979",
+   "officeId": "town-clerk-ardee-corporation",
+   "start": "1772-04-23",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Reported dead: 23 April 1777",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 23 April 1772 (Louth County Archives, AC_MB_1_4, p. 11, image 10R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "11",
+     "citation": "Minutes of Ardee Corporation, 23 April 1772, AC_MB_1_4, p. 11, image 10R",
+     "fact": "AC-MB-1-4-10R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 23 April 1777 (Louth County Archives, AC_MB_1_4, p. 17, image 13R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "17",
+     "citation": "Minutes of Ardee Corporation, 23 April 1777, AC_MB_1_4, p. 17, image 13R",
+     "fact": "AC-MB-1-4-13R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "town-clerk-ardee-corporation:943980:1777-04-23",
+   "personId": "943980",
+   "officeId": "town-clerk-ardee-corporation",
+   "start": "1777-04-23",
+   "startPrecision": "day",
+   "end": "1821-09-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 23 April 1777 (Louth County Archives, AC_MB_1_4, p. 17, image 13R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "17",
+     "citation": "Minutes of Ardee Corporation, 23 April 1777, AC_MB_1_4, p. 17, image 13R",
+     "fact": "AC-MB-1-4-13R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1821 (Louth County Archives, AC_MB_1_4, p. 87, image 48R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "87",
+     "citation": "Minutes of Ardee Corporation, 29 September 1821, AC_MB_1_4, p. 87, image 48R",
+     "fact": "AC-MB-1-4-48R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "town-clerk-ardee-corporation:943981:1821-09-29",
+   "personId": "943981",
+   "officeId": "town-clerk-ardee-corporation",
+   "start": "1821-09-29",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Ardee Corporation, 29 September 1821 (Louth County Archives, AC_MB_1_4, p. 87, image 48R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/ardeela/AC_MB_1_4.pdf",
+     "page": "87",
+     "citation": "Minutes of Ardee Corporation, 29 September 1821, AC_MB_1_4, p. 87, image 48R",
+     "fact": "AC-MB-1-4-48R@w68-minute-books"
     }
    ]
   },
@@ -97740,6 +100330,81 @@
      "page": "118",
      "citation": "Minutes of Galway County Council, 10 July 1934, GC1/5(b), p. 118, image 6L",
      "fact": "GC1-5-b-6L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-inishowen-rural-district-council:943911:by-1915-06-01",
+   "personId": "943911",
+   "officeId": "vice-chair-inishowen-rural-district-council",
+   "start": null,
+   "startPrecision": null,
+   "end": "1917-06-01",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "term-ended",
+   "startBy": "1915-06-01",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1915 (Donegal County Archives, RDC/5/1/9 part A, p. 67, image 70)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/iplpf0ha/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_parta.pdf",
+     "page": "67",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1915, RDC/5/1/9 part A, p. 67, image 70",
+     "fact": "RDC-5-1-9-part-A-70@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1916 (Donegal County Archives, RDC/5/1/9 part D, p. 331, image 8)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/ax5d1ebn/rdc_5_1_9-inishowen-rural-district-council-minutes-of-meetings-8-march-1915-7-august-1916_partd.pdf",
+     "page": "331",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1916, RDC/5/1/9 part D, p. 331, image 8",
+     "fact": "RDC-5-1-9-part-D-8@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1917 (Donegal County Archives, RDC/5/1/10 part B, p. 221, image 130)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/qujbvjd2/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partb.pdf",
+     "page": "221",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1917, RDC/5/1/10 part B, p. 221, image 130",
+     "fact": "RDC-5-1-10-part-B-130@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "vice-chair-inishowen-rural-district-council:943923:1917-06-01",
+   "personId": "943923",
+   "officeId": "vice-chair-inishowen-rural-district-council",
+   "start": "1917-06-01",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "stillInPostOn": "1918-01-14",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 1 June 1917 (Donegal County Archives, RDC/5/1/10 part B, p. 221, image 130)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/qujbvjd2/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partb.pdf",
+     "page": "221",
+     "citation": "Minutes of Inishowen Rural District Council, 1 June 1917, RDC/5/1/10 part B, p. 221, image 130",
+     "fact": "RDC-5-1-10-part-B-130@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Inishowen Rural District Council, 14 January 1918 (Donegal County Archives, RDC/5/1/10 part D, p. 353, image 1)",
+     "publisher": "Donegal County Archives",
+     "url": "https://www.donegalculture.ie/media/pqkauhls/rdc_5_1_10-inishowen-rural-district-council-minutes-of-meetings-11-september-1916-to-11-february-1918_partd.pdf",
+     "page": "353",
+     "citation": "Minutes of Inishowen Rural District Council, 14 January 1918, RDC/5/1/10 part D, p. 353, image 1",
+     "fact": "RDC-5-1-10-part-D-1@w68-minute-books"
     }
    ]
   },
