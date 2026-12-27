@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { INTERNAL_FIELDS, INTERNAL_NOTE, MAY_HOLD_NOTE, publicNote, publicText, publicValue } from '@civgraph/core/internal-notes.mjs';
+import { createDatabase, TableWriter } from '@civgraph/loader/db.mjs';
+import { internalNotesIn } from '@civgraph/loader/internal-notes-scan.mjs';
+
+// No working note of Civgraph's in what the site and the records download make public (27 Dec 2026).
+
+test('the job, who agreed and the path go; the facts, dates and sources of the note stay', () => {
+  for (const [note, shown] of [
+    ["Renamed from 'Tierkelly' to Tirkelly (19 Nov 2026, w19-tidy, the owner's decision 4 of 19 Nov 2026: a division filed under two spellings takes its official name)", "Renamed from 'Tierkelly' to Tirkelly (19 Nov 2026: a division filed under two spellings takes its official name)"],
+    ["Party labels added from the newspaper reports cited (w41-council-parties, 4 Dec 2026): James Downing", 'Party labels added from the newspaper reports cited (4 Dec 2026): James Downing'],
+    ['12,791 and 4 seats. (w48-roi-1974-99, Dec 2026).', '12,791 and 4 seats. (Dec 2026).'],
+    ['p. 9 (page image, w19-bna-fix) does not print', 'p. 9 (page image) does not print'],
+    ['the figure shown is kept (owner, 13 Dec 2026)', 'the figure shown is kept (13 Dec 2026)'],
+    ['party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 ("Proved ones"). (Houses of the Oireachtas)', 'party table (PDF p. 56) gives. (Houses of the Oireachtas)'],
+    ['printed "F." (file note); new party added by apply.py (owner decision 2026-11-01) | CONFLICT: Civgraph-internal evidence gives UUP (x: UUP (T. J. Woods))', 'printed "F." (file note)'],
+    ['Chief Electoral Officer (via the Internet Archive; copy in D:/civgraph-intake/x/y.pdf)', 'Chief Electoral Officer (via the Internet Archive)'],
+    ['Civgraph party registry (supplied by repository owner, 2026-07-26)', 'Civgraph party registry'],
+  ]) {
+    assert.equal(publicNote(note), shown);
+    assert.ok(!INTERNAL_NOTE.test(shown), shown);
+  }
+});
+
+test('a text that is not a working note is left as it is', () => {
+  for (const text of [
+    "read from the register (the owner's PRONI photographs, 10 Nov 2026)", 'Farm owner', 'Owner-occupied households (Census 2021)',
+    'a pub at 64 Main Street (Interest ended)', 'W19 bus stop', 'https://example.org/w3-a', 'approved by the Council (4 Dec 2026)',
+  ]) assert.equal(publicNote(text), text);
+});
+
+test('fields for the owner only go, at any depth; what has none is the same value', () => {
+  const map = { id: 'a', hiddenReason: 'x', parts: [{ licenceReview: 'y', name: 'b' }], generatedFrom: { intake: 'D:/civgraph-intake/x', year: 1 } };
+  assert.deepEqual(publicValue(map), { id: 'a', parts: [{ name: 'b' }], generatedFrom: { year: 1 } });
+  const clean = { id: 'a', list: [1, 'b'] };
+  assert.equal(publicValue(clean), clean);
+  assert.equal(publicText('{"id": "a"}'), '{"id": "a"}', 'its text is not written again');
+});
+
+test('the loader writes no working note, and the scan finds one that got in another way', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'civgraph-notes-'));
+  const db = createDatabase(path.join(dir, 'records.sqlite'));
+  const maps = new TableWriter(db, 'maps');
+  const catalogue = JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps;
+  const noted = catalogue.filter((/** @type {Record<string, unknown>} */ m) => INTERNAL_FIELDS.some((f) => f in m));
+  assert.ok(noted.length > 0, 'maps.json holds notes for the owner to test with');
+  noted.forEach((/** @type {{ id: string, name: string }} */ m, /** @type {number} */ ord) => maps.add({ map_id: m.id, name: m.name, hidden: 0, featured: 0, is_group: 0, ord, record: JSON.stringify(m) }));
+  assert.deepEqual(internalNotesIn(db), []);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM maps').get()?.['n'], noted.length);
+  db.prepare('UPDATE maps SET record = ? WHERE map_id = ?').run('{"hiddenReason":"x"}', noted[0].id);
+  db.prepare('UPDATE maps SET name = ? WHERE map_id = ?').run('Counties (owner decision, 3 Dec 2026)', noted[0].id);
+  assert.deepEqual(internalNotesIn(db).map((f) => [f.table, f.column, f.rows]), [['maps', 'name', 1], ['maps', 'record', 1]]);
+  assert.ok(MAY_HOLD_NOTE.test('{"licenceReview":"x"}'));
+  db.close();
+  rmSync(dir, { recursive: true, force: true });
+});

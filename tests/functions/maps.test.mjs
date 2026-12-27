@@ -16,6 +16,7 @@ import { createDatabase, TableWriter, transaction } from '@civgraph/loader/db.mj
 import { ingestMaps, layerAliasRows, layerKind, MAP_SOURCES, splitParts } from '@civgraph/loader/ingest-maps.mjs';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { d1, installCaches } from '../records/d1-shim.mjs';
+import { publicValue } from '@civgraph/core/internal-notes.mjs';
 import { API_URLS, FILE_URLS, duplicateSidecar, indexEntry } from '@civgraph/core/layer-index.js';
 import * as catalogueApi from '@civgraph/api/handlers/catalogue/index.js';
 import * as layersApi from '@civgraph/api/handlers/layers/[[path]].js';
@@ -27,8 +28,9 @@ import * as metadataRoute from '../../functions/render/metadata/[[path]].js';
 import { resetDatasetMemo } from '@civgraph/api/handlers/_records.js';
 
 const file = (rel) => readFileSync(path.join(REPO_ROOT, ...rel.split('/')), 'utf8');
-const MAPS = JSON.parse(file(MAP_SOURCES.maps));
-const LAYERS = JSON.parse(file(MAP_SOURCES.layers));
+// As the loader writes them: without the notes for the owner (packages/core/src/internal-notes.mjs).
+const MAPS = publicValue(JSON.parse(file(MAP_SOURCES.maps)));
+const LAYERS = publicValue(JSON.parse(file(MAP_SOURCES.layers)));
 
 // A small Browse build (the real one is records:build output, not in a checkout).
 const BROWSE = mkdtempSync(path.join(os.tmpdir(), 'civgraph-maps-browse-'));
@@ -99,8 +101,10 @@ test('splitParts never cuts a surrogate pair and concatenates back', () => {
   assert.deepEqual(splitParts(''), ['']);
 });
 
-test('/data/database/maps.json, /agent/maps-index.json and /data/catalogue/*.json are the files byte for byte', async () => {
-  assert.equal((await get(databaseRoute, '/data/database/maps.json')).text, file('data/database/maps.json'));
+test('/agent/maps-index.json and /data/catalogue/*.json are the files byte for byte, and /data/database/maps.json but for the notes for the owner', async () => {
+  const maps = (await get(databaseRoute, '/data/database/maps.json')).text;
+  assert.equal(maps, `${JSON.stringify(MAPS, null, 2)}\n`);
+  assert.doesNotMatch(maps, /licenceReview|hiddenReason/);
   assert.equal((await get(agentRoute, '/agent/maps-index.json')).text, file('site/agent/maps-index.json'));
   for (const name of ['catalogue', 'places', 'people']) {
     const r = await get(catalogueRoute, `/data/catalogue/${name}.json`);
