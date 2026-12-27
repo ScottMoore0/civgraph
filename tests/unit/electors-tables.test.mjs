@@ -1,0 +1,48 @@
+// The tables of the House of Commons returns of electors, 1825 to 1884 (stream w72-papers; owner, 27 Dec 2026):
+// every table adds up to what its paper prints, or says why not, and the files are those the readings give.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import { faults, outputs, parseReturns } from '../../scripts/ingest/parliamentary-papers/build-electors-tables.mjs';
+import { byBarony } from '../../scripts/ingest/parliamentary-papers/electors-by-barony.mjs';
+
+const at = (/** @type {string} */ file) => new URL(`../../${file}`, import.meta.url);
+const text = readFileSync(at('scripts/ingest/parliamentary-papers/electors-tables.txt'), 'utf8');
+const returns = parseReturns(text);
+const table = (/** @type {string} */ name) => /** @type {ReturnType<typeof parseReturns>[number]} */ (returns.find((r) => r.table === name));
+
+test('ELTAB-01 a misread figure is caught by its column, or by its line', () => {
+  assert.deepEqual(returns.flatMap(faults), []);
+  const wrong = text.replace(/^(Bantry, Cork\|6\|)72 /m, '$173 ');
+  assert.notEqual(wrong, text);
+  assert.deepEqual(parseReturns(wrong).flatMap(faults), ['1842-electors-barony Bantry, Cork: classes add to 72, 73 printed', '1842-electors-barony Electors: adds to 4314, 4313 printed']);
+});
+
+test('ELTAB-02 the files are those the readings give', () => {
+  for (const [file, body] of outputs(text)) assert.ok(existsSync(at(file)) && readFileSync(at(file), 'utf8') === body, file);
+});
+
+test('ELTAB-03 a barony is the one of its name in the 1831 census: the men the paper prints for it are the census’s, or fewer where a borough is left out', () => {
+  const r = table('1842-electors-barony');
+  const men = r.columns.indexOf('Men_20_and_over_1831');
+  const census = readFileSync(at('scripts/ingest/census/explorer/ireland-1821-1831-baronies.csv'), 'utf8').split('\n').map((l) => l.split(','));
+  const head = /** @type {string[]} */ (census[0]);
+  const printed = new Map(census.filter((c) => c[0] === '1831').map((c) => [`${String(c[head.indexOf('county')]).replace("'s County", "'s")}|${c[head.indexOf('barony')]}`, Number(c[head.indexOf('men_20')])]));
+  let same = 0;
+  const more = [];
+  for (const [key, lines] of byBarony(r.lines)) {
+    const [county, names = ''] = key.split('|');
+    const was = names.split(';').reduce((n, name) => n + Number(printed.get(`${county}|${name}`)), 0);
+    const is = lines.reduce((n, l) => n + (Number(l.figures[men]) || 0), 0);
+    if (is === was) same += 1;
+    else if (is > was) more.push(key);
+  }
+  assert.ok(same >= 250, `${same} the same`);
+  // The town of Coleraine lay in both of its baronies; Demifore is a slip of the press.
+  assert.deepEqual(more, ['Londonderry|Coleraine Half', 'Westmeath|Demifore']);
+});
+
+test('ELTAB-04 no county has a barony figure on the map where its baronies add up to far more than its electors', () => {
+  const map = outputs(text).get('data/census/derived/ireland-1846-electors-barony-map-2026-12-27.csv');
+  assert.doesNotMatch(String(map), /,(Mayo|Londonderry),/);
+});

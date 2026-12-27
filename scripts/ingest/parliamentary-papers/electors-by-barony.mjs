@@ -1,0 +1,93 @@
+// @ts-check
+/**
+ * The electors of the counties by barony, joined to the baronies of the map.
+ *
+ * electors-baronies.csv gives the barony of the 1831 census each name in the returns is. The names were not joined
+ * on their spelling alone: the paper of 1844 prints the men aged 20 and over of each barony in 1831, and they are
+ * the census's own figures, less the boroughs. From there the map is that of the 1831 census
+ * (census/explorer/ireland-1821-1831-barony-areas.csv): one figure where parishes moved between baronies, and none
+ * where a city boundary cuts one.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { parseCsv } from '@civgraph/map/census-overlay.mjs';
+import { REPO_ROOT } from '@civgraph/config/node';
+import { baronyLabel, blankOf } from '../census/density-1821-1831.mjs';
+
+/** @typedef {{ area: string, page: string, figures: string[], note: string }} Line */
+/** @typedef {{ census: string, baronies: string, civ_fid: string, map_names: string, shown: string }} Area */
+
+const read = (/** @type {string} */ file) => /** @type {Record<string, string>[]} */ (parseCsv(readFileSync(path.join(REPO_ROOT, file), 'utf8')).rows);
+const areas = () => /** @type {Area[]} */ (/** @type {unknown} */ (read('scripts/ingest/census/explorer/ireland-1821-1831-barony-areas.csv'))).filter((a) => a.census === '1831');
+/** The counties of cities and towns, whose electors were their own, and the liberties the later lists leave out. */
+const APART = /(City|Town)$|^Kilmallock Liberties$/;
+
+/** The note of a county whose baronies add up to far more than its electors: names no longer entitled were counted. */
+const DISPUTED = /^The baronies of /;
+
+/** The lines of a return under the 1831 baronies they are. @param {Line[]} lines */
+export function byBarony(lines) {
+  const names = new Map(read('scripts/ingest/parliamentary-papers/electors-baronies.csv').map(({ county, barony_in_the_paper: name, barony_1831: barony }) => [`${name}, ${county}`, `${county}|${barony}`]));
+  /** @type {Map<string, Line[]>} */
+  const by = new Map();
+  for (const line of lines) {
+    const barony = names.get(line.area);
+    if (!barony) throw new Error(`${line.area}: not in electors-baronies.csv`);
+    by.set(barony, [...(by.get(barony) ?? []), line]);
+  }
+  return by;
+}
+
+const isFigure = (/** @type {string | undefined} */ f) => f !== undefined && /^(\d+|-)$/.test(f);
+
+/** @param {{ columns: string[], lines: Line[] }} r @param {{ year: number, column: string, columns: string[] }} of */
+export function baronyTable(r, of) {
+  const by = byBarony(r.lines);
+  const columns = [of.column, ...of.columns];
+  /** @type {string[][]} */
+  const rows = [];
+  const combined = [];
+  const used = new Set();
+  const missing = [];
+  for (const area of areas()) {
+    // The two baronies the returns count as one, Brawney and Clonlonan, are one line here.
+    const keys = area.baronies.split(';').filter(Boolean).map((k) => k.replace("'s County|", "'s|"));
+    const lines = keys.map((k) => by.get(k) ?? by.get([...by.keys()].find((name) => name.split('|')[0] === k.split('|')[0] && String(name.split('|')[1]).split(';').includes(String(k.split('|')[1]))) ?? ''));
+    const parts = [...new Set(lines.flatMap((l) => l ?? []))];
+    const gaps = keys.filter((k, i) => !lines[i] && !APART.test(k.split('|')[1] ?? ''));
+    if (area.shown !== 'yes' || gaps.length || !parts.length || parts.some((p) => DISPUTED.test(p.note))) { missing.push(...parts.map((p) => p.area)); continue; }
+    for (const p of parts) used.add(p.area);
+    const figures = columns.map((c) => {
+      const values = parts.map((p) => p.figures[r.columns.indexOf(c)]);
+      return values.every(isFigure) ? String(values.reduce((n, v) => n + (v === '-' ? 0 : Number(v)), 0)) : '';
+    });
+    const fids = area.civ_fid.split(';');
+    combined.push(fids.length);
+    const names = area.map_names.split(';');
+    fids.forEach((fid, i) => rows.push([fid, baronyLabel(String(names[i])), [...new Set(keys.map((k) => k.split('|')[0]))].join(', '), parts.map((p) => p.area.replace(/, [^,]+$/, '')).join('; '), ...figures, [...new Set(parts.map((p) => p.page))].join(', ')]));
+  }
+  // Two areas of the map may hold one line of the return between them; then they share its figure.
+  const shared = new Map();
+  for (const row of rows) shared.set(row[3], [...(shared.get(row[3]) ?? []), row]);
+  const total = rows.length;
+  const together = [...shared.values()].filter((s) => s.length > 1).reduce((n, s) => n + s.length, 0);
+  return {
+    header: ['civ_fid', 'Geography', 'County', 'Baronies_in_the_return', ...columns, 'Page', 'Paper', 'Scan'], rows,
+    notes: [['combined', `${together} of ${total} baronies`], ['blank', blankOf('barony', total, 'baronies')], ['notOnMap', missing.filter((m) => !used.has(m)).join('; ')]].filter((n) => n[1] && !String(n[1]).startsWith('0 ')),
+  };
+}
+
+/** @param {{ year: number, column: string, columns: string[], csv: string, cite: string, basis: string, source: object, labels: Record<string, string>, notes: string[][] }} of */
+export function baronyStatistic(of) {
+  const id = `ireland-${of.year}-parliamentary-electors-barony`;
+  const tableColumns = ['County', 'Baronies_in_the_return', of.column, ...of.columns, 'Page'];
+  return {
+    id, type: 'data-entry', name: `Parliamentary electors ${of.year} (by barony)`, slug: id, category: 'data-population', description: '',
+    valueColumn: of.column, valueLabel: `County electors, outside the boroughs, ${of.basis}${of.column === 'Electors_1845' ? ' 1845' : of.year === 1846 ? ' 1846' : ''}`, logarithmic: false, tableColumns,
+    keywords: ['historic', 'data', 'barony', 'westminster', 'electors', 'electorate', 'voters', 'register', String(of.year)], table: of.cite.replace(/,.*$/, ''), source: of.source,
+    geography: 'baronies-all-ireland-ungeneralised', csv: of.csv, joinKey: 'civ_fid', csvKeyColumn: 'civ_fid', areaType: 'Barony', jurisdiction: 'ireland', provider: 'House of Commons',
+    columnLabels: { Baronies_in_the_return: 'As returned', Page: 'Page in the paper', ...(of.column === 'Electors_1845' ? { Electors_1845: 'Electors' } : {}), ...Object.fromEntries(of.columns.flatMap((c) => (of.labels[c] ? [[c, of.labels[c]]] : []))) },
+    year: of.year, topic: 'parliamentary-electors', topicLabel: 'Parliamentary electors', theme: 'population', unit: 'count', ramp: 'viridis', domain: [0, 1500], breaks: [50, 100, 150, 200, 300, 450, 700],
+    noteFields: of.notes,
+  };
+}
