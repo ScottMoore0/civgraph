@@ -109,7 +109,7 @@ export function faults(r) {
     for (const [column, parts] of Object.entries(SUMS)) {
       // A part ending in "?" is one that not every year, or every province, has.
       const has = parts.filter((p) => !p.endsWith('?') || !['.', undefined].includes(at(p.slice(0, -1)))).map((p) => p.replace('?', ''));
-      if (!r.columns.includes(column) || !has.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || /print|edge/i.test(l.note)) continue;
+      if (!r.columns.includes(column) || !has.length || !has.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || /print|edge/i.test(l.note)) continue;
       const adds = has.reduce((n, p) => n + number(at(p)), 0);
       if (adds !== number(at(column))) out.push(`${r.table} ${l.area} ${column}: adds to ${adds}, ${at(column)} printed`);
     }

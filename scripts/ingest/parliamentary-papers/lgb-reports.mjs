@@ -20,6 +20,10 @@ const PROVINCES = ['Ulster', 'Munster', 'Leinster', 'Connaught'];
 /** @type {Record<string, string[]>} */
 export const LGB_SUMS = {
   Persons_relieved: ['In_workhouse', 'Outdoor', 'In_institutions'],
+  In_workhouse: ['Workhouse_at_start?', 'Births?', 'Admissions?'],
+  Outdoor: ['Outdoor_at_start?', 'Outdoor_in_year?'],
+  In_institutions: ['Institutions_at_start?', 'Institutions_in_year?'],
+  Workhouse_maintenance_pounds: ['Provisions_and_necessaries_pounds', 'Clothing_pounds'],
   Able_bodied: ['Able_bodied_men', 'Able_bodied_women'],
   Sick: ['Fever', 'Other_sick'],
   Other_classes: ['Other_men', 'Other_women'],
