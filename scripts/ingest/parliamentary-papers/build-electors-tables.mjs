@@ -4,7 +4,7 @@
  * The House of Commons returns of electors in Ireland, 1825 to 1884, as tables, and the county figures as statistics.
  *
  * union-tables.txt holds, in the same form, the returns on the poor law unions, which have no map of their own here,
- * and lgb-tables.txt the poor relief tables of the Local Government Board.
+ * and lgb-tables.txt and lgb-money-tables.txt the poor relief tables of the Local Government Board.
  * electors-tables.txt holds every table as read from the page images, one block a table:
  *
  *   # table|year|areas|paper|what the electors were|its columns
@@ -107,8 +107,10 @@ export function faults(r) {
     if (!l.figures.every((f) => /^(\d+|[-.?])$/.test(f))) out.push(`${r.table} ${l.area}: not a figure`);
     const at = (/** @type {string} */ column) => l.figures[r.columns.indexOf(column)];
     for (const [column, parts] of Object.entries(SUMS)) {
-      if (!r.columns.includes(column) || !parts.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || l.note) continue;
-      const adds = parts.reduce((n, p) => n + number(at(p)), 0);
+      // A part ending in "?" is one that not every year, or every province, has.
+      const has = parts.filter((p) => !p.endsWith('?') || !['.', undefined].includes(at(p.slice(0, -1)))).map((p) => p.replace('?', ''));
+      if (!r.columns.includes(column) || !has.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || /print|edge/i.test(l.note)) continue;
+      const adds = has.reduce((n, p) => n + number(at(p)), 0);
       if (adds !== number(at(column))) out.push(`${r.table} ${l.area} ${column}: adds to ${adds}, ${at(column)} printed`);
     }
     const sum = classSum(r, l);
@@ -219,7 +221,7 @@ function statistic(r, counties) {
 }
 
 /** Every table read, as text. */
-export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
 
 /** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {

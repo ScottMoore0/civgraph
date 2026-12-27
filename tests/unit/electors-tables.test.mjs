@@ -14,7 +14,7 @@ const table = (/** @type {string} */ name) => /** @type {ReturnType<typeof parse
 test('ELTAB-01 a misread figure is caught by its column, or by its line', () => {
   assert.deepEqual(returns.flatMap(faults), []);
   const wrong = text.replace(/^(Bantry, Cork\|6\|)72 /m, '$173 ');
-  assert.notEqual(wrong, text);
+  assert.ok(wrong !== text);
   assert.deepEqual(parseReturns(wrong).flatMap(faults), ['1842-electors-barony Bantry, Cork: classes add to 72, 73 printed', '1842-electors-barony Electors: adds to 4314, 4313 printed']);
 });
 
@@ -81,4 +81,16 @@ test('ELTAB-08 the four tables of 1896 and 1897 hold every union, or every distr
   // Unions are spelled one way in every table of the reports.
   const names = new Set(table('1882-poor-relief-union').lines.map((l) => l.area));
   assert.deepEqual(returns.filter((r) => r.paper.startsWith('lgb-') && r.areas === 'union-part').flatMap((r) => r.lines.filter((l) => !names.has(l.area)).map((l) => `${r.table} ${l.area}`)), []);
+});
+
+test('ELTAB-09 every money table of the unions adds up line by line and province by province, and a report’s totals are those the next report repeats', () => {
+  const years = returns.filter((r) => /-poor-law-money-union$/.test(r.table));
+  assert.deepEqual(years.map((r) => [r.year, r.lines.length, r.totals.length]), returns.filter((r) => /-poor-relief-union$/.test(r.table)).map((r) => [r.year, r.lines.length, r.totals.length]));
+  const wrong = text.replace(/^(Antrim \/ Antrim\|220-221\|)5206 /m, '$15207 ');
+  assert.ok(wrong !== text);
+  assert.equal(parseReturns(wrong).flatMap(faults).length, 2);
+  // The provinces in 1896: the poor rate, and all expenses, as the table of years prints them for Ireland.
+  const last = table('1896-poor-law-money-union');
+  const spent = last.totals.reduce((n, [, ...t]) => n + Number(t[last.columns.indexOf('Medical_charities_pounds')]), 0);
+  assert.equal(String(spent), table('1880-1896-medical-charities-money-province').lines.find((l) => l.area === '1896')?.figures[4]);
 });
