@@ -1852,6 +1852,89 @@
       ]
     },
     {
+      "id": "ireland-1842-tenements-valued-barony",
+      "type": "data-entry",
+      "name": "Tenements valued 1842 (by barony)",
+      "slug": "ireland-1842-tenements-valued-barony",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Tenements",
+      "valueLabel": "Tenements valued for the poor rate, outside the boroughs",
+      "logarithmic": false,
+      "tableColumns": [
+        "County",
+        "Baronies_in_the_return",
+        "Tenements",
+        "Tenements_under_5",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "barony",
+        "tenements",
+        "holdings",
+        "poor rate",
+        "valuation",
+        "1842"
+      ],
+      "table": "Command paper 1844",
+      "source": {
+        "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+        "url": "https://archive.org/details/op1246130-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "baronies-all-ireland-ungeneralised",
+      "csv": "data/census/derived/ireland-1842-tenements-barony-map-2026-12-27.csv",
+      "joinKey": "civ_fid",
+      "csvKeyColumn": "civ_fid",
+      "areaType": "Barony",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Baronies_in_the_return": "As returned",
+        "Page": "Page in the paper",
+        "Tenements_under_5": "Tenements under £5"
+      },
+      "year": 1842,
+      "topic": "tenements-valued",
+      "topicLabel": "Tenements valued",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        0,
+        15000
+      ],
+      "breaks": [
+        750,
+        1500,
+        2500,
+        3500,
+        5000,
+        7000,
+        10000
+      ],
+      "noteFields": [
+        [
+          "combined",
+          "116 of 332 baronies"
+        ],
+        [
+          "blank",
+          "7 of 339 baronies"
+        ],
+        [
+          "notOnMap",
+          "Coolock, Dublin; Donore, Dublin; St. Sepulchre, Dublin; Castleknock, Dublin"
+        ]
+      ]
+    },
+    {
       "id": "ireland-1842-parliamentary-electors-county",
       "type": "data-entry",
       "name": "Parliamentary electors 1842 (by county)",
@@ -1909,6 +1992,7 @@
         "Leaseholders_20": "Leaseholders, £20",
         "Leaseholders_10": "Leaseholders, £10",
         "Men_20_and_over_1831": "Men aged 20 and over, 1831",
+        "Tenements_under_5": "Tenements under £5",
         "Page": "Page in the paper"
       },
       "year": 1842,

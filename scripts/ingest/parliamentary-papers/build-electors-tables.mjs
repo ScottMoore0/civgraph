@@ -4,6 +4,7 @@
  * The House of Commons returns of electors in Ireland, 1825 to 1884, as tables, and the county figures as statistics.
  *
  * union-tables.txt holds, in the same form, the returns on the poor law unions, which have no map of their own here,
+ * tenements-tables.txt the tenements of every electoral division valued for the poor rate in 1842,
  * and the lgb files the poor relief tables of the Local Government Board.
  * electors-tables.txt holds every table as read from the page images, one block a table:
  *
@@ -101,6 +102,7 @@ const SUMS = {
   Land_acres: ['Land_rateable_acres', 'Land_exempt_acres'],
   Total_area_acres: ['Land_acres', 'Water_acres'],
   Valuation_pounds: ['Land_rateable_pounds', 'Land_exempt_pounds', 'Buildings_rateable_pounds', 'Buildings_exempt_pounds', 'Other_rateable_pounds', 'Other_exempt_pounds'],
+  Tenements: ['Tenements_under_5', 'Tenements_5_to_10', 'Tenements_10_to_15', 'Tenements_15_to_20', 'Tenements_20_to_25', 'Tenements_25_to_30', 'Tenements_30_to_40', 'Tenements_40_to_50', 'Tenements_50_and_over'],
   ...LGB_SUMS,
 };
 const known = (/** @type {string | undefined} */ f) => f !== undefined && f !== '?' && f !== '.';
@@ -153,7 +155,7 @@ const cell = (/** @type {string} */ v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g
 const file = (/** @type {string} */ table, /** @type {string} */ kind) => `data/census/derived/ireland-${table}${kind}-${EDITION}.csv`;
 
 /** What the two parts of an area's name are, "Antrim / Doagh", where they are not a union and its county. @type {Record<string, string[]>} */
-const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'], 'union-order-part': ['Geography', 'Order_date'], 'union-loan-part': ['Geography', 'County', 'Loan'] };
+const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'], 'union-order-part': ['Geography', 'Order_date'], 'union-loan-part': ['Geography', 'County', 'Loan'], 'division-union-part': ['Geography', 'Union', 'County', 'Barony'] };
 
 /** The tables as files: the county seats apart from the boroughs, since only the counties have a map. @param {Return} r @returns {{ file: string, header: string[], rows: string[][] }[]} */
 export function tablesOf(r) {
@@ -187,7 +189,7 @@ const MAPPED = {
 };
 /** The barony tables that are maps too: the year of a column of electors, and the columns shown with it. @type {Record<string, { year: number, column: string, columns: string[] }[]>} */
 const BARONIES = {
-  '1842-electors-barony': [{ year: 1842, column: 'Electors', columns: ['Freeholders_50', 'Freeholders_20', 'Freeholders_10', 'Leaseholders_20', 'Leaseholders_10', 'Rent_charges', 'Men_20_and_over_1831'] }],
+  '1842-electors-barony': [{ year: 1842, column: 'Electors', columns: ['Freeholders_50', 'Freeholders_20', 'Freeholders_10', 'Leaseholders_20', 'Leaseholders_10', 'Rent_charges', 'Men_20_and_over_1831'] }, { year: 1842, column: 'Tenements', columns: ['Tenements_under_5'] }],
   '1844-electors-barony': [{ year: 1844, column: 'Electors', columns: [] }],
   '1846-electors-barony': [{ year: 1845, column: 'Electors_1845', columns: [] }, { year: 1846, column: 'Electors', columns: [] }],
 };
@@ -197,7 +199,7 @@ const TOPIC = {
 };
 /** The words for a column, where its own name is not enough. @type {Record<string, string>} */
 const LABELS = {
-  Valuation_pounds: 'Valuation (£)', Area_acres: 'Area (acres)', Page: 'Page in the paper', Rated_occupiers_all: 'Occupiers rated to the poor rate', Other_qualification: 'Electors with other qualifications', Members: 'Seats',
+  Valuation_pounds: 'Valuation (£)', Area_acres: 'Area (acres)', Tenements_under_5: 'Tenements under £5', Page: 'Page in the paper', Rated_occupiers_all: 'Occupiers rated to the poor rate', Other_qualification: 'Electors with other qualifications', Members: 'Seats',
   Freeholders_40s: 'Freeholders, 40s.', Freeholders_100: 'Freeholders, £100', Freeholders_50: 'Freeholders, £50', Freeholders_20: 'Freeholders, £20', Freeholders_10: 'Freeholders, £10', Freeholders_under_5: 'Freeholders, under £5', Freeholders_no_value: 'Freeholders, value not stated',
   Leaseholders_50: 'Leaseholders, £50', Leaseholders_20: 'Leaseholders, £20', Leaseholders_10: 'Leaseholders, £10', Leaseholders_10_or_under: 'Leaseholders, £10 or under', Leaseholders_no_value: 'Leaseholders, value not stated',
   Rent_charges_100: 'Rent charges, £100', Rent_charges_50: 'Rent charges, £50', Rent_charges_20: 'Rent charges, £20', Rent_charges_10: 'Rent charges, £10', Rent_charges_no_value: 'Rent charges, value not stated',
@@ -233,7 +235,7 @@ function statistic(r, counties) {
 }
 
 /** Every table read, as text. */
-export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt', 'lgb-dispensary-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'tenements-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt', 'lgb-dispensary-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
 
 /** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {
@@ -254,7 +256,7 @@ export function outputs(text) {
     for (const year of BARONIES[r.table] ?? []) {
       const paper = paperOf(r);
       const map = baronyTable(r, year);
-      const name = `data/census/derived/ireland-${year.year}-electors-barony-map-${EDITION}.csv`;
+      const name = `data/census/derived/ireland-${year.year}-${year.column === 'Tenements' ? 'tenements' : 'electors'}-barony-map-${EDITION}.csv`;
       files.set(name, [map.header, ...map.rows.map((l) => [...l, paper.cite, `https://archive.org/details/${paper.item}-1001`])].map((l) => l.map(cell).join(',')).join('\n') + '\n');
       entries.push(baronyStatistic({ ...year, csv: name, cite: paper.cite, basis: r.basis, source: sourceOf(paper, r.paper.slice(0, 4)), labels: LABELS, notes: map.notes }));
     }

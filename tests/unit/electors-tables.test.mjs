@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { faults, outputs, parseReturns, readTables } from '../../scripts/ingest/parliamentary-papers/build-electors-tables.mjs';
+import { loansTable } from '../../scripts/ingest/parliamentary-papers/lgb-loans.mjs';
 import { byBarony } from '../../scripts/ingest/parliamentary-papers/electors-by-barony.mjs';
 
 const at = (/** @type {string} */ file) => new URL(`../../${file}`, import.meta.url);
@@ -93,4 +94,53 @@ test('ELTAB-09 every money table of the unions adds up line by line and province
   const last = table('1896-poor-law-money-union');
   const spent = last.totals.reduce((n, [, ...t]) => n + Number(t[last.columns.indexOf('Medical_charities_pounds')]), 0);
   assert.equal(String(spent), table('1880-1896-medical-charities-money-province').lines.find((l) => l.area === '1896')?.figures[4]);
+});
+
+test('ELTAB-10 the electoral divisions of 1842 add up to the tenements the paper prints for each union and each barony', () => {
+  const r = table('1842-tenements-division');
+  assert.deepEqual([r.lines.length, r.lines.filter((l) => l.figures[0] !== '.').length, r.totals.length], [2523, 2475, 127]);
+  const wrong = text.replace('Abbeyleix / Abbeyleix / Queen\'s / Cullinagh|39|', 'Abbeyleix / Abbeyleix / Queen\'s / Cullinagh|39|1');
+  assert.ok(wrong !== text);
+  assert.equal(parseReturns(wrong).flatMap(faults).length, 2);
+  /** @type {Map<string, number>} */
+  const added = new Map();
+  /** @param {string} key @param {string | undefined} f */
+  const add = (key, f) => added.set(key, (added.get(key) ?? 0) + (Number(f) || 0));
+  for (const l of r.lines) {
+    const [, union, county, barony = ''] = l.area.split(' / ');
+    add(`${union}`, l.figures[0]);
+    add(`${barony.replace(/^Half /, '').replace(/, (outside|between).*$/, '')}, ${county}`, l.figures[0]);
+  }
+  // The other two tables of the paper that count them: by union on its page 169, by barony on its first pages.
+  for (const l of table('1842-valuation-union').lines) if (Number(l.figures[1])) assert.equal(added.get(l.area) ?? 0, Number(l.figures[1]) - (l.area === 'Scariff' ? 50 : 0), l.area);
+  const electors = table('1842-electors-barony');
+  const same = electors.lines.filter((l) => added.get(l.area) === Number(l.figures[electors.columns.indexOf('Tenements')]));
+  assert.ok(same.length >= 180, `${same.length} baronies`);
+});
+
+test('ELTAB-11 the dispensary districts add up to their union, and the unions to their province, in every year', () => {
+  const years = returns.filter((r) => /-dispensary-districts$/.test(r.table));
+  assert.equal(years.length, 14);
+  for (const r of years) {
+    const unions = table(`${r.year}-dispensaries-union`);
+    assert.deepEqual([r.lines.length >= 720, r.totals.length], [true, unions.lines.length], r.table);
+    const cases = r.columns.indexOf('Cases_on_dispensary_tickets');
+    assert.deepEqual(r.totals.map((t) => t[cases + 1]), unions.lines.map((l) => l.figures[unions.columns.indexOf('Cases_on_dispensary_tickets')]), r.table);
+  }
+});
+
+test('ELTAB-12 the assets, seed potatoes and loans add up to the penny, a halfpenny counts, and a wrong penny is caught', () => {
+  assert.deepEqual(returns.filter((r) => /-poor-law-assets-union$/.test(r.table)).map((r) => r.lines.length), [159, 159, 159, 159]);
+  assert.deepEqual([table('1891-seed-potato-loans-union').lines.length, table('1895-seed-potato-loans-union').lines.length], [110, 101]);
+  const wrong = text.replace('Bailieborough / Cavan|115-116|12 10 834.0.0 ', 'Bailieborough / Cavan|115-116|12 10 834.0.1 ');
+  assert.ok(wrong !== text);
+  assert.equal(parseReturns(wrong).flatMap(faults).length, 1);
+  assert.ok(returns.some((r) => r.lines.some((l) => l.figures.some((f) => /h$/.test(f)))));
+  const loans = readFileSync(at('scripts/ingest/parliamentary-papers/lgb-loans.txt'), 'utf8');
+  assert.equal(loansTable(loans).rows.length, 825);
+  assert.throws(() => loansTable(loans.replace(/^# (1890)\|(\d)/m, '# $1|9$2')), /1890 adds to/);
+});
+
+test('ELTAB-13 no table of the Local Government Board names a person', () => {
+  for (const r of returns.filter((t) => t.paper.startsWith('lgb-'))) assert.doesNotMatch(r.columns.join(' '), /name|officer$|pension/i, r.table);
 });

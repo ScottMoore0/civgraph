@@ -77,17 +77,24 @@ export function baronyTable(r, of) {
   };
 }
 
+/** What a barony map counts: the electors, or the tenements valued for the poor rate. */
+const KINDS = {
+  electors: { topic: 'parliamentary-electors', topicLabel: 'Parliamentary electors', value: 'County electors', keywords: ['westminster', 'electors', 'electorate', 'voters', 'register'], domain: [0, 1500], breaks: [50, 100, 150, 200, 300, 450, 700] },
+  tenements: { topic: 'tenements-valued', topicLabel: 'Tenements valued', value: 'Tenements valued for the poor rate', keywords: ['tenements', 'holdings', 'poor rate', 'valuation'], domain: [0, 15000], breaks: [750, 1500, 2500, 3500, 5000, 7000, 10000] },
+};
+
 /** @param {{ year: number, column: string, columns: string[], csv: string, cite: string, basis: string, source: object, labels: Record<string, string>, notes: string[][] }} of */
 export function baronyStatistic(of) {
-  const id = `ireland-${of.year}-parliamentary-electors-barony`;
+  const kind = KINDS[of.column === 'Tenements' ? 'tenements' : 'electors'];
+  const id = `ireland-${of.year}-${kind.topic}-barony`;
   const tableColumns = ['County', 'Baronies_in_the_return', of.column, ...of.columns, 'Page'];
   return {
-    id, type: 'data-entry', name: `Parliamentary electors ${of.year} (by barony)`, slug: id, category: 'data-population', description: '',
-    valueColumn: of.column, valueLabel: `County electors, outside the boroughs, ${of.basis}${of.column === 'Electors_1845' ? ' 1845' : of.year === 1846 ? ' 1846' : ''}`, logarithmic: false, tableColumns,
-    keywords: ['historic', 'data', 'barony', 'westminster', 'electors', 'electorate', 'voters', 'register', String(of.year)], table: of.cite.replace(/,.*$/, ''), source: of.source,
+    id, type: 'data-entry', name: `${kind.topicLabel} ${of.year} (by barony)`, slug: id, category: 'data-population', description: '',
+    valueColumn: of.column, valueLabel: `${kind.value}, outside the boroughs${kind === KINDS.tenements ? '' : `, ${of.basis}`}${of.column === 'Electors_1845' ? ' 1845' : of.year === 1846 ? ' 1846' : ''}`, logarithmic: false, tableColumns,
+    keywords: ['historic', 'data', 'barony', ...kind.keywords, String(of.year)], table: of.cite.replace(/,.*$/, ''), source: of.source,
     geography: 'baronies-all-ireland-ungeneralised', csv: of.csv, joinKey: 'civ_fid', csvKeyColumn: 'civ_fid', areaType: 'Barony', jurisdiction: 'ireland', provider: 'House of Commons',
     columnLabels: { Baronies_in_the_return: 'As returned', Page: 'Page in the paper', ...(of.column === 'Electors_1845' ? { Electors_1845: 'Electors' } : {}), ...Object.fromEntries(of.columns.flatMap((c) => (of.labels[c] ? [[c, of.labels[c]]] : []))) },
-    year: of.year, topic: 'parliamentary-electors', topicLabel: 'Parliamentary electors', theme: 'population', unit: 'count', ramp: 'viridis', domain: [0, 1500], breaks: [50, 100, 150, 200, 300, 450, 700],
+    year: of.year, topic: kind.topic, topicLabel: kind.topicLabel, theme: 'population', unit: 'count', ramp: 'viridis', domain: kind.domain, breaks: kind.breaks,
     noteFields: of.notes,
   };
 }
