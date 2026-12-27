@@ -438,6 +438,25 @@
       "notes": "Paisley's pre-DUP party, 1969-70. Two string variants, one organisation."
     },
     {
+      "id": "protestant-unionist-1985",
+      "type": "independent-label",
+      "name": "Protestant Unionist",
+      "shortName": "Protestant Unionist",
+      "aliases": [
+        {
+          "string": "Protestant Unionist",
+          "from": "1971-10-01"
+        }
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "Electoral Office for Northern Ireland, Local Government Election Results 1985, 1989 and 1997, and UK Parliamentary election, 1987: results (PDF p. 20); George Seawright's label of 1987 approved by the owner, 26 Dec 2026 (w67-ballot-names)",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "A description on the ballot, not an organisation in the register: George Seawright (1985 and 1987) and the candidates of 1987, 1989 and 1997 who used it. Not the Protestant Unionist Party (protestant-unionist), which became the Democratic Unionist Party in 1971. A record and page of its own: owner approval, 26 Dec 2026."
+    },
+    {
       "id": "sinn-fein-pro-treaty",
       "type": "party",
       "name": "Pro-Treaty Sinn Féin",
@@ -585,7 +604,7 @@
           ]
         }
       ],
-      "source": "research 2026-11-02 (D:/civgraph-intake/party-research-2026-11-02/findings.md); owner ruling that Official Sinn Féin, the Republican Clubs, Sinn Féin The Workers' Party and the Workers' Party are one party",
+      "source": "research 2026-11-02; owner ruling that Official Sinn Féin, the Republican Clubs, Sinn Féin The Workers' Party and the Workers' Party are one party",
       "confidence": "high",
       "provisional": false,
       "notes": "One organisation under five names: the majority (Official, Gardiner Place) side of the January 1970 Sinn Féin split; Sinn Féin The Workers' Party from January 1977; The Workers' Party from April 1982; its Northern Ireland section the Republican Clubs, styled Republican Clubs The Workers' Party from about 1979. Each candidacy keeps the label printed at the time (Party_As_Printed). 'Republican Clubs' before 1970 is not this party: no Republican Clubs candidate stood before 1973, and the 1935-66 Westminster rows once labelled so were Republicans (fixed in batch party-research-2026-11-02). The bare 'Sinn Féin' of the 1973-76 Dáil contests is the Official organisation but is relabelled per candidacy ('Sinn Féin (Official)', marked inferred), not by alias, so the Provisional party's string stays untouched. Democratic Left (1992) split from this party and is a separate entity (democratic-left)."
@@ -1292,23 +1311,45 @@
       "name": "Comhar Criostai / Christian Solidarity",
       "shortName": "Comhar Criostai / Christian Solidarity",
       "aliases": [
-        "Comhar Criostai / Christian Solidarity"
+        "Comhar Criostai / Christian Solidarity",
+        "Christian Solidarity Party",
+        "Christian Centrist Party",
+        "Christian Centrist"
       ],
+      "founded": "1991-04",
+      "foundedPrecision": "month",
+      "dissolved": null,
       "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
-      "observed": {
-        "candidacies": 42,
-        "years": [
-          1999,
-          2011
-        ],
-        "bodies": {
-          "dail-eireann": 40,
-          "ireland-european": 2
+      "source": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538, p. 528, https://doi.org/10.1080/07907184.2010.518695",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "One organisation under three names: founded in April 1991 as the Christian Principles Party, renamed the Christian Centrist Party in October 1992 and Comhar Críostaí–Christian Solidarity Party in October 1994 (Coakley 2010, p. 528). The Christian Centrist Party's candidates of November 1992 are counted here, each with its printed label kept (owner approval, 26 Dec 2026). Dissolution not recorded.",
+      "nameHistory": [
+        {
+          "name": "Christian Principles Party",
+          "from": "1991-04",
+          "until": "1992-10-23",
+          "citations": [
+            "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538, p. 528, https://doi.org/10.1080/07907184.2010.518695"
+          ]
+        },
+        {
+          "name": "Christian Centrist Party",
+          "from": "1992-10-23",
+          "until": "1994-10",
+          "citations": [
+            "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538, p. 528, https://doi.org/10.1080/07907184.2010.518695",
+            "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214, p. 212, https://doi.org/10.1080/07907189308406519"
+          ]
+        },
+        {
+          "name": "Comhar Críostaí–Christian Solidarity Party",
+          "from": "1994-10",
+          "citations": [
+            "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538, p. 528, https://doi.org/10.1080/07907184.2010.518695"
+          ]
         }
-      }
+      ]
     },
     {
       "id": "non-party",
@@ -3744,7 +3785,15 @@
       "name": "Irish Workers' Party",
       "shortName": "Irish Workers' Party",
       "aliases": [
-        "Irish Workers' Party"
+        "Irish Workers' Party",
+        {
+          "string": "Irish Workers' League",
+          "bodies": [
+            "dail-eireann"
+          ],
+          "from": "1948-11-01",
+          "until": "1970-03-15"
+        }
       ],
       "status": "dissolved",
       "source": "Elliott & Flackes (1999), p. 210; Irish Left Archive, Irish Workers' Party, https://www.leftarchive.ie/organisation/1195/ ; For Unity and Socialism (1970), https://www.leftarchive.ie/document/2115/ (research 2026-11-29)",
@@ -3763,7 +3812,7 @@
       "dissolved": "1970-03-15",
       "dissolvedPrecision": "day",
       "successor": "communist-party-of-ireland",
-      "notes": "The southern communist party after the Second World War split (Elliott & Flackes p. 210): the Irish Workers' League from 1948, the Irish Workers' Party from 1962 (Irish Left Archive). Merged with the Communist Party of Northern Ireland into the reunited Communist Party of Ireland at the special congress in Belfast on 15 March 1970. The Irish Workers' League (irish-workers-league, 1954) and the 1967 'Irish Workers' label (irish-workers) are separate records not yet joined to this one. Founding date not recorded."
+      "notes": "The southern communist party after the Second World War split (Elliott & Flackes p. 210): the Irish Workers' League from 1948, the Irish Workers' Party from 1962 (Irish Left Archive). Merged with the Communist Party of Northern Ireland into the reunited Communist Party of Ireland at the special congress in Belfast on 15 March 1970. Its Dail candidate of 1954 and 1961, Michael O'Riordan, stood as the Irish Workers' League and is counted here: the League was founded in November 1948 and took the name Irish Workers' Party in March 1962 (Coakley, Irish Political Studies 25(4), 2010; Dictionary of Irish Biography, O'Riordan). Not Larkin's Irish Worker League of 1923-32. The 1967 'Irish Workers' label (irish-workers) is a separate record not yet joined to this one. Founding date not recorded."
     },
     {
       "id": "p-d",
@@ -5612,7 +5661,7 @@
       "source": "Electoral Office for Northern Ireland, Local Government Election Results; label added on the owner's decision (w62-labels)",
       "confidence": "high",
       "provisional": false,
-      "notes": "A description on the ballot, not an organisation in the register. Candidates printed \"S.D.L.P. (Indp.)\" or \"Independent S.D.L.P.\" on the official sheets of 1981, 1993 and 1997: they did not stand for the Social Democratic and Labour Party."
+      "notes": "A description on the ballot, not an organisation in the register. Candidates printed \"S.D.L.P. (Indp.)\" or \"Independent S.D.L.P.\" on the official sheets of 1979, 1981, 1993 and 1997: they did not stand for the Social Democratic and Labour Party."
     },
     {
       "id": "independent-democratic-unionist",
@@ -6209,7 +6258,7 @@
       "source": "Elliott & Flackes (1999), p. 500; Wikipedia, \"United Ulster Unionist Council\"; CAIN Abstracts on Organisations, CAIN, Abstracts on Organisations 'U': United Ulster Unionist Council (UUUC); CAIN chronology, CAIN Web Service, A Chronology of the Conflict, 1977 (entry Wednesday 4 May 1977)",
       "confidence": "high",
       "provisional": false,
-      "notes": "The coalition of the UUP, Vanguard and the DUP against the Sunningdale Agreement; candidacies carry the member parties' labels."
+      "notes": "The coalition of the UUP, Vanguard and the DUP against the Sunningdale Agreement; candidacies carry the member parties' labels, except two council by-elections of 11 September 1975 (Ards Area A and Newtownabbey Area A), where the papers print only \"UUUC\"."
     },
     {
       "id": "united-irish-league",
@@ -6637,6 +6686,66 @@
       "confidence": "medium",
       "provisional": false,
       "notes": "One candidate, Thomas Campbell, at the Fermanagh council election of 20 May 1981. The id is the sheet's abbreviation (\"Fer. Lab. League\"), kept as the page address."
+    },
+    {
+      "id": "independent-unemployed-worker",
+      "type": "independent-label",
+      "name": "Independent Unemployed Worker",
+      "shortName": "Independent Unemployed Worker",
+      "aliases": [
+        "Independent Unemployed Worker"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "Election Results and Transfer of Votes in General Election (March, 1957) for Sixteenth Dáil, pp. 3 and 14; label added on the owner's approval of 26 Dec 2026 (w68-party-labels)",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "A description in the official results, not an organisation in the register: John (Jack) Murphy, elected for Dublin South-Central in 1957."
+    },
+    {
+      "id": "cumhacht",
+      "type": "party",
+      "name": "Cumhacht",
+      "shortName": "Cumhacht",
+      "aliases": [
+        "Cumhacht",
+        "Comhacht"
+      ],
+      "status": "historical",
+      "source": "A. J. Parker, in M. Gallagher and R. Sinnott (eds), How Ireland Voted 1989 (1990), ch. 8",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "\"the Connemara based group campaigning for better roads\" (Connacht Sentinel, 16 October 1984, p. 7)"
+    },
+    {
+      "id": "gluaiseacht-na-gaeltachta",
+      "type": "party",
+      "name": "Gluaiseacht na Gaeltachta",
+      "shortName": "Gluaiseacht na Gaeltachta",
+      "aliases": [
+        "Gluaiseacht na Gaeltachta"
+      ],
+      "status": "historical",
+      "source": "A. J. Parker, The Economic and Social Review 15(3), April 1984, Table 3, p. 218",
+      "confidence": "high",
+      "provisional": false
+    },
+    {
+      "id": "east-antrim-loyalist-front",
+      "type": "independent-label",
+      "name": "East Antrim Loyalist Front",
+      "shortName": "East Antrim Loyalist Front",
+      "aliases": [
+        "East Antrim Loyalist Front"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "Belfast Telegraph, 29 November 1973, p. 14; Larne Times, 30 November 1973, p. 1",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "One candidate, Thomas Armstrong, at the Carrickfergus Area B by-election of 28 November 1973."
     }
   ]
 }

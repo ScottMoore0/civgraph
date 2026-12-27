@@ -1,0 +1,4545 @@
+{
+ "schemaVersion": 1,
+ "about": "Northern Ireland council by-elections, June 1973 to December 1985, that Civgraph lacked: the facts the newspapers of the time print, with their citations. Null: not printed on the pages read. Written by scripts/ingest/ni-local/import_council_by_elections_1973_85.py --refresh; the contest files under data/elections-source are made from it.",
+ "byElections": [
+  {
+   "date": "1973-09-26",
+   "council": "Belfast",
+   "area": "D",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "473ee3e6faf9",
+   "candidates": [
+    {
+     "name": "Gerry Campbell",
+     "party": "SDLP",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1973-09-04",
+     "page": 2,
+     "ina": "BNL19730904.1.2"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-08-23",
+     "page": 11,
+     "ina": "BNL19730823.1.11"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1973-08-23",
+     "page": 3,
+     "ina": "INW19730823.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-08-08",
+     "page": 8,
+     "ina": "BNL19730808.1.8"
+    }
+   ]
+  },
+  {
+   "date": "1973-10-24",
+   "council": "Belfast",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "00bd24d5f953",
+   "candidates": [
+    {
+     "name": "William McKeown",
+     "party": "Official Unionist",
+     "firstPreferences": 4899,
+     "elected": true
+    },
+    {
+     "name": "Sam Egerton",
+     "party": "Alliance",
+     "firstPreferences": 1339,
+     "elected": false
+    },
+    {
+     "name": "Lindsay Mason (Robert Lindsay Mason)",
+     "party": "Ulster Loyalist Constitution",
+     "firstPreferences": 1269,
+     "elected": false
+    },
+    {
+     "name": "Miss Joanna Getty (Jo Getty)",
+     "party": "NILP",
+     "firstPreferences": 597,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 4053,
+   "quotaWorkedOut": false,
+   "electorate": 41005,
+   "turnout": "21.7%",
+   "validVotes": 8104,
+   "validWorkedOut": false,
+   "spoiled": 208,
+   "totalPoll": 8312,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1973-10-26",
+     "page": 5,
+     "ina": "BNL19731026.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-11-01",
+     "page": 16,
+     "ina": "BNL19731101.1.16"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-10-02",
+     "page": 16,
+     "ina": "BNL19731002.1.16"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-09-20",
+     "page": 10,
+     "ina": "BNL19730920.1.10"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1973-10-25",
+     "page": "1"
+    }
+   ]
+  },
+  {
+   "date": "1973-11-21",
+   "council": "Magherafelt",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "bca0e84f18fe",
+   "candidates": [
+    {
+     "name": "Francis Donnelly",
+     "party": "Republican Clubs",
+     "firstPreferences": 1911,
+     "elected": true
+    },
+    {
+     "name": "Joseph McBride (Joseph A.)",
+     "party": "SDLP",
+     "firstPreferences": 2131,
+     "elected": false
+    },
+    {
+     "name": "Esmond Thompson",
+     "party": "Loyalist",
+     "firstPreferences": 1697,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Donnelly",
+       "total": 2503,
+       "transfer": 592
+      },
+      {
+       "name": "McBride",
+       "total": 2228,
+       "transfer": 97
+      }
+     ]
+    }
+   ],
+   "quota": 2870,
+   "quotaWorkedOut": true,
+   "electorate": 7068,
+   "turnout": "almost 82%",
+   "validVotes": 5739,
+   "validWorkedOut": false,
+   "spoiled": 127,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1973-11-23",
+     "page": 4,
+     "ina": "INW19731123.1.4"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1973-11-13",
+     "page": 5,
+     "ina": "INW19731113.1.5"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1973-11-06",
+     "page": 7,
+     "ina": "INW19731106.1.7"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1973-10-04",
+     "page": 4,
+     "ina": "INW19731004.1.4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-09-13",
+     "page": 5,
+     "ina": "BNL19730913.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1974-02-21",
+     "page": 7,
+     "ina": "BNL19740221.1.7"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1973-11-22",
+     "page": "1"
+    },
+    {
+     "newspaper": "Mid-Ulster Mail",
+     "date": "1973-11-24",
+     "page": "1"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1973-11-20",
+     "page": 1,
+     "ina": "INW19731120.1.1"
+    }
+   ]
+  },
+  {
+   "date": "1973-11-28",
+   "council": "Carrickfergus",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "abde149b1ebf",
+   "candidates": [
+    {
+     "name": "Mark (G. M.) Armstrong",
+     "party": "Official Unionist",
+     "firstPreferences": 825,
+     "elected": true
+    },
+    {
+     "name": "James Kernaghan",
+     "party": "Vanguard",
+     "firstPreferences": 418,
+     "elected": false
+    },
+    {
+     "name": "James Brown",
+     "party": "DUP",
+     "firstPreferences": 373,
+     "elected": false
+    },
+    {
+     "name": "Ray McGowan",
+     "party": "Alliance",
+     "firstPreferences": 298,
+     "elected": false
+    },
+    {
+     "name": "Samuel Murphy",
+     "party": "Independent",
+     "firstPreferences": 267,
+     "elected": false
+    },
+    {
+     "name": "Thomas Armstrong (EALF)",
+     "party": "East Antrim Loyalist Front",
+     "firstPreferences": 59,
+     "elected": false
+    },
+    {
+     "name": "Hubert McKeown",
+     "party": "NILP",
+     "firstPreferences": 57,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Mark",
+       "total": 841,
+       "transfer": 16
+      },
+      {
+       "name": "Brown",
+       "total": 398,
+       "transfer": 25
+      },
+      {
+       "name": "Kernaghan",
+       "total": 428,
+       "transfer": 10
+      },
+      {
+       "name": "McGowan",
+       "total": 341,
+       "transfer": 43
+      },
+      {
+       "name": "Murphy",
+       "total": 274,
+       "transfer": 7
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Mark",
+       "total": 985,
+       "transfer": 144
+      },
+      {
+       "name": "Brown",
+       "total": 427,
+       "transfer": 29
+      },
+      {
+       "name": "Kernaghan",
+       "total": 449,
+       "transfer": 21
+      },
+      {
+       "name": "McGowan",
+       "total": 385,
+       "transfer": 44
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "totals": [
+      {
+       "name": "Mark",
+       "total": 1216,
+       "transfer": 231
+      },
+      {
+       "name": "Brown",
+       "total": 440,
+       "transfer": 13
+      },
+      {
+       "name": "Kernaghan",
+       "total": 453,
+       "transfer": 4
+      }
+     ]
+    }
+   ],
+   "quota": 1149,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "39.5%",
+   "validVotes": 2297,
+   "validWorkedOut": false,
+   "spoiled": 83,
+   "totalPoll": 2380,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1973-11-29",
+     "page": "14"
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1973-11-30",
+     "page": "1"
+    }
+   ]
+  },
+  {
+   "date": "1973-12-05",
+   "council": "North Down",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "7963e4500d71",
+   "candidates": [
+    {
+     "name": "Frank Gill",
+     "party": "Official Unionist",
+     "firstPreferences": null,
+     "elected": true
+    },
+    {
+     "name": "T. O. Rollins",
+     "party": "Alliance",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "David Trimble",
+     "party": "Vanguard",
+     "firstPreferences": null,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Gill",
+       "total": 1278,
+       "transfer": null
+      }
+     ]
+    }
+   ],
+   "quota": 1383,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": 2784,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1973-12-06",
+     "page": "6"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1973-12-03",
+     "page": "3"
+    }
+   ]
+  },
+  {
+   "date": "1973-12-05",
+   "council": "North Down",
+   "area": "D (Holywood)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "f51b4f210669",
+   "candidates": [
+    {
+     "name": "Dr. K. R. Kennedy",
+     "party": "Alliance",
+     "firstPreferences": 1689,
+     "elected": true
+    },
+    {
+     "name": "Arthur Millar",
+     "party": "Vanguard",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "Noel Cooke",
+     "party": "Official Unionist",
+     "firstPreferences": null,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1648,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1975-02-07",
+     "page": 8,
+     "ina": "INW19750207.1.8"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1973-12-06",
+     "page": "6"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1973-12-12",
+     "page": "2"
+    }
+   ]
+  },
+  {
+   "date": "1974-09-12",
+   "council": "Down",
+   "area": "B (Downpatrick and Lecale coast)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "e0d6d32122b3",
+   "candidates": [
+    {
+     "name": "Sean Quinn",
+     "party": "SDLP",
+     "firstPreferences": 2747,
+     "elected": true
+    },
+    {
+     "name": "Martin Lowe",
+     "party": "Unionist",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "William Chambers",
+     "party": "Alliance",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "James Magee",
+     "party": "Republican Clubs",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "Brian McKinney",
+     "party": "Independent Labour",
+     "firstPreferences": 471,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Quinn",
+       "total": 2921,
+       "transfer": 174
+      },
+      {
+       "name": "Lowe",
+       "total": 1140,
+       "transfer": null
+      },
+      {
+       "name": "Chambers",
+       "total": 846,
+       "transfer": null
+      },
+      {
+       "name": "Magee",
+       "total": 791,
+       "transfer": null
+      }
+     ]
+    }
+   ],
+   "quota": 2890,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "58%",
+   "validVotes": 5779,
+   "validWorkedOut": false,
+   "spoiled": 218,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1974-08-09",
+     "page": 5,
+     "ina": "INW19740809.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1974-08-02",
+     "page": 2,
+     "ina": "BNL19740802.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1974-09-13",
+     "page": "6"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1974-09-14",
+     "page": "3"
+    }
+   ]
+  },
+  {
+   "date": "1974-10-30",
+   "council": "Castlereagh",
+   "area": "C",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "be5278799698",
+   "candidates": [
+    {
+     "name": "Bryan Davidson",
+     "party": "Alliance",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1975-02-07",
+     "page": 8,
+     "ina": "INW19750207.1.8"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1974-09-27",
+     "page": 13,
+     "ina": "BNL19740927.1.13"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1974-09-27",
+     "page": 6,
+     "ina": "INW19740927.1.6"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1974-10-09",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "date": "1974-11-20",
+   "council": "Belfast",
+   "area": "D",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "e1cea364e3d4",
+   "candidates": [
+    {
+     "name": "Bernie McDonagh",
+     "party": "Republican Clubs",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1974-10-17",
+     "page": 3,
+     "ina": "INW19741017.1.3"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1974-11-04",
+     "page": 3,
+     "ina": "INW19741104.1.3"
+    }
+   ]
+  },
+  {
+   "date": "1975-01-13",
+   "council": "Newtownabbey",
+   "area": "C",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "babebc12d31d",
+   "candidates": [
+    {
+     "name": "Mrs. Claire Martin",
+     "party": "Alliance",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1975-01-16",
+     "page": 5,
+     "ina": "INW19750116.1.5"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1975-02-07",
+     "page": 8,
+     "ina": "INW19750207.1.8"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1975-01-10",
+     "page": 8,
+     "ina": "BNL19750110.1.8"
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1975-08-22",
+     "page": "1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1975-01-14",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "date": "1975-02-05",
+   "council": "Carrickfergus",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "968396a591a6",
+   "candidates": [
+    {
+     "name": "Charles Hilditch",
+     "party": "Alliance",
+     "firstPreferences": 1039,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Netta (N.) Craig",
+     "party": "DUP",
+     "firstPreferences": 756,
+     "elected": false
+    },
+    {
+     "name": "Tom Creighton",
+     "party": "Vanguard Unionist Party",
+     "firstPreferences": 493,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Hilditch",
+       "total": 1085,
+       "transfer": 46
+      },
+      {
+       "name": "Craig",
+       "total": 997,
+       "transfer": 241
+      }
+     ]
+    }
+   ],
+   "quota": 1145,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "42%",
+   "validVotes": 2288,
+   "validWorkedOut": false,
+   "spoiled": 21,
+   "totalPoll": 2309,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1975-02-06",
+     "page": 1,
+     "ina": "BNL19750206.1.1"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1975-02-07",
+     "page": 8,
+     "ina": "INW19750207.1.8"
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1975-01-03",
+     "page": 12
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1975-02-06",
+     "page": 6
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1975-02-07",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "date": "1975-03-25",
+   "council": "Ballymena",
+   "area": "D",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "598a505f1ec7",
+   "candidates": [
+    {
+     "name": "Robert McCosh",
+     "party": "Official Unionist",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Ballymena Observer",
+     "date": "1975-02-06",
+     "page": "9"
+    },
+    {
+     "newspaper": "Ballymena Observer",
+     "date": "1975-03-06",
+     "page": "4"
+    }
+   ]
+  },
+  {
+   "date": "1975-03-26",
+   "council": "Down",
+   "area": "A",
+   "dateCertain": false,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "ec194f2d0a0d",
+   "candidates": [
+    {
+     "name": "Winston Gaskin",
+     "party": "United Unionists (Vanguard)",
+     "firstPreferences": 2571,
+     "elected": true
+    },
+    {
+     "name": "W. Laverty (F. V. Laverty in the Irish Weekly)",
+     "party": "SDLP",
+     "firstPreferences": 1473,
+     "elected": false
+    },
+    {
+     "name": "Billy Hutton",
+     "party": "Unionist Party of Northern Ireland",
+     "firstPreferences": 1083,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Nora Price (Norah Percival-Price)",
+     "party": "Alliance",
+     "firstPreferences": 358,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Gaskin",
+       "total": 3190,
+       "transfer": 619
+      },
+      {
+       "name": "Laverty",
+       "total": 1678,
+       "transfer": 205
+      }
+     ]
+    }
+   ],
+   "quota": 2743,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": "40%",
+   "validVotes": 5485,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1975-03-27",
+     "page": 8,
+     "ina": "BNL19750327.1.8"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1975-02-28",
+     "page": 6,
+     "ina": "INW19750228.1.6"
+    },
+    {
+     "newspaper": "Irish Weekly",
+     "date": "1975-03-29",
+     "page": 8,
+     "ina": "IRW19750329.1.8"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1975-03-27",
+     "page": 7,
+     "ina": "INW19750327.1.7"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1975-03-26",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "date": "1975-09-11",
+   "council": "Ards",
+   "area": "A (Peninsula)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "d09c6c212b11",
+   "candidates": [
+    {
+     "name": "James Caughey",
+     "party": "UUUC",
+     "firstPreferences": 1869,
+     "elected": true
+    },
+    {
+     "name": "William Sheldon",
+     "party": "Alliance",
+     "firstPreferences": 1162,
+     "elected": false
+    },
+    {
+     "name": "Michael Long",
+     "party": "UPNI",
+     "firstPreferences": 778,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1905,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": 3809,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1975-09-18",
+     "page": 6,
+     "ina": "BNL19750918.1.6"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1975-08-20",
+     "page": 8,
+     "ina": "BNL19750820.1.8"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1975-09-13",
+     "page": 3,
+     "ina": "INW19750913.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1975-07-30",
+     "page": 5,
+     "ina": "BNL19750730.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1975-09-13",
+     "page": 3,
+     "ina": "BNL19750913.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1975-09-13",
+     "page": "3"
+    }
+   ]
+  },
+  {
+   "date": "1975-09-11",
+   "council": "Newtownabbey",
+   "area": "A",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "9b61bbacd97d",
+   "candidates": [
+    {
+     "name": "Jim Wilson",
+     "party": "UUUC",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Larne Times",
+     "date": "1975-08-08",
+     "page": "11"
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1975-08-22",
+     "page": "1"
+    }
+   ]
+  },
+  {
+   "date": "1975-11-06",
+   "council": "North Down",
+   "area": "C (Bangor West and Helen's Bay)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "f51b4f210669",
+   "candidates": [
+    {
+     "name": "Thomas Oscar Rollins",
+     "party": "Alliance",
+     "firstPreferences": 928,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Maisie McMullan",
+     "party": "Official Unionist",
+     "firstPreferences": 757,
+     "elected": false
+    },
+    {
+     "name": "Archie Pollock",
+     "party": "Vanguard",
+     "firstPreferences": 368,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Rollins",
+       "total": 1033,
+       "transfer": 105
+      },
+      {
+       "name": "McMullan",
+       "total": 912,
+       "transfer": 155
+      }
+     ]
+    }
+   ],
+   "quota": 1027,
+   "quotaWorkedOut": true,
+   "electorate": "about 10,000",
+   "turnout": "21%",
+   "validVotes": 2053,
+   "validWorkedOut": false,
+   "spoiled": 37,
+   "totalPoll": 2090,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1975-11-07",
+     "page": 1,
+     "ina": "BNL19751107.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1975-11-05",
+     "page": 1,
+     "ina": "BNL19751105.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1975-11-07",
+     "page": "5"
+    }
+   ]
+  },
+  {
+   "date": "1976-08-26",
+   "council": "Belfast",
+   "area": "H",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "ddfa5d325998",
+   "candidates": [
+    {
+     "name": "Billy Bell",
+     "party": "Official Unionist",
+     "firstPreferences": 3963,
+     "elected": true
+    },
+    {
+     "name": "Alban Maginness",
+     "party": "SDLP",
+     "firstPreferences": 1830,
+     "elected": false
+    },
+    {
+     "name": "John Cushnahan",
+     "party": "Alliance",
+     "firstPreferences": 1485,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 3640,
+   "quotaWorkedOut": false,
+   "electorate": 35643,
+   "turnout": "20.66%",
+   "validVotes": 7278,
+   "validWorkedOut": false,
+   "spoiled": 88,
+   "totalPoll": 7366,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1976-08-28",
+     "page": 2,
+     "ina": "BNL19760828.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-08-27",
+     "page": 27,
+     "ina": "BTG19760827.1.27"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1976-07-19",
+     "page": 9,
+     "ina": "BNL19760719.1.9"
+    }
+   ]
+  },
+  {
+   "date": "1976-08-26",
+   "council": "Lisburn",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "ab803cefd4d8",
+   "candidates": [
+    {
+     "name": "Samuel Dorman",
+     "party": "DUP",
+     "firstPreferences": 865,
+     "elected": true
+    },
+    {
+     "name": "Robert Rush",
+     "party": "Vanguard",
+     "firstPreferences": 684,
+     "elected": false
+    },
+    {
+     "name": "William Matthews",
+     "party": "Ratepayers' Association",
+     "firstPreferences": 225,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Dorman",
+       "total": 905,
+       "transfer": 40
+      },
+      {
+       "name": "Rush",
+       "total": 766,
+       "transfer": 82
+      }
+     ]
+    }
+   ],
+   "quota": 888,
+   "quotaWorkedOut": false,
+   "electorate": 8881,
+   "turnout": "19.9%",
+   "validVotes": 1774,
+   "validWorkedOut": false,
+   "spoiled": 14,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-08-27",
+     "page": 4,
+     "ina": "BTG19760827.1.4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1976-08-28",
+     "page": 2,
+     "ina": "BNL19760828.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-07-17",
+     "page": 27,
+     "ina": "BTG19760717.1.27"
+    },
+    {
+     "newspaper": "Ulster Star",
+     "date": "1976-09-03",
+     "page": "1"
+    }
+   ]
+  },
+  {
+   "date": "1976-10-13",
+   "council": "Newtownabbey",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "eb5879afe958",
+   "candidates": [
+    {
+     "name": "Leslie Caul",
+     "party": "Official Unionist (UUUC backing)",
+     "firstPreferences": null,
+     "elected": true
+    },
+    {
+     "name": "George Jones",
+     "party": "Alliance",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "Desmond (Desi) Dowds",
+     "party": "Independent (community worker)",
+     "firstPreferences": null,
+     "elected": false
+    },
+    {
+     "name": "Vincent McCormick",
+     "party": "Newtownabbey Labour Party",
+     "firstPreferences": 77,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Dowds",
+       "total": 745,
+       "transfer": null
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Caul",
+       "total": 1223,
+       "transfer": null
+      },
+      {
+       "name": "Jones",
+       "total": 1048,
+       "transfer": null
+      }
+     ]
+    }
+   ],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": 13876,
+   "turnout": "18.8%",
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": 2607,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-10-14",
+     "page": 2,
+     "ina": "BTG19761014.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-09-21",
+     "page": 4,
+     "ina": "BTG19760921.1.4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1976-09-30",
+     "page": 11,
+     "ina": "BNL19760930.1.11"
+    },
+    {
+     "newspaper": "Belfast News-Letter",
+     "date": "1976-10-14",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "date": "1976-11-11",
+   "council": "North Down",
+   "area": "C (Bangor West and Crawfordsburn)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "7f88a509acbe",
+   "candidates": [
+    {
+     "name": "Mrs. Louise Devlin",
+     "party": "Alliance",
+     "firstPreferences": 1113,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Maisie McMullan",
+     "party": "Official Unionist",
+     "firstPreferences": 1052,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1083,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": "21%",
+   "validVotes": 2165,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1976-11-12",
+     "page": 8,
+     "ina": "BNL19761112.1.8"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1976-11-12",
+     "page": 1,
+     "ina": "INW19761112.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-11-12",
+     "page": 4,
+     "ina": "BTG19761112.1.4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1976-11-11",
+     "page": 8,
+     "ina": "BNL19761111.1.8"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1976-10-09",
+     "page": 6,
+     "ina": "BNL19761009.1.6"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1976-10-16",
+     "page": 3,
+     "ina": "BTG19761016.1.3"
+    }
+   ]
+  },
+  {
+   "date": "1976-12-16",
+   "council": "Ballymoney",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "623a0cabd0e2",
+   "candidates": [
+    {
+     "name": "Danny McAlonan",
+     "party": "SDLP",
+     "firstPreferences": 778,
+     "elected": true
+    },
+    {
+     "name": "Ronald McDowell",
+     "party": "Unionist",
+     "firstPreferences": 1024,
+     "elected": false
+    },
+    {
+     "name": "Hugo Boyle",
+     "party": "Independent",
+     "firstPreferences": 778,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "McAlonan",
+       "total": 1443,
+       "transfer": 665
+      },
+      {
+       "name": "McDowell",
+       "total": 1093,
+       "transfer": 69
+      }
+     ]
+    }
+   ],
+   "quota": 1291,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": 2580,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1976-12-17",
+     "page": 1,
+     "ina": "INW19761217.1.1"
+    },
+    {
+     "newspaper": "Ballymena Observer",
+     "date": "1976-12-02",
+     "page": 23
+    },
+    {
+     "newspaper": "Belfast News-Letter",
+     "date": "1976-11-27",
+     "page": 2
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1976-07-31",
+     "page": 7,
+     "ina": "INW19760731.1.7"
+    }
+   ]
+  },
+  {
+   "date": "1977-12-07",
+   "council": "Ballymena",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "f55906735b8a",
+   "candidates": [
+    {
+     "name": "William Hugh Simpson",
+     "party": "Official Unionist",
+     "firstPreferences": 1060,
+     "elected": true
+    },
+    {
+     "name": "Martin Clarke",
+     "party": "DUP",
+     "firstPreferences": 1309,
+     "elected": false
+    },
+    {
+     "name": "Maurice Livingstone",
+     "party": "Alliance",
+     "firstPreferences": 252,
+     "elected": false
+    },
+    {
+     "name": "Eric Johnston",
+     "party": "Labour and Trade Union Co-ordinating Group",
+     "firstPreferences": 177,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Simpson",
+       "total": 1347,
+       "transfer": 287
+      },
+      {
+       "name": "Clarke",
+       "total": 1332,
+       "transfer": 23
+      }
+     ]
+    }
+   ],
+   "quota": 1400,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "35%",
+   "validVotes": 2798,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1977-12-09",
+     "page": 1,
+     "ina": "BNL19771209.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-06-10",
+     "page": 1,
+     "ina": "BNL19780610.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1977-11-15",
+     "page": 2,
+     "ina": "BNL19771115.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-03-25",
+     "page": 2,
+     "ina": "BTG19780325.1.2"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1977-12-09",
+     "page": "1"
+    },
+    {
+     "newspaper": "Ballymena Observer",
+     "date": "1977-12-15",
+     "page": 1
+    },
+    {
+     "newspaper": "Irish Press",
+     "date": "1977-12-09",
+     "page": 7,
+     "ina": "IPR19771209.1.7"
+    }
+   ]
+  },
+  {
+   "date": "1978-02-01",
+   "council": "Limavady",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "2cd764f390d4",
+   "candidates": [
+    {
+     "name": "Roy King",
+     "party": "SDLP",
+     "firstPreferences": 1938,
+     "elected": true
+    },
+    {
+     "name": "John Dickey",
+     "party": "Official Unionist",
+     "firstPreferences": 1204,
+     "elected": false
+    },
+    {
+     "name": "John McKay",
+     "party": "DUP",
+     "firstPreferences": 401,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1772,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": "71%",
+   "validVotes": 3543,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-02-02",
+     "page": 34,
+     "ina": "BTG19780202.1.34"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-02-03",
+     "page": 8,
+     "ina": "BNL19780203.1.8"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1978-02-03",
+     "page": 6,
+     "ina": "INW19780203.1.6"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-01-31",
+     "page": 6,
+     "ina": "BNL19780131.1.6"
+    },
+    {
+     "newspaper": "Derry Journal",
+     "date": "1977-12-20",
+     "page": 6,
+     "ina": "DYJ19771220.1.6"
+    }
+   ]
+  },
+  {
+   "date": "1978-06-08",
+   "council": "Ballymena",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "083377b3185e",
+   "candidates": [
+    {
+     "name": "Martin Clarke",
+     "party": "DUP",
+     "firstPreferences": 2573,
+     "elected": true
+    },
+    {
+     "name": "Dr. William Brownlees",
+     "party": "Official Unionist",
+     "firstPreferences": 2127,
+     "elected": false
+    },
+    {
+     "name": "Henry McAlinden",
+     "party": "Irish Independence Party",
+     "firstPreferences": 268,
+     "elected": false
+    },
+    {
+     "name": "Jack Henry",
+     "party": "Alliance",
+     "firstPreferences": 173,
+     "elected": false
+    },
+    {
+     "name": "Eric Johnston",
+     "party": "Labour and Trade Union",
+     "firstPreferences": 104,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Clarke",
+       "total": 2587,
+       "transfer": 14
+      },
+      {
+       "name": "Brownlees",
+       "total": 2282,
+       "transfer": 155
+      },
+      {
+       "name": "McAlinden",
+       "total": 321,
+       "transfer": 53
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Clarke",
+       "total": 2594,
+       "transfer": 7
+      },
+      {
+       "name": "Brownlees",
+       "total": 2403,
+       "transfer": 121
+      }
+     ]
+    }
+   ],
+   "quota": 2623,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "55%",
+   "validVotes": 5245,
+   "validWorkedOut": false,
+   "spoiled": 50,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1978-06-10",
+     "page": 2,
+     "ina": "BNL19780610.1.2"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-06-10",
+     "page": 1,
+     "ina": "BNL19780610.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-06-09",
+     "page": 1,
+     "ina": "BTG19780609.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-06-08",
+     "page": 11,
+     "ina": "BTG19780608.1.11"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-03-25",
+     "page": 2,
+     "ina": "BTG19780325.1.2"
+    }
+   ]
+  },
+  {
+   "date": "1978-06-08",
+   "council": "Craigavon",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "6d743725ee48",
+   "candidates": [
+    {
+     "name": "Arnold Hatch",
+     "party": "Official Unionist",
+     "firstPreferences": 1796,
+     "elected": true
+    },
+    {
+     "name": "Jim Forsythe",
+     "party": "DUP",
+     "firstPreferences": 1629,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Teresa McAreavey",
+     "party": "SDLP",
+     "firstPreferences": 1231,
+     "elected": false
+    },
+    {
+     "name": "Dr. Terence Dixon (Trevor Dickson in the Telegraph)",
+     "party": "Alliance",
+     "firstPreferences": 1027,
+     "elected": false
+    },
+    {
+     "name": "Thomas Newell",
+     "party": "Independent",
+     "firstPreferences": 474,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Hatch",
+       "total": 1954,
+       "transfer": 158
+      },
+      {
+       "name": "Forsythe",
+       "total": 1681,
+       "transfer": 52
+      },
+      {
+       "name": "McAreavey",
+       "total": 1247,
+       "transfer": 16
+      },
+      {
+       "name": "Dixon",
+       "total": 1165,
+       "transfer": 138
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Hatch",
+       "total": 2139,
+       "transfer": 185
+      },
+      {
+       "name": "McAreavey",
+       "total": 1870,
+       "transfer": 623
+      },
+      {
+       "name": "Forsythe",
+       "total": 1752,
+       "transfer": 71
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "totals": [
+      {
+       "name": "Hatch",
+       "total": 3561,
+       "transfer": 1422
+      },
+      {
+       "name": "McAreavey",
+       "total": 1875,
+       "transfer": 5
+      }
+     ]
+    }
+   ],
+   "quota": 3079,
+   "quotaWorkedOut": false,
+   "electorate": 12406,
+   "turnout": "51.5%",
+   "validVotes": 6157,
+   "validWorkedOut": false,
+   "spoiled": 196,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1978-06-10",
+     "page": 2,
+     "ina": "BNL19780610.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-06-08",
+     "page": 11,
+     "ina": "BTG19780608.1.11"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-05-12",
+     "page": 6,
+     "ina": "BTG19780512.1.6"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1978-06-10",
+     "page": 12,
+     "ina": "INW19780610.1.12"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-06-10",
+     "page": "2"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-06-06",
+     "page": 6,
+     "ina": "BNL19780606.1.6"
+    }
+   ]
+  },
+  {
+   "date": "1978-09-27",
+   "council": "Ballymena",
+   "area": "D",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "7c618d57e7f8",
+   "candidates": [
+    {
+     "name": "Tom McCaughey",
+     "party": "Official Unionist",
+     "firstPreferences": 1794,
+     "elected": true
+    },
+    {
+     "name": "Robert McAuley",
+     "party": "DUP",
+     "firstPreferences": 1964,
+     "elected": false
+    },
+    {
+     "name": "Fonsie Shannon",
+     "party": "Alliance",
+     "firstPreferences": 766,
+     "elected": false
+    },
+    {
+     "name": "Jim (James) Carey",
+     "party": "SDLP",
+     "firstPreferences": 733,
+     "elected": false
+    },
+    {
+     "name": "Henry McAlinden",
+     "party": "Irish Independence Party",
+     "firstPreferences": 271,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "McCaughey",
+       "total": 2627,
+       "transfer": 833
+      },
+      {
+       "name": "McAuley",
+       "total": 2032,
+       "transfer": 68
+      }
+     ]
+    }
+   ],
+   "quota": 2765,
+   "quotaWorkedOut": false,
+   "electorate": 11405,
+   "turnout": "just under 50%",
+   "validVotes": 5528,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1978-09-29",
+     "page": 3,
+     "ina": "INW19780929.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-09-29",
+     "page": 9,
+     "ina": "BNL19780929.1.9"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-09-28",
+     "page": 1,
+     "ina": "BTG19780928.1.1"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1978-08-26",
+     "page": 8,
+     "ina": "INW19780826.1.8"
+    },
+    {
+     "newspaper": "Ballymena Observer",
+     "date": "1978-10-05",
+     "page": "4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-09-28",
+     "page": "3"
+    }
+   ]
+  },
+  {
+   "date": "1978-11-08",
+   "council": "Antrim",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "f1b126ecb9cf",
+   "candidates": [
+    {
+     "name": "Frederick (Fred, Paddy) Marks",
+     "party": "Official Unionist",
+     "firstPreferences": 2031,
+     "elected": true
+    },
+    {
+     "name": "Michael Donoghue",
+     "party": "Alliance",
+     "firstPreferences": 1205,
+     "elected": false
+    },
+    {
+     "name": "James (Jim) Brown",
+     "party": "DUP",
+     "firstPreferences": 892,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Marks",
+       "total": 2628,
+       "transfer": 597
+      },
+      {
+       "name": "Donoghue",
+       "total": 1247,
+       "transfer": 42
+      }
+     ]
+    }
+   ],
+   "quota": 2065,
+   "quotaWorkedOut": false,
+   "electorate": "about 1_,500 (first figure illegible)",
+   "turnout": null,
+   "validVotes": 4128,
+   "validWorkedOut": false,
+   "spoiled": 78,
+   "totalPoll": 4206,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-11-08",
+     "page": 33,
+     "ina": "BTG19781108.1.33"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-11-09",
+     "page": 35,
+     "ina": "BTG19781109.1.35"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-10-17",
+     "page": 1,
+     "ina": "BTG19781017.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-11-09",
+     "page": 4,
+     "ina": "BTG19781109.1.4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-11-10",
+     "page": "5"
+    }
+   ]
+  },
+  {
+   "date": "1979-02-08",
+   "council": "Londonderry",
+   "area": "B (Waterside)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "957f0160b239",
+   "candidates": [
+    {
+     "name": "Arthur Barr (Arthur Ernest Spence Barr)",
+     "party": "Alliance",
+     "firstPreferences": 1914,
+     "elected": true
+    },
+    {
+     "name": "Miss Nora Milligan (Eleanor J.)",
+     "party": "Official Unionist",
+     "firstPreferences": 1696,
+     "elected": false
+    },
+    {
+     "name": "Gregory Campbell (Gregory Lloyd Campbell)",
+     "party": "DUP",
+     "firstPreferences": 1285,
+     "elected": false
+    },
+    {
+     "name": "John Doran (John Francis Doran)",
+     "party": "SDLP",
+     "firstPreferences": 1237,
+     "elected": false
+    },
+    {
+     "name": "Miss Delap Stevenson",
+     "party": "NILP (Labour in the Telegraph)",
+     "firstPreferences": 39,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Barr",
+       "total": 2560,
+       "transfer": 646
+      },
+      {
+       "name": "Milligan",
+       "total": 1721,
+       "transfer": 25
+      },
+      {
+       "name": "Campbell",
+       "total": 1297,
+       "transfer": 12
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Barr",
+       "total": 2913,
+       "transfer": 353
+      },
+      {
+       "name": "Milligan",
+       "total": 2439,
+       "transfer": 718
+      }
+     ]
+    }
+   ],
+   "quota": 3086,
+   "quotaWorkedOut": false,
+   "electorate": 10922,
+   "turnout": "57.5%",
+   "validVotes": 6171,
+   "validWorkedOut": false,
+   "spoiled": 101,
+   "totalPoll": 6272,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-02-09",
+     "page": 34,
+     "ina": "BTG19790209.1.34"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-02-14",
+     "page": 4,
+     "ina": "BNL19790214.1.4"
+    },
+    {
+     "newspaper": "Derry Journal",
+     "date": "1979-02-13",
+     "page": 2,
+     "ina": "DYJ19790213.1.2"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1979-02-10",
+     "page": 1,
+     "ina": "INW19790210.1.1"
+    },
+    {
+     "newspaper": "Derry Journal",
+     "date": "1979-02-13",
+     "page": 5,
+     "ina": "DYJ19790213.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1978-12-01",
+     "page": 3,
+     "ina": "BNL19781201.1.3"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1978-11-21",
+     "page": 30,
+     "ina": "BTG19781121.1.30"
+    }
+   ]
+  },
+  {
+   "date": "1979-04-03",
+   "council": "Castlereagh",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "8372fd448f60",
+   "candidates": [
+    {
+     "name": "Roy Allen",
+     "party": "DUP",
+     "firstPreferences": 1834,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Amy McKeown",
+     "party": "Alliance",
+     "firstPreferences": 1871,
+     "elected": false
+    },
+    {
+     "name": "Mrs. A. Elizabeth (Annie) Black",
+     "party": "Official Unionist",
+     "firstPreferences": 1273,
+     "elected": false
+    },
+    {
+     "name": "John Warren",
+     "party": "Landscape gardener/Independent",
+     "firstPreferences": 22,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Allen",
+       "total": 2391,
+       "transfer": 557
+      },
+      {
+       "name": "McKeown",
+       "total": 2265,
+       "transfer": 394
+      }
+     ]
+    }
+   ],
+   "quota": 2501,
+   "quotaWorkedOut": false,
+   "electorate": 18900,
+   "turnout": "27.2%",
+   "validVotes": 5000,
+   "validWorkedOut": false,
+   "spoiled": 133,
+   "totalPoll": 5133,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-04-04",
+     "page": 27,
+     "ina": "BTG19790404.1.27"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1979-04-05",
+     "page": 1,
+     "ina": "INW19790405.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-04-04",
+     "page": 5,
+     "ina": "BNL19790404.1.5"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1979-03-14",
+     "page": 5,
+     "ina": "INW19790314.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-04-05",
+     "page": "2"
+    }
+   ]
+  },
+  {
+   "date": "1979-04-03",
+   "council": "Dungannon",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 2,
+   "vacancyDigest": "de5cda69e14e",
+   "candidates": [
+    {
+     "name": "Ward Haslett",
+     "party": "Official Unionist",
+     "firstPreferences": 1754,
+     "elected": true
+    },
+    {
+     "name": "Austin Currie",
+     "party": "SDLP",
+     "firstPreferences": 1674,
+     "elected": true
+    },
+    {
+     "name": "Leslie Allen",
+     "party": "DUP",
+     "firstPreferences": 1064,
+     "elected": false
+    },
+    {
+     "name": "Vincent Trainor",
+     "party": "Independent",
+     "firstPreferences": 714,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Currie",
+       "total": 1971,
+       "transfer": 297
+      },
+      {
+       "name": "Allen",
+       "total": 1068,
+       "transfer": 4
+      }
+     ]
+    }
+   ],
+   "quota": 1736,
+   "quotaWorkedOut": false,
+   "electorate": 6525,
+   "turnout": "82.09%",
+   "validVotes": 5206,
+   "validWorkedOut": false,
+   "spoiled": 151,
+   "totalPoll": 5357,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-04-04",
+     "page": 27,
+     "ina": "BTG19790404.1.27"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1979-04-05",
+     "page": 1,
+     "ina": "INW19790405.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-04-04",
+     "page": 5,
+     "ina": "BNL19790404.1.5"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-02-13",
+     "page": 5,
+     "ina": "BTG19790213.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-04-02",
+     "page": 6,
+     "ina": "BNL19790402.1.6"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-04-05",
+     "page": "2"
+    }
+   ]
+  },
+  {
+   "date": "1979-06-27",
+   "council": "Craigavon",
+   "area": "D",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 2,
+   "vacancyDigest": "20c598aff942",
+   "candidates": [
+    {
+     "name": "Fred Baird",
+     "party": "DUP",
+     "firstPreferences": 2509,
+     "elected": true
+    },
+    {
+     "name": "Samuel Lutton",
+     "party": "Official Unionist",
+     "firstPreferences": 1504,
+     "elected": true
+    },
+    {
+     "name": "Hartford Arnold",
+     "party": "Official Unionist",
+     "firstPreferences": 1389,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Arnold",
+       "total": 1693,
+       "transfer": 304
+      },
+      {
+       "name": "Lutton",
+       "total": 1902,
+       "transfer": 398
+      }
+     ]
+    }
+   ],
+   "quota": 1801,
+   "quotaWorkedOut": false,
+   "electorate": 13032,
+   "turnout": "42.21%",
+   "validVotes": 5402,
+   "validWorkedOut": false,
+   "spoiled": 99,
+   "totalPoll": 5501,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-06-28",
+     "page": 14,
+     "ina": "BTG19790628.1.14"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-06-28",
+     "page": 1,
+     "ina": "BNL19790628.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-06-27",
+     "page": 4,
+     "ina": "BTG19790627.1.4"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-05-17",
+     "page": 6,
+     "ina": "BTG19790517.1.6"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-06-05",
+     "page": 5,
+     "ina": "BTG19790605.1.5"
+    }
+   ]
+  },
+  {
+   "date": "1979-08-16",
+   "council": "Castlereagh",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "6f9cd9f9b1a2",
+   "candidates": [
+    {
+     "name": "Denny Vitty",
+     "party": "DUP",
+     "firstPreferences": 1137,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Dorothy Paterson",
+     "party": "Alliance",
+     "firstPreferences": 804,
+     "elected": false
+    },
+    {
+     "name": "Norman J. Kyle",
+     "party": "Official Unionist",
+     "firstPreferences": 747,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Vitty",
+       "total": 1447,
+       "transfer": 310
+      },
+      {
+       "name": "Paterson",
+       "total": 1072,
+       "transfer": 268
+      }
+     ]
+    }
+   ],
+   "quota": 1345,
+   "quotaWorkedOut": false,
+   "electorate": "about 11,000",
+   "turnout": "25.14%",
+   "validVotes": 2688,
+   "validWorkedOut": false,
+   "spoiled": 36,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1979-08-17",
+     "page": 1,
+     "ina": "BNL19790817.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-08-17",
+     "page": 3,
+     "ina": "BTG19790817.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-07-26",
+     "page": 3,
+     "ina": "BNL19790726.1.3"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-07-09",
+     "page": 9,
+     "ina": "BTG19790709.1.9"
+    }
+   ]
+  },
+  {
+   "date": "1979-11-15",
+   "council": "Larne",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "275c2344808f",
+   "candidates": [
+    {
+     "name": "Winston Fulton",
+     "party": "DUP",
+     "firstPreferences": 1318,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Amelia Kelly",
+     "party": "Alliance",
+     "firstPreferences": 1237,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1278,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": 2555,
+   "validWorkedOut": false,
+   "spoiled": 32,
+   "totalPoll": 2587,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1979-11-16",
+     "page": 1,
+     "ina": "INW19791116.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1979-11-14",
+     "page": 9,
+     "ina": "BNL19791114.1.9"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1979-10-01",
+     "page": 15,
+     "ina": "BTG19791001.1.15"
+    }
+   ]
+  },
+  {
+   "date": "1980-02-28",
+   "council": "North Down",
+   "area": "D",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "1b6e157b3d2a",
+   "candidates": [
+    {
+     "name": "Mrs. Ellen McKay",
+     "party": "Official Unionist",
+     "firstPreferences": 2032,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Susan O'Brien",
+     "party": "Alliance",
+     "firstPreferences": 1463,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1748,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": "37.9%",
+   "validVotes": 3495,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1980-02-29",
+     "page": 1,
+     "ina": "BNL19800229.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1980-02-27",
+     "page": 9,
+     "ina": "BNL19800227.1.9"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1980-01-26",
+     "page": 5,
+     "ina": "BNL19800126.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1980-02-09",
+     "page": 3,
+     "ina": "BNL19800209.1.3"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-02-29",
+     "page": 6,
+     "ina": "BTG19800229.1.6"
+    }
+   ]
+  },
+  {
+   "date": "1980-02-28",
+   "council": "Strabane",
+   "area": "town area",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "4271df4e6237",
+   "candidates": [
+    {
+     "name": "James O'Kane",
+     "party": "Independent",
+     "firstPreferences": 1744,
+     "elected": true
+    },
+    {
+     "name": "Patrick J. Hassan",
+     "party": "SDLP",
+     "firstPreferences": 1691,
+     "elected": false
+    },
+    {
+     "name": "John McCrory",
+     "party": "Nationalist",
+     "firstPreferences": 479,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "O'Kane",
+       "total": 1893,
+       "transfer": 149
+      },
+      {
+       "name": "Hassan",
+       "total": 1808,
+       "transfer": 117
+      }
+     ]
+    }
+   ],
+   "quota": 1958,
+   "quotaWorkedOut": false,
+   "electorate": 7945,
+   "turnout": "50.10%",
+   "validVotes": 3914,
+   "validWorkedOut": true,
+   "spoiled": 66,
+   "totalPoll": 3980,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-02-29",
+     "page": 6,
+     "ina": "BTG19800229.1.6"
+    },
+    {
+     "newspaper": "Strabane Chronicle",
+     "date": "1980-03-08",
+     "page": 1,
+     "ina": "SBC19800308.1.1"
+    },
+    {
+     "newspaper": "Derry Journal",
+     "date": "1980-03-04",
+     "page": 15,
+     "ina": "DYJ19800304.1.15"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-01-09",
+     "page": 39,
+     "ina": "BTG19800109.1.39"
+    },
+    {
+     "newspaper": "Strabane Chronicle",
+     "date": "1980-04-12",
+     "page": 1,
+     "ina": "SBC19800412.1.1"
+    }
+   ]
+  },
+  {
+   "date": "1980-06-19",
+   "council": "Strabane",
+   "area": "town area",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "b7f3f21af31a",
+   "candidates": [
+    {
+     "name": "David Fleming",
+     "party": "Independent",
+     "firstPreferences": 874,
+     "elected": true
+    },
+    {
+     "name": "Brendan Gallagher",
+     "party": "Independent",
+     "firstPreferences": 208,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 542,
+   "quotaWorkedOut": true,
+   "electorate": 7945,
+   "turnout": "14%",
+   "validVotes": 1082,
+   "validWorkedOut": false,
+   "spoiled": 23,
+   "totalPoll": 1105,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-06-20",
+     "page": 11,
+     "ina": "BTG19800620.1.11"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1980-06-20",
+     "page": 1,
+     "ina": "BNL19800620.1.1"
+    },
+    {
+     "newspaper": "Londonderry Sentinel",
+     "date": "1980-06-25",
+     "page": "6"
+    }
+   ]
+  },
+  {
+   "date": "1980-08-14",
+   "council": "Larne",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "067d3305146d",
+   "candidates": [
+    {
+     "name": "Mrs. Rachel Rea",
+     "party": "DUP",
+     "firstPreferences": 1237,
+     "elected": true
+    },
+    {
+     "name": "Willie Cunning",
+     "party": "Irish Independence Party",
+     "firstPreferences": 1004,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 1121,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "45% (Irish News), about 46% (Telegraph)",
+   "validVotes": 2241,
+   "validWorkedOut": false,
+   "spoiled": 25,
+   "totalPoll": 2266,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1980-08-15",
+     "page": 1,
+     "ina": "INW19800815.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-08-15",
+     "page": 5,
+     "ina": "BTG19800815.1.5"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1980-06-25",
+     "page": 9,
+     "ina": "INW19800625.1.9"
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1980-08-22",
+     "page": "18"
+    }
+   ]
+  },
+  {
+   "date": "1980-08-28",
+   "council": "Ballymoney",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "c14dff068228",
+   "candidates": [
+    {
+     "name": "Kenneth Bamford",
+     "party": "Official Unionist",
+     "firstPreferences": 761,
+     "elected": true
+    },
+    {
+     "name": "Robert Wilson",
+     "party": "DUP",
+     "firstPreferences": 872,
+     "elected": false
+    },
+    {
+     "name": "Hugh McFarland",
+     "party": "Alliance",
+     "firstPreferences": 414,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Bamford",
+       "total": 1019,
+       "transfer": 258
+      },
+      {
+       "name": "Wilson",
+       "total": 893,
+       "transfer": 21
+      }
+     ]
+    }
+   ],
+   "quota": 1024,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": 2047,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-08-29",
+     "page": 11,
+     "ina": "BTG19800829.1.11"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1980-08-28",
+     "page": 29,
+     "ina": "BTG19800828.1.29"
+    },
+    {
+     "newspaper": "Ballymena Observer",
+     "date": "1980-09-04",
+     "page": "2"
+    }
+   ]
+  },
+  {
+   "date": "1981-01-28",
+   "council": "Belfast",
+   "area": "G",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "c41817778819",
+   "candidates": [
+    {
+     "name": "Sammy Millar",
+     "party": "Independent Unionist",
+     "firstPreferences": 1826,
+     "elected": true
+    },
+    {
+     "name": "Dr. Brian Feeney",
+     "party": "SDLP",
+     "firstPreferences": 1093,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Margaret McNulty",
+     "party": "Republican Clubs",
+     "firstPreferences": 936,
+     "elected": false
+    },
+    {
+     "name": "Philip McGarry",
+     "party": "Alliance",
+     "firstPreferences": 639,
+     "elected": false
+    },
+    {
+     "name": "David Smylie",
+     "party": "Official Unionist",
+     "firstPreferences": 497,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Millar",
+       "total": 2111,
+       "transfer": 285
+      },
+      {
+       "name": "Feeney",
+       "total": 1095,
+       "transfer": 2
+      },
+      {
+       "name": "McNulty",
+       "total": 939,
+       "transfer": 3
+      },
+      {
+       "name": "McGarry",
+       "total": 689,
+       "transfer": 50
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Millar",
+       "total": 2295,
+       "transfer": 184
+      },
+      {
+       "name": "Feeney",
+       "total": 1326,
+       "transfer": 231
+      },
+      {
+       "name": "McNulty",
+       "total": 1015,
+       "transfer": 76
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "totals": [
+      {
+       "name": "Millar",
+       "total": 2328,
+       "transfer": 33
+      },
+      {
+       "name": "Feeney",
+       "total": 1823,
+       "transfer": 497
+      }
+     ]
+    }
+   ],
+   "quota": 2496,
+   "quotaWorkedOut": false,
+   "electorate": 18112,
+   "turnout": "29%",
+   "validVotes": 4991,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1981-01-29",
+     "page": 31,
+     "ina": "BTG19810129.1.31"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1981-01-30",
+     "page": 3,
+     "ina": "INW19810130.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1981-01-29",
+     "page": 3,
+     "ina": "BNL19810129.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1981-01-16",
+     "page": 8,
+     "ina": "BNL19810116.1.8"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1981-01-29",
+     "page": "4"
+    }
+   ]
+  },
+  {
+   "date": "1981-09-30",
+   "council": "Newry and Mourne",
+   "area": "E",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "88d5c94c46c6",
+   "candidates": [
+    {
+     "name": "James McCreesh",
+     "party": "Independent (anti H-Block)",
+     "firstPreferences": 3830,
+     "elected": true
+    },
+    {
+     "name": "Jack McMahon",
+     "party": "SDLP",
+     "firstPreferences": 2017,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 2924,
+   "quotaWorkedOut": true,
+   "electorate": 9237,
+   "turnout": "65%",
+   "validVotes": 5847,
+   "validWorkedOut": false,
+   "spoiled": 168,
+   "totalPoll": 6015,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1981-10-01",
+     "page": 32,
+     "ina": "BTG19811001.1.32"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1981-09-08",
+     "page": 5,
+     "ina": "BTG19810908.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1981-10-02",
+     "page": "2"
+    },
+    {
+     "newspaper": "Newry Reporter",
+     "date": "1981-10-08",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "date": "1982-02-10",
+   "council": "Craigavon",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "772f6d78e883",
+   "candidates": [
+    {
+     "name": "Edward Carson Tweedie",
+     "party": "Official Unionist",
+     "firstPreferences": 2774,
+     "elected": true
+    },
+    {
+     "name": "Ronnie Williamson",
+     "party": "DUP",
+     "firstPreferences": 1795,
+     "elected": false
+    },
+    {
+     "name": "Patrick McStravick",
+     "party": "SDLP",
+     "firstPreferences": 1321,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Tweedie",
+       "total": 3008,
+       "transfer": 234
+      },
+      {
+       "name": "Williamson",
+       "total": 1815,
+       "transfer": 20
+      }
+     ]
+    }
+   ],
+   "quota": 2946,
+   "quotaWorkedOut": true,
+   "electorate": 12179,
+   "turnout": "49.07%",
+   "validVotes": 5890,
+   "validWorkedOut": false,
+   "spoiled": 86,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1982-02-11",
+     "page": 1,
+     "ina": "BNL19820211.1.1"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1982-02-12",
+     "page": 5,
+     "ina": "INW19820212.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1982-02-10",
+     "page": 5,
+     "ina": "BNL19820210.1.5"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1981-12-24",
+     "page": 8,
+     "ina": "BTG19811224.1.8"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1982-02-11",
+     "page": 2,
+     "ina": "BNL19820211.1.2"
+    },
+    {
+     "newspaper": "Portadown News",
+     "date": "1982-02-19",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "date": "1982-06-24",
+   "council": "Belfast",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "ed96f1067e5d",
+   "candidates": [
+    {
+     "name": "John McCrea",
+     "party": "Official Unionist",
+     "firstPreferences": 3712,
+     "elected": true
+    },
+    {
+     "name": "Alex Ayre",
+     "party": "DUP",
+     "firstPreferences": 3236,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Maire Hendron",
+     "party": "Alliance",
+     "firstPreferences": 2593,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "McCrea",
+       "total": 5343,
+       "transfer": 1631
+      },
+      {
+       "name": "Ayre",
+       "total": 3423,
+       "transfer": 187
+      }
+     ]
+    }
+   ],
+   "quota": 4771,
+   "quotaWorkedOut": true,
+   "electorate": null,
+   "turnout": "26%",
+   "validVotes": 9541,
+   "validWorkedOut": true,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1982-06-25",
+     "page": 1,
+     "ina": "BTG19820625.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1982-05-20",
+     "page": 10,
+     "ina": "BNL19820520.1.10"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1982-06-26",
+     "page": 1,
+     "ina": "INW19820626.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1982-05-19",
+     "page": 11,
+     "ina": "BTG19820519.1.11"
+    }
+   ]
+  },
+  {
+   "date": "1982-09-16",
+   "council": "Londonderry",
+   "area": "B (Waterside)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "7210f4182d2e",
+   "candidates": [
+    {
+     "name": "Mrs. Annette Hamilton",
+     "party": "DUP",
+     "firstPreferences": 2690,
+     "elected": true
+    },
+    {
+     "name": "George McNally",
+     "party": "Official Unionist",
+     "firstPreferences": 1716,
+     "elected": false
+    },
+    {
+     "name": "John Kerr",
+     "party": "SDLP",
+     "firstPreferences": 1056,
+     "elected": false
+    },
+    {
+     "name": "Roy McCullagh",
+     "party": "Alliance",
+     "firstPreferences": 488,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Hamilton",
+       "total": 2778,
+       "transfer": 88
+      },
+      {
+       "name": "McNally",
+       "total": 2171,
+       "transfer": 455
+      }
+     ]
+    }
+   ],
+   "quota": 2976,
+   "quotaWorkedOut": false,
+   "electorate": 11249,
+   "turnout": "53%",
+   "validVotes": 5950,
+   "validWorkedOut": false,
+   "spoiled": 108,
+   "totalPoll": 6058,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1982-09-18",
+     "page": 1,
+     "ina": "INW19820918.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1982-09-17",
+     "page": 24,
+     "ina": "BTG19820917.1.24"
+    }
+   ]
+  },
+  {
+   "date": "1982-10-27",
+   "council": "Banbridge",
+   "area": "B",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "74827da15790",
+   "candidates": [
+    {
+     "name": "John Bailey",
+     "party": "Official Unionist",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1982-10-07",
+     "page": 1,
+     "ina": "INW19821007.1.1"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1982-10-07",
+     "page": 2,
+     "ina": "BNL19821007.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1982-09-03",
+     "page": 11,
+     "ina": "BTG19820903.1.11"
+    }
+   ]
+  },
+  {
+   "date": "1982-12-01",
+   "council": "Ards",
+   "area": "Comber, Ballygowan and Killinchy",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "d31bba70020f",
+   "candidates": [
+    {
+     "name": "Stanley McCoy",
+     "party": "Official Unionist",
+     "firstPreferences": 1060,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Edith Hamilton",
+     "party": "DUP",
+     "firstPreferences": 809,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Kathleen Winifred Coulter",
+     "party": "Alliance",
+     "firstPreferences": 682,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "McCoy",
+       "total": 1438,
+       "transfer": 378
+      },
+      {
+       "name": "Hamilton",
+       "total": 911,
+       "transfer": 102
+      }
+     ]
+    }
+   ],
+   "quota": 1276,
+   "quotaWorkedOut": true,
+   "electorate": 10153,
+   "turnout": "25.39%",
+   "validVotes": 2551,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1982-12-02",
+     "page": 31,
+     "ina": "BTG19821202.1.31"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1982-12-01",
+     "page": 4,
+     "ina": "BTG19821201.1.4"
+    }
+   ]
+  },
+  {
+   "date": "1983-03-22",
+   "council": "Omagh",
+   "area": "D (Carrickmore)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "892cf8a07f72",
+   "candidates": [
+    {
+     "name": "Seamus Kerr",
+     "party": "Sinn Fein",
+     "firstPreferences": 2289,
+     "elected": true
+    },
+    {
+     "name": "John Hadden",
+     "party": "Alliance",
+     "firstPreferences": 907,
+     "elected": false
+    },
+    {
+     "name": "Peadar Montague",
+     "party": "SDLP",
+     "firstPreferences": 654,
+     "elected": false
+    },
+    {
+     "name": "Patrick Joseph (Paddy) Walsh",
+     "party": "Irish Independence Party",
+     "firstPreferences": 123,
+     "elected": false
+    },
+    {
+     "name": "Joseph Francis Eugene (Frank) McElroy",
+     "party": "Workers' Party",
+     "firstPreferences": 120,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 2047,
+   "quotaWorkedOut": false,
+   "electorate": 5427,
+   "turnout": "77.3%",
+   "validVotes": 4093,
+   "validWorkedOut": false,
+   "spoiled": 100,
+   "totalPoll": 4193,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1983-03-24",
+     "page": 10,
+     "ina": "BNL19830324.1.10"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1983-03-24",
+     "page": 1,
+     "ina": "INW19830324.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1983-03-24",
+     "page": 37,
+     "ina": "BTG19830324.1.37"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1983-03-23",
+     "page": 1,
+     "ina": "BTG19830323.1.1"
+    },
+    {
+     "newspaper": "Ulster Herald",
+     "date": "1983-03-26",
+     "page": 1,
+     "ina": "ULH19830326.1.1"
+    },
+    {
+     "newspaper": "Ulster Herald",
+     "date": "1983-04-02",
+     "page": 4,
+     "ina": "ULH19830402.1.4"
+    }
+   ]
+  },
+  {
+   "date": "1983-03-24",
+   "council": "Banbridge",
+   "area": "B (Dromore)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "72782251f407",
+   "candidates": [
+    {
+     "name": "Jim Barr",
+     "party": "Official Unionist",
+     "firstPreferences": 2662,
+     "elected": true
+    },
+    {
+     "name": "Robert McIlroy",
+     "party": "DUP",
+     "firstPreferences": 1434,
+     "elected": false
+    },
+    {
+     "name": "Edward McDermott",
+     "party": "Independent",
+     "firstPreferences": 792,
+     "elected": false
+    },
+    {
+     "name": "Tom Howe",
+     "party": "Independent",
+     "firstPreferences": 648,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Barr",
+       "total": 2922,
+       "transfer": 260
+      },
+      {
+       "name": "McIlroy",
+       "total": 1590,
+       "transfer": 156
+      },
+      {
+       "name": "McDermott",
+       "total": 894,
+       "transfer": 102
+      }
+     ]
+    }
+   ],
+   "quota": 2769,
+   "quotaWorkedOut": false,
+   "electorate": 9819,
+   "turnout": "57.3%",
+   "validVotes": 5536,
+   "validWorkedOut": false,
+   "spoiled": 90,
+   "totalPoll": 5626,
+   "citations": [
+    {
+     "newspaper": "Irish News",
+     "date": "1983-03-26",
+     "page": 3,
+     "ina": "INW19830326.1.3"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1983-03-25",
+     "page": 1,
+     "ina": "INW19830325.1.1"
+    },
+    {
+     "newspaper": "Dromore Leader",
+     "date": "1983-03-31",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "date": "1983-06-14",
+   "council": "Armagh",
+   "area": "B",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "e83678780df3",
+   "candidates": [
+    {
+     "name": "William Johnston",
+     "party": "Official Unionist",
+     "firstPreferences": 3505,
+     "elected": true
+    },
+    {
+     "name": "Mervyn Spratt",
+     "party": "DUP",
+     "firstPreferences": 1572,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Diane Chambers",
+     "party": "Independent Unionist",
+     "firstPreferences": 144,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 2611,
+   "quotaWorkedOut": false,
+   "electorate": 11517,
+   "turnout": "46.38% (Telegraph)",
+   "validVotes": 5221,
+   "validWorkedOut": false,
+   "spoiled": 34,
+   "totalPoll": 5255,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1983-06-15",
+     "page": 27,
+     "ina": "BTG19830615.1.27"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1983-06-16",
+     "page": 4,
+     "ina": "BNL19830616.1.4"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1983-06-16",
+     "page": 3,
+     "ina": "INW19830616.1.3"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1983-06-13",
+     "page": 3,
+     "ina": "BNL19830613.1.3"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1983-06-14",
+     "page": 9,
+     "ina": "BTG19830614.1.9"
+    }
+   ]
+  },
+  {
+   "date": "1983-12-08",
+   "council": "Banbridge",
+   "area": "A",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "d4f5df887b82",
+   "candidates": [
+    {
+     "name": "Ivan Gault",
+     "party": "Official Unionist",
+     "firstPreferences": 3267,
+     "elected": true
+    },
+    {
+     "name": "Edward McDermott",
+     "party": "Independent",
+     "firstPreferences": 893,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 2081,
+   "quotaWorkedOut": true,
+   "electorate": 11765,
+   "turnout": "33.75%",
+   "validVotes": 4160,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1983-12-10",
+     "page": 3,
+     "ina": "BNL19831210.1.3"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1983-12-08",
+     "page": 38,
+     "ina": "BTG19831208.1.38"
+    },
+    {
+     "newspaper": "Banbridge Chronicle",
+     "date": "1983-12-15",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "date": "1984-01-26",
+   "council": "Belfast",
+   "area": "H",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "6b30f15397d9",
+   "candidates": [
+    {
+     "name": "Alfie Redpath",
+     "party": "Official Unionist",
+     "firstPreferences": 2635,
+     "elected": true
+    },
+    {
+     "name": "Mary Rodgers",
+     "party": "SDLP",
+     "firstPreferences": 1256,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Eveline Thompson",
+     "party": "DUP",
+     "firstPreferences": 1038,
+     "elected": false
+    },
+    {
+     "name": "Tom Campbell",
+     "party": "Alliance",
+     "firstPreferences": 811,
+     "elected": false
+    },
+    {
+     "name": "Nelson McCausland",
+     "party": "Independent Unionist",
+     "firstPreferences": 647,
+     "elected": false
+    },
+    {
+     "name": "Kathy Johnston",
+     "party": "Workers' Party",
+     "firstPreferences": 474,
+     "elected": false
+    },
+    {
+     "name": "Thomas Henry Shaw",
+     "party": "Ulster Liberal",
+     "firstPreferences": 20,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Campbell",
+       "total": 947,
+       "transfer": 136
+      },
+      {
+       "name": "McCausland",
+       "total": 663,
+       "transfer": 16
+      },
+      {
+       "name": "Redpath",
+       "total": 2648,
+       "transfer": 13
+      },
+      {
+       "name": "Rodgers",
+       "total": 1439,
+       "transfer": 183
+      },
+      {
+       "name": "Thompson",
+       "total": 1045,
+       "transfer": 7
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Campbell",
+       "total": 987,
+       "transfer": 40
+      },
+      {
+       "name": "Redpath",
+       "total": 2991,
+       "transfer": 343
+      },
+      {
+       "name": "Rodgers",
+       "total": 1442,
+       "transfer": 3
+      },
+      {
+       "name": "Thompson",
+       "total": 1244,
+       "transfer": 199
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "totals": [
+      {
+       "name": "Redpath",
+       "total": 3307,
+       "transfer": 316
+      },
+      {
+       "name": "Rodgers",
+       "total": 1847,
+       "transfer": 405
+      },
+      {
+       "name": "Thompson",
+       "total": 1268,
+       "transfer": 24
+      }
+     ]
+    }
+   ],
+   "quota": 3441,
+   "quotaWorkedOut": false,
+   "electorate": 33282,
+   "turnout": "21.4%",
+   "validVotes": 6881,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-01-27",
+     "page": 4,
+     "ina": "BTG19840127.1.4"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1984-01-26",
+     "page": 5,
+     "ina": "INW19840126.1.5"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1983-12-15",
+     "page": 9,
+     "ina": "BNL19831215.1.9"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-01-27",
+     "page": "4"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-01-26",
+     "page": 1,
+     "ina": "BTG19840126.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-01-27",
+     "page": 26,
+     "ina": "BTG19840127.1.26"
+    }
+   ]
+  },
+  {
+   "date": "1984-03-20",
+   "council": "Dungannon",
+   "area": "D",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "c00468f57e1b",
+   "candidates": [
+    {
+     "name": "David Alexander Murphy",
+     "party": "Unionist (Official Unionist in the News Letter result)",
+     "firstPreferences": 3151,
+     "elected": true
+    },
+    {
+     "name": "Peter Sherry",
+     "party": "Sinn Fein",
+     "firstPreferences": 1607,
+     "elected": false
+    }
+   ],
+   "laterCounts": [],
+   "quota": 2380,
+   "quotaWorkedOut": true,
+   "electorate": 7997,
+   "turnout": "63.46%",
+   "validVotes": 4758,
+   "validWorkedOut": false,
+   "spoiled": 317,
+   "totalPoll": 5075,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1984-03-22",
+     "page": 2,
+     "ina": "BNL19840322.1.2"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1984-03-01",
+     "page": 7,
+     "ina": "INW19840301.1.7"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-03-20",
+     "page": 8,
+     "ina": "BTG19840320.1.8"
+    }
+   ]
+  },
+  {
+   "date": "1984-03-22",
+   "council": "Belfast",
+   "area": "F",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "ac549b6c68e6",
+   "candidates": [
+    {
+     "name": "Sean McKnight",
+     "party": "Sinn Fein",
+     "firstPreferences": 2981,
+     "elected": true
+    },
+    {
+     "name": "Clarke Gibson",
+     "party": "DUP",
+     "firstPreferences": 1843,
+     "elected": false
+    },
+    {
+     "name": "Mrs. Pip Glendinning",
+     "party": "Alliance",
+     "firstPreferences": 1079,
+     "elected": false
+    },
+    {
+     "name": "Harry Fletcher",
+     "party": "Official Unionist",
+     "firstPreferences": 1608,
+     "elected": false
+    },
+    {
+     "name": "Sean Mullan",
+     "party": "SDLP",
+     "firstPreferences": 1040,
+     "elected": false
+    },
+    {
+     "name": "Gerry McCann",
+     "party": "Workers' Party",
+     "firstPreferences": 691,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Fletcher",
+       "total": 1609,
+       "transfer": 1
+      },
+      {
+       "name": "Gibson",
+       "total": 1846,
+       "transfer": 3
+      },
+      {
+       "name": "McKnight",
+       "total": 3028,
+       "transfer": 47
+      },
+      {
+       "name": "Mullan",
+       "total": 1153,
+       "transfer": 113
+      },
+      {
+       "name": "Glendinning",
+       "total": 1246,
+       "transfer": 167
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "Fletcher",
+       "total": 1610,
+       "transfer": 1
+      },
+      {
+       "name": "Gibson",
+       "total": 1849,
+       "transfer": 3
+      },
+      {
+       "name": "McKnight",
+       "total": 3217,
+       "transfer": 189
+      },
+      {
+       "name": "Glendinning",
+       "total": 1883,
+       "transfer": 637
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "totals": [
+      {
+       "name": "Gibson",
+       "total": 3098,
+       "transfer": 1249
+      },
+      {
+       "name": "McKnight",
+       "total": 3217,
+       "transfer": 0
+      },
+      {
+       "name": "Glendinning",
+       "total": 2060,
+       "transfer": 177
+      }
+     ]
+    },
+    {
+     "count": 5,
+     "totals": [
+      {
+       "name": "Gibson",
+       "total": 3559,
+       "transfer": 461
+      },
+      {
+       "name": "McKnight",
+       "total": 3628,
+       "transfer": 411
+      }
+     ]
+    }
+   ],
+   "quota": 4622,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "55.7%",
+   "validVotes": 9242,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-03-23",
+     "page": 35,
+     "ina": "BTG19840323.1.35"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1984-03-24",
+     "page": 1,
+     "ina": "INW19840324.1.1"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1984-03-16",
+     "page": 2,
+     "ina": "INW19840316.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-02-28",
+     "page": 9,
+     "ina": "BTG19840228.1.9"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-03-15",
+     "page": 9,
+     "ina": "BTG19840315.1.9"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1984-03-24",
+     "page": 2,
+     "ina": "BNL19840324.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-03-23",
+     "page": 25,
+     "ina": "BTG19840323.1.25"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-03-23",
+     "page": "4"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1984-03-24",
+     "page": "2"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1984-03-22",
+     "page": 2,
+     "ina": "BNL19840322.1.2"
+    }
+   ]
+  },
+  {
+   "date": "1984-03-29",
+   "council": "Carrickfergus",
+   "area": "C",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "feaea9eb42e9",
+   "candidates": [
+    {
+     "name": "Sam McCamley",
+     "party": "Official Unionist",
+     "firstPreferences": 960,
+     "elected": true
+    },
+    {
+     "name": "Mrs. Margaret Cross",
+     "party": "DUP",
+     "firstPreferences": 911,
+     "elected": false
+    },
+    {
+     "name": "Stewart Dickson",
+     "party": "Alliance",
+     "firstPreferences": 710,
+     "elected": false
+    },
+    {
+     "name": "James McRandle",
+     "party": "Independent DUP",
+     "firstPreferences": 199,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "McCamley",
+       "total": 1038,
+       "transfer": 78
+      },
+      {
+       "name": "Cross",
+       "total": 979,
+       "transfer": 68
+      },
+      {
+       "name": "Dickson",
+       "total": 726,
+       "transfer": 16
+      }
+     ]
+    },
+    {
+     "count": 3,
+     "totals": [
+      {
+       "name": "McCamley",
+       "total": 1459,
+       "transfer": 421
+      },
+      {
+       "name": "Cross",
+       "total": 1056,
+       "transfer": 77
+      }
+     ]
+    }
+   ],
+   "quota": 1391,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": "38%",
+   "validVotes": 2780,
+   "validWorkedOut": false,
+   "spoiled": 47,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1984-03-30",
+     "page": 1,
+     "ina": "BNL19840330.1.1"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-03-30",
+     "page": 33,
+     "ina": "BTG19840330.1.33"
+    },
+    {
+     "newspaper": "News Letter",
+     "date": "1984-03-06",
+     "page": 1,
+     "ina": "BNL19840306.1.1"
+    },
+    {
+     "newspaper": "Larne Times",
+     "date": "1984-04-06",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "date": "1984-06-27",
+   "council": "Ards",
+   "area": "B",
+   "dateCertain": true,
+   "status": "unopposed",
+   "seats": 1,
+   "vacancyDigest": "139fbcb6f9cb",
+   "candidates": [
+    {
+     "name": "William Gilmore",
+     "party": "DUP",
+     "firstPreferences": null,
+     "elected": true
+    }
+   ],
+   "laterCounts": [],
+   "quota": null,
+   "quotaWorkedOut": false,
+   "electorate": null,
+   "turnout": null,
+   "validVotes": null,
+   "validWorkedOut": false,
+   "spoiled": null,
+   "totalPoll": null,
+   "citations": [
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-06-07",
+     "page": 2,
+     "ina": "BTG19840607.1.2"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-06-04",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "date": "1984-09-06",
+   "council": "Londonderry",
+   "area": "A (Waterside Rural)",
+   "dateCertain": true,
+   "status": "contested",
+   "seats": 1,
+   "vacancyDigest": "fa893c83b368",
+   "candidates": [
+    {
+     "name": "Mervyn Lindsay",
+     "party": "DUP",
+     "firstPreferences": 2196,
+     "elected": true
+    },
+    {
+     "name": "Hugh O'Neill (Patrick O'Neill in the News Letter)",
+     "party": "SDLP",
+     "firstPreferences": 3152,
+     "elected": false
+    },
+    {
+     "name": "Jack Allen",
+     "party": "Official Unionist",
+     "firstPreferences": 1466,
+     "elected": false
+    },
+    {
+     "name": "Gerald (Gerry) O'Grady",
+     "party": "Alliance",
+     "firstPreferences": 118,
+     "elected": false
+    }
+   ],
+   "laterCounts": [
+    {
+     "count": 2,
+     "totals": [
+      {
+       "name": "Lindsay",
+       "total": 3526,
+       "transfer": 1330
+      },
+      {
+       "name": "O'Neill",
+       "total": 3224,
+       "transfer": 72
+      }
+     ]
+    }
+   ],
+   "quota": 3467,
+   "quotaWorkedOut": false,
+   "electorate": 12371,
+   "turnout": "56.84%",
+   "validVotes": 6932,
+   "validWorkedOut": false,
+   "spoiled": 99,
+   "totalPoll": 7031,
+   "citations": [
+    {
+     "newspaper": "News Letter",
+     "date": "1984-09-08",
+     "page": 5,
+     "ina": "BNL19840908.1.5"
+    },
+    {
+     "newspaper": "Belfast Telegraph",
+     "date": "1984-09-07",
+     "page": 9,
+     "ina": "BTG19840907.1.9"
+    },
+    {
+     "newspaper": "Irish News",
+     "date": "1984-09-08",
+     "page": 3,
+     "ina": "INW19840908.1.3"
+    },
+    {
+     "newspaper": "Derry Journal",
+     "date": "1984-09-11",
+     "page": 3,
+     "ina": "DYJ19840911.1.3"
+    },
+    {
+     "newspaper": "Derry Journal",
+     "date": "1984-09-07",
+     "page": 1,
+     "ina": "DYJ19840907.1.1"
+    }
+   ]
+  }
+ ]
+}

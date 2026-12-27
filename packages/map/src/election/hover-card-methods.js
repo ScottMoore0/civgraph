@@ -84,8 +84,8 @@ export class HoverCardMethods {
    */
   hoverCardParty(party) {
     return {
-      label: party ? (partyAbbreviation(party) || party) : '',
-      name: party ? (partyFullName(party) || party) : 'No party label',
+      label: party ? (partyAbbreviation(party, this.activeBundle?.date) || party) : '',
+      name: party ? (partyFullName(party, this.activeBundle?.date) || party) : 'No party label',
       colour: this.mainPanePartyColour(party)
     };
   }

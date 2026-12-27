@@ -93,6 +93,10 @@ const PAGES = new Map([
   // The Irish University Libraries Search (/libraries, 28 Nov 2026), on the same shared search app; unlisted, noindex.
   ['site/apps/library-search/index.html', SEARCH_APP_PAGE],
   ['site/pages/census-explorer.html', SITE_PAGE],
+  // Every townland's figures in the printed censuses (owner approval, 23 Dec 2026).
+  ['site/pages/townlands.html', SITE_PAGE],
+  // Every exact answer of the 1901 and 1911 census returns by county (owner, 26 Dec 2026).
+  ['site/pages/census-answers.html', SITE_PAGE],
   ['site/pages/status.html', SITE_PAGE],
   ['site/pages/api.html', SITE_PAGE],
   // Contact (Phelim Birch's text, owner approval 18 Dec 2026): linked from the footer.
@@ -100,6 +104,9 @@ const PAGES = new Map([
   // Phelim Birch's two forms (owner approval 18 Dec 2026): their button opens a pre-filled email.
   ['site/pages/report.html', SITE_PAGE],
   ['site/pages/submit.html', SITE_PAGE],
+  // Two sections of the Ulster Year Book in full (owner, 23 Dec 2026), written by build-source-texts.mjs.
+  ['site/pages/ulster-year-book-1962.html', SITE_PAGE],
+  ['site/pages/ulster-year-book-1973.html', SITE_PAGE],
   // Information pages drafted 11 Nov 2026 (launch stream `pages`): Privacy
   // and Downloads. Each is unlinked and noindex until its `live` flag (info-pages.js) is set;
   // Licence and How to cite, live from 24 Nov 2026, are sections of About now.

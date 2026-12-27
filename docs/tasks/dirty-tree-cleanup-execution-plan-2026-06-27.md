@@ -11,8 +11,8 @@ This is an execution runbook. It does not ask the operator to rediscover decisio
 1. Do not create another branch or worktree.
 2. Do not delete, move, rename, compress, or alter any private source file on `C:\`, `D:\`, `G:\`, or any other drive.
 3. Do not run cleanup commands against drive roots or private source directories.
-4. Sensitive private address-level material must remain private and must not appear in public website files, generated public JSON, CDN/IA manifests, source records, audit reports, task logs, or commits.
-5. Only touch files under `C:\Users\scomo\boundaries-website` during repo cleanup.
+4. Sensitive private material must remain private and must not appear in public website files, generated public JSON, CDN/IA manifests, source records, audit reports, task logs, or commits.
+5. Only touch files under the repository during repo cleanup.
 6. Before deleting any untracked repo file, run a dry run and inspect exact paths.
 7. Do not delete untracked repo leftovers during this cleanup. Move them to an external archive folder instead.
 8. Do not run broad `git restore .`, `git clean -fd`, `git clean -f`, `git reset --hard`, or recursive deletion commands for this cleanup.
@@ -46,10 +46,10 @@ git ls-files --others --exclude-standard > tmp/dirty-tree-untracked-2026-06-27.t
 
 These snapshots are required before any restore or archive move. They preserve an inventory and patch of the dirty state before cleanup.
 
-Create an external archive folder before moving any untracked leftovers out of the repo. Use a folder outside `C:\Users\scomo\boundaries-website`, for example:
+Create an external archive folder before moving any untracked leftovers out of the repo. Use a folder outside the repository, for example:
 
 ```powershell
-$ArchiveRoot = "D:\boundaries-website-dirty-tree-archive\2026-06-27"
+$ArchiveRoot = "boundaries-website-dirty-tree-archive\2026-06-27"
 New-Item -ItemType Directory -Force -Path $ArchiveRoot
 ```
 
@@ -59,7 +59,7 @@ If `D:\` is unavailable, choose another external/non-repo folder and record the 
 
 Decision: keep and stage first.
 
-Reason: this package contains the highest-risk correctness work: public redaction/withholding of the sensitive address-level source, row 521/1005 source fixes, and already-on-site validation updates.
+Reason: this package contains the highest-risk correctness work: public redaction/withholding of the sensitive source, row 521/1005 source fixes, and already-on-site validation updates.
 
 Stage these files:
 
@@ -99,8 +99,8 @@ Do not stage NI register hunks from `scripts/build/build-browse-indexes.mjs` in 
 Do not stage:
 
 ```text
-scripts/build-d-drive-blocker-review.mjs
-scripts/build-d-drive-remaining-decision-packs.mjs
+scripts/build-local-blocker-review.mjs
+scripts/build-local-remaining-decision-packs.mjs
 ```
 
 Verification:
@@ -109,7 +109,7 @@ Verification:
 node scripts/validate-already-on-site-enrichments.mjs
 node scripts/check/rules/external-sources.mjs
 node scripts/validate-pages-file-budget.mjs
-rg -n "D:\\\\" data/database/already-on-site-enrichments.json data/browse/sources.json data/browse/details/source-shards scripts/build-already-on-site-enrichment-records.mjs scripts/validate-already-on-site-enrichments.mjs scripts/review-already-on-site-remaining.mjs
+rg -n "[A-Z]:\\\\" data/database/already-on-site-enrichments.json data/browse/sources.json data/browse/details/source-shards scripts/build-already-on-site-enrichment-records.mjs scripts/validate-already-on-site-enrichments.mjs scripts/review-already-on-site-remaining.mjs
 node scripts/validate-already-on-site-enrichments.mjs
 git diff --cached --stat
 git diff --cached
@@ -287,8 +287,8 @@ Expected result: build and checks pass; root `index.html` points to the current 
 Do not stage as part of website cleanup:
 
 ```text
-scripts/build-d-drive-blocker-review.mjs
-scripts/build-d-drive-remaining-decision-packs.mjs
+scripts/build-local-blocker-review.mjs
+scripts/build-local-remaining-decision-packs.mjs
 ```
 
 Reason: these are research tooling, not runtime/build website code. One has generic `D:\`/local-source handling. It should not be included in a public package without deliberate review.
@@ -327,7 +327,7 @@ git clean -n -- path/to/file-or-directory
 Do not run `git clean -f`. Move selected untracked leftovers to the external archive folder instead. Preserve relative paths so files can be restored if needed:
 
 ```powershell
-$ArchiveRoot = "D:\boundaries-website-dirty-tree-archive\2026-06-27"
+$ArchiveRoot = "boundaries-website-dirty-tree-archive\2026-06-27"
 $RepoRoot = (Get-Location).Path
 $RelativePath = "path/to/file-or-directory"
 $SourcePath = Join-Path $RepoRoot $RelativePath
@@ -346,7 +346,7 @@ git restore .
 git reset --hard
 ```
 
-If the path is a directory, first list its contents and confirm every resolved path is under `C:\Users\scomo\boundaries-website`:
+If the path is a directory, first list its contents and confirm every resolved path is under the repository:
 
 ```powershell
 $Resolved = (Resolve-Path -LiteralPath $SourcePath).Path
@@ -366,7 +366,7 @@ npm run check
 npm run build
 npm run check
 node scripts/validate-pages-file-budget.mjs
-rg -n "D:\\\\" data/database/already-on-site-enrichments.json data/browse/sources.json data/browse/details/source-shards scripts/build-already-on-site-enrichment-records.mjs scripts/validate-already-on-site-enrichments.mjs scripts/review-already-on-site-remaining.mjs
+rg -n "[A-Z]:\\\\" data/database/already-on-site-enrichments.json data/browse/sources.json data/browse/details/source-shards scripts/build-already-on-site-enrichment-records.mjs scripts/validate-already-on-site-enrichments.mjs scripts/review-already-on-site-remaining.mjs
 node scripts/validate-already-on-site-enrichments.mjs
 ```
 

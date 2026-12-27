@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "description": "The words the Northern Ireland Yearbooks import (scripts/ingest/facts/import_ni_yearbooks.py) writes for readers: the note under each citation, and the note on a council member the last election did not elect. Each is an item of data/owner-wording.json, a draft until the owner approves it.",
+ "texts": {
+  "source_note_2003": "The book’s council pages are undated. We take them as late 2002 (council year 2002–03).",
+  "source_note_2004": "The book’s council pages are undated. We take them as the council year 2003–04.",
+  "source_note_2008": "The book’s council pages are undated. We take them as late 2007 (council year 2007–08).",
+  "member_area": "Electoral area: {area}",
+  "member_election": "Council election of {year}: not elected",
+  "member_seated": "How seated: not stated in the book"
+ }
+}

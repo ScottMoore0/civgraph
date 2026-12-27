@@ -33,8 +33,16 @@ const ownIndex = (citation) => /compiled in civgraph/i.test(`${citation.label ||
   || /^\/(data\/)?browse\//.test(String(citation.url || ''));
 
 /**
+ * A note that quotes a book, as one key for all the book's pages: "Potter, First Citizens (2007), p. 259" with the note
+ * “the list is …” (p. 250). '' for a note with no quotation, which may be about the page itself ("Consecrated: 1809").
+ * @param {Citation} citation
+ */
+const bookQuotation = ({ label, note }) => (/“/.test(note || '') ? `${String(label || '').replace(/, pp?\. .*$/, '')}\u0000${note}` : '');
+
+/**
  * A page's numbered reference list. cite() numbers a citation from 1, once: the same URL, or
- * with no URL the same label and note, gets the number it had. A citation with neither label nor
+ * with no URL the same label and note, gets the number it had. A quotation from a book is on the first
+ * reference to it only, not on every page of the book the record cites. A citation with neither label nor
  * URL, or one that is Civgraph's own index, gets null (nothing to number).
  * @returns {Refs}
  */
@@ -43,14 +51,22 @@ export function createRefs() {
   const list = [];
   /** @type {Map<string, number>} */
   const numbers = new Map();
+  /** @type {Map<string, string>} a book's quotation: the key of the reference that shows it */
+  const quoted = new Map();
   return {
     cite(citation) {
       if (!citation || (!citation.label && !citation.url) || ownIndex(citation)) return null;
-      const key = citation.url ? `u ${citation.url}` : `l ${citation.label}\u0000${citation.note || ''}`;
+      const keyOf = (/** @type {string} */ note) => (citation.url ? `u ${citation.url}` : `l ${citation.label}\u0000${note}`);
+      const quotation = bookQuotation(citation);
+      const shown = quoted.get(quotation);
+      const repeats = shown !== undefined && shown !== keyOf(citation.note || '');
+      const key = keyOf(repeats ? '' : citation.note || '');
       const known = numbers.get(key);
       if (known) return known;
-      list.push({ ...citation });
+      const { note, ...rest } = citation;
+      list.push(repeats || note === undefined ? rest : { ...rest, note });
       numbers.set(key, list.length);
+      if (quotation && !repeats) quoted.set(quotation, key);
       return list.length;
     },
     items: () => list.slice(),
@@ -60,11 +76,15 @@ export function createRefs() {
 /**
  * The reference marks after a value: [1][3], each a link to its entry in refList().
  * @param {RefNumbers} numbers
+ * @param {{ max?: number }} [options]  max: in a narrow column, the first `max` marks and "{n} more", a link to the
+ *   references (a party leader is cited to 25 articles); the page's statements keep them all
  */
-export function refMarks(numbers) {
-  const shown = [...new Set((numbers || []).filter((n) => Number.isInteger(n) && Number(n) > 0))];
-  if (!shown.length) return '';
-  return html`<sup class="cg-ref">${shown.map((n) => html`<a href="#ref-${n}">[${n}]</a>`)}</sup>`;
+export function refMarks(numbers, { max = Infinity } = {}) {
+  const all = [...new Set((numbers || []).filter((n) => Number.isInteger(n) && Number(n) > 0))];
+  if (!all.length) return '';
+  const shown = all.length > max + 1 ? all.slice(0, max) : all;
+  const rest = all.length - shown.length;
+  return html`<sup class="cg-ref">${shown.map((n) => html`<a href="#ref-${n}">[${n}]</a>`)}${rest ? html` <a href="#references">${rest} more</a>` : ''}</sup>`;
 }
 
 /**

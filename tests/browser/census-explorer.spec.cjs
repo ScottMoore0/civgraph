@@ -8,7 +8,7 @@ const path = require('path');
 // otherwise passed through to the bucket. Without the local bundle the suite is skipped:
 // it needs `node scripts/ingest/census/build-census-explorer-bundle.mjs` to have been run.
 const ROOT = path.join(__dirname, '..', '..');
-const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-09.json');
+const BUNDLE = path.join(ROOT, 'data/census/explorer-bundle-2026-12-26-2.json');
 const PXSTAT = process.env.CSO_PXSTAT_DIR || 'E:/from-D/cso-pxstat';
 // The fetch of 9 Dec 2026: new/ holds R2 data/cso-pxstat/2026-12-09/, revisions/ data/cso-pxstat/revisions/2026-12-09/.
 const PXSTAT_UPDATE = process.env.CSO_PXSTAT_UPDATE_DIR || 'D:/cso-pxstat-2026-12-09';
@@ -76,7 +76,7 @@ test.describe('Census Explorer', () => {
     await expect(page.locator('#panel-tables')).toBeVisible();
     await expect(page).toHaveURL(/#.*tab=tables/);
     await page.keyboard.press('End');
-    await expect(page.getByRole('tab', { name: 'Compare over time' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tab', { name: 'Ireland, 1821 and 1831' })).toHaveAttribute('aria-selected', 'true');
     await page.goBack();
     await expect(second).toHaveAttribute('aria-selected', 'true');
   });
@@ -139,6 +139,20 @@ test.describe('Census Explorer', () => {
     await expect(viewer.locator('.cite')).toContainText('Open Government Licence v3.0');
   });
 
+  test("compare: a Data Zone's 1991 Irish speakers count those who also read or write it", async ({ page }) => {
+    // The first series counted only those who speak but neither read nor write Irish: a mean of 2.7.
+    const series = JSON.parse(fs.readFileSync(path.join(ROOT, JSON.parse(fs.readFileSync(BUNDLE, 'utf8')).compare.dzSeries.file), 'utf8'));
+    const at = series.series.findIndex((s) => s.id === 'irish');
+    const values = Object.values(series.rows).map((r) => r[3 + at][0]);
+    const mean = values.reduce((n, v) => n + v, 0) / values.length;
+    expect(mean).toBeGreaterThan(8);
+    expect(mean).toBeLessThan(9);
+    const [code, row] = Object.entries(series.rows)[0];
+    await page.goto(`${PAGE}#tab=compare&cmp=dz&cdz=${code}`);
+    const box = page.locator('.compare-grid > div', { has: page.getByRole('heading', { name: 'Speaks Irish (aged 3+)' }) });
+    await expect(box.locator('tbody tr', { hasText: '1991' }).locator('td').first()).toContainText(String(row[3 + at][0]));
+  });
+
   test('compare: NI totals and the 26-district frame mark estimates', async ({ page }) => {
     await page.goto(`${PAGE}#tab=compare&cmp=ni&cind=population`);
     await expect(page.locator('#cmpBody svg')).toBeVisible();
@@ -170,4 +184,24 @@ test.describe('Census Explorer', () => {
       }
     });
   }
+
+  test('Ireland in 1821 and 1831: counties, baronies and parishes open as tables, with the other figures the book gives', async ({ page }) => {
+    await page.goto(PAGE + '#tab=ireland');
+    await page.getByRole('button', { name: 'Show the figures for Persons, families and houses by county, 1821' }).click();
+    const viewer = page.locator('#viewer');
+    await expect(viewer.getByRole('row', { name: /^Ireland/ })).toContainText('6,801,827');
+    const others = viewer.getByRole('table', { name: 'Other figures in the book' });
+    await expect(others.getByRole('row', { name: /^Antrim Houses uninhabited/ })).toContainText('1,515');
+    await expect(viewer.getByRole('link', { name: /Abstract of the answers and returns, 1821/ })).toHaveAttribute('href', 'https://archive.org/details/op1244109-1001');
+
+    // Two baronies the first reading gave one another's figures.
+    await page.getByRole('button', { name: /^Show the figures for .* by barony, 1831/ }).click();
+    await expect(viewer.getByRole('row', { name: /^Kilmacrenan, Donegal/ })).toContainText('71,598');
+    await expect(others.getByRole('row', { name: /^Athlone, Roscommon Persons/ })).toContainText('52,865');
+
+    await page.getByRole('button', { name: /^Show the figures for .* by parish, town and village, 1821/ }).click();
+    await expect(viewer).toContainText('of 3,233 rows');
+    await viewer.getByLabel('Search').fill('kernanstown');
+    await expect(viewer.locator('table.data tbody tr')).toHaveCount(1);
+  });
 });

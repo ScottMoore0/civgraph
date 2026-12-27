@@ -3,6 +3,8 @@ import csv, re, io, os
 # geography level from filename tag e.g. "TABLE S356 (WARD).csv", "TABLE KS06 (NUM) (OA).csv"
 LEVELTAG={"OA":"OA2001","WARD":"WARD2001","DC":"LGD2001","NI":"NI","PC":"PARLCON2001",
           "NUTS3":"NUTS3","ELB":"ELB","HSSB":"HSSB","AA":"AA2001"}
+# the one table whose title drops a digit of its file's name
+FILE_ID={'UV93':'UV093'}
 def level_from_name(fn):
     tags=re.findall(r'\(([^)]+)\)', fn)
     for t in reversed(tags):
@@ -39,8 +41,9 @@ def parse_file(path):
         rows=list(csv.reader(f))
     title=None; i=0
     for i,r in enumerate(rows):
-        if r and r[0].startswith('Table '):
-            m=re.match(r'Table\s+(\S+):\s*(.*)', r[0]); tid=m.group(1); title=m.group(2).strip(); break
+        # "Table KS06: ...", but also "Table KS12c : ..." and "TABLE UV93: ..." (the UV093 file)
+        m=re.match(r'(?i)table\s+([A-Z]+\d+\w*)\s*:\s*(.*)', r[0]) if r else None
+        if m: tid=FILE_ID.get(m.group(1), m.group(1)); title=m.group(2).strip(); break
     # skip metadata; find header rows (col0 empty, has content beyond) and first data row (col0 non-empty)
     hdr_rows=[]; first_data=None
     for j in range(i+1, len(rows)):
@@ -73,6 +76,8 @@ def parse_file(path):
         geo=r[0]
         rowcats=[((r[k] or '').strip() if k<len(r) else '') for k in range(1,n_index)]
         for k in range(n_index, len(r)):
+            # an empty cell under no header of its own is a trailing column of the file, not a zero
+            if not r[k].strip() and not any(k<len(h) and h[k].strip() for h in hdr_rows): continue
             colcats=[H[t][k] for t in range(len(H)) if k<len(H[t])]
             colcats=[c for c in colcats]
             v=num(r[k])

@@ -1,69 +1,22 @@
 {
  "about": "The differences left between the result screens and the records (npm run check:screen-results), by screen, check and election. It only falls: --write-known after a fix.",
  "why": {
-  "browse seats": "a party's first ballot fills no seat, and Browse says 0",
   "elections-app source": "the app corrects a place's spelling inside two source titles",
-  "map candidate": "By Count and the candidates table of 1920 give the name as printed, not the cleaned one",
   "map click": "County Cork's three divisions of the 1999 referendum share one area on the map",
-  "map previous": "a name with the source's * in one of the two elections: no earlier result is shown",
-  "map previous-other-name": "the same area under another spelling or name last time: shown as its earlier result",
-  "map table-link": "a candidate's area is written as the source file has it (a code, or without its bracket): its link opens nothing"
+  "map previous-other-name": "the same area under another spelling or name last time: shown as its earlier result"
  },
  "differences": {
-  "browse seats": {
-   "fianna-fail-presidential-nomination__1997-09-17": 1,
-   "uup-leadership__1995-09-08": 2
-  },
   "elections-app source": {
    "ireland-local__2014-05-23": 2
   },
-  "map candidate": {
-   "antrim-county-council__1920-06-03": 8,
-   "armagh-county-council__1920-06-05": 9,
-   "armagh-urban-district-council__1920-01-15": 2,
-   "bangor-borough-council__1920-01-15": 8,
-   "belfast-county-borough-council__1920-01-15": 38,
-   "coleraine-borough-council__1920-01-15": 2,
-   "dungannon-urban-district-council__1920-01-15": 4,
-   "holywood-urban-district-council__1920-01-15": 2,
-   "keady-urban-district-council__1920-01-15": 2,
-   "larne-borough-council__1920-01-15": 4,
-   "lisburn-borough-council__1920-01-15": 6,
-   "londonderry-county-borough-council__1920-01-15": 11,
-   "newry-urban-district-council__1920-01-15": 2,
-   "omagh-urban-district-council__1920-01-15": 3,
-   "portrush-urban-district-council__1920-01-15": 2,
-   "seanad-eireann__1925-12-06": 3,
-   "strabane-urban-district-council__1920": 2,
-   "tandragee-urban-district-council__1920-01-15": 2
-  },
   "map click": {
    "ireland-referendum__1999-06-11-recognition-for-local-government": 2
-  },
-  "map previous": {
-   "ireland-local__1985-06-20": 1,
-   "ireland-local__1991-06-27": 31,
-   "ireland-local__1999-06-11": 22,
-   "ireland-local__2004-06-11": 2
   },
   "map previous-other-name": {
    "dail-eireann__1918-12-14": 2,
    "local-government-local-government-districts__1997-05-21": 2,
    "local-government-local-government-districts__2001-06-07": 2,
    "local-government-local-government-districts__2014-05-22": 3
-  },
-  "map table-link": {
-   "carrickfergus-borough-council__1967-05-17": 1,
-   "local-government-local-government-districts__1973-05-30": 10,
-   "local-government-local-government-districts__1977-05-18": 11,
-   "local-government-local-government-districts__1981-05-20": 10,
-   "local-government-local-government-districts__1985-05-15": 10,
-   "local-government-local-government-districts__1989-05-17": 12,
-   "local-government-local-government-districts__1993-05-19": 9,
-   "local-government-local-government-districts__1997-05-21": 9,
-   "local-government-local-government-districts__2001-06-07": 10,
-   "local-government-local-government-districts__2005-05-05": 9,
-   "local-government-local-government-districts__2011-05-05": 9
   }
  }
 }

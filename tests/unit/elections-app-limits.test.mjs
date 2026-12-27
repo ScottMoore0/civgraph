@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, underReviewLimit, pivotLimitsSql, summaryLosersMissing,
-  swingLimit, votesMissingNote, electionCoverageLimits, firstPrefsOnlyLimit,
+  swingLimit, votesMissingNote, electionCoverageLimits, firstPrefsOnlyLimit, electorateNoteLimits,
 } from '../../site/apps/elections/lib/limits.js';
 import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
@@ -273,6 +273,9 @@ test('an election page states its partial coverage, counted from its rows, and s
   const seanad = electionCoverageLimits(stv, [winners, winners, polled()], fmt);
   assert.deepEqual(seanad[0], { id: 'coverage-votes', sentences: ['Votes are not recorded for 2 of the 3 contests: the sources Civgraph holds give only the members elected.', 'Shares are of the votes cast where there was a poll.'] });
   assert.deepEqual(electionCoverageLimits(stv, [winners, winners], fmt)[0].sentences, ['Votes are not recorded for 2 of the 2 contests: the sources Civgraph holds give only the members elected.']);
+  // Its losing candidates on file (North Down Area C, 5 December 1973): only the votes are missing.
+  assert.deepEqual(electionCoverageLimits(stv, [{ ...polled(), validPoll: 0, leadingVotes: 0, seatsTotal: 1, candidateCount: 4, votesNotRecorded: true }, polled()], fmt)[0].sentences,
+    ['Votes are not recorded for 1 of the 2 contests in the sources Civgraph holds.', 'Shares are of the votes cast where there was a poll.']);
   assert.deepEqual(electionCoverageLimits({ votingSystem: 'fptp' }, [{ validPoll: 0, leadingVotes: 0, candidateCount: 1, seatsTotal: 1 }], fmt), [{ id: 'coverage-votes', sentences: ['No votes were cast: every seat was filled without a poll.'] }]);
   // The Republic's local elections: N of M areas, N alone where M is not on file, nothing when all.
   const rows = [polled(), polled(), polled()];
@@ -291,4 +294,11 @@ test('a contest counted by STV with first preferences only says the later counts
   assert.equal(firstPrefsOnlyLimit(sheet, 'fptp'), null);
   const settled = countSheet([cand('A', 600, true), cand('B', 400, false)], { seatsTotal: 1, quota: 501, votingSystem: 'stv' });
   assert.equal(firstPrefsOnlyLimit(settled, 'stv-hare'), null);
+});
+
+test('a contest shows its notes from electorate-notes.json, and none of its other notes', () => {
+  const ours = { label: 'Electorate', text: 'The lists of electors were long. (Hoppen)', note: 'ireland-1833-49' };
+  assert.deepEqual(electorateNoteLimits([{ label: 'Electorate', text: '956 electors.' }, { label: 'Note', text: 'Other.' }, ours]), [{ id: 'electorate', sentences: [ours.text] }]);
+  assert.deepEqual(electorateNoteLimits(undefined), []);
+  assert.deepEqual(electorateNoteLimits([{ label: 'Electorate', text: ' ', note: 'ireland-1833-49' }]), []);
 });

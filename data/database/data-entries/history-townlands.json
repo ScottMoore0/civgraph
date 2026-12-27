@@ -1,0 +1,6221 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1841-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1841 (by townland)",
+   "slug": "ireland-1841-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1841",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1841"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1841"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1841,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1851 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1851-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1851 (by townland)",
+   "slug": "ireland-1851-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1851",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1851"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1851"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1851,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1851 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1861-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1861 (by townland)",
+   "slug": "ireland-1861-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1861",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1861"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1861"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1861,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1891 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "noteFields": [
+    [
+     "blank",
+     "1,896 of 61,331 townlands"
+    ]
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1871-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1871 (by townland)",
+   "slug": "ireland-1871-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1871",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1871"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1871"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1871,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1891 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "noteFields": [
+    [
+     "blank",
+     "2,434 of 61,331 townlands"
+    ]
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1881-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1881 (by townland)",
+   "slug": "ireland-1881-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1881",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1881"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1881"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1881,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1891 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1891-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1891 (by townland)",
+   "slug": "ireland-1891-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1891",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1891"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1891,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1891 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1901-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1901 (by townland)",
+   "slug": "ireland-1901-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1901",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1901,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1901 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1911-population-density-townland",
+   "type": "data-entry",
+   "name": "Population density 1911 (by townland)",
+   "slug": "ireland-1911-population-density-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2_1911",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "People_per_km2_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "townland",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1911,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "table": "1911 townland table",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    5000
+   ],
+   "breaks": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    500
+   ],
+   "legendNote": "Areas we could not read in the census are measured from the map. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1841-1851-population-change-townland",
+   "type": "data-entry",
+   "name": "Population change 1841 to 1851 (by townland)",
+   "slug": "ireland-1841-1851-population-change-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1841_1851_pct",
+   "valueLabel": "Change 1841 to 1851 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "Change_1841_1851_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "townland",
+    "all-island",
+    "1841",
+    "1851",
+    "famine"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "period": "1841–1851",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -100,
+    200
+   ],
+   "breaks": [
+    -75,
+    -50,
+    -25,
+    -10,
+    0,
+    10,
+    50
+   ],
+   "table": "Townland tables",
+   "legendNote": "Both figures are from the 1851 census, for the same boundaries. Towns and villages counted separately are left out.",
+   "noFigureNote": "Blank townlands have no confirmed figure, or had fewer than ten people in 1841."
+  },
+  {
+   "id": "ireland-1841-1911-population-change-townland",
+   "type": "data-entry",
+   "name": "Population change 1841 to 1911 (by townland)",
+   "slug": "ireland-1841-1911-population-change-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1841_1911_pct",
+   "valueLabel": "Change 1841 to 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Population_1841",
+    "Population_1851",
+    "Population_1861",
+    "Population_1871",
+    "Population_1881",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Unclear",
+    "Change_1841_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "townland",
+    "all-island",
+    "1841",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851 and 1911, county books: population of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-people.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-people.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "period": "1841–1911",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -100,
+    200
+   ],
+   "breaks": [
+    -75,
+    -50,
+    -25,
+    -10,
+    0,
+    10,
+    50
+   ],
+   "table": "Townland tables",
+   "noFigureNote": "Blank townlands have no confirmed figure, or had fewer than ten people in 1841.",
+   "legendNote": "Only townlands with much the same boundaries in both years are shown. Towns and villages counted separately are left out."
+  },
+  {
+   "id": "ireland-1841-people-per-house-townland",
+   "type": "data-entry",
+   "name": "People per inhabited house 1841 (by townland)",
+   "slug": "ireland-1841-people-per-house-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_house_1841",
+   "valueLabel": "People per inhabited house",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Houses_1841",
+    "Inhabited_1841",
+    "Unclear",
+    "People_per_house_1841"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "houses",
+    "housing",
+    "townland",
+    "all-island",
+    "1841"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851, county books: houses of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1841,
+   "topic": "people-per-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "table": "1851 townland table",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure.",
+   "legendNote": "Towns and villages counted separately are left out."
+  },
+  {
+   "id": "ireland-1851-people-per-house-townland",
+   "type": "data-entry",
+   "name": "People per inhabited house 1851 (by townland)",
+   "slug": "ireland-1851-people-per-house-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_house_1851",
+   "valueLabel": "People per inhabited house",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Houses_1851",
+    "Inhabited_1851",
+    "Unclear",
+    "People_per_house_1851"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "houses",
+    "housing",
+    "townland",
+    "all-island",
+    "1851"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851, county books: houses of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1851,
+   "topic": "people-per-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "table": "1851 townland table",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure.",
+   "legendNote": "Towns and villages counted separately are left out."
+  },
+  {
+   "id": "ireland-1891-people-per-house-townland",
+   "type": "data-entry",
+   "name": "People per inhabited house 1891 (by townland)",
+   "slug": "ireland-1891-people-per-house-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_house_1891",
+   "valueLabel": "People per inhabited house",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Houses_1891",
+    "Inhabited_1891",
+    "Unclear",
+    "People_per_house_1891"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "houses",
+    "housing",
+    "townland",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: houses of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1891,
+   "topic": "people-per-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "table": "1891 townland table",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure.",
+   "legendNote": "Towns and villages counted separately are left out."
+  },
+  {
+   "id": "ireland-1901-people-per-house-townland",
+   "type": "data-entry",
+   "name": "People per inhabited house 1901 (by townland)",
+   "slug": "ireland-1901-people-per-house-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_house_1901",
+   "valueLabel": "People per inhabited house",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Houses_1901",
+    "Inhabited_1901",
+    "Unclear",
+    "People_per_house_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "houses",
+    "housing",
+    "townland",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: houses of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1901,
+   "topic": "people-per-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "table": "1901 townland table",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure.",
+   "legendNote": "Towns and villages counted separately are left out."
+  },
+  {
+   "id": "ireland-1911-people-per-house-townland",
+   "type": "data-entry",
+   "name": "People per inhabited house 1911 (by townland)",
+   "slug": "ireland-1911-people-per-house-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_house_1911",
+   "valueLabel": "People per inhabited house",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Houses_1911",
+    "Inhabited_1911",
+    "Unclear",
+    "People_per_house_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "houses",
+    "housing",
+    "townland",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: houses of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-houses.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-houses.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1911,
+   "topic": "people-per-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "table": "1911 townland table",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure.",
+   "legendNote": "Towns and villages counted separately are left out."
+  },
+  {
+   "id": "ireland-1851-valuation-per-acre-townland",
+   "type": "data-entry",
+   "name": "Valuation per acre 1851 (by townland)",
+   "slug": "ireland-1851-valuation-per-acre-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Pounds_per_acre_1851",
+   "valueLabel": "Rateable value, £ per acre a year",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Acres_1851",
+    "Valuation_1851",
+    "Unclear",
+    "Pounds_per_acre_1851"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "valuation",
+    "land",
+    "townland",
+    "all-island",
+    "1851"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1851, county books: area and valuation of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1851,
+   "topic": "land-valuation-historic",
+   "topicLabel": "Valuation per acre (early censuses)",
+   "theme": "housing",
+   "table": "1851 townland table",
+   "unit": "pounds",
+   "ramp": "viridis",
+   "domain": [
+    0.01,
+    20
+   ],
+   "breaks": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    3
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1891-valuation-per-acre-townland",
+   "type": "data-entry",
+   "name": "Valuation per acre 1891 (by townland)",
+   "slug": "ireland-1891-valuation-per-acre-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Pounds_per_acre_1891",
+   "valueLabel": "Rateable value, £ per acre a year",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Acres_1891",
+    "Valuation_1891",
+    "Unclear",
+    "Pounds_per_acre_1891"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "valuation",
+    "land",
+    "townland",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: area and valuation of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1891,
+   "topic": "land-valuation-historic",
+   "topicLabel": "Valuation per acre (early censuses)",
+   "theme": "housing",
+   "table": "1891 townland table",
+   "unit": "pounds",
+   "ramp": "viridis",
+   "domain": [
+    0.01,
+    20
+   ],
+   "breaks": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    3
+   ],
+   "noteFields": [
+    [
+     "blank",
+     "2,742 of 61,331 townlands"
+    ]
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1901-valuation-per-acre-townland",
+   "type": "data-entry",
+   "name": "Valuation per acre 1901 (by townland)",
+   "slug": "ireland-1901-valuation-per-acre-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Pounds_per_acre_1901",
+   "valueLabel": "Rateable value, £ per acre a year",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Acres_1901",
+    "Valuation_1901",
+    "Unclear",
+    "Pounds_per_acre_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "valuation",
+    "land",
+    "townland",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: area and valuation of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1901,
+   "topic": "land-valuation-historic",
+   "topicLabel": "Valuation per acre (early censuses)",
+   "theme": "housing",
+   "table": "1901 townland table",
+   "unit": "pounds",
+   "ramp": "viridis",
+   "domain": [
+    0.01,
+    20
+   ],
+   "breaks": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    3
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1911-valuation-per-acre-townland",
+   "type": "data-entry",
+   "name": "Valuation per acre 1911 (by townland)",
+   "slug": "ireland-1911-valuation-per-acre-townland",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Pounds_per_acre_1911",
+   "valueLabel": "Rateable value, £ per acre a year",
+   "logarithmic": false,
+   "tableColumns": [
+    "Parish",
+    "County",
+    "Acres_1911",
+    "Valuation_1911",
+    "Unclear",
+    "Pounds_per_acre_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "valuation",
+    "land",
+    "townland",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: area and valuation of each townland (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "ni-townlands-1844",
+   "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+   "joinKey": "OBJECTID",
+   "csvKeyColumn": "Id",
+   "areaType": "Townland",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "antrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/antrim-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "armagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/armagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "carlow-townlands",
+     "csv": "data/census/derived/townland-tables-3/carlow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cavan-townlands",
+     "csv": "data/census/derived/townland-tables-3/cavan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "clare-townlands",
+     "csv": "data/census/derived/townland-tables-3/clare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "cork-townlands",
+     "csv": "data/census/derived/townland-tables-3/cork-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "donegal-townlands",
+     "csv": "data/census/derived/townland-tables-3/donegal-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "down-townlands",
+     "csv": "data/census/derived/townland-tables-3/down-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "dublin-townlands",
+     "csv": "data/census/derived/townland-tables-3/dublin-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "fermanagh-townlands",
+     "csv": "data/census/derived/townland-tables-3/fermanagh-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "galway-townlands",
+     "csv": "data/census/derived/townland-tables-3/galway-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kerry-townlands",
+     "csv": "data/census/derived/townland-tables-3/kerry-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kildare-townlands",
+     "csv": "data/census/derived/townland-tables-3/kildare-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "kilkenny-townlands",
+     "csv": "data/census/derived/townland-tables-3/kilkenny-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "laois-townlands",
+     "csv": "data/census/derived/townland-tables-3/laois-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "leitrim-townlands",
+     "csv": "data/census/derived/townland-tables-3/leitrim-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "limerick-townlands",
+     "csv": "data/census/derived/townland-tables-3/limerick-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "londonderry-townlands",
+     "csv": "data/census/derived/townland-tables-3/londonderry-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "longford-townlands",
+     "csv": "data/census/derived/townland-tables-3/longford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "louth-townlands",
+     "csv": "data/census/derived/townland-tables-3/louth-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "mayo-townlands",
+     "csv": "data/census/derived/townland-tables-3/mayo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "meath-townlands",
+     "csv": "data/census/derived/townland-tables-3/meath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "monaghan-townlands",
+     "csv": "data/census/derived/townland-tables-3/monaghan-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "offaly-townlands",
+     "csv": "data/census/derived/townland-tables-3/offaly-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "roscommon-townlands",
+     "csv": "data/census/derived/townland-tables-3/roscommon-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "sligo-townlands",
+     "csv": "data/census/derived/townland-tables-3/sligo-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tipperary-townlands",
+     "csv": "data/census/derived/townland-tables-3/tipperary-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "tyrone-townlands",
+     "csv": "data/census/derived/townland-tables-3/tyrone-land.csv",
+     "joinKey": "TOWNLAND_ID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "waterford-townlands",
+     "csv": "data/census/derived/townland-tables-3/waterford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "westmeath-townlands",
+     "csv": "data/census/derived/townland-tables-3/westmeath-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wexford-townlands",
+     "csv": "data/census/derived/townland-tables-3/wexford-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    },
+    {
+     "geography": "wicklow-townlands",
+     "csv": "data/census/derived/townland-tables-3/wicklow-land.csv",
+     "joinKey": "OBJECTID",
+     "csvKeyColumn": "Id"
+    }
+   ],
+   "year": 1911,
+   "topic": "land-valuation-historic",
+   "topicLabel": "Valuation per acre (early censuses)",
+   "theme": "housing",
+   "table": "1911 townland table",
+   "unit": "pounds",
+   "ramp": "viridis",
+   "domain": [
+    0.01,
+    20
+   ],
+   "breaks": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    3
+   ],
+   "noFigureNote": "Blank townlands have no confirmed figure."
+  },
+  {
+   "id": "ireland-1891-catholic-parish",
+   "type": "data-entry",
+   "name": "Roman Catholics 1891 (by civil parish)",
+   "slug": "ireland-1891-catholic-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "civil parish",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1891-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1891,
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "table": "Table XXVIII",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1891-churchofireland-parish",
+   "type": "data-entry",
+   "name": "Church of Ireland 1891 (by civil parish)",
+   "slug": "ireland-1891-churchofireland-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "civil parish",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1891-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1891,
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "table": "Table XXVIII",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1891-presbyterian-parish",
+   "type": "data-entry",
+   "name": "Presbyterians 1891 (by civil parish)",
+   "slug": "ireland-1891-presbyterian-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "civil parish",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1891-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1891,
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "table": "Table XXVIII",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1891-methodist-parish",
+   "type": "data-entry",
+   "name": "Methodists 1891 (by civil parish)",
+   "slug": "ireland-1891-methodist-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Methodist_pct",
+   "valueLabel": "Methodists (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Methodist_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "methodists",
+    "civil parish",
+    "all-island",
+    "1891"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1891, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1891-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1891,
+   "topic": "methodists-historic",
+   "topicLabel": "Methodists (early censuses)",
+   "theme": "religion",
+   "table": "Table XXVIII",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "numeratorColumn": "Methodist",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1901-catholic-parish",
+   "type": "data-entry",
+   "name": "Roman Catholics 1901 (by civil parish)",
+   "slug": "ireland-1901-catholic-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "civil parish",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1901-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1901,
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1901-churchofireland-parish",
+   "type": "data-entry",
+   "name": "Church of Ireland 1901 (by civil parish)",
+   "slug": "ireland-1901-churchofireland-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "civil parish",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1901-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1901,
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1901-presbyterian-parish",
+   "type": "data-entry",
+   "name": "Presbyterians 1901 (by civil parish)",
+   "slug": "ireland-1901-presbyterian-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "civil parish",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1901-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1901,
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1901-methodist-parish",
+   "type": "data-entry",
+   "name": "Methodists 1901 (by civil parish)",
+   "slug": "ireland-1901-methodist-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Methodist_pct",
+   "valueLabel": "Methodists (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Methodist_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "methodists",
+    "civil parish",
+    "all-island",
+    "1901"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1901, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1901-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1901,
+   "topic": "methodists-historic",
+   "topicLabel": "Methodists (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "numeratorColumn": "Methodist",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1911-catholic-parish",
+   "type": "data-entry",
+   "name": "Roman Catholics 1911 (by civil parish)",
+   "slug": "ireland-1911-catholic-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "civil parish",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1911,
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1911-churchofireland-parish",
+   "type": "data-entry",
+   "name": "Church of Ireland 1911 (by civil parish)",
+   "slug": "ireland-1911-churchofireland-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "civil parish",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1911,
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1911-presbyterian-parish",
+   "type": "data-entry",
+   "name": "Presbyterians 1911 (by civil parish)",
+   "slug": "ireland-1911-presbyterian-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "civil parish",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1911,
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  },
+  {
+   "id": "ireland-1911-methodist-parish",
+   "type": "data-entry",
+   "name": "Methodists 1911 (by civil parish)",
+   "slug": "ireland-1911-methodist-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Methodist_pct",
+   "valueLabel": "Methodists (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Barony",
+    "County",
+    "Persons",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Unclear",
+    "Methodist_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "methodists",
+    "civil parish",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "Census of Ireland, 1911, county books: religion in each parish (Central Statistics Office copies)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1911-parish-religion-2026-12-26.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "columnLabels": {
+    "Unclear": "Figures not confirmed"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1911,
+   "topic": "methodists-historic",
+   "topicLabel": "Methodists (early censuses)",
+   "theme": "religion",
+   "table": "Table XXIX",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "numeratorColumn": "Methodist",
+   "denominator": {
+    "column": "Persons",
+    "label": "people"
+   },
+   "legendNote": "Parishes in two counties have one combined figure.",
+   "noFigureNote": "Blank parishes have no confirmed figure."
+  }
+ ]
+}

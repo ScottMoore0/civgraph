@@ -1,0 +1,5060 @@
+{
+ "schemaVersion": 1,
+ "description": "Academic articles that print figures of a whole election which agree with the sum of its contests on Civgraph: once for each election and article, with the pages and which figures agree. The election page lists them in a folded list; the citations of one contest are in web-checked-sources.json. References only: no text and no figure of an article is held. Written by scripts/ingest/facts/import_papers_agreements.py; read by packages/core/src/article-agreements.mjs.",
+ "works": {
+  "10.1002/ncr.4110121104": "Hallett, George H., 'The last irish election. Proportional representation returns representative body', National Municipal Review 12(11) (1923), pp. 636-638",
+  "10.1016/0261-3794(84)90013-1": "Collins, Neil, 'Ireland', Electoral Studies 3(3) (1984), pp. 290-293",
+  "10.1016/0261-3794(84)90017-9": "O'Leary, Cornelius, 'Northern Ireland', Electoral Studies 3(3) (1984), pp. 306-309",
+  "10.1016/0261-3794(86)90014-4": "Gallagher, Michael, 'The political consequences of the electoral system in the Republic of Ireland', Electoral Studies 5(3) (1986), pp. 253-275",
+  "10.1016/0261-3794(87)90019-9": "Engstrom, Richard L., 'District magnitudes and the election of women to the Irish Dáil', Electoral Studies 6(2) (1987), pp. 123-132",
+  "10.1016/0261-3794(87)90054-0": "O'Leary, Cornelius, 'The Irish referendum on divorce (1986)', Electoral Studies 6(1) (1987), pp. 69-74",
+  "10.1016/0261-3794(89)90009-7": "Collins, Neil, 'Ireland', Electoral Studies 8(3) (1989), pp. 281-287",
+  "10.1016/0261-3794(89)90013-9": "Hainsworth, Paul, 'Northern Ireland', Electoral Studies 8(3) (1989), pp. 313-316",
+  "10.1016/0261-3794(93)90018-f": "Collins, Neil, 'The Irish election of 1992', Electoral Studies 12(2) (1993), pp. 180-184",
+  "10.1016/j.electstud.2003.10.002": "McAllister, Ian, '‘The Armalite and the ballot box’: Sinn Fein’s electoral strategy in Northern Ireland', Electoral Studies 23(1) (2004), pp. 123-142",
+  "10.1016/j.electstud.2009.05.004": "Garry, John, 'Consociationalism and its critics: Evidence from the historic Northern Ireland Assembly election 2007', Electoral Studies 28(3) (2009), pp. 458-466",
+  "10.1016/j.electstud.2015.01.003": "Kavanagh, Adrian P., 'An end to “Civil War politics”? The radically reshaped political landscape of post-crash Ireland', Electoral Studies 38 (2015), pp. 71-81",
+  "10.1016/j.electstud.2015.02.008": "Marsh, Michael, 'Voting on Europe, again and again: Stability and change in the Irish experience with EU referendums', Electoral Studies 38 (2015), pp. 170-182",
+  "10.1016/j.jhg.2007.11.001": "Rankin, K.J., 'The role of the Irish boundary commission in the entrenchment of the Irish border: from tactical panacea to political liability', Journal of Historical Geography 34(3) (2008), pp. 422-447",
+  "10.1016/j.polgeo.2007.09.006": "Rankin, K.J., 'Deducing rationales and political tactics in the partitioning of Ireland, 1912–1925', Political Geography 26(8) (2007), pp. 909-933",
+  "10.1016/s0261-3794(99)00009-8": "Gilland, Karin, 'Referenda in the Republic of Ireland', Electoral Studies 18(3) (1999), pp. 430-438",
+  "10.1017/cbo9780511625695.002": "Marsh, Michael; Mitchell, Paul, 'Office, Votes, and Then Policy: Hard Choices for Political Parties in the Republic of Ireland, 1981–1992', Policy, Office, or Votes? (1999), pp. 36-62",
+  "10.1017/cbo9780511898389.009": "Laver, Michael; Higgins, Michael D., 'Coalition or Fianna Fail? The politics of inter-party government in Ireland', Coalitional Behaviour in Theory and Practice (1986), pp. 171-197",
+  "10.1017/gov.2014.47": "Weeks, Liam, 'Why are there Independents in Ireland?', Government and Opposition 51(4) (2016), pp. 580-604",
+  "10.1017/s0007123400000272": "Van Der Brug, Wouter; Van Der Eijk, Cees; Marsh, Michael, 'Exploring Uncharted Territory: The Irish Presidential Election, 1997', British Journal of Political Science 30(4) (2000), pp. 631-650",
+  "10.1017/s0007123400008231": "Cohan, A. S.; Mckinlay, R. D.; Mughan, Anthony, 'The Used Vote and Electoral Outcomes: The Irish General Election of 1973', British Journal of Political Science 5(3) (1975), pp. 363-383",
+  "10.1017/s0021121400003631": "Smyth, Peter, '‘The right flower to stick to’: the Unionist Party's questionable choice in 1959', Irish Historical Studies 39(153) (2014), pp. 76-90",
+  "10.1017/s0021121400013444": "Regan, John M., 'The politics of reaction: the dynamics of treatyite government and policy, 1922–33', Irish Historical Studies 30(120) (1997), pp. 542-563",
+  "10.1017/s0021121400034039": "Walker, G. S., 'The Commonwealth Labour Party in Northern Ireland, 1942–7', Irish Historical Studies 24(93) (1984), pp. 69-91",
+  "10.1017/s0022050720000376": "de Bromhead, Alan; Fernihough, Alan; Hargaden, Enda, 'Representation of the People: Franchise Extension and the “Sinn Féin Election” in Ireland, 1918', The Journal of Economic History 80(3) (2020), pp. 886-925",
+  "10.1017/s0034670500002631": "Hermens, F. A., 'Wartime Elections in Ireland', The Review of Politics 5(4) (1943), pp. 509-516",
+  "10.1057/9781137444080": "Gibbons, Ivan, 'The British Labour Party and the Establishment of the Irish Free State, 1918–1924' (2015)",
+  "10.1080/00344890408523279": "Jeffery, Charlie, 'Judgements on devolution? The 2003 elections in Scotland, Wales and Northern Ireland', Representation 40(4) (2004), pp. 302-315",
+  "10.1080/00344893.2010.485845": "FitzGibbon, John, 'Referendum briefing. The second referendum on the treaty of Lisbon in Ireland, 2 October 2009', Representation 46(2) (2010), pp. 227-239",
+  "10.1080/00344893.2013.804865": "Fitzgibbon, John, 'Referendum briefing: The referendum on the intergovernmental treaty on stability, coordination and governance in the economic and monetary union in Ireland, 31 May 2012', Representation 49(2) (2013), pp. 229-239",
+  "10.1080/00344893.2017.1301987": "Jarrett, Henry, 'The Single Transferable Vote and the Alliance Party of Northern Ireland', Representation 52(4) (2016), pp. 311-323",
+  "10.1080/00344893.2019.1704848": "Suiter, Jane; Reidy, Theresa, 'Does Deliberation Help Deliver Informed Electorates: Evidence from Irish Referendum Votes', Representation 56(4) (2020), pp. 539-557",
+  "10.1080/00344896208656163": "'Ireland', Representation 2(6) (1962), pp. 1-3",
+  "10.1080/00344896508656211": "'Irish general election', Representation 5(20) (1965), pp. 2-4",
+  "10.1080/00344896808656451": "'‘No’ in Dublin-by a landside', Representation 9(33) (1968), pp. 1-2",
+  "10.1080/00344896908656291": "Dean, Peter, 'Republic of Ireland general election — June 1969 the view from this side: To those who care about democracy a general election in Eire is of great interest', Representation 9(36) (1969), pp. 1-2",
+  "10.1080/00344898308459336": "Simpson, Donald J., 'The November 1982 general election in Ireland', Representation 23(92) (1983), pp. 39-39",
+  "10.1080/00344898408459346": "Zimmerman, Joseph F., 'PR in Ireland: A firm tradition', Representation 24(95) (1984), pp. 9-14",
+  "10.1080/00344898508459361": "Knight, James, 'Northern Ireland district council elections 15 May 1985', Representation 25(99) (1985), pp. 13-14",
+  "10.1080/00344899028438935": "Lakeman, Enid, 'The Irish sovereign People', Representation 29(107) (1990), pp. 5-6",
+  "10.1080/00344899138438971": "O'Connor, Tom, 'Proportional representation in Ireland', Representation 30(111) (1991), pp. 39-41",
+  "10.1080/00344899138438975": "Coakley, John, 'The single transferable vote in Ireland an historical assessment', Representation 30(111) (1991), pp. 46-48",
+  "10.1080/00344899438439059": "McGlone, Patsy, 'The European election in Northern Ireland', Representation 32(120) (1994), pp. 85-88",
+  "10.1080/00344899438439060": "Marsh, Michael, 'The 1994 European parliament election in the republic of Ireland', Representation 32(120) (1994), pp. 88-89",
+  "10.1080/00344899708523013": "Sinnott, Richard, 'Choosing an electoral system for elections to conflict‐resolution negotiations: The case of Northern Ireland', Representation 34(3-4) (1997), pp. 190-200",
+  "10.1080/00344899708523015": "Evans, Geoffrey; O'Leary, Brendan, 'Intransigence and flexibility on the way to two forums: The Northern Ireland elections of 30 May 1996 and public opinion', Representation 34(3-4) (1997), pp. 208-218",
+  "10.1080/00358534808451503": "'Ireland: The general election', The Round Table 38(150) (1948), pp. 597-601",
+  "10.1080/00750776909555648": "Gillmor, Desmond A.; Boal, F. W.; Buchanan, R. H., 'The 1969 northern Ireland election', Irish Geography 6(1) (1969), pp. 78-84",
+  "10.1080/00750778909478775": "Johnson, Nuala C., 'An Analysis of the ‘Friends and Neighbours’ Effect in an Irish Urban Constituency', Irish Geography 22(2) (1989), pp. 93-105",
+  "10.1080/00750779509478671": "Pringle, Dennis G., 'Ulster (Part of) Says No, But Dublin Says Yes: The 1995 Divorce Referendum', Irish Geography 28(2) (1995), pp. 150-155",
+  "10.1080/01402380701617530": "O'Malley, Eoin, 'The Irish Parliamentary Elections of 2007: New Gloss on an Old Engine', West European Politics 30(5) (2007), pp. 1158-1165",
+  "10.1080/01402382.2020.1830539": "Little, Conor, 'Change gradually, then all at once: the general election of February 2020 in the Republic of Ireland', West European Politics 44(3) (2021), pp. 714-723",
+  "10.1080/01402388208424348": "Mair, Peter, 'Muffling the swing: STV and the Irish general election of 1981', West European Politics 5(1) (1982), pp. 75-90",
+  "10.1080/01402388208424349": "Coakley, John, 'European elections: Ireland', West European Politics 5(1) (1982), pp. 91-93",
+  "10.1080/01402388308424431": "Beamish, Bill, 'The Irish election of November 1982', West European Politics 6(3) (1983), pp. 271-276",
+  "10.1080/01402388708424632": "Coakley, John, 'Moral consensus in a secularising society: The Irish divorce referendum of 1986', West European Politics 10(2) (1987), pp. 291-296",
+  "10.1080/01402388708424644": "O'Leary, Brendan, 'Towards Europeanisation and realignment?: The Irish general election, February 1987', West European Politics 10(3) (1987), pp. 455-465",
+  "10.1080/01402388908424767": "Mair, Peter, 'Ireland: From predominance to moderate pluralism, and back again?', West European Politics 12(4) (1989), pp. 129-142",
+  "10.1080/01402389008424784": "O'Leary, Brendan; Peterson, John, 'Further Europeanisation? The Irish general election of June 1989', West European Politics 13(1) (1990), pp. 124-136",
+  "10.1080/01402389108424881": "Gallagher, Michael; Marsh, Michael, 'Republic of Ireland presidential election: 7 November 1990', West European Politics 14(4) (1991), pp. 169-173",
+  "10.1080/01402389308424981": "O'Leary, Brendan, 'Affairs, partner‐swapping, and spring tides: The Irish general election of November 1992', West European Politics 16(3) (1993), pp. 401-412",
+  "10.1080/01402389808425250": "O'Duffy, Brendan, 'Swapping the reins of the Emerald Tiger: The Irish general election of June 1997', West European Politics 21(2) (1998), pp. 178-186",
+  "10.1080/01402389908425291": "O'Neill, Michael, '‘Appointment with history’: The referenda on the Stormont peace agreement, May 1998', West European Politics 22(1) (1999), pp. 160-171",
+  "10.1080/02606755.2015.1108575": "O'Donoghue, Martin, '‘As nearly subservient’ as it could be? Vocationalism and senatorial speaking behaviour in the Irish Senate 1938–45', Parliaments, Estates and Representation 36(2) (2016), pp. 211-231",
+  "10.1080/03003939208433643": "Connolly, Michael, 'Reflections on local government elections 1991 and local government reform in the Republic of Ireland', Local Government Studies 18(3) (1992), pp. 260-277",
+  "10.1080/03003939808433915": "Knox, Colin, 'Local government in Northern Ireland: Emerging from the Bearpit of sectarianism?', Local Government Studies 24(3) (1998), pp. 1-13",
+  "10.1080/03115517308619366": "Lakeman, Enid, 'Northern Ireland returns to STV', Representation 13(52) (1973), pp. 33-38",
+  "10.1080/03115518208619423": "Simpson, Donald J., 'The 1982 general election in eire: An analysis', Representation 22(87) (1982), pp. 1-2",
+  "10.1080/07036338108428793": "Carty, R.K., 'Towards a European politics: The lessons of the European parliament election in Ireland', Journal of European Integration 4(2) (1981), pp. 211-241",
+  "10.1080/07907180108406632": "Farrington, Christopher, 'Ulster unionist political divisions in the late twentieth century', Irish Political Studies 16(1) (2001), pp. 49-71",
+  "10.1080/07907180108406633": "Hayes, Bernadette C; McAllister, Ian, 'Who voted for peace? Public support for the 1998 Northern Ireland agreement', Irish Political Studies 16(1) (2001), pp. 73-93",
+  "10.1080/07907180108406640": "O'Mahony, Jane, '‘Not so nice’: The treaty of nice, the international criminal court, the abolition of the death penalty ‐ the 2001 referendum experience', Irish Political Studies 16(1) (2001), pp. 201-213",
+  "10.1080/07907180802246685": "Edwards, Aaron, '‘Unionist Derry is Ulster’s Panama’: The Northern Ireland Labour Party and the Civil Rights Issue', Irish Political Studies 23(3) (2008), pp. 363-385",
+  "10.1080/07907180802551068": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+  "10.1080/07907180802674381": "Quinlan, Stephen, 'The Lisbon Treaty Referendum 2008', Irish Political Studies 24(1) (2009), pp. 107-121",
+  "10.1080/07907180903075702": "Coakley, John, 'The Political Consequences of the Electoral System in Northern Ireland', Irish Political Studies 24(3) (2009), pp. 253-284",
+  "10.1080/07907180903075785": "Ó Beacháin, Donnacha, 'Was Sinn Féin Dying? A Quantitative Post‐Mortem of the Party's Decline and the Emergence of Fianna Fáil', Irish Political Studies 24(3) (2009), pp. 385-398",
+  "10.1080/07907180903274792": "Reidy, Theresa, 'Blissful Union? Fine Gael and the European Union', Irish Political Studies 24(4) (2009), pp. 511-525",
+  "10.1080/07907184.2010.518696": "O’Malley, Eoin, 'Punch Bags for Heavyweights? Minor Parties in Irish Government', Irish Political Studies 25(4) (2010), pp. 539-561",
+  "10.1080/07907184.2010.518699": "Varley, Tony, 'On the Road to Extinction: Agrarian Parties in Twentieth‐Century Ireland', Irish Political Studies 25(4) (2010), pp. 581-601",
+  "10.1080/07907184.2010.518701": "Bolleyer, Nicole, 'The Irish Green Party: From Protest to Mainstream Party?', Irish Political Studies 25(4) (2010), pp. 603-623",
+  "10.1080/07907184.2012.734444": "Coakley, John; Rafter, Kevin, 'The President of Ireland: A Constitutional and Political Figurehead?', Irish Political Studies 27(4) (2012), pp. 493-501",
+  "10.1080/07907184.2012.734452": "Murphy, Gary; Reidy, Theresa, 'Presidential Elections in Ireland: From Partisan Predictability to the End of Loyalty', Irish Political Studies 27(4) (2012), pp. 615-634",
+  "10.1080/07907184.2013.818536": "McGing, Claire, 'The Single Transferable Vote and Women's Representation in Ireland', Irish Political Studies 28(3) (2013), pp. 322-340",
+  "10.1080/07907184.2014.905470": "O'Leary, Eimear Noelle, 'Oireachtas Inquiries Referendum', Irish Political Studies 29(2) (2014), pp. 318-329",
+  "10.1080/07907184.2014.923841": "McGing, Claire, 'The Children's Referendum 2012', Irish Political Studies 29(3) (2014), pp. 471-479",
+  "10.1080/07907184.2014.923842": "Costello, Tony, 'The Fiscal Stability Treaty Referendum 2012', Irish Political Studies 29(3) (2014), pp. 457-470",
+  "10.1080/07907184.2014.981534": "MacCarthaigh, Muiris; Martin, Shane, 'Bicameralism in the Republic of Ireland: The Seanad Abolition Referendum', Irish Political Studies 30(1) (2015), pp. 121-131",
+  "10.1080/07907184.2016.1158162": "Murphy, Yvonne, 'The marriage equality referendum 2015', Irish Political Studies 31(2) (2016), pp. 315-330",
+  "10.1080/07907184.2016.1243530": "McCann, Gerard; Hainsworth, Paul, 'Brexit and Northern Ireland: the 2016 referendum on the United Kingdom’s membership of the European Union', Irish Political Studies 32(2) (2017), pp. 327-342",
+  "10.1080/07907184.2016.1272585": "Quinlan, Stephen; Okolikj, Martin, 'The decline of a dominant political monolith: understanding Fianna Fáil’s vote 1987–2016', Irish Political Studies 32(1) (2017), pp. 164-190",
+  "10.1080/07907184.2017.1365709": "Baturo, Alexander; Arlow, Jonathan, 'Is there a ‘revolving door’ to the private sector in Irish politics?', Irish Political Studies 33(3) (2018), pp. 381-406",
+  "10.1080/07907184.2018.1439927": "Liston, Vanessa; Harris, Clodagh, 'Polling ‘misses’ – can Q-methodology help? A case study of the Seanad referendum', Irish Political Studies 33(4) (2018), pp. 544-568",
+  "10.1080/07907184.2018.1500461": "Field, Luke, 'The abortion referendum of 2018 and a timeline of abortion politics in Ireland to date', Irish Political Studies 33(4) (2018), pp. 608-628",
+  "10.1080/07907184.2018.1507673": "'Northern Ireland 2017', Irish Political Studies 33(4) (2018), pp. 435-469",
+  "10.1080/07907184.2019.1584846": "H. Moore, David, 'The blasphemy referendum 2018', Irish Political Studies 34(2) (2019), pp. 315-325",
+  "10.1080/07907184.2020.1816378": "Tonge, Jonathan; Braniff, Máire; Hennessey, Thomas; McAuley, James W.; Whiting, Sophie A., 'Same but different? The Democratic Unionist Party and Ulster Unionist Party compared', Irish Political Studies 35(3) (2020), pp. 399-421",
+  "10.1080/07907184.2021.1877897": "Dochartaigh, Niall Ó, 'Beyond the dominant party system: the transformation of party politics in Northern Ireland', Irish Political Studies 36(1) (2021), pp. 7-28",
+  "10.1080/07907188908406459": "Gallagher, Michael, 'Local elections and electoral behaviour in the republic of Ireland', Irish Political Studies 4(1) (1989), pp. 21-42",
+  "10.1080/07907188908406461": "Marsh, Michael, 'Transformation with a small “T”: Candidates for the Dail, 1948–82*', Irish Political Studies 4(1) (1989), pp. 59-82",
+  "10.1080/07907189308406511": "Holmes, Michael, 'The Maastricht Treaty referendum of June 1992', Irish Political Studies 8(1) (1993), pp. 105-110",
+  "10.1080/07907189308406512": "Mitchell, Paul, 'The 1992 general election in the republic of Ireland', Irish Political Studies 8(1) (1993), pp. 111-117",
+  "10.1080/07907189308406513": "Girvin, Brian, 'The referendums on abortion 1992', Irish Political Studies 8(1) (1993), pp. 118-124",
+  "10.1080/07907189508406539": "Knox, Colin; McIlheney, Colin; Osborne, Bob, 'Social and economic influences on voting in Northern Ireland', Irish Political Studies 10(1) (1995), pp. 69-96",
+  "10.1080/07907189508406546": "Garry, John, 'The demise of the Fianna Fáil/labour ‘partnership’ government and the rise of the ‘rainbow’ coalition', Irish Political Studies 10(1) (1995), pp. 192-199",
+  "10.1080/07907189508406548": "Marsh, Michael, 'The 1994 European parliament election in the republic of Ireland', Irish Political Studies 10(1) (1995), pp. 209-215",
+  "10.1080/07907189808406581": "Kissane, Bill, 'Majority rule and the stabilisation of democracy in the Irish free state∗', Irish Political Studies 13(1) (1998), pp. 1-24",
+  "10.1080/07907189908406604": "Mansergh, Lucy, 'Two referendums and the referendum commission: The 1998 experience', Irish Political Studies 14(1) (1999), pp. 123-131",
+  "10.1080/07907189908406606": "Elliott, Sydney, 'The referendum and assembly elections in Northern Ireland', Irish Political Studies 14(1) (1999), pp. 138-149",
+  "10.1080/09546559208427151": "Guelke, Adrian; Smyth, Jim, 'The ballot bomb: Terrorism and the electoral process in northern ireland', Terrorism and Political Violence 4(2) (1992), pp. 103-124",
+  "10.1080/09670882.2014.955323": "Kelly, Stephen, 'A “Southern interference in the North's affairs”: the prospect of Fianna Fáil as an all-Ireland party, 1926–2011', Irish Studies Review 22(4) (2014), pp. 415-431",
+  "10.1080/10803920152570467": "McMahon, Edwina, 'Did Peace Win in the June 2001 Elections in Northern Ireland?', American Foreign Policy Interests 23(4) (2001), pp. 197-208",
+  "10.1080/10848771003783629": "White, Timothy J., 'Change and Continuity in Irish Politics: The General Election of 2007', The European Legacy 15(3) (2010), pp. 341-352",
+  "10.1080/13523279208415165": "Dunphy, Richard; Hopkins, Stephen, 'The organizational and political evolution of the workers' party of Ireland', Journal of Communist Studies 8(3) (1992), pp. 91-118",
+  "10.1080/13537113.2018.1522761": "Southern, Neil, 'Post-agreement Electoral Decline: The Ulster Unionist Party and the Problem of Decommissioning', Nationalism and Ethnic Politics 24(4) (2018), pp. 456-477",
+  "10.1080/13562570600921527": "Tonge, Jonathan, 'Sinn Féin and ‘New Republicanism’ in Belfast', Space and Polity 10(2) (2006), pp. 135-147",
+  "10.1080/13597569708421009": "Morrow, Duncan, 'The Northern Ireland forum elections of 1996', Regional & Federal Studies 7(2) (1997), pp. 112-119",
+  "10.1080/13597569708421026": "Morrow, Duncan, 'The 1997 British general election in Northern Ireland', Regional & Federal Studies 7(3) (1997), pp. 188-196",
+  "10.1080/13689880208413069": "Cochrane, Feargal; Tonge, Jonathan, 'Old extremism or new moderate centrism? The 2001 elections in Northern Ireland', British Elections & Parties Review 12(1) (2002), pp. 48-63",
+  "10.1080/14662047408447211": "Pyne, Peter, 'The politics of parliamentary abstentionism: Ireland's four Sinn Fein parties, 1905–1926', The Journal of Commonwealth & Comparative Politics 12(2) (1974), pp. 206-227",
+  "10.1080/713999536": "Kissane, Bill, 'Democratic Consolidation and Government Changeover in the Irish Free State', Commonwealth & Comparative Politics 39(1) (2001), pp. 1-22",
+  "10.1080/714003202": "Kennedy, Fiachra, 'The 2002 General Election in Ireland', Irish Political Studies 17(2) (2002), pp. 95-106",
+  "10.1080/714004718": "Hopkins, S., 'ELECTION REPORT - UK General Election 2001: Northern Ireland', Regional & Federal Studies 12(1) (2002), pp. 207-217",
+  "10.1093/ehr/lxi.ccxli.394": "Auchmuty, James J., 'Acton’s Election as an Irish Member of Parliament', The English Historical Review LXI(CCXLI) (1946), pp. 394-405",
+  "10.1093/oxfordhb/9780199562978.003.0003": "Loughlin, John, 'Ireland: Halting Steps Towards Local Democracy', The Oxford Handbook of Local and Regional Democracy in Europe (2011), pp. 48-68",
+  "10.1093/oxfordjournals.pa.a028672": "Wilford, R., 'Women and Politics in Northern Ireland', Parliamentary Affairs 49(1) (1996), pp. 41-54",
+  "10.1093/oxfordjournals.pa.a028778": "Girvin, B., 'Consensus and Political Competition in the Irish Republic: The 1997 Election', Parliamentary Affairs 51(1) (1998), pp. 84-100",
+  "10.1093/oxfordjournals.pa.a051541": "'The 1970 British general election in Ulster', Parliamentary Affairs (1970)",
+  "10.1093/oxfordjournals.pa.a051805": "Hainsworth, Paul A., 'The European election of 1979 in Northern Ireland: Linkage politics', Parliamentary Affairs 32(1) (1979), pp. 470-481",
+  "10.1093/oxfordjournals.pa.a051952": "Cox, W. Harvey, 'The 1983 general election in Northern Ireland: Anatomy and consequences', Parliamentary Affairs 37(1) (1984), pp. 40-58",
+  "10.1093/oxfordjournals.pa.a051953": "Coakley, John, 'Selecting a prime minister: The Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+  "10.1093/oxfordjournals.pa.a051956": "Hainsworth, Paul, 'The European election in Northern Ireland', Parliamentary Affairs 37(1) (1984), pp. 448-460",
+  "10.1093/oxfordjournals.pa.a052087": "'The Northern Ireland assembly and accountability of government: The statutory committees, 1982–1986', Parliamentary Affairs (1987)",
+  "10.1093/oxfordjournals.pa.a052118": "'The Northern Ireland assembly 1982–86: The failure of an experiment', Parliamentary Affairs (1987)",
+  "10.1093/oxfordjournals.pa.a052257": "'Politics in Ireland after the 1989 general election', Parliamentary Affairs (1990)",
+  "10.1093/oxfordjournals.pa.a052258": "'The Irish constitution and the political crisis of 1989', Parliamentary Affairs (1990)",
+  "10.1093/oxfordjournals.pa.a052268": "'Sinn Fein and local elections: The government's response in Northern Ireland', Parliamentary Affairs (1990)",
+  "10.1093/oxfordjournals.pa.a052466": "'Moral Politics and the Irish Abortion Referendums, 1992', Parliamentary Affairs (1994)",
+  "10.1093/oxfordjournals.pa.a052652": "Lambert, J. D., 'The Irish party within the imperial Parliament', Parliamentary Affairs III(4) (1949), pp. 532-541",
+  "10.1093/oxfordjournals.pa.a053041": "Hogan, David, 'Dail Eireann', Parliamentary Affairs VIII(2) (1954), pp. 215-229",
+  "10.1093/oxfordjournals.pa.a054144": "'On introducing STV and interpreting the results: The case of Northern Ireland, 1973–1975', Parliamentary Affairs (1976)",
+  "10.1093/oxfordjournals.pa.a054240": "'The Irish general election, 1977', Parliamentary Affairs (1978)",
+  "10.1093/oxfordjournals.pa.a054291": "'The 1981 Irish general election', Parliamentary Affairs (1982)",
+  "10.1093/oxfordjournals.pa.a054450": "'The Irish general election of 1957', Parliamentary Affairs (1956)",
+  "10.1093/pa/gsaa036": "Tonge, Jonathan; Evans, Jocelyn, 'Northern Ireland: From the Centre to the Margins?', Parliamentary Affairs 73(Supplement_1) (2020), pp. 172-188",
+  "10.1093/past/78.1.113": "'The geography of Irish nationalism 1910–1921', Past and Present 78(1) (1978), pp. 113-144",
+  "10.1093/slr/hmaa015": "Mohr, Thomas, 'The Strange Fate of the Dáil Decrees of Revolutionary Ireland, 1919–22', Statute Law Review 43(1) (2022), pp. 120-137",
+  "10.1093/tcbh/hwn022": "Reid, C., 'Protestant Challenges to the 'Protestant State': Ulster Unionism and Independent Unionism in Northern Ireland, 1921-1939', Twentieth Century British History 19(4) (2008), pp. 419-445",
+  "10.1108/03068299610149255": "McNutt, Patrick, 'Aspects of government and governance in Northern Ireland', International Journal of Social Economics 23(12) (1996), pp. 7-14",
+  "10.1111/1467-923x.00282": "Evans, Geoffrey; O'Leary, Brendan, 'Northern Irish Voters and the British–Irish Agreement: Foundations of a Stable Consociational Settlement?', The Political Quarterly 71(1) (2000), pp. 78-101",
+  "10.1111/1467-923x.12835": "Hayward, Katy, 'The 2019 General Election in Northern Ireland: the Rise of the Centre Ground?', The Political Quarterly 91(1) (2020), pp. 49-55",
+  "10.1111/1467-9248.00143": "O'Doherty, Paul, 'The d'Hondt and Hare/Niemeyer Methods and the Northern Ireland Election of 30 May 1996', Political Studies 46(2) (1998), pp. 328-335",
+  "10.1111/1475-6765.00033": "Sinnott, Richard, 'Cleavages, parties and referendums: Relationships between representative and direct democracy in the Republic of Ireland', European Journal of Political Research 41(6) (2002), pp. 811-826",
+  "10.1111/j.0020-2754.1998.00455.x": "Rossiter, D J; Johnston, R J; Pattie, C J, 'The Partisan Impacts of Non‐Partisan Redistricting: Northern Ireland 1993–95', Transactions of the Institute of British Geographers 23(4) (1998), pp. 455-480",
+  "10.1111/j.1467-923x.1990.tb00801.x": "le Lohe, M. J.; Kenally, D. J., 'The Irish General Election of 1989 Coalition or Realignment?', The Political Quarterly 61(1) (1990), pp. 103-107",
+  "10.1111/j.1467-9248.1970.tb00440.x": "Busteed, M. A.; Mason, Hugh, 'Irish Labour in the 1969 Election', Political Studies 18(3) (1970), pp. 373-379",
+  "10.1111/j.1467-9248.1974.tb00018.x": "Robson, Christopher; Walsh, Brendan, 'The Importance of Positional Voting Bias in the Irish General Election of 1973', Political Studies 22(2) (1974), pp. 191-203",
+  "10.1111/j.1467-9248.1975.tb00086.x": "Mair, Peter; Laver, Michael, 'Proportionality, P.R. and S.T.V. in Ireland', Political Studies 23(4) (1975), pp. 491-500",
+  "10.1111/j.1467-9248.1980.tb01258.x": "Carty, R. K., 'Politicians and Electoral Laws: An Anthropology of Party Competition in Ireland', Political Studies 28(4) (1980), pp. 550-566",
+  "10.1111/j.1467-985x.2009.00608.x": "O’Kelly, Michael; Doyle, John; Boland, Philip J., 'How Many Ways Can you Look at a Proportion?: Cross-Community Vote Transfers in Northern Ireland After the Belfast Agreement', Journal of the Royal Statistical Society Series A: Statistics in Society 173(1) (2010), pp. 215-235",
+  "10.1111/j.1468-229x.1985.tb01434.x": "Hoppen, K. Theodore, 'The franchise and electoral politics in England and Ireland 1832–1885', History 70(229) (1985), pp. 202-217",
+  "10.1111/j.1468-5965.1975.tb01040.x": "Orridge, Andrew, 'The Irish Labour party', JCMS: Journal of Common Market Studies 13(4) (1975), pp. 484-491",
+  "10.1111/j.1477-7053.1998.tb00457.x": "Knox, Colin; Carmichael, Paul, 'Making Progress in Northern Ireland? Evidence from Recent Elections', Government and Opposition 33(3) (1998), pp. 372-393",
+  "10.1111/j.1750-0206.1990.tb00555.x": "Ward, Alan J., 'Challenging the British Constitution: The Irish Free State Constitution and the External Minister', Parliamentary History 9(1) (1990), pp. 116-128",
+  "10.1111/j.1750-0206.2010.00212.x": "BeachÁIn, Donnacha Ó, '‘Slightly Constitutional’ Politics: Fianna Fáil's Tortuous Entry to the Irish Parliament, 1926-7', Parliamentary History 29(3) (2010), pp. 376-394",
+  "10.1177/2041905820911740": "Tonge, Jon, 'General Election 2019: Northern Ireland', Political Insight 11(1) (2020), pp. 13-15",
+  "10.1332/030557388782455019": "Connolly, M.; Knox, C., 'Recent Political Difficulties of Local Government in N. Ireland', Policy & Politics 16(2) (1988), pp. 89-97",
+  "10.1353/eir.2004.0010": "Patterson, Henry, 'The Limits of \"New Unionism\": David Trimble and the Ulster Unionist Party', Éire-Ireland 39(1) (2004), pp. 163-188",
+  "10.1353/eir.2014.0019": "Farrell, Mel, 'From Cumann na nGaedheal to Fine Gael: The Foundation of the United Ireland Party in September 1933', Éire-Ireland 49(3-4) (2014), pp. 143-171",
+  "10.1353/nhr.2002.0018": "Rynder, Constance Bess, 'The Origins and Early Years of the Northern Ireland Women's Coalition', New Hibernia Review 6(1) (2002), pp. 44-58",
+  "10.1353/nhr.2003.0064": "McClean, Ciaran, 'Northern Ireland and the Democratic Left Party, 1989-1999', New Hibernia Review 7(3) (2003), pp. 23-35",
+  "10.1353/nhr.2008.0026": "O'Neil, Timothy M, 'Handing Away the Trump Card? Peadar O'Donnell, Fianna Fáil, and the Non-Payment of Land Annuities Campaign, 1926–32', New Hibernia Review 12(1) (2008), pp. 19-40",
+  "10.1353/nhr.2011.0042": "Farrell, Sean; Meehan, Ciara; Murphy, Gary; Rafter, Kevin, 'Assessing the Irish General Election of 2011: A Roundtable', New Hibernia Review 15(3) (2011), pp. 36-53",
+  "10.2139/ssrn.2305119": "Buckley, Fiona; Mariani, Mack; McGing, Claire F.; White, Timothy J., 'Gender and Candidate Success in the 2011 Irish General Election', SSRN Electronic Journal (2012)",
+  "10.2139/ssrn.2433051": "McGing, Claire; Kavanagh, Adrian, 'The 2009 Local Elections in the Republic of Ireland' (2014)",
+  "10.2307/1005883": "McCaffrey, Lawrence J., 'Irish Federalism in the 1870's: A Study in Conservative Nationalism', Transactions of the American Philosophical Society 52(6) (1962), pp. 1",
+  "10.2307/1949357": "Bromage, Arthur W.; Bromage, Mary C., 'The Vocational Senate in Ireland', American Political Science Review 34(3) (1940), pp. 519-538",
+  "10.2307/25512494": "Carty, R. K., 'Women in Irish Politics', The Canadian Journal of Irish Studies 6(1) (1980), pp. 90"
+ },
+ "elections": {
+  "dail-eireann__1918-12-14": [
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 125"
+   },
+   {
+    "doi": "10.1016/j.jhg.2007.11.001",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 425"
+   },
+   {
+    "doi": "10.1016/j.polgeo.2007.09.006",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 914"
+   },
+   {
+    "doi": "10.1017/s0022050720000376",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 890"
+   },
+   {
+    "doi": "10.1057/9781137444080",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 36"
+   },
+   {
+    "doi": "10.1080/14662047408447211",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 210"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051953",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 406"
+   },
+   {
+    "doi": "10.1093/past/78.1.113",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 123"
+   },
+   {
+    "doi": "10.1093/slr/hmaa015",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 120"
+   }
+  ],
+  "dail-eireann__1921-05-24": [
+   {
+    "doi": "10.1080/14662047408447211",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 210"
+   },
+   {
+    "doi": "10.1111/j.1750-0206.2010.00212.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "dail-eireann__1922-06-16": [
+   {
+    "doi": "10.1017/s0021121400013444",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 551"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   }
+  ],
+  "dail-eireann__1923-08-27": [
+   {
+    "doi": "10.1002/ncr.4110121104",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 636"
+   },
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 125"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/07907180903075785",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 389"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518699",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 598"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1080/14662047408447211",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 217"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1111/j.1750-0206.1990.tb00555.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 125"
+   },
+   {
+    "doi": "10.1111/j.1750-0206.2010.00212.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "dail-eireann__1927-06-09": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/07907180903075785",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 394"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1080/713999536",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 3"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.2307/25512494",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 92"
+   }
+  ],
+  "dail-eireann__1927-09-15": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1017/s0021121400013444",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 563"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   }
+  ],
+  "dail-eireann__1932-02-16": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1353/nhr.2008.0026",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 36"
+   }
+  ],
+  "dail-eireann__1933-01-24": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518699",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 598"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1353/eir.2014.0019",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 157"
+   }
+  ],
+  "dail-eireann__1937-07-01": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   }
+  ],
+  "dail-eireann__1938-06-17": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1017/s0034670500002631",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 514"
+   },
+   {
+    "doi": "10.1080/07907189808406581",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.2307/25512494",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 92"
+   }
+  ],
+  "dail-eireann__1943-06-22": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   }
+  ],
+  "dail-eireann__1944-05-30": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1017/s0021121400013444",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 542"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   }
+  ],
+  "dail-eireann__1948-02-04": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 172, 173"
+   },
+   {
+    "doi": "10.1080/00358534808451503",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 601"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518696",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 550"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 375"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a053041",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "pp. 228, 229"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1951-05-30": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907180802551068",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 27"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518696",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 550"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a053041",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 229"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1954-05-18": [
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a053041",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 229"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1957-03-05": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 262"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054450",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 360, 361"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1961-10-04": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 262"
+   },
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 126"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344896208656163",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 1"
+   },
+   {
+    "doi": "10.1080/00344896508656211",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   },
+   {
+    "doi": "10.1111/j.1468-5965.1975.tb01040.x",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 488"
+   }
+  ],
+  "dail-eireann__1965-04-07": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 262"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907180802551068",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 27"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1969-06-18": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "pp. 258, 262"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1017/s0007123400008231",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 378"
+   },
+   {
+    "doi": "10.1080/00344896908656291",
+    "agrees": [
+     "seats",
+     "turnout",
+     "votes"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054240",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 36"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1970.tb00440.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 373"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1973-02-28": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 258"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054240",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 36"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1974.tb00018.x",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 191"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   }
+  ],
+  "dail-eireann__1977-06-16": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 262"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/01402388208424349",
+    "agrees": [
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 92"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907184.2016.1272585",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054240",
+    "agrees": [
+     "electorate",
+     "seats",
+     "turnout",
+     "valid poll",
+     "vote shares"
+    ],
+    "pages": "p. 36"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054291",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 51"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1980.tb01258.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 553"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__1981-06-11": [
+   {
+    "doi": "10.1016/0261-3794(87)90019-9",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 130"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/00750778909478775",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 96"
+   },
+   {
+    "doi": "10.1080/01402388208424348",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 76"
+   },
+   {
+    "doi": "10.1080/01402388208424349",
+    "agrees": [
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 92"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/03115518208619423",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1080/13523279208415165",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 101"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054291",
+    "agrees": [
+     "candidates",
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 51"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__1982-02-18": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 262"
+   },
+   {
+    "doi": "10.1016/0261-3794(87)90019-9",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 130"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344898308459336",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 39"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/01402388308424431",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 275"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/03115518208619423",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/07907188908406461",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 367"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__1982-11-24": [
+   {
+    "doi": "10.1016/0261-3794(84)90013-1",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "candidates",
+     "seats",
+     "valid poll"
+    ],
+    "pages": "pp. 265, 273"
+   },
+   {
+    "doi": "10.1016/0261-3794(87)90019-9",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 130"
+   },
+   {
+    "doi": "10.1016/0261-3794(87)90054-0",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 70"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1017/cbo9780511898389.009",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344898308459336",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 39"
+   },
+   {
+    "doi": "10.1080/00344898408459346",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 13"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/01402388308424431",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 275"
+   },
+   {
+    "doi": "10.1080/01402388708424644",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 460"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 132"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518696",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 552"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 606"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/13523279208415165",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 101"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__1987-02-17": [
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1080/00344899028438935",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 41"
+   },
+   {
+    "doi": "10.1080/01402388708424644",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 458, 460"
+   },
+   {
+    "doi": "10.1080/01402388908424767",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 134"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 124, 132"
+   },
+   {
+    "doi": "10.1080/01402389308424981",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 606"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/13523279208415165",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 101"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052257",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 358"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "pp. 367, 369"
+   },
+   {
+    "doi": "10.1111/j.1467-923x.1990.tb00801.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 103"
+   }
+  ],
+  "dail-eireann__1989-06-15": [
+   {
+    "doi": "10.1016/0261-3794(89)90009-7",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 285, 286"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1080/00344899028438935",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 5"
+   },
+   {
+    "doi": "10.1080/00344899138438971",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 39, 41"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 124, 132"
+   },
+   {
+    "doi": "10.1080/01402389308424981",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 116"
+   },
+   {
+    "doi": "10.1080/13523279208415165",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "pp. 92, 101"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052257",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 358"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052258",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 368, 370"
+   },
+   {
+    "doi": "10.1111/j.1467-923x.1990.tb00801.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 103"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__1992-11-25": [
+   {
+    "doi": "10.1016/0261-3794(93)90018-f",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 182, 183"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1080/01402389308424981",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/01402389808425250",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 180"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 606"
+   },
+   {
+    "doi": "10.1080/07907184.2016.1272585",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/07907189308406512",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 116"
+   },
+   {
+    "doi": "10.1080/07907189508406546",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 192"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__1997-06-06": [
+   {
+    "doi": "10.1016/s0261-3794(99)00009-8",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 433"
+   },
+   {
+    "doi": "10.1017/cbo9780511625695.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 40"
+   },
+   {
+    "doi": "10.1080/01402389808425250",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 180"
+   },
+   {
+    "doi": "10.1080/07907180802551068",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 27"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518696",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 545"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 606"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a028778",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 96"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "candidates",
+     "seats"
+    ]
+   }
+  ],
+  "dail-eireann__2002-05-17": [
+   {
+    "doi": "10.1017/gov.2014.47",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 589"
+   },
+   {
+    "doi": "10.1080/01402380701617530",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 1162"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518696",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 555"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 606"
+   },
+   {
+    "doi": "10.1080/714003202",
+    "agrees": [
+     "seats",
+     "turnout",
+     "votes"
+    ],
+    "pages": "p. 103"
+   }
+  ],
+  "dail-eireann__2007-05-24": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 75"
+   },
+   {
+    "doi": "10.1080/01402380701617530",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 1162"
+   },
+   {
+    "doi": "10.1080/07907180802674381",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 118"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518696",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 545"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 606"
+   },
+   {
+    "doi": "10.1080/07907184.2016.1272585",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/10848771003783629",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "pp. 342, 343"
+   },
+   {
+    "doi": "10.1353/nhr.2011.0042",
+    "agrees": [
+     "vote shares",
+     "votes"
+    ],
+    "pages": "pp. 36, 43"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "vote shares"
+    ]
+   }
+  ],
+  "dail-eireann__2011-02-25": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 75"
+   },
+   {
+    "doi": "10.1080/07907184.2013.818536",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 328"
+   },
+   {
+    "doi": "10.1080/07907184.2017.1365709",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 385"
+   },
+   {
+    "doi": "10.2139/ssrn.2305119",
+    "agrees": [
+     "vote shares"
+    ]
+   }
+  ],
+  "dail-eireann__2016-02-26": [
+   {
+    "doi": "10.1080/01402382.2020.1830539",
+    "agrees": [
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 718"
+   },
+   {
+    "doi": "10.1080/07907184.2019.1584846",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 319"
+   }
+  ],
+  "dail-eireann__2020-02-08": [
+   {
+    "doi": "10.1080/01402382.2020.1830539",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 718"
+   }
+  ],
+  "european-parliament__1979-06-07": [
+   {
+    "doi": "10.1016/0261-3794(84)90017-9",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 306, 308"
+   },
+   {
+    "doi": "10.1016/0261-3794(89)90013-9",
+    "agrees": [
+     "candidates",
+     "turnout",
+     "votes"
+    ],
+    "pages": "pp. 313, 316"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051805",
+    "agrees": [
+     "electorate",
+     "seats",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 481"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051952",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 45"
+   }
+  ],
+  "european-parliament__1984-06-14": [
+   {
+    "doi": "10.1016/0261-3794(84)90017-9",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "seats",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 308"
+   },
+   {
+    "doi": "10.1016/0261-3794(89)90013-9",
+    "agrees": [
+     "candidates",
+     "turnout"
+    ],
+    "pages": "p. 313"
+   },
+   {
+    "doi": "10.1080/00344898508459361",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 14"
+   },
+   {
+    "doi": "10.1080/00344899438439059",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 85"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 57"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051956",
+    "agrees": [
+     "seats",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "pp. 455–456"
+   }
+  ],
+  "european-parliament__1989-06-15": [
+   {
+    "doi": "10.1016/0261-3794(89)90013-9",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 315"
+   },
+   {
+    "doi": "10.1080/00344899438439059",
+    "agrees": [
+     "vote shares",
+     "votes"
+    ],
+    "pages": "p. 85"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 115"
+   }
+  ],
+  "european-parliament__1999-06-10": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "european-parliament__2004-06-10": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "european-parliament__2009-06-04": [
+   {
+    "doi": "10.1080/00344893.2017.1301987",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 314"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "european-parliament__2014-05-22": [
+   {
+    "doi": "10.1080/00344893.2017.1301987",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 314"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "european-parliament__2019-05-23": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1852-07-07": [
+   {
+    "doi": "10.1111/j.1468-229x.1985.tb01434.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 214"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1859-04-28": [
+   {
+    "doi": "10.1093/ehr/lxi.ccxli.394",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 401"
+   },
+   {
+    "doi": "10.1111/j.1468-229x.1985.tb01434.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 214"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1865-07-11": [
+   {
+    "doi": "10.1111/j.1468-229x.1985.tb01434.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 214"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1874-01-31": [
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052652",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 536"
+   },
+   {
+    "doi": "10.2307/1005883",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 21"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1910-01-15": [
+   {
+    "doi": "10.1093/past/78.1.113",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 123"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1955-05-26": [
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 126"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1966-03-31": [
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051541",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 17"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1979-05-03": [
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 60"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051952",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 45"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1983-06-09": [
+   {
+    "doi": "10.1016/0261-3794(84)90017-9",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 308"
+   },
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 128"
+   },
+   {
+    "doi": "10.1080/00344898508459361",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 14"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 113"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 57"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051952",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "pp. 45, 46, 48"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1987-06-11": [
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 115"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1992-04-09": [
+   {
+    "doi": "10.1108/03068299610149255",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 8"
+   },
+   {
+    "doi": "10.1111/j.0020-2754.1998.00455.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 458"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 385"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__1997-05-01": [
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 129"
+   },
+   {
+    "doi": "10.1080/00344890408523279",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 313"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/10803920152570467",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 198"
+   },
+   {
+    "doi": "10.1080/13537113.2018.1522761",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 459"
+   },
+   {
+    "doi": "10.1080/13597569708421026",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 194, 195"
+   },
+   {
+    "doi": "10.1080/714004718",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 215"
+   },
+   {
+    "doi": "10.1111/j.0020-2754.1998.00455.x",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 475"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 385"
+   },
+   {
+    "doi": "10.1353/nhr.2002.0018",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 49"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__2001-06-07": [
+   {
+    "doi": "10.1080/00344890408523279",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 312, 313"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/10803920152570467",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 198"
+   },
+   {
+    "doi": "10.1080/13537113.2018.1522761",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 460"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares",
+     "votes"
+    ],
+    "pages": "pp. 48, 54"
+   },
+   {
+    "doi": "10.1080/714004718",
+    "agrees": [
+     "candidates",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 207, 212, 215"
+   },
+   {
+    "doi": "10.1353/eir.2004.0010",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 168"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__2005-05-05": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__2010-05-06": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__2015-05-07": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/13537113.2018.1522761",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 460"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__2017-06-08": [
+   {
+    "doi": "10.1080/07907184.2018.1507673",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 442"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "house-of-commons-of-the-united-kingdom__2019-12-12": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1093/pa/gsaa036",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "pp. 173, 175"
+   },
+   {
+    "doi": "10.1111/1467-923x.12835",
+    "agrees": [
+     "seats",
+     "turnout"
+    ],
+    "pages": "p. 52"
+   },
+   {
+    "doi": "10.1177/2041905820911740",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 14"
+   }
+  ],
+  "ireland-european__1979-06-07": [
+   {
+    "doi": "10.1016/0261-3794(84)90013-1",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 259"
+   },
+   {
+    "doi": "10.1080/01402388208424349",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 91"
+   },
+   {
+    "doi": "10.1080/07036338108428793",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 218, 226, 232"
+   },
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 35"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054291",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 41"
+   }
+  ],
+  "ireland-european__1984-06-14": [
+   {
+    "doi": "10.1016/0261-3794(84)90013-1",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1080/00344899028438935",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 6"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 133"
+   },
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/13523279208415165",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 101"
+   }
+  ],
+  "ireland-european__1989-06-15": [
+   {
+    "doi": "10.1016/0261-3794(89)90009-7",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 285"
+   },
+   {
+    "doi": "10.1080/00344899028438935",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 6"
+   },
+   {
+    "doi": "10.1080/01402389008424784",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 133"
+   },
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/13523279208415165",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 101"
+   }
+  ],
+  "ireland-european__1994-06-09": [
+   {
+    "doi": "10.1080/00344899438439060",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 89"
+   },
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   },
+   {
+    "doi": "10.1080/07907189508406548",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 212"
+   }
+  ],
+  "ireland-european__1999-06-11": [
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   }
+  ],
+  "ireland-european__2004-06-11": [
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   }
+  ],
+  "ireland-european__2009-06-05": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 75"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 229"
+   },
+   {
+    "doi": "10.1080/07907180903274792",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 521"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   },
+   {
+    "doi": "10.1080/09670882.2014.955323",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 430"
+   }
+  ],
+  "ireland-european__2014-05-23": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 75, 77"
+   },
+   {
+    "doi": "10.1080/09670882.2014.955323",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 430"
+   }
+  ],
+  "ireland-local__1979-06-07": [
+   {
+    "doi": "10.1080/03003939208433643",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 271"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   }
+  ],
+  "ireland-local__1985-06-20": [
+   {
+    "doi": "10.1080/03003939208433643",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 271"
+   },
+   {
+    "doi": "10.1080/07907188908406459",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 29"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 116"
+   }
+  ],
+  "ireland-local__1991-06-27": [
+   {
+    "doi": "10.1080/03003939208433643",
+    "agrees": [
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 271"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 116"
+   }
+  ],
+  "ireland-local__1999-06-11": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 76"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   },
+   {
+    "doi": "10.1093/oxfordhb/9780199562978.003.0003",
+    "agrees": [
+     "seats"
+    ]
+   }
+  ],
+  "ireland-local__2004-06-11": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 76"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   },
+   {
+    "doi": "10.1093/oxfordhb/9780199562978.003.0003",
+    "agrees": [
+     "seats",
+     "turnout"
+    ]
+   }
+  ],
+  "ireland-local__2009-06-05": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 75, 76"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 229"
+   },
+   {
+    "doi": "10.1080/07907184.2010.518701",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 605"
+   },
+   {
+    "doi": "10.2139/ssrn.2433051",
+    "agrees": [
+     "candidates",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 4, 7, 10, 11, 13, 14"
+   }
+  ],
+  "ireland-local__2014-05-23": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 75, 76"
+   }
+  ],
+  "ireland-president__1966-06-01": [
+   {
+    "doi": "10.1080/07907184.2012.734444",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 500"
+   },
+   {
+    "doi": "10.1080/07907184.2012.734452",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 623"
+   }
+  ],
+  "ireland-president__1973-05-30": [
+   {
+    "doi": "10.1080/07907184.2012.734444",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 500"
+   }
+  ],
+  "ireland-president__1990-11-07": [
+   {
+    "doi": "10.1080/01402389108424881",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 172"
+   },
+   {
+    "doi": "10.1080/07907184.2012.734444",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 500"
+   }
+  ],
+  "ireland-president__1997-10-30": [
+   {
+    "doi": "10.1080/07907184.2012.734444",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 501"
+   }
+  ],
+  "ireland-president__2011-10-27": [
+   {
+    "doi": "10.1080/07907184.2012.734444",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 501"
+   }
+  ],
+  "ireland-referendum__1937-07-01-plebiscite-on-the-draft-constitution": [
+   {
+    "doi": "10.1080/713999536",
+    "agrees": [
+     "votes"
+    ],
+    "pages": "p. 4"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1959-06-17-change-in-voting-system": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 270"
+   },
+   {
+    "doi": "10.1080/00344899138438975",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 47"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1968-10-16-change-in-voting-system": [
+   {
+    "doi": "10.1016/0261-3794(86)90014-4",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 270"
+   },
+   {
+    "doi": "10.1080/00344896808656451",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 1"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1970.tb00440.x",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 375"
+   }
+  ],
+  "ireland-referendum__1968-10-16-formation-of-dail-constituencies": [
+   {
+    "doi": "10.1080/00344896808656451",
+    "agrees": [
+     "votes"
+    ],
+    "pages": "p. 1"
+   }
+  ],
+  "ireland-referendum__1972-05-10-accession-to-the-european-communities": [
+   {
+    "doi": "10.1016/j.electstud.2015.02.008",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 172"
+   },
+   {
+    "doi": "10.1016/s0261-3794(99)00009-8",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 435"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 236"
+   },
+   {
+    "doi": "10.1080/07907180108406640",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 211"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   },
+   {
+    "doi": "10.1111/j.1468-5965.1975.tb01040.x",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 490"
+   }
+  ],
+  "ireland-referendum__1972-12-07-recognition-of-specified-religions": [
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1972-12-07-voting-age": [
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1979-07-05-adoption": [
+   {
+    "doi": "10.1080/07907184.2014.981534",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 130"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1979-07-05-university-representation-in-seanad": [
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1983-09-07-right-to-life-of-the-unborn": [
+   {
+    "doi": "10.1080/01402388708424632",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1080/07907184.2018.1500461",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 623"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1984-06-14-extension-of-voting-right-at-dail-elections": [
+   {
+    "doi": "10.1016/0261-3794(84)90013-1",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1080/01402388708424632",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1986-06-26-dissolution-of-marriage": [
+   {
+    "doi": "10.1080/01402388708424632",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 293"
+   },
+   {
+    "doi": "10.1080/07907184.2016.1158162",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 324"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1987-05-26-ratification-of-the-single-european-act": [
+   {
+    "doi": "10.1080/07907180108406640",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 211"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1992-06-18-european-union": [
+   {
+    "doi": "10.1016/s0261-3794(99)00009-8",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 435"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 236"
+   },
+   {
+    "doi": "10.1080/07907180108406640",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 211"
+   },
+   {
+    "doi": "10.1080/07907189308406511",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 108"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1992-11-25-information": [
+   {
+    "doi": "10.1080/07907184.2018.1500461",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 623"
+   },
+   {
+    "doi": "10.1080/07907189308406513",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 123"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052466",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 219"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1992-11-25-right-to-life": [
+   {
+    "doi": "10.1080/07907184.2018.1500461",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 623"
+   },
+   {
+    "doi": "10.1080/07907189308406513",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 123"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052466",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 219"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1992-11-25-travel": [
+   {
+    "doi": "10.1080/07907184.2018.1500461",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 623"
+   },
+   {
+    "doi": "10.1080/07907189308406513",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 123"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052466",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 219"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1995-11-24-dissolution-of-marriage": [
+   {
+    "doi": "10.1017/s0007123400000272",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 634"
+   },
+   {
+    "doi": "10.1080/00750779509478671",
+    "agrees": [
+     "votes"
+    ],
+    "pages": "p. 151"
+   },
+   {
+    "doi": "10.1080/07907184.2016.1158162",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 324"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1996-11-28-bail": [
+   {
+    "doi": "10.1080/07907184.2014.923841",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 476"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1997-10-30-cabinet-confidentiality": [
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1998-05-22-northern-ireland": [
+   {
+    "doi": "10.1016/s0261-3794(99)00009-8",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 430"
+   },
+   {
+    "doi": "10.1080/07907180108406633",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1998-05-22-treaty-of-amsterdam": [
+   {
+    "doi": "10.1016/s0261-3794(99)00009-8",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 430"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 236"
+   },
+   {
+    "doi": "10.1080/07907180108406640",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 211"
+   },
+   {
+    "doi": "10.1080/07907189908406604",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 126"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__1999-06-11-recognition-for-local-government": [
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__2001-06-07-international-criminal-court": [
+   {
+    "doi": "10.1080/07907180802674381",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 118"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__2001-06-07-prohibition-of-death-penalty": [
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__2001-06-07-treaty-of-nice-i": [
+   {
+    "doi": "10.1016/j.electstud.2015.02.008",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 172"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 236"
+   },
+   {
+    "doi": "10.1080/07907180108406640",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 207"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__2002-03-06-protection-of-human-life-in-pregnancy": [
+   {
+    "doi": "10.1080/07907184.2018.1500461",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 623"
+   },
+   {
+    "doi": "10.1111/1475-6765.00033",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 813"
+   }
+  ],
+  "ireland-referendum__2002-10-19-treaty-of-nice-ii": [
+   {
+    "doi": "10.1080/07907184.2014.923841",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 477"
+   }
+  ],
+  "ireland-referendum__2008-06-12-treaty-of-lisbon-i": [
+   {
+    "doi": "10.1016/j.electstud.2015.02.008",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 173"
+   },
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 236"
+   },
+   {
+    "doi": "10.1080/07907180802674381",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 115"
+   }
+  ],
+  "ireland-referendum__2009-10-02-treaty-of-lisbon-ii": [
+   {
+    "doi": "10.1080/00344893.2010.485845",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 236"
+   }
+  ],
+  "ireland-referendum__2011-10-27-houses-of-the-oireachtas-inquiries": [
+   {
+    "doi": "10.1080/07907184.2014.905470",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 326"
+   }
+  ],
+  "ireland-referendum__2012-05-31-fiscal-treaty": [
+   {
+    "doi": "10.1080/00344893.2013.804865",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 229, 235"
+   },
+   {
+    "doi": "10.1080/07907184.2014.923842",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 457"
+   }
+  ],
+  "ireland-referendum__2012-11-10-children": [
+   {
+    "doi": "10.1080/00344893.2019.1704848",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 8"
+   },
+   {
+    "doi": "10.1080/07907184.2014.923841",
+    "agrees": [
+     "electorate",
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 475"
+   }
+  ],
+  "ireland-referendum__2013-10-04-abolition-of-the-seanad": [
+   {
+    "doi": "10.1016/j.electstud.2015.01.003",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 74"
+   },
+   {
+    "doi": "10.1080/02606755.2015.1108575",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 2"
+   },
+   {
+    "doi": "10.1080/07907184.2014.981534",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 122"
+   },
+   {
+    "doi": "10.1080/07907184.2018.1439927",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 9"
+   }
+  ],
+  "ireland-referendum__2015-05-22-age-of-president": [
+   {
+    "doi": "10.1080/07907184.2019.1584846",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 320"
+   }
+  ],
+  "ireland-referendum__2018-05-25-regulation-of-termination-of-pregnancy-repeal-of-8th-amendment": [
+   {
+    "doi": "10.1080/07907184.2018.1500461",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 623"
+   }
+  ],
+  "local-government-local-government-districts__1973-05-30": [
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 129"
+   },
+   {
+    "doi": "10.1080/03115517308619366",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 35"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "local-government-local-government-districts__1977-05-18": [
+   {
+    "doi": "10.1093/oxfordjournals.pa.a028672",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 45"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051956",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 457"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "local-government-local-government-districts__1981-05-20": [
+   {
+    "doi": "10.1080/00344898508459361",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout"
+    ],
+    "pages": "pp. 13–14"
+   },
+   {
+    "doi": "10.1080/07907189508406539",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 78"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 111"
+   },
+   {
+    "doi": "10.1080/13537113.2018.1522761",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 458"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a028672",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 45"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "local-government-local-government-districts__1985-05-15": [
+   {
+    "doi": "10.1080/00344898508459361",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 14"
+   },
+   {
+    "doi": "10.1080/03003939808433915",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 4"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 114, 119"
+   },
+   {
+    "doi": "10.1080/13562570600921527",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 137"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a028672",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 45"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052118",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 495"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052268",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 452"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 378"
+   },
+   {
+    "doi": "10.1332/030557388782455019",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 90"
+   }
+  ],
+  "local-government-local-government-districts__1989-05-17": [
+   {
+    "doi": "10.1080/07907189508406539",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 78"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "pp. 105, 115, 119"
+   },
+   {
+    "doi": "10.1080/13562570600921527",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 137"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a028672",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 45"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052268",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 453"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "local-government-local-government-districts__1993-05-19": [
+   {
+    "doi": "10.1080/07907189508406539",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 76, 78"
+   },
+   {
+    "doi": "10.1080/13562570600921527",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 137"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 57"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a028672",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 45"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 378"
+   }
+  ],
+  "local-government-local-government-districts__1997-05-21": [
+   {
+    "doi": "10.1080/00344890408523279",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 313"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/13562570600921527",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 137"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 378, 387, 388, 389"
+   },
+   {
+    "doi": "10.1353/nhr.2002.0018",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 49"
+   }
+  ],
+  "local-government-local-government-districts__2001-06-07": [
+   {
+    "doi": "10.1080/00344890408523279",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 313"
+   },
+   {
+    "doi": "10.1080/10803920152570467",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 198"
+   },
+   {
+    "doi": "10.1080/13562570600921527",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 137"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 48"
+   }
+  ],
+  "local-government-local-government-districts__2005-05-05": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/13562570600921527",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 137"
+   }
+  ],
+  "local-government-local-government-districts__2011-05-05": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/07907184.2021.1877897",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 15"
+   }
+  ],
+  "local-government-local-government-districts__2014-05-22": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "local-government-local-government-districts__2019-05-02": [
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "northern-ireland-assembly__1973-06-28": [
+   {
+    "doi": "10.1080/03115517308619366",
+    "agrees": [
+     "candidates",
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 36, 37"
+   },
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 263"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 105"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054144",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "pp. 214, 216"
+   },
+   {
+    "doi": "10.1111/j.1467-9248.1975.tb00086.x",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 498"
+   }
+  ],
+  "northern-ireland-assembly__1982-10-20": [
+   {
+    "doi": "10.1016/0261-3794(84)90017-9",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "p. 308"
+   },
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 128"
+   },
+   {
+    "doi": "10.1080/00344898508459361",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 14"
+   },
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 263"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 112, 113"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 57"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051952",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 44, 45"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052087",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 112"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052118",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 487"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a052268",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 451"
+   },
+   {
+    "doi": "10.1111/j.1467-985x.2009.00608.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 218"
+   }
+  ],
+  "northern-ireland-assembly__1998-06-25": [
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 129, 137"
+   },
+   {
+    "doi": "10.1080/00344890408523279",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 312, 313"
+   },
+   {
+    "doi": "10.1080/01402389908425291",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "pp. 169, 170"
+   },
+   {
+    "doi": "10.1080/07907180108406632",
+    "agrees": [
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 65"
+   },
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 263"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1080/07907189908406606",
+    "agrees": [
+     "candidates",
+     "electorate",
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "pp. 145, 146, 147"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 57"
+   },
+   {
+    "doi": "10.1111/1467-923x.00282",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1111/j.1467-985x.2009.00608.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 218"
+   },
+   {
+    "doi": "10.1353/eir.2004.0010",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 164"
+   },
+   {
+    "doi": "10.1353/nhr.2002.0018",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 51"
+   }
+  ],
+  "northern-ireland-assembly__2003-11-26": [
+   {
+    "doi": "10.1080/00344890408523279",
+    "agrees": [
+     "turnout",
+     "vote shares"
+    ],
+    "pages": "pp. 312, 313"
+   },
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 263"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   },
+   {
+    "doi": "10.1111/j.1467-985x.2009.00608.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 218"
+   },
+   {
+    "doi": "10.1353/eir.2004.0010",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 164"
+   }
+  ],
+  "northern-ireland-assembly__2007-03-07": [
+   {
+    "doi": "10.1016/j.electstud.2009.05.004",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 461"
+   },
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 263"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "northern-ireland-assembly__2011-05-05": [
+   {
+    "doi": "10.1080/00344893.2017.1301987",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 313"
+   },
+   {
+    "doi": "10.1080/07907184.2013.818536",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 329"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "northern-ireland-assembly__2016-05-05": [
+   {
+    "doi": "10.1080/00344893.2017.1301987",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "pp. 313, 319, 321"
+   },
+   {
+    "doi": "10.1080/07907184.2016.1243530",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 330"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "northern-ireland-assembly__2017-03-02": [
+   {
+    "doi": "10.1080/07907184.2018.1507673",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 441"
+   },
+   {
+    "doi": "10.1080/07907184.2020.1816378",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 404"
+   }
+  ],
+  "northern-ireland-constitutional-convention__1975-05-01": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 263"
+   },
+   {
+    "doi": "10.1080/09546559208427151",
+    "agrees": [
+     "seats",
+     "vote shares"
+    ],
+    "pages": "p. 106"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a051952",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 45"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054144",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "pp. 214, 216, 217"
+   }
+  ],
+  "northern-ireland-forum-for-political-dialogue__1996-05-30": [
+   {
+    "doi": "10.1016/j.electstud.2003.10.002",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 129"
+   },
+   {
+    "doi": "10.1080/00344899708523013",
+    "agrees": [
+     "figures",
+     "seats",
+     "valid poll"
+    ],
+    "pages": "p. 200"
+   },
+   {
+    "doi": "10.1080/00344899708523015",
+    "agrees": [
+     "figures"
+    ]
+   },
+   {
+    "doi": "10.1080/13597569708421009",
+    "agrees": [
+     "figures",
+     "turnout"
+    ],
+    "pages": "pp. 116, 117"
+   },
+   {
+    "doi": "10.1080/13597569708421026",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 189"
+   },
+   {
+    "doi": "10.1080/13689880208413069",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 57"
+   },
+   {
+    "doi": "10.1111/1467-9248.00143",
+    "agrees": [
+     "figures",
+     "seats",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "pp. 331, 332, 333, 333–334, 334"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 384"
+   },
+   {
+    "doi": "10.1353/nhr.2002.0018",
+    "agrees": [
+     "figures"
+    ],
+    "pages": "p. 48"
+   },
+   {
+    "doi": "10.1353/nhr.2003.0064",
+    "agrees": [
+     "vote shares",
+     "votes"
+    ],
+    "pages": "p. 29"
+   }
+  ],
+  "northern-ireland-referendum__1998-05-22-belfast-agreement": [
+   {
+    "doi": "10.1080/07907180108406633",
+    "agrees": [
+     "turnout",
+     "valid poll",
+     "votes"
+    ],
+    "pages": "p. 79"
+   },
+   {
+    "doi": "10.1080/07907189908406606",
+    "agrees": [
+     "turnout",
+     "valid poll"
+    ],
+    "pages": "p. 143"
+   },
+   {
+    "doi": "10.1111/j.1477-7053.1998.tb00457.x",
+    "agrees": [
+     "turnout",
+     "votes"
+    ],
+    "pages": "p. 377"
+   }
+  ],
+  "northern-ireland-referendum__2016-06-23-eu-membership": [
+   {
+    "doi": "10.1080/07907184.2016.1243530",
+    "agrees": [
+     "turnout"
+    ],
+    "pages": "p. 327"
+   },
+   {
+    "doi": "10.1177/2041905820911740",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 14"
+   }
+  ],
+  "parliament-of-northern-ireland__1921-05-24": [
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054144",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout"
+    ],
+    "pages": "p. 214"
+   }
+  ],
+  "parliament-of-northern-ireland__1925-04-03": [
+   {
+    "doi": "10.1016/j.jhg.2007.11.001",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 438"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.pa.a054144",
+    "agrees": [
+     "candidates",
+     "seats",
+     "turnout"
+    ],
+    "pages": "p. 214"
+   },
+   {
+    "doi": "10.1093/tcbh/hwn022",
+    "agrees": [
+     "vote shares"
+    ],
+    "pages": "p. 440"
+   }
+  ],
+  "parliament-of-northern-ireland__1929-05-22": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   }
+  ],
+  "parliament-of-northern-ireland__1933-11-30": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   },
+   {
+    "doi": "10.1093/tcbh/hwn022",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 441"
+   }
+  ],
+  "parliament-of-northern-ireland__1938-02-09": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   },
+   {
+    "doi": "10.1093/tcbh/hwn022",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 442"
+   }
+  ],
+  "parliament-of-northern-ireland__1945-06-14": [
+   {
+    "doi": "10.1017/s0021121400034039",
+    "agrees": [
+     "candidates",
+     "seats",
+     "votes"
+    ],
+    "pages": "p. 84"
+   }
+  ],
+  "parliament-of-northern-ireland__1949-02-10": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   }
+  ],
+  "parliament-of-northern-ireland__1958-03-20": [
+   {
+    "doi": "10.1017/s0021121400003631",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 87"
+   },
+   {
+    "doi": "10.1080/07907180802246685",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 364"
+   }
+  ],
+  "parliament-of-northern-ireland__1962-05-31": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   }
+  ],
+  "parliament-of-northern-ireland__1965-11-25": [
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   }
+  ],
+  "parliament-of-northern-ireland__1969-02-24": [
+   {
+    "doi": "10.1080/00750776909555648",
+    "agrees": [
+     "candidates",
+     "seats"
+    ],
+    "pages": "p. 80"
+   },
+   {
+    "doi": "10.1080/07907180903075702",
+    "agrees": [
+     "seats"
+    ],
+    "pages": "p. 259"
+   }
+  ],
+  "seanad-eireann__1925-12-06": [
+   {
+    "doi": "10.2307/1949357",
+    "agrees": [
+     "candidates"
+    ],
+    "pages": "p. 521"
+   }
+  ]
+ }
+}

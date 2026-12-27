@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 
 const texts = new Map([['i18n:a', 'One.'], ['i18n:b', 'Two.'], ['data-entry:x:legendNote', 'Two.'], ['data-entry:y:legendNote', 'Two, changed.']]);
 const textAt = (/** @type {string} */ place) => texts.get(place) ?? null;
@@ -29,7 +29,7 @@ test('a draft, a changed text, places that differ and a missing place each refus
   assert.deepEqual(wordingList({ schemaVersion: 1, items: [{ id: 'draft', status: 'draft', at: ['i18n:a'] }] }, textAt), [{ id: 'draft', status: 'draft', at: ['i18n:a'], text: 'One.' }]);
 });
 
-test('the register finds every place it names, and refuses the publish while the w62 drafts wait', () => {
+test('the register finds every place it names, and refuses the publish while any of them is a draft', () => {
   const register = JSON.parse(readFileSync(new URL('../../data/owner-wording.json', import.meta.url), 'utf8'));
   assert.ok(register.items.length >= 11);
   let out = '';
@@ -37,8 +37,9 @@ test('the register finds every place it names, and refuses the publish while the
     execFileSync(process.execPath, ['scripts/check/rules/owner-wording.mjs'], { cwd: new URL('../../', import.meta.url), encoding: 'utf8', stdio: 'pipe' });
   } catch (error) { out = String(/** @type {{ stderr?: string }} */ (error).stderr || ''); }
   assert.doesNotMatch(out, /no text at|different texts|used nowhere/);
-  // While an item is a draft the check refuses: this test changes when the owner approves them all.
-  if (register.items.some((/** @type {{ status: string }} */ i) => i.status !== 'approved')) assert.match(out, /stop the publish/);
+  // A draft is refused; an approved text, or a note made from approved patterns ("generated"), is not.
+  if (register.items.some((/** @type {{ status: string }} */ i) => i.status === 'draft')) assert.match(out, /stop the publish/);
+  else assert.equal(out, '');
 });
 
 test('the publish runs the check before it builds, loads or pushes anything', () => {
@@ -58,4 +59,57 @@ test('the w63-figures sentences are approved as the owner approved them (23 Dec 
     assert.equal(item.approved.on, '2026-12-23');
     assert.match(item.approved.words, /item 1b/);
   }
+});
+
+// Notes from the owner's patterns (24 Dec 2026): only exactly an approved pattern, filled from the recorded facts, passes.
+const patternRegister = (/** @type {Record<string, unknown>} */ more = {}) => ({
+  schemaVersion: 1,
+  patterns: [
+    { id: 'A', status: 'approved', approved: { on: '2026-12-24', text: 'Both figures are from the {year} census.', words: 'I approve the patterns and tables.' } },
+    { id: 'C', status: 'approved', approved: { on: '2026-12-24', text: 'Some towns grew.', words: 'I approve the patterns and tables.' } },
+  ],
+  items: [{ id: 'note', status: 'generated', at: ['data-entry:x:legendNote'], parts: [{ pattern: 'A', facts: { year: 1936 } }, { pattern: 'C' }] }],
+  ...more,
+});
+const keyedWords = new Map([['A', 'Both figures are from the {year} census.'], ['C', 'Some towns grew.']]);
+const noteAt = (/** @type {string} */ text) => (/** @type {string} */ place) => (place === 'data-entry:x:legendNote' ? text : null);
+const GOOD = 'Both figures are from the 1936 census. Some towns grew.';
+
+test('a note from approved patterns and its facts passes', () => {
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt(GOOD), { patternWords: (id) => keyedWords.get(id) ?? null }), []);
+});
+
+test('a changed pattern is refused, and the notes it writes with it', () => {
+  const changed = new Map([...keyedWords, ['C', 'Some towns had grown.']]);
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1936 census. Some towns had grown.'), { patternWords: (id) => changed.get(id) ?? null }), [
+    'pattern C: changed since the owner approved it',
+    'note: pattern C is not an approved pattern',
+  ]);
+});
+
+test('an unknown pattern, and a pattern that is only a draft, are refused', () => {
+  const register = patternRegister({ items: [{ id: 'note', status: 'generated', at: ['data-entry:x:legendNote'], parts: [{ pattern: 'Z' }] }] });
+  assert.deepEqual(wordingRefusals(register, noteAt('Anything.'), { patternWords: (id) => keyedWords.get(id) ?? null }), ['note: pattern Z is not an approved pattern']);
+  const drafted = patternRegister();
+  drafted.patterns[1] = { id: 'C', status: 'draft' };
+  assert.deepEqual(wordingRefusals(drafted, noteAt(GOOD), { patternWords: (id) => keyedWords.get(id) ?? null }), [
+    'pattern C: a draft the owner has not approved: "Some towns grew."',
+    'note: pattern C is not an approved pattern',
+  ]);
+});
+
+test('a hand-edited note, or one filled with other facts, is refused', () => {
+  const sources = { patternWords: (/** @type {string} */ id) => keyedWords.get(id) ?? null };
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1936 census. Some towns grew a lot.'), sources),
+    ['note: the note at data-entry:x:legendNote is not its approved patterns filled from its facts']);
+  assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1946 census. Some towns grew.'), sources),
+    ['note: the note at data-entry:x:legendNote is not its approved patterns filled from its facts']);
+  assert.deepEqual(wordingRefusals(patternRegister(), () => null, sources), ['note: no text at data-entry:x:legendNote']);
+});
+
+test("a map's orders are read as a line each and their source, and as nothing where it has none", () => {
+  assert.equal(ordersText({ boundaryOrders: [{ divisions: 'County Dublin', made: '1901-10-30', purposes: [['County council elections', 'from 1902'], ['Other', 'later']] }], boundaryOrdersSource: 'Report, p. 42' }),
+    'County Dublin, made 1901-10-30: County council elections from 1902; Other later\nReport, p. 42');
+  assert.equal(ordersText({}), null);
+  assert.equal(ordersText(undefined), null);
 });

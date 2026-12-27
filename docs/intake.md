@@ -2,7 +2,7 @@
 
 > **Status: current, 2026-11-06.** The standard way to describe and apply a data batch.
 > Replaces the hand-written `upload.ps1`, `UPLOAD.txt`, `post-upload.txt`, `HANDOFF.md`
-> and `apply.py` each batch in `D:\civgraph-intake\` used to carry.
+> and `apply.py` each batch in the intake folder used to carry.
 
 A batch is a folder holding the batch's data and one manifest, `batch.json`, which says
 what the batch adds to the repository, what it sends to R2, what follows the upload, and
@@ -40,12 +40,39 @@ relative to the repository root.
 | `id`, `title`, `date`, `status` | `status` is one of draft, staged, committed, uploaded, published, abandoned. A real upload needs `committed` (or `uploaded`, to re-run). |
 | `summary`, `notes` | free text, copied into the report |
 | `repo` | `baseCommit` and `commits`: where the batch was applied |
-| `sources` | `id`, `title`, `publisher`, `url`, `licence`, `rights`, `citation`, `accessed`, `note`. Operations cite them by id. `rights` is one of OGL, CC-BY, CC-BY-SA, public-domain, facts-with-citation, linked-only (an archive Civgraph links to and takes no facts from, as the source ledger's value), owner-permission, unknown: `unknown` fails `validate` (ask the owner instead), and a source with neither `rights` nor `licence` is a warning. |
+| `sources` | `id`, `title`, `publisher`, `url`, `licence`, `rights`, `citation`, `accessed`, `note`. Operations cite them by id. Each `id` is a row of the private holdings list, or a name one records under `aka.batches` or `aka.plugins` (docs/data-pipeline.md). `rights` is one of OGL, CC-BY, CC-BY-SA, public-domain, facts-with-citation, linked-only (an archive Civgraph links to and takes no facts from, as the source ledger's value), owner-permission, unknown: `unknown` fails `validate` (ask the owner instead), and a source with neither `rights` nor `licence` is a warning. |
 | `personalData` | required: `{contains, handling, note}`. `handling` is none, names-only, addresses-to-census-unit or private-not-published, and must be given when `contains` is true. A JSON or CSV the batch puts into the repository with an address-like field (address, agent_address, street, postcode, ...) fails `validate` when `contains` is true, since raw addresses never reach the repository, and warns otherwise. |
 | `preparedBy`, `kinds` | optional: an agent or session label (never an email address), and what the batch is about (maps, elections, persons, ...) |
 | `approvals` | `[{step: apply/upload/publish, date, note}]`: the owner's approvals, recorded by the main session from what the owner said in chat, never by a subagent. A real upload needs an `upload` entry. |
 | `operations` | the steps, below, run in the order listed within each phase |
 | `expectedChecks` | `beforeUpload` and `afterPostUpload`: `{command, expect: pass/fail, details, note}` |
+
+### Say which source each figure came from
+
+`validate` refuses a new or changed contest, correction, count file or statistic that does not (owner,
+25 Dec 2026). What is already in the repository, unchanged, is not asked.
+
+A contest file names its sources, and says which gave what in `figureSources`. Sources are counted from
+1: `source` first, then `sources`, then `source_url`.
+
+```json
+{ "source": { "title": "Belfast Gazette, 5 January 1923, p. 9" },
+  "sources": [{ "title": "Northern Whig, 6 January 1923, p. 5" }],
+  "figureSources": { "all": 1, "electorate": 2, "party@Ann Moore": 2 } }
+```
+
+- `all` is every figure not named beside it. Without `all`, every figure the file holds must be named.
+- The figures: `candidates`, `party`, `votes`, `counts`, `elected`, `electorate`, `totalPoll`, `validPoll`,
+  `spoiled`, `quota`, `seats`. The first five can be said of one candidate: `votes@<name as in the file>`.
+- `seats` is mostly known from the law, so `all` does not cover it and leaving it out is not an error.
+- A correction with one `source` needs nothing more. One with `additionalSources` needs `figureSources`,
+  counting `source` as 1. A correction that changes no figure (an id, a note) is not asked.
+- A statistic is one column of figures, so its own `source` says it. A count file gives `pageTitle` and
+  `pageUrl`.
+
+`npm run check:figure-sources` holds the same line for work that does not come through a batch: the
+contests that do not say it are counted by body in `config/figure-sources-baseline.json`, and a count may
+only fall.
 
 ### Operations
 
@@ -81,7 +108,8 @@ Each has an `id` (unique), a `type`, and optionally `note` and `sources`.
 ## The commands
 
 **validate** checks the manifest against the schema; that operation and source ids are
-unique and cited sources exist; that every batch file exists (and matches its `sha256`);
+unique and cited sources exist; that the holdings list knows every source id (where the list is
+not on the machine, as in CI, a note says they were not checked); that every batch file exists (and matches its `sha256`);
 that map ids, layer ids and R2 keys are not repeated; that every file an upload sends is in
 the repository or copied in by the batch; that no R2 prefix is so broad it would list or
 rewrite the whole of `data/maps/`; that every R2 key is covered by
@@ -132,7 +160,7 @@ check results, all generated from the manifest. It replaces `UPLOAD.txt`,
   `post-upload.txt`. `tests/intake/upload.test.mjs` pins that equivalence.
 
 ```sh
-node scripts/intake/intake.mjs plan D:/civgraph-intake/batch-2026-11-05 \
+node scripts/intake/intake.mjs plan <intake folder>/batch-2026-11-05 \
   --manifest docs/intake-examples/batch-2026-11-05/batch.json
 ```
 
@@ -144,7 +172,7 @@ Each has its generated `REPORT.md` beside it.
 
 ## Differences from the specification
 
-`D:\civgraph-intake\site-restructure-2026-11-06\intake-framework-spec.md` was written before this framework. Closed since: `personalData`, source `rights`, `approvals`, `preparedBy`, `kinds`, the address scan, the SHA256SUMS lock, state records, `init` and `status`. Kept on purpose:
+`intake-framework-spec.md` (6 Nov 2026) was written before this framework. Closed since: `personalData`, source `rights`, `approvals`, `preparedBy`, `kinds`, the address scan, the SHA256SUMS lock, state records, `init` and `status`. Kept on purpose:
 
 - **Operations name the repository's own steps** (`copy-files`, `maps-json-patch`, `election-sources`, `corrections`, `r2-fgb`, `r2-tree`, `r2-cache-control`, `r2-pmtiles`, `stamp-cache-tokens`, `switch-to-cdn`, `thumbnails`, `command`) rather than the spec's generic `copy`, `copy-tree`, `patch-json`, `map-entries`, `add-layers`, `r2-put`: each maps onto exactly one existing script, and the two past batches replay byte for byte.
 - **Free batch layout**: paths are relative to the batch folder, so past batches work without moving files into `staged/` and `patches/`; only `state/` is fixed.
@@ -160,8 +188,8 @@ Every source under `scripts/ingest/<source>/` is a plugin: `plugin.mjs` beside t
 scripts names the source's publishers and rights, its personal-data handling, and every file in
 the folder as a **step** (a script the plugin runs), a **helper** (a module the steps import), a
 **research** tool (writes nothing the site uses) or **data**. `npm run intake -- plugins --check`
-lists them and fails on a file nothing accounts for; `tests/intake/ingest-plugins.test.mjs` holds
-that, and that every step whose script fetches from outside is flagged `network`.
+lists them and fails on a file nothing accounts for, and on a source id the holdings list does not
+know (`run` refuses it too); `tests/intake/ingest-plugins.test.mjs` holds the first, and that every step whose script fetches from outside is flagged `network`.
 
 ```
 npm run intake -- plugins [--check]
@@ -242,7 +270,7 @@ processes mocked: nothing touches R2 or the network.
 
 ## Starting a new batch
 
-1. Make the batch folder under `D:\civgraph-intake\` and put the data in it.
+1. Make the batch folder under the intake folder and put the data in it.
 2. `init <dir> --title ...` writes a draft `batch.json` with `repo.baseCommit` set to HEAD; fill in its sources, `personalData` and operations (or copy an example; add `"$schema"` pointing at
    `scripts/intake/batch.schema.json` for editor completion).
 3. `validate`, `plan`, `stage`; once reviewed, `validate --lock`; then `stage --write`; build (`npm run rebuild`) and check.

@@ -15,7 +15,7 @@ import { toHtmlString } from '@civgraph/core/html.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
 import { partyBody, partyLeaders, profileDateText, profileDateWithEvent } from '@civgraph/ui/templates/records/party.js';
-import { catalogueDescription, sourceBody } from '@civgraph/ui/templates/records/source.js';
+import { catalogueDescription, relatedRecords, sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';
 import { holdersByDate, officeBody } from '@civgraph/ui/templates/records/office.js';
 import { downloadName, mapBody, mapFiles, mapYears } from '@civgraph/ui/templates/records/map.js';
@@ -274,6 +274,21 @@ test('election: a results text is credited to the records, and the Context secti
   assert.match(render(electionBody({ ...ELECTION_PAGE, card: { ...card, description: undefined } })), /id="context"/);
 });
 
+test('election: a quotation stands over its source line, Wikipedia credited with its revision and licence', () => {
+  const quotations = [
+    { source: 'wikipedia', text: 'It was held … early.', by: 'Wikipedia contributors', work: 'An election', revision: 7, url: 'https://en.wikipedia.org/w/index.php?title=An_election&oldid=7', licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' } },
+    { source: 'ni-commons', text: 'I say <so>.', by: 'A member', role: 'Nationalist', work: 'House of Commons of Northern Ireland debates', date: '1925-09-02', column: '1039–1040', url: 'https://example.org/d', licence: { name: 'Crown copyright expired' } },
+    { source: 'book', text: 'As printed.', by: 'An author', work: 'A book', editor: 'An editor (ed.)', publisher: 'A press', date: '1987', page: 'xiii', licence: { name: 'In copyright, quoted briefly' } },
+  ];
+  const body = render(electionBody({ ...ELECTION_PAGE, card: { ...ELECTION_PAGE.card, context: { quotations } } }));
+  const context = body.match(/<details[^>]*id="context"[\s\S]*?<\/details>/)?.[0] || '';
+  assert.doesNotMatch(context, /By undefined|cg-record-section__note/);
+  assert.match(context, /<blockquote class="cg-citation-block" cite="[^"]+oldid=7"><p>It was held … early\.<\/p><\/blockquote><figcaption class="cg-quotation__source">Wikipedia, “<a href="[^"]+oldid=7" rel="noopener">An election<\/a>”, <span>revision<\/span> 7\. <span class="cg-quotation__licence"><a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/" rel="license noopener">CC BY-SA 4\.0<\/a>/);
+  assert.match(context, /I say &lt;so&gt;\./);
+  assert.match(context, /A member \(Nationalist\), <a [^>]+>House of Commons of Northern Ireland debates<\/a>, 2 September 1925, <span>columns<\/span> 1039–1040\. <span class="cg-quotation__licence"><span>Crown copyright expired<\/span>/);
+  assert.match(context, /<blockquote class="cg-citation-block"><p>As printed\.<\/p><\/blockquote><figcaption class="cg-quotation__source">An author, A book, An editor \(ed\.\), A press, 1987, <span>page<\/span> xiii\. /, 'a book without an address is named, not linked');
+});
+
 // The 1996 Forum's regional list is the whole electorate again (w55-carried): the infobox showed
 // 2,332,212, twice the 1,166,106 of its 18 constituencies.
 test("election: the 1996 Forum's electorate counts its regional list once", () => {
@@ -491,6 +506,20 @@ test('register entry: member linked, interests in the register’s order with th
   assert.ok(card.includes('Categories declared') && card.includes('<li>Gifts</li>'));
 });
 
+test('register entry: an interest whose only text was a donor’s address has no heading; a nil return keeps its own', () => {
+  const body = render(registerInterestBody({
+    title: 'A Member - House of Commons - 2010-04-12', categories: ['Land and Property', 'Sponsorships', 'Gifts'],
+    interests: [
+      { category: 'Land and Property', interestText: 'Part-owner of a health centre' },
+      { category: 'Sponsorships', interestText: 'Address of donor: 2 Some Street, Draperstown, BT45 7AL.' },
+      { category: 'Gifts', interestText: '', isNone: true },
+    ],
+  }));
+  assert.ok(body.includes('Land and Property <') && body.includes('Gifts <'));
+  assert.ok(!body.includes('Sponsorships') && !body.includes('Some Street'));
+  assert.equal((body.match(/<article id="interest-/g) || []).length, 2);
+});
+
 test('register entry: a payer’s postal address is never shown; the rest of the entry is', () => {
   const body = render(registerInterestBody({
     title: 'X - House of Commons - 2026-06-15',
@@ -651,6 +680,22 @@ test('page facts: sources by publisher, card references, neighbours, publisher l
     { name: 'Someone Else', href: '' },
   ]);
   assert.deepEqual(publisherLinks(['OSNI Open Data'], ['osni']), [{ name: 'OSNI Open Data', href: '/browse/publishers/osni' }], 'one provider, one link');
+});
+
+test('related records: each once, the linked one kept, and no guess by word match (No. of Children Referred for Domestic Adoption: Ulsterbus routes)', () => {
+  const map = { kind: 'browse-map', id: 'a', title: 'Adult Learning Centres' };
+  assert.deepEqual(relatedRecords([{ ...map, kind: 'database-map' }, map, { kind: 'browse-map', id: 'b', title: 'Ulsterbus & Goldliner Bus Routes', score: 0.18 }]), [map]);
+  assert.deepEqual(relatedRecords(undefined), []);
+});
+
+test('a map\'s tile address is shown to copy, and is neither a link nor a file to download', () => {
+  const tiles = 'https://data.civgraph.net/data/maps/x/{z}/{x}/{y}.png';
+  const page = (downloads) => mapBody({ title: 'X', downloads }, { canonical: CANONICAL });
+  const both = page([{ label: 'xyz', url: tiles }, { label: 'GeoJSON', url: 'https://data.civgraph.net/x.geojson' }]);
+  assert.ok(render(both).includes(`<td data-label="File">${tiles}</td>`));
+  assert.ok(!render(both).includes(`href="${tiles}"`));
+  assert.deepEqual(both.jsonLd.distribution.map((d) => d.contentUrl), ['https://data.civgraph.net/x.geojson']);
+  assert.equal(page([{ label: 'xyz', url: tiles }]).jsonLd.distribution, undefined);
 });
 
 test('page facts: register text, order and sources; counts; description and text repairs', () => {
@@ -958,4 +1003,22 @@ test('person: the gender a source gives, cited, and the portrait with its credit
   assert.match(body, /Dictionary of Irish Biography/);
   const none = String(personBody({ name: 'No Gender', slug: 'x-2' }, {}).body);
   assert.ok(!none.includes('<dt>Gender</dt>') && !none.includes('cg-portrait'));
+});
+
+test('an office whose source shows only who was in post: no start or end, the post on a committee, and the source\'s note (w64-yearbooks)', () => {
+  const record = {
+    slug: 'council-committee-example-planning', title: 'Planning Committee (Example Council)', institution: 'Example Council', kind: 'Council committee',
+    holders: [
+      { personSlug: 'b', name: 'B', role: 'Vice-chair', startBy: '2004', held: 'in post by 2004', inPostBy: 'in post by 2004', citations: [{ title: 'Yearbook 2004, p. 1', note: 'A note.' }] },
+      { personSlug: 'a', name: 'A', role: 'Chair', startBy: '2002', held: 'in post by 2002; still in post in 2003', inPostBy: 'in post by 2002', stillInPost: 'Still in post in 2003', citations: [{ title: 'Yearbook 2003, p. 1' }] },
+      { personSlug: 'c', name: 'C', start: '1999', end: '2001' },
+    ],
+  };
+  assert.deepEqual(holdersByDate(record.holders).map((h) => h.name), ['C', 'A', 'B']);
+  const body = render(officeBody(record, { canonical: CANONICAL }));
+  assert.match(body, /\(chair\)/);
+  assert.match(body, /\(vice-chair\)/);
+  assert.match(body, /in post by 2002/);
+  assert.match(body, /Still in post in 2003/);
+  assert.match(body, /Yearbook 2004, p\. 1 – A note\./);
 });

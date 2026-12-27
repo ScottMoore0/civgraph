@@ -2,13 +2,14 @@
 // bar; moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
+import { personPartyPages } from '../pkg/core/src/party-browse-slugs.mjs';
 import { PERSON_FACETS_URL } from './browse-api.js';
 import { announce, els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson } from './data.js';
 import { filterPanelHtml } from './filter-panel.js';
 import { renderThumbnail } from './maps.js';
 import { renderRegisterInterestList } from './register-interests.js';
-import { ballotLabelsShown } from './router.js';
+import { ballotLabelsShown, councilCommitteesShown } from './router.js';
 import { headingTrail, sourceSectionControls } from './sections-view.js';
 import {
   cleanStatus, escapeAttr, filterItems, formatDate, formatNumber, metaForItem, normalizeArray,
@@ -114,11 +115,10 @@ function personDecades(item) {
     .filter((year) => year > 0).map((year) => `${Math.floor(year / 10) * 10}s`))];
 }
 
-/** A person's parties as party slugs, through the spellings persons-facets.json lists. @param {BrowseItem} item */
+/** A person's parties as party slugs: each contest's record, else its wording. @param {BrowseItem} item */
 function personPartySlugs(item) {
-  const bySpelling = state.personFacets?.partyBySpelling;
-  if (!bySpelling) return [];
-  return [...new Set(normalizeArray(item['parties']).map((party) => bySpelling.get(party?.name || party)).filter(Boolean))];
+  // The names once loaded, not the promise of them.
+  return personPartyPages(item, state.partyNames instanceof Promise ? null : state.partyNames);
 }
 
 /** The People filter options (/_api/persons?facets=1, from D1; was data/browse/persons-facets.json), loaded once. */
@@ -129,14 +129,28 @@ export async function loadPersonFacets() {
   try {
     facets = (await loadJson(PERSON_FACETS_URL)).facets || {};
   } catch { /* the list still shows, without its filters */ }
-  const partyBySpelling = new Map();
   const partyNames = new Map();
   for (const party of facets['party'] || []) {
-    partyNames.set(party.value, party.names || []);
-    for (const name of party.names || []) partyBySpelling.set(name, party.value);
+    // The party's record; its spellings, from a records load before 26 Dec 2026.
+    partyNames.set(party.value, party.key ? [party.key] : party.names || []);
   }
-  state.personFacets = { facets, partyBySpelling, partyNames };
+  state.personFacets = { facets, partyNames };
   return state.personFacets;
+}
+
+/** The offices list's tick box for the councils' committees, with their number (key browse.council_committees.box; owner, 24 Dec 2026, the structured-labels table, 75-79). */
+export const COUNCIL_COMMITTEES_BOX = 'Council committees ({n})';
+
+/**
+ * The offices list's tick box for the council committees: ticked, they are listed last.
+ * @param {number} count  the committees the list's search leaves
+ * @param {boolean} shown
+ */
+export function councilCommitteesNote(count, shown) {
+  return `
+    <p class="browse-description browse-labels-note">
+      <label class="browse-check"><input type="checkbox" data-council-committees${shown ? ' checked' : ''}> ${COUNCIL_COMMITTEES_BOX.replace('{n}', formatNumber(count))}</label>
+    </p>`;
 }
 
 /** @param {string} type @param {BrowseItem[]} items */
@@ -165,6 +179,14 @@ export function renderList(type, items) {
           <button type="button" class="browse-btn browse-btn--small" data-ballot-labels aria-pressed="${shown}">${shown ? 'Hide' : 'Show'} ballot-paper labels</button>
         </p>`;
     }
+  }
+  // Offices: the councils' committees wait behind a button in the same way, so that the 130 of them
+  // do not bury the other offices; a search finds them under the same button.
+  if (type === 'offices') {
+    const committees = filtered.filter((item) => item['councilCommittee']);
+    const shown = councilCommitteesShown();
+    filtered = [...filtered.filter((item) => !item['councilCommittee']), ...(shown ? committees : [])];
+    if (committees.length) labelsNote = councilCommitteesNote(committees.length, shown);
   }
   els.results.innerHTML = `
     ${renderListFilterControls(type, items, listCountText(filtered.length, items.length), type === 'persons' ? state.personFacets?.facets : null, state.query ? '' : labelsNote)}

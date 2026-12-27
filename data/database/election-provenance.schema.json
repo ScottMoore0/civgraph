@@ -108,7 +108,7 @@
       "recorded",
       "unsourced"
      ],
-     "description": "verified: a source was fetched and found to contain these candidates (and usually their votes). cited: a source is named for this contest but its contents were not confirmed. recorded: only the source_url captured at import, not checked. unsourced: nothing at all."
+     "description": "verified: a source was fetched and found to contain these candidates (and usually their votes). cited: a source is named for this contest but its contents were not confirmed, or only its electorate was. recorded: only the source_url captured at import, not checked. unsourced: nothing at all."
     },
     "relatedWikipedia": {
      "type": [
@@ -122,6 +122,18 @@
      "description": "Most dependable first. Empty only when status is unsourced.",
      "items": {
       "$ref": "#/definitions/source"
+     }
+    },
+    "figures": {
+     "type": "object",
+     "description": "Which of sources each figure came from, counted from 1 (packages/core/src/figure-sources.mjs): all, or a figure (candidates, party, votes, counts, elected, electorate, totalPoll, validPoll, spoiled, quota, seats), or one candidate's (party@Ann Moore). A named figure overrides all. all is present only when every figure the contest holds has a known source; without it, a figure not named has none recorded. seats is outside all. Absent when nothing is proved.",
+     "minProperties": 1,
+     "propertyNames": {
+      "pattern": "^(all|electorate|totalPoll|validPoll|spoiled|quota|seats|(candidates|party|votes|counts|elected)(@.+)?)$"
+     },
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1
      }
     }
    }
@@ -183,9 +195,10 @@
       "wikipedia-citation",
       "bibliography",
       "web-check",
-      "correction"
+      "correction",
+      "ballot-paper"
      ],
-     "description": "import: the source_url recorded when the contest was imported. wikipedia-citation: a source Wikipedia cites for this contest, found by scripts/harvest_wikipedia_cited_sources.py. bibliography: a printed work whose stated coverage includes this body and date, attached from data/elections/walker-volumes.json. web-check: a source Civgraph fetched and compared figure by figure with the contest (data/elections/web-checked-sources.json); checked only where every compared figure agreed. correction: the source a source-checked correction names (data/elections/corrections/source-checked-fixes.json): checked for what its `supplies` names, or, for a fill (basis transcribed), the figures taken from it."
+     "description": "import: the source_url recorded when the contest was imported. wikipedia-citation: a source Wikipedia cites for this contest, found by scripts/harvest_wikipedia_cited_sources.py. bibliography: a printed work whose stated coverage includes this body and date, attached from data/elections/walker-volumes.json. web-check: a source Civgraph fetched and compared figure by figure with the contest (data/elections/web-checked-sources.json); checked only where every compared figure agreed. correction: the source a source-checked correction names (data/elections/corrections/source-checked-fixes.json): checked for what its `supplies` names, or, for a fill (basis transcribed), the figures taken from it. ballot-paper: an official notice that prints a candidate's name or description as the ballot paper had it (data/elections/ballot-names.json and ballot-descriptions.json); it gives no figures, so it is never checked."
     },
     "basis": {
      "type": [

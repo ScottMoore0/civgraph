@@ -3,12 +3,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../../lib/election-names.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, niLocalGroupScopeNote } from '@civgraph/map/ni-local-groups.mjs';
-import { isUncontestedResult } from '@civgraph/core/unopposed.mjs';
+import { isUncontestedResult, partyVotesNotRecorded } from '@civgraph/core/unopposed.mjs';
 import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { readElectionAbouts } from '../../lib/election-about.mjs';
+import { articlesByElection } from '@civgraph/core/article-agreements.mjs';
 import { councilStatisticsByElection, pollDayRounds } from '@civgraph/core/council-statistics.mjs';
 import { statisticsByElection } from '@civgraph/core/ballot-paper-statistics.mjs';
 import { dateText } from '@civgraph/core/format.js';
@@ -325,11 +326,12 @@ export function readElectionDetails(elections) {
           votes: party.votes ?? party.firstPrefs,
           share: party.share,
           unopposedSeats: party.unopposedSeats || undefined,
+          votesNotRecorded: party.votesNotRecorded || undefined,
           colour: party.colour || party.color
         })),
         totals: compactObject({
           seats: detail.mainLikeTotals?.seats || sumNumbers(detail.partySummary, 'seats'),
-          validPoll: detail.mainLikeTotals?.validPoll || sumNumbers(detail.partySummary, 'votes'),
+          validPoll: detail.mainLikeTotals?.validPoll || (normalizeArray(detail.partySummary).some((party) => partyVotesNotRecorded(party)) ? undefined : sumNumbers(detail.partySummary, 'votes')),
           constituencies: detail.totalConstituencies || detail.constituencies?.length || election.totalConstituencies
         }),
         // The Republic's local elections: how many local electoral areas voted that year (the
@@ -564,6 +566,25 @@ export function readBallotPaperStatistics(parents) {
   const keys = new Set(parents.map((parent) => parent.key));
   for (const key of [...byKey.keys()].filter((k) => !keys.has(k))) {
     console.warn(`Ballot paper statistics with no Browse election: ${key}`);
+    byKey.delete(key);
+  }
+  return byKey;
+}
+
+/**
+ * The academic articles whose figures for a whole election agree with the sum of its contests
+ * (data/elections/article-agreements.json, w64-papers): each election's articles, by election key,
+ * for its Browse detail (agreeingArticles), which the Elections app and the election's record page
+ * list. Once for each election, never on its contests. A key with no Browse election is warned
+ * about and left out.
+ * @param {BrowseElection[]} parents
+ */
+export function readAgreeingArticles(parents) {
+  const doc = /** @type {import('@civgraph/core/article-agreements.mjs').AgreementsDocument} */ (readJson('data/elections/article-agreements.json', { works: {}, elections: {} }));
+  const byKey = articlesByElection(doc);
+  const keys = new Set(parents.map((parent) => parent.key));
+  for (const key of [...byKey.keys()].filter((k) => !keys.has(k))) {
+    console.warn(`Articles agreeing with no Browse election: ${key}`);
     byKey.delete(key);
   }
   return byKey;

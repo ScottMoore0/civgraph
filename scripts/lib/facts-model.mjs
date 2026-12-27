@@ -223,6 +223,17 @@ export function formatSpan(start, end, { startBy = null, stillInPostOn = null } 
   return still ? still.charAt(0).toUpperCase() + still.slice(1) : '';
 }
 
+/** The post held on a committee (a tenure's `role`), in a reader's words. @type {Readonly<Record<string, string>>} */
+export const TENURE_ROLES = Object.freeze({ chair: 'Chair', 'vice-chair': 'Vice-chair', 'deputy-chair': 'Deputy chair', 'co-chair': 'Co-chair' });
+
+/**
+ * What a tenure's holder was, by its office's name: the name itself ("Mayor of Derry"), or for a
+ * committee the post held on it first ("Vice-chair, Planning Committee (Derry City Council)").
+ * @param {string} officeName
+ * @param {{ role?: string | null | undefined }} tenure
+ */
+export const tenureTitle = (officeName, tenure) => (tenure.role ? `${TENURE_ROLES[tenure.role] || tenure.role}, ${officeName}` : officeName);
+
 /**
  * The rules a JSON schema cannot state: ids unique, references resolve, a date's precision is
  * the precision it carries, a start comes before its end, registered people stay in their
@@ -301,11 +312,13 @@ export function checkFactsModel(model, refs = {}) {
     for (const id of [r.from, r.to]) if (id && !officeIds.has(id)) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): unknown office ${id}`);
     if (!(r.citations || []).length) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): no citation`);
   }
+  const officeKinds = new Map(model.offices.map((o) => [o.id, o.kind]));
   for (const t of model.tenures) {
     const what = `tenure ${t.id}`;
     if (!officeIds.has(t.officeId)) err(`${what}: unknown office ${t.officeId}`);
     if (!knownPerson(t.personId)) err(`${what}: unknown person ${t.personId}`);
     for (const f of /** @type {const} */ (['predecessor', 'successor'])) if (t[f] && !knownPerson(t[f])) err(`${what}: unknown ${f} ${t[f]}`);
+    if (t.role ? officeKinds.get(t.officeId) !== 'council-committee' : officeKinds.get(t.officeId) === 'council-committee') err(`${what}: a committee's tenure, and only a committee's, has a role`);
     if (!t.start && !t.end && !t.startBy && !t.stillInPostOn) err(`${what}: neither a start nor an end`);
     dates(t, what, [['start', 'startPrecision'], ['end', 'endPrecision']]);
     if (!notAfter(t.start, t.end)) err(`${what}: ends (${t.end}) before it starts (${t.start})`);
@@ -422,11 +435,13 @@ export function indexFactsModel(model) {
     }
     return map;
   };
-  // By start, else end; at the same date a tenure that only ends there comes before one that
+  // By start (or the date in post by), else end; at the same date a tenure that only ends there comes before one that
   // starts there (Faulkner's leadership ending January 1974 before West's beginning).
-  /** @typedef {{ start?: string | null, end?: string | null }} Dated */
-  const sortByStart = (/** @type {Dated} */ a, /** @type {Dated} */ b) => String(a.start || a.end || '').slice(0, 7).localeCompare(String(b.start || b.end || '').slice(0, 7))
-    || (a.start ? 1 : 0) - (b.start ? 1 : 0) || String(a.start || a.end || '').localeCompare(String(b.start || b.end || ''));
+  /** @typedef {{ start?: string | null, startBy?: string | null, end?: string | null }} Dated */
+  const from = (/** @type {Dated} */ t) => t.start || t.startBy;
+  const known = (/** @type {Dated} */ t) => String(from(t) || t.end || '');
+  const sortByStart = (/** @type {Dated} */ a, /** @type {Dated} */ b) => known(a).slice(0, 7).localeCompare(known(b).slice(0, 7))
+    || (from(a) ? 1 : 0) - (from(b) ? 1 : 0) || known(a).localeCompare(known(b));
   const tenuresByPerson = by(model.tenures, 'personId');
   const tenuresByOffice = by(model.tenures, 'officeId');
   for (const list of [...tenuresByPerson.values(), ...tenuresByOffice.values()]) list.sort(sortByStart);

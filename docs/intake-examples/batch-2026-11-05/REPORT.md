@@ -4,7 +4,7 @@
 
 Batch `batch-2026-11-05`, 2026-11-05. Generated from `batch.json` on 2026-11-06 by `node scripts/intake/intake.mjs report`; edit the manifest, not this file.
 
-The upload and post-upload half of the dispensary-district and Towns Improvement Act town editions staged by ni-plu-dispensary-towns-2026-11-02 and committed in 2fc8ce45e1. Describes what the hand-written upload.ps1, UPLOAD.txt and post-upload.txt of D:\civgraph-intake\batch-2026-11-05 did.
+The upload and post-upload half of the dispensary-district and Towns Improvement Act town editions staged by ni-plu-dispensary-towns-2026-11-02 and committed in 2fc8ce45e1. Describes what the hand-written upload.ps1, UPLOAD.txt and post-upload.txt of batch-2026-11-05 did.
 
 Nothing in this batch is pushed, uploaded or published without the owner's approval in chat. Commit locally, then stop and ask.
 

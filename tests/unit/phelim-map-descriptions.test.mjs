@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, isRedundantNote, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
-import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
+import { byAnother, dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
 import { withCredits } from '../../scripts/ingest/idb-phelim/source-credits.mjs';
 import { withLinks } from '../../scripts/ingest/idb-phelim/source-links.mjs';
 import { aboutHtml, detailRowsHtml, mapAboutHtml, mapSourcesHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
@@ -194,8 +194,11 @@ test('the imported descriptions: maps of the catalogue, built with the credit in
   }
   for (const id of ['nuts-1-2024-2027', 'nuts-1-2003-2021', 'nuts-1-1999', 'nuts-1-1995', 'nuts-2-1995', 'nuts-3-1995', 'nuts-1-1981-1992', 'nuts-2-1981-1992', 'nuts-3-1981-1992']) assert.ok(desc.maps[id], `${id} has its description`);
   // The rows credited to Scott Moore: a map's text or a row's sources are imported only where the details
-  // list with them says whose the description is (Phelim Birch's document of 22 Dec 2026).
-  const scottRows = Object.entries(desc.rows).filter(([, d]) => /** @type {any} */ (d).by === 'Scott Moore').map(([id]) => id);
+  // list with them says whose the description is (Phelim Birch's document of 22 Dec 2026), or the hand list
+  // names the row as one whose maps' texts are his (mapTextsTheirs; owner, 26 Dec 2026).
+  const theirs = JSON.parse(readFileSync('data/intake/phelim-description-heading-matches.json', 'utf8')).mapTextsTheirs.rows;
+  for (const id of theirs) assert.equal(desc.rows[id]?.by, 'Scott Moore', `${id}: the row's own text is Scott Moore's`);
+  const scottRows = Object.entries(desc.rows).filter(([id, d]) => /** @type {any} */ (d).by === 'Scott Moore' && !theirs.includes(id)).map(([id]) => id);
   for (const s of built.series.filter((/** @type {any} */ x) => scottRows.includes(x.id))) {
     for (const m of [...s.members, ...(s.local || []), ...(s.todo || [])]) if (desc.maps[m.id]) assert.ok(desc.maps[m.id].details?.some((/** @type {any} */ l) => l.fields.description === (desc.maps[m.id].text.length ? 'Phelim Birch' : 'N/A')), `${m.id} (row ${s.id}) says whose its description is`);
     if (desc.rows[s.id].sources) assert.ok(desc.rows[s.id].details?.some((/** @type {any} */ l) => l.fields.description === 'Scott Moore'), `row ${s.id}'s sources: the list says whose its description is`);
@@ -249,7 +252,7 @@ test('the hand list: each heading once, each map in the catalogue, each with how
     assert.ok(built.maps[m.id], `${key}: ${m.id} is a map of the catalogue`);
     assert.ok(String(m.how || '').trim().length > 10, `${key} says how`);
     const row = built.series.find((/** @type {any} */ s) => [...s.members, ...(s.local || []), ...(s.todo || [])].some((x) => x.id === m.id));
-    if (row) assert.ok(!desc.rows[row.id]?.by || desc.rows[row.id].by === desc.author || desc.maps[m.id]?.details?.length, `${key}: row ${row.id} is not another author's, or their details list says whose the text is`);
+    if (row) assert.ok(!desc.rows[row.id]?.by || desc.rows[row.id].by === desc.author || hand.mapTextsTheirs.rows.includes(row.id) || desc.maps[m.id]?.details?.length, `${key}: row ${row.id} is not another author's, or their details list says whose the text is`);
   }
 });
 
@@ -311,4 +314,14 @@ test('a re-import puts the links back, and they change nothing a second time', (
   const bare = { m: { text: ['See Row.'], sources: [{ items: [{ n: '1', text: 'Townlands' }] }] } };
   const linked = withLinks(bare, { m: [{ text: 'Row', row: 'r' }] }, { rows: {}, maps: {}, sources: { Townlands: 't' }, transcripts: {} });
   assert.deepEqual(linked, { m: { text: ['See Row.'], refs: [{ text: 'Row', row: 'r' }], sources: [{ items: [{ n: '1', text: 'Townlands', map: 't' }] }] } });
+});
+
+test("the owner's own row text is marked as his, so an import of Phelim's document leaves it alone", () => {
+  const { author, rows: described } = JSON.parse(readFileSync(new URL('../../data/catalogue/descriptions.json', import.meta.url), 'utf8'));
+  const row = described['local-government-local-government-districts'];
+  assert.deepEqual(row.text, ['Local Government Districts are the areas covered by Northern Ireland’s district councils. There were 26 from 1973, and there have been 11 since 2015.']);
+  assert.equal(row.by, 'Scott Moore');
+  assert.ok(byAnother(row, author));
+  assert.ok(!byAnother(described['counties-counties'], author), 'his own rows are re-imported');
+  assert.ok(!byAnother({ by: author }, author) && !byAnother({}, author) && !byAnother(undefined, author));
 });

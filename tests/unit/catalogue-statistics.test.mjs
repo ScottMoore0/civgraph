@@ -27,6 +27,12 @@ test('a new statistic joins its topic\'s card: the newest first, larger areas fi
   assert.equal(out.series.length, 3);
 });
 
+test('a proper name at the start of an area keeps its capital', () => {
+  const out = withTopics(source(), [people, stat('a', 'homes', { year: 1937, areaType: 'Stormont constituency' }), stat('b', 'homes', { year: 1951, areaType: 'Westminster constituency' }), stat('c', 'homes', { areaType: 'Garda division' })]);
+  const homes = out.series.find((s) => s.id === 'census-statistics-homes');
+  assert.deepEqual(Object.values(homes.labels).sort(), ['1937, by Stormont constituency', '1951, by Westminster constituency', '2021, by Garda division']);
+});
+
 test('a topic in both jurisdictions is one card, each map saying which', () => {
   const out = withTopics(source(), [people, stat('r', 'homes', { jurisdiction: 'roi', year: 2022, areaType: 'County' }), stat('a', 'homes')]);
   const homes = out.series.find((s) => s.id === 'census-statistics-homes');
@@ -176,4 +182,10 @@ test('a row of maps in the arrangement stays the row it is, and an arrangement w
 test('a statistic whose source tables cannot be told is reported, not guessed', () => {
   const out = withStatistics(planned(), [...PLANNED.slice(1), stat('p', 'people', { theme: 'population', table: 'somewhere' })]);
   assert.match(String(out.statisticProblems), /p\b.*somewhere/);
+});
+
+test('a shown statistic whose area type has no plain name is reported, as its Area box would be empty', () => {
+  const out = withStatistics(planned(), [...PLANNED.slice(1), stat('p', 'people', { theme: 'population', areaType: 'Townland' })]);
+  assert.match(String(out.statisticProblems), /area type "Townland" has no plain name.*\(p\)/);
+  assert.equal(withStatistics(planned(), PLANNED).statisticProblems, undefined);
 });

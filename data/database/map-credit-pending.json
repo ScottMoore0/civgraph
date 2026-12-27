@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-25",
+  "about": "The maps the site shows (data/database/maps.json) that name no provider ('credit') or no source ('source'), with what is known of each. Checked by scripts/check/rules/map-credits.mjs: a map that gains what it lacks must leave the list, and no map may join it, so the count only goes down.",
+  "maps": [
+    {
+      "id": "pc-1918-26-counties",
+      "missing": [
+        "source"
+      ],
+      "known": "Every boundary point is in pc-1918-ireland, whose references are all about Belfast Lough, outside this map."
+    },
+    {
+      "id": "uninhabited-highlands",
+      "missing": [
+        "source"
+      ],
+      "known": "Credited to Scott Moore and OpenTopography.org since the first import. Nothing records which elevation or settlement data it was made from."
+    }
+  ]
+}

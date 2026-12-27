@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 222, prose 78, code 107, part 0, later 0.
+# Counts: interface 0, data 224, prose 78, code 106, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -61,7 +61,6 @@ prose	pages	site/pages/report.html	Below is a form for reporting a mistake. Alte
 prose	pages	site/pages/submit.html	Below is a form for submitting data or a map to be added to the site. Alternatively, you can directly reach out to the site owner at
 code	app	packages/map/src/election/results-model.mjs	block vote
 data	words	site/apps/lawmakers/words.js	border, brexit
-code	app	packages/map/src/entity-detail-data.mjs	Borough
 prose	pages	site/pages/census-explorer.html	Boundaries move between censuses, so a figure for "the same place" in two years often needs re-basing. Northern Ireland as a whole needs none. The council and small-area comparisons below say which values are as published and which are
 data	app	packages/map/src/ui/flat-view-render.js	Britain and Ireland
 data	app	packages/map/src/ui/flat-view-render.js	Britain and Ireland Hills and Mountains
@@ -74,9 +73,10 @@ prose	pages	site/pages/census-explorer.html	can be read on this page from Civgra
 code	app	packages/map/src/election/party-tables-methods.js	Candidate_Id
 code	app	packages/map/src/election/results-model.mjs	Candidate_Name
 data	app	packages/map/src/ui/flat-view-render.js	Carriageway and Footway Surface Defects
+data	pages	site/pages/townlands.html	CC BY 4.0
 data	app	packages/map/src/views/election-renderer.mjs	CC BY-SA 4.0
 data	app	packages/map/src/ui/flat-view-render.js	Census Grid (2021) (Northern Ireland)
-data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
+data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/townlands.html,site/pages/census-answers.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/pages/ulster-year-book-1962.html,site/pages/ulster-year-book-1973.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
 prose	pages	site/index.html	Civgraph showing the 1984 Northern Ireland ward boundaries: 552 named wards outlined in red across the province, with a date slider reading 1984, and a search panel listing related layers for 1972, 1993, 2012 and 2023.
 prose	search	site/apps/proni-search/index.html	Civgraph, and this app which it runs, are independent of, unassociated with, and not endorsed by the Public Record Office of Northern Ireland. This app is not an official PRONI service.
 prose	search	site/apps/library-search/index.html	Civgraph, and this app, are independent of the universities. Every record links back to its record in its library’s catalogue. “Within Civgraph scope” is Civgraph’s own label, made by rules and review.
@@ -323,9 +323,8 @@ data	app	packages/map/src/ui/flat-view-render.js	Roads, Transport & Public Safet
 code	app	packages/map/src/app/performance.js	Runtime
 code	app	packages/map/src/entity-detail-data.mjs	Rural District
 code	catalogue	packages/map/src/catalogue/view-maps.js	s here
-data	app	packages/map/src/ui/flat-view-render.js	Scotland
 data	app	packages/map/src/ui/flat-view-render.js	Scotland Hills and Mountains
-data	chrome,pages,app	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js	Scott Moore
+data	chrome,pages,app	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/townlands.html,site/pages/census-answers.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/pages/ulster-year-book-1962.html,site/pages/ulster-year-book-1973.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js	Scott Moore
 data	catalogue	packages/map/src/catalogue/search.js	Seanad Senate senator Oireachtas
 code	app	packages/map/app/app.js	search worker ready
 data	app	packages/map/src/ui/flat-view-render.js	Seas (2023) (These islands)
@@ -374,6 +373,8 @@ prose	pages	site/pages/census-explorer.html	The CSO publishes the census as stat
 prose	pages	site/maps/index.html	the full catalogue and geometries are static and machine-readable - you do not need this UI.
 code	app	packages/map/src/election-trend-chart.mjs	the trend chart
 code	app	packages/map/src/election-trend-chart.mjs	the trend crosshair
+data	pages	site/pages/ulster-year-book-1962.html	The Ulster Year Book, 1960–62: Government - Civgraph
+data	pages	site/pages/ulster-year-book-1973.html	The Ulster Year Book, 1973: Government - Civgraph
 code	app	packages/map/src/election/table-controls-methods.js	thead th, tbody td:nth-child(-n+4)
 prose	pages	site/apps/index.html	This is our collection of “apps”, tools that make the job of finding information and civic documents easier.
 prose	browse	site/browse/portal.js	This is our entire collection of data and information. You can search it above or browse by category below.

@@ -465,51 +465,14 @@
       ]
     },
     {
-      "id": "referendums",
-      "name": "Referendum Counting Areas",
-      "segments": [
-        {
-          "classIds": [
-            "ni-referendum-areas"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "osni-50k-transport",
-      "name": "OSNI 1:50,000 Transport",
-      "scope": "Northern Ireland",
-      "category": "transport",
-      "segments": [
-        {
-          "mapIds": [
-            "osni-transport-text-labels",
-            "osni-transport-points"
-          ]
-        }
-      ]
-    },
-    {
       "id": "osni-ortho-coverage",
       "name": "Coastline from OSNI Orthophotos",
       "scope": "Northern Ireland",
       "category": "osni-reference",
       "segments": [
         {
-          "mapIds": [
-            "osni-ortho-coverage-2003",
-            "osni-ortho-coverage-2004",
-            "osni-ortho-coverage-2005",
-            "osni-ortho-coverage-2006",
-            "osni-ortho-coverage-2007",
-            "osni-ortho-coverage-2008",
-            "osni-ortho-coverage-2009",
-            "osni-ortho-coverage-2012",
-            "osni-ortho-coverage-2014",
-            "osni-ortho-coverage-2016",
-            "osni-ortho-coverage-2017",
-            "osni-ortho-coverage-2019",
-            "osni-ortho-coverage-2020"
+          "classIds": [
+            "ni-coastline-orthophotos"
           ]
         }
       ]
@@ -568,6 +531,27 @@
         "lgd-1993",
         "lgd-1984",
         "lgd-1972"
+      ]
+    },
+    {
+      "id": "ni-coastline-orthophotos",
+      "name": "Coastline from OSNI Orthophotos",
+      "scope": "Northern Ireland",
+      "category": "osni-reference",
+      "maps": [
+        "osni-ortho-coverage-2020",
+        "osni-ortho-coverage-2019",
+        "osni-ortho-coverage-2017",
+        "osni-ortho-coverage-2016",
+        "osni-ortho-coverage-2014",
+        "osni-ortho-coverage-2012",
+        "osni-ortho-coverage-2009",
+        "osni-ortho-coverage-2008",
+        "osni-ortho-coverage-2007",
+        "osni-ortho-coverage-2006",
+        "osni-ortho-coverage-2005",
+        "osni-ortho-coverage-2004",
+        "osni-ortho-coverage-2003"
       ]
     },
     {
@@ -4335,6 +4319,12 @@
       "provider": [
         "Paddy Matthews"
       ],
+      "references": [
+        {
+          "label": "Ordnance Survey Ireland — Townlands, an earlier edition",
+          "note": "Which edition is not recorded."
+        }
+      ],
       "featureUnit": "Townlands",
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/townlands/Townlands_Cities_Paddy_Matthews.fgb"
@@ -6680,7 +6670,7 @@
         "Scott Moore"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1972.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1972_2026-12-24.fgb"
       },
       "style": {
         "color": "#00B1C8",
@@ -6810,6 +6800,85 @@
         {
           "label": "Local Government Boundaries Commission for Northern Ireland: Provisional Recommendations (1971)",
           "note": "Provisional stage of the review under the Local Government (Boundaries) Act (Northern Ireland) 1971, with proposed district and ward names and electors; final recommendations followed in 1972. Printed report (HMSO); no online copy found."
+        },
+        {
+          "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
+          "fields": [
+            [
+              "submitted",
+              "25 Apr 1972"
+            ],
+            [
+              "pages",
+              "3-307 (boundaries), xvi-xxvi (electors)"
+            ],
+            [
+              "inForce",
+              "Local Government (Boundaries) Order (Northern Ireland) 1972"
+            ],
+            [
+              "usedFor",
+              "ward boundaries and electors"
+            ]
+          ]
+        },
+        {
+          "label": "Ordnance Survey of Northern Ireland: Local Government District maps showing wards and townlands (Belfast, 1974)",
+          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy",
+          "fields": [
+            [
+              "sheets",
+              "15"
+            ],
+            [
+              "scale",
+              "Belfast 1:25,000; other districts one inch to one mile"
+            ],
+            [
+              "usedFor",
+              "guide for the ward lines"
+            ]
+          ]
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "fields": [
+            [
+              "usedFor",
+              "ward lines that follow a townland, 91% of their length"
+            ]
+          ]
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+          "fields": [
+            [
+              "usedFor",
+              "lines at 8 places"
+            ]
+          ]
+        },
+        {
+          "label": "OSNI Open Data — 1:50,000 Transport — Transport lines",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-transport-transport-lines",
+          "fields": [
+            [
+              "usedFor",
+              "the line between Coalisland North and South"
+            ]
+          ]
+        },
+        {
+          "label": "NIEA: Northern Ireland River Segments",
+          "url": "https://admin.opendatani.gov.uk/dataset/https-www-daera-ni-gov-uk-sites-default-files-publications-doe-riversegmentgml-zip",
+          "fields": [
+            [
+              "usedFor",
+              "the line between Trooperslane and Lower Greenisland"
+            ]
+          ]
         },
         {
           "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
@@ -7191,7 +7260,7 @@
         "Scott Moore"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/DEAs_1972_2026-12-15.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/DEAs_1972_2026-12-24.fgb"
       },
       "style": {
         "color": "#63B3FF",
@@ -7216,6 +7285,23 @@
           "label": "Local Government (District Electoral Areas) Regulations (Northern Ireland) 1973 (S.R. & O. 1973 No. 94)",
           "url": "https://www.legislation.gov.uk/nisro/1973/94",
           "note": "Made 27 Mar 1973 by the Secretary of State under Article 4(6) of the Electoral Law (Northern Ireland) Order 1972. The Schedule sets out the 98 district electoral areas into which the 26 districts were divided for the 1973 local general elections, each comprising the wards (of the Local Government (Boundaries) Order (Northern Ireland) 1972) it names."
+        },
+        {
+          "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
+          "fields": [
+            [
+              "pages",
+              "xvi-xxvi"
+            ],
+            [
+              "inForce",
+              "Local Government (District Electoral Areas) Regulations (Northern Ireland) 1973"
+            ],
+            [
+              "usedFor",
+              "electors of each ward"
+            ]
+          ]
         },
         {
           "label": "Robert D. Osborne, 'Local government electoral areas in Northern Ireland', Irish Geography 11(1) (1978), pp. 183-186",
@@ -7603,7 +7689,7 @@
         "Scott Moore"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/LGD_1972.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/LGD_1972_2026-12-24.fgb"
       },
       "style": {
         "color": "#00409B",
@@ -7624,6 +7710,31 @@
         {
           "label": "Local Government Boundaries Commission for Northern Ireland: Provisional Recommendations (1971)",
           "note": "Provisional stage of the review under the Local Government (Boundaries) Act (Northern Ireland) 1971, with proposed district and ward names and electors; final recommendations followed in 1972. Printed report (HMSO); no online copy found."
+        },
+        {
+          "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
+          "fields": [
+            [
+              "submitted",
+              "25 Apr 1972"
+            ],
+            [
+              "pages",
+              "3-307 (boundaries), xiv-xv (area, population, valuation, electors)"
+            ],
+            [
+              "inForce",
+              "Local Government (Boundaries) Order (Northern Ireland) 1972"
+            ],
+            [
+              "usedFor",
+              "district boundaries and figures"
+            ]
+          ]
+        },
+        {
+          "label": "Ordnance Survey of Northern Ireland: Local Government District maps showing wards and townlands (Belfast, 1974)",
+          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
         },
         {
           "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
@@ -7694,7 +7805,7 @@
         {
           "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
           "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
-          "note": "Own work by XrysD, licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
+          "note": "Own work by XrysD, licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0). Changed: Dungannon Urban District and Dungannon Rural District have the boundary change of 1 Apr 1949."
         },
         {
           "label": "Belfast Gazette issue 2305 (Ballyclare UD boundary extension)",
@@ -7702,7 +7813,7 @@
           "note": "21 May 1965, pages 176-177. Ballyclare UD extended (Six Mile Water sewage works, from Antrim RD) from 1 Apr 1965; the source layer omitted it and Ballyclare UD / Antrim RD were corrected to the OSNI 1965 line."
         }
       ],
-      "changeNote": "Lurgan, Armagh UD, Armagh RD, Bangor, Larne, Newtownabbey, Antrim RD, Larne RD, Lisburn RD, Lurgan RD and North Down RD are not in this edition's file.",
+      "changeNote": "Lurgan, Armagh UD, Armagh RD, Bangor, Larne, Newtownabbey, Antrim RD, Larne RD, Lisburn RD, Lurgan RD and North Down RD are not in this edition's file. Dungannon UD and Dungannon RD have the boundary change of 1 Apr 1949.",
       "sourceCredits": [
         "XrysD"
       ],
@@ -8386,6 +8497,18 @@
       "provider": [
         "Parlconst.org"
       ],
+      "references": [
+        {
+          "label": "Brian M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18(71) (1973), pp. 359-406",
+          "url": "https://doi.org/10.1017/S0021121400025864",
+          "note": "Redistribution of Seats Act 1885: every county but Carlow divided into single-member divisions, all but Antrim and Down keeping their old boundaries; Belfast and Dublin divided into divisions (pp. 365-6). Agrees with this edition and with the 1885 results held here."
+        },
+        {
+          "label": "Stephen A. Royle, 'The Lisburn by-elections of 1863', Irish Historical Studies 25(99) (1987), pp. 277-292",
+          "url": "https://doi.org/10.1017/S0021121400026638",
+          "note": "1885: Lisburn lost its seat and was merged into South Antrim (p. 290). Agrees with this edition and with the 1885 results held here."
+        }
+      ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/parliamentary/PC_1884.fgb"
       },
@@ -8411,6 +8534,23 @@
       "date": 1885,
       "provider": [
         "Parlconst.org"
+      ],
+      "references": [
+        {
+          "label": "Brian M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18(71) (1973), pp. 359-406",
+          "url": "https://doi.org/10.1017/S0021121400025864",
+          "note": "Redistribution of Seats Act 1885: every county but Carlow divided into single-member divisions, all but Antrim and Down keeping their old boundaries; Belfast and Dublin divided into divisions (pp. 365-6). Agrees with this edition and with the 1885 results held here."
+        },
+        {
+          "label": "James H. Murnane, 'Dr James Donnelly, Bishop of Clogher (1865-1893) and the Ascendancy in Monaghan', Clogher Record 12(3) (1987), pp. 265 ff.",
+          "url": "https://doi.org/10.2307/27699243",
+          "note": "Redistribution of Seats Act 1885: Monaghan divided into North and South Monaghan (p. 292). Agrees with this edition."
+        },
+        {
+          "label": "Gerard Moran, 'Philip Callan: The Rise and Fall of an Irish Nationalist MP, 1868-1885', Journal of the County Louth Archaeological and Historical Society 22(4) (1992), pp. 395 ff.",
+          "url": "https://doi.org/10.2307/27729722",
+          "note": "Redistribution of Seats Act 1885: Louth divided into North and South Louth, with Ardee and Collon in South Louth; Dundalk lost its seat (pp. 396, 410). Agrees with this edition and with the 1885 results held here."
+        }
       ],
       "featureUnit": "Constituencies",
       "files": {
@@ -9266,7 +9406,20 @@
       "category": "counties",
       "date": "1955-04-01",
       "provider": [
-        "Tailte Éireann"
+        "Tailte Éireann",
+        "Land & Property Services (OSNI)"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "The provinces are made by joining the counties."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
+          "note": "Open Government Licence v3.0."
+        }
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/Provinces_1955.fgb"
@@ -9857,7 +10010,13 @@
       "slug": "hsct-2007",
       "category": "health",
       "provider": [
-        "Land & Property Services (OSNI)"
+        "Department of Health (NI)"
+      ],
+      "references": [
+        {
+          "label": "Open Data NI — Department of Health trust boundaries",
+          "url": "https://admin.opendatani.gov.uk/dataset/department-of-health-trust-boundaries"
+        }
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/HSCT2007.fgb"
@@ -14025,8 +14184,7 @@
         "division",
         "ED",
         "1944",
-        "Dublin",
-        "placeholder"
+        "Dublin"
       ],
       "style": {
         "color": "#1B5E20",
@@ -16225,7 +16383,7 @@
         {
           "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
           "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
-          "note": "Own work by XrysD, licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
+          "note": "Own work by XrysD, licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0). Changed: Dungannon Urban District and Dungannon Rural District have the boundary change of 1 Apr 1949."
         },
         {
           "label": "Belfast Gazette issue 2305 (Ballyclare UD boundary extension)",
@@ -16237,7 +16395,7 @@
           "note": "Changes in administrative areas, Co. Down (3): the name of Kilkeel Rural District was changed to South Down Rural District (4 Jul 1966)."
         }
       ],
-      "changeNote": "Kilkeel RD renamed South Down RD on 4 Jul 1966, the date of this edition (Census 1966). Lurgan, Armagh UD, Armagh RD, Bangor, Larne, Newtownabbey, Antrim RD, Larne RD, Lisburn RD, Lurgan RD and North Down RD are not in this edition's file.",
+      "changeNote": "Kilkeel RD renamed South Down RD on 4 Jul 1966, the date of this edition (Census 1966). Lurgan, Armagh UD, Armagh RD, Bangor, Larne, Newtownabbey, Antrim RD, Larne RD, Lisburn RD, Lurgan RD and North Down RD are not in this edition's file. Dungannon UD and Dungannon RD have the boundary change of 1 Apr 1949.",
       "sourceCredits": [
         "XrysD"
       ],
@@ -16383,7 +16541,7 @@
         "Tailte Éireann"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/physical/RepublicOfIreland_2026-12-25.fgb"
       },
       "style": {
         "color": "#169B62",
@@ -16396,7 +16554,16 @@
         "1921"
       ],
       "labelProperty": "Name",
-      "date": "1921-05-03"
+      "date": "1921-05-03",
+      "references": [
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "eu-referendum-2016",
@@ -16408,6 +16575,12 @@
       "provider": [
         "Land & Property Services (OSNI)",
         "Electoral Commission"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies (2008) - Open Data NI",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-parliamentary-constituencies-2008"
+        }
       ],
       "note": "Same boundaries as 2008 Parliamentary Constituencies. Used for 2016 Brexit referendum.",
       "style": {
@@ -16434,6 +16607,12 @@
         "Land & Property Services (OSNI)",
         "Electoral Commission"
       ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies (2008) - Open Data NI",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-parliamentary-constituencies-2008"
+        }
+      ],
       "note": "Same boundaries as 2008 Parliamentary Constituencies. Used for 2011 AV referendum turnout.",
       "style": {
         "color": "#4169E1",
@@ -16457,6 +16636,16 @@
       "cloneOf": "pc-1995",
       "provider": [
         "Parlconst.org"
+      ],
+      "references": [
+        {
+          "label": "Boundary Commission for Northern Ireland: Fourth Periodical Report on Parliamentary Constituencies and Second Supplementary Report (Cm 2949, HMSO, October 1995)"
+        },
+        {
+          "label": "Parliamentary Constituencies (Northern Ireland) Order 1995 (S.I. 1995 No. 2992)",
+          "url": "https://www.legislation.gov.uk/uksi/1995/2992/contents/made",
+          "note": "Made 23 November 1995; gave effect to the Fourth Periodical Report. First used at the 1997 general election."
+        }
       ],
       "note": "Same boundaries as 1995 Parliamentary Constituencies. Used for 1998 Good Friday Agreement referendum.",
       "style": {
@@ -16482,6 +16671,13 @@
       "provider": [
         "Land & Property Services (OSNI)"
       ],
+      "references": [
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+          "note": "Open Government Licence v3.0."
+        }
+      ],
       "note": "Northern Ireland as a single constituency for the 1975 EEC referendum.",
       "style": {
         "color": "#003399",
@@ -16505,6 +16701,13 @@
       "cloneOf": "ni-1921",
       "provider": [
         "Land & Property Services (OSNI)"
+      ],
+      "references": [
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+          "note": "Open Government Licence v3.0."
+        }
       ],
       "note": "Northern Ireland as a single constituency for the 1973 Border Poll.",
       "style": {
@@ -16552,11 +16755,17 @@
         {
           "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
           "note": "Certified copy (Town Clerk, 5 Jan 1967; Valuation Office stamp 6 Jan 1967) on OSNI six-inch Co. Down sheets 1 and 2, revision of 1939."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16598,11 +16807,17 @@
         {
           "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
           "note": "Certified copy (Town Clerk, 5 Jan 1967; Valuation Office stamp 6 Jan 1967) on OSNI six-inch Co. Down sheets 1 and 2, revision of 1939."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16657,12 +16872,18 @@
         {
           "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
           "note": "Certified copy (Town Clerk, 5 Jan 1967; Valuation Office stamp 6 Jan 1967) on OSNI six-inch Co. Down sheets 1 and 2, revision of 1939."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Part of Antrim RD (population 52) transferred to Newtownabbey UD, and part of North Down RD (population 448) to Newtownards MB, 1 Apr 1968 (Census 1971). Neither town is in this edition's file. Armagh UD, Armagh RD, Keady, Bangor and Larne are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16722,12 +16943,18 @@
         {
           "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
           "note": "Certified copy (Town Clerk, 5 Jan 1967; Valuation Office stamp 6 Jan 1967) on OSNI six-inch Co. Down sheets 1 and 2, revision of 1939."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Bangor borough extended (1966 Order, 1966 Act); 1971 Census: 2,067.64 hectares (5,109 acres). Also 1 Apr 1967 (Census 1971): part of Lurgan RD to Lurgan MB, then Lurgan RD abolished and re-designated Craigavon UD; part of East Down RD to Downpatrick UD. Down County Council made the Downpatrick order on 16 Jun 1966 and the Ministry of Development confirmed it on 6 Sep 1966; it came into operation on 1 Apr 1967, and from its confirmation for the register of electors, the valuation lists and the rates for 1967-68 (Belfast Gazette, issue 2382, 16 Sep 1966, p. 330). Downpatrick, Lurgan, Craigavon, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16770,11 +16997,17 @@
           "label": "Urban Districts Boundaries (Procedure) Order (Northern Ireland) 1936 (S.R. & O. 1936 No. 170)",
           "url": "https://www.legislation.gov.uk/nisro/1936/170",
           "note": "Made 9 Dec 1936 by the Ministry of Home Affairs under section 24 of the Local Government Act (Northern Ireland) 1934: the local inquiry and public notices required before a county council could make an order altering or defining the boundary of an urban county district. The Antrim County Council order extending Ballyclare is made under it (Belfast Gazette, issue 2305, 21 May 1965)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16807,11 +17040,17 @@
         {
           "label": "Census of Population 1966: Preliminary Report",
           "note": "Changes in administrative areas, Co. Antrim (3) (2 Jun 1964)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16854,11 +17093,17 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16901,12 +17146,18 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "No district line changed on this date; Lisburn RD's Ballygomartin and Malone DEDs were replaced by seven new DEDs and County Antrim's Ballygomartin and Dunmurry CEDs were altered (13 Sep 1963; Census 1966). Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -16953,12 +17204,18 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Part of Cookstown RD (population 184 in 1961) transferred to Cookstown UD (1 Apr 1963; Census 1966). Cookstown is not in this edition's file. Tyrone County Council made the Cookstown order on 10 Dec 1962 and the Ministry of Health and Local Government confirmed it on 28 Feb 1963, to take effect on 1 Apr 1963 (Belfast Gazette, issue 2179, 15 Mar 1963, p. 93). Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17009,12 +17266,18 @@
           "label": "Belfast Gazette, issue 2125, 16 March 1962, p. 97",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2125/page/97",
           "note": "as a separate change only: Orders in Council under s.11 Boundary Survey (Ireland) Act 1854 confirming alterations in boundaries in Co. Antrim and Belfast County Borough, effective 1 Apr 1962 (reports and Ordnance plans lodged with the Clerk of the Crown and Peace); not drawn."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Bangor borough extended (1962 Act). 1966 Census: Bangor MB 2,664 acres 2 roods 37 perches. Also 1 Apr 1962 (Census 1966): Coleraine MB extended into Coleraine RD, and Antrim ceased to be a Towns Improvement Act town, its functions passing to Antrim RD. Coleraine's extension took effect from 1 Apr 1962, as the draft order (Mid-Ulster Mail, 25 Nov 1961, p. 3) and the Ministry (Belfast News-Letter, 26 Feb 1962, p. 7) gave it, though the Act confirming it received Royal Assent only on 20 Dec 1962 (Belfast Gazette, issue 2166, p. 493); the registrars' districts were altered separately from 1 Nov 1963. Coleraine, Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17075,12 +17338,18 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "cloneOf": "admin-areas-1958-04-01",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17151,12 +17420,18 @@
           "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311",
           "note": "23 Nov 1956, pages 311-312. Notice of the bill forming Newtownabbey Urban District and abolishing Belfast Rural District, listing the whole and divided townlands (Ballybought and Ballyhenry divided with Antrim Rural District; Ballyhowne, Jordanstown and Monkstown with Larne Rural District)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Belfast RD abolished; Newtownabbey UD formed from part of it. The rest went to Antrim, Lisburn and Larne RDs, which are not in this edition's file. Belfast County Borough was extended at Sydenham into Belfast Lough by S.R.&O. 1957 No. 189 under the Boundary Survey (Ireland) Act 1854 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and further by the order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185; issue 2070, 24 Feb 1961, p. 58). The two orders together added about 1,470 acres by the census: the reclaimed land at Sydenham and the lough out to a straight line from the Antrim shore south of Greencastle to the Kinnegar shore at Holywood, in place of the line from the Antrim shore to the Inner Lighthouse and on to Tillysburn. How the area was divided between the two orders is not known. Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17188,12 +17463,18 @@
           "label": "Census of Population 1961: County Armagh",
           "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-armagh-county-report.pdf",
           "note": "Changes 1951-61: Lurgan RD to Lurgan MB 1 Apr 1957. Lurgan MB 2,024 ac 2 r 4 p."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Lurgan borough extended into Lurgan RD by the Lurgan Borough (Extension) Order (Northern Ireland) 1956, in force 1 Apr 1957 (Census of Population 1961); certified copies of the Order's map are at PRONI (LA/52/8/JA/4; OS/31/2/2, 1:2,500). Lurgan, Armagh UD, Armagh RD, Keady, Bangor and Larne are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17241,11 +17522,17 @@
           "label": "Census of Population 1961: County Antrim",
           "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-antrim-county-report.pdf",
           "note": "Changes 1951-61: Larne RD to Larne MB 1 Apr 1956; Belfast RD abolished 1 Apr 1958 (Newtownabbey UD; rest to Antrim, Larne and Lisburn RDs). Areas: Larne MB 2,521 ac 2 r 18 p; Newtownabbey UD 6,006 ac 1 r 12 p; Ballyduff DED (Antrim RD) 4,112 ac; Ballygomartin DED (Lisburn RD) 10,558 ac."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17297,12 +17584,18 @@
           "label": "Belfast Gazette issue 1763 (Lisburn Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1763/page/114",
           "note": "8 Apr 1955, page 114. In force: 1 Apr 1955. District boundary altered: REGISTRATION OF BIRTHS, DEATHS AND MARRIAGES REGISTRARS' DISTRICTS OF DUNMURRY, KNOCKNADONA AND LlSBURN; places named: Lisburn Urban District, Belfast, Clogher; in force 1 April 1955."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Part of Lisburn RD (population 1,206 in 1951) transferred to Lisburn UD (1 Apr 1955; Census 1961). Lisburn is not in this edition's file. Antrim County Council made the order on 27 Jul 1954 and the Ministry of Health and Local Government confirmed it with modifications on 3 Dec 1954; it took effect for the Representation of the People Acts from 16 Feb 1955, for the Election and Franchise Acts from 15 Feb 1955 and for all other purposes from 1 Apr 1955 (Belfast Gazette, issue 1746, 10 Dec 1954, pp. 317-318). Lurgan, Armagh UD, Armagh RD, Keady and Bangor are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17340,11 +17633,17 @@
         {
           "label": "Census of Population 1961: General Report",
           "note": "Changes in administrative areas, Co. Down (i) (1 Aug 1954)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17385,12 +17684,18 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Down items (12)-(14): Newtownards MB and Bangor MB extended into Newtownards RD (1 Apr 1950)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Bangor borough extended (1950 Act). 1951 Census: Bangor MB 2,392 acres 1 rood 16 perches. Newtownards borough also extended into Newtownards RD the same day (1950 Act; Census 1951). Newtownards, Lurgan, Armagh UD, Armagh RD, Keady and Bangor are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17422,11 +17727,17 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Armagh item (8) (7 Jul 1949)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17459,11 +17770,17 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Antrim item (3) (1 Jul 1949)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17496,11 +17813,17 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Fermanagh item (17) (30 May 1949)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17551,12 +17874,18 @@
           "label": "Belfast Gazette issue 1424 (Dungannon Rural District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
           "note": "8 Oct 1948, page 245. In force: 1 Apr 1949. District boundary altered: Rural District of Dungannon; places named: Dungannon Rural District, Dungannon Urban District, Caledon, Coalisland, County Tyrone; by Ministry of Health and Local Government; in force 1 April 1949; under Local Government Act (Northern Ireland), 1934."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used, with the boundary change of 1 Apr 1949. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Dungannon UD extended into Dungannon RD (population 1,023 in 1937), 1 Apr 1949 (Census 1951). Lurgan, Armagh UD, Armagh RD and Keady are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17612,12 +17941,18 @@
           "label": "Belfast Gazette issue 1389 (Armagh Rural District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1389/page/33",
           "note": "4 Feb 1948, page 33. In force: 1 Apr 1948. District boundary altered: Rural District of Armagh'; places named: Armagh Rural District, Keady Urban District, Markethill, Richhill, County Armagh; by Ministry of Health and Local Government; in force 1 April 1948; under Local Government Act (Northern Ireland), 1934."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Larne borough extended into Larne RD (population 22 in 1937) and Keady UD extended into Armagh RD (an uninhabited area), 1 Apr 1948 (Census 1951). Larne is not in this edition's file. Larne's 1948 addition was the station and quay land at Curran Point, the last 5.8 acres of Curran and Drumaliss (Census 1951). Armagh County Council made the Keady order on 2 Dec 1947 and the Ministry of Health and Local Government confirmed it on 10 Jan 1948, to take effect on 1 Apr 1948 (Belfast Gazette, issue 1386, 16 Jan 1948, p. 15). Lurgan, Armagh UD, Armagh RD and Keady are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17650,11 +17985,17 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Armagh item (9) (2 Oct 1947)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17731,12 +18072,18 @@
           "label": "Belfast Gazette issue 1354 (Cookstown Rural District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1354/page/137",
           "note": "30 May 1947, page 137. Made 1 Apr 1947. District boundary altered: Rural District of Cookstown; places named: Cookstown Rural District, Cookstown Urban District, County Tyrone; by Ministry of Health and Local Government; made 1 April 1947; under Local Government Act (Northern Ireland), 1934."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Portadown UD extended into Lurgan RD (population 2,363 in 1937), Enniskillen UD extended (second stage) and Cookstown UD extended into Cookstown RD (population 389 in 1937), 1 Apr 1947 (Census 1951). None of the three is in this edition's file. Fermanagh County Council made the Enniskillen order on 19 Jul 1946 and the Ministry of Health and Local Government confirmed it with modifications on 16 Jan 1947, to take effect on 1 Apr 1947 (Belfast Gazette, issue 1335, 24 Jan 1947, p. 17; printed again in issue 1336, 31 Jan 1947, p. 28). Lurgan, Armagh UD and Armagh RD are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17784,11 +18131,17 @@
           "label": "Belfast Gazette issue 1310 (Armagh Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1310/page/192",
           "note": "1 Aug 1946, page 192. In force: 11 Jun 1946. District boundary altered: Whereas; places named: Armagh Urban District, Armagh Rural District, Markethill, County Armagh; by Ministry of Health and Local Government; in force 11 June 1946; under Local Government Act (Northern Ireland), 1934."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17845,12 +18198,18 @@
           "label": "Belfast Gazette issue 1287 (Larne Rural District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1287/page/51",
           "note": "19 Feb 1946, page 51. In force: 1 Apr 1946. District boundary altered: Rural District of Larne; places named: Larne Rural District, Carrickfergus Urban District, Glenarm, County Antrim; by Ministry of Home Affairs / Ministry of Health and Local Government; in force 1 April 1946; under Local Government Act (Northern Ireland), 1934."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Carrickfergus UD extended into Larne RD (population 1,613 in 1937) and Holywood UD into Castlereagh RD (population 404 in 1937), 1 Apr 1946 (Census 1951). Neither town is in this edition's file. Lurgan, Armagh UD and Armagh RD are not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17898,11 +18257,17 @@
           "label": "Belfast Gazette issue 1239 (Armagh Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1239/page/69",
           "note": "23 Mar 1945, page 69. Made 13 Feb 1945. In force: 1 Apr 1945. District boundary altered: Local Government Acts (Northern; places named: Armagh Urban District, County Armagh; by Ministry of Health and Local Government / Armagh County Council; made 13 February 1945; in force 1 April 1945."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17934,11 +18299,17 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Antrim items (1)-(2) (23 May 1939)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -17972,11 +18343,17 @@
           "label": "Belfast Gazette, issue 884, 3 June 1938, pp. 191-192",
           "url": "https://www.thegazette.co.uk/Belfast/issue/884/page/191",
           "note": "Lurgan RD DED order of 1 Jun 1938; the rural district's outer line is unchanged."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18009,11 +18386,17 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Down item (12): Newtownards UD made a municipal borough (23 May 1938)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18051,11 +18434,17 @@
           "label": "Belfast Gazette issue 808 (Alteration of boundaries of wards: County Borough of Londonderry)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/808/page/473",
           "note": "18 Dec 1936, pages 473-474. Ministry of Home Affairs order of 11 Dec 1936: the five wards of 1896 replaced by three (North, South and Waterside), described in the First Schedule, from the election of 15 May 1938."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18092,12 +18481,18 @@
           "label": "Belfast Gazette, issue 884, 3 June 1938, pp. 191-192",
           "url": "https://www.thegazette.co.uk/Belfast/issue/884/page/191",
           "note": "Lurgan RD DED order of 1 Jun 1938: lists the townlands left partly outside the extended urban district; Derry is not among them, so it is wholly urban."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Lurgan UD extended into Lurgan RD (1937 order as modified on confirmation). 1951 Census: Lurgan 1,488 acres 0 roods 22 perches. Armagh County Council made the order on 21 Sep 1937 and the Ministry of Home Affairs confirmed it with modifications on 31 Dec 1937; it took effect for the Representation of the People Acts from 1 Jan 1938 and for all other purposes from 1 Apr 1938 (Belfast Gazette, issue 864, 14 Jan 1938, p. 18). Lurgan is not in this edition's file.",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18135,11 +18530,17 @@
           "label": "Belfast Gazette issue 803 (Kilkeel Urban District Order, 1936: taking effect)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/803/page/415",
           "note": "13 Nov 1936, pages 415-416. Ministry certificate that no petition was presented and the Kilkeel Urban District Order, 1936 has taken effect."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18169,7 +18570,15 @@
       "changeNote": "No district line changed on this date; the 1937 Census records only a dispensary change in Newry Union (1 Apr 1936).",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
+      ],
+      "references": [
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
+        }
       ]
     },
     {
@@ -18200,7 +18609,15 @@
       "cloneOf": "admin-areas-1936-04-01",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
+      ],
+      "references": [
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
+        }
       ]
     },
     {
@@ -18230,7 +18647,15 @@
       "cloneOf": "admin-areas-1936-04-01",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
+      ],
+      "references": [
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
+        }
       ]
     },
     {
@@ -18263,11 +18688,17 @@
           "label": "Belfast Gazette issue 677 (Town of Kilkeel: adoption of Towns Improvement (Ireland) Act 1854)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/677/page/205",
           "note": "15 Jun 1934, page 205. Made 13 Jun 1934. In force: 1 Aug 1934. 1854 Act adopted for Kilkeel within boundaries approved by order of 16 Apr 1934 (electors met 14 May 1934); 9 commissioners; in force from 1 Aug 1934."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18297,7 +18728,15 @@
       "cloneOf": "admin-areas-1936-04-01",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
+      ],
+      "references": [
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
+        }
       ]
     },
     {
@@ -18339,11 +18778,17 @@
           "label": "Belfast Gazette, issue 492, 28 November 1930, p. 1437",
           "url": "https://www.thegazette.co.uk/Belfast/issue/492/page/1437",
           "note": "Royal Assent 25 Nov 1930 to the Larne Urban District Council Act (NI) 1930; also cite the bill notice, Belfast Gazette, issue 438, 15 November 1929, pp. 1353-1354."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18456,11 +18901,17 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18491,12 +18942,18 @@
       "changeNote": "No district line changed on this date; the 1937 Census records only a dispensary change (Londonderry Dispensary Districts Nos. 2 and 3 created, 1 Jan 1929). At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The harbour mud is no longer drawn in Larne Urban District, which is 606 acres (629 before; 1926 Census 599a 2r 33p).",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18527,12 +18984,18 @@
       "cloneOf": "admin-areas-1928-01-23",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18569,11 +19032,17 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18619,12 +19088,18 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Whitehead, a Towns Improvement Act town in Larne RD, made an urban district (1 Apr 1927; Census 1937). Whitehead UD is not in this edition's file. At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The harbour mud is no longer drawn in Larne Urban District, which is 606 acres (629 before; 1926 Census 599a 2r 33p).",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18654,12 +19129,18 @@
       "cloneOf": "admin-areas-1924-06-01",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18711,12 +19192,18 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Downpatrick, a Towns Improvement Act town in Downpatrick RD, created an urban district (1 Apr 1925; Census 1926). Downpatrick UD is not in this edition's file. At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The harbour mud is no longer drawn in Larne Urban District, which is 606 acres (629 before; 1926 Census 599a 2r 33p).",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18746,12 +19233,18 @@
       "cloneOf": "admin-areas-1924-06-01",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18792,12 +19285,18 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "changeNote": "Bangor UD extended into Newtownards RD (1 Jun 1924; Census 1926). Down County Council made the order on 25 Jan 1924 and the Ministry of Home Affairs confirmed it with modifications on 29 May 1924; it took effect for rating from 1 Apr 1925 and for all other purposes from 1 Jun 1924 (Belfast Gazette, issue 153, 30 May 1924, p. 815). At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The harbour mud is no longer drawn in Larne Urban District, which is 606 acres (629 before; 1926 Census 599a 2r 33p).",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18838,11 +19337,17 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ],
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ]
     },
     {
@@ -18872,12 +19377,18 @@
       "cloneOf": "admin-areas-1921-05-03",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18908,12 +19419,18 @@
       "cloneOf": "admin-areas-1921-05-03",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18944,12 +19461,18 @@
       "cloneOf": "admin-areas-1921-05-03",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -18980,12 +19503,18 @@
       "cloneOf": "admin-areas-1921-05-03",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -19016,12 +19545,18 @@
       "cloneOf": "admin-areas-1921-05-03",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -19051,12 +19586,18 @@
       "labelProperty": "AdministrativeArea",
       "sourceCredits": [
         "Scott Moore",
-        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research"
+        "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research",
+        "Derived from XrysD's Administrative map of Northern Ireland 1967 (Dungannon Rural District and Dungannon Urban District)"
       ],
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "XrysD, Administrative map of Northern Ireland 1967 (Wikimedia Commons, 8 Sep 2018)",
+          "url": "https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+          "note": "Changed: only its Dungannon Rural District and Dungannon Urban District are used. Licensed under Creative Commons Attribution-Share Alike 4.0 (CC BY-SA 4.0)."
         }
       ]
     },
@@ -24817,7 +25358,54 @@
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
-      "changeNote": "The 122 divisions that had no OBJECTID (121 in what is now Northern Ireland and one in County Galway) are numbered 10001 to 10122, so that each can be selected and labelled."
+      "changeNote": "The 122 divisions that had no OBJECTID (121 in what is now Northern Ireland and one in County Galway) are numbered 10001 to 10122, so that each can be selected and labelled.",
+      "boundaryOrders": [
+        {
+          "divisions": "All 33 administrative counties and ridings",
+          "made": "1898-11-01",
+          "purposes": [
+            [
+              "First county council elections",
+              "as needed for the elections"
+            ],
+            [
+              "All other purposes",
+              "from 1 Apr 1899"
+            ]
+          ]
+        },
+        {
+          "divisions": "County Dublin",
+          "made": "1901-10-30",
+          "purposes": [
+            [
+              "County council elections",
+              "from the election of 1902"
+            ]
+          ]
+        },
+        {
+          "divisions": "Parts of Antrim, Armagh, Carlow, Cork, Down, Dublin, Kilkenny, King's County, Limerick, Louth and Wicklow",
+          "made": "1904-11-21",
+          "purposes": [
+            [
+              "County council elections",
+              "from the election of 1905"
+            ]
+          ]
+        },
+        {
+          "divisions": "Parts of Antrim, Clare, Cork, Down, Dublin, Galway, Kerry and Tipperary South Riding",
+          "made": "1907-11-13",
+          "purposes": [
+            [
+              "County council elections",
+              "from the election of 1908"
+            ]
+          ]
+        }
+      ],
+      "boundaryOrdersSource": "Local Government Board for Ireland, yearly reports: 27th, pp. 235–332; 30th, p. 42; 33rd, pp. 278–298; 36th, pp. 2–18"
     },
     {
       "id": "county-ed-1921-05-03",
@@ -25421,13 +26009,73 @@
       ]
     },
     {
+      "id": "catholic-parishes",
+      "name": "Catholic Parishes",
+      "slug": "catholic-parishes",
+      "category": "built-environment",
+      "provider": [
+        "National Library of Ireland"
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/built-environment/Catholic_Parishes_NLI_2026-12-23.fgb"
+      },
+      "style": {
+        "color": "#9C27B0",
+        "weight": 2
+      },
+      "keywords": [
+        "catholic",
+        "parishes",
+        "diocese",
+        "parish registers",
+        "religion",
+        "ecclesiastical",
+        "church",
+        "all ireland",
+        "national library of ireland"
+      ],
+      "labelProperty": "name",
+      "idProperty": "area_id",
+      "featureUnit": "Areas",
+      "dataNote": "Parish boundaries are approximate.",
+      "references": [
+        {
+          "label": "data.gov.ie — National Library of Ireland, Catholic Parish Registers Geodata",
+          "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+          "note": "The Library gives no date for the boundaries; the registers they were drawn for run \"up to 1880\". It says: \"Special thanks should go to John Grenham (https://www.johngrenham.com/) whose assistance throughout the project was invaluable. Some of the data in this set is derived from the Ordinance Survey Ireland Statutory Boundaries dataset https://data-osi.opendata.arcgis.com/datasets/nuts3-osi-national-statutory-boundaries-generalised-20m which is released under the CC-BY license.\""
+        },
+        {
+          "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data"
+        },
+        {
+          "label": "Catholic Parish Registers at the NLI",
+          "url": "https://registers.nli.ie/"
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "parishes_ecc.geojson",
+          "file": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/parishes_ecc.geojson"
+        },
+        {
+          "label": "city_parishes.geojson",
+          "file": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/city_parishes.geojson"
+        }
+      ]
+    },
+    {
       "id": "catholic-dioceses",
       "name": "Catholic Dioceses",
       "slug": "catholic-dioceses",
       "category": "built-environment",
       "provider": [
-        "CSO"
+        "National Library of Ireland"
       ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/built-environment/CatholicDioceses.fgb"
       },
@@ -25444,18 +26092,23 @@
       ],
       "references": [
         {
-          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
-          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+          "label": "data.gov.ie — National Library of Ireland, Catholic Parish Registers Geodata",
+          "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+          "note": "The Library gives no date for the boundaries; the registers they were drawn for run \"up to 1880\". It says: \"Special thanks should go to John Grenham (https://www.johngrenham.com/) whose assistance throughout the project was invaluable. Some of the data in this set is derived from the Ordinance Survey Ireland Statutory Boundaries dataset https://data-osi.opendata.arcgis.com/datasets/nuts3-osi-national-statutory-boundaries-generalised-20m which is released under the CC-BY license.\""
         },
         {
-          "label": "Catholic Dioceses — Diocese.zip",
-          "url": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip"
+          "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data"
+        },
+        {
+          "label": "Catholic Parish Registers at the NLI",
+          "url": "https://registers.nli.ie/"
         }
       ],
       "sourceDownloads": [
         {
-          "label": "Diocese.zip",
-          "file": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip"
+          "label": "dioceses.geojson",
+          "file": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/dioceses.geojson"
         }
       ]
     },
@@ -61630,7 +62283,60 @@
           "type": "CSV"
         }
       ],
-      "hidden": true
+      "hidden": true,
+      "boundaryOrders": [
+        {
+          "divisions": "New urban district: Macroom",
+          "made": "1901-05-22",
+          "purposes": [
+            [
+              "All purposes",
+              "from 1 Oct 1901"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Mallow",
+          "made": "1901-09-28",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Keady",
+          "made": "1903-03-25",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Donaghadee",
+          "made": "1905-04-03",
+          "purposes": [
+            [
+              "All purposes",
+              "from 1 Jan 1906"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban district: Arklow",
+          "made": "1909-04-22",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        }
+      ],
+      "boundaryOrdersSource": "Local Government Board for Ireland, yearly reports: 30th, pp. 57–60; 31st, p. 97; 33rd, p. xxxix; 34th, p. 268; 38th, p. 125. The orders as printed in the bills to confirm them: Mallow (1902), Keady (1903), Arklow (1910). Donaghadee: recited in the bills of 1907 and 1914"
     },
     {
       "id": "rural-urban-districts-1901",
@@ -61748,7 +62454,40 @@
           "type": "CSV"
         }
       ],
-      "hidden": true
+      "hidden": true,
+      "boundaryOrders": [
+        {
+          "divisions": "New urban district: Athy",
+          "made": "1899-11-13",
+          "purposes": [
+            [
+              "All purposes",
+              "from 1 Apr 1900"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban districts: Ballina, Carrickmacross, Castleblayney and Cavan",
+          "made": "1899-11-13",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        },
+        {
+          "divisions": "New urban districts: Castlebar, Cookstown, Dungannon, Longford, Midleton, Naas, Nenagh, Omagh, Skibbereen, Strabane, Tipperary, Tullamore and Westport",
+          "made": "1899-11-14",
+          "purposes": [
+            [
+              "In force",
+              "date not printed in the report"
+            ]
+          ]
+        }
+      ],
+      "boundaryOrdersSource": "Local Government Board for Ireland: 28th yearly report, pp. 315–318; Orders, rules and schedules under the Local Government (Ireland) Act, 1898 (1900), p. 146"
     },
     {
       "id": "administrative-counties-1899",

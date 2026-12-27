@@ -32,7 +32,9 @@ const SERVED = [
   'pkg/core/src/apportionment.mjs',
   'pkg/core/src/browse-groups.mjs', // the kinds of source, in Browse's search (owner, 23 Dec 2026)
   'pkg/core/src/bye-election.mjs', // the two spellings by body, in the Elections app and Browse (Phelim Birch, 21 Dec 2026)
+  'pkg/core/src/census-returns.mjs', // the 1901 and 1911 census returns, shared by the Townlands page and the map app (w64-returns)
   'pkg/core/src/contest-outcomes.mjs',
+  'pkg/core/src/csv.mjs', // the county tables of the Townlands page (owner, 23 Dec 2026)
   'pkg/core/src/date-format.mjs',
   'pkg/core/src/election-date-renames.mjs',
   'pkg/core/src/election-domain.mjs',
@@ -45,6 +47,7 @@ const SERVED = [
   'pkg/core/src/link-health.mjs',
   'pkg/core/src/live-count-machines.mjs',
   'pkg/core/src/live-count.mjs',
+  'pkg/core/src/official-check.mjs', // the 1974 council table, on the Elections app's contest page (owner, 24 Dec 2026)
   'pkg/core/src/party-browse-slugs.mjs', // a party registry id's Browse page, for the Elections app's party-strength tables (w59-seats, owner 18 Dec 2026)
   'pkg/core/src/party-events.mjs',
   'pkg/core/src/party-names.mjs', // party abbreviations with the full name, for the Elections app and the place lookup (w53-display-fixes, owner 13 Dec 2026)
@@ -53,7 +56,9 @@ const SERVED = [
   'pkg/core/src/poll-average.mjs',
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
+  'pkg/core/src/raw-copy-parties.mjs', // the raw copy takes the shown party (owner, 26 Dec 2026)
   'pkg/core/src/register-addresses.mjs',
+  'pkg/core/src/returns-1659.mjs', // the returns of about 1659, shared by the Townlands page and the map app (w68-census-1659)
   'pkg/core/src/roi-local-years.mjs',
   'pkg/core/src/seat-projection.mjs',
   'pkg/core/src/seat-ties.mjs', // ties for most seats and their stripes, shared by the Elections app's map and the map app's (w53-display-fixes, owner 13 Dec 2026)
@@ -65,11 +70,16 @@ const SERVED = [
   'pkg/core/src/unopposed.mjs',
   'pkg/map/src/ni-local-groups.mjs', // the council rounds: the Elections app counts and finds them as the site does (w53-council-rounds)
   'pkg/map/src/renderer/basemap.mjs',
+  'pkg/map/src/views/census-returns.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
+  'pkg/map/src/views/returns-1659.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
   'pkg/registries/src/browser/colour-palettes.mjs',
   'pkg/registries/src/browser/colours.data.mjs',
   'pkg/registries/src/browser/colours.mjs',
+  'pkg/registries/src/browser/council-offices-facts.mjs', // a council's offices in Browse, on its control page (w64-yearbooks, owner 23 Dec 2026)
+  'pkg/registries/src/browser/council-offices.data.mjs',
+  'pkg/registries/src/browser/council-offices.mjs',
   'pkg/registries/src/browser/councils.data.mjs',
   'pkg/registries/src/browser/councils.mjs',
   'pkg/registries/src/browser/count-rules.mjs',

@@ -1,0 +1,699 @@
+{
+ "counties": {
+  "antrim": {
+   "name": "Antrim",
+   "map": "antrim-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Antrim",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Antrim.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Antrim",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Antrim.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Antrim",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/449_Report_Of_Ireland_Ireland_1901_Antrim.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Antrim",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Antrim.pdf"
+    }
+   }
+  },
+  "armagh": {
+   "name": "Armagh",
+   "map": "armagh-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Armagh",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Armagh.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Armagh",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/42_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Armagh.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Armagh",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/449_Report_Of_Ireland_Ireland_1901_Armagh.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Armagh",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Armagh.pdf"
+    }
+   }
+  },
+  "carlow": {
+   "name": "Carlow",
+   "map": "carlow-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Carlow",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Carlow.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Carlow",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Carlow.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Carlow",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/445_Report_Of_Ireland_Ireland_1901_Carlow.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Carlow",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Carlow.pdf"
+    }
+   }
+  },
+  "cavan": {
+   "name": "Cavan",
+   "map": "cavan-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Cavan",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Cavan.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Cavan",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Cavan.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Cavan",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/449_Report_Of_Ireland_Ireland_1901_Cavan.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Cavan",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Cavan.pdf"
+    }
+   }
+  },
+  "clare": {
+   "name": "Clare",
+   "map": "clare-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Clare",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Clare.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Clare",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/441_Area,_houses,_and_population,_Vol._II,_Ireland,_1891_Clare.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Clare",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/447_Report_Of_Ireland_Ireland_1901_Clare.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Clare",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/456_Area_houses_and_population_Munster_Ireland_1911_Clare.pdf"
+    }
+   }
+  },
+  "cork": {
+   "name": "Cork",
+   "map": "cork-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Cork"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Cork",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/441_Area,_houses,_and_population,_Vol._II,_Ireland,_1891_Cork.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Cork",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/447_Report_Of_Ireland_Ireland_1901_Cork.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Cork",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/456_Area_houses_and_population_Munster_Ireland_1911_Cork.pdf"
+    }
+   }
+  },
+  "donegal": {
+   "name": "Donegal",
+   "map": "donegal-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Donegal",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Donegal.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Donegal",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Donegal.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Donegal",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/449_Report_Of_Ireland_Ireland_1901_Donegal.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Donegal",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Donegal.pdf"
+    }
+   }
+  },
+  "down": {
+   "name": "Down",
+   "map": "down-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Down",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Down.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Down",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/42_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Down.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Down",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/450_Report_Of_Ireland_Ireland_1901_Down.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Down",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Down.pdf"
+    }
+   }
+  },
+  "dublin": {
+   "name": "Dublin",
+   "map": "dublin-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Dublin",
+     "url": "https://archive.org/download/op1247341-1001/op1247341-1001.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Dublin",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Dublin.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Dublin",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/445_Report_Of_Ireland_Ireland_1901_Dublin_County.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Dublin",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Dublin_County.pdf"
+    }
+   }
+  },
+  "fermanagh": {
+   "name": "Fermanagh",
+   "map": "fermanagh-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Fermanagh",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Fermanagh.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Fermanagh",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Fermanagh.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Fermanagh",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/450_Report_Of_Ireland_Ireland_1901_Fermanagh.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Fermanagh",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Fermanagh.pdf"
+    }
+   }
+  },
+  "galway": {
+   "name": "Galway",
+   "map": "galway-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Galway",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Galway.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Galway",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/443_Area,_houses,_and_population,_Vol._IV,_Ireland,_1891_Galway.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Galway",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/451_Report_Of_Ireland_Ireland_1901_Galway.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Galway",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/458-Area,_houses,_and_population,_Connaught,_Ireland,_1911_Galway.pdf"
+    }
+   }
+  },
+  "kerry": {
+   "name": "Kerry",
+   "map": "kerry-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Kerry",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Kerry.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Kerry",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/441_Area,_houses,_and_population,_Vol._II,_Ireland,_1891_Kerry.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Kerry",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/447_Report_Of_Ireland_Ireland_1901_Kerry.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Kerry",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/456_Area_houses_and_population_Munster_Ireland_1911_Kerry.pdf"
+    }
+   }
+  },
+  "kildare": {
+   "name": "Kildare",
+   "map": "kildare-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Kildare",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Kildare.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Kildare",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Kildare.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Kildare",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/445_Report_Of_Ireland_Ireland_1901_Kildare.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Kildare",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Kildare.pdf"
+    }
+   }
+  },
+  "kilkenny": {
+   "name": "Kilkenny",
+   "map": "kilkenny-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Kilkenny",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Kilkenny.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Kilkenny",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Kilkenny.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Kilkenny",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/445_Report_Of_Ireland_Ireland_1901_Kilkenny.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Kilkenny",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Kilkenny.pdf"
+    }
+   }
+  },
+  "laois": {
+   "name": "Laois",
+   "map": "laois-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, Queen's County"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, Queen's County"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, Queen's County"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, Queen's County",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Queens_County.pdf"
+    }
+   }
+  },
+  "leitrim": {
+   "name": "Leitrim",
+   "map": "leitrim-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Leitrim",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Leitrim.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Leitrim",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/443_Area,_houses,_and_population,_Vol._IV,_Ireland,_1891_Leitrim.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Leitrim",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/451_Report_Of_Ireland_Ireland_1901_Leitrim.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Leitrim",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/458-Area,_houses,_and_population,_Connaught,_Ireland,_1911_Leitrim.pdf"
+    }
+   }
+  },
+  "limerick": {
+   "name": "Limerick",
+   "map": "limerick-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Limerick",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Limerick.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Limerick",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/441_Area,_houses,_and_population,_Vol._II,_Ireland,_1891_Limerick.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Limerick",
+     "url": "https://archive.org/download/op1254512-1001/op1254512-1001.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Limerick",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/456_Area_houses_and_population_Munster_Ireland_1911_Limerick.pdf"
+    }
+   }
+  },
+  "londonderry": {
+   "name": "Londonderry",
+   "map": "londonderry-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Londonderry",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Londonderry.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Londonderry",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Londonderry.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Londonderry",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/450_Report_Of_Ireland_Ireland_1901_Londonderry.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Londonderry",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Londonderry.pdf"
+    }
+   }
+  },
+  "longford": {
+   "name": "Longford",
+   "map": "longford-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Longford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Longford.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Longford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Longford.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Longford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/445_Report_Of_Ireland_Ireland_1901_Longford.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Longford",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Longford.pdf"
+    }
+   }
+  },
+  "louth": {
+   "name": "Louth",
+   "map": "louth-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Louth",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Louth.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Louth",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Louth.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Louth",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/446_Report_Of_Ireland_Ireland_1901_Louth.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Louth",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Louth.pdf"
+    }
+   }
+  },
+  "mayo": {
+   "name": "Mayo",
+   "map": "mayo-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Mayo",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Mayo.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Mayo",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/443_Area,_houses,_and_population,_Vol._IV,_Ireland,_1891_Mayo.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Mayo",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/451_Report_Of_Ireland_Ireland_1901_Mayo.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Mayo",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/458-Area,_houses,_and_population,_Connaught,_Ireland,_1911_Mayo.pdf"
+    }
+   }
+  },
+  "meath": {
+   "name": "Meath",
+   "map": "meath-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Meath",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Meath.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Meath",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Meath.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Meath",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/446_Report_Of_Ireland_Ireland_1901_Meath.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Meath",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Meath.pdf"
+    }
+   }
+  },
+  "monaghan": {
+   "name": "Monaghan",
+   "map": "monaghan-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Monaghan",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Monaghan.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Monaghan",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Monaghan.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Monaghan",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/450_Report_Of_Ireland_Ireland_1901_Monaghan.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Monaghan",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Monaghan.pdf"
+    }
+   }
+  },
+  "offaly": {
+   "name": "Offaly",
+   "map": "offaly-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, King's County"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, King's County"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, King's County"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, King's County"
+    }
+   }
+  },
+  "roscommon": {
+   "name": "Roscommon",
+   "map": "roscommon-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Roscommon",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Roscommon.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Roscommon",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/443_Area,_houses,_and_population,_Vol._IV,_Ireland,_1891_Roscommon.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Roscommon",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/451_Report_Of_Ireland_Ireland_1901_Roscommon.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Roscommon",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/458-Area,_houses,_and_population,_Connaught,_Ireland,_1911_Roscommon.pdf"
+    }
+   }
+  },
+  "sligo": {
+   "name": "Sligo",
+   "map": "sligo-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Sligo",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Sligo.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Sligo",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/443_Area,_houses,_and_population,_Vol._IV,_Ireland,_1891_Sligo.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Sligo",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/451_Report_Of_Ireland_Ireland_1901_Sligo.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Sligo",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/458-Area,_houses,_and_population,_Connaught,_Ireland,_1911_Sligo.pdf"
+    }
+   }
+  },
+  "tipperary": {
+   "name": "Tipperary",
+   "map": "tipperary-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Tipperary"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Tipperary",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/41_Area,_houses,_and_population,_Vol._II,_Ireland,_1891_Tipperary.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Tipperary",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/448_Report_Of_Ireland_Ireland_1901_Tipperary.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Tipperary",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/456_Area_houses_and_population_Munster_Ireland_1911_Tipperary.pdf"
+    }
+   }
+  },
+  "tyrone": {
+   "name": "Tyrone",
+   "map": "tyrone-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Tyrone",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Tyrone.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Tyrone",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Tyrone.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Tyrone",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/450_Report_Of_Ireland_Ireland_1901_Tyrone.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Tyrone",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/457_Area,_houses,_and_population,_Ulster,_Ireland,_1911_Tyrone.pdf"
+    }
+   }
+  },
+  "waterford": {
+   "name": "Waterford",
+   "map": "waterford-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Waterford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Waterford.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Waterford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/441_Area,_houses,_and_population,_Vol._II,_Ireland,_1891_Waterford.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Waterford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/448_Report_Of_Ireland_Ireland_1901_Waterford.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Waterford",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/456_Area_houses_and_population_Munster_Ireland_1911_Waterford.pdf"
+    }
+   }
+  },
+  "westmeath": {
+   "name": "Westmeath",
+   "map": "westmeath-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Westmeath",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Westmeath.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Westmeath",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Westmeath.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Westmeath",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/446_Report_Of_Ireland_Ireland_1901_Westmeath.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Westmeath",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Westmeath.pdf"
+    }
+   }
+  },
+  "wexford": {
+   "name": "Wexford",
+   "map": "wexford-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Wexford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Wexford.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Wexford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Wexford.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Wexford",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/446_Report_Of_Ireland_Ireland_1901_Wexford.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Wexford",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Wexford.pdf"
+    }
+   }
+  },
+  "wicklow": {
+   "name": "Wicklow",
+   "map": "wicklow-townlands",
+   "books": {
+    "1851": {
+     "title": "Census of Ireland 1851, County Wicklow",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Wicklow.pdf"
+    },
+    "1891": {
+     "title": "Census of Ireland 1891, County Wicklow",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Wicklow.pdf"
+    },
+    "1901": {
+     "title": "Census of Ireland 1901, County Wicklow",
+     "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/446_Report_Of_Ireland_Ireland_1901_Wicklow.pdf"
+    },
+    "1911": {
+     "title": "Census of Ireland 1911, County Wicklow",
+     "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_Wicklow.pdf"
+    }
+   }
+  }
+ }
+}

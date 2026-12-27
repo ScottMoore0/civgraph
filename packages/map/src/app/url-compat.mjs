@@ -10,7 +10,7 @@
  * Pure: no DOM, no module state. renameElectionDatesInParams edits the URLSearchParams it is
  * given, as before.
  */
-import { RENAMED_ELECTION_DATES } from '../../../core/src/election-date-renames.mjs';
+import { RENAMED_ELECTION_BODIES, RENAMED_ELECTION_DATES } from '../../../core/src/election-date-renames.mjs';
 import { LEGACY_LAYER_ID_PREFIXES, legacyLayerId, renameLayerId } from '../../../core/src/layer-renames.mjs';
 import { retiredRoundTarget } from '../../../core/src/election-slug-aliases.js';
 import { electionLayerId, mapElectionSlug } from '../election/layer-id.mjs';
@@ -19,9 +19,9 @@ import { IRELAND_LOCAL_GROUP_BODY, NI_LOCAL_GROUP_BODY, isIrelandLocalYear } fro
 // LEGACY_LAYER_ID_PREFIXES lives in packages/core/src/layer-renames.mjs (PKG-1: the records loader reads it too).
 export { LEGACY_LAYER_ID_PREFIXES };
 
-// RENAMED_ELECTION_DATES lives in packages/core/src/election-date-renames.mjs (the API and the
-// Elections app answer the same old keys).
-export { RENAMED_ELECTION_DATES };
+// RENAMED_ELECTION_DATES and RENAMED_ELECTION_BODIES live in packages/core/src/election-date-renames.mjs
+// (the API and the Elections app answer the same old keys).
+export { RENAMED_ELECTION_BODIES, RENAMED_ELECTION_DATES };
 
 /**
  * `text` with every `${prefix}${from}` that ends there (no digit, and no "-" and digit, after
@@ -36,16 +36,6 @@ function renameKeyDate(text, prefix, from, to) {
   return text.replace(new RegExp(`${escaped}(?!\\d|-\\d)`, 'g'), `${prefix}${to}`);
 }
 
-// Elections filed under another body, which changed their keys: old links keep working.
-// [old body slug, new body slug, new body name, date]. Bangor's and Lisburn's 1920 rounds moved
-// from their urban district slugs to the one body each that holds their later rounds (2026-11).
-export const RENAMED_ELECTION_BODIES = [
-  // arch-ok R6: a redirect row: a retired body key, the body it became, and its name
-  ['bangor-urban-district-council', 'bangor-borough-council', 'Bangor Borough Council', '1920-01-15'],
-  // arch-ok R6: a redirect row: a retired body key, the body it became, and its name
-  ['lisburn-urban-district-council', 'lisburn-borough-council', 'Lisburn Borough Council', '1920-01-15']
-];
-
 /** @param {URLSearchParams} params */
 export function renameElectionDatesInParams(params) {
   for (const [name, value] of [...params.entries()]) {
@@ -57,7 +47,7 @@ export function renameElectionDatesInParams(params) {
       for (const b of new Set([body, bodyName])) next = renameKeyDate(renameKeyDate(next, `${b}:`, from, to), `election-${b}-`, from, to);
       if (name === 'electionDate' && next === from && [body, bodyName].includes(slugifyBody(params.get('electionBody')))) next = to;
     }
-    for (const [from, to, toName, date] of /** @type {Array<[string, string, string, string]>} */ (RENAMED_ELECTION_BODIES)) {
+    for (const [from, to, toName, date] of RENAMED_ELECTION_BODIES) {
       next = next.split(`${from}__${date}`).join(`${to}__${date}`).split(`${from}:${date}`).join(`${to}:${date}`)
         .split(`election-${from}-${date}`).join(`election-${to}-${date}`);
       if (name === 'electionBody' && slugifyBody(next) === from && params.get('electionDate') === date) next = toName;

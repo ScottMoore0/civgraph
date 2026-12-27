@@ -11,6 +11,7 @@ import {
 import { compareResults, contestKey } from './contest-match.mjs';
 import { pollOfResults } from './election-poll.mjs';
 import { seatsWonBy } from './election-seat-sums.mjs';
+import { missingFirstPrefs } from './unopposed.mjs';
 
 /**
  * An election as the map app holds it: a manifest entry, a loaded bundle, or the stand-in the
@@ -53,7 +54,7 @@ import { seatsWonBy } from './election-seat-sums.mjs';
  * A party's row of a local election's party table (buildLocalPartySummary).
  * @typedef {{
  *   party: string, constituency: string, resultKey: string, colour: string,
- *   stood: number, seats: number, firstPrefs: number, share: number | null
+ *   stood: number, seats: number, firstPrefs: number, share: number | null, votesNotRecorded?: number
  * }} LocalPartyRow
  */
 
@@ -225,6 +226,7 @@ export function buildLocalPartySummary(results = []) {
     /** @type {Map<string, LocalPartyRow>} */
     const byParty = new Map();
     const validPoll = Number(result.validPoll || result.totalVotes || 0);
+    const missing = new Set(missingFirstPrefs(result.candidates || [], result.seatsTotal));
     for (const candidate of result.candidates || []) {
       const party = candidate.party || NO_LABEL;
       const key = normalizeName(party) || party;
@@ -243,10 +245,11 @@ export function buildLocalPartySummary(results = []) {
       const row = /** @type {LocalPartyRow} */ (byParty.get(key)); // set above
       row.stood += 1;
       row.firstPrefs += Number(candidate.firstPrefs ?? candidate.votes ?? 0) || 0;
+      if (missing.has(candidate)) row.votesNotRecorded = (row.votesNotRecorded || 0) + 1;
       row.seats += seatsWonBy(candidate);
     }
     for (const row of byParty.values()) {
-      row.share = validPoll ? row.firstPrefs / validPoll * 100 : null;
+      row.share = validPoll && !row.votesNotRecorded ? row.firstPrefs / validPoll * 100 : null;
       rows.push(row);
     }
   }

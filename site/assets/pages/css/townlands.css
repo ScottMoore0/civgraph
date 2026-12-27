@@ -1,0 +1,24 @@
+/* The Townlands page (site/pages/townlands.html): layout only, over the shared tokens and base styles. */
+.tl { max-width: 72rem; margin: 0 auto; padding: var(--space-6, 1.5rem) var(--space-4, 1rem) var(--space-8, 3rem); }
+.tl-form { display: flex; flex-wrap: wrap; gap: var(--space-4, 1rem); align-items: end; margin: var(--space-4, 1rem) 0; }
+.tl-field { display: grid; gap: var(--space-1, 0.25rem); }
+.tl-field label { font-weight: 600; }
+.tl-form select, .tl-form input { font: inherit; min-height: 44px; min-width: 14rem; padding: 0 var(--space-3, 0.75rem); color: inherit; background: var(--surface, transparent); border: 1px solid var(--border-strong, currentColor); border-radius: var(--radius-md, 6px); }
+.tl-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6, 1.5rem); }
+.tl-list { list-style: none; margin: 0; padding: 0; max-height: 14rem; overflow-y: auto; }
+.tl-list a { display: inline-block; padding: var(--space-2, 0.5rem) 0; }
+.tl-parish, .tl-place, .tl-notes, .tl-count { color: var(--text-muted, inherit); }
+.tl-scroll { overflow-x: auto; margin: var(--space-4, 1rem) 0; }
+/* The wrapper (.tl-scroll, focusable) scrolls a wide table, so the table stays a table on phones too (shared.css makes tables scroll themselves). */
+.tl-table { display: table; overflow: visible; border-collapse: collapse; min-width: 100%; }
+.tl-table caption { text-align: start; font-weight: 700; padding-block-end: var(--space-2, 0.5rem); }
+.tl-table th, .tl-table td { padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem); border-block-end: 1px solid var(--border, currentColor); text-align: end; white-space: nowrap; }
+.tl-table thead th { white-space: normal; vertical-align: bottom; }
+.tl-table th:first-child { text-align: start; }
+.tl-num { font-variant-numeric: tabular-nums; }
+.tl-unclear { color: var(--text-muted, inherit); }
+.tl-tag { font-size: 0.75em; border: 1px solid currentColor; border-radius: var(--radius-sm, 4px); padding: 0 0.3em; }
+@media (min-width: 60rem) {
+  .tl-body { grid-template-columns: 18rem minmax(0, 1fr); }
+  .tl-list { max-height: 40rem; }
+}

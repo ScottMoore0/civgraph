@@ -165,6 +165,8 @@ const surname = (name) => String(name).toLowerCase().normalize('NFKD').replace(/
 
 const foldedTo = new Map();
 for (const [target, group] of Object.entries(folds.folds)) for (const label of group.labels) foldedTo.set(label, target);
+// The curated merges fold a label too, into a party with no party-ids label of its own.
+const merged = new Set(Object.values(folds.merges).flatMap((group) => group.labels));
 const notNi = new Set(config.regions.notNi.bodies);
 const isNotNi = (file) => [...notNi].some((body) => file.startsWith(`${body}__`) || file.startsWith(`${body}-`));
 
@@ -257,7 +259,7 @@ test('every ballot-paper label with an occupation, a slip or a doubled party is 
   const unfolded = [];
   for (const party of partyIds.party_ids) {
     const label = party.canonical_name;
-    if (foldedTo.has(label) || GENUINE.has(label) || KEPT.has(label)) continue;
+    if (foldedTo.has(label) || merged.has(label) || GENUINE.has(label) || KEPT.has(label)) continue;
     if (Number(party.occurrence_count) >= 50) continue;   // an established party, never folded
     const faults = labelFaults(label);
     if (faults.length) unfolded.push(`${label}: ${faults.join(', ')}`);
@@ -287,7 +289,10 @@ test('every ballot-paper label with an occupation, a slip or a doubled party is 
 test('the Republic and the Dail keep their labels', () => {
   // Sinn Féin Workers' was folded into the Workers' Party before batch 4c, by the owner's ruling
   // of 2 November 2026 (one party under its names of the time), Dail candidacies with it.
-  const earlier = new Set(["Sinn Féin Workers'"]);
+  // "Irish Republican Socialist Party" is the label the owner approved on 26 December 2026 for the nine Dáil
+  // candidacies the official volumes print as I.R.S.P. (the 60 party labels, item 19: "I approve"); Browse
+  // lists it under IRSP, the same party.
+  const earlier = new Set(["Sinn Féin Workers'", 'Irish Republican Socialist Party']);
   const touched = candidates.filter((c) => isNotNi(c.file)
     && ((foldedTo.has(c.party) && !earlier.has(c.party)) || (foldedTo.has(c.printed) && !earlier.has(c.printed))));
   assert.deepEqual(touched.map((c) => `${c.file}: ${c.name} ${c.party}`), [], 'no Dail or Republic candidacy reads or prints a folded label');

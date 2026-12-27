@@ -14,9 +14,9 @@
   "agree": 86,
   "differ": 7,
   "figuresCompared": 371,
-  "figuresDiffering": 8,
-  "applied": 7,
-  "held": 1,
+  "figuresDiffering": 9,
+  "applied": 8,
+  "held": 0,
   "spotCheck": {
    "contests": 30,
    "agree": 30,
@@ -318,10 +318,10 @@
      "field": "electorate",
      "civgraph": 5907,
      "walker": 4234,
-     "resolution": "held"
+     "resolution": "applied"
     }
    ],
-   "status": "differs-held"
+   "status": "differs-applied"
   },
   {
    "file": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/dublin-city.json",
@@ -446,8 +446,15 @@
    "constituency": "Cork City",
    "page": 76,
    "figuresCompared": 4,
-   "figuresAgreed": 4,
-   "differences": [],
+   "figuresAgreed": 3,
+   "differences": [
+    {
+     "field": "electorate",
+     "civgraph": 4965,
+     "walker": 3574,
+     "resolution": "corrected from the House of Commons returns: Walker's figure is that of 1 February 1848 (source-checked-fixes.json)"
+    }
+   ],
    "status": "agrees"
   },
   {

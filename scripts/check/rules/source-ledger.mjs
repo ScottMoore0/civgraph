@@ -22,7 +22,7 @@
  *   - a 'linked-only' entry has a `match`, or says it is mirrored or extracted from;
  *   - an entry's id matches a source that is tracked privately only;
  *   - any text in the ledger or docs/source-ledger.md holds a local/Windows path or a word from
- *     the private-material list;
+ *     the private-material list (config/private-words.json, which holds them as hashes);
  *   - docs/source-ledger.md is not the table this script generates from the ledger.
  * Warns (never fails) when election-provenance cites a web host often (>= WARN_MIN citations)
  * that no ledger entry covers and that is not tracked privately. The provenance file is a
@@ -38,6 +38,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { PROVENANCE_FILE, rel } from '@civgraph/loader/paths.mjs';
+import { PRIVATE_WORDS, entryName, privateWordsIn } from '../../lib/private-words.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const LEDGER = path.join(ROOT, 'data', 'database', 'source-ledger.json');
@@ -89,33 +90,16 @@ export const WHERE = ['r2', 'internet-archive', 'd1', 'local'];
 export const EXTRACTED = ['not-started', 'partial', 'complete', 'reference-only', 'blocked'];
 
 /**
- * Id tokens of sources tracked only in the private register. An entry whose id contains one of
- * these as a whole hyphen-separated token (or the multi-token phrases) fails.
- */
-export const PRIVATE_ID_TOKENS = ['walker', 'gallagher', 'elliott', 'flackes', 'boylan', 'dib', 'hop',
-  'irelandelection', 'bna', 'ina', 'inlibrary', 'lending', 'borrow', 'rhi',
-  'placenamesni', 'fusion', 'pointer', 'lps', 'ukds', 'nies', 'lucidtalk', 'polling', 'iphone',
-  'whatsapp', 'qub', 'linen', 'chichester', 'newspapers', 'subscription', 'personal', 'private'];
-export const PRIVATE_ID_PHRASES = ['how-ireland-voted', 'history-of-parliament', 'irish-times',
-  'ireland-subset', 'libraries-ni', 'proni-viewer', 'minute-books', 'electoral-calculus',
-  'british-newspaper', 'irish-newspaper', 'dictionary-of-irish-biography'];
-
-/**
- * Text that must never appear anywhere in the public ledger or its docs table.
+ * Text that must never appear anywhere in the public ledger or its docs table, beside the private
+ * words of config/private-words.json (ledgerText), which are kept there as hashes.
  * @type {[RegExp, string][]}
  */
 export const FORBIDDEN_TEXT = [
   [/(^|[^A-Za-z])[A-Za-z]:[\\/]/, 'a drive-letter path'],
   [/\\Users\\|\/Users\/|\/c\/Users|\/home\//i, 'a user-folder path'],
-  [/OneDrive|My Drive|scratchpad|civgraph-intake|civgraph-sources|holdings-register/i, 'a local folder name'],
+  [/OneDrive|My Drive|scratchpad/i, 'a local folder name'],
   [/(^|[\\/ ])Downloads[\\/]/, 'a local folder name'],
-  [/\bpointer\b/i, 'Pointer'], [/\blps\b/i, 'LPS'], [/iphone|whatsapp|icloud/i, 'personal capture'],
-  [/\bfusion\b/i, 'Fusion basemap'], [/uk data service|\bukds\b/i, 'UK Data Service'],
-  [/lucidtalk|\bpolling\b/i, 'polling'], [/\bnies\b/i, 'NIES'], [/passport|tenancy/i, 'personal document'],
   [/cookie|storage_state|session[_ -]?(file|state)/i, 'session file'],
-  [/walker|gallagher|how ireland voted|elliott|flackes|boylan|dictionary of irish biography|dib\.ie/i, 'a facts-only book'],
-  [/history of parliament|historyofparliament|irelandelection/i, 'a facts-only website'],
-  [/british newspaper archive|irish newspaper archives|newspapers\.com|irish times|inlibrary|borrowable|linen hall/i, 'a permission-based or private source'],
 ];
 
 /**
@@ -146,21 +130,23 @@ const hostIn = (host, list) => list.some((h) => host === h || host.endsWith(`.${
 
 /**
  * @param {string} id
- * @returns {string|null} the private id token/phrase an id matches, or null
+ * @returns {string|null} the part of the id that is a private source's (config/private-words.json, ledgerIds), or null
  */
 export function privateIdMatch(id) {
-  const tokens = String(id).toLowerCase().split('-');
-  const tok = PRIVATE_ID_TOKENS.find((t) => tokens.includes(t));
-  if (tok) return tok;
-  return PRIVATE_ID_PHRASES.find((p) => `-${id.toLowerCase()}-`.includes(`-${p}-`)) ?? null;
+  const [hit] = privateWordsIn(String(id), PRIVATE_WORDS.ledgerIds);
+  return hit ? hit.found.replaceAll(' ', '-') : null;
 }
 
 /**
  * @param {string} text
+ * @param {readonly import('../../lib/private-words.mjs').PrivateWord[]} [words]
  * @returns {string[]} problems in text (forbidden paths/words)
  */
-export function forbiddenIn(text) {
-  return FORBIDDEN_TEXT.filter(([re]) => re.test(text)).map(([, what]) => what);
+export function forbiddenIn(text, words = PRIVATE_WORDS.ledgerText) {
+  return [
+    ...FORBIDDEN_TEXT.filter(([re]) => re.test(text)).map(([, what]) => what),
+    ...privateWordsIn(text, words).map(({ entry }) => entryName(entry)),
+  ];
 }
 
 /**

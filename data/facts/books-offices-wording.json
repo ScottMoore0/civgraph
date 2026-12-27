@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "description": "The words the reference books import (scripts/ingest/facts/import_books_offices.py) writes for readers: the note under a citation, on the date Civgraph reads from an undated book, and the note on a minister's dates. {date} is filled with the date the term is in post by. Each is an item of data/owner-wording.json, a draft until the owner approves it, but source_potter-early, which is the book's own words with their page.",
+ "texts": {
+  "source_niy2003": "The book’s lists are undated. We take them as late 2002.",
+  "source_niy2004": "The book’s lists are undated. We take them as 2003–04.",
+  "source_niy2008": "The book’s lists are undated. We take them as late 2007.",
+  "source_ia1998": "The book’s lists are undated. We take them as July to October 1997.",
+  "source_ia1999": "The book’s lists are undated. We take them as August to October 1998.",
+  "source_uyb1962": "The book’s lists are undated. We take them as April to August 1962.",
+  "source_uyb1973": "The book’s lists are undated. We take them as July to November 1973.",
+  "end_successor": "End date from: next appointment",
+  "end_change": "End date from: change of government",
+  "end_last": "End date from: government left office; could be earlier",
+  "end_labour": "End date from: Labour left government",
+  "source_iad1981": "The book’s lists are undated. We take them as November 1980.",
+  "source_iww1973": "Preface: “the major changes occasioned by the General Election … are incorporated in this book”",
+  "source_dib2009": "Consecrated: {date}",
+  "source_potter-early": "“the list is sometimes unreliable for the Medieval, Tudor and Stuart periods” (p. 250)",
+  "source_pembrock": "“Pembrock MS.” (p. 1166) · “collected by Aldⁿ. Pembroke, who was Mayor in 1733” (p. vii)",
+  "source_cooke-hayman": "“Cooke and Hayman MSS.” (p. 617)"
+ }
+}

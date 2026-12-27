@@ -25,6 +25,10 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // Antrim's 1977 Area B was listed under its import spreadsheet name ("Lg77-ANT-Area-B"), and so had
   // a constituency page of its own, until it took its name (owner approval, 5 Dec 2026).
   ['constituencies', 'local-government-lg77-ant-area-b', 'local-government-antrim-area-b'],
+  // Two electoral areas the import misspelt (area-names-2026-12-26, source-checked-fixes.json).
+  ['constituencies', 'ireland-local-skibereen', 'ireland-local-skibbereen'],
+  ['constituencies', 'ireland-local-muinebhheag', 'ireland-local-muinebeag'],
+  ['constituencies', 'ireland-local-mhuinebeag', 'ireland-local-muinebeag'],
   // The NI DEDs of 1926 were the map of 24 Jun 1925 again (owner, 8 Dec 2026).
   ['maps', 'deds-ni-1926', 'ded-1925-06-24'],
   ['sources', 'map-source-deds-ni-1926', 'map-source-ded-1925-06-24'],

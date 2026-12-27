@@ -7,7 +7,7 @@ import { personSlug } from '@civgraph/core/format.js';
 import { lifeCitationText, wikidataLifeCitation } from '@civgraph/core/life-dates.mjs';
 import { canonicalElectionTitle } from '../../lib/election-names.mjs';
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../../lib/person-name-artefacts.mjs';
-import { referenceOccupations, referenceOffices, referenceRelatives } from '../../lib/reference-person-facts.mjs';
+import { referenceDate as referenceDateOf, referenceOccupations, referenceOffices, referenceRelatives } from '../../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../../lib/wikidata-persons.mjs';
 import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../../lib/person-gender.mjs';
 import { recordPortrait } from '../../lib/person-portraits.mjs';
@@ -15,7 +15,7 @@ import { personReferenceNames } from '../../lib/person-reference-names.mjs';
 import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../../lib/person-address-ledger.mjs';
 import { isRetiredPersonId } from '@civgraph/core/retired-person-ids.mjs';
-import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../../lib/facts-model.mjs';
+import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel, tenureTitle } from '../../lib/facts-model.mjs';
 import { parseCsv } from '@civgraph/loader/ingest-registries.mjs';
 import { ROOT, GENERATED_AT, PERSON_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, formatYearRange, compactJoin, compactObject, slugify, normalizeName, mainElectionLayerId, interactiveLayerUrl, extractCandidates, candidateShare, mapToSortedArray } from './records.mjs';
@@ -174,7 +174,8 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   const factsModel = loadFactsModel(ROOT);
   const factsIndex = indexFactsModel(factsModel);
   const partyRegistry = /** @type {RegistryParty[]} */ (readJson('data/elections/parties/party_registry.json', { entities: [] }).entities || []);
-  const partySlugOf = browsePartySlugResolver(partyRegistry, partyNames, new Set(normalizeArray(partyRecords).map((p) => p.slug)));
+  const partyPages = new Set(normalizeArray(partyRecords).map((p) => p.slug));
+  const partySlugOf = browsePartySlugResolver(partyRegistry, partyNames, partyPages);
   const partyTitleOf = (/** @type {string} */ id) => normalizeArray(partyRecords).find((p) => p.slug === partySlugOf(id))?.title
     || partyRegistry.find((e) => e.id === id)?.name || id;
   const hopPages = loadHopPages();
@@ -289,6 +290,10 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
           person.elections.push(compactObject({
             ...context,
             party,
+            // The party page this contest opens, only where the wording alone would open another
+            // party's ("Republican" in the Dáil of 1923 is Sinn Féin): the link follows the record
+            // the results count the candidacy under, not the label.
+            partySlug: party && partyPages.has(candidate.partyId) && partyNames?.[normalizeName(party)] !== candidate.partyId ? candidate.partyId : undefined,
             // The label as printed (a newspaper's or report's) and the ballot paper description:
             // Browse shows them in its "As printed" column when the reader asks for it. An
             // inferred label carries its flag and evidence in both views.
@@ -450,32 +455,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   // Dates from published reference works (Boylan's Dictionary of Irish Biography), cited by
   // page, for people neither History of Parliament nor Wikidata dates.
   const referenceDates = readJson('data/elections/persons/reference-dates.json', { sources: {}, people: {} });
-  const referenceDate = (/** @type {string} */ personId, /** @type {string} */ field) => {
-    const r = referenceDates.people?.[personId];
-    const work = r && referenceDates.sources?.[r.source];
-    if (!r?.[field] || !work) return null;
-    const page = String(r.pages?.[field] || r.page || '');
-    // a journal article's work names its DOI (the journal-person-facts import); an online work
-    // without pages (History of Parliament's biographies) names the entry and its address instead
-    const at = page ? (/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`) : [r.entry, r.url].filter(Boolean).join(', ');
-    const edition = [work.edition, work.year].filter(Boolean).join(', ');
-    const book = `${work.title}${edition ? ` (${edition})` : ''}${at ? `, ${at}` : ''}${work.doi ? `, doi:${work.doi}` : ''}`;
-    // Elliott & Flackes dates are added only where a second source gives the same date
-    // (checkedAgainst); where the book is wrong (bookGives), the second sources are the
-    // citation and the book's reading is named beside them.
-    const checked = (r.checkedAgainst?.[field] || []).map((/** @type {{ title: string }} */ c) => c.title);
-    const cited = r.bookGives?.[field]
-      ? `${checked.join('; ')} (${book}, gives ${r.bookGives[field]})`
-      : [book, ...checked].join('; ');
-    // A date the owner settled against History of Parliament (hopGives, with preferOver) is shown in
-    // place of HoP's, and HoP's reading is named beside it (Duigenan: HoP "?1737", owner 12 Dec 2026).
-    const overHop = Boolean(r.preferOver?.[field] && r.hopGives?.[field]);
-    const source = overHop ? `${cited} (History of Parliament gives ${r.hopGives[field]})` : cited;
-    // A date the sources give only roughly (approx: Jackie Cahill's "c. 1963") is shown with "c.";
-    // an approx that names a year is the last year of a span (Anne Rabbitte's "c. 1970–73").
-    const approxTo = /^\d{4}$/.test(String(r.approx?.[field] ?? '')) ? String(r.approx[field]) : undefined;
-    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), overHop, approx: Boolean(r.approx?.[field]), approxTo, source };
-  };
+  const referenceDate = (/** @type {string} */ personId, /** @type {string} */ field) => referenceDateOf(referenceDates, personId, field);
   const officialProfiles = (/** @type {Set<string>} */ ids, /** @type {string} */ personId) => {
     const out = [];
     const seen = new Set();
@@ -570,7 +550,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     !life.source || life.source === 'Wikidata' ? wikidataLifeSource(life.qid, field, null) : { [`${field}Source`]: life.source });
   let withOfficial = 0;
   // A citation as the person page shows it: the work and page, and the link where there is one.
-  const shortCitation = (/** @type {{ title?: string, url?: string | null, page?: string | number | null }} */ c) => compactObject({ title: c.title, url: c.url || undefined, page: c.page || undefined });
+  const shortCitation = (/** @type {{ title?: string, url?: string | null, page?: string | number | null, readerNote?: string }} */ c) => compactObject({ title: c.title, url: c.url || undefined, page: c.page || undefined, note: c.readerNote || undefined });
   const personOffices = (/** @type {string | number} */ personId) => (factsIndex.tenuresByPerson.get(String(personId)) || []).map((t) => {
     // an office or institution the model lacks: every field reads as missing (and an office with no
     // institution finds none)
@@ -578,7 +558,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const institution = factsIndex.institutionById.get(/** @type {string} */ (office.institution)) || /** @type {Partial<import('../../lib/facts-model.mjs').Institution>} */ ({});
     return compactObject({
       officeSlug: t.officeId,
-      office: office.name || t.officeId,
+      office: tenureTitle(office.name || t.officeId, t),
       institution: institution.name,
       start: t.start, end: t.end,
       held: formatSpan(t.start, t.end, { startBy: t.startBy, stillInPostOn: t.stillInPostOn }),

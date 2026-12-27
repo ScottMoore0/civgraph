@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
+import { decodePage } from '../../lib/decode-page.mjs';
+import { titleCaseName } from '../../lib/title-case-name.mjs';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -859,7 +861,7 @@ function buildHistoricalAssemblyHtmlInterests(inventoryRecords, sourceIdByInvent
   for (const record of htmlRecords) {
     const fullPath = path.join(ROOT, record.localPath || '');
     if (!existsSync(fullPath)) continue;
-    const html = readFileSync(fullPath, 'utf8');
+    const html = decodePage(readFileSync(fullPath));
     const sourceRecordId = sourceIdByInventoryUrl.get(record.url) || sourceIdByInventoryUrl.get(record.finalUrl) || `ni-register:assembly:html:${shortHash(record.url)}`;
     const rows = extractAssemblyHtmlRows(html, record, sourceRecordId);
     for (const row of rows) {
@@ -1042,7 +1044,7 @@ function isPdfBoilerplateLine(text, editionDate) {
   if (!normalized) return true;
   if (/^\d+$/.test(normalized)) return true;
   if (/^parsing for Object Streams$/i.test(normalized)) return true;
-  if (/^Register of Members[?'’] Interests(?:\s*[?-]\s*(?:Sixth|First|Second|Third|Fourth|Fifth|Seventh|Eighth|Ninth|Tenth) Edition)?$/i.test(normalized)) return true;
+  if (/^Register of Members[?'’] Interests(?:\s*[?–-]\s*(?:Sixth|First|Second|Third|Fourth|Fifth|Seventh|Eighth|Ninth|Tenth) Edition)?$/i.test(normalized)) return true;
   if (/^Register of Members' Interests$/i.test(normalized)) return true;
   if (/^(Sixth|First|Second|Third|Fourth|Fifth|Seventh|Eighth|Ninth|Tenth) Edition$/i.test(normalized)) return true;
   if (/^SESSION\s+\d{4}\/\d{4}$/i.test(normalized)) return true;
@@ -1089,7 +1091,7 @@ function parsePdfCategoryHeading(lines, index) {
 function normalizePdfKnownCategory(category, number) {
   const value = normalizeCategory(category)
     .replace(/\bDonat ions\b/gi, 'Donations')
-    .replace(/[�]/g, "'")
+    .replace(/[�\u2019]/g, "'")
     .replace(/\s+/g, ' ')
     .replace(/[.]+$/g, '')
     .trim();
@@ -1137,6 +1139,8 @@ function extractPdfPages(fullPath) {
   const result = spawnSync(python, [PDF_TEXT_SCRIPT, fullPath], {
     cwd: ROOT,
     encoding: 'utf8',
+    // Python on Windows writes to a pipe in the system's code page: every fada and dash was lost.
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
     maxBuffer: 128 * 1024 * 1024
   });
   if (result.error) throw result.error;
@@ -1335,7 +1339,7 @@ function normalizeKnownAssemblyCategory(text) {
     .replace(/^\d+[.)]?\s*/, '')
     .replace(/^[a-z][.)]\s*/i, '')
     .replace(/\bDonat ions\b/gi, 'Donations')
-    .replace(/[�]/g, "'")
+    .replace(/[�\u2019]/g, "'")
     .replace(/[.]+$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -1577,16 +1581,6 @@ function decodeEntities(value) {
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, number) => String.fromCodePoint(Number(number)))
     .replace(/&([a-z]+);/gi, (match, name) => Object.hasOwn(named, name.toLowerCase()) ? /** @type {string} hasOwn checked it */ (named[name.toLowerCase()]) : match);
-}
-
-/** @param {unknown} value */
-function titleCaseName(value) {
-  return cleanText(value)
-    .toLowerCase()
-    .replace(/\b([a-z])/g, (match) => match.toUpperCase())
-    .replace(/\bMc([a-z])/g, (_, char) => `Mc${char.toUpperCase()}`)
-    .replace(/\bO'([a-z])/g, (_, char) => `O'${char.toUpperCase()}`)
-    .replace(/\b(Mla|Mp|Obe|Mbe|Qpm|Kc|Pc)\b/g, (match) => match.toUpperCase());
 }
 
 /** @param {unknown} value */

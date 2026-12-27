@@ -25,6 +25,7 @@ import os, sys, json, glob, collections, csv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import person_join_rule  # noqa: E402
 import published_person_ids  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 # Record build paths (scripts/records/paths.py): the legacy locations unless CIVGRAPH_BUILD_DIR is set.
@@ -163,6 +164,10 @@ def main():
     for r in under[:10]:
         print(f"    {str(r['personId']):>15} {r['name'][:26]:26}  {r['reasons']}")
     print(f"\n  wrote {OUT}")
+    # The rule for joining people (person_join_rule.py): a new join that fails it stops the step here,
+    # before the published-ids gate passes and lets the snapshot of the registry before go.
+    if person_join_rule.gate(REPO, META):
+        sys.exit(1)
     gate_published_ids()
 
 

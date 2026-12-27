@@ -24,7 +24,8 @@
 #
 # Order: refuse uncommitted changes; decide the path (scripts/publish/publish-path.mjs).
 #   full: build the records database for HEAD, or reuse the build in place when its inputs manifest
-#         equals the inputs now (scripts/publish/records-freshness.mjs); load the delta into D1; start
+#         equals the inputs now (scripts/publish/records-freshness.mjs); list everyone whose record gains
+#         or loses a candidacy (scripts/publish/candidacy-changes.mjs); load the delta into D1; start
 #         the safe verify of the live database in the background; rebuild and check the Elections
 #         app's extracts and upload them to R2 if their manifest changed; push, so the Pages build
 #         that switches the Functions finds its tables already loaded; record the pushed commit as
@@ -96,6 +97,9 @@ aborted() {
   summary
   echo "$(date -u +%FT%TZ) $(git rev-parse --short HEAD) $(( $(date +%s) - started ))s${DRY:+ dry-run} $ROUTE aborted:$1 verify:${VERIFY%% *}" >> "$WORK/publish.log"
 }
+# Did GitHub's last test run on main pass? A warning only (scripts/check/github-run.mjs; it had failed
+# for a month before anyone knew): the publish goes on whatever the answer, or without one.
+node scripts/check/github-run.mjs || true
 stage start ${DRY:+--dry}
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
@@ -138,6 +142,13 @@ else
     grep -iE '^records:build|warning' "$WORK/records-build.log" | head -8
     RECORDS=built
   fi
+  # Everyone whose record gains or loses a candidacy against the live site, before anything is loaded
+  # (scripts/publish/candidacy-changes.mjs; owner's rule of 23 Dec 2026: a list before every publish).
+  stamp "== people whose candidacies change"
+  if node scripts/publish/candidacy-changes.mjs --out "$WORK/candidacy-changes.csv" > "$WORK/candidacy-changes.log" 2>&1; then cat "$WORK/candidacy-changes.log"
+  elif [ -n "$DRY" ]; then echo "(dry run) FAIL: no list of the people whose candidacies change; a real publish would abort:"; tail -8 "$WORK/candidacy-changes.log"
+  else echo "ABORT: no list of the people whose candidacies change (nothing loaded):"; tail -8 "$WORK/candidacy-changes.log"; aborted aborted-before-load; exit 1; fi
+
   stage to built
 
   stamp "== D1 (records, maps and catalogue included)"

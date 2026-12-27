@@ -62,7 +62,7 @@ function addBibliographyReferences(refs, bodySlug, date, scope) {
       source: v.publisher,
       role: refs.length ? 'corroboration' : 'result-source',
       scope: scope || '',
-      note: `Printed source, ${v.year}. ${r.section}. Not reproduced here; consult the volume.`,
+      note: `Printed source${v.year ? `, ${v.year}` : ''}. ${r.section}. Not reproduced here; consult the volume.`,
     });
   }
 }
@@ -430,6 +430,8 @@ function derivedElectionReferenceUrl(election, detail) {
     return wikiUrl(`${year} United Kingdom general election in Northern Ireland`);
   }
   if (bodySlug === 'local-government') {
+    // A by-election is not in the article on a year's local elections, and most years have none.
+    if (/by-election/i.test(title)) return null;
     if (/northern ireland/i.test(body) || /Northern Ireland/i.test(title)) return wikiUrl(`${year} Northern Ireland local elections`);
     return wikiUrl(`${year} Irish local elections`);
   }

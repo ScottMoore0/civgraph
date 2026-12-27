@@ -1,6 +1,8 @@
 // A statistic's strip under the map and its facts on the Details page (packages/map/src/views/).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseCsv } from '@civgraph/core/csv.mjs';
 import { statisticFactsHtml } from '@civgraph/map/views/statistic-details.mjs';
 import { shortLimits, statisticFlag, statisticKeyHtml, statisticStripHtml } from '@civgraph/map/views/statistic-strip.mjs';
 
@@ -43,6 +45,44 @@ test('an age limit, a new question or an estimate is a word on the strip, and th
   assert.equal(flag('Aged 16–74', true), 'Aged 16–74, estimate');
   const key = statisticKeyHtml(stat);
   for (const part of ['Homes with no car, 2021', '&lt;10%', '10%+', 'No figure', 'Moved from wards by population.', 'NISRA']) assert.ok(key.includes(part), part);
+});
+
+test('printed figures that look wrong are fields and a small table, in the key and on the Details page', () => {
+  const entry = { noteFields: [['boundaries', '1929'], ['notOnMap', 'Larne']], noteTable: { of: 'Electors', columns: ['asPrinted', 'calculated', '1965'], rows: [['Antrim', '554', '544', '']] } };
+  const expected = ['<dt>Boundaries</dt><dd>1929</dd>', '<dt>Not on the map</dt><dd>Larne</dd>', '<caption>Electors</caption>', '<th scope="col">As printed</th><th scope="col">Calculated by Civgraph</th><th scope="col">1965</th>', '<th scope="row">Antrim</th><td>554</td><td>544</td><td>–</td>'];
+  const details = statisticFactsHtml(entry, { boundaries: [], licence: null, notes: [], files: [] });
+  const key = statisticKeyHtml({ ...stat, noteFacts: entry });
+  for (const part of expected) { assert.ok(details.includes(part), part); assert.ok(key.includes(part), part); }
+  assert.ok(!statisticKeyHtml(stat).includes('statistic-note'));
+});
+
+test('a map that leaves areas blank says how many, and why, as the owner approved (27 Dec 2026)', () => {
+  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+  const entry = (part, id) => JSON.parse(read(`data/database/data-entries/${part}.json`)).dataEntries.find((e) => e.id === id);
+  const key = (part, id) => statisticKeyHtml({ ...stat, noteFacts: entry(part, id) });
+  for (const [part, id, field, value] of [
+    ['history-1821-1831', 'ireland-1821-population-density-parish', 'Blank', '181 of 2,422 parishes'],
+    ['history-1821-1831', 'ireland-1831-population-density-parish', 'Blank', '97 of 2,422 parishes'],
+    ['history-1659', 'ireland-1659-people-returned-parish', 'No return', 'Cavan, Galway, Mayo, Tyrone, Wicklow; parts of Cork and Meath'],
+    ['history-1926', 'roi-1926-aged-65-returns-ded', 'Age not known', '120,531 people'],
+    ['history-1926', 'roi-1926-under-15-returns-ded', 'Against the printed county figures', '0.27 points lower on average'],
+  ]) assert.ok(key(part, id).includes(`<dt>${field}</dt><dd>${value}</dd>`), `${id}: ${field}`);
+  // The count is the table's own: a parish with a figure has a row.
+  for (const id of ['ireland-1821-population-density-parish', 'ireland-1831-population-density-parish']) {
+    const { csv, noteFields } = entry('history-1821-1831', id);
+    assert.equal(noteFields.find(([field]) => field === 'blank')[1], `${2422 - parseCsv(read(csv)).rows.length} of 2,422 parishes`);
+  }
+});
+
+test('the 1961 rates beside the printed ones are worked out from the table', () => {
+  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+  const { noteTable } = JSON.parse(read('data/database/data-entries/census-seats.json')).dataEntries.find((e) => e.id === 'ni-1961-parliamentary-electors-stormont');
+  const table = parseCsv(read('data/census/derived/ni-1961-stormont-constituency.csv')).rows;
+  for (const [name, printed, calculated] of noteTable.rows) {
+    const row = table.find((r) => r.Geography === name);
+    assert.equal(row.Residence_per_1000, printed);
+    assert.equal(String(Math.round(row.Electors_residence / row.Persons * 1000)), calculated);
+  }
 });
 
 test('the Details page links every boundary map, the source table, the licence and the figures', () => {

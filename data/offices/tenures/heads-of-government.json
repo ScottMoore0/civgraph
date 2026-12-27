@@ -1,0 +1,2263 @@
+{
+ "schemaVersion": 1,
+ "description": "The heads of government and the Presidents of Ireland from the start: the President of Dáil Éireann (1919-22), the Chairman of the Provisional Government (1922), the President of the Executive Council (1922-37), the Taoiseach to 1987, the President of Ireland and the Prime Minister of Northern Ireland. The Taoisigh of 1987-97 are in journal-articles.json and ireland.json, those from 1997 in ireland-governments.json. Each term rests on two sources, cited. Facts only. Written by scripts/ingest/facts/import_heads_of_government.py. Schema: data/schemas/tenures.schema.json.",
+ "tenures": [
+  {
+   "id": "ie-president-dail-eireann:101817:1919-01-22",
+   "personId": "101817",
+   "officeId": "ie-president-dail-eireann",
+   "start": "1919-01-22",
+   "startPrecision": "day",
+   "end": "1919-04-01",
+   "endPrecision": "day",
+   "began": "acting",
+   "ended": "resigned",
+   "note": "Elected without a division as acting President.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 22 January 1919: Dáil Ministry",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-01-22/7/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 April 1919: Resignation of Ministry",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-04-01/25/",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "ie-president-dail-eireann:112666:1919-04-01",
+   "personId": "112666",
+   "officeId": "ie-president-dail-eireann",
+   "start": "1919-04-01",
+   "startPrecision": "day",
+   "end": "1922-01-09",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Elected without a division on 1 April 1919 and again on 26 August 1921. Resigned on 9 January 1922; the motion to re-elect him was lost by 60 votes to 58.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 April 1919: Election of President of Dáil",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-04-01/26/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 August 1921: Election of President",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1921-08-26/3/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 January 1922: Resignation of President de Valera",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-01-09/2/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "Meehan, Ciara, 'Constructing the Irish Presidency: The Early Incumbents, 1938–1973', Irish Political Studies 27(4) (2012), pp. 559-575",
+     "page": "570",
+     "url": "https://doi.org/10.1080/07907184.2012.734448",
+     "fact": "07907184.2012.734448#22@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "ie-president-dail-eireann:105038:1922-01-10",
+   "personId": "105038",
+   "officeId": "ie-president-dail-eireann",
+   "start": "1922-01-10",
+   "startPrecision": "day",
+   "end": "1922-08-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "note": "Elected without a division.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 January 1922: Election of President",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-01-10/2/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "Hogan, David, 'Dail Eireann', Parliamentary Affairs VIII(2) (1954), pp. 215-229",
+     "page": "224",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a053041",
+     "fact": "oxfordjournals.pa.a053041#46@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Kenny, Colum, '\"As if by magic\"?: Arthur Griffith's \"Surrender\" of the Presidency of Sinn Féin to Eamon de Valera in 1917', Éire-Ireland 52(3-4) (2017), pp. 190-211",
+     "page": "210",
+     "url": "https://doi.org/10.1353/eir.2017.0027",
+     "fact": "eir.2017.0027#5@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "ie-president-dail-eireann:100052:1922-09-09",
+   "personId": "100052",
+   "officeId": "ie-president-dail-eireann",
+   "start": "1922-09-09",
+   "startPrecision": "day",
+   "end": "1922-12-06",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "office-abolished",
+   "note": "Elected without a division.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 September 1922: Election of President",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-09-09/4/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Constitution of the Irish Free State (Saorstát Éireann) Act, 1922",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/html",
+     "note": "in operation from 6 December 1922"
+    }
+   ]
+  },
+  {
+   "id": "ie-provisional-government-1922-chairman:102255:1922-01-16",
+   "personId": "102255",
+   "officeId": "ie-provisional-government-1922-chairman",
+   "start": "1922-01-16",
+   "startPrecision": "day",
+   "end": "1922-08-22",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "died",
+   "note": "The Provisional Government was elected on 14 January 1922; it took office and held its first meeting on 16 January 1922.",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Collins.D.1919-01-21); a member of the Dáil elected in 1921 and 1922, the only one of the name",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "407",
+     "note": "page image"
+    },
+    {
+     "kind": "academic",
+     "title": "Regan, John M., 'The politics of reaction: the dynamics of treatyite government and policy, 1922–33', Irish Historical Studies 30(120) (1997), pp. 542-563",
+     "page": "550",
+     "url": "https://doi.org/10.1017/s0021121400013444",
+     "note": "gives 14 January 1922"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Chairman of the Provisional Government of the Irish Free State\"",
+     "url": "https://en.wikipedia.org/wiki/Chairman_of_the_Provisional_Government_of_the_Irish_Free_State",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "McColgan, John, 'Implementing the 1921 treaty: Lionel Curtis and constitutional procedure', Irish Historical Studies 20(79) (1977), pp. 312-333",
+     "page": "326",
+     "url": "https://doi.org/10.1017/s0021121400024299",
+     "fact": "s0021121400024299#7"
+    },
+    {
+     "kind": "academic",
+     "title": "Gibbons, Ivan, 'The British Labour Party and the Establishment of the Irish Free State, 1918–1924' (2015)",
+     "page": "120",
+     "url": "https://doi.org/10.1057/9781137444080",
+     "fact": "9781137444080#50@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Kenny, Colum, '\"As if by magic\"?: Arthur Griffith's \"Surrender\" of the Presidency of Sinn Féin to Eamon de Valera in 1917', Éire-Ireland 52(3-4) (2017), pp. 190-211",
+     "page": "210",
+     "url": "https://doi.org/10.1353/eir.2017.0027",
+     "fact": "eir.2017.0027#6@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "ie-provisional-government-1922-chairman:100052:1922-08",
+   "personId": "100052",
+   "officeId": "ie-provisional-government-1922-chairman",
+   "start": "1922-08",
+   "startPrecision": "month",
+   "end": "1922-12-06",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "office-abolished",
+   "note": "Acting chairman after the death of Michael Collins on 22 August 1922.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "newspaper",
+     "title": "Strabane Chronicle, 26 August 1922, p. 3",
+     "publisher": "Strabane Chronicle",
+     "url": null,
+     "page": "3"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Chairman of the Provisional Government of the Irish Free State\"",
+     "url": "https://en.wikipedia.org/wiki/Chairman_of_the_Provisional_Government_of_the_Irish_Free_State",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Constitution of the Irish Free State (Saorstát Éireann) Act, 1922",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/html",
+     "note": "in operation from 6 December 1922"
+    }
+   ]
+  },
+  {
+   "id": "ie-president-executive-council:100052:1922-12-06",
+   "personId": "100052",
+   "officeId": "ie-president-executive-council",
+   "start": "1922-12-06",
+   "startPrecision": "day",
+   "end": "1932-03-09",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 6 December 1922 without a division; on 19 September 1923 without a division; on 23 June 1927 by 68 votes to 22; on 11 October 1927 by 76 votes to 70; on 2 April 1930 by 80 votes to 65.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 December 1922: Election of President",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-12-06/5/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 19 September 1923: Nomination of President",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1923-09-19/6/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 23 June 1927, vote 1: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/5/1927-06-23/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 11 October 1927, vote 1: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/6/1927-10-11/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 2 April 1930, vote 3: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/6/1930-04-02/vote_3",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1932: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1932-03-09/7/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "Cohan, A. S.; Mckinlay, R. D., 'The Used Vote and Electoral Outcomes: The Irish General Election of 1977', British Journal of Political Science 8(4) (1978), pp. 492-498",
+     "page": "498",
+     "url": "https://doi.org/10.1017/s0007123400001526",
+     "fact": "S0007123400001526#14@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Cohan, A. S., 'Career Patterns in the Irish Political Elite', British Journal of Political Science 3(2) (1973), pp. 213-228",
+     "page": "221",
+     "url": "https://doi.org/10.1017/s0007123400007791",
+     "fact": "S0007123400007791#3@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#2@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#30@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#1@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "'The Irish general election of 1957', Parliamentary Affairs (1956)",
+     "page": "354",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054450",
+     "fact": "oxfordjournals.pa.a054450#24@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Ward, Alan J., 'Challenging the British Constitution: The Irish Free State Constitution and the External Minister', Parliamentary History 9(1) (1990), pp. 116-128",
+     "page": "124",
+     "url": "https://doi.org/10.1111/j.1750-0206.1990.tb00555.x",
+     "fact": "j.1750-0206.1990.tb00555.x#7@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "ie-president-executive-council:112666:1932-03-09",
+   "personId": "112666",
+   "officeId": "ie-president-executive-council",
+   "start": "1932-03-09",
+   "startPrecision": "day",
+   "end": "1937-12-29",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "office-abolished",
+   "note": "Nominated by Dáil Éireann on 9 March 1932 by 81 votes to 68; on 8 February 1933 by 82 votes to 54; on 21 July 1937 by 82 votes to 52.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 9 March 1932, vote 2: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/7/1932-03-09/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 8 February 1933, vote 1: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/8/1933-02-08/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 21 July 1937, vote 1: Election of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/9/1937-07-21/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Bunreacht na hÉireann",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+     "note": "in operation from 29 December 1937"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#5@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Kissane, Bill, 'Majority rule and the stabilisation of democracy in the Irish free state∗', Irish Political Studies 13(1) (1998), pp. 1-24",
+     "page": "4",
+     "url": "https://doi.org/10.1080/07907189808406581",
+     "fact": "07907189808406581#5@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Kissane, Bill, 'Democratic Consolidation and Government Changeover in the Irish Free State', Commonwealth & Comparative Politics 39(1) (2001), pp. 1-22",
+     "page": "19",
+     "url": "https://doi.org/10.1080/713999536",
+     "fact": "713999536#13@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Bromage, Arthur W.; Bromage, Mary C., 'The Vocational Senate in Ireland', American Political Science Review 34(3) (1940), pp. 519-538",
+     "page": "521",
+     "url": "https://doi.org/10.2307/1949357",
+     "fact": "1949357#38@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:112666:1937-12-29",
+   "personId": "112666",
+   "officeId": "taoiseach",
+   "start": "1937-12-29",
+   "startPrecision": "day",
+   "end": "1948-02-18",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "note": "President of the Executive Council until the Constitution came into operation on 29 December 1937. Nominated by Dáil Éireann on 30 June 1938 by 75 votes to 45; on 1 July 1943 by 67 votes to 37; on 9 June 1944 by 81 votes to 37.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Bunreacht na hÉireann",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+     "note": "in operation from 29 December 1937"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 30 June 1938, vote 1: Election of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/10/1938-06-30/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 1 July 1943, vote 1: Election of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/11/1943-07-01/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 9 June 1944, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/12/1944-06-09/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 February 1948: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/12/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "'Ireland: The general election', The Round Table 38(150) (1948), pp. 597-601",
+     "page": "601",
+     "url": "https://doi.org/10.1080/00358534808451503",
+     "fact": "00358534808451503#18@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#8@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100062:1948-02-18",
+   "personId": "100062",
+   "officeId": "taoiseach",
+   "start": "1948-02-18",
+   "startPrecision": "day",
+   "end": "1951-06-13",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 18 February 1948 by 75 votes to 68.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 18 February 1948, vote 2: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/13/1948-02-18/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 February 1948: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/12/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 13 June 1951: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "'Ireland: The general election', The Round Table 38(150) (1948), pp. 597-601",
+     "page": "601",
+     "url": "https://doi.org/10.1080/00358534808451503",
+     "fact": "00358534808451503#17@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#31@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#3@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "'The Irish general election of 1957', Parliamentary Affairs (1956)",
+     "page": "355",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054450",
+     "fact": "oxfordjournals.pa.a054450#19@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:112666:1951-06-13",
+   "personId": "112666",
+   "officeId": "taoiseach",
+   "start": "1951-06-13",
+   "startPrecision": "day",
+   "end": "1954-06-02",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 13 June 1951 by 74 votes to 69.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "416",
+     "note": "page image; prints 72 votes to 69"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 13 June 1951, vote 2: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/14/1951-06-13/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 13 June 1951: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 June 1954: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#12@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#32@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#4@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Hogan, David, 'Dail Eireann', Parliamentary Affairs VIII(2) (1954), pp. 215-229",
+     "page": "229",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a053041",
+     "fact": "oxfordjournals.pa.a053041#51@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "'The Irish general election of 1957', Parliamentary Affairs (1956)",
+     "page": "355",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054450",
+     "fact": "oxfordjournals.pa.a054450#21@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100062:1954-06-02",
+   "personId": "100062",
+   "officeId": "taoiseach",
+   "start": "1954-06-02",
+   "startPrecision": "day",
+   "end": "1957-03-20",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 2 June 1954 by 79 votes to 66.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 2 June 1954, vote 2: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/15/1954-06-02/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 June 1954: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 March 1957: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/8/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "Laver, Michael; Higgins, Michael D., 'Coalition or Fianna Fail? The politics of inter-party government in Ireland', Coalitional Behaviour in Theory and Practice (1986), pp. 171-197",
+     "page": "172",
+     "url": "https://doi.org/10.1017/cbo9780511898389.009",
+     "fact": "cbo9780511898389.009#97@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#33@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#5@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "'The Irish general election of 1957', Parliamentary Affairs (1956)",
+     "page": "355",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054450",
+     "fact": "oxfordjournals.pa.a054450#20@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:112666:1957-03-20",
+   "personId": "112666",
+   "officeId": "taoiseach",
+   "start": "1957-03-20",
+   "startPrecision": "day",
+   "end": "1959-06-23",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Nominated by Dáil Éireann on 20 March 1957 by 78 votes to 53.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 20 March 1957, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/16/1957-03-20/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 March 1957: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/8/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1959: Resignation of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1959-06-23/2/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#14@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#6@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:112669:1959-06-23",
+   "personId": "112669",
+   "officeId": "taoiseach",
+   "start": "1959-06-23",
+   "startPrecision": "day",
+   "end": "1966-11-10",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Nominated by Dáil Éireann on 23 June 1959 by 75 votes to 51; on 11 October 1961 by 72 votes to 68; on 21 April 1965 by 72 votes to 67.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 23 June 1959, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/16/1959-06-23/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 11 October 1961, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/17/1961-10-11/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 21 April 1965, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/18/1965-04-21/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 November 1966: Resignation of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1966-11-10/2/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "Cohan, A. S., 'Career Patterns in the Irish Political Elite', British Journal of Political Science 3(2) (1973), pp. 213-228",
+     "page": "218",
+     "url": "https://doi.org/10.1017/s0007123400007791",
+     "fact": "S0007123400007791#6@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Campbell, Sarah, 'New Nationalism? The S.D.L.P. and the creation of a socialist and labour party in Northern Ireland, 1969–75', Irish Historical Studies 38(151) (2013), pp. 422-438",
+     "page": "425",
+     "url": "https://doi.org/10.1017/s0021121400001577",
+     "fact": "S0021121400001577#8@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#15@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#34@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#7@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Garvin, Tom, 'The growth of faction in the Fianna Fail party, 1966–1980', Parliamentary Affairs XXXIV(1) (1981), pp. 110-123",
+     "page": "114",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054180",
+     "fact": "oxfordjournals.pa.a054180#9@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Jones, David Seth, 'Divisions within the Irish Government Over Land-Distribution Policy, 1940–70', Éire-Ireland 36(3-4) (2001), pp. 83-110",
+     "page": "95",
+     "url": "https://doi.org/10.1353/eir.2001.0017",
+     "fact": "eir.2001.0017#44@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100197:1966",
+   "personId": "100197",
+   "officeId": "taoiseach",
+   "start": "1966-11-10",
+   "startPrecision": "day",
+   "end": "1973-03-14",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 10 November 1966 by 71 votes to 64; on 2 July 1969 by 74 votes to 66.",
+   "matchedBy": "name, dates and party/body; the only record whose career spans the date",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 10 November 1966, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/18/1966-11-10/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 2 July 1969, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/19/1969-07-02/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 March 1973: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1973-03-14/10/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 319",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "319",
+     "citation": "Elliott & Flackes (1999), p. 319",
+     "fact": "dC-0184"
+    },
+    {
+     "kind": "academic",
+     "title": "Cohan, A. S., 'Career Patterns in the Irish Political Elite', British Journal of Political Science 3(2) (1973), pp. 213-228",
+     "page": "224",
+     "url": "https://doi.org/10.1017/s0007123400007791",
+     "fact": "S0007123400007791#7@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O’Malley, Eoin; Murphy, Gary, 'The leadership difference? Context and choice in Fianna Fáil’s party leadership', Irish Political Studies 32(1) (2017), pp. 118-140",
+     "page": "123",
+     "url": "https://doi.org/10.1080/07907184.2016.1271328",
+     "fact": "07907184.2016.1271328#6@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#8@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Garvin, Tom, 'The growth of faction in the Fianna Fail party, 1966–1980', Parliamentary Affairs XXXIV(1) (1981), pp. 110-123",
+     "page": "115",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054180",
+     "fact": "oxfordjournals.pa.a054180#12@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100143:1973",
+   "personId": "100143",
+   "officeId": "taoiseach",
+   "start": "1973-03-14",
+   "startPrecision": "day",
+   "end": "1977-07-05",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 14 March 1973 by 72 votes to 70.",
+   "matchedBy": "name, dates and party/body; the only record whose career spans the date",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 14 March 1973, vote 2: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/20/1973-03-14/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 5 July 1977: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-07-05/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 217",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "217",
+     "citation": "Elliott & Flackes (1999), p. 217",
+     "fact": "dB-0046"
+    },
+    {
+     "kind": "academic",
+     "title": "Cohan, A. S., 'Continuity and Change in the Irish Political Elite: A Comment on the 1973 Elections', British Journal of Political Science 4(2) (1974), pp. 250-252",
+     "page": "251",
+     "url": "https://doi.org/10.1017/s0007123400009509",
+     "fact": "S0007123400009509#14@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#18@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#9@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100197:1977",
+   "personId": "100197",
+   "officeId": "taoiseach",
+   "start": "1977-07-05",
+   "startPrecision": "day",
+   "end": "1979-12-11",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Nominated by Dáil Éireann on 5 July 1977 by 82 votes to 61.",
+   "matchedBy": "name, dates and party/body; the one fitting record with official identifiers",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 5 July 1977, vote 2: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/21/1977-07-05/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 December 1979: Resignation of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1979-12-11/2/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 319",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "319",
+     "citation": "Elliott & Flackes (1999), p. 319",
+     "fact": "dC-0184"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Cornelius, 'Notes on Recent Elections The Irish general elections of 1981 and 1982', Electoral Studies 1(3) (1982), pp. 363-374",
+     "page": "366",
+     "url": "https://doi.org/10.1016/0261-3794(82)90225-6",
+     "fact": "0261-3794%2882%2990225-6#2"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#19@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#10@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Garvin, Tom, 'The growth of faction in the Fianna Fail party, 1966–1980', Parliamentary Affairs XXXIV(1) (1981), pp. 110-123",
+     "page": "115",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054180",
+     "fact": "oxfordjournals.pa.a054180#13@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100435:1979-12",
+   "personId": "100435",
+   "officeId": "taoiseach",
+   "start": "1979-12-11",
+   "startPrecision": "day",
+   "end": "1981-06-30",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 11 December 1979 by 82 votes to 62.",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Charles-J-Haughey.D.1957-03-20); stage-5 matcher",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image; prints 12 December 1979"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 December 1979: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1979-12-11/5/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 30 June 1981: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Cornelius, 'Notes on Recent Elections The Irish general elections of 1981 and 1982', Electoral Studies 1(3) (1982), pp. 363-374",
+     "page": "366",
+     "url": "https://doi.org/10.1016/0261-3794(82)90225-6",
+     "fact": "0261-3794%2882%2990225-6#3"
+    },
+    {
+     "kind": "official",
+     "title": "Houses of the Oireachtas open data: members of the 21 Dáil and their offices",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=21&limit=400",
+     "accessed": "2026-12-17",
+     "fact": "0261-3794%2882%2990225-6#3",
+     "note": "second source checking a medium-confidence fact: Charles J. Haughey, Taoiseach from 11 Dec 1979"
+    },
+    {
+     "kind": "academic",
+     "title": "O’Malley, Eoin, 'Ministerial Selection in Ireland: Limited Choice in a Political Village', Irish Political Studies 21(3) (2006), pp. 319-336",
+     "page": "327",
+     "url": "https://doi.org/10.1080/07907180600886369",
+     "fact": "07907180600886369#11@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#11@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Garvin, Tom, 'The growth of faction in the Fianna Fail party, 1966–1980', Parliamentary Affairs XXXIV(1) (1981), pp. 110-123",
+     "page": "112",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054180",
+     "fact": "oxfordjournals.pa.a054180#3@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:109291:1981-06",
+   "personId": "109291",
+   "officeId": "taoiseach",
+   "start": "1981-06-30",
+   "startPrecision": "day",
+   "end": "1982-03-09",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 30 June 1981 by 81 votes to 78.",
+   "matchedBy": "name, dates and body",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 30 June 1981, vote 2: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/22/1981-06-30/vote_2",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1982: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-09/8/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 259",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "259",
+     "citation": "Elliott & Flackes (1999), p. 259",
+     "fact": "dB-0229"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Cornelius, 'Notes on Recent Elections The Irish general elections of 1981 and 1982', Electoral Studies 1(3) (1982), pp. 363-374",
+     "page": "367",
+     "url": "https://doi.org/10.1016/0261-3794(82)90225-6",
+     "fact": "0261-3794%2882%2990225-6#15"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Cornelius, 'The Irish general election (November 1982)', Electoral Studies 2(2) (1983), pp. 171-175",
+     "page": "173",
+     "url": "https://doi.org/10.1016/0261-3794(83)90061-6",
+     "fact": "0261-3794%2883%2990061-6#20"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#20@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O’Malley, Eoin, 'Ministerial Selection in Ireland: Limited Choice in a Political Village', Irish Political Studies 21(3) (2006), pp. 319-336",
+     "page": "327",
+     "url": "https://doi.org/10.1080/07907180600886369",
+     "fact": "07907180600886369#10@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#35@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#12@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "'The 1981 Irish general election', Parliamentary Affairs (1982)",
+     "page": "56",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054291",
+     "fact": "oxfordjournals.pa.a054291#69@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:100435:1982-03-09",
+   "personId": "100435",
+   "officeId": "taoiseach",
+   "start": "1982-03-09",
+   "startPrecision": "day",
+   "end": "1982-12-14",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 9 March 1982 by 86 votes to 79.",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Charles-J-Haughey.D.1957-03-20); stage-5 matcher",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 9 March 1982, vote 1: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/23/1982-03-09/vote_1",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 December 1982: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-12-14/14/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Cornelius, 'Notes on Recent Elections The Irish general elections of 1981 and 1982', Electoral Studies 1(3) (1982), pp. 363-374",
+     "page": "368",
+     "url": "https://doi.org/10.1016/0261-3794(82)90225-6",
+     "fact": "0261-3794%2882%2990225-6#22"
+    },
+    {
+     "kind": "academic",
+     "title": "Gallagher, Tom, 'European elections: Ireland', West European Politics 5(4) (1982), pp. 141-145",
+     "page": "143",
+     "url": "https://doi.org/10.1080/01402388208424391",
+     "fact": "01402388208424391#9@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#21@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Weeks, Liam, 'We Don’t Like (to) Party. A Typology of Independents in Irish Political Life, 1922–2007', Irish Political Studies 24(1) (2009), pp. 1-27",
+     "page": "7",
+     "url": "https://doi.org/10.1080/07907180802551068",
+     "fact": "07907180802551068#36@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#13@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "taoiseach:109291:1982-12",
+   "personId": "109291",
+   "officeId": "taoiseach",
+   "start": "1982-12-14",
+   "startPrecision": "day",
+   "end": "1987-03-10",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "note": "Nominated by Dáil Éireann on 14 December 1982 by 85 votes to 79.",
+   "matchedBy": "name, dates and body",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'Selecting a Prime Minister: the Irish experience', Parliamentary Affairs 37(1) (1984), pp. 403-417",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051953",
+     "page": "417",
+     "note": "page image"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann division, 14 December 1982, vote 3: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://data.oireachtas.ie/ie/oireachtas/division/house/dail/24/1982-12-14/vote_3",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 March 1987: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-10/11/",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 259",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "259",
+     "citation": "Elliott & Flackes (1999), p. 259",
+     "fact": "dB-0229"
+    },
+    {
+     "kind": "academic",
+     "title": "Farrell, David M., 'The Irish general election of 1987', Electoral Studies 6(2) (1987), pp. 160-163",
+     "page": "160",
+     "url": "https://doi.org/10.1016/0261-3794(87)90024-2",
+     "fact": "0261-3794%2887%2990024-2#15"
+    },
+    {
+     "kind": "academic",
+     "title": "Sinnott, Richard, 'The general election in the Republic; 17 February, 1987', Irish Political Studies 2(1) (1987), pp. 115-124",
+     "url": "https://doi.org/10.1080/07907188708406442",
+     "fact": "07907188708406442#24"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "134",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#22@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "O’Malley, Eoin; Murphy, Gary, 'The leadership difference? Context and choice in Fianna Fáil’s party leadership', Irish Political Studies 32(1) (2017), pp. 118-140",
+     "page": "128",
+     "url": "https://doi.org/10.1080/07907184.2016.1271328",
+     "fact": "07907184.2016.1271328#15@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Elgie, Robert; Stapleton, John, 'The parliamentary activity of the head of government in ireland (1923–2000) in comparative perspective', The Journal of Legislative Studies 10(2-3) (2004), pp. 154-173",
+     "page": "158",
+     "url": "https://doi.org/10.1080/1357233042000322283",
+     "fact": "1357233042000322283#14@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:109095:1938-06-25",
+   "personId": "109095",
+   "officeId": "president-of-ireland",
+   "start": "1938-06-25",
+   "startPrecision": "day",
+   "end": "1945-06-24",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "contest": "ireland-president__1938-05-04",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Examiner, 27 June 1938, p. 3",
+     "publisher": "Irish Examiner",
+     "url": null,
+     "page": "3"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:100032:1945-06-25",
+   "personId": "100032",
+   "officeId": "president-of-ireland",
+   "start": "1945-06-25",
+   "startPrecision": "day",
+   "end": "1959-06-24",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "contest": "ireland-president__1945-06-16",
+   "note": "Returned unopposed again in 1952.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Independent, 26 June 1945, p. 3",
+     "publisher": "Irish Independent",
+     "url": null,
+     "page": "3"
+    },
+    {
+     "kind": "academic",
+     "title": "Cohan, A. S., 'Career Patterns in the Irish Political Elite', British Journal of Political Science 3(2) (1973), pp. 213-228",
+     "page": "221",
+     "url": "https://doi.org/10.1017/s0007123400007791",
+     "fact": "S0007123400007791#4@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:112666:1959-06-25",
+   "personId": "112666",
+   "officeId": "president-of-ireland",
+   "start": "1959-06-25",
+   "startPrecision": "day",
+   "end": "1973-06-24",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "contest": "ireland-president__1959-06-17",
+   "note": "Re-elected in 1966.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 25 June 1959, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "133",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#28@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:100292:1973-06-25",
+   "personId": "100292",
+   "officeId": "president-of-ireland",
+   "start": "1973-06-25",
+   "startPrecision": "day",
+   "end": "1974-11-17",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "contest": "ireland-president__1973-05-30",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Press, 26 June 1973, p. 1",
+     "publisher": "Irish Press",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Sunday Independent, 17 November 1974, p. 1",
+     "publisher": "Sunday Independent",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Gary; Reidy, Theresa, 'Presidential Elections in Ireland: From Partisan Predictability to the End of Loyalty', Irish Political Studies 27(4) (2012), pp. 615-634",
+     "page": "624",
+     "url": "https://doi.org/10.1080/07907184.2012.734452",
+     "fact": "07907184.2012.734452#32@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:103143:1974-12-19",
+   "personId": "103143",
+   "officeId": "president-of-ireland",
+   "start": "1974-12-19",
+   "startPrecision": "day",
+   "end": "1976-10-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "contest": "ireland-president__1974-12-03",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 19 December 1974, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish News, 23 October 1976, p. 1",
+     "publisher": "Irish News",
+     "url": null,
+     "page": "1"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:103222:1976-12-03",
+   "personId": "103222",
+   "officeId": "president-of-ireland",
+   "start": "1976-12-03",
+   "startPrecision": "day",
+   "end": "1990-12-02",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "contest": "ireland-president__1976-11-09",
+   "note": "Returned unopposed again in 1983.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Clare Champion, 3 December 1976, p. 1",
+     "publisher": "Clare Champion",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 3 December 1983, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Brendan, 'An Taoiseach:The Irish prime minister', West European Politics 14(2) (1991), pp. 133-162",
+     "page": "143",
+     "url": "https://doi.org/10.1080/01402389108424849",
+     "fact": "01402389108424849#30@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:110017:1990-12-03",
+   "personId": "110017",
+   "officeId": "president-of-ireland",
+   "start": "1990-12-03",
+   "startPrecision": "day",
+   "end": "1997-09-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "contest": "ireland-president__1990-11-07",
+   "matchedBy": "name, career and dates, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Chronology of Major Events, p. 49",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "49",
+     "citation": "Elliott & Flackes (1999), p. 49",
+     "fact": "cA-0017"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Mary Robinson\"",
+     "url": "https://en.wikipedia.org/wiki/Mary_Robinson",
+     "accessed": "2026-11-07"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "204",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#85"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Gillespie, Gordon, 'Irish political data 1997', Irish Political Studies 13(1) (1998), pp. 211-279",
+     "page": "272",
+     "url": "https://doi.org/10.1080/07907189808406595",
+     "fact": "07907189808406595#81"
+    },
+    {
+     "kind": "academic",
+     "title": "Collins, Neil, 'The Irish presidential election of 1990', Electoral Studies 10(2) (1991), pp. 155-157",
+     "page": "156",
+     "url": "https://doi.org/10.1016/0261-3794(91)90047-v",
+     "fact": "0261-3794%2891%2990047-v#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Van Der Brug, Wouter; Van Der Eijk, Cees; Marsh, Michael, 'Exploring Uncharted Territory: The Irish Presidential Election, 1997', British Journal of Political Science 30(4) (2000), pp. 631-650",
+     "page": "632",
+     "url": "https://doi.org/10.1017/s0007123400000272",
+     "fact": "s0007123400000272#11@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Yvonne, 'The marriage equality referendum 2015', Irish Political Studies 31(2) (2016), pp. 315-330",
+     "page": "317",
+     "url": "https://doi.org/10.1080/07907184.2016.1158162",
+     "fact": "07907184.2016.1158162#3@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Girvin, Brian, 'The Irish divorce referendum, November 1995', Irish Political Studies 11(1) (1996), pp. 174-181",
+     "page": "178",
+     "url": "https://doi.org/10.1080/07907189608406565",
+     "fact": "07907189608406565#8@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:103487:1997-11-11",
+   "personId": "103487",
+   "officeId": "president-of-ireland",
+   "start": "1997-11-11",
+   "startPrecision": "day",
+   "end": "2011-11-10",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "contest": "ireland-president__1997-10-30",
+   "note": "Returned unopposed again in 2004.",
+   "matchedBy": "name, party and membership in the period (the seats the records hold for the person); stage-3 matcher",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Independent, 11 November 2011, p. 13",
+     "publisher": "Irish Independent",
+     "url": null,
+     "page": "13"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Gillespie, Gordon, 'Irish political data 1997', Irish Political Studies 13(1) (1998), pp. 211-279",
+     "page": "276",
+     "url": "https://doi.org/10.1080/07907189808406595",
+     "fact": "07907189808406595#82"
+    },
+    {
+     "kind": "academic",
+     "title": "Galligan, Yvonne, 'Transforming the Irish Presidency: Activist Presidents and Gender Politics, 1990–2011', Irish Political Studies 27(4) (2012), pp. 596-614",
+     "page": "607",
+     "url": "https://doi.org/10.1080/07907184.2012.734451",
+     "fact": "07907184.2012.734451#8@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Yvonne, 'The marriage equality referendum 2015', Irish Political Studies 31(2) (2016), pp. 315-330",
+     "page": "318",
+     "url": "https://doi.org/10.1080/07907184.2016.1158162",
+     "fact": "07907184.2016.1158162#6@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:100313:2011-11-11",
+   "personId": "100313",
+   "officeId": "president-of-ireland",
+   "start": "2011-11-11",
+   "startPrecision": "day",
+   "end": "2025-11-10",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "contest": "ireland-president__2011-10-27",
+   "note": "Re-elected in 2018.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 12 November 2011, p. 8",
+     "publisher": "Belfast Telegraph",
+     "url": null,
+     "page": "8"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Examiner, 11 November 2025, p. 4",
+     "publisher": "Irish Examiner",
+     "url": null,
+     "page": "4"
+    },
+    {
+     "kind": "academic",
+     "title": "Kavanagh, Adrian P., 'An end to “Civil War politics”? The radically reshaped political landscape of post-crash Ireland', Electoral Studies 38 (2015), pp. 71-81",
+     "page": "76",
+     "url": "https://doi.org/10.1016/j.electstud.2015.01.003",
+     "fact": "j.electstud.2015.01.003#90@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John; Rafter, Kevin, 'The President of Ireland: A Constitutional and Political Figurehead?', Irish Political Studies 27(4) (2012), pp. 493-501",
+     "page": "498",
+     "url": "https://doi.org/10.1080/07907184.2012.734444",
+     "fact": "07907184.2012.734444#7@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "president-of-ireland:100652:2025-11-11",
+   "personId": "100652",
+   "officeId": "president-of-ireland",
+   "start": "2025-11-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "contest": "ireland-president__2025-10-24",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"List of presidents of Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Independent, 12 November 2025, p. 1",
+     "publisher": "Irish Independent",
+     "url": null,
+     "page": "1"
+    }
+   ]
+  },
+  {
+   "id": "ni-prime-minister:104106:1921-06-07",
+   "personId": "104106",
+   "officeId": "ni-prime-minister",
+   "start": "1921-06-07",
+   "startPrecision": "day",
+   "end": "1940-11-24",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "died",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Independent, 8 June 1921, p. 5",
+     "publisher": "Irish Independent",
+     "url": null,
+     "page": "5"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 25 November 1940, p. 7",
+     "publisher": "Belfast News-Letter",
+     "url": null,
+     "page": "7"
+    },
+    {
+     "kind": "academic",
+     "title": "Fleming, N. C., 'The First Government of Northern Ireland, Education Reform and the Failure of Anti-populist Unionism, 1921-1925', Twentieth Century British History 18(2) (2007), pp. 146-169",
+     "page": "151",
+     "url": "https://doi.org/10.1093/tcbh/hwm006",
+     "fact": "tcbh%2Fhwm006#11@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "ni-prime-minister:103912:1940-11",
+   "personId": "103912",
+   "officeId": "ni-prime-minister",
+   "start": "1940-11-25",
+   "startPrecision": "day",
+   "end": "1943-05-01",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Chosen by the Cabinet on 25 November 1940.",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 26 November 1940, p. 4",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "4"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23",
+     "note": "gives 27 November 1940"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 1 May 1943, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "academic",
+     "title": "Jackson, Alvin, '‘Tame Tory hacks’? The Ulster party at Westminster, 1922–1972', The Historical Journal 54(2) (2011), pp. 453-475",
+     "page": "462",
+     "url": "https://doi.org/10.1017/s0018246x11000094",
+     "fact": "s0018246x11000094#66@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Walker, G. S., 'The Commonwealth Labour Party in Northern Ireland, 1942–7', Irish Historical Studies 24(93) (1984), pp. 69-91",
+     "page": "75",
+     "url": "https://doi.org/10.1017/s0021121400034039",
+     "fact": "s0021121400034039#29@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Walker, Graham, 'The ulster unionist party and the bannside by‐election 1970', Irish Political Studies 19(1) (2004), pp. 59-73",
+     "page": "69",
+     "url": "https://doi.org/10.1080/1356347042000269738",
+     "fact": "1356347042000269738#20@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Fleming, N. C., 'The First Government of Northern Ireland, Education Reform and the Failure of Anti-populist Unionism, 1921-1925', Twentieth Century British History 18(2) (2007), pp. 146-169",
+     "page": "151",
+     "url": "https://doi.org/10.1093/tcbh/hwm006",
+     "fact": "tcbh%2Fhwm006#10@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Reid, C., 'Protestant Challenges to the 'Protestant State': Ulster Unionism and Independent Unionism in Northern Ireland, 1921-1939', Twentieth Century British History 19(4) (2008), pp. 419-445",
+     "page": "443",
+     "url": "https://doi.org/10.1093/tcbh/hwn022",
+     "fact": "tcbh%2Fhwn022#74@w64-papers"
+    },
+    {
+     "kind": "official",
+     "title": "Belfast Gazette, issue 1014, 29 November 1940, p. 363",
+     "publisher": "The Stationery Office",
+     "url": "https://www.thegazette.co.uk/Belfast/issue/1014/page/363",
+     "page": "363",
+     "citation": "Belfast Gazette, issue 1014, 29 November 1940, p. 363",
+     "fact": "bg-1014-p363@w68-gazette"
+    }
+   ]
+  },
+  {
+   "id": "ni-prime-minister:104349:1943-05-01",
+   "personId": "104349",
+   "officeId": "ni-prime-minister",
+   "start": "1943-05-01",
+   "startPrecision": "day",
+   "end": "1963-03-25",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "matchedBy": "the only person of the name with the seats or candidacies of the period that Civgraph holds, checked against the second source",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 1 May 1943, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Derry Journal, 3 May 1943, p. 3",
+     "publisher": "Derry Journal",
+     "url": null,
+     "page": "3"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Independent, 26 March 1963, p. 1",
+     "publisher": "Irish Independent",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "academic",
+     "title": "Jackson, Alvin, '‘Tame Tory hacks’? The Ulster party at Westminster, 1922–1972', The Historical Journal 54(2) (2011), pp. 453-475",
+     "page": "462",
+     "url": "https://doi.org/10.1017/s0018246x11000094",
+     "fact": "s0018246x11000094#39@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Mulholland, Marc, 'The ‘best and most forward-looking’ in Ulster unionism: the Unionist Society (est. 1942)', Irish Historical Studies 33(129) (2002), pp. 91-109",
+     "page": "95",
+     "url": "https://doi.org/10.1017/s0021121400015522",
+     "fact": "s0021121400015522#39@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Walker, G. S., 'The Commonwealth Labour Party in Northern Ireland, 1942–7', Irish Historical Studies 24(93) (1984), pp. 69-91",
+     "page": "75",
+     "url": "https://doi.org/10.1017/s0021121400034039",
+     "fact": "s0021121400034039#30@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Walker, Graham, 'The ulster unionist party and the bannside by‐election 1970', Irish Political Studies 19(1) (2004), pp. 59-73",
+     "page": "69",
+     "url": "https://doi.org/10.1080/1356347042000269738",
+     "fact": "1356347042000269738#21@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Reid, C., 'Protestant Challenges to the 'Protestant State': Ulster Unionism and Independent Unionism in Northern Ireland, 1921-1939', Twentieth Century British History 19(4) (2008), pp. 419-445",
+     "page": "443",
+     "url": "https://doi.org/10.1093/tcbh/hwn022",
+     "fact": "tcbh%2Fhwn022#75@w64-papers"
+    },
+    {
+     "kind": "official",
+     "title": "Belfast Gazette, issue 1141, 7 May 1943, p. 95",
+     "publisher": "The Stationery Office",
+     "url": "https://www.thegazette.co.uk/Belfast/issue/1141/page/95",
+     "page": "95",
+     "citation": "Belfast Gazette, issue 1141, 7 May 1943, p. 95",
+     "fact": "bg-1141-p95@w68-gazette"
+    }
+   ]
+  },
+  {
+   "id": "ni-prime-minister:104220:to-1969-05",
+   "personId": "104220",
+   "officeId": "ni-prime-minister",
+   "start": "1963-03-25",
+   "startPrecision": "day",
+   "end": "1969-05-01",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "matchedBy": "name, dates and body",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Press, 26 March 1963, p. 1",
+     "publisher": "Irish Press",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 2 May 1969, p. 8",
+     "publisher": "Belfast News-Letter",
+     "url": null,
+     "page": "8"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 634",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "634",
+     "citation": "Elliott & Flackes (1999), p. 634",
+     "fact": "oh-0004"
+    },
+    {
+     "kind": "academic",
+     "title": "'The 1970 British general election in Ulster', Parliamentary Affairs (1970)",
+     "page": "17",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051541",
+     "fact": "oxfordjournals.pa.a051541#25@w64-papers"
+    },
+    {
+     "kind": "official",
+     "title": "Belfast Gazette, issue 2181, 29 March 1963, p. 111",
+     "publisher": "The Stationery Office",
+     "url": "https://www.thegazette.co.uk/Belfast/issue/2181/page/111",
+     "page": "111",
+     "citation": "Belfast Gazette, issue 2181, 29 March 1963, p. 111",
+     "fact": "bg-2181-p111@w68-gazette"
+    }
+   ]
+  },
+  {
+   "id": "ni-prime-minister:103868:1969-05-01",
+   "personId": "103868",
+   "officeId": "ni-prime-minister",
+   "start": "1969-05-01",
+   "startPrecision": "day",
+   "end": "1971-03-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "contest": "uup-leadership__1969-05-01",
+   "matchedBy": "name, dates and party/body; the only record whose career spans the date",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 2 May 1969, p. 8",
+     "publisher": "Belfast News-Letter",
+     "url": null,
+     "page": "8"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 23 March 1971, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 361",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "361",
+     "citation": "Elliott & Flackes (1999), p. 361",
+     "fact": "dD-0139"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 634",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "634",
+     "citation": "Elliott & Flackes (1999), p. 634",
+     "fact": "oh-0005"
+    },
+    {
+     "kind": "academic",
+     "title": "'The 1970 British general election in Ulster', Parliamentary Affairs (1970)",
+     "page": "19",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a051541",
+     "fact": "oxfordjournals.pa.a051541#26@w64-papers"
+    },
+    {
+     "kind": "academic",
+     "title": "Hartley, Owen A., 'The reform of local government in Great Britain and Northern Ireland—II', Australian Journal of Public Administration 30(1) (1971), pp. 67-79",
+     "page": "73",
+     "url": "https://doi.org/10.1111/j.1467-8500.1971.tb00062.x",
+     "fact": "j.1467-8500.1971.tb00062.x#15@w64-papers"
+    },
+    {
+     "kind": "official",
+     "title": "Belfast Gazette, issue 2548, 9 May 1969, p. 169",
+     "publisher": "The Stationery Office",
+     "url": "https://www.thegazette.co.uk/Belfast/issue/2548/page/169",
+     "page": "169",
+     "citation": "Belfast Gazette, issue 2548, 9 May 1969, p. 169",
+     "fact": "bg-2548-p169@w68-gazette"
+    }
+   ]
+  },
+  {
+   "id": "ni-prime-minister:54656:1971-03",
+   "personId": "54656",
+   "officeId": "ni-prime-minister",
+   "start": "1971-03-23",
+   "startPrecision": "day",
+   "end": "1972-03-30",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "office-abolished",
+   "note": "The office was suspended on 30 March 1972 and abolished in 1973.",
+   "matchedBy": "name, dates and body",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Prime Minister of Northern Ireland\"",
+     "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Northern_Ireland",
+     "accessed": "2026-12-23"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Evening Echo, 23 March 1971, p. 1",
+     "publisher": "Evening Echo",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "official",
+     "title": "Northern Ireland (Temporary Provisions) Act 1972 (c. 22)",
+     "publisher": "UK Parliament",
+     "url": "https://www.legislation.gov.uk/ukpga/1972/22/contents",
+     "note": "30 March 1972"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 634",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "634",
+     "citation": "Elliott & Flackes (1999), p. 634",
+     "fact": "oh-0006"
+    },
+    {
+     "kind": "academic",
+     "title": "Jackson, Alvin, '‘Tame Tory hacks’? The Ulster party at Westminster, 1922–1972', The Historical Journal 54(2) (2011), pp. 453-475",
+     "page": "472",
+     "url": "https://doi.org/10.1017/s0018246x11000094",
+     "fact": "s0018246x11000094#46@w64-papers"
+    },
+    {
+     "kind": "official",
+     "title": "Belfast Gazette, issue 2694, 26 March 1971, p. 171",
+     "publisher": "The Stationery Office",
+     "url": "https://www.thegazette.co.uk/Belfast/issue/2694/page/171",
+     "page": "171",
+     "citation": "Belfast Gazette, issue 2694, 26 March 1971, p. 171",
+     "fact": "bg-2694-p171@w68-gazette"
+    }
+   ]
+  }
+ ]
+}

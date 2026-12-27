@@ -1,0 +1,132 @@
+/*
+ * The pages that give a section of a book in full (scripts/build/build-source-texts.mjs), on the
+ * plain page layout (plain.css). Layout only: every value is a token.
+ */
+.source-text,
+.source-text__about {
+  max-width: 44rem;
+  line-height: var(--leading-relaxed);
+}
+
+.source-text__about {
+  color: var(--color-text-muted);
+}
+
+.source-text__about p {
+  margin: 0 0 var(--space-2);
+}
+
+.source-text__toc {
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.source-text__toc ul {
+  columns: 20rem 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-text__toc li {
+  padding: var(--space-1) 0;
+  break-inside: avoid;
+  font-weight: var(--font-bold);
+}
+
+.source-text__toc .source-text__toc-sub {
+  padding-left: var(--space-3);
+  font-weight: inherit;
+}
+
+.source-text h2 { margin: var(--space-8) 0 var(--space-3); }
+.source-text h3 { margin: var(--space-6) 0 var(--space-2); }
+.source-text h4 { margin: var(--space-4) 0 var(--space-2); font-style: italic; }
+.source-text p { margin: 0 0 var(--space-3); }
+/* The pages' own table margin (shared.css) would leave a gap inside the scrolling box. */
+.source-text .cg-table-wrap { margin: var(--space-4) 0; }
+.source-text table { margin: 0; }
+.source-text thead th { white-space: normal; vertical-align: bottom; }
+.source-text [id] { scroll-margin-top: 6rem; }
+
+.source-text .source-text__item {
+  padding-left: var(--space-6);
+  text-indent: calc(-1 * var(--space-4));
+}
+
+/* The book's facts as fields: book, publisher, year, section, pages, licence. */
+.source-text__fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-2);
+}
+.source-text__fields div { display: contents; }
+.source-text__fields dt { font-weight: var(--font-bold); }
+.source-text__fields dd { margin: 0; }
+
+/* A page of the book begins here: a link to itself, so a passage can be cited by its page, its number
+   in the margin beside the line (the gutter of .source-text). The number is generated from data-page,
+   so it is never copied with the text; the link's name ("Page 21") is what a screen reader hears. */
+.source-text {
+  position: relative;
+  padding-left: var(--space-12);
+}
+.source-text__page {
+  position: absolute;
+  left: 0;
+  width: var(--space-10);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: inherit;
+  user-select: none;
+}
+.source-text__page::before { content: "p. " attr(data-page); }
+.source-text__note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.plain a.source-text__page { text-decoration: none; }
+.plain a.source-text__page:hover,
+.plain a.source-text__page:focus-visible { text-decoration: underline; }
+
+/* "[sic]": its explanation is read by screen readers, and shown on hover or focus. */
+.source-text__sic {
+  position: relative;
+  cursor: help;
+  text-decoration: underline dotted;
+}
+.source-text__explain {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.source-text__sic:hover .source-text__explain,
+.source-text__sic:focus .source-text__explain {
+  left: 0;
+  bottom: 100%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  z-index: 2;
+}
+
+@media (max-width: 40rem) {
+  .source-text { padding-left: var(--space-10); }
+  .source-text__page { width: var(--space-8); font-size: var(--text-xs); }
+  /* No page number is in a table, so on a phone a table takes the margin too and scrolls no more than it did. */
+  .source-text .cg-table-wrap { margin-left: calc(-1 * var(--space-10)); }
+}

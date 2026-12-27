@@ -75,7 +75,7 @@ OUT_DIR = ROOT / 'data' / 'timeline-changes'
 # Where the source FlatGeobufs are read from. They are not tracked, so a worktree has none; a run
 # there passes --sources-from <main checkout> (read only) and writes its output here.
 SOURCE_ROOT = Path(os.environ.get('CIVGRAPH_TIMELINE_SOURCES') or ROOT).resolve()
-BUILDER_VERSION = 10
+BUILDER_VERSION = 11
 
 METRIC_CRS = 'EPSG:2157'       # Irish Transverse Mercator: metres, island-wide
 OPEN_RADIUS_M = 60.0           # opening removes anything narrower than 120 m
@@ -260,6 +260,10 @@ class Catalogue:
             return True
         return any(self.resolve_layer(cid) for cid in child_ids(entry))
 
+    def drawn_as_lines(self, map_id):
+        """A map of lines (Coastline from OSNI Orthophotos) has no areas to compare."""
+        return (self.resolve_layer(map_id) or {}).get('geometryType') in ('line', 'multiline', 'linestring')
+
     def chain_class_ids(self, chain):
         ids = []
         for seg in chain.get('segments') or []:
@@ -305,7 +309,7 @@ class Catalogue:
             items = seq['maps']
             for (d1, a, ca), (d2, b, cb) in zip(items, items[1:]):
                 pid = f'{a}__{b}'
-                if pid in seen:
+                if pid in seen or self.drawn_as_lines(a) or self.drawn_as_lines(b):
                     continue
                 seen[pid] = {
                     'id': pid, 'chainId': seq['chainId'], 'column': seq['column'] or None,
@@ -806,7 +810,6 @@ def compare(pair):
     pair_area = pieces.groupby(['ia', 'ib'])['area'].sum().to_dict()
     renames, label_variants, review = find_renames(a, b, best_a, best_b, pair_area, id_of_a, id_of_b,
                                                    pair.get('sourceAuthors') or {})
-    write_review(pair['id'], review)
 
     # The redrawing estimate below takes out the land the changes cover piece by piece, as the
     # disagreeing area counts it: a merger's union is smaller where a source layer repeats a unit
@@ -814,6 +817,10 @@ def compare(pair):
     piece_area = sum(c['geom'].area for c in changes)
     changes, renames = merge_and_divide(changes, renames, pair_area, area_a, area_b, names_a, names_b)
     changes = merge_unit_changes(changes)
+    # After the redrawing estimate's piece_area: land that keeps its name is not in `disagreeing`.
+    if pair['toMapId'] not in NAMED_BY_AREA_MAPS:
+        changes += same_name_splits(a, b, pair_area, names_a, names_b, in_a, in_b, review)
+    write_review(pair['id'], review)
     # A unit drawn in one edition only, inside what both cover (Larne Municipal Borough is in
     # the 1956 NI admin areas and missing from the 1950 layer the 1955 edition reuses).
     compared_m2 = float(area_b[in_b].sum())
@@ -949,7 +956,7 @@ REVIEW_DIR = os.environ.get('CIVGRAPH_TIMELINE_REVIEW') or ''
 
 
 def write_review(pair_id, review):
-    if not REVIEW_DIR or not (review['variants'] or review['belowShare']):
+    if not REVIEW_DIR or not (any(review.values())):
         return
     Path(REVIEW_DIR).mkdir(parents=True, exist_ok=True)
     (Path(REVIEW_DIR) / f'{pair_id}.json').write_text(json.dumps(review, ensure_ascii=False), encoding='utf-8')
@@ -1056,6 +1063,83 @@ def merge_and_divide(changes, renames, pair_area, area_a, area_b, names_a, names
     return rest + out, [r for k, r in enumerate(renames) if k not in used_renames]
 
 
+SPLIT_MIN_LINE_M = MIN_LINE_M   # a split has a new line at least this long between its parts
+SPLIT_LINE_INSET_M = 20.0       # ... and running this far inside the undivided unit
+# Super Data Zones are lettered within their District Electoral Area (Lisnasharragh_A to _R), so one
+# that shares a Super Output Area's name is not that area carried on.
+NAMED_BY_AREA_MAPS = {'sdz-2021'}
+
+
+def same_name_splits(a, b, pair_area, names_a, names_b, in_a, in_b, review=None):
+    """Units that became several of one name, and several that became one: Waterford Rural, Kilbarry
+    and Ballynakill were each cut in two when Waterford city was extended on 1 April 1944, and both
+    parts keep the name, so nothing else here sees a change ("No boundary changes.").
+
+    A name alone does not make a split. The parts must lie next to each other with a line between
+    them (SPLIT_MIN_LINE_M) that runs inside the undivided unit (SPLIT_LINE_INSET_M): an island or
+    a detached part that one file keeps as a feature of its own, or a unit drawn twice, has no such
+    line. A part that already was a unit of that name in the other edition is not new, and one
+    smaller or narrower than any other change (MIN_AREA_HA, MIN_MEAN_WIDTH_M) is not listed. The
+    change's land is every part but the largest: that is what was set apart."""
+    geoms_a, geoms_b = a.geometry.values, b.geometry.values
+    out = []
+    for whole, part, whole_names, part_names, whole_in, part_in, index, kind in (
+            (geoms_a, geoms_b, names_a, names_b, in_a, in_b, lambda ia, ib: (ia, ib), 'divided'),
+            (geoms_b, geoms_a, names_b, names_a, in_b, in_a, lambda ia, ib: (ib, ia), 'merged')):
+        shared_by_whole, wholes_in_part = {}, {}
+        for (ia, ib), shared in pair_area.items():
+            w, p = index(ia, ib)
+            if not (whole_in[w] and part_in[p]) or not same_name(whole_names[w], part_names[p]):
+                continue
+            if shared >= MERGE_MIN_SHARE * part[p].area:
+                shared_by_whole.setdefault(w, []).append(p)
+            if shared >= MERGE_MIN_SHARE * whole[w].area:
+                wholes_in_part.setdefault(p, set()).add(w)
+        seen = set()
+        for w, parts in shared_by_whole.items():
+            # Another unit of the name lies mostly in this part: it is that unit carried on.
+            parts = sorted((p for p in parts if not wholes_in_part.get(p, set()) - {w}), key=lambda p: -part[p].area)
+            kept, left, grown = parts[:1], parts[1:], True
+            # A part may touch only a smaller one that is itself new, so go round until none is added.
+            while grown:
+                grown = False
+                for p in list(left):
+                    g = part[p]
+                    width, line = 2 * g.area / max(g.length, 1), split_line_m(whole[w], g, [part[q] for q in kept])
+                    if g.area >= MIN_AREA_HA * 10000 and width >= MIN_MEAN_WIDTH_M and line >= SPLIT_MIN_LINE_M:
+                        kept.append(p)
+                        left.remove(p)
+                        grown = True
+            for p in left if review is not None else []:
+                g = part[p]
+                review.setdefault('sameNameLeftOut', []).append([kind, part_names[p], round(g.area / 10000, 2), round(2 * g.area / max(g.length, 1)),
+                                                                 round(split_line_m(whole[w], g, [part[q] for q in kept]))])
+            if len(kept) < 2 or tuple(sorted(kept)) in seen:
+                continue
+            seen.add(tuple(sorted(kept)))
+            one, several = whole_names[w], [part_names[p] for p in kept]
+            split = kind == 'divided'
+            out.append({'type': kind, 'from': one if split else ', '.join(several), 'to': ', '.join(several) if split else one,
+                        'fromNames': [one] if split else several, 'toNames': several if split else [one], 'sameName': True,
+                        'geom': flat_union([part[p] for p in kept[1:]])})
+    return out
+
+
+def flat_union(geoms):
+    import shapely
+    return shapely.union_all(geoms) if len(geoms) > 1 else geoms[0]
+
+
+def split_line_m(whole, part, others):
+    """Metres of `part`'s edge that it shares with one of `others` inside `whole`; 0 when they
+    overlap (one unit drawn twice)."""
+    import shapely
+    if any(part.intersection(o).area > 0.1 * part.area for o in others):
+        return 0.0
+    inside = part.boundary.intersection(whole.buffer(-SPLIT_LINE_INSET_M, quad_segs=2))
+    return inside.intersection(shapely.union_all([o.buffer(5, quad_segs=2) for o in others])).length
+
+
 def merge_unit_changes(changes):
     """A unit created from three old ones is one change ('X created from A, B, C'), likewise an
     abolished one divided among its neighbours."""
@@ -1131,10 +1215,10 @@ def changed_lines(a, b, areas, in_a, in_b):
 TYPE_ORDER = {'merged': 0, 'divided': 0, 'created': 0, 'appeared': 0, 'abolished': 1, 'disappeared': 1, 'reorganised': 2, 'transfer': 3, 'renamed': 4, 'naming': 5}
 
 
-def name_list(names):
+def name_list(names, repeat=False):
     """'A', 'A and B', 'A, B and C'; with a comma before the last 'and' when a name has its own
-    ('Newry and Mourne, and Down')."""
-    names = list(dict.fromkeys(n for n in names if n))
+    ('Newry and Mourne, and Down'). `repeat` keeps a name given twice: two units of one name."""
+    names = [n for n in names if n] if repeat else list(dict.fromkeys(n for n in names if n))
     if len(names) < 2:
         return names[0] if names else ''
     last = ', and ' if any(re.search(r'\band\b', n, re.I) for n in names) else ' and '
@@ -1144,9 +1228,9 @@ def name_list(names):
 def describe(c, ha):
     t = c['type']
     if t == 'merged':
-        return f"{name_list(c['fromNames'])} merged to form {c['to']}"
+        return f"{name_list(c['fromNames'], c.get('sameName'))} merged to form {c['to']}"
     if t == 'divided':
-        return f"{c['from']} divided into {name_list(c['toNames'])}"
+        return f"{c['from']} divided into {name_list(c['toNames'], c.get('sameName'))}"
     if t == 'created':
         return f"{c['to']} formed from {c['from']}"
     if t == 'abolished':
@@ -1198,6 +1282,8 @@ def build_output(pair, changes, renames, lines, mean_shift_m, compared, compared
     reorganisation = compared_m2 > 0 and changed_m2 >= REORGANISATION_SHARE * compared_m2
     all_changes.sort(key=lambda c: (TYPE_ORDER.get(c['type'], 9), -c['ha']))
     truncated = max(0, len(all_changes) - MAX_CHANGES_LISTED)
+    # "in all" is every change, as the count beside it is, not only the ones listed.
+    moved = sum(c['ha'] for c in all_changes if c['type'] not in ('renamed', 'naming'))
     all_changes = all_changes[:MAX_CHANGES_LISTED]
 
     geoms = [shapely.simplify(c['geom'], SIMPLIFY_M, preserve_topology=True) for c in all_changes]
@@ -1215,6 +1301,7 @@ def build_output(pair, changes, renames, lines, mean_shift_m, compared, compared
             'ha': round(c['ha'], 1), 'bbox': [round(v, 5) for v in g.bounds],
             'point': [round(p.x, 5), round(p.y, 5)], 'text': describe(c, c['ha']),
             **({'fromNames': c['fromNames'], 'toNames': c['toNames']} if c.get('fromNames') else {}),
+            **({'sameName': True} if c.get('sameName') else {}),
             **({'fromSource': c['fromSource'], 'toSource': c['toSource']} if c['type'] == 'naming' else {})
         })
         if c['type'] in ('renamed', 'naming'):
@@ -1234,7 +1321,6 @@ def build_output(pair, changes, renames, lines, mean_shift_m, compared, compared
     count = len(items) + truncated
     if count:
         kind = 'changes'
-        moved = sum(i['ha'] for i in items if i['type'] not in ('renamed', 'naming'))
         named = sum(1 for r in renames if r['type'] == 'naming')
         text = summary_line(count, len(renames) - named, moved, named)
         if reorganisation:

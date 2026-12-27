@@ -114,6 +114,7 @@ export interface ElectionsOutgoingAnswer {
     personId: string | null;
     personSlug: string | null;
     party: string | null;
+    partyId: string | null;
     colour: string | null;
     contest: string;
     contestSlug: string;
@@ -131,6 +132,7 @@ export interface ElectionsOutgoingAnswer {
     personId: string | null;
     personSlug: string | null;
     party: string | null;
+    partyId: string | null;
     colour: string | null;
     contest: string;
     contestSlug: string;
@@ -203,6 +205,7 @@ export interface ElectionsDetailAnswer {
       colour: string;
       share?: number | null;
       unopposedSeats?: number;
+      votesNotRecorded?: number;
       partyId?: string;
       labels?: string[];
       localGroup?: boolean;
@@ -398,6 +401,12 @@ export interface ElectionsDetailAnswer {
       } | null);
       [key: string]: unknown;
     };
+    agreeingArticles?: {
+      label: string;
+      url: string;
+      note: string;
+      [key: string]: unknown;
+    }[];
     partyTotalsOnly?: boolean;
     partyTotals?: {
       electorate: number;

@@ -3,6 +3,8 @@
 // sources (the Google Doc "Civgraph Descriptions & Sources", exported as .docx).
 import { definePlugin } from '@civgraph/intake/plugins.mjs';
 
+const COUNCIL_YEARS = [1930, 1931, 1941, 1942, 1944, 1950, 1953, 1955, 1957, 1965, 1966, 1977, 1980];
+
 const LOD_TARGETS = [
   'data/maps/baronies-parishes/Counties_Ireland_1922',
   'data/maps/baronies-parishes/Counties_Ireland_1927',
@@ -51,6 +53,7 @@ export default definePlugin({
     townlands: { default: 'data/maps/townlands/Townlands_Dublin.fgb', description: 'the Dublin townland layer (Tailte Eireann)' },
     phelim1921: { description: "Phelim's '1921 10 01 ROI.fgb' (Drive, 24 Oct 2026)" },
     reviewDir: { description: 'folder outside the repo for the Drogheda review candidates' },
+    councilsJuly2026: { description: "the folder of Phelim's council maps of 25 July 2026 as he sent them, 1930.fgb to 1980.fgb (delivery of 26 July 2026, 'Civgraph/Local Authorities')" },
     munsterDownload: { description: "Phelim's EDs_Munster_pre_2019.fgb (the Munster EDs 1986-97 download, one row a piece)" },
     munsterIds: { description: 'CSV of civ_fid, ENGLISH, GAEILGE, CONTAE, COUNTY, PROVINCE read from the published Munster EDs archive (one list serves the three years)' },
     townlandsBaronies: { description: "Townlands.ie's baronies.zip of 24 April 2022" },
@@ -106,6 +109,11 @@ export default definePlugin({
       title: 'Write the Munster EDs 1997 tile source, one row an area, separating Cullen, Clonea and Bealanageary (owner, 23 Dec 2026, item 1d): 1,182 areas, the old ids kept',
       argv: ['python', 'scripts/ingest/idb-phelim/munster_eds_1986_97_areas.py', '--download', '{input:munsterDownload}', '--ids', '{input:munsterIds}',
         '--out', '{out:render/source-cache/vector-intake/eds-munster-1997-2026-12-23.fgb}', '--layer', 'eds-munster-1997-2026-12-23'],
+    },
+    'council-maps-1930-80': {
+      title: `Write the tile sources of the ${COUNCIL_YEARS.length} Republic council maps of 1930 to 1980 from Phelim's files of 25 July 2026 (corrected Dublin shoreline), Laoighis kept for his Leix (owner, 26 Dec 2026)`,
+      argv: ['python', 'scripts/ingest/idb-phelim/council_maps_1930_80_sources.py', '--july', '{input:councilsJuly2026}', '--out-dir', 'render/source-cache/vector-intake'],
+      outputs: COUNCIL_YEARS.map((year) => `render/source-cache/vector-intake/local-authorities-${year}-2026-12-26.fgb`),
     },
     ...Object.fromEntries(REQUESTED_MAPS.map(([mapId, title, input, date]) => [`request-${mapId}`, {
       title: `Write the map ${mapId}: ${title}`,

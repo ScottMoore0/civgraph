@@ -33,6 +33,14 @@ export default {
   "shelf": "irish-local",
   "searchTerms": "Irish local council county council city council local elections"
  },
+ "udaras-na-gaeltachta": {
+  "name": "Údarás na Gaeltachta",
+  "jurisdiction": "ireland",
+  "typeLabel": "Údarás na Gaeltachta",
+  "shortLabel": "Údarás na Gaeltachta",
+  "shelf": "irish-local",
+  "searchTerms": "udaras na gaeltachta gaeltacht authority"
+ },
  "irish-house-of-commons": {
   "name": "Irish House of Commons",
   "jurisdiction": "island",

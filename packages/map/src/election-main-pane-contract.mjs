@@ -3,6 +3,8 @@ import {
   buildPartySummary
 } from '../../core/src/election-domain.mjs';
 import { escapeHtml } from '../../core/src/html.js';
+import { siteNumber } from '../../core/src/format.js';
+import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../core/src/official-check.mjs';
 import { citationLinkOrder } from '../../core/src/link-health.mjs';
 import { BESIDE_VIEWS, contestAsideHtml, contestNoteLabels, paneLayoutHtml } from './election/contest-aside.mjs';
 
@@ -182,9 +184,10 @@ export class MainElectionPaneContract {
    * @param {string} [view]
    */
   renderContestLayout(result, view = 'party') {
-    const notes = view === 'trends' ? [] : contestNotesOf(result);
+    const check = view === 'trends' ? null : officialCheckOf(result);
+    const notes = view === 'trends' ? [] : withCorrectedNote(contestNotesOf(result), check);
     const aside = contestAsideHtml({
-      notesHtml: contestNotesListHtml(notes),
+      notesHtml: contestNotesListHtml(notes, check),
       sourceNoteHtml: this.renderSourceNote(result),
       noteLabels: contestNoteLabels(notes),
       slotHtml: '<div data-election-sources="contest"></div>'
@@ -355,23 +358,53 @@ function contestNotesOf(result = {}) {
 /**
  * The notes as a list, inside the pane's closed sources line (contest-aside.mjs).
  * @param {Array<{ label?: string, text?: string }>} notes
+ * @param {string | null} [check] the contest's official-results table (officialCheckOf)
  */
-function contestNotesListHtml(notes) {
+function contestNotesListHtml(notes, check = null) {
+  // A contest checked against its official results shows the table under "Corrected", above what
+  // is left of the note (packages/core/src/official-check.mjs; owner, 24 Dec 2026).
+  const corrected = OFFICIAL_CHECK_TEXT.heading;
   if (!notes.length) return '';
   return `<dl class="election-contest-notes__list">${notes
-    .map((note) => `<div><dt>${escapeHtml(note.label || 'Note')}</dt><dd>${escapeHtml(note.text)}</dd></div>`)
+    .map((note) => `<div><dt>${escapeHtml(note.label || 'Note')}</dt><dd>${check && note.label === corrected ? check : ''}${note.text ? (check && note.label === corrected ? `<p>${escapeHtml(note.text)}</p>` : escapeHtml(note.text)) : ''}</dd></div>`)
     .join('')}</dl>`;
+}
+
+/**
+ * The notes with a "Corrected" one for the official-results table to stand under, where the contest has the table and no such note.
+ * @param {Array<{ label?: string, text?: string }>} notes
+ * @param {string | null} check
+ */
+function withCorrectedNote(notes, check) {
+  return check && !notes.some((note) => note.label === OFFICIAL_CHECK_TEXT.heading) ? [...notes, { label: OFFICIAL_CHECK_TEXT.heading, text: '' }] : notes;
+}
+
+/**
+ * A contest's official-results table as HTML, with Civgraph's figures added up from its candidates; null when it has none.
+ * @param {ElectionResult} [result]
+ * @returns {string | null}
+ */
+function officialCheckOf(result = {}) {
+  const check = /** @type {import('../../core/src/official-check.mjs').OfficialCheck | import('../../core/src/official-check.mjs').NoteCheck | undefined} */ (result['officialCheck']);
+  if (!check) return null;
+  const candidates = Array.isArray(result['candidates']) ? /** @type {Array<Record<string, unknown>>} */ (result['candidates']) : [];
+  const figure = (/** @type {string} */ field) => (typeof result[field] === 'number' ? result[field] : null);
+  return officialCheckHtml(contestCheckTable(check, candidates.map((c) => ({
+    name: String(c['name'] || ''),
+    party: String(c['party'] || ''),
+    firstPrefs: Number.isFinite(Number(c['firstPrefs'])) && c['firstPrefs'] !== null ? Number(c['firstPrefs']) : null,
+    elected: c['elected'] === true || String(c['status'] || '').toLowerCase().startsWith('elected'),
+  })), { formatNumber: (n) => siteNumber(n), figures: { electorate: figure('electorate'), seats: figure('seatsTotal'), quota: figure('quota'), spoiled: figure('spoiled'), totalPoll: figure('totalPoll') } }), escapeHtml);
 }
 
 /** @param {ElectionResult} [result] */
 function renderContestNotes(result = {}) {
-  const notes = contestNotesOf(result);
+  const check = officialCheckOf(result);
+  const notes = withCorrectedNote(contestNotesOf(result), check);
   if (!notes.length) return '';
   const labels = [...new Set(notes.map((note) => note.label).filter(Boolean))].join(', ') || 'Note';
   return `<details class="election-contest-notes">
     <summary><span class="election-contest-notes__label">${escapeHtml(labels)}</span><span class="election-contest-notes__preview">${escapeHtml(/** @type {(typeof notes)[number]} */ (notes[0]).text)}</span></summary>
-    <dl class="election-contest-notes__list">${notes
-      .map((note) => `<div><dt>${escapeHtml(note.label)}</dt><dd>${escapeHtml(note.text)}</dd></div>`)
-      .join('')}</dl>
+    ${contestNotesListHtml(notes, check)}
   </details>`;
 }

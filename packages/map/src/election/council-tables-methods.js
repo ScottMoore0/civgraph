@@ -7,9 +7,9 @@
  */
 import { buildCandidateSummary, buildPartySummary } from '../../../core/src/election-domain.mjs';
 import { buildCouncilSummary, buildLocalPartySummary, numberOrZero, pollOfResults, sumNumbers } from './results-model.mjs';
-import { escapeHtml, formatNumber, formatPercent, formatSignedPercent, NO_VOTES_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
+import { escapeHtml, formatNumber, formatPercent, formatSignedPercent, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { normalizeName } from './result-match.mjs';
-import { partyHadNoPoll } from '../../../core/src/unopposed.mjs';
+import { partyHadNoPoll, partyVotesNotRecorded } from '../../../core/src/unopposed.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').ElectionEntry} ElectionEntry */
@@ -188,7 +188,7 @@ export class CouncilTablesMethods {
           <tbody>
             ${rows.map((row) => `
               <tr>
-                <td${this.partyCellAttrs(row['colour'])}><button type="button" class="test2-election-link" data-election-entity="party" data-election-entity-key="${escapeHtml(normalizeName(row.party))}">${this.partyLabel(row.party)}</button></td>
+                <td${this.partyCellAttrs(row['colour'])}><button type="button" class="test2-election-link" data-election-entity="party" data-election-entity-key="${escapeHtml(this.partyRecordKey(row.party))}">${this.partyLabel(row.party)}</button></td>
                 <td>${formatNumber(row.stood)}</td>
                 <td>${formatNumber(row.seats)}</td>
                 <td>${row.deltas ? formatSigned(row.deltas['seats']) : ''}</td>
@@ -264,8 +264,8 @@ export class CouncilTablesMethods {
                 <td class="election-num">${valueWithChange(formatNumber(row.stood), row.deltas?.stood ?? null)}</td>
                 <td class="election-num">${valueWithChange(formatNumber(row.seats), row.deltas?.seats ?? null)}</td>
                 ${singleSeat ? '' : `<td class="election-num">${valueWithChange(formatPercent(row.seatShare), row.deltas?.seatShare ?? null, 'percent')}</td>`}
-                <td class="election-num">${partyHadNoPoll(row) ? NO_VOTES_CELL : valueWithChange(formatNumber(row.firstPrefs), row.deltas?.firstPrefs ?? null)}</td>
-                <td class="election-num">${partyHadNoPoll(row) ? NO_VOTES_CELL : valueWithChange(formatPercent(row.share), row.deltas?.share ?? null, 'percent')}</td>
+                <td class="election-num">${partyHadNoPoll(row) ? NO_VOTES_CELL : partyVotesNotRecorded(row) ? NOT_RECORDED_CELL : valueWithChange(formatNumber(row.firstPrefs), row.deltas?.firstPrefs ?? null)}</td>
+                <td class="election-num">${partyHadNoPoll(row) ? NO_VOTES_CELL : partyVotesNotRecorded(row) ? NOT_RECORDED_CELL : valueWithChange(formatPercent(row.share), row.deltas?.share ?? null, 'percent')}</td>
               </tr>
             `).join('')}
           </tbody>

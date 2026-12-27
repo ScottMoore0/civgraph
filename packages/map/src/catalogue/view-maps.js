@@ -15,9 +15,12 @@ import { filteredLine, shelfTotals, sortProviders } from './filter-model.mjs';
 import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
-import { alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
+import { aboutFor, alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
+import { quotations } from '../../../ui/src/templates/components/index.js';
+import { referenceFieldsHtml } from '../../../core/src/reference-fields.mjs';
+import { rowFactsHtml } from '../../../core/src/row-facts.mjs';
 import { setHidden } from '../state-helpers.mjs';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
@@ -518,18 +521,28 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
 }
 
 /**
- * What a row or an election is (data/catalogue/descriptions.json): its paragraphs, then its links,
+ * What a row or an election is (data/catalogue/descriptions.json): its paragraphs, a quotation and a
+ * short table where it has them (data/catalogue/row-facts.json), then its links,
  * then who wrote it ("Description: Phelim Birch"). The source lists under a row's heading are shown
- * where `sources` is asked for: on a map's Details page, not in the opened row.
+ * where `sources` is asked for: on a map's Details page, not in the opened row. A grouped entry's
+ * elections are shown one after another, each under its label.
  * @param {CatalogueAbout | undefined} about
  * @param {{ heading?: string, sources?: boolean }} [options]
+ * @returns {string}
  */
 export function aboutHtml(about, { heading = '', sources = false } = {}) {
-  const context = about?.context?.text?.length ? `<span class="cn-label">Context</span>${about.context.text.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="cn-about__by">Context: ${esc(about.context.by)}</p>` : '';
-  if (!about?.text?.length) return context && `<div class="cn-about">${context}</div>`;
+  if (about?.members?.length) {
+    const { members, ...own } = about;
+    return `<div>${aboutHtml(own, { heading, sources })}${members.map((m) => aboutHtml(m, { heading: m.label, sources })).join('')}</div>`;
+  }
+  const title = heading ? `<span class="cn-label">${esc(heading)}</span>` : '';
+  const why = about?.context;
+  const context = why?.text?.length || why?.quotations?.length ? `<span class="cn-label">Context</span>${(why.text || []).map((p) => `<p>${esc(p)}</p>`).join('')}${why.by ? `<p class="cn-about__by">Context: ${esc(why.by)}</p>` : ''}${quotations(why.quotations)}` : '';
+  const facts = about ? rowFactsHtml(about, esc) : '';
+  if (!about?.text?.length && !(about && facts)) return context && `<div class="cn-about">${title}${context}</div>`;
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
+  return `<div class="cn-about">${title}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${facts}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
 }
 
 /**
@@ -583,7 +596,7 @@ function referencesHtml(refs, { numbered = true } = {}) {
     const link = ref.url ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener">${label}</a>` : label;
     const note = ref.note ? ` <span class="catalogue-detail__ref-note">${esc(ref.note)}</span>` : '';
     const accessed = ref.accessed ? ` <span class="catalogue-detail__ref-accessed">Accessed ${esc(ref.accessed)}</span>` : '';
-    return `<div class="catalogue-detail__ref">${numbered ? `<span class="catalogue-detail__ref-num">[${i + 1}]</span> ` : ''}${link}${note}${accessed}</div>`;
+    return `<div class="catalogue-detail__ref">${numbered ? `<span class="catalogue-detail__ref-num">[${i + 1}]</span> ` : ''}${link}${note}${referenceFieldsHtml(ref.fields, esc)}${accessed}</div>`;
   }).join('');
 }
 
@@ -738,7 +751,7 @@ function seriesPanelHtml(c, s) {
   const m = /** @type {CatalogueRowMember} the statistic chosen is one of the row's */ (s.members.find((x) => x.id === id));
   const name = statisticName(s, m);
   const more = `<button type="button" class="cn-iconbtn cn-iconbtn--sm" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(name)}" title="More">${icon('ellipsis')}</button>`;
-  return `<div class="cn-statistic" data-statistic="${esc(id)}">${aboutHtml(topic.about)}${pickerBarHtml(c, s, { list, chosen: id, noun: 'topic', name, tools: mapToolsHtml(c, id, name, { small: true }) + more })}
+  return `<div class="cn-statistic" data-statistic="${esc(id)}">${aboutHtml(aboutFor(s, m, topic.about))}${pickerBarHtml(c, s, { list, chosen: id, noun: 'topic', name, tools: mapToolsHtml(c, id, name, { small: true }) + more })}
     <div class="cn-statistic__choices">${menus}${addButtonHtml(s, m, name)}</div>
     ${c.closedMaps?.has(s.id) ? '' : `<div class="cn-ed">${mapDescriptionHtml(c, id)}${factsHtml(c, m, c.rec(id))}</div>`}</div>`;
 }

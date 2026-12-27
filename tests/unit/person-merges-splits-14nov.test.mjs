@@ -146,8 +146,10 @@ test('PMS14-11 Craig: the Ballyclare councillor of 1958-67 is the Newtownabbey m
   assert.equal(holder('James Wright Craig|antrim-1966-1977'), 101709);
   assert.equal(candidacies(101709), 3);
   assert.notEqual(holder('T3941250872'), holder('T3941250872-newtownabbey'));
-  // 139436 keeps its Belfast and Gilford rows; 141339 keeps the 1952 Antrim Town Commissioners row.
-  assert.equal(candidacies(139436), 4);
+  // 139436 keeps its Belfast rows (its Gilford rows of 1920-23 went to a person of their own in the weakest-joins split of
+  // 23 Dec 2026, owner: "Split them"); 141339 keeps the 1952 Antrim Town Commissioners row.
+  assert.equal(candidacies(139436), 2);
+  assert.equal(holder('James Craig||Gilford 1920-1923') !== 139436 && candidacies(holder('James Craig||Gilford 1920-1923')), 2);
   assert.equal(candidacies(141339), 1);
   assert.ok(!byId.has(139383));
 });

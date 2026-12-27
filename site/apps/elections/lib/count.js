@@ -12,7 +12,7 @@
  *   'none'      no votes recorded and not known to be unopposed ("votes not recorded").
  * (state-machines.js SHEET_KINDS, EL-12; whether a contest was unopposed is core's one rule.)
  */
-import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { candidateReturnWithoutPoll, contestPollStatus, missingFirstPrefs } from '../../../pkg/core/src/unopposed.mjs';
 import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.mjs';
 import { nonTransferableNoteFor, paperValueFor, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { contestCountWord } from '../../../pkg/core/src/contest-outcomes.mjs';
@@ -21,7 +21,7 @@ import { num } from './format.js';
 
 /**
  * @typedef {{ count: number, total: number | null, transfers: number | null, status: string }} Cell
- * @typedef {{ id: string, name: string, nameAsPrinted: string | null, party: string, partyAsPrinted: string | null, colour: string, personId: string | null, personSlug: string | null,
+ * @typedef {{ id: string, name: string, nameAsPrinted: string | null, party: string, partyAsPrinted: string | null, partyId: string | null, colour: string, personId: string | null, personSlug: string | null,
  *   firstPrefs: number | null, finalVotes: number | null, elected: boolean, unopposed: boolean, autoReturned: boolean,
  *   electedAt: number | null, excludedAt: number | null, status: string, cells: Cell[],
  *   electedOrder: number | null, electedOrderBasis: 'source' | 'derived' | null }} SheetRow
@@ -74,6 +74,7 @@ export function countSheet(candidates, contest = {}) {
       // printed stays beside it where it differs (lib/party.js asPrintedHtml).
       party: String(c['partyName'] || c['party'] || 'No party recorded'),
       partyAsPrinted: c['partyName'] || c['partyAsPrinted'] ? printedLabelBeside(c) || null : null,
+      partyId: c['partyId'] ? String(c['partyId']) : null,
       colour: String(c['colour'] || ''),
       personId: c['personId'] ? String(c['personId']) : null,
       personSlug: c['personSlug'] ? String(c['personSlug']) : null,
@@ -146,7 +147,7 @@ export function countSheet(candidates, contest = {}) {
     stages: kind === 'stages' ? stages : stages.slice(0, 1),
     rows: sorted,
     quota: scaled(num(contest.quota)),
-    validPoll: scaled(num(contest.validPoll)) ?? (votes ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
+    validPoll: scaled(num(contest.validPoll)) ?? (votes && !missingFirstPrefs(rows.filter((r) => !r.autoReturned), contest.seatsTotal).length ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
     word: contestCountWord({ bodySlug: /** @type {string} */ (contest.bodySlug ?? ''), contest: /** @type {string} */ (contest.name ?? '') }),
@@ -238,7 +239,7 @@ export const isListSystem = (system) => /^party-list/.test(String(system || ''))
  * lists that won nothing carry (benchmark of 29 Nov 2026, fix 6). Pure.
  * @param {Array<Record<string, unknown>>} candidates  the contest's list rows ("DUP list")
  * @param {{ rows?: Array<Record<string, unknown>> } | null | undefined} forum  the contest's list candidates
- * @returns {Array<{ name: string, party: string, partyAsPrinted: string | null, colour: string, votes: number | null, share: number | null, seats: number, members: Array<{ name: string, personId: string | null }> }>}
+ * @returns {Array<{ name: string, party: string, partyAsPrinted: string | null, partyId: string | null, colour: string, votes: number | null, share: number | null, seats: number, members: Array<{ name: string, personId: string | null }> }>}
  */
 export function listContestRows(candidates, forum) {
   const lists = (candidates || []).map((c) => ({ c, votes: num(c['firstPrefs']) ?? num(c['finalVotes']) }));
@@ -258,6 +259,7 @@ export function listContestRows(candidates, forum) {
       name: String(c['name'] || label),
       party: String(c['partyName'] || label || 'No party recorded'),
       partyAsPrinted: c['partyName'] ? label || null : null,
+      partyId: c['partyId'] ? String(c['partyId']) : null,
       colour: String(c['colour'] || ''),
       votes,
       share: votes !== null && valid ? (100 * votes) / valid : null,

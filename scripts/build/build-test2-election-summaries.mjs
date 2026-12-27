@@ -13,6 +13,7 @@ import { declareRoot, inUnit, readThisRunCache, unitPlan } from '@civgraph/loade
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { electedSeatCount, seatCountsByParty } from '@civgraph/core/election-domain.mjs';
 import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
+import { contestPollStatus, missingFirstPrefs } from '@civgraph/core/unopposed.mjs';
 import { votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 
 const MANIFEST_PATH = ELECTION_MANIFEST;
@@ -98,6 +99,12 @@ function stagesFieldApplies(result) {
   return candidates.length > seats && candidates.some((c) => (numberOrNull(c.firstPrefs) || 0) > 0);
 }
 
+/** A polled contest some of whose candidates' first preferences no source gives (core missingFirstPrefs). @param {ElectionResult} result */
+function votesPartlyRecorded(result) {
+  const candidates = /** @type {Array<Record<string, unknown>>} */ (Array.isArray(result?.candidates) ? result.candidates : []);
+  return missingFirstPrefs(candidates, result['seatsTotal']).length > 0 && contestPollStatus({ ...result, candidates }) === 'polled';
+}
+
 function summarizeResult(/** @type {ElectionResult} */ result) {
   return {
     constituency: result['constituency'] || result['matchName'] || result['featureName'] || '',
@@ -130,6 +137,7 @@ function summarizeResult(/** @type {ElectionResult} */ result) {
     // Only the winners are on record (packages/core/src/unopposed.mjs isWinnersOnlyRecord): the
     // row reads "votes not recorded", never "returned unopposed".
     ...(result['candidatesRecorded'] ? { candidatesRecorded: result['candidatesRecorded'] } : {}),
+    ...(votesPartlyRecorded(result) ? { votesPartlyRecorded: true } : {}),
     seatsByParty: partySeats(result),
     electorate: numberOrNull(result['electorate']) || null,
     totalPoll: numberOrNull(result['totalPoll']) || null

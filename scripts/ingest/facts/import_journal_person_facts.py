@@ -5,7 +5,7 @@ persons Civgraph holds, each cited to the article's author, title, journal, volu
 No text of an article is held: a date, a short occupation or an office name, and the page.
 
 Inputs (staged extractions, outside the repository):
-  --stage2 / --stage3 / --stage4   core-pdfs-catalogue stage folders (facts.csv, comparison.csv)
+  --stage2 / --stage3 / --stage4   journal-articles-catalogue stage folders (facts.csv, comparison.csv)
   --stage5                         optional: the stage-5 folder (12 Dec 2026); its facts are taken at high
                                    confidence only
   --catalogue                      the articles' catalogue (catalogue.sqlite): author, title, journal, volume,

@@ -1,26 +1,35 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T19:18:28.322Z",
+  "generatedAt": "2026-12-27T19:15:58.943Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 998,
-    "ok": 998,
+    "assets": 999,
+    "ok": 999,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "baronies-all-island-vector",
-      "baronies-roi-vector",
-      "baronies-roi-20m-vector",
-      "baronies-ni-vector",
-      "civil-parishes-all-island-vector",
-      "civil-parishes-roi-vector",
-      "civil-parishes-ni-vector",
-      "env-noise-belfast-international-airport-lden-vector",
-      "translink-bus-stops-2026-11-vector"
+      "catholic-parishes-vector",
+      "deas-1972-vector",
+      "lgd-1972-vector",
+      "wards-1972-vector",
+      "roi-1938-vector",
+      "local-authorities-1930-vector",
+      "local-authorities-1931-vector",
+      "local-authorities-1941-vector",
+      "local-authorities-1942-vector",
+      "local-authorities-1944-vector",
+      "local-authorities-1950-vector",
+      "local-authorities-1953-vector",
+      "local-authorities-1955-vector",
+      "local-authorities-1957-vector",
+      "local-authorities-1965-vector",
+      "local-authorities-1966-vector",
+      "local-authorities-1977-vector",
+      "local-authorities-1980-vector"
     ],
-    "checked": 9
+    "checked": 18
   },
   "results": [
     {
@@ -1538,16 +1547,17 @@
     },
     {
       "layerId": "deas-1972-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deas-1972-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deas-1972-vector-2026-12-24.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2094084",
+      "contentRange": "bytes 0-15/2098177",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:56.466Z"
     },
     {
       "layerId": "deas-1984-vector",
@@ -5532,17 +5542,17 @@
     },
     {
       "layerId": "lgd-1972-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-24.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1116026",
+      "contentRange": "bytes 0-15/1118694",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-15T22:47:57.290Z"
+      "checkedAt": "2026-12-27T19:15:56.664Z"
     },
     {
       "layerId": "lgd-1984-vector",
@@ -8394,16 +8404,17 @@
     },
     {
       "layerId": "roi-1938-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-1938-vector-2026-12-25.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1450699",
+      "contentRange": "bytes 0-15/3061906",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:56.809Z"
     },
     {
       "layerId": "roi-baronies-vector",
@@ -8628,172 +8639,185 @@
     },
     {
       "layerId": "local-authorities-1930-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1930-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1930-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1821457",
+      "contentRange": "bytes 0-15/1822133",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.085Z"
     },
     {
       "layerId": "local-authorities-1931-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1931-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1931-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1823460",
+      "contentRange": "bytes 0-15/1824441",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.231Z"
     },
     {
       "layerId": "local-authorities-1941-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1941-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1941-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1823346",
+      "contentRange": "bytes 0-15/1824340",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.444Z"
     },
     {
       "layerId": "local-authorities-1942-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1942-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1942-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1824385",
+      "contentRange": "bytes 0-15/1825391",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.575Z"
     },
     {
       "layerId": "local-authorities-1944-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1944-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1944-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1824299",
+      "contentRange": "bytes 0-15/1825310",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.732Z"
     },
     {
       "layerId": "local-authorities-1950-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1950-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1950-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1825377",
+      "contentRange": "bytes 0-15/1826371",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.853Z"
     },
     {
       "layerId": "local-authorities-1953-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1953-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1953-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1826238",
+      "contentRange": "bytes 0-15/1824352",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:57.992Z"
     },
     {
       "layerId": "local-authorities-1955-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1955-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1955-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1829500",
+      "contentRange": "bytes 0-15/1827428",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:58.105Z"
     },
     {
       "layerId": "local-authorities-1957-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1957-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1957-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1829105",
+      "contentRange": "bytes 0-15/1824772",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:58.282Z"
     },
     {
       "layerId": "local-authorities-1965-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1965-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1965-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1828356",
+      "contentRange": "bytes 0-15/1824022",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:58.437Z"
     },
     {
       "layerId": "local-authorities-1966-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1966-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1966-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1829419",
+      "contentRange": "bytes 0-15/1825095",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:58.541Z"
     },
     {
       "layerId": "local-authorities-1977-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1977-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1977-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1830420",
+      "contentRange": "bytes 0-15/1824861",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:58.676Z"
     },
     {
       "layerId": "local-authorities-1980-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1980-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/local-authorities-1980-vector-2026-12-26.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1828706",
+      "contentRange": "bytes 0-15/1823146",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:58.832Z"
     },
     {
       "layerId": "local-authorities-1985-vector",
@@ -10198,16 +10222,17 @@
     },
     {
       "layerId": "wards-1972-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wards-1972-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wards-1972-vector-2026-12-24.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3793911",
+      "contentRange": "bytes 0-15/3800112",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:56.925Z"
     },
     {
       "layerId": "wards-1984-vector",
@@ -13228,6 +13253,20 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-26T19:18:28.152Z"
+    },
+    {
+      "layerId": "catholic-parishes-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/3849445",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-27T19:15:56.109Z"
     }
   ]
 }

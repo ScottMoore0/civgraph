@@ -5,8 +5,9 @@
  * as a whole) and a person's (by candidacy). The archive's own titles as link text, the date it posted
  * each, and the credit line; no description of Civgraph's own. Rendered with the shared components.
  */
-import { join } from '@civgraph/core/html.js';
+import { html, join } from '@civgraph/core/html.js';
 import { dateText, personRecordPath } from '@civgraph/core/format.js';
+import { AGREEING_ARTICLES_HEADING } from '@civgraph/core/article-agreements.mjs';
 import { LITERATURE_TEXT } from '@civgraph/core/election-literature.mjs';
 import { dataTable, link, recordSection } from '../components/index.js';
 
@@ -70,6 +71,22 @@ export const contestLiteratureSection = (items) => literatureSection(
  * @param {ReadonlyArray<LiteratureItem>} items
  */
 export const electionLiteratureSection = (items) => literatureSection(items.map((item) => ({ item })));
+
+/**
+ * The academic articles whose figures for the whole election agree with these results, folded: each
+ * linked, with its pages and which figures agree (packages/core/src/article-agreements.mjs).
+ * @param {ReadonlyArray<import('@civgraph/core/article-agreements.mjs').AgreeingArticle> | null | undefined} articles
+ */
+export function agreeingArticlesSection(articles) {
+  if (!articles?.length) return '';
+  return recordSection({
+    id: 'articles',
+    title: AGREEING_ARTICLES_HEADING,
+    count: articles.length,
+    open: false,
+    body: html`<ul class="cg-citations">${articles.map((a) => html`<li>${link(a.url, a.label)}${a.note ? html` <span class="cg-muted">${a.note}</span>` : ''}</li>`)}</ul>`,
+  });
+}
 
 /**
  * A person's items, by candidacy: the contest, linked, then the item.

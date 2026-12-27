@@ -119,6 +119,22 @@
    ]
   },
   {
+   "id": "udaras-na-gaeltachta",
+   "name": "Údarás na Gaeltachta",
+   "jurisdiction": "ireland",
+   "typeLabel": "Údarás na Gaeltachta",
+   "shortLabel": "Údarás na Gaeltachta",
+   "shelf": "irish-local",
+   "searchTerms": "udaras na gaeltachta gaeltacht authority",
+   "title": "{year} Údarás na Gaeltachta election",
+   "wholeArea": true,
+   "votingSystem": "stv-hare",
+   "sources": [
+    "Údarás na Gaeltachta Act 1979 (No. 5 of 1979); Údarás na Gaeltachta Elections Regulations 1979 (S.I. No. 355 of 1979), reg. 4 (three constituencies, seven members) and regs 65-70 (the count, the quota, and surpluses passed on in whole papers): the elections of 1979, 1984, 1989 and 1994",
+    "Údarás na Gaeltachta (Amendment) (No. 2) Act 1999 (No. 27 of 1999: seventeen elected members); S.I. No. 341 of 1999 (seven constituencies): the elections of 1999 and 2005"
+   ]
+  },
+  {
    "id": "irish-house-of-commons",
    "name": "Irish House of Commons",
    "officialName": "House of Commons of Ireland",
@@ -582,7 +598,7 @@
      "underReview": {
       "from": "1921-01-01",
       "to": "1967-12-31",
-      "why": "Owner decision O10, 29 Nov 2026: the councils' 1921-67 results launch with a note that they are under review, until the fixes of D:/civgraph-intake/wave19-2026-11-18/landing/ni-councils-fix-worklist.md land; narrow or drop these dates as bodies are cleared.",
+      "why": "Owner decision O10, 29 Nov 2026: the councils' 1921-67 results launch with a note that they are under review, until their fixes land; narrow or drop these dates as bodies are cleared.",
       "cleared": [
        {
         "body": "enniskillen-borough-council-aldermen",
@@ -780,7 +796,7 @@
         { "body": "limavady-urban-district-council", "rounds": ["1923-01-15", "1926-01-15", "1932-01-15", "1936-05-15", "1939-05-15", "1946-09-18", "1949-05-18", "1952-05-21", "1955-05-18", "1958-05-21", "1961-05-17", "1964-05-20", "1967-05-17"] },
         { "body": "lisburn-borough-council", "rounds": ["1923-01-15", "1926-01-15", "1932-01-15", "1936-05-15", "1946-09-18", "1952-05-21", "1955-05-18", "1958-05-21", "1961-05-17", "1964-05-20", "1967-05-17"] },
         { "body": "lisburn-rural-district-council", "rounds": ["1924-06-05", "1927-06-02", "1930-06-05", "1933-06-01", "1936-06-04", "1939-06-01", "1946-10-03", "1949-06-02", "1952-06-05", "1955-06-02", "1961-06-01", "1964-06-04", "1967-06-01"] },
-        { "body": "lisnaskea-rural-district-council", "rounds": ["1924-05-28", "1930-06-04", "1933-05-31", "1949-06-02", "1952-06-05", "1955-06-02", "1964-06-04"] },
+        { "body": "lisnaskea-rural-district-council", "rounds": ["1924-05-28", "1930-06-04", "1933-05-31", "1949-06-02", "1952-06-05", "1955-06-02", "1964-06-04", "1964-08-04"] },
         { "body": "magherafelt-rural-district-council", "rounds": ["1924-05-30", "1927-05-27", "1930-06-05", "1936-06-02", "1946-10-31", "1949-06-02", "1955-06-02", "1958-06-05"] },
         { "body": "moira-rural-district-council", "rounds": ["1924-06-05", "1927-06-02", "1930-05-30", "1933-05-25", "1936-06-04", "1946-10-03", "1949-06-02", "1952-06-05", "1955-06-02", "1961-06-01", "1967-06-01"] },
         { "body": "newcastle-urban-district-council", "rounds": ["1923-01-15", "1926-01-15", "1929-01-15", "1932-01-15", "1936-05-15", "1939-05-15", "1949-05-18", "1955-05-18", "1958-05-21", "1961-05-17", "1964-05-20", "1967-05-17"] },

@@ -8,11 +8,18 @@
  *   node scripts/check/rules/owner-wording.mjs           exit 1 while any item is a draft or changed
  *   node scripts/check/rules/owner-wording.mjs --list    print every item and its text; exit 0
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { patternKey } from '@civgraph/core/owner-notes.mjs';
+import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
+import { rowFactsText } from '@civgraph/core/row-facts.mjs';
+import { ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
+import { NO_MAP_SENTENCE } from '../../lib/listed-sources.mjs';
+import { sourceTextHtml } from '../../lib/source-text-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const REGISTER = 'data/owner-wording.json';
@@ -33,10 +40,25 @@ for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
   for (const entry of doc.dataEntries) entries.set(String(entry['id']), entry);
 }
 
+/** @type {Map<string, { id: string, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }>} every map by id */
+const maps = new Map((/** @type {{ maps: { id: string, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
+/** @type {Map<string, Record<string, unknown>>} the notes on electorates by id */
+const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/electorate-notes.json'), 'utf8'))).notes.map((note) => [String(note['id']), note]));
+
+/** @type {Record<string, import('@civgraph/core/row-facts.mjs').RowFactsRecord>} what a catalogue row is, as a table, by row */
+const rowFacts = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/row-facts.json'), 'utf8')).rows;
+/** Every kind of source's label by id. */
+const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [kind.id, kind.label]));
+
 /** @param {string} place */
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
   if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
+  if (kind === 'row-facts') return rowFactsText(rowFacts[rest.join(':')]);
+  if (kind === 'electorate-note') {
+    const value = electorateNotes.get(String(rest[0]))?.[String(rest[1])];
+    return typeof value === 'string' ? value : null;
+  }
   if (kind === 'data-entry') {
     // data-entry:<id>:<field>, the field a path into the entry (cellText.Join.same).
     const [id, field] = rest;
@@ -45,6 +67,39 @@ function textAt(place) {
     for (const step of String(field).split('.')) value = value && typeof value === 'object' ? /** @type {Record<string, unknown>} */ (value)[step] : undefined;
     return typeof value === 'string' ? value : null;
   }
+  if (kind === 'facts-text') {
+    const [file, key] = rest;
+    const at = path.join(ROOT, 'data/facts', `${file}.json`);
+    if (!/^[a-z0-9-]+$/.test(String(file)) || !existsSync(at)) return null;
+    const text = /** @type {{ texts?: Record<string, string> }} */ (JSON.parse(readFileSync(at, 'utf8'))).texts?.[String(key)];
+    return typeof text === 'string' ? text : null;
+  }
+  if (kind === 'map-reference') {
+    // map-reference:<map id>:<the start of the reference's label>.
+    const [id, ...label] = rest;
+    const reference = maps.get(String(id))?.references?.find((r) => r.label.startsWith(label.join(':')));
+    // A reference's facts as fields (packages/core/src/reference-fields.mjs) are its text: "Label: value" each.
+    return reference?.note || referenceFieldsText(/** @type {{ fields?: import('@civgraph/core/reference-fields.mjs').ReferenceFields }} */ (reference || {}).fields) || null;
+  }
+  if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
+  if (kind === 'map-orders') return ordersText(maps.get(rest.join(':')));
+  if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
+  // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
+  if (kind === 'listed-source-note') return NO_MAP_SENTENCE;
+  if (kind === 'contest-source-check') {
+    // contest-source-check:<body>/<date>/<contest file, without .json>: the check note of the contest's own source.
+    const contest = rest.join(':');
+    const at = path.join(ROOT, 'data/elections-source/data/elections', `${contest}.json`);
+    if (!/^[a-z0-9-]+\/[0-9-]+\/[a-z0-9-]+$/.test(contest) || !existsSync(at)) return null;
+    const check = /** @type {{ source?: { check?: string } }} */ (JSON.parse(readFileSync(at, 'utf8'))).source?.check;
+    return typeof check === 'string' ? check : null;
+  }
+  if (kind === 'source-text') {
+    // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.
+    const [file, ...start] = rest;
+    const text = readFileSync(path.join(ROOT, 'data/texts', `${file}.md`), 'utf8');
+    return sourceTextHtml(text).notes.find((n) => n.startsWith(start.join(':'))) ?? null;
+  }
   return null;
 }
 
@@ -52,7 +107,15 @@ if (process.argv.includes('--list')) {
   for (const item of wordingList(register, textAt)) console.log(`${item.status.padEnd(8)} ${item.id}\n         ${item.text}\n         at ${item.at.join(', ')}\n`);
   process.exit(0);
 }
-const refusals = wordingRefusals(register, textAt);
+// The patterns' words as the site uses them, and the census table of the statistic at a place (for notes made from patterns).
+/** @param {string} id */
+const patternWords = (id) => keyed.get(patternKey(id)) ?? null;
+/** @param {string} place */
+const tableAt = (place) => {
+  const [kind, id] = place.split(':');
+  return kind === 'data-entry' ? tableOfEntry(ROOT, entries.get(String(id))) : null;
+};
+const refusals = wordingRefusals(register, textAt, { patternWords, tableAt });
 if (refusals.length) {
   console.error(`owner-wording: ${refusals.length} item(s) of ${REGISTER} stop the publish:`);
   for (const line of refusals) console.error(`  - ${line}`);

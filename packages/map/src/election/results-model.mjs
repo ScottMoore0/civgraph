@@ -29,6 +29,7 @@ import {
 import { contestKey } from '../../../core/src/contest-match.mjs';
 import { averageNumbers, sumNumbers } from '../../../core/src/election-view-model.mjs';
 import { papersAreVotes, pollOfResults } from '../../../core/src/election-poll.mjs';
+import { missingFirstPrefs } from '../../../core/src/unopposed.mjs';
 import { mainPanePartyColour, partyColour } from './palette.mjs';
 
 /** @typedef {import('../../../core/src/election-view-model.mjs').ElectionRecord} ElectionRecord */
@@ -60,6 +61,7 @@ import { mainPanePartyColour, partyColour } from './palette.mjs';
  *   stood: number,
  *   seats: number,
  *   firstPrefs: number,
+ *   votesNotRecorded?: number,
  *   seatShare: number | null,
  *   share: number | null
  * }} LocalPartyRow
@@ -411,11 +413,20 @@ export function candidateFirstPrefValue(row = {}) {
 }
 
 /**
+ * Whether a row says its first preferences are not in the sources (null, not 0).
+ * @param {ResultRow} [row]
+ */
+export function firstPrefsUnknown(row = {}) {
+  return row['firstPrefs'] === null && (row['votes'] === null || row['votes'] === undefined);
+}
+
+/**
  * A candidate's first-preference share: given, else computed from the result's valid poll.
  * @param {ResultRow} [row]
  * @param {ElectionResult} [result]
  */
 export function candidateFirstPrefPct(row = {}, result = {}) {
+  if (firstPrefsUnknown(row)) return null;
   const explicit = row['firstPrefPct'] ?? row['votePct'] ?? row['constPct'] ?? row['share'];
   if (Number.isFinite(Number(explicit))) return Number(explicit);
   const validPoll = numberOrZero(result?.validPoll);
@@ -437,7 +448,7 @@ export function buildCandidateDelta(row = {}, previous = null, result = {}, prev
   return {
     previous,
     deltas: {
-      firstPrefs: candidateFirstPrefValue(row) - candidateFirstPrefValue(previous),
+      firstPrefs: firstPrefsUnknown(row) || firstPrefsUnknown(previous) ? null : candidateFirstPrefValue(row) - candidateFirstPrefValue(previous),
       firstPrefPct: currentPct !== null && previousPct !== null ? currentPct - previousPct : null
     }
   };
@@ -563,6 +574,7 @@ export function buildLocalPartySummary(results = []) {
     /** @type {Map<unknown, LocalPartyRow>} */
     const byParty = new Map();
     const validPoll = Number(result.validPoll || result.totalVotes || 0);
+    const missing = new Set(missingFirstPrefs(result.candidates || [], result.seatsTotal));
     for (const candidate of result.candidates || []) {
       const party = candidate.party || NO_LABEL;
       const key = normalizeName(party) || party;
@@ -582,11 +594,12 @@ export function buildLocalPartySummary(results = []) {
       const row = /** @type {LocalPartyRow} */ (byParty.get(key));
       row.stood += 1;
       row.firstPrefs += Number(candidate.firstPrefs ?? candidate.votes ?? 0) || 0;
+      if (missing.has(candidate)) row.votesNotRecorded = (row.votesNotRecorded || 0) + 1;
       if (candidate.elected) row.seats += 1;
     }
     for (const row of byParty.values()) {
       row.seatShare = Number(result.seatsTotal) ? row.seats / Number(result.seatsTotal) * 100 : null;
-      row.share = validPoll ? row.firstPrefs / validPoll * 100 : null;
+      row.share = validPoll && !row.votesNotRecorded ? row.firstPrefs / validPoll * 100 : null;
       rows.push(row);
     }
   }

@@ -167,6 +167,8 @@ function candidateCompareKey(candidate = {}) {
  */
 export function compareResults(currentResults = [], previousResults = []) {
   const indexOf = contestMatcher(previousResults, currentResults);
+  // First preferences no source gives are null: no change is worked out from them.
+  const known = (/** @type {ResultCandidate} */ c) => c.firstPrefs !== null && c.firstPrefs !== undefined;
   return currentResults.map((result) => {
     const previous = previousResults[indexOf(result)];
     const previousCandidates = new Map((previous?.candidates || []).map((candidate) => [
@@ -175,8 +177,8 @@ export function compareResults(currentResults = [], previousResults = []) {
     ]));
     const candidates = (result.candidates || []).map((candidate) => {
       const previousCandidate = previousCandidates.get(candidateCompareKey(candidate));
-      const currentFirstPrefPct = result.validPoll ? numberOrZero(candidate.firstPrefs) / result.validPoll * 100 : null;
-      const previousFirstPrefPct = previous?.validPoll && previousCandidate ? numberOrZero(previousCandidate.firstPrefs) / previous.validPoll * 100 : null;
+      const currentFirstPrefPct = result.validPoll && known(candidate) ? numberOrZero(candidate.firstPrefs) / result.validPoll * 100 : null;
+      const previousFirstPrefPct = previous?.validPoll && previousCandidate && known(previousCandidate) ? numberOrZero(previousCandidate.firstPrefs) / previous.validPoll * 100 : null;
       return {
         ...candidate,
         previous: previousCandidate ? {
@@ -187,7 +189,7 @@ export function compareResults(currentResults = [], previousResults = []) {
           status: previousCandidate.status
         } : null,
         deltas: previousCandidate ? {
-          firstPrefs: numberOrZero(candidate.firstPrefs) - numberOrZero(previousCandidate.firstPrefs),
+          firstPrefs: known(candidate) && known(previousCandidate) ? numberOrZero(candidate.firstPrefs) - numberOrZero(previousCandidate.firstPrefs) : null,
           firstPrefPct: currentFirstPrefPct !== null && previousFirstPrefPct !== null ? round(currentFirstPrefPct - previousFirstPrefPct, 2) : null,
           finalVotes: numberOrZero(candidate.finalVotes) - numberOrZero(previousCandidate.finalVotes)
         } : null
@@ -207,11 +209,11 @@ export function compareResults(currentResults = [], previousResults = []) {
         candidates: previous.candidates || []
       } : null,
       deltas: previous ? {
-        leadingVotes: numberOrZero(result.leadingVotes) - numberOrZero(previous.leadingVotes),
+        leadingVotes: result.leadingVotes === null || previous.leadingVotes === null ? null : numberOrZero(result.leadingVotes) - numberOrZero(previous.leadingVotes),
         leadingPct: result.leadingPct !== null && previous.leadingPct !== null ? round(Number(result.leadingPct) - Number(previous.leadingPct), 2) : null,
         turnoutPct: result.turnoutPct !== null && previous.turnoutPct !== null ? round(Number(result.turnoutPct) - Number(previous.turnoutPct), 2) : null,
         seatsWon: numberOrZero(result.seatsWon) - numberOrZero(previous.seatsWon),
-        validPoll: numberOrZero(result.validPoll) - numberOrZero(previous.validPoll)
+        validPoll: result.validPoll === null || previous.validPoll === null ? null : numberOrZero(result.validPoll) - numberOrZero(previous.validPoll)
       } : null
     };
   });

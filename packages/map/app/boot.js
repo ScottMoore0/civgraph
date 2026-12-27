@@ -7,6 +7,8 @@ import '../../ui/assets/components/button.css';
 import '../../ui/assets/components/columns.css';
 // A person's portrait with its credit line (cg-portrait), at the head of their page.
 import '../../ui/assets/components/portrait.css';
+// The quotations of an election's Context section, each with its source (cg-quotation).
+import '../../ui/assets/components/citations.css';
 import { escapeHtml } from '../../core/src/html.js';
 
 const start = () => {

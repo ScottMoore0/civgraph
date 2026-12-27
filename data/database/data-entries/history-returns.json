@@ -1,0 +1,1818 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1901-irish-speakers-returns-ded",
+   "type": "data-entry",
+   "name": "Irish speakers 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-irish-speakers-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Irish_speakers_pct_1901",
+   "valueLabel": "Irish speakers 1901 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Irish_speakers_1901",
+    "People_1901",
+    "Shown_with_1901",
+    "Irish_speakers_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "gaeltacht",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "irish-speakers-returns",
+   "topicLabel": "Irish speakers (census returns)",
+   "theme": "language",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Irish_speakers_1901",
+   "denominator": {
+    "column": "People_1901",
+    "label": "people"
+   },
+   "legendNote": "No answer counts as no Irish. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1911-irish-speakers-returns-ded",
+   "type": "data-entry",
+   "name": "Irish speakers 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-irish-speakers-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Irish_speakers_pct_1911",
+   "valueLabel": "Irish speakers 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Irish_speakers_1911",
+    "People_1911",
+    "Shown_with_1911",
+    "Irish_speakers_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "gaeltacht",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "irish-speakers-returns",
+   "topicLabel": "Irish speakers (census returns)",
+   "theme": "language",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Irish_speakers_1911",
+   "denominator": {
+    "column": "People_1911",
+    "label": "people"
+   },
+   "legendNote": "No answer counts as no Irish. Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1901-1911-irish-speakers-change-returns-ded",
+   "type": "data-entry",
+   "name": "Change in Irish speakers 1901 to 1911 (by District Electoral Division)",
+   "slug": "ireland-1901-1911-irish-speakers-change-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Irish_speakers_change_points",
+   "valueLabel": "Change 1901 to 1911 (percentage points)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Irish_speakers_pct_1901",
+    "Irish_speakers_pct_1911",
+    "Shown_with_1901",
+    "Shown_with_1911",
+    "Irish_speakers_change_points"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "gaeltacht",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "period": "1901–1911",
+   "topic": "irish-speakers-returns-change",
+   "topicLabel": "Change in Irish speakers (census returns)",
+   "theme": "language",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -100,
+    100
+   ],
+   "breaks": [
+    -20,
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-cannot-read-returns-ded",
+   "type": "data-entry",
+   "name": "People who could not read 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-cannot-read-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Cannot_read_pct_1901",
+   "valueLabel": "Cannot read (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Cannot_read_1901",
+    "Aged_9_and_over_1901",
+    "Shown_with_1901",
+    "Cannot_read_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "illiteracy",
+    "literacy",
+    "education",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "cannot-read-or-write-returns",
+   "topicLabel": "People who cannot read or write (census returns)",
+   "theme": "education",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    4,
+    6,
+    8,
+    10,
+    15,
+    25
+   ],
+   "numeratorColumn": "Cannot_read_1901",
+   "denominator": {
+    "column": "Aged_9_and_over_1901",
+    "label": "people aged 9 and over"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-roman-catholics-returns-ded",
+   "type": "data-entry",
+   "name": "Roman Catholics 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-roman-catholics-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct_1901",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Catholic_1901",
+    "Religion_answered_1901",
+    "Shown_with_1901",
+    "Catholic_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "roman-catholics-returns",
+   "topicLabel": "Roman Catholics (census returns)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic_1901",
+   "denominator": {
+    "column": "Religion_answered_1901",
+    "label": "people whose religion is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-church-of-ireland-returns-ded",
+   "type": "data-entry",
+   "name": "Church of Ireland 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-church-of-ireland-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct_1901",
+   "valueLabel": "Church of Ireland (census: Protestant Episcopalian)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "ChurchOfIreland_1901",
+    "Religion_answered_1901",
+    "Shown_with_1901",
+    "ChurchOfIreland_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "church-of-ireland-returns",
+   "topicLabel": "Church of Ireland (census returns)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland_1901",
+   "denominator": {
+    "column": "Religion_answered_1901",
+    "label": "people whose religion is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-presbyterians-returns-ded",
+   "type": "data-entry",
+   "name": "Presbyterians 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-presbyterians-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct_1901",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Presbyterian_1901",
+    "Religion_answered_1901",
+    "Shown_with_1901",
+    "Presbyterian_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "presbyterians-returns",
+   "topicLabel": "Presbyterians (census returns)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian_1901",
+   "denominator": {
+    "column": "Religion_answered_1901",
+    "label": "people whose religion is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-born-outside-county-returns-ded",
+   "type": "data-entry",
+   "name": "People born outside their county 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-born-outside-county-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Born_outside_county_pct_1901",
+   "valueLabel": "Born outside the county (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Born_outside_county_1901",
+    "Birthplace_answered_1901",
+    "Shown_with_1901",
+    "Born_outside_county_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "birthplace",
+    "migration",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "born-outside-county-historic",
+   "topicLabel": "People born outside their county (early censuses)",
+   "theme": "birthplace",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "Born_outside_county_1901",
+   "denominator": {
+    "column": "Birthplace_answered_1901",
+    "label": "people whose birthplace is known"
+   },
+   "legendNote": "Belfast counts with County Antrim. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-born-outside-ireland-returns-ded",
+   "type": "data-entry",
+   "name": "People born outside Ireland 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-born-outside-ireland-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Born_outside_Ireland_pct_1901",
+   "valueLabel": "Born outside Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Born_outside_Ireland_1901",
+    "Birthplace_answered_1901",
+    "Shown_with_1901",
+    "Born_outside_Ireland_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "birthplace",
+    "migration",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "born-outside-ireland-historic",
+   "topicLabel": "People born outside Ireland (early censuses)",
+   "theme": "birthplace",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    15
+   ],
+   "numeratorColumn": "Born_outside_Ireland_1901",
+   "denominator": {
+    "column": "Birthplace_answered_1901",
+    "label": "people whose birthplace is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-farming-returns-ded",
+   "type": "data-entry",
+   "name": "People working in farming 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-farming-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Farming_pct_1901",
+   "valueLabel": "In farming (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Farming_1901",
+    "With_occupation_1901",
+    "Shown_with_1901",
+    "Farming_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "occupation",
+    "agriculture",
+    "farmers",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "farming-historic",
+   "topicLabel": "People working in farming (early censuses)",
+   "theme": "work",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    65,
+    75,
+    85
+   ],
+   "numeratorColumn": "Farming_1901",
+   "denominator": {
+    "column": "With_occupation_1901",
+    "label": "people with an occupation"
+   },
+   "legendNote": "Includes farm labourers, gardeners and people working with animals. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-under-15-returns-ded",
+   "type": "data-entry",
+   "name": "People aged under 15 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-under-15-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Under_15_pct_1901",
+   "valueLabel": "Aged under 15 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Under_15_1901",
+    "Age_answered_1901",
+    "Shown_with_1901",
+    "Under_15_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "age",
+    "children",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "under-15-historic",
+   "topicLabel": "People aged under 15 (early censuses)",
+   "theme": "age",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    23,
+    26,
+    28,
+    30,
+    32,
+    35
+   ],
+   "numeratorColumn": "Under_15_1901",
+   "denominator": {
+    "column": "Age_answered_1901",
+    "label": "people whose age is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-aged-65-returns-ded",
+   "type": "data-entry",
+   "name": "People aged 65 and over 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-aged-65-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Aged_65_and_over_pct_1901",
+   "valueLabel": "Aged 65 and over (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Aged_65_and_over_1901",
+    "Age_answered_1901",
+    "Shown_with_1901",
+    "Aged_65_and_over_pct_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "age",
+    "older people",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "aged-65-historic",
+   "topicLabel": "People aged 65 and over (early censuses)",
+   "theme": "age",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    15
+   ],
+   "numeratorColumn": "Aged_65_and_over_1901",
+   "denominator": {
+    "column": "Age_answered_1901",
+    "label": "people whose age is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1901-people-per-home-returns-ded",
+   "type": "data-entry",
+   "name": "People per home 1901 (by District Electoral Division)",
+   "slug": "ireland-1901-people-per-home-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_home_1901",
+   "valueLabel": "People per home",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Homes_1901",
+    "Shown_with_1901",
+    "People_per_home_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "households",
+    "household size",
+    "ded",
+    "all-island",
+    "national archives",
+    "1901"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1901,
+   "topic": "people-per-home-historic",
+   "topicLabel": "People per home (early censuses)",
+   "theme": "households",
+   "unit": "rate",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    4,
+    4.3,
+    4.6,
+    4.9,
+    5.2,
+    5.6
+   ],
+   "legendNote": "Returns with more than 20 people, such as barracks and workhouses, are left out. Divisions are blank where the returns do not match the printed population, and some share one figure. The boundaries are those of 1911."
+  },
+  {
+   "id": "ireland-1911-born-outside-county-returns-ded",
+   "type": "data-entry",
+   "name": "People born outside their county 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-born-outside-county-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Born_outside_county_pct_1911",
+   "valueLabel": "Born outside the county (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Born_outside_county_1911",
+    "Birthplace_answered_1911",
+    "Shown_with_1911",
+    "Born_outside_county_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "birthplace",
+    "migration",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "born-outside-county-historic",
+   "topicLabel": "People born outside their county (early censuses)",
+   "theme": "birthplace",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "Born_outside_county_1911",
+   "denominator": {
+    "column": "Birthplace_answered_1911",
+    "label": "people whose birthplace is known"
+   },
+   "legendNote": "Belfast counts with County Antrim. Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-born-outside-ireland-returns-ded",
+   "type": "data-entry",
+   "name": "People born outside Ireland 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-born-outside-ireland-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Born_outside_Ireland_pct_1911",
+   "valueLabel": "Born outside Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Born_outside_Ireland_1911",
+    "Birthplace_answered_1911",
+    "Shown_with_1911",
+    "Born_outside_Ireland_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "birthplace",
+    "migration",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "born-outside-ireland-historic",
+   "topicLabel": "People born outside Ireland (early censuses)",
+   "theme": "birthplace",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    15
+   ],
+   "numeratorColumn": "Born_outside_Ireland_1911",
+   "denominator": {
+    "column": "Birthplace_answered_1911",
+    "label": "people whose birthplace is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-farming-returns-ded",
+   "type": "data-entry",
+   "name": "People working in farming 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-farming-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Farming_pct_1911",
+   "valueLabel": "In farming (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Farming_1911",
+    "With_occupation_1911",
+    "Shown_with_1911",
+    "Farming_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "occupation",
+    "agriculture",
+    "farmers",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "farming-historic",
+   "topicLabel": "People working in farming (early censuses)",
+   "theme": "work",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    65,
+    75,
+    85
+   ],
+   "numeratorColumn": "Farming_1911",
+   "denominator": {
+    "column": "With_occupation_1911",
+    "label": "people with an occupation"
+   },
+   "legendNote": "Includes farm labourers, gardeners and people working with animals. Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-under-15-returns-ded",
+   "type": "data-entry",
+   "name": "People aged under 15 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-under-15-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Under_15_pct_1911",
+   "valueLabel": "Aged under 15 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Under_15_1911",
+    "Age_answered_1911",
+    "Shown_with_1911",
+    "Under_15_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "age",
+    "children",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "under-15-historic",
+   "topicLabel": "People aged under 15 (early censuses)",
+   "theme": "age",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    23,
+    26,
+    28,
+    30,
+    32,
+    35
+   ],
+   "numeratorColumn": "Under_15_1911",
+   "denominator": {
+    "column": "Age_answered_1911",
+    "label": "people whose age is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-aged-65-returns-ded",
+   "type": "data-entry",
+   "name": "People aged 65 and over 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-aged-65-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Aged_65_and_over_pct_1911",
+   "valueLabel": "Aged 65 and over (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Aged_65_and_over_1911",
+    "Age_answered_1911",
+    "Shown_with_1911",
+    "Aged_65_and_over_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "age",
+    "older people",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "aged-65-historic",
+   "topicLabel": "People aged 65 and over (early censuses)",
+   "theme": "age",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    15
+   ],
+   "numeratorColumn": "Aged_65_and_over_1911",
+   "denominator": {
+    "column": "Age_answered_1911",
+    "label": "people whose age is known"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-people-per-home-returns-ded",
+   "type": "data-entry",
+   "name": "People per home 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-people-per-home-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_home_1911",
+   "valueLabel": "People per home",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Homes_1911",
+    "Shown_with_1911",
+    "People_per_home_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "households",
+    "household size",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "people-per-home-historic",
+   "topicLabel": "People per home (early censuses)",
+   "theme": "households",
+   "unit": "rate",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    12
+   ],
+   "breaks": [
+    4,
+    4.3,
+    4.6,
+    4.9,
+    5.2,
+    5.6
+   ],
+   "legendNote": "Returns with more than 20 people, such as barracks and workhouses, are left out. Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-children-per-married-woman-returns-ded",
+   "type": "data-entry",
+   "name": "Children born to each married woman 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-children-per-married-woman-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Children_per_married_woman_1911",
+   "valueLabel": "Children per married woman",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Children_born_1911",
+    "Married_women_1911",
+    "Shown_with_1911",
+    "Children_per_married_woman_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "children",
+    "family size",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "children-per-married-woman",
+   "topicLabel": "Children born to each married woman",
+   "theme": "births-deaths",
+   "unit": "rate",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    12
+   ],
+   "breaks": [
+    3.8,
+    4.2,
+    4.5,
+    4.8,
+    5.1,
+    5.5
+   ],
+   "columnLabels": {
+    "Married_women_1911": "Counted: married women who gave years of marriage"
+   },
+   "legendNote": "No answer counts as no children. Divisions are blank where the returns do not match the printed population, and some share one figure."
+  },
+  {
+   "id": "ireland-1911-children-still-living-returns-ded",
+   "type": "data-entry",
+   "name": "Children still living 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-children-still-living-returns-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Children_living_pct_1911",
+   "valueLabel": "% of children born",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Children_living_1911",
+    "Children_born_1911",
+    "Shown_with_1911",
+    "Children_living_pct_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "children",
+    "child mortality",
+    "ded",
+    "all-island",
+    "national archives",
+    "1911"
+   ],
+   "source": {
+    "title": "The National Archives, Ireland, 1901 and 1911 censuses. Totals calculated by Civgraph",
+    "url": "https://nationalarchives.ie/collections/search-the-census/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "csv": "data/census/derived/ireland-1901-1911-returns-ded.csv",
+   "provider": "The National Archives, Ireland",
+   "year": 1911,
+   "topic": "children-still-living",
+   "topicLabel": "Children still living",
+   "theme": "births-deaths",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    78,
+    81,
+    83,
+    85,
+    87,
+    90
+   ],
+   "numeratorColumn": "Children_living_1911",
+   "denominator": {
+    "column": "Children_born_1911",
+    "label": "children born"
+   },
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+  }
+ ]
+}

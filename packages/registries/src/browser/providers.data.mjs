@@ -292,6 +292,14 @@ export default {
    ]
   ],
   [
+   "lgb-commissioner-ni",
+   "Local Government Boundaries Commissioner for Northern Ireland",
+   "Boundaries Commissioner",
+   [
+    "Local Government Boundaries Commissioner for Northern Ireland"
+   ]
+  ],
+  [
    "lgbc-ni",
    "Local Government Boundary Commission for Northern Ireland",
    "LGBC NI",
@@ -629,6 +637,52 @@ export default {
    "XrysD",
    [
     "XrysD"
+   ]
+  ],
+  [
+   "irish-manuscripts-commission",
+   "Irish Manuscripts Commission",
+   "IMC",
+   [
+    "Irish Manuscripts Commission"
+   ],
+   "IE",
+   ""
+  ],
+  [
+   "nli",
+   "National Library of Ireland",
+   "NLI",
+   [
+    "National Library of Ireland"
+   ],
+   "IE",
+   ""
+  ],
+  [
+   "national-archives-ireland",
+   "The National Archives, Ireland",
+   "The National Archives, Ireland",
+   [
+    "The National Archives, Ireland"
+   ],
+   "IE",
+   ""
+  ],
+  [
+   "census-of-ireland",
+   "Census of Ireland",
+   "Census of Ireland",
+   [
+    "Census of Ireland"
+   ]
+  ],
+  [
+   "house-of-commons",
+   "House of Commons",
+   "House of Commons",
+   [
+    "House of Commons"
    ]
   ]
  ],

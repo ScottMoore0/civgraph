@@ -692,6 +692,12 @@
                   "null"
                 ]
               },
+              "partyId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "colour": {
                 "type": [
                   "string",
@@ -734,6 +740,7 @@
               "personId",
               "personSlug",
               "party",
+              "partyId",
               "colour",
               "contest",
               "contestSlug",
@@ -769,6 +776,12 @@
                   "null"
                 ]
               },
+              "partyId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "colour": {
                 "type": [
                   "string",
@@ -796,6 +809,7 @@
               "personId",
               "personSlug",
               "party",
+              "partyId",
               "colour",
               "contest",
               "contestSlug",
@@ -1012,6 +1026,9 @@
                     ]
                   },
                   "unopposedSeats": {
+                    "type": "number"
+                  },
+                  "votesNotRecorded": {
                     "type": "number"
                   },
                   "partyId": {
@@ -1873,6 +1890,28 @@
                 "postal",
                 "turnout"
               ]
+            },
+            "agreeingArticles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "url",
+                  "note"
+                ]
+              }
             },
             "partyTotalsOnly": {
               "type": "boolean"

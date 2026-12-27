@@ -122,7 +122,7 @@ const ELECTION_ROW = obj({
 }, ['key', 'body', 'bodySlug', 'displayTitle', 'date', 'year']);
 /** A party's seats and votes in an election (buildPartySummary): share is absent, or null, where no vote was cast. */
 // localGroup added 22 Dec 2026 (w62-1901-cork): a party-totals row whose label is kept as printed, matched to no party.
-const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, partyId: str, labels: arr(str), localGroup: bool }, ['party', 'seats', 'stood', 'votes', 'colour']);
+const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, votesNotRecorded: num, partyId: str, labels: arr(str), localGroup: bool }, ['party', 'seats', 'stood', 'votes', 'colour']);
 /** A council's row of the Department of Housing's statistics (packages/core/src/council-statistics.mjs CouncilRow). */
 const COUNCIL_ROW = obj({
   name: str, electorate: numOrNull, votesCast: numOrNull, poll: numOrNull, turnoutPct: numOrNull,
@@ -190,6 +190,9 @@ const ELECTION_DETAIL = obj({
   // Added 23 Dec 2026 (w63-figures): rejected ballot papers by reason, postal and proxy votes, and
   // the 1998 referendum's electorate and poll by constituency (packages/core/src/ballot-paper-statistics.mjs).
   ballotPaperStatistics: BALLOT_PAPER_STATISTICS,
+  // Added 23 Dec 2026 (w64-papers): the academic articles whose figures for the whole election
+  // agree with the sum of its contests (packages/core/src/article-agreements.mjs).
+  agreeingArticles: arr(obj({ label: str, url: str, note: str })),
   // Added 22 Dec 2026 (w62-1901-cork): an election held as party totals only (the Cork
   // Corporation's polls of 1929-1967; packages/core/src/party-totals.mjs): the party rows are its
   // partySummary; no contests or candidates are on file. partyTotals gives the figures as printed,
@@ -301,7 +304,7 @@ const LIB_LIBRARY = { id: str, name: str, short: str, library: str, catalogueUrl
 /** @param {string} name @param {Record<string, string>} when @param {string} summary @param {JsonSchemaObject | undefined} schema @returns {Variant} */
 const v = (name, when, summary, schema) => ({ name, when, summary, schema });
 
-const OUTGOING_FIELDS = { name: str, personId: strOrNull, personSlug: strOrNull, party: strOrNull, colour: strOrNull, contest: str, contestSlug: str, byElection: strOrNull, replacement: bool };
+const OUTGOING_FIELDS = { name: str, personId: strOrNull, personSlug: strOrNull, party: strOrNull, partyId: strOrNull, colour: strOrNull, contest: str, contestSlug: str, byElection: strOrNull, replacement: bool };
 /** A sitting member of view=outgoing: contest is the seat held, byElection the date of the by-election they came in at, replacement whether they came in between elections without one. */
 const OUTGOING_MEMBER = obj(OUTGOING_FIELDS);
 /** One who stood and lost: stoodIn is where. */

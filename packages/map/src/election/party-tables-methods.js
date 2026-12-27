@@ -5,10 +5,10 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { numberOrZero, papersAreVotes, pollOfResults, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
+import { firstPrefsUnknown, numberOrZero, papersAreVotes, pollOfResults, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
 import { buildPartySummary, countRowCandidateId, isNonTransferableRow, NO_LABEL, normalizeParty } from '../../../core/src/election-domain.mjs';
 import { candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from './pane-figures.mjs';
-import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../../core/src/unopposed.mjs';
+import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, missingFirstPrefs, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '../../../core/src/unopposed.mjs';
 import { escapeHtml, formatChange, formatFixedPercent, formatNumber, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
 import { paperValueOfResult } from './count-words.mjs';
@@ -238,6 +238,7 @@ export class PartyTablesMethods {
                 const prevVotePct = row.previous ? pct(numberOrZero(row.previous['votes']), prevTotalValid) : null;
                 // Every candidate returned unopposed: no votes and no share, not 0 and 0%.
                 const noPoll = partyHadNoPoll(row);
+                const unknown = partyVotesNotRecorded(row);
                 return `
                   <tr>
                     <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
@@ -245,8 +246,8 @@ export class PartyTablesMethods {
                     <td class="election-num">${valueWithChange(formatNumber(row.stood), row.deltas?.['stood'])}</td>
                     <td class="election-num">${valueWithChange(formatNumber(row.seats), row.deltas?.['seats'])}</td>
                     <td class="election-num">${seatPct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(seatPct), knownChange(seatPct, prevSeatPct), 'percent')}</td>
-                    <td class="election-num">${noPoll ? NO_VOTES_CELL : valueWithChange(formatNumber(row.votes), row.deltas?.['votes'])}</td>
-                    <td class="election-num">${noPoll ? NO_VOTES_CELL : votePct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(votePct), prevVotePct === null ? (row.deltas?.['share'] ?? null) : votePct - prevVotePct, 'percent')}</td>
+                    <td class="election-num">${noPoll ? NO_VOTES_CELL : unknown ? NOT_RECORDED_CELL : valueWithChange(formatNumber(row.votes), row.deltas?.['votes'])}</td>
+                    <td class="election-num">${noPoll ? NO_VOTES_CELL : unknown || votePct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(votePct), prevVotePct === null ? (row.deltas?.['share'] ?? null) : votePct - prevVotePct, 'percent')}</td>
                   </tr>
                 `;
               }).join('')}
@@ -274,8 +275,8 @@ export class PartyTablesMethods {
   partyKeyHtml(parties = []) {
     const seen = new Map();
     for (const party of parties) {
-      const abbreviation = partyAbbreviation(party);
-      const fullName = partyFullName(party);
+      const abbreviation = partyAbbreviation(party, this.activeBundle?.date);
+      const fullName = partyFullName(party, this.activeBundle?.date);
       if (abbreviation && fullName && abbreviation !== fullName && !seen.has(abbreviation)) seen.set(abbreviation, fullName);
     }
     if (!seen.size) return '';
@@ -290,7 +291,7 @@ export class PartyTablesMethods {
    */
   renderConstituencyCandidateTable(candidates = [], result = {}) {
     if (!candidates.length) return '<p class="election-no-data">No candidate-level result table is available for this entry.</p>';
-    const validPoll = numberOrZero(result.validPoll) || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs ?? candidate.votes), 0);
+    const validPoll = candidates.some((candidate) => firstPrefsUnknown(candidate)) ? numberOrZero(result.validPoll) : numberOrZero(result.validPoll) || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs ?? candidate.votes), 0);
     return `
       ${this.printedLabelsToggle()}
       <div class="election-party-wrapper election-party-wrapper--pane-sticky">
@@ -314,8 +315,9 @@ export class PartyTablesMethods {
           <tbody>
             ${candidates.map((candidate, index) => {
               const firstPrefs = numberOrZero(candidate.firstPrefs ?? candidate.votes);
-              const firstPrefPct = Number.isFinite(Number(candidate['firstPrefPct'])) ? Number(candidate['firstPrefPct']) : (validPoll ? firstPrefs / validPoll * 100 : null);
-              const finalVotes = candidate.finalVotes ?? candidate['total'] ?? candidate.firstPrefs ?? candidate.votes;
+              const unknown = firstPrefsUnknown(candidate);
+              const firstPrefPct = unknown || candidate['firstPrefPct'] === null ? null : Number.isFinite(Number(candidate['firstPrefPct'])) ? Number(candidate['firstPrefPct']) : (validPoll ? firstPrefs / validPoll * 100 : null);
+              const finalVotes = candidate.finalVotes ?? candidate['total'] ?? candidate.firstPrefs ?? candidate.votes ?? null;
               const candidateDelta = this.candidateDeltaForResultCandidate(candidate, result);
               // Returned unopposed (or the Ceann Comhairle, returned automatically): no votes.
               const noPoll = candidateReturnWithoutPoll(candidate);
@@ -325,9 +327,9 @@ export class PartyTablesMethods {
                   <td>${this.candidateNameCell(candidate, this.candidateEntityKey(candidate))}</td>
                   <td${this.partyCellAttrs(this.mainPanePartyColour(candidate.party, candidate.colour))}>${this.renderElectionEntityButton('party', candidate.party, this.partyLabel(candidate.party), 'election-cell-wrap')}${this.ballotDescriptionHtml(candidate)}</td>
                   ${this.printedLabelCell(candidate)}
-                  <td class="election-num">${noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : valueWithChange(formatNumber(firstPrefs), candidateDelta.deltas?.firstPrefs ?? null)}</td>
-                  <td class="election-num">${noPoll || firstPrefPct === null ? '' : valueWithChange(formatFixedPercent(firstPrefPct), candidateDelta.deltas?.firstPrefPct ?? null, 'percent')}</td>
-                  <td class="election-num">${noPoll ? '' : formatNumber(finalVotes)}</td>
+                  <td class="election-num">${noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : unknown ? NOT_RECORDED_CELL : valueWithChange(formatNumber(firstPrefs), candidateDelta.deltas?.firstPrefs ?? null)}</td>
+                  <td class="election-num">${noPoll ? '' : firstPrefPct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(firstPrefPct), candidateDelta.deltas?.firstPrefPct ?? null, 'percent')}</td>
+                  <td class="election-num">${noPoll ? '' : finalVotes === null ? NOT_RECORDED_CELL : formatNumber(finalVotes)}</td>
                   <td>${candidate.elected ? (noPoll === 'unopposed' ? 'Elected unopposed' : 'Elected') : escapeHtml(candidate.status || '')}</td>
                 </tr>
               `;
@@ -345,7 +347,7 @@ export class PartyTablesMethods {
    */
   renderSingleSeatFptpResultsTable(candidates = [], result = {}) {
     if (!candidates.length) return '<p class="election-no-data">No result table is available for this entry.</p>';
-    const validPoll = numberOrZero(result.validPoll) || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs ?? candidate.votes ?? candidate.finalVotes ?? candidate['total']), 0);
+    const validPoll = candidates.some((candidate) => firstPrefsUnknown(candidate)) ? numberOrZero(result.validPoll) : numberOrZero(result.validPoll) || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs ?? candidate.votes ?? candidate.finalVotes ?? candidate['total']), 0);
     const currentPartyRows = this.buildMainStyleConstituencyPartyRows(result, candidates).rows || [];
     const currentPartyByParty = new Map(currentPartyRows.map((row) => [row.key, row]));
     const previousResult = this.findPreviousSelectedResult(result);
@@ -363,7 +365,8 @@ export class PartyTablesMethods {
     const rows = candidates.map((candidate, index) => {
       const candidateDelta = this.candidateDeltaForResultCandidate(candidate, result);
       const votes = numberOrZero(candidate.firstPrefs ?? candidate.votes ?? candidate.finalVotes ?? candidate['total']);
-      const votePct = Number.isFinite(Number(candidate['firstPrefPct'])) ? Number(candidate['firstPrefPct']) : (validPoll ? votes / validPoll * 100 : null);
+      const unknown = firstPrefsUnknown(candidate);
+      const votePct = unknown || candidate['firstPrefPct'] === null ? null : Number.isFinite(Number(candidate['firstPrefPct'])) ? Number(candidate['firstPrefPct']) : (validPoll ? votes / validPoll * 100 : null);
       const statusKind = candidate.elected ? 'elected' : selectedPaneStatusKind(candidate.status || candidate['Status']);
       const statusText = candidate.elected
         ? (unopposed && candidateReturnWithoutPoll(candidate) === 'unopposed' ? 'Elected unopposed' : 'Elected')
@@ -385,6 +388,7 @@ export class PartyTablesMethods {
         index,
         votes,
         votePct,
+        unknown,
         statusKind,
         statusText,
         candidateVoteDelta,
@@ -397,8 +401,8 @@ export class PartyTablesMethods {
       };
     });
     return `
+      ${this.printedLabelsToggle()}
       <div class="test2-fptp-results-layout">
-        ${this.printedLabelsToggle()}
         <div class="test2-fptp-results-layout__table election-party-wrapper election-party-wrapper--pane-inline">
           <table class="election-party-table election-party-table--grouped election-party-table--candidate-sticky3 election-results-table--fixed election-results-table--nonlocal election-results-table--single-seat-fptp">
             <thead>
@@ -424,8 +428,8 @@ export class PartyTablesMethods {
                     <td>${this.candidateNameCell(candidate, this.candidateEntityKey({ ...candidate, name: row.name || candidate.name, party: row.party || candidate.party }))}</td>
                     <td${this.partyCellAttrs(row.colour)}>${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}${this.ballotDescriptionHtml(candidate)}</td>
                     ${this.printedLabelCell(candidate)}
-                    <td class="election-num">${unopposed ? (isUnionRollRecord(result) ? 'No poll (Union)' : 'Unopposed') : notRecorded ? '<span class="election-delta--none" title="No votes are recorded for this contest in the sources">Not recorded</span>' : this.valueWithPartyAndCandidateChange(formatNumber(votes), partyVoteDelta, candidateVoteDelta, 'count')}</td>
-                    <td class="election-num">${unopposed || notRecorded || votePct === null ? '' : this.valueWithPartyAndCandidateChange(formatFixedPercent(votePct), partyPctDelta, candidatePctDelta, 'percent')}</td>
+                    <td class="election-num">${unopposed ? (isUnionRollRecord(result) ? 'No poll (Union)' : 'Unopposed') : notRecorded ? '<span class="election-delta--none" title="No votes are recorded for this contest in the sources">Not recorded</span>' : row.unknown ? NOT_RECORDED_CELL : this.valueWithPartyAndCandidateChange(formatNumber(votes), partyVoteDelta, candidateVoteDelta, 'count')}</td>
+                    <td class="election-num">${unopposed || notRecorded ? '' : votePct === null ? NOT_RECORDED_CELL : this.valueWithPartyAndCandidateChange(formatFixedPercent(votePct), partyPctDelta, candidatePctDelta, 'percent')}</td>
                     ${isWestminster ? `<td class="election-col-elected">${this.electedMark(statusKind === 'elected')}</td>` : `<td>${escapeHtml(statusText)}</td>`}
                   </tr>
                 `;
@@ -472,7 +476,7 @@ export class PartyTablesMethods {
    * @this {ElectionManager}
    */
   renderSingleSeatFptpVoteGraphic(rows = [], validPoll = 0) {
-    const visibleRows = rows.filter((row) => row['name'] || row['party'] || row.votes > 0);
+    const visibleRows = rows.filter((row) => !row['unknown']).filter((row) => row['name'] || row['party'] || row.votes > 0);
     if (!visibleRows.length) return '';
     const maxVotes = Math.max(1, ...visibleRows.map((row) => numberOrZero(row.votes)));
     const totalVotes = visibleRows.reduce((sum, row) => sum + numberOrZero(row.votes), 0);
@@ -527,7 +531,7 @@ export class PartyTablesMethods {
         ...row,
         stoodDelta: previousRow ? row.stood - numberOrZero(previousRow.stood) : null,
         electedDelta: previousRow ? row.seats - numberOrZero(previousRow.seats) : null,
-        firstPrefsDelta: previousRow ? row.firstPrefs - numberOrZero(previousRow.firstPrefs) : null,
+        firstPrefsDelta: previousRow && !previousRow.votesNotRecorded ? row.firstPrefs - numberOrZero(previousRow.firstPrefs) : null,
         pctDelta: previousRow ? knownChange(row.pct, previousRow.pct) : null
       };
     }).sort((a, b) => {
@@ -590,7 +594,7 @@ export class PartyTablesMethods {
                   <td class="${isSeatWinner ? ' election-party-emphasis' : ''}">${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}${labelsAsPrintedHtml(row.labelsAsPrinted)}</td>
                   <td class="election-num">${valueWithChange(formatNumber(row.stood), row.stoodDelta)}</td>
                   <td class="election-num${isSeatWinner ? ' election-party-emphasis' : ''}">${valueWithChange(formatNumber(row.seats), row.electedDelta)}</td>
-                  <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${noPoll ? NO_VOTES_CELL : valueWithChange(formatNumber(row.firstPrefs), row.firstPrefsDelta)}</td>
+                  <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${noPoll ? NO_VOTES_CELL : partyVotesNotRecorded(row) ? NOT_RECORDED_CELL : valueWithChange(formatNumber(row.firstPrefs), row.firstPrefsDelta)}</td>
                   <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${noPoll ? NO_VOTES_CELL : row.pct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(row.pct), row.pctDelta, 'points')}</td>
                 </tr>
               `;
@@ -655,6 +659,8 @@ export class PartyTablesMethods {
       Status: candidate.elected ? 'Elected' : candidate.status || '',
       Total_Votes: candidate.firstPrefs ?? candidate.votes ?? 0
     }));
+    const withoutVotes = new Set(missingFirstPrefs([...candidateById.values()], result?.seatsTotal));
+    const missing = new Set([...candidateById].filter(([, candidate]) => withoutVotes.has(candidate)).map(([id]) => id));
     for (const row of rows) {
       if (!isMainStyleCandidateRow(row)) continue;
       const candidateId = String(countRowCandidateId(row));
@@ -676,6 +682,7 @@ export class PartyTablesMethods {
           stood: 0,
           seats: 0,
           firstPrefs: 0,
+          votesNotRecorded: 0,
           pct: 0,
           /** @type {string[]} */
           labelsAsPrinted: []
@@ -687,6 +694,7 @@ export class PartyTablesMethods {
       if (countNumber === 1 && !seenCandidates.has(candidateId)) {
         seenCandidates.add(candidateId);
         partyRow.firstPrefs += totalVotes;
+        if (missing.has(candidateId)) partyRow.votesNotRecorded += 1;
         partyRow.stood += 1;
       }
       /** @type {import('./results-model.mjs').SelectedPaneStatusKind} */
@@ -703,7 +711,7 @@ export class PartyTablesMethods {
     const shortfall = seatShortfall(countInfo['Number_Of_Seats'] ?? result?.seatsTotal ?? result?.seatsWon, electedCandidates.size);
     const outputRows = [...partyMap.values()].map((row) => ({
       ...row,
-      pct: validPoll > 0 ? (row.firstPrefs / validPoll * 100) : null
+      pct: validPoll > 0 && !row.votesNotRecorded ? (row.firstPrefs / validPoll * 100) : null
     }));
     const totalStood = outputRows.reduce((sum, row) => sum + numberOrZero(row.stood), 0);
     const totalElected = outputRows.reduce((sum, row) => sum + numberOrZero(row.seats), 0);

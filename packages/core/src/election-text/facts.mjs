@@ -34,11 +34,12 @@ import { byText } from './words.mjs';
 /**
  * @typedef {{
  *   elections: ElectionFacts[], westminsterByElections: PollFacts[], wonBefore: Record<string, string[]>,
- *   otherPolls: { body: string, date: string }[], linkedReferendums: Record<string, Contest[]>,
+ *   otherPolls: { key: string, body: string, date: string }[], linkedReferendums: Record<string, Contest[]>,
  *   primeMinisters: (Tenure & { name: string })[], governments: { appointed: string, head: string, deputy: string }[],
  *   chiefExecutives: (Tenure & { name: string })[], partyOffices: (Tenure & { office: string, kind: string, party: string })[]
  * }} Facts
- *   wonBefore: by body, the parties that won a seat there before its series starts
+ *   wonBefore: by body, the parties that won a seat there before its series starts;
+ *   otherPolls: the elections an opening may mention that get no results text (the European Parliament's)
  */
 /** @typedef {{ election: string, party: string }} WithheldFigure */
 /** @typedef {{ election: string, party: string, sentence: string }} Wording  a party total stated in words a person approved: the id of its sentence */

@@ -71,6 +71,21 @@ After a build, check or upload script reports success, treat the verdict as a
 fact for the rest of that logical step. Re-run only when new evidence (a later
 failure, a baseline that may have masked a regression) requires it.
 
+### 4. Make fewer calls
+
+Every call re-reads the whole conversation, so the number of calls costs more
+than the length of any one answer.
+
+- Send calls that don't depend on each other together: all the searches, then
+  all the reads, then the edits to different files.
+- Don't read a file or line range again while it is still in context and
+  unchanged.
+- Run long jobs in the background and wait for the notice that they have ended.
+  Don't look in on them. Where nothing can give notice (a lock, an outside
+  service), use one wait that ends when the condition is met.
+- Saving tokens is never a reason to drop or shorten a test, a check or a
+  sample review, or to explain less than the owner asked for.
+
 ### Anti-patterns to avoid
 
 - Reading whole large files reflexively.
@@ -82,3 +97,16 @@ failure, a baseline that may have masked a regression) requires it.
 
 Suspended: the OpenCode model it used has been withdrawn and its replacement is
 not yet enabled. Don't use it until this note is removed.
+
+# Compact instructions
+
+When a conversation is summarised, keep:
+
+- the owner's exact words for each request, approval, refusal and condition still in force, and the
+  question each one answers; where there was no answer, say so;
+- what the owner said not to do;
+- unfinished work: branch, commit, worktree and next step; running helpers and background commands by id;
+- test and check results with their numbers, and what was not tested;
+- mistakes that were corrected, and the full paths of files needed again.
+
+Leave out tool output already acted on and finished work that the notes or the git history record.

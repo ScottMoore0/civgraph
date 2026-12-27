@@ -792,3 +792,107 @@ Returned unopposed: no votes, so coloured by seats won ¦ ¦
 returned unopposed ¦ ¦
 votes not recorded ¦ ¦
 some votes not recorded ¦ ¦
+
+# The returns of about 1659 (packages/core/src/returns-1659.mjs TEXT_1659): drafts for the owner (data/owner-wording.json).
+@map.returns_1659.title People returned about 1659 ¦ ¦
+@map.returns_1659.people People ¦ ¦
+@map.returns_1659.settlers English ¦ ¦
+@map.returns_1659.either English or Scots ¦ ¦
+@map.returns_1659.irish Irish ¦ ¦
+@map.returns_1659.none No figure ¦ ¦
+@map.returns_1659.none_for Return: none for {county} ¦ ¦
+@map.returns_1659.part Return: part lost ¦ ¦
+@map.returns_1659.one_figure Combined figure: {places} ¦ ¦
+@map.returns_1659.principal Principal people ¦ ¦
+@map.returns_1659.surnames Common surnames ¦ ¦
+@map.returns_1659.returns Baronies and towns ¦ ¦
+@map.returns_1659.commissioners Poll-tax commissioners ¦ ¦
+@map.returns_1659.all_places All places (CSV) ¦ ¦
+
+# The 1901 and 1911 census returns of a townland or electoral division (packages/core/src/census-returns.mjs RETURNS_TEXT):
+# approved by the owner, 24 and 26 Dec 2026 (data/owner-wording.json).
+@map.census_returns.no_figure No figure ¦ ¦
+@map.census_returns.source Source ¦ ¦
+@map.census_returns.from_returns Census returns ¦ ¦
+@map.census_returns.from_printed 1901 returns, 1911 printed census ¦ ¦
+
+# A statistic's printed figures beside those worked out from them, and its areas that share a figure (packages/map/src/views/statistic-notes.mjs); drafts for the owner.
+@map.statistic_note.calculated Calculated by Civgraph ¦ ¦
+@map.statistic_note.combined Combined figure ¦ ¦
+# How many areas a map leaves blank, and why (approved by the owner, 27 Dec 2026; data/owner-wording.json).
+@map.statistic_note.blank Blank ¦ ¦
+@map.statistic_note.no_return No return ¦ ¦
+@map.statistic_note.age_not_known Age not known ¦ ¦
+@map.statistic_note.against_printed Against the printed county figures ¦ ¦
+Census returns, 1901 and 1911 ¦ ¦
+People in 1901 and 1911 ¦ ¦
+Census figures from 1841 to 1911 ¦ ¦
+The figures from the census returns could not be loaded. Please try again. ¦ ¦
+1911 ¦ ¦
+Males ¦ ¦
+Females ¦ ¦
+Homes ¦ ¦
+People per home ¦ ¦
+Under 5 ¦ ¦
+5 to 8 ¦ ¦
+9 to 14 ¦ ¦
+15 to 24 ¦ ¦
+25 to 44 ¦ ¦
+45 to 64 ¦ ¦
+65 and over ¦ ¦
+Roman Catholic ¦ ¦
+Church of Ireland ¦ ¦
+Presbyterian ¦ ¦
+Methodist ¦ ¦
+Other religions ¦ ¦
+Not given ¦ ¦
+Can read and write ¦ ¦
+Can only read ¦ ¦
+Cannot read ¦ ¦
+Irish and English ¦ ¦
+Irish only ¦ ¦
+In this county ¦ ¦
+Elsewhere in Ireland ¦ ¦
+England or Wales ¦ ¦
+Scotland ¦ ¦
+Abroad ¦ ¦
+Farming ¦ ¦
+Industry, shops and labouring ¦ ¦
+Commerce and transport ¦ ¦
+Domestic service ¦ ¦
+Professions and public service ¦ ¦
+No occupation given ¦ ¦
+Single ¦ ¦
+Married ¦ ¦
+Widowed ¦ ¦
+Married women ¦ ¦
+Children born ¦ ¦
+Children still living ¦ ¦
+Reading, aged 9 and over ¦ ¦
+Marriage, aged 15 and over ¦ ¦
+Children of married women ¦ ¦
+
+# A map reference's facts as fields (packages/core/src/reference-fields.mjs REFERENCE_FIELD_TEXT; owner, 24 Dec 2026, 45-49).
+# Submitted, Pages and Scale are the table's; the others were approved on 26 Dec 2026 (data/owner-wording.json).
+@catalogue.reference_field.submitted Submitted ¦ ¦
+@catalogue.reference_field.pages Pages ¦ ¦
+@catalogue.reference_field.scale Scale ¦ ¦
+@catalogue.reference_field.sheets Sheets ¦ ¦
+@catalogue.reference_field.in_force Brought into force by ¦ ¦
+@catalogue.reference_field.used_for Used for ¦ ¦
+
+# A catalogue row's facts as a table (packages/core/src/row-facts.mjs ROW_FACT_TEXT; owner, 26 Dec 2026). Drafts (data/owner-wording.json).
+@catalogue.row_fact.number Number ¦ ¦
+@catalogue.row_fact.includes Includes ¦ ¦
+@catalogue.row_fact.based_on Based on ¦ ¦
+@catalogue.row_fact.position Position ¦ ¦
+@catalogue.row_fact.classes Classes ¦ ¦
+@catalogue.row_fact.years Years ¦ ¦
+@catalogue.row_fact.roads Roads ¦ ¦
+@catalogue.row_fact.made_by Made by ¦ ¦
+@catalogue.row_fact.used_for Used for ¦ ¦
+@catalogue.row_fact.law Law ¦ ¦
+@catalogue.row_fact.run_by Run by ¦ ¦
+@catalogue.row_fact.consent_from Consent from ¦ ¦
+@catalogue.row_fact.flying_height Flying height ¦ ¦
+@catalogue.row_fact.line_spacing Line spacing ¦ ¦

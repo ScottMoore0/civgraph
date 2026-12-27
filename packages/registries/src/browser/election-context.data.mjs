@@ -1561,5 +1561,43 @@ export default {
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf"
   }
- }
+ },
+ "sourceTexts": [
+  {
+   "id": "ulster-year-book-1962",
+   "path": "/pages/ulster-year-book-1962",
+   "title": "The Ulster Year Book, 1960–62: Government",
+   "pages": "20–41",
+   "links": [
+    {
+     "body": "parliament-of-northern-ireland",
+     "from": "1921-05-24",
+     "to": "1972-12-31"
+    },
+    {
+     "councils": "northern-ireland-before-1973",
+     "from": "1960-01-01",
+     "to": "1972-12-31"
+    }
+   ]
+  },
+  {
+   "id": "ulster-year-book-1973",
+   "path": "/pages/ulster-year-book-1973",
+   "title": "The Ulster Year Book, 1973: Government",
+   "pages": "20–28",
+   "links": [
+    {
+     "councils": "northern-ireland-before-1973",
+     "from": "1964-01-01",
+     "to": "1972-12-31"
+    },
+    {
+     "body": "local-government",
+     "from": "1973-05-30",
+     "to": "1973-12-31"
+    }
+   ]
+  }
+ ]
 };

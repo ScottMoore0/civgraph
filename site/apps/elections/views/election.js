@@ -24,25 +24,26 @@ import { renderReferendum } from './referendum.js';
 import { recallPetitionHtml } from './recall-petition.js';
 import { ballotPapersHtml } from '../lib/ballot-papers.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
-import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
+import { LINKS_TEXT, agreeingArticlesHtml, literatureHtml, sourceTextsHtml, volumeFor } from '../lib/links-out.js';
 import { pagesOnlyContest, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
-import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { resultVolumes, sourceTextsFor } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { areaResultsFrame, mountAreaResults } from './area-results.js';
 import { electedGenderFrame, mountElectedGender } from './elected-gender.js';
 import { mountOutgoing, outgoingFrame } from './outgoing.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 import { COUNCIL_STATS_TEXT, councilStatisticsHtml } from '../lib/council-statistics.js';
 import { sourcesLead, strongestFirst } from '../lib/source-words.js';
+import { partyVotesNotRecorded } from '../../../pkg/core/src/unopposed.mjs';
 import { isPartyTotalsKey } from '../../../pkg/core/src/party-totals.mjs';
 import { renderPartyTotals } from './party-totals.js';
 
 /**
  * The party table rows with change against the previous election.
  * Rows are matched by party id where the records carry one (lib/party.js partyKey), else by name.
- * @param {Array<{ party: string, partyId?: string | null, labels?: string[], seats: number, stood: number, votes: number, share?: number | null, colour: string }>} parties
- * @param {Array<{ party: string, partyId?: string | null, seats: number, share?: number | null, colour?: string }> | null} previous
+ * @param {Array<{ party: string, partyId?: string | null, labels?: string[], seats: number, stood: number, votes: number, share?: number | null, colour: string, votesNotRecorded?: number }>} parties
+ * @param {Array<{ party: string, partyId?: string | null, seats: number, share?: number | null, colour?: string, votesNotRecorded?: number }> | null} previous
  * @param {{ votes: boolean, prevVotes: boolean }} has
- * @returns {Array<{ party: string, seats: number, stood: number, votes: number, share?: number | null, colour: string, seatChange: number | null, shareChange: number | null, isNew: boolean, gone?: boolean }>}
+ * @returns {Array<{ party: string, partyId?: string | null | undefined, seats: number, stood: number, votes: number, share?: number | null, colour: string, seatChange: number | null, shareChange: number | null, isNew: boolean, gone?: boolean, votesNotRecorded?: number }>}
  */
 export function partyRows(parties, previous, has) {
   const prev = new Map((previous || []).map((p) => [partyKey(p), p]));
@@ -51,13 +52,13 @@ export function partyRows(parties, previous, has) {
     return {
       ...p,
       seatChange: previous ? (num(p.seats) || 0) - (num(q?.seats) || 0) : null,
-      shareChange: previous && has.votes && has.prevVotes ? (num(p.share) || 0) - (num(q?.share) || 0) : null,
+      shareChange: previous && has.votes && has.prevVotes && !partyVotesNotRecorded(p) && !partyVotesNotRecorded(q) ? (num(p.share) || 0) - (num(q?.share) || 0) : null,
       isNew: !!previous && !q,
     };
   });
   // Parties that stood last time and not now: shown with their losses.
   const gone = previous ? previous.filter((q) => !parties.some((p) => partyKey(p) === partyKey(q)) && (num(q.seats) || 0) > 0)
-    .map((q) => ({ party: q.party, seats: 0, stood: 0, votes: 0, share: 0, colour: q.colour || '', seatChange: -(num(q.seats) || 0), shareChange: has.votes && has.prevVotes ? -(num(q.share) || 0) : null, isNew: false, gone: true })) : [];
+    .map((q) => ({ party: q.party, seats: 0, stood: 0, votes: 0, share: 0, partyId: q.partyId, colour: q.colour || '', seatChange: -(num(q.seats) || 0), shareChange: has.votes && has.prevVotes ? -(num(q.share) || 0) : null, isNew: false, gone: true })) : [];
   return [...rows, ...gone].sort((a, b) => (b.seats || 0) - (a.seats || 0) || (b.votes || 0) - (a.votes || 0));
 }
 
@@ -133,10 +134,10 @@ export async function render(root, route, ctx) {
   const referendum = detail.contestType && detail.contestType !== 'election';
 
   const chartParties = parties.filter((p) => p.seats > 0).map((p) => ({ party: p.party, seats: p.seats, colour: p.colour }));
-  const shareParties = parties.filter((p) => p.votes > 0).sort((a, b) => (b.share ?? 0) - (a.share ?? 0)).slice(0, 12).map((p) => ({ label: p.party, value: Math.round((p.share ?? 0) * 10) / 10, colour: p.colour }));
+  const shareParties = parties.filter((p) => p.votes > 0 && !partyVotesNotRecorded(p)).sort((a, b) => (b.share ?? 0) - (a.share ?? 0)).slice(0, 12).map((p) => ({ label: p.party, value: Math.round((p.share ?? 0) * 10) / 10, colour: p.colour }));
   const seatChart = referendum ? '' : seats >= 30 ? parliamentArc(chartParties, { title: `${seats} seats: ${chartParties.map((p) => `${p.party} ${p.seats}`).join(', ')}` })
     : seatBar(chartParties, { title: `${seats} seats: ${chartParties.map((p) => `${p.party} ${p.seats}`).join(', ')}` });
-  const shareChart = votes && !referendum ? hbars(shareParties, { title: 'Share of the vote by party', format: (v) => fmtPct(v) }) : '';
+  const shareChart = votes && !referendum && shareParties.length ? hbars(shareParties, { title: 'Share of the vote by party', format: (v) => fmtPct(v) }) : '';
   // The data behind each chart, as a table and a CSV (lib/chart-data.js).
   const file = electionSlug(key);
   const seatData = seatChart ? chartData({
@@ -164,6 +165,7 @@ export async function render(root, route, ctx) {
   const slugsByName = contestSlugs(detail.resultEntries || []);
   // A summary row names a party by its label as printed ("DUP"), the party table by its merged name.
   const colourOf = partyColours(parties);
+  const idOf = new Map(parties.flatMap((p) => [...(p.labels || []), p.party].map((l) => [l, p.partyId])));
   const contestRows = results.map((r) => {
     const cslug = slugsByName.get(r.constituency)?.shift() || null;
     const name = cslug ? `<a href="${appUrl.contest(key, cslug)}">${esc(r.constituency)}</a>` : esc(r.constituency);
@@ -171,10 +173,10 @@ export async function render(root, route, ctx) {
     const polled = pollOf.get(r) === 'polled';
     const result = un ? `<span class="cg-badge">${unionRoll(r) ? 'No poll (Union)' : 'Returned unopposed'}</span> <span class="el-muted">${esc(r.winnerName || '')}</span>`
       : !polled ? `${esc(r.winnerName || '—')} <span class="el-muted">votes not recorded</span>`
-      : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p)), esc, fmtInt);
+      : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p), idOf.get(p)), esc, fmtInt);
     const limit = losersMissing.has(r) ? ` <span class="el-muted" data-limit="losers">${esc(NOTE.losersMarker)}</span>` : '';
     return `<tr><th scope="row">${name}</th><td class="num">${fmtInt(r.seatsTotal)}</td><td>${result}${limit}</td>`
-      + `<td class="num">${polled ? fmtInt(papers(r, r.validPoll)) : '—'}</td><td class="num">${fmtPct(turnoutByRow.get(r)?.pct ?? null)}</td>`
+      + `<td class="num">${polled ? fmtInt(papers(r, positive(r.validPoll))) : '—'}</td><td class="num">${fmtPct(turnoutByRow.get(r)?.pct ?? null)}</td>`
       + `<td class="num">${!polled ? '—' : isStv(detail.votingSystem) ? fmtInt(papers(r, positive(r.quota))) : fmtInt(positive(r.majority))}</td></tr>`;
   }).join('');
 
@@ -197,7 +199,7 @@ export async function render(root, route, ctx) {
     <dl class="cg-facts el-stats">
       <div><dt>Seats</dt><dd>${fmtInt(seats)}</dd></div>
       <div><dt>Contests</dt><dd>${fmtInt(results.length)}${unopposed ? ` (${unopposed} returned unopposed)` : ''}</dd></div>
-      ${polls ? `<div${apart ? ' class="el-stats__wide"' : ''}><dt>Valid votes</dt><dd>${apart ? esc(fill(SUMS.separateVotes, { panels: fmtInt(apart.panels), others: fmtInt(apart.others) })) : fmtInt(detail.totals?.validPoll)}</dd></div>` : ''}
+      ${polls ? `<div${apart ? ' class="el-stats__wide"' : ''}><dt>Valid votes</dt><dd>${apart ? esc(fill(SUMS.separateVotes, { panels: fmtInt(apart.panels), others: fmtInt(apart.others) })) : fmtInt(positive(detail.totals?.validPoll))}</dd></div>` : ''}
       <div class="el-stats__wide"><dt>Turnout</dt><dd data-election-turnout>${electionTurnoutText(detail, results).map((t) => esc(t)).join(' · ')} · ${methodLink('turnout')}</dd></div>
       ${prevAny ? `<div class="el-stats__wide"><dt>Previous</dt><dd><a href="${appUrl.election(String(prevKey))}">${esc(prevAny.title)}</a></dd></div>` : ''}
       <div class="el-stats__wide"><dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd></div>
@@ -212,9 +214,9 @@ export async function render(root, route, ctx) {
     <section aria-labelledby="el-parties"><h2 id="el-parties">${referendum ? 'Result' : 'Parties'}</h2>
       <div class="cg-table-wrap"><table class="cg-table el-parties">
         <thead><tr><th scope="col">Party</th><th scope="col" class="num">Seats</th>${prevDetail ? '<th scope="col" class="num">±</th>' : ''}<th scope="col" class="num">Candidates</th>${votes ? '<th scope="col" class="num">Votes</th><th scope="col" class="num">Share</th>' : ''}${votes && prevVotes ? '<th scope="col" class="num">± pts</th>' : ''}</tr></thead>
-        <tbody>${rows.map((p) => `<tr${p.gone ? ' class="el-gone"' : ''}><th scope="row">${partyChip(p.party, p.colour)}${asPrintedHtml(p.party, rowLabelsAsPrinted(p), esc)}${p.isNew ? ' <span class="cg-badge">new</span>' : ''}${p.gone ? ' <span class="el-muted">(did not stand)</span>' : ''}</th>`
+        <tbody>${rows.map((p) => `<tr${p.gone ? ' class="el-gone"' : ''}><th scope="row">${partyChip(p.party, p.colour, p.partyId)}${asPrintedHtml(p.party, rowLabelsAsPrinted(p), esc)}${p.isNew ? ' <span class="cg-badge">new</span>' : ''}${p.gone ? ' <span class="el-muted">(did not stand)</span>' : ''}</th>`
           + `<td class="num">${fmtInt(p.seats)}</td>${prevDetail ? `<td class="num ${deltaClass(p.seatChange)}">${fmtDelta(p.seatChange)}</td>` : ''}<td class="num">${p.gone ? '' : fmtInt(p.stood)}</td>`
-          + `${votes ? `<td class="num">${p.gone ? '' : fmtInt(p.votes)}</td><td class="num">${p.gone ? '' : fmtPct(p.share)}</td>` : ''}${votes && prevVotes ? `<td class="num ${deltaClass(p.shareChange)}">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`).join('')}</tbody>
+          + `${votes ? `<td class="num">${p.gone ? '' : partyVotesNotRecorded(p) ? `<span class="el-muted">${esc(NOTE.votesNotRecorded)}</span>` : fmtInt(p.votes)}</td><td class="num">${p.gone ? '' : fmtPct(p.share)}</td>` : ''}${votes && prevVotes ? `<td class="num ${deltaClass(p.shareChange)}">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`).join('')}</tbody>
       </table></div>
       ${polls && apart ? `<p class="el-muted" data-separate-polls>${esc(SUMS.separateShares)}</p>` : ''}
       ${prevDetail && votes && !prevVotes ? '<p class="el-muted">No vote change is given: the previous election has no recorded votes.</p>' : ''}
@@ -241,6 +243,8 @@ export async function render(root, route, ctx) {
       <p>Each contest page lists the sources of its own figures. For the election as a whole:</p>
       ${volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}. ${esc(LINKS_TEXT.volumeNote)}</span></p>` : ''}
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
+      ${sourceTextsHtml(sourceTextsFor({ bodySlug: detail.bodySlug, from: detail.date, to: detail.date }))}
+      ${agreeingArticlesHtml(detail.agreeingArticles)}
       ${literatureHtml(literature)}
     </section>`;
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.

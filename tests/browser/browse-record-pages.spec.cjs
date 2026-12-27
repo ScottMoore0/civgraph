@@ -157,6 +157,46 @@ test('the Licence page lists Irish Election Literature as an archive Civgraph li
   await expect(page.locator('#rights-used-with-credit ~ ul.sources-list').first()).not.toContainText('Irish Election Literature');
 });
 
+// The European elections in Northern Ireland have no results text, but may have a Context section
+// (owner, 23 December 2026): a person's text, quotations, or both. The page's real Function answers
+// here over the records build with a fixture text and quotation on the election's card.
+test('a European election page shows a Context text and its author, and no heading without one', async ({ page }) => {
+  const slug = 'european-parliament-2019-05-23';
+  const url = `${BASE}/browse/elections/${slug}`;
+  await page.goto(url, { waitUntil: 'load', timeout: 120_000 });
+  await expect(page.locator('main h1')).toContainText('2019 European election in Northern Ireland');
+  const written = ['election-contexts', 'election-context-quotations'].some((file) => 'european-parliament__2019-05-23' in require(`../../data/catalogue/${file}.json`).elections);
+  await expect(page.locator('#context')).toHaveCount(written ? 1 : 0);
+
+  const { openSqlite } = await import('@civgraph/storage/node');
+  const { toD1 } = await import('@civgraph/storage/store.js');
+  const { RECORDS_DB } = await import('@civgraph/loader/paths.mjs');
+  const { browsePageHandler } = await import('@civgraph/api/pages/browse-page.js');
+  const store = openSqlite(RECORDS_DB, { readOnly: true });
+  const quotation = { source: 'wikipedia', text: 'A quoted sentence.', by: 'Wikipedia contributors', work: 'An article', revision: 7, url: 'https://en.wikipedia.org/w/index.php?title=An_article&oldid=7', licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' } };
+  const context = { text: ['A fixture paragraph.', 'And a second.'], by: 'Scott Moore', quotations: [quotation] };
+  const withContext = Object.assign(Object.create(store), {
+    async first(sql, params) {
+      const row = await store.first(sql, params);
+      if (!row?.card || !(params || []).includes(slug)) return row;
+      return { ...row, card: JSON.stringify({ ...JSON.parse(row.card), context }) };
+    },
+  });
+  await page.route(url, async (route) => {
+    const answer = await browsePageHandler('elections')({ request: new Request(url), env: { ELECTIONS_DB: toD1(withContext) }, params: {}, waitUntil: () => {} });
+    await route.fulfill({ status: answer.status, headers: Object.fromEntries(answer.headers), body: await answer.text() });
+  });
+  await page.reload({ waitUntil: 'load' });
+  const section = page.locator('#context');
+  await expect(section.locator('h2')).toContainText('Context');
+  await expect(section).toContainText('By Scott Moore');
+  await expect(section.locator('blockquote p')).toHaveText([...context.text, quotation.text]);
+  await expect(section.locator('.cg-quotation__source')).toHaveText('Wikipedia, “An article”, revision 7. CC BY-SA 4.0');
+  await expect(section.locator('a[rel~="license"]')).toHaveAttribute('href', quotation.licence.url);
+  await expect(page.locator('#description')).toHaveCount(0);
+  await expect(page.locator('#result')).toHaveCount(1);
+});
+
 test('an old #/ address of a record opens its server-rendered page', async ({ page }) => {
   await page.goto(`${BASE}/browse/#/persons/gerry-adams-27771`, { timeout: 120_000 });
   await expect(page).toHaveURL(/\/browse\/persons\/gerry-adams-27771$/, { timeout: 120_000 });
@@ -194,7 +234,9 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
         expect(await page.locator(`details#${folded?.id}`).evaluate((d) => d.open)).toBe(true);
       } else {
         // the desktop page is as the server wrote it: only the sections the template folds are closed
-        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords', 'cite'], `${url} #${s.id}`).toContain(s.id);
+        // ('articles', an election's agreeing academic articles, folded by design since w64-papers: the
+        // owner's yes of 23 Dec 2026 to the stage-6 citations; packages/ui/src/templates/records/literature.js)
+        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords', 'cite', 'articles'], `${url} #${s.id}`).toContain(s.id);
       }
       await context.close();
     }

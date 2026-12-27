@@ -29,6 +29,13 @@ const MAYOR_PLEBISCITE_FEATURES = Object.freeze({
 });
 
 /**
+ * By the day: the council areas of 1984 were first fought on 15 May 1985, so a by-election before
+ * that day was in an area of 1973.
+ * @param {{ date?: unknown }} entry
+ */
+const firstYearOf1984Areas = (entry) => (String(entry.date || '') < '1985-05-15' ? Infinity : 1985);
+
+/**
  * @param {ElectionEntry} entry
  * @returns {Geography}
  */
@@ -61,7 +68,7 @@ export function resolveElectionGeography(entry) {
     return sourceByYear(year, [
       [2014, 'deas-2012'],
       [1993, 'deas-1993'],
-      [1984, 'deas-1984'],
+      [firstYearOf1984Areas(entry), 'deas-1984'],
       [-Infinity, 'deas-1972']
     ]);
   }
@@ -454,7 +461,7 @@ export function resolveLocalGovernmentCouncilGeography(entry) {
   return sourceByYear(year, [
     [2014, 'lgd-2012'],
     [1993, 'lgd-1993'],
-    [1984, 'lgd-1984'],
+    [firstYearOf1984Areas(entry), 'lgd-1984'],
     [-Infinity, 'lgd-1972']
   ]);
 }

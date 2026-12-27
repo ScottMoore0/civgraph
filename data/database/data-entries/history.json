@@ -1381,23 +1381,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "period": "1911–1926",
@@ -1419,7 +1423,7 @@
     10,
     30
    ],
-   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured."
   },
   {
    "id": "roi-1926-roman-catholics-historic-ded",
@@ -1457,23 +1461,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "year": 1926,
@@ -1500,8 +1508,7 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   },
-   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   }
   },
   {
    "id": "roi-1926-church-of-ireland-historic-ded",
@@ -1539,23 +1546,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "year": 1926,
@@ -1582,7 +1593,7 @@
     "column": "Population_1926",
     "label": "people"
    },
-   "legendNote": "The census calls them Protestant Episcopalians. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "The census calls them Protestant Episcopalians."
   },
   {
    "id": "roi-1926-presbyterians-historic-ded",
@@ -1620,23 +1631,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "year": 1926,
@@ -1662,8 +1677,7 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   },
-   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   }
   },
   {
    "id": "roi-1911-irish-speakers-ded",
@@ -1701,23 +1715,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "theme": "language",
@@ -1744,7 +1762,7 @@
     "column": "Population_1911",
     "label": "people"
    },
-   "legendNote": "On the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "On the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank."
   },
   {
    "id": "roi-1926-irish-speakers-ded",
@@ -1782,23 +1800,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "theme": "language",
@@ -1824,8 +1846,7 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   },
-   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   }
   },
   {
    "id": "roi-1911-1926-irish-speakers-change-ded",
@@ -1864,23 +1885,27 @@
     }
    },
    "geography": "eds-1926",
-   "csv": "data/census/derived/roi-1926-ded.csv",
-   "joinKey": "CSO_ID",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
    "areaType": "DED 1926",
    "jurisdiction": "roi",
    "provider": "CSO",
    "parts": [
     {
-     "geography": "eds-connacht-1926"
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
     },
     {
-     "geography": "eds-leinster-1926"
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
     },
     {
-     "geography": "eds-munster-1926"
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
     },
     {
-     "geography": "eds-ulster-1926"
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
     }
    ],
    "theme": "language",
@@ -1902,7 +1927,7 @@
     5,
     10
    ],
-   "legendNote": "Both years on the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+   "legendNote": "Both years on the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank."
   },
   {
    "id": "ireland-1901-electors-per-100-people-ded",
@@ -2815,6 +2840,148 @@
      "uncertain": "Uncertain: in 1901 it held {Divisions_in_1901}"
     }
    }
+  },
+  {
+   "id": "ni-1971-electors-ward1972",
+   "type": "data-entry",
+   "name": "Electors 1971 (by 1972 Ward)",
+   "slug": "ni-1971-electors-ward1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-1972",
+   "csv": "data/census/derived/ni-1971-electors-ward1972.csv",
+   "joinKey": "W72_ID",
+   "csvKeyColumn": "W72_ID",
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, 1971 register",
+   "ramp": "viridis",
+   "domain": [
+    100,
+    7104
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "District",
+    "Electors",
+    "Page"
+   ],
+   "columnLabels": {
+    "Page": "Page in the report"
+   },
+   "keywords": [
+    "electors",
+    "electorate",
+    "1971",
+    "register",
+    "local government",
+    "historic",
+    "data",
+    "ward",
+    "1972"
+   ],
+   "source": {
+    "title": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972), pp. xvi-xxvi",
+    "licence": {
+     "name": "Crown copyright, expired (HMSO, 1972)",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
+   "topic": "electors-1971",
+   "topicLabel": "Electors",
+   "theme": "local-government",
+   "year": 1971,
+   "areaType": "Ward 1972",
+   "jurisdiction": "ni",
+   "provider": "Local Government Boundaries Commissioner for Northern Ireland",
+   "table": "Harrison 1972 p. xvi",
+   "unit": "count",
+   "breaks": [
+    1000,
+    1300,
+    1500,
+    1700,
+    2000,
+    2500,
+    5000
+   ],
+   "legendNote": "Wards compared with printed total: Cookstown +2, Castlereagh −2"
+  },
+  {
+   "id": "ni-1971-electors-lgd1972",
+   "type": "data-entry",
+   "name": "Electors 1971 (by Local Government District 1973)",
+   "slug": "ni-1971-electors-lgd1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1972",
+   "csv": "data/census/derived/ni-1971-electors-lgd1972.csv",
+   "joinKey": "NAME",
+   "csvKeyColumn": "NAME",
+   "valueColumn": "Electors",
+   "valueLabel": "Electors, 1971 register",
+   "ramp": "viridis",
+   "domain": [
+    9647,
+    291239
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Electors",
+    "Wards",
+    "Area_acres",
+    "Population_1971",
+    "Rateable_value",
+    "Net_annual_value"
+   ],
+   "columnLabels": {
+    "Electors": "Electors, 1971 register",
+    "Area_acres": "Area (acres)",
+    "Population_1971": "Population, 1971 census (provisional)",
+    "Rateable_value": "Rateable value (£), 1 April 1971",
+    "Net_annual_value": "Net annual value (£), 1 April 1971"
+   },
+   "keywords": [
+    "electors",
+    "electorate",
+    "1971",
+    "register",
+    "local government",
+    "historic",
+    "data",
+    "district",
+    "council",
+    "population",
+    "valuation"
+   ],
+   "source": {
+    "title": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972), pp. xiv-xv",
+    "licence": {
+     "name": "Crown copyright, expired (HMSO, 1972)",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "electors-1971",
+   "topicLabel": "Electors",
+   "theme": "local-government",
+   "year": 1971,
+   "areaType": "LGD 1973",
+   "jurisdiction": "ni",
+   "provider": "Local Government Boundaries Commissioner for Northern Ireland",
+   "table": "Harrison 1972 p. xiv",
+   "unit": "count",
+   "breaks": [
+    15000,
+    20000,
+    30000,
+    40000,
+    50000
+   ]
   }
+
  ]
 }

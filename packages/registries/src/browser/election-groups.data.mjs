@@ -132,7 +132,8 @@ export default {
    "label": "Irish local",
    "bodies": [
     "ireland-local",
-    "limerick-mayor"
+    "limerick-mayor",
+    "udaras-na-gaeltachta"
    ],
    "icon": "irish-local"
   },
@@ -193,7 +194,7 @@ export default {
     "underReview": {
      "from": "1921-01-01",
      "to": "1967-12-31",
-     "why": "Owner decision O10, 29 Nov 2026: the councils' 1921-67 results launch with a note that they are under review, until the fixes of D:/civgraph-intake/wave19-2026-11-18/landing/ni-councils-fix-worklist.md land; narrow or drop these dates as bodies are cleared.",
+     "why": "Owner decision O10, 29 Nov 2026: the councils' 1921-67 results launch with a note that they are under review, until their fixes land; narrow or drop these dates as bodies are cleared.",
      "cleared": [
       {
        "body": "enniskillen-borough-council-aldermen",
@@ -1486,7 +1487,8 @@ export default {
          "1949-06-02",
          "1952-06-05",
          "1955-06-02",
-         "1964-06-04"
+         "1964-06-04",
+         "1964-08-04"
         ]
        },
        {

@@ -117,7 +117,8 @@ test('PDK-04 the crosswalk builder never writes a pair the papers rejected, even
     'import build_ie_ei_crosswalk as x',
     "print(json.dumps([list(k) for k in x.REJECTED_PAIRS]))",
   ].join('\n'));
-  if (out) assert.deepEqual(out, [['ie:2117', 'ei:1338']]);
+  // and the pair an owner-approved split separates (w64-person-rules, Michelle O'Neill: w64-combined, 24 Dec 2026)
+  if (out) assert.deepEqual(out, [['ie:2117', 'ei:1338'], ['ie:20261', 'ei:4744']]);
 });
 
 test('PDK-05 "name #votes" lists one of two same-name candidates of a contest, and not the other', (t) => {
@@ -130,4 +131,47 @@ test('PDK-05 "name #votes" lists one of two same-name candidates of a contest, a
     "  ('e', 'Mayo South', 'William Walsh', None), ('e', 'Clare', 'A B', 5), ('e', 'Clare', 'A B', None)]]))",
   ].join('\n'));
   if (out) assert.deepEqual(out, [true, false, false, true, true]);
+});
+
+test('PDK-06 rows a declared key took off an id still count towards its span: an approved split does not join the namesakes the 60-year rule kept apart', (t) => {
+  // Robert Reid (w64-combined, 24 Dec 2026): "Robert Reid|" held Armagh 1899, Clogher 1905-08 and Ballymena 1958-64 and was
+  // split at the 1908-58 silence. The split of 23 Dec gave the Armagh rows a key of their own; the rest span 59 years.
+  const out = runPython(t, [
+    PRELUDE,
+    'import build_person_registry_v2 as b',
+    "row = lambda y, i, was='': {'year': y, 'id': i, 'was_id': was}",
+    "rows = [row(1899, 'Robert Reid||Armagh Rural 1899', 'Robert Reid|'), row(1905, 'Robert Reid|'), row(1908, 'Robert Reid|'), row(1958, 'Robert Reid|'), row(1964, 'Robert Reid|')]",
+    "g = {('id', 'Robert Reid|'): rows[1:], ('id', 'Robert Reid||Armagh Rural 1899'): rows[:1]}",
+    'cut = b.split_implausible_careers(g, rows)',
+    "bare = [row(1905, 'X|'), row(1908, 'X|'), row(1958, 'X|'), row(1964, 'X|')]",
+    "g2 = {('id', 'X|'): bare}",
+    'cut2 = b.split_implausible_careers(g2, bare)',
+    "edge = [row(1899, 'Y||k', 'Y|'), row(1950, 'Y|'), row(1964, 'Y|')]",
+    "g3 = {('id', 'Y|'): edge[1:]}",
+    'cut3 = b.split_implausible_careers(g3, edge)',
+    "print(json.dumps([sorted('|'.join(map(str, k)) for k in g), [[r['year'] for r in v] for k, v in sorted(g.items())], len(cut2), len(g2), len(cut3), len(g3)]))",
+  ].join('\n'));
+  if (out) {
+    assert.deepEqual(out[0], ['id|Robert Reid||1905-1908', 'id|Robert Reid||1958-1964', 'id|Robert Reid||Armagh Rural 1899']);
+    assert.equal(out[2], 0, 'an id with no rows taken off it keeps the old measure: 59 years is one career');
+    assert.equal(out[3], 1);
+    assert.equal(out[4], 0, 'a silence next to the taken rows alone makes no empty half');
+    assert.equal(out[5], 1);
+  }
+});
+
+// A group split off under a declared key is visited before a smaller namesake, and took the
+// namesake's published id by name: 111135, the 2014 Dail candidate John Kelly (Labour), whose
+// ElectionsIreland id the era rule sets aside, went to w64-person-rules' Strabane councillor of
+// 1907-13 (w64-combined, 24 Dec 2026). The published-id checks follow strong keys, which neither has.
+test('PDK-07 a declared key takes no published id by name: 111135 stays the 2014 John Kelly, the Strabane councillor of 1907-13 has an id of his own', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { entities } = JSON.parse(readFileSync(new URL('data/elections/persons/person_registry.json', REPO), 'utf8'));
+  const kelly = entities.find((/** @type {any} */ e) => e.personId === 111135);
+  assert.deepEqual([kelly?.displayName, kelly?.firstYear, kelly?.lastYear, kelly?.bodies], ['John Kelly', 2014, 2014, ['dail-eireann']]);
+  const strabane = entities.filter((/** @type {any} */ e) => (e.sourceIds || []).includes('John Kelly||East Ward 1907-1913'));
+  assert.equal(strabane.length, 1);
+  assert.notEqual(strabane[0].personId, 111135);
+  const src = readFileSync(new URL('scripts/ingest/persons/build_person_registry_v2.py', REPO), 'utf8');
+  assert.match(src, /by_name = set\(\) if any\(r\.get\('id'\) in declared/); // the rule itself, so the data test is not the only guard
 });

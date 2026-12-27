@@ -3,7 +3,8 @@
  * The intake commands for ingest plugins and batch statuses (see lib/plugins.mjs, lib/statuses.mjs):
  *
  *   intake plugins [--check]                          list the plugins; --check also fails on
- *                                                     folder files no plugin accounts for
+ *                                                     folder files no plugin accounts for, and on
+ *                                                     sources the holdings list does not know
  *   intake run <plugin> <batch-dir> [--step s]... [--all] [--allow-network] [--input k=v]...
  *              [--replace] [-- <extra script arguments>]
  *                                                     run the plugin; write staged/ and batch.json
@@ -29,6 +30,7 @@ import { checkLock, git, writeLock, writeState } from './review.mjs';
 import { stageBatch } from './stage.mjs';
 import { contributionRefusal, readQueuedSubmission, submissionRecord } from './contribution.mjs';
 import { checkBatchTransition } from './statuses.mjs';
+import { sourceNameProblems } from './source-names.mjs';
 
 export const PLUGIN_COMMANDS = new Set(['plugins', 'run', 'parity', 'mark', 'from-contribution']);
 const BOOL = new Set(['--check', '--all', '--allow-network', '--replace', '--quiet', '--live-clock', '--offline']);
@@ -61,20 +63,20 @@ export function parsePluginArgs(argv) {
 
 /**
  * @param {string[]} argv
- * @param {{ log?: (s: string) => void, err?: (s: string) => void, stdio?: import('node:child_process').StdioOptions }} [io]
+ * @param {{ log?: (s: string) => void, err?: (s: string) => void, stdio?: import('node:child_process').StdioOptions, unknownSources?: import('./source-names.mjs').UnknownSources }} [io]
  * @returns {Promise<number>}
  */
-export async function pluginMain(argv, { log = console.log, err = console.error, stdio = 'inherit' } = {}) {
+export async function pluginMain(argv, { log = console.log, err = console.error, stdio = 'inherit', unknownSources } = {}) {
   let o;
   try { o = parsePluginArgs(argv); } catch (e) { err(`intake: ${/** @type {Error} */ (e).message}`); return 2; }
   const repo = path.resolve(o.values['repo'] || DEFAULT_REPO);
   try {
     switch (o.command) {
-      case 'plugins': return await listPlugins(repo, o.flags.has('--check'), log);
-      case 'run': return await runCommand(repo, o, { log, err, stdio });
+      case 'plugins': return await listPlugins(repo, o.flags.has('--check'), log, unknownSources);
+      case 'run': return await runCommand(repo, o, { log, err, stdio, unknownSources });
       case 'parity': return await parityCommand(repo, o, { log, err, stdio });
       case 'mark': return markCommand(repo, o, { log, err });
-      case 'from-contribution': return await fromContributionCommand(repo, o, { log, err, stdio });
+      case 'from-contribution': return await fromContributionCommand(repo, o, { log, err, stdio, unknownSources });
       default: err(`intake: unknown command ${o.command}`); return 2;
     }
   } catch (e) {
@@ -83,8 +85,8 @@ export async function pluginMain(argv, { log = console.log, err = console.error,
   }
 }
 
-/** @param {string} repo @param {boolean} check @param {(s: string) => void} log */
-async function listPlugins(repo, check, log) {
+/** @param {string} repo @param {boolean} check @param {(s: string) => void} log @param {import('./source-names.mjs').UnknownSources} [unknownSources] */
+async function listPlugins(repo, check, log, unknownSources) {
   const { plugins, without, errors } = await discoverPlugins(repo);
   const ledger = readParityLedger(repo);
   let bad = errors.length;
@@ -104,6 +106,11 @@ async function listPlugins(repo, check, log) {
   for (const e of errors) log(`ERROR ${e}`);
   const ledgerProblems = parityLedgerProblems(plugins, ledger);
   if (check) for (const e of ledgerProblems) { bad += 1; log(`PARITY LEDGER ${e}`); }
+  if (check) {
+    const names = sourceNameProblems(plugins.flatMap((p) => p.sources), unknownSources);
+    for (const n of names.notes) log(`note: ${n}`);
+    for (const e of names.errors) { bad += 1; log(`ERROR ${e}`); }
+  }
   const entries = Object.values(ledger);
   log(`${plugins.length} plugin(s), ${without.length} folder(s) without one${bad ? `, ${bad} problem(s)` : ''}; parity (scripts/ingest/parity.json): ${entries.filter((e) => 'proved' in e).length} step(s) proved, ${entries.filter((e) => 'blocked' in e).length} blocked`);
   return check && bad ? 1 : 0;
@@ -112,17 +119,30 @@ async function listPlugins(repo, check, log) {
 /**
  * @param {string} repo
  * @param {ReturnType<typeof parsePluginArgs>} o
- * @param {{ log: (s: string) => void, err: (s: string) => void, stdio: import('node:child_process').StdioOptions }} io
+ * @param {{ log: (s: string) => void, err: (s: string) => void, stdio: import('node:child_process').StdioOptions, unknownSources?: import('./source-names.mjs').UnknownSources | undefined }} io
  */
-async function runCommand(repo, o, { log, err, stdio }) {
+async function runCommand(repo, o, { log, err, stdio, unknownSources }) {
   if (o.positional.length !== 2) { err('intake: run <plugin> <batch-dir>'); return 2; }
   const [pluginId, dirArg] = /** @type {[string, string]} */ (o.positional);
   const plugin = await loadPlugin(repo, pluginId);
+  if (!namesKnown(plugin, { log, err, unknownSources })) return 1;
   const dir = batchFolder(dirArg, o, err);
   if (!dir) return 1;
   return writePluginBatch(repo, plugin, dir, dirArg, {
     steps: o.steps, all: o.flags.has('--all'), allowNetwork: o.flags.has('--allow-network'), args: o.extra, inputs: o.inputs,
   }, { log, stdio });
+}
+
+/**
+ * Whether the holdings list knows every source of a plug-in, said before anything runs.
+ * @param {import('./plugins.mjs').Plugin} plugin
+ * @param {{ log: (s: string) => void, err: (s: string) => void, unknownSources?: import('./source-names.mjs').UnknownSources | undefined }} io
+ */
+function namesKnown(plugin, { log, err, unknownSources }) {
+  const { errors, notes } = sourceNameProblems(plugin.sources, unknownSources);
+  for (const n of notes) log(`note: ${n}`);
+  for (const e of errors) err(`intake: ${plugin.id}: ${e}`);
+  return !errors.length;
 }
 
 /**
@@ -186,9 +206,9 @@ async function writePluginBatch(repo, plugin, dir, dirArg, run, { log, stdio, ti
  * contributor's identity, in contribution/submission.json.
  * @param {string} repo
  * @param {ReturnType<typeof parsePluginArgs>} o
- * @param {{ log: (s: string) => void, err: (s: string) => void, stdio: import('node:child_process').StdioOptions }} io
+ * @param {{ log: (s: string) => void, err: (s: string) => void, stdio: import('node:child_process').StdioOptions, unknownSources?: import('./source-names.mjs').UnknownSources | undefined }} io
  */
-async function fromContributionCommand(repo, o, { log, err, stdio }) {
+async function fromContributionCommand(repo, o, { log, err, stdio, unknownSources }) {
   if (o.positional.length !== 2) { err('intake: from-contribution <submission-id> <batch-dir> [--submission <file>]'); return 2; }
   const [subId, dirArg] = /** @type {[string, string]} */ (o.positional);
   const file = o.values['submission'];
@@ -198,6 +218,7 @@ async function fromContributionCommand(repo, o, { log, err, stdio }) {
   const refusal = contributionRefusal(submission);
   if (refusal) { err(`intake: REFUSED ${subId}: ${refusal}`); return 1; }
   const plugin = await loadPlugin(repo, 'contribution');
+  if (!namesKnown(plugin, { log, err, unknownSources })) return 1;
   const dir = batchFolder(dirArg, o, err);
   if (!dir) return 1;
   const kept = path.join(dir, 'contribution', 'submission.json');

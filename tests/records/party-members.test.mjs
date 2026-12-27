@@ -1,6 +1,6 @@
 // The party members view (/_api/parties?slug=&view=members, packages/api/src/handlers/parties/members.js)
-// against the local records build: it finds the same people as the cards query it replaces
-// (/_api/persons?party=<each name>), carries every field of their election rows the party page
+// against the local records build: it finds exactly the people whose cards have a contest counted
+// under the party (one wording can be two parties', 26 Dec 2026), carries every field of their election rows the party page
 // reads, costs a fraction of the bytes, and reads D1 through indexes only. Skipped without a build.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +15,7 @@ import * as persons from '@civgraph/api/handlers/persons/index.js';
 import { partyNames } from '@civgraph/api/handlers/parties/members.js';
 import { PARTIES } from '@civgraph/api/queries/parties.js';
 import { decodeMembers } from '@civgraph/core/party-members.mjs';
+import { partyRecordKey, personPartyPages } from '@civgraph/core/party-browse-slugs.mjs';
 
 const DB = path.join(REPO_ROOT, 'tmp/records/civgraph-records.sqlite');
 const built = existsSync(DB) && (() => {
@@ -63,11 +64,16 @@ const readRow = (row) => ({
   referendum: /referendum/i.test(String(row.title || '')) ? String(row.title) : '',
 });
 
-test('the members view finds the people the cards query found, with the fields the page reads', { skip }, async (t) => {
+test('the members view finds the people with a contest counted under the party, with the fields the page reads', { skip }, async (t) => {
   const sqlite = new DatabaseSync(DB, { readOnly: true });
   // The largest parties by people, and two with many spellings.
   const slugs = sqlite.prepare(`SELECT slug FROM party_cards ORDER BY occurrences DESC, slug LIMIT 6`).all().map((r) => r.slug);
-  for (const extra of ['fianna-fail', 'fine-gael', 'labour-coalition', 'ni-womens-coalition']) if (!slugs.includes(extra)) slugs.push(extra);
+  for (const extra of ['fianna-fail', 'fine-gael', 'labour-coalition', 'ni-womens-coalition', 'protestant-unionist', 'protestant-unionist-1985', 'republican']) if (!slugs.includes(extra)) slugs.push(extra);
+  // Each card's parties, worked out from the cards themselves. A build from before 26 Dec 2026 lists names only.
+  const byRecord = Boolean(sqlite.prepare(PARTIES.membersByRecord).get());
+  const labels = Object.fromEntries(sqlite.prepare('SELECT label, party_slug FROM party_label_map').all().map((r) => [r.label, r.party_slug]));
+  const people = new Map(slugs.map((slug) => [slug, []]));
+  if (byRecord) for (const row of sqlite.prepare('SELECT slug, card FROM person_cards').iterate()) for (const slug of personPartyPages(JSON.parse(row.card), labels)) people.get(slug)?.push(row.slug);
   sqlite.close();
   let sawLargest = false;
   for (const slug of slugs) {
@@ -75,11 +81,12 @@ test('the members view finds the people the cards query found, with the fields t
     if (record.status !== 200) continue;
     const item = record.body.item;
     const names = partyNames(item);
-    const legacyUrl = `/_api/persons?${names.map((n) => `party=${encodeURIComponent(n)}`).join('&')}`;
+    const legacyUrl = `/_api/persons?${(byRecord ? [partyRecordKey(slug)] : names).map((n) => `party=${encodeURIComponent(n)}`).join('&')}`;
     const legacy = await allPages(persons, legacyUrl, 'persons', 200);
     const lean = await allPages(parties, `/_api/parties?slug=${slug}&view=members`, 'members', 500);
     const cards = new Map(legacy.pages.flatMap((p) => p.persons).map((card) => [card.slug, card]));
     const members = lean.pages.flatMap((p) => decodeMembers(p));
+    if (byRecord) assert.deepEqual([...cards.keys()].sort(), people.get(slug).sort(), `${slug}: the people of its record`);
     assert.equal(lean.pages[0].total, cards.size, `${slug}: total`);
     assert.deepEqual(members.map((m) => m.slug).sort(), [...cards.keys()].sort(), `${slug}: the same people`);
     for (const m of members) {
@@ -119,7 +126,7 @@ test('the members view: limits, an unknown party, a party without names', { skip
   assert.equal(page.status, 200);
   assert.equal(page.body.limit, 1000);
   assert.ok(page.body.members.length <= 1000);
-  assert.deepEqual(page.body.columns, ['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title']);
+  assert.deepEqual(page.body.columns, ['key', 'date', 'constituency', 'party', 'status', 'elected', 'firstPrefs', 'title', 'partySlug']);
   const missing = await get(parties, '/_api/parties?slug=no-such-party-at-all&view=members');
   assert.equal(missing.status, 404);
   assert.deepEqual(partyNames({ title: ' Fianna Fáil ', knownAliases: ['Fianna Fail', '', null, 'Fianna Fáil'] }), ['Fianna Fáil', 'Fianna Fail']);

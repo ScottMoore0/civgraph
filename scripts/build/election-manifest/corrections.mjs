@@ -5,6 +5,7 @@ import * as ElectionDomain from '@civgraph/core/election-domain.mjs';
 import { createPartyLabelInterpreter } from '../../lib/party-label-interpretations.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { restoreStageFractions } from '../../lib/stage-fractions.mjs';
+import { OLDER_NOTE, fingerprint, noteCheckOf, officialCount } from '../../lib/note-tables.mjs';
 import { subPanelIndex } from '../../lib/candidate-sub-panels.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
@@ -321,7 +322,7 @@ export function applyWalkerCorrections(resultPath, rawResult) {
 // the source page that shows the right figure, and why; the raw file is left as imported and the
 // fix is laid over it at build time, so every changed figure traces to its source. Operations:
 //   set              { path: 'meta.quota' | 'Constituency.countInfo.Valid_Poll', value }
-//   candidate        { name, set: { field: value } } -- every row of that candidate
+//   candidate        { name, votes?, set: { field: value } } -- every row of that candidate (votes: the first preferences, for two of one name)
 //   candidateById    { candidateId, set } -- every row with that Candidate_Id (unnamed rows)
 //   candidateCount   { name, count, set } -- that candidate's row for one count only
 //   addCandidate     { row } -- a row in the file's own format; skipped if the name is present
@@ -332,6 +333,8 @@ export function applyWalkerCorrections(resultPath, rawResult) {
 //                    contest whose counts were rebuilt from a complete source
 //   restoreStageFractions {} -- stage totals the import cut to whole votes, rebuilt from the
 //                    transfers (scripts/lib/stage-fractions.mjs); after the other operations
+// The older notes on Irish council contests as fields, read from the records' reasons (scripts/lib/note-tables.mjs).
+const NOTE_TABLES = path.join(ROOT, 'data', 'elections', 'corrections', 'note-tables.json');
 const SOURCE_CHECKED_FIXES = path.join(ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 /** @type {Map<string, SourceCheckedFix>} */
 const sourceCheckedFixIndex = new Map(
@@ -464,6 +467,12 @@ export function applyPartyLabelInterpretations(resultPath, rawResult) {
 // sidecar then finds the candidates it matches its rows to, and the national totals, built from
 // the flat rows, count the right votes; replaced later, the list would overwrite the sidecar's
 // count-by-count rows instead.
+//
+// So do the figures a fix sets on the file's own `meta` (electorate, quota, total poll, spoiled).
+// A count sidecar writes its countInfo from that meta, and the page reads countInfo first: set
+// after the sidecar, 471 corrected figures of 24 Dec 2026 never reached the site (the electorate
+// of European 2009 South, 802,696, still read 861,727). The overlays that settle a figure later
+// (Walker, Gallagher, the official volumes) still win, as they did.
 /** @type {Set<string>} */
 const prefilledImports = new Set();
 /**
@@ -475,11 +484,29 @@ export function fillReplacedImport(resultPath, rawResult) {
   if (!resultPath || !rawResult || rawResult.Constituency?.countGroup) return rawResult;
   if (!Array.isArray(rawResult.candidates)) return rawResult;
   const key = slash(path.relative(ROOT, resultPath));
-  const fill = sourceCheckedFixIndex.get(key)?.operations?.find((op) => op.op === 'replaceCandidates');
-  if (!fill) return rawResult;
+  const operations = sourceCheckedFixIndex.get(key)?.operations || [];
+  const figures = fileFigures(operations);
+  const filled = figures ? { ...rawResult, meta: { ...rawResult.meta, ...figures } } : rawResult;
+  const fill = operations.find((op) => op.op === 'replaceCandidates');
+  if (!fill) return filled;
   prefilledImports.add(key);
   // A replaceCandidates operation carries its list.
-  return { ...rawResult, candidates: /** @type {ScraperCandidate[]} */ (fill.candidates).map((candidate) => ({ ...candidate })) };
+  return { ...filled, candidates: /** @type {ScraperCandidate[]} */ (fill.candidates).map((candidate) => ({ ...candidate })) };
+}
+
+/**
+ * The figures a source-checked fix sets on the contest file's own `meta`, by field; null for none.
+ * @param {Array<{ op?: string, path?: string, value?: unknown }>} operations
+ * @returns {Record<string, unknown> | null}
+ */
+export function fileFigures(operations) {
+  /** @type {Record<string, unknown>} */
+  const figures = {};
+  for (const { op, path: where, value } of operations) {
+    const field = op === 'set' ? /^meta\.(\w+)$/.exec(String(where))?.[1] : undefined;
+    if (field) figures[field] = value;
+  }
+  return Object.keys(figures).length ? figures : null;
 }
 
 /**
@@ -514,7 +541,9 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
       target[/** @type {string} */ (keys.at(-1))] = op.value;
     } else if (op.op === 'candidate') {
       const want = normalizeName(op.name);
-      const matched = rows().filter((row) => fixCandidateName(row) === want);
+      // Two of one name in a contest (Cavan 1954) are told apart by their first preferences.
+      const matched = rows().filter((row) => fixCandidateName(row) === want
+        && (op.votes === undefined || Number(row['Candidate_First_Pref_Votes'] ?? row['first_pref']) === op.votes));
       if (!matched.length && lenient) continue;
       if (!matched.length) throw new Error(`source-checked-fixes: ${record.sourceFile} has no candidate "${op.name}"`);
       for (const row of matched) {
@@ -565,12 +594,57 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
   // A record may also carry a sourceNote: something about the source's own figures (an official
   // sheet that does not add up), shown as a source note, not as a correction. A record with
   // only a sourceNote changes nothing and adds no correction note.
-  if (record.reason) {
+  // The older notes on Irish council contests reach readers as a table, never as their text.
+  const table = noteTableOf(record);
+  if (record.reason && !table) {
     const note = `${record.reason}${named ? ` (${named})` : ''}`;
     rawResult.correctionNote = rawResult.correctionNote ? `${rawResult.correctionNote} ${note}` : note;
   }
   if (record.sourceNote) rawResult.sourceNote = record.sourceNote;
+  if (record.officialResults) rawResult.officialCheck = officialCheckOf(record);
+  if (table) {
+    const counts = path.join(ROOT, 'data', 'elections', 'roi-local-counts', table.sourceFile.replace(/^ireland-local\//, ''));
+    rawResult.officialCheck = noteCheckOf(table, record, officialCount(existsSync(counts) ? readJson(counts) : null));
+  }
   return rawResult;
+}
+
+/** @type {Map<string, import('../../lib/note-tables.mjs').NoteTable> | null} */
+let noteTableIndex = null;
+
+/**
+ * An older note's fields (data/elections/corrections/note-tables.json), null for any other record.
+ * A note that has changed since it was read stops the build: its table would say something else.
+ * @param {SourceCheckedFix} record
+ */
+export function noteTableOf(record) {
+  if (!OLDER_NOTE.test(record.reason || '')) return null;
+  noteTableIndex ??= new Map(/** @type {import('../../lib/note-tables.mjs').NoteTable[]} */ (readJson(NOTE_TABLES).records).map((t) => [`data/elections-source/data/elections/${t.sourceFile}`, t]));
+  const table = noteTableIndex.get(record.sourceFile);
+  if (!table || table.note !== fingerprint(String(record.reason))) throw new Error(`note-tables.json: ${record.sourceFile} is ${table ? 'read from an earlier note' : 'missing'}: run node scripts/build/build-note-tables.mjs`);
+  return table;
+}
+
+/**
+ * A contest checked against its official results (packages/core/src/official-check.mjs): the record's
+ * officialResults with the valid poll and seats its own operations set, and the official book it
+ * cites ("<title> (<month> <year>), p. N" of its official additional source).
+ * @param {SourceCheckedFix} record
+ * @returns {import('@civgraph/core/official-check.mjs').OfficialCheck}
+ */
+export function officialCheckOf(record) {
+  const set = (/** @type {string} */ field) => Number(record.operations?.find((op) => op.op === 'set' && op.path === field)?.value);
+  const book = (record.additionalSources || []).find((source) => source.kind === 'official' && /\(\w+ \d{4}\), pp?\. /.test(String(source.title)));
+  const printed = /\((?:\w+ )?(\d{4})\), (pp?\. .+)$/.exec(String(book?.title || ''));
+  if (!book || !printed || !Number.isFinite(set('meta.valid_poll')) || !Number.isFinite(set('seats'))) {
+    throw new Error(`source-checked-fixes: ${record.sourceFile} has officialResults without its valid poll, seats and official book`);
+  }
+  return {
+    .../** @type {Omit<import('@civgraph/core/official-check.mjs').OfficialCheck, 'validPoll' | 'seats' | 'book'>} */ (record.officialResults),
+    validPoll: set('meta.valid_poll'),
+    seats: set('seats'),
+    book: { publisher: String(book.publisher), year: String(printed[1]), pages: String(printed[2]) },
+  };
 }
 
 // Ballot paper descriptions (data/elections/ballot-descriptions.json): what a candidate's ballot
@@ -586,6 +660,11 @@ export const PETITIONS_BY_CONTEST = petitionsByContest(existsSync(WESTMINSTER_PE
 // (packages/core/src/ballot-paper-statistics.mjs): each contest carries its own figures.
 const BALLOT_PAPER_STATISTICS = path.join(ROOT, 'data', 'elections', 'ballot-paper-statistics.json');
 export const BALLOT_PAPERS_BY_ELECTION = statisticsByElection(existsSync(BALLOT_PAPER_STATISTICS) ? readJson(BALLOT_PAPER_STATISTICS) : { licence: { name: '', url: '' }, rounds: [] });
+// Notes on electorates that are right as printed but mislead (the lists of 1833-49; owner approval of
+// 23 Dec 2026, item 4): packages/core/src/electorate-notes.mjs says which contests carry one.
+const ELECTORATE_NOTES_FILE = path.join(ROOT, 'data', 'elections', 'electorate-notes.json');
+/** @type {import('@civgraph/core/electorate-notes.mjs').ElectorateNotes} */
+export const ELECTORATE_NOTES = existsSync(ELECTORATE_NOTES_FILE) ? readJson(ELECTORATE_NOTES_FILE) : { notes: [] };
 /** @type {Map<string, { candidates?: Record<string, string> }>} */
 const ballotDescriptionIndex = new Map(
   Object.entries(existsSync(BALLOT_DESCRIPTIONS) ? readJson(BALLOT_DESCRIPTIONS).contests || {} : {})
@@ -615,6 +694,38 @@ export function applyBallotDescriptions(resultPath, rawResult) {
   for (const candidate of rawResult.candidates || []) {
     const text = byName.get(normalizeName(candidate.name || ''));
     if (text) candidate['ballotDescription'] = text;
+  }
+  return rawResult;
+}
+
+// Names as the notices of an election print them (data/elections/ballot-names.json, 25 Dec 2026):
+// Gerry Fitt stood in October 1974 as "Fitt, Gerard". The name shown stays the one the candidate is
+// known by and the notice's stands beside it as the name as printed; candidateName, which the person
+// ids are keyed on, is untouched. Applied after the source-checked fixes, whose corrected name
+// (Name_Display) wins. A name with no row in its contest stops the build: it would be lost unseen.
+const BALLOT_NAMES = path.join(ROOT, 'data', 'elections', 'ballot-names.json');
+/** @type {Map<string, Record<string, string>>} */
+const ballotNameIndex = new Map(
+  Object.entries(existsSync(BALLOT_NAMES) ? readJson(BALLOT_NAMES).contests || {} : {})
+    .map(([sourceFile, contest]) => [sourceFile, contest.candidates || {}])
+);
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyBallotNames(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const file = slash(path.relative(ROOT, resultPath));
+  for (const [name, printed] of Object.entries(ballotNameIndex.get(file) || {})) {
+    const rows = (rawResult.Constituency?.countGroup || []).filter((row) => fixCandidateName(row) === normalizeName(name));
+    if (!rows.length) throw new Error(`ballot-names: ${file} has no candidate "${name}"`);
+    for (const row of rows) {
+      row['Name_Display'] ||= name;
+      row['Name_As_Printed'] = printed;
+    }
   }
   return rawResult;
 }

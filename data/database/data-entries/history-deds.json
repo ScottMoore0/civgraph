@@ -1,0 +1,1809 @@
+{
+ "dataEntries": [
+  {
+   "id": "roi-1936-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1936 (by District Electoral Division)",
+   "slug": "roi-1936-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1936",
+    "Males_1936",
+    "Females_1936",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1936, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1936",
+   "csv": "data/census/derived/roi-1936-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1936",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1936 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1936",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1921",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1936,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ]
+  },
+  {
+   "id": "roi-1926-1936-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1926 to 1936 (by District Electoral Division)",
+   "slug": "roi-1926-1936-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1926_1936_pct",
+   "valueLabel": "Change 1926 to 1936 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1926",
+    "Population_1936",
+    "Page",
+    "Change_1926_1936_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1926",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1936, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1936",
+   "csv": "data/census/derived/roi-1936-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1936",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1936 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1936",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1921",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1926–1936",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1936 census, for the same boundaries."
+  },
+  {
+   "id": "roi-1946-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1946 (by District Electoral Division)",
+   "slug": "roi-1946-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1946",
+    "Males_1946",
+    "Females_1946",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1946"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1946, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1946",
+   "csv": "data/census/derived/roi-1946-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1946",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1946 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1946",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1944",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1946,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1936-1946-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1936 to 1946 (by District Electoral Division)",
+   "slug": "roi-1936-1946-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1936_1946_pct",
+   "valueLabel": "Change 1936 to 1946 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1936",
+    "Population_1946",
+    "Page",
+    "Change_1936_1946_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1936",
+    "1946"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1946, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1946",
+   "csv": "data/census/derived/roi-1946-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1946",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1946 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1946",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1944",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1936–1946",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1946 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1951-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1951 (by District Electoral Division)",
+   "slug": "roi-1951-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1951",
+    "Males_1951",
+    "Females_1951",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1951"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1951, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1951results/volume1/C_1951_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1950",
+   "csv": "data/census/derived/roi-1951-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1951",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1951 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1949",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1950",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1951,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1946-1951-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1946 to 1951 (by District Electoral Division)",
+   "slug": "roi-1946-1951-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1946_1951_pct",
+   "valueLabel": "Change 1946 to 1951 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1946",
+    "Population_1951",
+    "Page",
+    "Change_1946_1951_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1946",
+    "1951"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1951, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1951results/volume1/C_1951_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1950",
+   "csv": "data/census/derived/roi-1951-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1951",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1951 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1949",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1950",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1946–1951",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1951 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1956-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1956 (by District Electoral Division)",
+   "slug": "roi-1956-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1956",
+    "Males_1956",
+    "Females_1956",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1956"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1956, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1956results/volume1/C_1956_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1954",
+   "csv": "data/census/derived/roi-1956-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1956",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1956 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1954",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1956,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Limerick City’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1951-1956-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1951 to 1956 (by District Electoral Division)",
+   "slug": "roi-1951-1956-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1951_1956_pct",
+   "valueLabel": "Change 1951 to 1956 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1951",
+    "Population_1956",
+    "Page",
+    "Change_1951_1956_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1951",
+    "1956"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1956, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1956results/volume1/C_1956_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1954",
+   "csv": "data/census/derived/roi-1956-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1956",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1956 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1954",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1951–1956",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1956 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1961-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1961 (by District Electoral Division)",
+   "slug": "roi-1961-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1961",
+    "Males_1961",
+    "Females_1961",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1961, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1961results/volume1/C_1961_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1957",
+   "csv": "data/census/derived/roi-1961-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1961",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1961 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1957",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1961,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only."
+  },
+  {
+   "id": "roi-1956-1961-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1956 to 1961 (by District Electoral Division)",
+   "slug": "roi-1956-1961-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1956_1961_pct",
+   "valueLabel": "Change 1956 to 1961 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1956",
+    "Population_1961",
+    "Page",
+    "Change_1956_1961_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1956",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1961, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1961results/volume1/C_1961_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1957",
+   "csv": "data/census/derived/roi-1961-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1961",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1961 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1957",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1956–1961",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1961 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only."
+  },
+  {
+   "id": "roi-1966-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1966 (by District Electoral Division)",
+   "slug": "roi-1966-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1966",
+    "Males_1966",
+    "Females_1966",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1966"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1966, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1966results/volume1/C_1966_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1966",
+   "csv": "data/census/derived/roi-1966-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1966",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1966 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1963",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1966",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1966,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "roi-1961-1966-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1961 to 1966 (by District Electoral Division)",
+   "slug": "roi-1961-1966-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1961_1966_pct",
+   "valueLabel": "Change 1961 to 1966 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1961",
+    "Population_1966",
+    "Page",
+    "Change_1961_1966_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1961",
+    "1966"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1966, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1966results/volume1/C_1966_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1966",
+   "csv": "data/census/derived/roi-1966-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1966",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1966 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1963",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1966",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1961–1966",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1966 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "roi-1971-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1971 (by District Electoral Division)",
+   "slug": "roi-1971-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1971",
+    "Males_1971",
+    "Females_1971",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1971"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1971, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1971results/volume1/C_1971_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1971",
+   "csv": "data/census/derived/roi-1971-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1971",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1971 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1971",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1971",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1971,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Dublin City’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "roi-1966-1971-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1966 to 1971 (by District Electoral Division)",
+   "slug": "roi-1966-1971-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1966_1971_pct",
+   "valueLabel": "Change 1966 to 1971 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1966",
+    "Population_1971",
+    "Page",
+    "Change_1966_1971_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1966",
+    "1971"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1971, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1971results/volume1/C_1971_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1971",
+   "csv": "data/census/derived/roi-1971-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1971",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1971 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1971",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1971",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1966–1971",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1971 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "roi-1981-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1981 (by District Electoral Division)",
+   "slug": "roi-1981-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1981",
+    "Males_1981",
+    "Females_1981",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1981"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1981, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1981results/volume1/C_1981_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1980",
+   "csv": "data/census/derived/roi-1981-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1981",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1981 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1979",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1980",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1981,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Drogheda, Dundalk and Wexford have one figure each, and so do the areas added to Waterford City."
+  },
+  {
+   "id": "roi-1971-1981-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1971 to 1981 (by District Electoral Division)",
+   "slug": "roi-1971-1981-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1971_1981_pct",
+   "valueLabel": "Change 1971 to 1981 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1971",
+    "Population_1981",
+    "Page",
+    "Change_1971_1981_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1971",
+    "1981"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1981, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1981results/volume1/C_1981_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1980",
+   "csv": "data/census/derived/roi-1981-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1981",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1981 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1979",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1980",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1971–1981",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1981 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray, Drogheda, Dundalk and Wexford have one figure each, and so do the areas added to Waterford City."
+  },
+  {
+   "id": "roi-1979-1981-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1979 to 1981 (by District Electoral Division)",
+   "slug": "roi-1979-1981-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1979_1981_pct",
+   "valueLabel": "Change 1979 to 1981 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1979",
+    "Population_1981",
+    "Page",
+    "Change_1979_1981_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1979",
+    "1981"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1981, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1981results/volume1/C_1981_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1980",
+   "csv": "data/census/derived/roi-1981-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1981",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1981 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1979",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1980",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1979–1981",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1981 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray, Drogheda, Dundalk and Wexford have one figure each, and so do the areas added to Waterford City."
+  },
+  {
+   "id": "roi-1971-1979-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1971 to 1979 (by District Electoral Division)",
+   "slug": "roi-1971-1979-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1971_1979_pct",
+   "valueLabel": "Change 1971 to 1979 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1971",
+    "Population_1979",
+    "Page",
+    "Change_1971_1979_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1971",
+    "1979"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1981, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1981results/volume1/C_1981_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1980",
+   "csv": "data/census/derived/roi-1981-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1981",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1981 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1979",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1980",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1971–1979",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1981 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray, Drogheda, Dundalk and Wexford have one figure each, and so do the areas added to Waterford City."
+  },
+  {
+   "id": "roi-1986-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1986 (by District Electoral Division)",
+   "slug": "roi-1986-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1986",
+    "Males_1986",
+    "Females_1986",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1986"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1986, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1986results/volume1/C_1986_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1986-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1986 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1986,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Bray, Clones, Dublin, Enniscorthy, Galway, Killarney and Waterford’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1981-1986-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1981 to 1986 (by District Electoral Division)",
+   "slug": "roi-1981-1986-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1981_1986_pct",
+   "valueLabel": "Change 1981 to 1986 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1981",
+    "Population_1986",
+    "Page",
+    "Change_1981_1986_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1981",
+    "1986"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1986, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1986results/volume1/C_1986_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1986-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1986 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1981–1986",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1986 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1991-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1991 (by District Electoral Division)",
+   "slug": "roi-1991-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1991",
+    "Males_1991",
+    "Females_1991",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1991"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1991, Volume 1, Table 13: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1991results/volume1/C1991_V1_T13.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1991-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1991 Volume 1 Table 13",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1991,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "The census gives no areas for Bray, Clones, Dublin, Enniscorthy, Galway, Killarney and Waterford’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1986-1991-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1986 to 1991 (by District Electoral Division)",
+   "slug": "roi-1986-1991-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1986_1991_pct",
+   "valueLabel": "Change 1986 to 1991 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1986",
+    "Population_1991",
+    "Page",
+    "Change_1986_1991_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1986",
+    "1991"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1991, Volume 1, Table 13: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1991results/volume1/C1991_V1_T13.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1991-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1991 Volume 1 Table 13",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "period": "1986–1991",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "Both figures are from the 1991 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  }
+ ]
+}

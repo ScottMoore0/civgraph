@@ -221,9 +221,11 @@ Figures here ¦ ¦
 Figures here only ¦ ¦
 Flexible table pages ¦ ¦
 Households ¦ ¦
+Ireland, 1821 and 1831 ¦ ¦
 Known, not yet drawn ¦ ¦
 Latest census first ¦ ¦
 Loading… ¦ ¦
+Other figures in the book ¦ ¦
 means every candidate's vote is recorded. ¦ ¦
 Most censuses first ¦ ¦
 Must also include ¦ ¦
@@ -432,3 +434,41 @@ Title* ¦ ¦
 to report the error. ¦ ¦
 What map(s) should your submission use?* ¦ ¦
 What section/category/series should your submission be in?* ¦ ¦
+
+# The pages that give a section of a book in full (scripts/build/build-source-texts.mjs, 23 Dec 2026).
+# DRAFTS for the owner (data/owner-wording.json).
+@pages.source_text.book Book ¦ ¦
+@pages.source_text.publisher Publisher ¦ ¦
+@pages.source_text.year Year ¦ ¦
+@pages.source_text.section Section ¦ ¦
+@pages.source_text.pages Pages ¦ ¦
+@pages.source_text.licence Licence ¦ ¦
+@pages.source_text.licence_value Crown copyright, expired ¦ ¦
+@pages.source_text.page Page {n} ¦ ¦
+@pages.source_text.sic As printed in the book ¦ ¦
+@pages.source_text.contents Contents ¦ ¦
+@pages.townlands.other_county {book} (County {county}) ¦ ¦
+
+# The Townlands page (w64-townlands): its headings and controls, keyed with no translation yet.
+Choose a county ¦ ¦
+Find a townland ¦ ¦
+The population, houses, area and valuation of each townland in Ireland, from the printed censuses. ¦ ¦
+The townland ¦ ¦
+This page needs JavaScript to show the figures. ¦ ¦
+Townlands of the county ¦ ¦
+Townlands: census figures, 1841 to 1911 ¦ ¦
+Townlands: census figures, 1841 to 1911 - Civgraph ¦ ¦
+
+# What people wrote in the 1901 and 1911 censuses (/pages/census-answers, w68-exact-answers): text, as_copied and different are drafts for the owner in data/owner-wording.json.
+@pages.census_answers.title What people wrote in the 1901 and 1911 censuses ¦ ¦
+@pages.census_answers.text Text ¦ ¦
+@pages.census_answers.as_copied as copied by the National Archives of Ireland ¦ ¦
+@pages.census_answers.different Different answers ¦ ¦
+@pages.census_answers.census_class Class in the census ¦ ¦
+@pages.census_answers.group_today Group today ¦ ¦
+@pages.census_answers.county_link What people in this county wrote ¦ ¦
+What people wrote in the 1901 and 1911 censuses - Civgraph ¦ ¦
+Find an answer ¦ ¦
+Answer or class ¦ ¦
+Reading and writing ¦ ¦
+Answer ¦ ¦

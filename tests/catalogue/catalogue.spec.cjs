@@ -1277,9 +1277,22 @@ test('N25 descriptions: an opened row, an election and a map Details page say wh
   // By-elections (the fifteen of January 1986 have a text) are one filter away.
   const byElections = new Set(catalogue.elections.filter((e) => e.kind === 'by-election').map((e) => e.key));
   const memberOf = new Map(GROUPED.flatMap((g) => g.members.map((m) => [m.election, g.id])));
-  const described = new Set([...Object.keys(desc.elections), ...Object.keys(texts.elections)].filter((key) => !byElections.has(key)).map((key) => memberOf.get(key) || key));
+  // A Context text alone also makes the fold (the European elections in Northern Ireland).
+  const contexts = { elections: Object.assign({}, ...['election-contexts', 'election-context-quotations'].map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, `data/catalogue/${file}.json`), 'utf8')).elections)) };
+  // The presidential elections with one candidate have a page and a Context section, and no row here.
+  const unlisted = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/catalogue.source.json'), 'utf8')).electionsHidden);
+  const described = new Set([...Object.keys(desc.elections), ...Object.keys(texts.elections), ...Object.keys(contexts.elections)].filter((key) => !byElections.has(key) && !unlisted.has(key)).map((key) => memberOf.get(key) || key));
   for (const g of GROUPED) if (g.about) described.add(g.id);
   await expect.poll(() => pane(page).locator('.cn-erow:has(.cn-erow__about)').evaluateAll((rows) => new Set(rows.map((r) => r.getAttribute('data-cn-election'))).size)).toBe(described.size);
+  // A grouped European year opens what both of its elections say, each under its label.
+  const quoted = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/election-context-quotations.json'), 'utf8')).elections;
+  const european = pane(page).locator('[data-cn-election="european-parliament-1979"] .cn-erow__about');
+  await european.locator('summary').click();
+  await expect(european.locator('.cn-about')).toHaveCount(2);
+  for (const [n, label, key] of [[0, 'Republic of Ireland', 'ireland-european__1979-06-07'], [1, 'Northern Ireland', 'european-parliament__1979-06-07']]) {
+    await expect(european.locator('.cn-about').nth(n).locator('.cn-label').first()).toHaveText(label);
+    for (const q of quoted[key]) await expect(european.locator('.cn-about').nth(n)).toContainText(q.text);
+  }
   // The plebiscites' entry carries Phelim Birch's description.
   const plebiscites = pane(page).locator('[data-cn-election="mayoral-plebiscites-2019"] .cn-erow__about');
   await plebiscites.locator('summary').click();

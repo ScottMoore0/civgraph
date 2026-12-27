@@ -57,6 +57,8 @@
  *   party-strength.json  site/apps/elections (lib/party-strength.js, the body and council pages): the checked
  *                        states of the parties (data/elections/parties/party-strength.json, a facts file, with
  *                        the registry labels of the parties it names), at /pkg/ (w59-seats, 18 Dec 2026)
+ *   council-offices.json site/apps/elections (lib/council-offices.js, the council control page): the Browse pages
+ *                        of each council's head, deputy, chief executive and committees (data/offices), at /pkg/
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -74,6 +76,7 @@ import { browserJurisdictions } from '../jurisdictions.mjs';
 import { browserProviders } from '../providers.mjs';
 import { browserElectionContext, browserSittingMembers } from '../election-context.mjs';
 import { browserPartyStrength } from '../party-strength.mjs';
+import { browserCouncilOffices } from '../council-offices.mjs';
 import { createPartyResolver } from '../party-resolver.mjs';
 
 /** @typedef {import('../statuses.mjs').StatusMachineFields} StatusMachineFields */
@@ -123,6 +126,8 @@ export function browserSlices(root = REPO_ROOT) {
     'parties.json': {
       // [abbreviation, full name, ...other spellings], as the table was written.
       abbreviations: parties.abbreviations.map(({ abbreviation, fullName, spellings = [] }) => [abbreviation, fullName, ...spellings]),
+      // [spelling, date]: from the date the spelling is another record's own label, not this party's.
+      spellingsUntil: parties.abbreviations.flatMap(({ spellingsUntil = {} }) => Object.entries(spellingsUntil)),
       // [abbreviation, ...the short ways result sheets write the party's name] (party-names.mjs printedPartyWording).
       printedForms: parties.abbreviations.flatMap(({ abbreviation, printedForms = [] }) => (printedForms.length ? [[abbreviation, ...printedForms]] : [])),
       notParties: [...parties.notParties],
@@ -205,7 +210,9 @@ export function browserSlices(root = REPO_ROOT) {
       JSON.parse(readFileSync(path.join(root, 'data', 'elections', 'parties', 'party-strength.json'), 'utf8')),
       /** @type {{ entities?: import('../party-strength.mjs').RegistryParty[] }} */ (JSON.parse(readFileSync(path.join(root, 'data', 'elections', 'parties', 'party_registry.json'), 'utf8'))).entities || [],
       loadRegistry('jurisdictions', { root }).jurisdictions,
-      createPartyResolver(/** @type {import('../party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (parties))))
+      createPartyResolver(/** @type {import('../party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (parties)))),
+    // The heads, deputies, chief executives and committees of the councils that have a page in Browse.
+    'council-offices.json': browserCouncilOffices(loadRegistry('offices', { root }), loadRegistry('councils', { root }))
   };
 }
 

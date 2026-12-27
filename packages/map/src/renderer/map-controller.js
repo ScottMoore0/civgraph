@@ -218,6 +218,12 @@ import { pickClickHit, pickHoverHit } from './hover-hit.mjs';
 // light basemap in dark mode too (app.js, basemap notes), so the gap is the basemap's own paper colour.
 const APPROXIMATE_GAP_COLOR = MAP_COLOURS.approximateGap;
 
+/**
+ * The zoom a layer's outlines start to show from (style.outlineFrom: tens of thousands of townlands), or 0 for always.
+ * @param {{ style?: Record<string, unknown> }} layer
+ * @returns {number}
+ */
+const outlineFrom = (layer) => Number(layer.style?.['outlineFrom'] || 0);
 const INTERACTION_FILL_COLOR = MAP_COLOURS.interactionFill;
 const INTERACTION_STROKE_COLOR = MAP_COLOURS.interactionStroke;
 // The casing under a polygon's hover and selection outline: dark on a light base map, white on a
@@ -1592,7 +1598,8 @@ export class TestMapLibreController {
       } : {
         'line-color': layer.style?.color || MAP_COLOURS.layerLine,
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, Math.max(0.4, Number(layer.style?.weight || 1) * 0.55), 12, Math.max(0.8, Number(layer.style?.weight || 1) * 1.4)],
-        'line-opacity': 0.88
+        // Tens of thousands of townlands: at the scale of a county their outlines would cover their colours.
+        'line-opacity': outlineFrom(layer) ? ['interpolate', ['linear'], ['zoom'], outlineFrom(layer), 0, outlineFrom(layer) + 2, 0.88] : 0.88
       }
     }));
 

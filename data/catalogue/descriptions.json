@@ -1006,7 +1006,7 @@
   "local-government-local-government-districts": {
    "by": "Scott Moore",
    "text": [
-    "Local Government Districts are the areas covered by Northern Ireland’s 11 District Councils. They were formed in 2015, following mergers of the 26 councils which were formed in 1973."
+    "Local Government Districts are the areas covered by Northern Ireland’s district councils. There were 26 from 1973, and there have been 11 since 2015."
    ],
    "links": [
     {
@@ -2434,27 +2434,48 @@
   "census-statistics-usual-resident-population": {
    "text": [
     "Census statistics on usual resident population in Northern Ireland. In the most recent census (2021), this was covered under household question 2 (H2): “Counting everyone you included in question H1, how many people usually live here?”. Household question 1 (H1) asked “Who usually lives here? Tick all that apply.” and gave nine categories, as well as a “no-one usually lives here” option."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "census-statistics-total-households": {
    "text": [
     "Census statistics on household count in Northern Ireland. Every household is required to fill out a questionnaire for the census."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "census-statistics-female-population-share": {
    "text": [
     "Census statistics on female population share in Northern Ireland. In the most recent census (2021), this was covered under individual question 3: “What is your sex?”."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "census-statistics-birthplace": {
    "text": [
     "Census statistics on the share of Northern Ireland’s population born in Northern Ireland. In the most recent census (2021), this was covered under individual question 7: “What is your country of birth?”."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland",
+    "measures": [
+     "Born in Northern Ireland"
+    ]
+   }
   },
   "census-statistics-religion": {
    "text": [
     "Census statistics on Catholicism in Northern Ireland. In the most recent census (2021), this was covered under individual question 13: “What religion, religious denomination or body do you belong to?”."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland",
+    "measures": [
+     "Catholic"
+    ]
+   }
   },
   "census-statistics-employment": {
    "text": [
@@ -2469,12 +2490,18 @@
     "Question 35: “In your main job, what is (was) your employment status?”",
     "Question 41: “In your main job, how many hours a week do (did) you usually work?”",
     "Question 28 was divided into six categories (the first five of which instructed people to go to question 34 after): “Working as an employee”, “Self-employed or freelance”, “Temporarily away from work ill, on holiday or temporarily laid off”, “On maternity or paternity leave”, “Doing any other kind of paid work” and “None of the above”. Question 29 was divided into five categories: “Retired (whether receiving a pension or not)”, “Studying”, “Looking after home or family”, “Long-term sick or disabled” and “Other”. Question 35 was divided into three categories: “Employee”, “Self-employed or freelance without employees” and “Self-employed with employees”. Anyone who claimed to work for 30 hours or less per week in question 41 was designated as working part-time, anyone who claimed to work for more than 30 hours was designated as working full-time. Anyone doing paid work (as recorded in question 28), who said yes to questions 30 and 31 or who said yes to question 32 was designated as economically active."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "census-statistics-ni-multiple-deprivation-measure": {
    "text": [
     "Statistics recorded as part of the Northern Ireland Multiple Deprivation Measure."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "roads-and-traffic-psni-road-traffic-collisions": {
    "text": [
@@ -2606,22 +2633,62 @@
   "census-statistics-religious-community-background": {
    "text": [
     "Census statistics on Catholic upbringing in Northern Ireland. In the most recent census (2021), this was covered under individual question 14: “What religion, religious denomination or body were you brought up in?”."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland",
+    "measures": [
+     "Catholic community background"
+    ]
+   }
   },
   "census-statistics-ownership": {
    "text": [
     "Census statistics on ownership and renting in Northern Ireland. In the most recent census (2021), this was covered under household questions 11 (H11): “Does your household own or rent this accommodation?” and 12 (H12): “Who do you rent from?”. H11 was split into five categories: “Owns outright -> GO TO H13”, “Owns with a mortgage or loan ->  GO TO H13”, “Part-owns and part-rents (shared ownership)”, “Rents (with or without housing benefit)” and “Lives here rent-free”. H12 had seven different categories, including an Other category."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "census-statistics-highest-qualification": {
    "text": [
     "Census statistics on qualifications and apprenticeships in Northern Ireland. In the most recent census (2021), these were covered under individual questions 25 (“Have you achieved a qualification at degree level or above? For example, degree, foundation degree, HND or HNC, NVQ level 4 and above, teaching or nursing.”), 26 (“Have you achieved any other qualifications? Tick all that apply.”) and 27 (“Have you completed an apprenticeship? For example, trade, advanced, foundation, modern.”). Question 26 is split into two GCSEs/equivalent categories, three A-level/AS-level/equivalent categories, two NVQ/equivalent categories, an “Any other qualifications, equivalent unknown” option and a “No qualifications” option."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
   },
   "census-statistics-travel-method": {
    "text": [
     "Census statistics on methods of travel to work in Northern Ireland. In the most recent census (2021), this was covered under individual question 43: “How do you usually travel to your main place of work or study (including school)? Tick one box only - for the longest part by distance.”."
-   ]
+   ],
+   "for": {
+    "place": "Northern Ireland"
+   }
+  },
+  "census-itl-regions": {
+   "text": [
+    "International Territorial Levels (ITL) are subdivisions of the UK used for statistical purposes. They replaced the EU's Nomenclature of Territorial Units for Statistics (NUTS) in 2021 following Brexit. Tiers of subdivisions are referred to as ITL 1, ITL 2 and ITL 3, with higher numbers indicating lower tiers of subdivisions.",
+    "Currently Northern Ireland’s ITL 1 and ITL 2 subdivisions are the polity itself and its ITL 3 subdivisions are its local government districts."
+   ],
+   "by": "Scott Moore"
+  },
+  "census-travel-to-work-areas": {
+   "text": [
+    "Travel To Work Areas (TTWAs) are areas, published by NISRA using the Office for National Statistics method, in which a majority of people commute to and from work. They comprise commuter hubs, such as Belfast, and their surrounding catchment areas."
+   ],
+   "by": "Scott Moore"
+  },
+  "settlements-highlands-without-settlements": {
+   "text": [
+    "The highest point in any settlement in Northern Ireland (as defined by the DOE Planning Service in 2014) is at Hannahstown, with an elevation of 242.9m. This map shows areas in Northern Ireland higher than that point, and is intended to highlight how elevated areas, including hills and mountains, create physical geographic barriers and isolation between regions."
+   ],
+   "by": "Scott Moore"
+  },
+  "property-land-and-buildings-ni-government-land-and-property-register": {
+   "text": [
+    "The Government Land & Property Register records each instance of land and property held by departments and public bodies in Northern Ireland."
+   ],
+   "by": "Scott Moore"
   }
  },
  "maps": {

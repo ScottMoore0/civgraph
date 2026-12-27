@@ -277,7 +277,7 @@ a:hover {
   margin: var(--space-1) 0 0;
 }
 
-/* An election's Context section, in its author's words (data/catalogue/election-contexts.json). */
+/* An election's Context section: its author's words (data/catalogue/election-contexts.json) and quotations. */
 .browse-context h2 {
   font-size: var(--text-lg);
   margin: var(--space-4) 0 var(--space-1);
@@ -3044,3 +3044,7 @@ p.browse-panel-note.browse-detail__body { margin: 0; padding-bottom: var(--space
 .browse-contest .browse-as-values { display: none; }
 .browse-contest:has([data-paper-values]:checked) .browse-as-values { display: inline; }
 .browse-contest:has([data-paper-values]:checked) .browse-as-votes { display: none; }
+
+/* The offices list's tick box for the council committees (lists.js councilCommitteesNote). */
+.browse-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.browse-check input { width: 1rem; height: 1rem; margin: 0; }

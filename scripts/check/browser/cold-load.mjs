@@ -15,12 +15,12 @@ const BUDGETS = {
 };
 
 /**
- * What the page callbacks read through window: the /test2 runtime's timing hooks. The callbacks run
+ * What the page callbacks read through window: the map app's timing hooks. The callbacks run
  * in the browser, so each casts window to this shape.
  * @typedef {{ __civgraphTest2?: { runtimeReadyAt?: number, runtimeInitStartedAt?: number }, __civgraphTest2RuntimeImportStartedAt?: number }} ColdLoadWindow
  */
 
-const server = spawn('python', ['-m', 'http.server', String(PORT)], { stdio: 'ignore' });
+const server = spawn('python', ['scripts/dev/test-server.py', String(PORT)], { stdio: 'ignore' });
 
 try {
   await waitForServer();
@@ -34,7 +34,7 @@ try {
     const context = await browser.newContext(scenario.options);
     const page = await context.newPage();
     const started = Date.now();
-    await page.goto(`${BASE}/test2/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/maps/`, { waitUntil: 'domcontentloaded' });
     const shellReadyMs = Date.now() - started;
     await page.waitForFunction(() => /** @type {ColdLoadWindow} */ (/** @type {unknown} */ (window)).__civgraphTest2?.runtimeReadyAt, null, { timeout: BUDGETS.runtimeReadyMs + 4000 }).catch(() => null);
     const runtimeReadyMs = Date.now() - started;
@@ -113,7 +113,7 @@ try {
   };
   mkdirSync(dirname(REPORT_PATH), { recursive: true });
   writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-  console.log('Civgraph /test2 cold-load measurement');
+  console.log('Civgraph /maps/ cold-load measurement');
   console.log(`- output: ${REPORT_PATH}`);
   for (const result of results) {
     console.log(`- ${result.name}: shell ${result.shellReadyMs}ms, runtime ${result.runtimeReadyMs}ms, initial JS ${formatBytes(result.initialJsBytes)}, initial CSS ${formatBytes(result.initialCssBytes)}, runtime JS ${formatBytes(result.runtimeJsBytes)}`);

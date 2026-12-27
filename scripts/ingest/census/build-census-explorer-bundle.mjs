@@ -4,16 +4,18 @@
  *
  * Every output lands under data/census/ (gitignored) and is published to R2 at the same
  * key under https://data.civgraph.net/, which is where the page reads it from. R2 keys are never
- * overwritten, so the bundle and the ROI list carry a date (EDITION): a rebuild that changes them
+ * overwritten, so the bundle and the ROI list carry a date (BUNDLE_EDITION, EDITION): a rebuild that changes them
  * takes a new date here and in the page's BUNDLE (site/pages/census-explorer.html).
  *
- *   data/census/explorer-bundle-<EDITION>.json  concepts, the NI table list (2001, 2011, 2021),
+ *   data/census/explorer-bundle-<BUNDLE_EDITION>.json  concepts, the NI table list (2001, 2011, 2021),
  *                                           the geography -> map-layer registry, NI totals and
  *                                           council comparisons, and pointers to the files below
- *   data/census/explorer-roi-<EDITION>.json  the ROI census cubes (CSO PxStat), with years, the
+ *   data/census/explorer-roi-<ROI_EDITION>.json  the ROI census cubes (CSO PxStat), with years, the
  *                                           dimension names that search reads, and map links
- *   data/census/explorer-dz-series.json     small-area series on the 2021 Data Zone frame
+ *   data/census/explorer-dz-series-<EDITION>.json  small-area series on the 2021 Data Zone frame
  *                                           (1971-2021, mostly ESTIMATED; each year says how)
+ *   data/census/derived/ireland-<year>-<counties|baronies|parishes>-<BUNDLE_EDITION>.csv  Ireland in 1821 and 1831
+ *                                           (explorer-ireland.mjs)
  *   data/census/explorer/ftb/*.json         the NISRA 2021 flexible-table index (147,492 tables)
  *                                           split into per-dataset, per-geography, per-variable
  *                                           shards, each small enough for a browser
@@ -23,7 +25,8 @@
  *   data/census/derived/*.csv                  crosswalks and derived series (see CONCEPT notes)
  *   scripts/ingest/census/explorer/*.json             tracked reference lists: the 2001 bulk-table titles,
  *                                              the 2021 ready-made table list, FTB variable labels
- *   R2 manifests (fetched once into --cache):  data/census/{2001,2011}-cleaned/manifest.json and
+ *   R2 manifests (fetched once into --cache):  data/census/2001-cleaned/manifest-2026-12-23.json,
+ *                                              data/census/2011-cleaned/manifest.json and
  *                                              data/census/nisra-ftb/manifest.json (70 MB)
  *   R2 cleaned tables (into --cache):          the NI- and district-level files the totals use
  *   --pxstat <dir>                             the CSO PxStat mirror of 29 Apr 2026 (R2 data/cso-pxstat/):
@@ -36,19 +39,24 @@
  *                                              as the earlier edition). Each cube names its edition.
  *   --roi-only <bundle>                        rebuild only the ROI list: the rest of the bundle is
  *                                              taken from <bundle> (the published one), unchanged
+ *   --dz-only <bundle>                         rebuild only the small-area series and the link to the
+ *                                              1991 district table, the rest as in <bundle>
+ *   --ireland-only <bundle>                    add only the 1821 and 1831 tables, the rest as in <bundle>
  *
  * Every outside request carries the User-Agent "civgraph-research (+https://civgraph.net)" and
  * goes only to data.civgraph.net (Civgraph's own bucket).
  *
  * Usage:
  *   node scripts/ingest/census/build-census-explorer-bundle.mjs [--cache <dir>] [--pxstat <dir>]
- *        [--pxstat-update <dir>] [--roi-only <bundle>]
+ *        [--pxstat-update <dir>] [--roi-only <bundle>] [--dz-only <bundle>]
+ *        [--ireland-only <bundle>]
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
+import { baronyTable, countyTable, differenceRows, placeTable } from './explorer-ireland.mjs';
 
 /**
  * @typedef {Record<string, string>} CsvRow
@@ -73,6 +81,8 @@ const CACHE = argVal('--cache', existsSync('E:/') ? 'E:/civgraph-census-explorer
 const PXSTAT = argVal('--pxstat', 'E:/from-D/cso-pxstat');
 const PXSTAT_UPDATE = argVal('--pxstat-update', 'D:/cso-pxstat-2026-12-09');
 const ROI_ONLY = argVal('--roi-only', '');
+const DZ_ONLY = argVal('--dz-only', '');
+const IRELAND_ONLY = argVal('--ireland-only', '');
 const R2 = `${SITE.dataOrigin}/`;
 const UA = SITE.userAgent;
 
@@ -81,10 +91,18 @@ const CLEANED = `${CENSUS}/cleaned`;
 const DERIVED = `${CENSUS}/derived`;
 const INPUTS = 'scripts/ingest/census/explorer';
 // The date in the names of the files this writes (see the header): new R2 keys, never overwritten.
-const EDITION = '2026-12-09';
-const OUT_BUNDLE = `${CENSUS}/explorer-bundle-${EDITION}.json`;
-const OUT_ROI = `${CENSUS}/explorer-roi-${EDITION}.json`;
-const OUT_DZ = `${CENSUS}/explorer-dz-series.json`;
+const EDITION = '2026-12-24';
+// 26 Dec 2026: the counties of Ireland in 1821 and 1831 were added to the bundle of 25 Dec
+const BUNDLE_EDITION = '2026-12-26-2';
+/** The ROI list's own date: it is as published on 9 Dec 2026. */
+const ROI_EDITION = '2026-12-09';
+/** The 1991 tables' date (build_1991_sas_dz_frame.py EDITION). */
+const SAS_1991_EDITION = '2026-12-24';
+const LGD_1991 = `census-1991-lgd-full-${SAS_1991_EDITION}.csv`;
+const SRC_1991 = { label: `1991 census district table (${LGD_1991})`, url: `${R2}${DERIVED}/${LGD_1991}` };
+const OUT_BUNDLE = `${CENSUS}/explorer-bundle-${BUNDLE_EDITION}.json`;
+const OUT_ROI = `${CENSUS}/explorer-roi-${ROI_EDITION}.json`;
+const OUT_DZ = `${CENSUS}/explorer-dz-series-${EDITION}.json`;
 const OUT_FTB = `${CENSUS}/explorer/ftb`;
 
 /** @param {string} p @returns {unknown} */
@@ -384,7 +402,7 @@ async function niTables() {
   const out = [];
   // 2001
   // the cleaned-table manifests
-  const m01 = /** @type {{ tables: CleanedManifestTable[] }} */ (JSON.parse(await r2('data/census/2001-cleaned/manifest.json')));
+  const m01 = /** @type {{ tables: CleanedManifestTable[] }} */ (JSON.parse(await r2('data/census/2001-cleaned/manifest-2026-12-23.json')));
   /** @type {Map<string, { code: string, title: string, unit?: string | undefined, sfx: string, files: Record<string, number> }>} */
   const by01 = new Map();
   for (const t of m01.tables) {
@@ -739,8 +757,8 @@ async function buildComparisons() {
   /** @type {Series} */ (ni['catholic']).points.push({ year: 1991, value: num(cbNi['raw_pct_1991']), src: srcCb });
   /** @type {Series} */ (ni['catholic_bg']).points.push({ year: 1971, value: num(cbNi['cain_pct_1971']), src: { label: 'CAIN retabulation of the 1971 census (religion-common-basis-ni.csv)', url: srcCb.url }, flag: 'est' });
   // 26-district codes: match names to the 2001 district codes (95AA..95ZZ) below.
-  const r91 = readCsv(`${DERIVED}/census-1991-lgd-full.csv`);
-  const src91 = { label: '1991 census district table (census-1991-lgd-full.csv)', url: `${R2}${DERIVED}/census-1991-lgd-full.csv` };
+  const r91 = readCsv(`${DERIVED}/${LGD_1991}`);
+  const src91 = SRC_1991;
 
   // 2001 and 2011 from Civgraph's cleaned tables (NI and the 26 districts natively).
   for (const ind of IND) {
@@ -873,7 +891,7 @@ async function buildDzSeries() {
   const pop21 = new Map(readCsv(`${DERIVED}/ms-a01-dz.csv`).map((r) => [/** @type {string} every row has a code */ (r['GeographyCode']), [r['Geography'], num(r['AllUsualResidents'])]]));
   const ts = new Map(readCsv(`${DERIVED}/dz21-catholic-timeseries.csv`).map((r) => [r['DZ2021_cd'], r]));
   const c01 = new Map(readCsv(`${DERIVED}/dz21-census-2001.csv`).map((r) => [r['DZ2021_cd'], r]));
-  const c91 = new Map(readCsv(`${DERIVED}/dz21-census-1991.csv`).map((r) => [r['DZ2021_cd'], r]));
+  const c91 = new Map(readCsv(`${DERIVED}/dz21-census-1991-${SAS_1991_EDITION}.csv`).map((r) => [r['DZ2021_cd'], r]));
   const comm = new Map(readCsv(`${DERIVED}/dz21-community-2021.csv`).map((r) => [r['DZ21'], r]));
   const dzDea = new Map(readCsv(`${DERIVED}/dz2021_to_deas.csv`).map((r) => [r['DZ2021_cd'], r['DEA2014_nm']]));
   // 1971/1981 population apportioned from the 1972 wards by area.
@@ -952,6 +970,61 @@ async function buildDzSeries() {
 }
 
 // ---------------------------------------------------------------------------------------
+// 7. Ireland in 1821 and 1831 from the printed abstracts: counties, baronies, and parishes and towns.
+// ---------------------------------------------------------------------------------------
+/** @type {Record<number, { label: string, url: string }>} */
+const IRELAND_ABSTRACTS = {
+  1821: { label: 'Abstract of the answers and returns, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
+  1831: { label: 'Abstract of answers and returns, 1831 (HC 1833 (634) xxxix)', url: 'https://archive.org/details/op1245030-1001' },
+};
+function buildIreland() {
+  /** @template T @param {string} name @returns {T[]} the CSV's header is that type's fields */
+  const readings = (name) => /** @type {T[]} */ (/** @type {unknown} */ (readCsv(`${INPUTS}/ireland-1821-1831-${name}.csv`)));
+  const counties = /** @type {import('./explorer-ireland.mjs').Reading[]} */ (readings('counties'));
+  const baronies = /** @type {import('./explorer-ireland.mjs').BaronyRow[]} */ (readings('baronies'));
+  const rows = /** @type {import('./explorer-ireland.mjs').PrintedRow[]} */ (readings('rows'));
+  const printed = /** @type {import('./explorer-ireland.mjs').BookDifference[]} */ (readings('printed-differences'));
+  return [1821, 1831].flatMap((year) => {
+    const county = countyTable(counties, year);
+    return [
+      { level: 'counties', ...county, differences: [...county.differences.map((d) => [d.area, d.measure, d.used, d.countyPage, 'County page']), ...differenceRows(printed, year, 'county')] },
+      { level: 'baronies', ...baronyTable(baronies, rows, counties, printed, year), differences: differenceRows(printed, year, 'barony') },
+      { level: 'parishes', ...placeTable(rows, year), differences: [] },
+    ].map(({ level, csv, areas, measures, pages, differences }) => {
+      const file = `${DERIVED}/ireland-${year}-${level}-${BUNDLE_EDITION}.csv`;
+      writeFileSync(file, csv);
+      return { year, level, file, kb: Math.max(1, Math.round(csv.length / 1024)), areas: areas.length, measures: measures.length, source: IRELAND_ABSTRACTS[year], pages, differences };
+    });
+  });
+}
+
+if (IRELAND_ONLY) {
+  // Only the 1821 and 1831 tables are added: the rest is the published bundle's.
+  const bundle = /** @type {{ generatedAt: string, earlyCounties?: unknown }} */ (readJson(IRELAND_ONLY));
+  bundle.generatedAt = new Date().toISOString().slice(0, 10);
+  bundle.earlyCounties = buildIreland();
+  writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
+  if (LOCAL.test(readFileSync(OUT_BUNDLE, 'utf8'))) throw new Error(`${OUT_BUNDLE} leaked a local filesystem path`);
+  console.log(`Wrote ${OUT_BUNDLE} (1821 and 1831 added).`);
+  process.exit(0);
+}
+
+if (DZ_ONLY) {
+  // Only the small-area series and the 1991 district table's link change: the rest is the published bundle's.
+  const bundle = /** @type {{ generatedAt: string, compare: { niTotals: { points: { year: number, src: unknown, flag?: string }[] }[], dzSeries: unknown } }} */ (readJson(DZ_ONLY));
+  const dz = await buildDzSeries();
+  bundle.generatedAt = new Date().toISOString().slice(0, 10);
+  bundle.compare.dzSeries = { file: OUT_DZ, count: dz.count };
+  for (const s of bundle.compare.niTotals) for (const p of s.points) if (p.year === 1991 && p.flag === 'wtd') p.src = SRC_1991;
+  writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
+  for (const f of [OUT_BUNDLE, OUT_DZ]) {
+    if (LOCAL.test(readFileSync(f, 'utf8'))) throw new Error(`${f} leaked a local filesystem path`);
+  }
+  console.log(`Wrote ${OUT_BUNDLE} and ${OUT_DZ} (small areas only).`);
+  process.exit(0);
+}
+
+// ---------------------------------------------------------------------------------------
 // Assemble.
 // ---------------------------------------------------------------------------------------
 const tables = await niTables();
@@ -1016,6 +1089,7 @@ const bundle = {
   ftb: { index: `${OUT_FTB}/index.json`, count: ftb.count, shards: ftb.shards },
   roi: { file: OUT_ROI, count: roi?.count ?? null, multiYear: roi?.multiYear ?? null, years: roi?.years ?? [] },
   compare: { ...compare, dzSeries: { file: OUT_DZ, count: dz.count } },
+  earlyCounties: buildIreland(),
 };
 writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
 console.log(`Wrote ${OUT_BUNDLE} (${(JSON.stringify(bundle).length / 1e3).toFixed(0)} KB): ${concepts.length} concepts, ${tables.length} NI tables ${JSON.stringify(bundle.counts.tablesByYear)}, ${bundle.counts.tablesWithData} with data on R2`);

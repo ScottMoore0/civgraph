@@ -4,6 +4,7 @@
  * and matches a stylesheet in assets/ui/components/.
  */
 import { attrs, html } from '../../../../core/src/html.js';
+import { dateText } from '../../../../core/src/format.js';
 import { citationLine, link, present } from './parts.js';
 
 export { link };
@@ -61,6 +62,54 @@ export function citations(items) {
 }
 
 /**
+ * One quotation with its source, as data/catalogue/election-context-quotations.json holds it and
+ * scripts/lib/election-about.mjs hands it on, its licence spelt out so that no copy loses it.
+ * @typedef {object} Quotation
+ * @property {'wikipedia' | 'uk-commons' | 'ni-commons' | 'dail' | 'official-report' | 'book'} source
+ * @property {string} text  copied exactly; … marks a cut
+ * @property {string} by  the speaker or author
+ * @property {string} [role]  the party or office the speaker held then
+ * @property {string} work  the article, debates or book
+ * @property {string} [editor]  the editor of a book whose chapters have authors of their own
+ * @property {string} [publisher]
+ * @property {string} [date]
+ * @property {string} [column]  as printed: "354" or "1039–1040"
+ * @property {string} [page]
+ * @property {number} [revision]  the Wikipedia revision quoted
+ * @property {string} [url]  where it can be read; a book may have none
+ * @property {{ name: string, url?: string }} licence
+ */
+
+/** "column 354", "pages 22–23", or nothing. @param {string} word @param {string | undefined} value */
+const placeInWork = (word, value) => (value ? html`, <span>${/\d\D+\d/.test(value) ? `${word}s` : word}</span> ${value}` : '');
+
+/**
+ * A quotation's source line: Wikipedia is named first and its exact revision linked; a speech has its
+ * speaker, party, day and column; a book its author, editor, publisher, year and page. The licence
+ * comes last, linked.
+ * @param {Quotation} q
+ */
+function quotationSource(q) {
+  const { licence } = q;
+  const terms = html`<span class="cg-quotation__licence">${licence.url ? link(licence.url, licence.name, { rel: 'license noopener' }) : html`<span>${licence.name}</span>`}</span>`;
+  const work = q.url ? link(q.url, q.work) : q.work;
+  if (q.source === 'wikipedia') return html`Wikipedia, “${work}”, <span>revision</span> ${String(q.revision)}. ${terms}`;
+  const report = q.source === 'official-report';
+  const who = report ? '' : html`${q.by}${q.role ? ` (${q.role})` : ''}, `;
+  const book = [q.editor, report ? q.by : q.publisher].filter(Boolean).map((name) => `, ${name}`).join('');
+  return html`${who}${work}${book}${q.date ? `, ${dateText(q.date)}` : ''}${placeInWork('column', q.column)}${placeInWork('page', q.page)}. ${terms}`;
+}
+
+/**
+ * Quotations, each with its source line under it.
+ * @param {readonly Quotation[] | null | undefined} list
+ */
+export function quotations(list) {
+  if (!list?.length) return '';
+  return html`${list.map((q) => html`<figure class="cg-quotation"><blockquote class="cg-citation-block"${attrs({ cite: q.url || null })}><p>${q.text}</p></blockquote><figcaption class="cg-quotation__source">${quotationSource(q)}</figcaption></figure>`)}`;
+}
+
+/**
  * A callout. tone: info | warning | danger | success
  * @param {{ title?: Interpolation, body: Interpolation, tone?: string }} options
  */
@@ -101,9 +150,10 @@ export function portrait(view, { className = '' } = {}) {
  * hex colour is written into the style attribute.
  * @param {Interpolation} name
  * @param {string | null} [colour]
+ * @param {string | null} [partyId]  the party's record, for a page that links the chip (Elections app party-links.js)
  */
-export function partyChip(name, colour) {
+export function partyChip(name, colour, partyId) {
   if (!name) return '';
   const safe = /^#[0-9a-f]{3,8}$/i.test(String(colour || '')) ? colour : null;
-  return html`<span class="cg-party">${safe ? html`<span class="cg-party__swatch"${attrs({ style: `--party-colour:${safe}` })}></span>` : ''}${name}</span>`;
+  return html`<span class="cg-party"${attrs({ 'data-party-id': partyId || null })}>${safe ? html`<span class="cg-party__swatch"${attrs({ style: `--party-colour:${safe}` })}></span>` : ''}${name}</span>`;
 }

@@ -10,7 +10,7 @@
  * listed once, numbered, at the foot (phase 0.10). Facts only: no sentence is made.
  */
 import { html } from '@civgraph/core/html.js';
-import { withoutPayerAddresses } from '@civgraph/core/register-addresses.mjs';
+import { interestHasContent, withoutPayerAddresses } from '@civgraph/core/register-addresses.mjs';
 import { dateText, numberText } from '@civgraph/core/format.js';
 import { backlinks, createRefs, infobox, link, recordHeader, recordLayout, recordSection, refList, refMarks } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
@@ -79,7 +79,7 @@ export function registerInterestBody(record, { canonical, links } = {}) {
   const member = record.memberName
     ? (record.personSlug ? link(recordPagePath('persons', record.personSlug), record.memberName) : record.memberName)
     : '';
-  const interests = orderedInterests(record.interests, record.categories);
+  const interests = orderedInterests(record.interests, record.categories).filter(interestHasContent);
 
   const header = recordHeader({ kicker: 'Register of interests', title });
 

@@ -49,7 +49,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
-import { catalogueTrail, comparable, detailHolders, hasNoMaps, listsRow, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
+import { aboutFor, catalogueTrail, comparable, detailHolders, hasNoMaps, listsRow, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -896,7 +896,8 @@ export class CatalogueNext {
     // A statistic's is its topic's.
     const m = s?.members.find((x) => x.id === mapId);
     const of = (s && m && topicOf(s, m)) || s;
-    if (!of?.about) return '';
+    // A topic's description written for another place or measure is not this statistic's, nor its sources.
+    if (!of?.about || (of !== s && s && m && !aboutFor(s, m, of.about))) return '';
     // A topic's own source list is its maps'; a row's are each map's own (mapSourcesHtml).
     const sources = of !== s ? this.mapAbout?.rows[of.id] : undefined;
     return MapsView.aboutHtml(sources ? { ...of.about, sources } : of.about, { heading: of.name, sources: true });

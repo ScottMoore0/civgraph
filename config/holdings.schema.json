@@ -10,6 +10,8 @@
   "description": { "type": "string" },
   "staleAfterDays": { "type": "integer", "minimum": 1 },
   "copyTo": { "type": "string" },
+  "copyRoot": { "type": "string", "description": "Where second copies go: a folder for each source, and the manifests (npm run holdings:copy)" },
+  "leadsFile": { "type": "string", "description": "The list of possible sources, one JSON object a line (npm run holdings:lead)" },
   "ledger": { "type": "object" },
   "roots": {
    "type": "array",
@@ -39,12 +41,41 @@
     }
    }
   },
+  "snapshots": {
+   "type": "array",
+   "description": "Whole drives or folders copied at one date with every file checked. What was there then has a second copy, of that date",
+   "items": {
+    "type": "object",
+    "required": ["of", "at", "date"],
+    "additionalProperties": false,
+    "properties": {
+     "of": { "type": "string", "pattern": "\\S" },
+     "at": { "type": "string", "pattern": "\\S" },
+     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+     "note": { "type": "string" }
+    }
+   }
+  },
+  "settled": {
+   "type": "array",
+   "description": "The sources that need no watch, by reason, so that a source with neither a watch nor a place here is one nobody has decided on",
+   "items": {
+    "type": "object",
+    "required": ["why", "ids"],
+    "additionalProperties": false,
+    "properties": {
+     "why": { "enum": ["finished", "ours", "cited-only", "not-held", "always-changing", "private", "covered"], "description": "finished: a book, a scan, a past census or a closed series. always-changing: every look would say yes; it is read again when it is needed. private: nothing public to ask. covered: another row's watch answers for it" },
+     "note": { "type": "string" },
+     "ids": { "type": "array", "items": { "type": "string" } }
+    }
+   }
+  },
   "sources": {
    "type": "array",
    "minItems": 1,
    "items": {
     "type": "object",
-    "required": ["id", "name", "category", "publisher", "url", "rights", "locations", "hosting", "secondCopy", "replaceable", "completeness", "stage", "upkeep"],
+    "required": ["id", "name", "category", "publisher", "url", "rights", "locations", "hosting", "replaceable", "completeness", "stage", "upkeep"],
     "additionalProperties": false,
     "properties": {
      "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
@@ -78,18 +109,20 @@
        "required": ["store", "path", "files", "bytes", "measured", "role"],
        "additionalProperties": false,
        "properties": {
-        "store": { "enum": ["C", "D", "E", "F", "google-drive", "r2", "github", "internet-archive", "d1"] },
+        "store": { "enum": ["C", "D", "E", "F", "H", "google-drive", "r2", "github", "internet-archive", "d1"] },
         "path": { "type": "string", "pattern": "\\S" },
         "files": { "type": ["integer", "null"] },
         "bytes": { "type": ["integer", "null"] },
         "measured": { "type": ["string", "null"] },
         "role": { "enum": ["original", "copy", "part", "derived"] },
+        "verified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The day this copy last matched by checksum" },
+        "copyOf": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" }, "description": "The paths of this row it is a copy of; left out when it is a copy of them all" },
         "note": { "type": "string" }
        }
       }
      },
      "hosting": { "enum": ["hosted", "linked", "private", "unknown"] },
-     "secondCopy": { "enum": ["yes", "part", "no", "unknown", "not-held"] },
+     "secondCopy": { "enum": ["yes", "part", "no", "unknown", "not-held"], "description": "Not read: second copies are worked out from the locations (scripts/lib/second-copies.mjs). Leave it out of a new row" },
      "replaceable": { "enum": ["yes", "part", "no", "unknown", "not-held"] },
      "completeness": {
       "type": "object",
@@ -106,7 +139,7 @@
       "required": ["reached", "extracted", "live", "amounts", "scripts", "feeds"],
       "additionalProperties": false,
       "properties": {
-       "reached": { "enum": ["not-held", "raw", "extracted", "cleaned", "checked", "live", "unknown"] },
+       "reached": { "enum": ["not-held", "raw", "stored", "extracted", "cleaned", "checked", "live", "unknown"] },
        "extracted": { "enum": ["none", "part", "all", "unknown", "not-applicable"] },
        "live": { "enum": ["none", "part", "all", "unknown", "not-applicable"] },
        "amounts": { "type": "string", "pattern": "\\S" },
@@ -125,6 +158,112 @@
       }
      },
      "notes": { "type": "string" },
+     "aka": {
+      "type": "object",
+      "description": "Its ids elsewhere: the thread from a lead to the site",
+      "additionalProperties": false,
+      "properties": {
+       "leads": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+       "plugins": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Source ids in the ingest plugins that are not this row's own id" },
+       "batches": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Source ids in intake batches that are not this row's own id" },
+       "datasets": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Ids in the data index" }
+      }
+     },
+     "match": {
+      "type": "object",
+      "description": "How it is recognised in what the site publishes: regular expressions, tested without case (npm run holdings:used). `counts` names a count worked out in code. `none` says why there is nothing to look for",
+      "additionalProperties": false,
+      "properties": {
+       "citations": { "type": "string", "pattern": "\\S" },
+       "maps": { "type": "string", "pattern": "\\S" },
+       "statistics": { "type": "string", "pattern": "\\S" },
+       "records": { "type": "string", "pattern": "\\S" },
+       "counts": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } },
+       "none": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "download": {
+      "type": "object",
+      "required": ["date", "from", "licence", "licenceRead", "manifest"],
+      "additionalProperties": false,
+      "properties": {
+       "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "from": { "type": "string", "pattern": "\\S" },
+       "licence": { "type": "string", "pattern": "\\S", "description": "The licence or terms as read that day" },
+       "licenceRead": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "manifest": { "type": "string", "pattern": "\\S", "description": "The file list with checksums" },
+       "note": { "type": "string" }
+      }
+     },
+     "history": {
+      "type": "array",
+      "description": "One line each time it moves, oldest first (npm run holdings:move)",
+      "items": {
+       "type": "object",
+       "required": ["stage", "date", "by", "proof"],
+       "additionalProperties": false,
+       "properties": {
+        "stage": { "enum": ["not-held", "raw", "stored", "extracted", "cleaned", "checked", "live", "unknown"] },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "by": { "enum": ["owner", "session", "publish", "copy-tool"] },
+        "proof": { "type": "string", "pattern": "\\S" }
+       }
+      }
+     },
+     "quality": {
+      "type": "object",
+      "required": ["date", "sample", "errors", "how"],
+      "additionalProperties": false,
+      "properties": {
+       "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "sample": { "type": "integer", "minimum": 1 },
+       "errors": { "type": "integer", "minimum": 0 },
+       "how": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "watch": {
+      "type": "object",
+      "required": ["how", "every"],
+      "additionalProperties": false,
+      "properties": {
+       "how": { "enum": ["ckan", "arcgis", "http", "pxstat", "version", "json", "feed", "links", "page", "text", "by-hand"] },
+       "key": { "type": "string", "pattern": "\\S", "description": "json: the key whose value is read. links: what a link must contain. page: the words before the date" },
+       "url": { "type": "string", "pattern": "^https://" },
+       "every": { "enum": ["week", "month", "quarter", "year"] },
+       "note": { "type": "string" },
+       "seen": {
+        "type": "object",
+        "description": "What the last look found, and what we hold: they differ when there is a new version",
+        "required": ["date", "value"],
+        "additionalProperties": false,
+        "properties": { "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "value": { "type": "string" }, "held": { "type": "string" }, "changed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The first day an answer differed from the one before; gone once what we hold is up to it" } }
+       }
+      }
+     },
+     "blockedBy": {
+      "type": "object",
+      "required": ["who", "since", "why"],
+      "additionalProperties": false,
+      "properties": {
+       "who": { "enum": ["owner", "rights", "work", "outside"] },
+       "since": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+       "why": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "citedOnly": {
+      "type": "object",
+      "description": "A source the site cites and Civgraph has no copy of, one row for each site, paper, book or publisher. It has no locations, its stage and replaceable are not-held, and `match` finds its credits. Take this off when a copy is had",
+      "required": ["kind", "noted"],
+      "additionalProperties": false,
+      "properties": {
+       "kind": { "enum": ["website", "newspaper", "book", "paper", "publisher", "record"] },
+       "noted": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+     },
+     "disclosure": {
+      "enum": ["named", "cite-only", "never"],
+      "description": "Whether we may say we hold the source, which is separate from whether it may be published (rights.class). named: it may be named as held. cite-only: it may be cited, but nothing says we hold it. never: it is not mentioned. Without it a row counts as never when rights.class is never-public or personal, and as undecided otherwise. A row that is never or cite-only has no `public` entry. Set only what the owner has decided or a public entry already shows"
+     },
      "coveredBy": { "type": "string" },
      "public": { "type": "object" }
     }

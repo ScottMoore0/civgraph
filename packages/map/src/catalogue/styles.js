@@ -225,6 +225,10 @@ export const CATALOGUE_CSS = `
 .cn-about p:last-child { margin-bottom: 0; }
 .cn-panel > .cn-about { margin-bottom: 0; }
 .cn-about .cn-label { display: block; margin-bottom: 4px; }
+.cn-about__quote { margin: 0 0 8px; padding-left: 10px; border-left: 3px solid var(--cn-line, var(--color-border)); }
+.cn-about__quote cite { font-size: 12.5px; font-style: normal; }
+.cn-about .cn-facts { margin: 0 0 6px; }
+.cn-about .cn-facts:last-child { margin-bottom: 0; }
 .cn-about__links { font-size: 12.5px; color: var(--cn-muted); }
 .cn-about__links a { color: var(--cn-link); }
 .cn-about__by { font-size: 12.5px; color: var(--cn-muted); }
@@ -314,7 +318,7 @@ export const CATALOGUE_CSS = `
 .cn-ed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .cn-ed__title { margin: 0; font-size: 15px; font-weight: 800; }
 .cn-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; margin: 0; font-size: 13px; }
-.cn-facts dt { color: var(--cn-muted); }
+.cn-facts dt { color: var(--cn-muted, var(--color-text-muted)); }
 .cn-facts dd { margin: 0; overflow-wrap: anywhere; }
 .cn-orders, .cn-orders ul { margin: 0; padding-left: 16px; }
 .cn-orders { padding-left: 0; list-style: none; display: grid; gap: 6px; }

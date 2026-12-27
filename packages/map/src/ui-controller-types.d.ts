@@ -432,6 +432,9 @@ export interface EntityRow {
   personId?: string | number;
   localGovernmentDistrict?: string;
   winnerParty?: string;
+  winnerPartyId?: string | null;
+  /** The page the row's party opens, where its wording would open another's. */
+  partySlug?: string;
   winnerColour?: string;
   comparedWith?: string;
   electedNames?: EntityPersonRef[];
@@ -518,6 +521,8 @@ export interface EntityDetail {
   browseUrl?: string;
   personId?: string | number;
   latestParty?: string;
+  /** What its link opens: the party's page where the wording would open another's, else the wording. */
+  latestPartyKey?: string;
   parties?: string[];
   knownAliases?: string[];
   observedNames?: string[];

@@ -1,7 +1,7 @@
 // Browse's Register of Interests list and record pages; moved verbatim from browse.js (refactor R8c, 5
 // Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { withoutPayerAddresses } from '../pkg/core/src/register-addresses.mjs';
+import { interestHasContent, withoutPayerAddresses } from '../pkg/core/src/register-addresses.mjs';
 import { mergeInterestCategories, repairText } from './record-model.js';
 import { els, ENTITY_CONFIG, state } from './context.js';
 import { renderContributorDetailActions, renderDetailActions, renderRegisterSourcePanel } from './detail.js';
@@ -218,7 +218,7 @@ function renderRegisterInterestSummaryPanel(item) {
 /** @param {BrowseItem} item */
 function renderRegisterInterestEntriesPanel(item) {
   // Categories that differ only in case are one (Browse review C8).
-  const interests = mergeInterestCategories(normalizeArray(item['interests']));
+  const interests = mergeInterestCategories(normalizeArray(item['interests'])).filter(interestHasContent);
   if (!interests.length) {
     const text = item['interestText'] || item['interestSummary'] || '';
     if (!text) return '';

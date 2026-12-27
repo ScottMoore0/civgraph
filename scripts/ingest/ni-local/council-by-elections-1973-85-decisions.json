@@ -1,0 +1,988 @@
+{
+ "about": "What the import of the council by-elections of 1973-85 reads beside the facts (import_council_by_elections_1973_85.py): the party each printed label is filed under (a blank name: no party of the register, the printed label is shown), the person a candidate already is on file, by council and printed name, with the name and Candidate_Id of the contests on file (anyone not listed is a new person), who left the seat and why, and the blanks filled in contests already on file.",
+ "parties": {
+  "SDLP": {
+   "name": "SDLP",
+   "colour": "#2AA82C"
+  },
+  "Alliance": {
+   "name": "Alliance",
+   "colour": "#F6CB2F"
+  },
+  "Official Unionist": {
+   "name": "UUP",
+   "colour": "#48A5EE"
+  },
+  "DUP": {
+   "name": "DUP",
+   "colour": "#D46A4C"
+  },
+  "Unionist": {
+   "name": "UUP",
+   "colour": "#48A5EE"
+  },
+  "Vanguard": {
+   "name": "Vanguard Unionist Progressive Party",
+   "colour": "#C3DB56"
+  },
+  "Vanguard Unionist Party": {
+   "name": "Vanguard Unionist Progressive Party",
+   "colour": "#C3DB56"
+  },
+  "United Unionists (Vanguard)": {
+   "name": "Vanguard Unionist Progressive Party",
+   "colour": "#C3DB56"
+  },
+  "Republican Clubs": {
+   "name": "Republican Clubs",
+   "colour": "#FCD265"
+  },
+  "Workers' Party": {
+   "name": "Workers' Party",
+   "colour": "#930C1A"
+  },
+  "NILP": {
+   "name": "Northern Ireland Labour Party",
+   "colour": "#118C96"
+  },
+  "NILP (Labour in the Telegraph)": {
+   "name": "Northern Ireland Labour Party",
+   "colour": "#118C96",
+   "printed": "NILP"
+  },
+  "UPNI": {
+   "name": "Unionist Party of Northern Ireland",
+   "colour": "#FC6C22"
+  },
+  "Unionist Party of Northern Ireland": {
+   "name": "Unionist Party of Northern Ireland",
+   "colour": "#FC6C22"
+  },
+  "Irish Independence Party": {
+   "name": "Irish Independence Party",
+   "colour": "#05AE34"
+  },
+  "Sinn Fein": {
+   "name": "Sinn Féin",
+   "colour": "#326760"
+  },
+  "Independent": {
+   "name": "Independent",
+   "colour": "#DCDCDC"
+  },
+  "Independent (community worker)": {
+   "name": "Independent",
+   "colour": "#DCDCDC"
+  },
+  "Landscape gardener/Independent": {
+   "name": "Independent",
+   "colour": "#DCDCDC"
+  },
+  "Independent Unionist": {
+   "name": "Independent Unionist",
+   "colour": "#AADFFF"
+  },
+  "Independent Labour": {
+   "name": "Independent Labour",
+   "colour": "#FFBBBB"
+  },
+  "Independent DUP": {
+   "name": "Independent Democratic Unionist",
+   "colour": "#6B7280"
+  },
+  "Independent (anti H-Block)": {
+   "name": "Anti H-Block",
+   "colour": "#FC987B"
+  },
+  "Loyalist": {
+   "name": "Loyalist",
+   "colour": "#503094"
+  },
+  "Ulster Loyalist Constitution": {
+   "name": "Ulster Constitution Party",
+   "colour": "#000000"
+  },
+  "Ratepayers' Association": {
+   "name": "Ratepayers' Association",
+   "colour": "#DDDDDD"
+  },
+  "Newtownabbey Labour Party": {
+   "name": "Newtownabbey Labour",
+   "colour": "#FF0000"
+  },
+  "Labour and Trade Union Co-ordinating Group": {
+   "name": "Labour and Trade Union Group",
+   "colour": "#78EBE0"
+  },
+  "Labour and Trade Union": {
+   "name": "Labour and Trade Union Group",
+   "colour": "#78EBE0"
+  },
+  "Ulster Liberal": {
+   "name": "Ulster Liberal Party",
+   "colour": "#D5C961"
+  },
+  "Official Unionist (UUUC backing)": {
+   "name": "UUP",
+   "colour": "#48A5EE",
+   "printed": "Official Unionist"
+  },
+  "Unionist (Official Unionist in the News Letter result)": {
+   "name": "UUP",
+   "colour": "#48A5EE",
+   "printed": "Official Unionist"
+  },
+  "East Antrim Loyalist Front": {
+   "name": "East Antrim Loyalist Front",
+   "colour": "#6B7280"
+  },
+  "UUUC": {
+   "name": "United Ulster Unionist Council",
+   "colour": "#A068D4"
+  },
+  "Nationalist": {
+   "name": "Independent Nationalist",
+   "colour": "#CDFFAB"
+  }
+ },
+ "people": {
+  "Belfast|Gerry Campbell": {
+   "id": "12457",
+   "name": "Gerry Campbell"
+  },
+  "Belfast|Sam Egerton": {
+   "id": "T2879182464",
+   "name": "Samuel Egerton"
+  },
+  "Magherafelt|Francis Donnelly": {
+   "id": "T1721975562",
+   "name": "Francis Donnelly"
+  },
+  "Magherafelt|Esmond Thompson": {
+   "id": "T519300687",
+   "name": "Esmond Thompson"
+  },
+  "Carrickfergus|Mark (G. M.) Armstrong": {
+   "id": "T647892440",
+   "name": "George Armstrong"
+  },
+  "Carrickfergus|Samuel Murphy": {
+   "id": "T3823773249",
+   "name": "Samuel Murphy"
+  },
+  "Carrickfergus|Hubert McKeown": {
+   "id": "T3664375190",
+   "name": "H. McKeown"
+  },
+  "North Down|Dr. K. R. Kennedy": {
+   "id": "T2314465703",
+   "name": "Kenneth Kennedy"
+  },
+  "North Down|Frank Gill": {
+   "id": "T2027672636",
+   "name": "Frank Gill"
+  },
+  "North Down|T. O. Rollins": {
+   "id": "T2014807571",
+   "name": "Thomas Rollins"
+  },
+  "Down|Sean Quinn": {
+   "id": "T1918806022",
+   "name": "Sean Quinn"
+  },
+  "Down|Martin Lowe": {
+   "id": "T2402417583",
+   "name": "Martin Lowe"
+  },
+  "Castlereagh|Bryan Davidson": {
+   "id": "T3642274632",
+   "name": "Bryan Davidson"
+  },
+  "Belfast|Bernie McDonagh": {
+   "id": "T1827481417",
+   "name": "Bernard McDonagh"
+  },
+  "Newtownabbey|Mrs. Claire Martin": {
+   "id": "T950339592",
+   "name": "Claire Martin"
+  },
+  "Carrickfergus|Charles Hilditch": {
+   "id": "T2444293065",
+   "name": "Charles Hilditch"
+  },
+  "Ballymena|Robert McCosh": {
+   "id": "T4109725309",
+   "name": "Robert McCosh"
+  },
+  "Down|Winston Gaskin": {
+   "id": "T2529514699",
+   "name": "Andrew Gaskin"
+  },
+  "Down|W. Laverty (F. V. Laverty in the Irish Weekly)": {
+   "id": "T1880919993",
+   "name": "Francis Laverty"
+  },
+  "Down|Billy Hutton": {
+   "id": "T788784887",
+   "name": "William Hutton"
+  },
+  "Ards|William Sheldon": {
+   "id": "T3323591187",
+   "name": "William Sheldon"
+  },
+  "Ards|Michael Long": {
+   "id": "T3473961812-ards",
+   "name": "Michael Long"
+  },
+  "Newtownabbey|Jim Wilson": {
+   "id": "T3455059551",
+   "name": "Jim Wilson"
+  },
+  "North Down|Thomas Oscar Rollins": {
+   "id": "T2014807571",
+   "name": "Thomas Rollins"
+  },
+  "North Down|Mrs. Maisie McMullan": {
+   "id": "T3317808811",
+   "name": "Maisie McMullan"
+  },
+  "North Down|Archie Pollock": {
+   "id": "T986495643",
+   "name": "Archibald Pollock"
+  },
+  "Belfast|Billy Bell": {
+   "id": "T1904061582",
+   "name": "Billy Bell"
+  },
+  "Belfast|Alban Maginness": {
+   "id": "T573816061",
+   "name": "Alban Maginness"
+  },
+  "Belfast|John Cushnahan": {
+   "id": "T541412711",
+   "name": "John Cushnahan"
+  },
+  "Lisburn|Samuel Dorman": {
+   "id": "T3103727119",
+   "name": "Samuel Dorman"
+  },
+  "Lisburn|Robert Rush": {
+   "id": "T2393200952",
+   "name": "Robert Rush"
+  },
+  "Newtownabbey|Leslie Caul": {
+   "id": "T2913011763",
+   "name": "Robert Caul"
+  },
+  "Newtownabbey|George Jones": {
+   "id": "T1328837179",
+   "name": "George Jones"
+  },
+  "Newtownabbey|Desmond (Desi) Dowds": {
+   "id": "T3395762619",
+   "name": "Desmond Dowds"
+  },
+  "Ballymoney|Danny McAlonan": {
+   "id": "T4134914821",
+   "name": "Daniel McAlonan"
+  },
+  "Ballymoney|Ronald McDowell": {
+   "id": "T1783555102",
+   "name": "Ronald McDowell"
+  },
+  "Ballymoney|Hugo Boyle": {
+   "id": "T4205471677",
+   "name": "Hugh Boyle"
+  },
+  "Ballymena|William Hugh Simpson": {
+   "id": "T1764529508",
+   "name": "William Simpson"
+  },
+  "Ballymena|Martin Clarke": {
+   "id": "T2205199991",
+   "name": "Martin Clarke"
+  },
+  "Limavady|Roy King": {
+   "id": "T2516789944",
+   "name": "Roy King"
+  },
+  "Limavady|John McKay": {
+   "id": "T511710270",
+   "name": "John McKay"
+  },
+  "Ballymena|Dr. William Brownlees": {
+   "id": "T2682847424",
+   "name": "William Brownlees"
+  },
+  "Craigavon|Arnold Hatch": {
+   "id": "T1388164362",
+   "name": "Arnold Hatch"
+  },
+  "Craigavon|Jim Forsythe": {
+   "id": "T1511284841",
+   "name": "James Forsythe"
+  },
+  "Ballymena|Tom McCaughey": {
+   "id": "T3334461897",
+   "name": "Thomas McCaughey"
+  },
+  "Ballymena|Robert McAuley": {
+   "id": "T1378487127",
+   "name": "Robert McAuley"
+  },
+  "Antrim|Frederick (Fred, Paddy) Marks": {
+   "id": "T171019731",
+   "name": "Paddy Marks"
+  },
+  "Antrim|Michael Donoghue": {
+   "id": "T73296742",
+   "name": "Michael Donoghue"
+  },
+  "Antrim|James (Jim) Brown": {
+   "id": "T2509660397-antrim",
+   "name": "James Brown"
+  },
+  "Derry|Arthur Barr (Arthur Ernest Spence Barr)": {
+   "id": "T3800676059",
+   "name": "Arthur Barr"
+  },
+  "Derry|Gregory Campbell (Gregory Lloyd Campbell)": {
+   "id": "T970415929",
+   "name": "Gregory Campbell"
+  },
+  "Derry|Miss Delap Stevenson": {
+   "id": "T391100143",
+   "name": "Delap Stevenson"
+  },
+  "Castlereagh|Roy Allen": {
+   "id": "T3150763241",
+   "name": "Roy Allen"
+  },
+  "Castlereagh|Mrs. Amy McKeown": {
+   "id": "T452988912",
+   "name": "Amy McKeown"
+  },
+  "Dungannon|Vincent Trainor": {
+   "id": "T1295328244",
+   "name": "Vincent Trainor"
+  },
+  "Craigavon|Fred Baird": {
+   "id": "T4227868191",
+   "name": "Frederick Baird"
+  },
+  "Craigavon|Samuel Lutton": {
+   "id": "T3242947027",
+   "name": "Samuel Lutton"
+  },
+  "Castlereagh|Denny Vitty": {
+   "id": "T1651557476",
+   "name": "Denny Vitty"
+  },
+  "Castlereagh|Norman J. Kyle": {
+   "id": "T745585131-castlereagh",
+   "name": "Norman Kyle"
+  },
+  "Larne|Winston Fulton": {
+   "id": "T2484662951",
+   "name": "Winston Fulton"
+  },
+  "Larne|Mrs. Amelia Kelly": {
+   "id": "T2736846181",
+   "name": "Amelia Kelly"
+  },
+  "North Down|Mrs. Ellen McKay": {
+   "id": "T3578112254",
+   "name": "Ellie McKay"
+  },
+  "North Down|Mrs. Susan O'Brien": {
+   "id": "T2164024921",
+   "name": "Susan O'Brien"
+  },
+  "Strabane|James O'Kane": {
+   "id": "T3894292481",
+   "name": "James O'Kane"
+  },
+  "Strabane|John McCrory": {
+   "id": "T3210674027",
+   "name": "John McCrory"
+  },
+  "Strabane|David Fleming": {
+   "id": "T3324424013",
+   "name": "David Fleming"
+  },
+  "Larne|Mrs. Rachel Rea": {
+   "id": "T2282317085",
+   "name": "Rachel Rea"
+  },
+  "Larne|Willie Cunning": {
+   "id": "T1270017635",
+   "name": "William Cunning"
+  },
+  "Ballymoney|Kenneth Bamford": {
+   "id": "T1562129370",
+   "name": "Kenneth Bamford"
+  },
+  "Ballymoney|Robert Wilson": {
+   "id": "T1788254480",
+   "name": "Robert Wilson"
+  },
+  "Ballymoney|Hugh McFarland": {
+   "id": "T4186608471",
+   "name": "Hugh McFarland"
+  },
+  "Belfast|Sammy Millar": {
+   "id": "T3754798771",
+   "name": "Samuel Millar"
+  },
+  "Belfast|Dr. Brian Feeney": {
+   "id": "T3045909772",
+   "name": "Brian Feeney"
+  },
+  "Belfast|Mrs. Margaret McNulty": {
+   "id": "T648912763",
+   "name": "Margaret McNulty"
+  },
+  "Belfast|Philip McGarry": {
+   "id": "T1170307853",
+   "name": "Philip McGarry"
+  },
+  "Belfast|David Smylie": {
+   "id": "T1090163327",
+   "name": "David Smylie"
+  },
+  "Craigavon|Ronnie Williamson": {
+   "id": "T1328384887",
+   "name": "Ronald Williamson"
+  },
+  "Belfast|John McCrea": {
+   "id": "T1200261714",
+   "name": "John McCrea"
+  },
+  "Derry|Mrs. Annette Hamilton": {
+   "id": "T1995871119",
+   "name": "Annette Hamilton"
+  },
+  "Derry|George McNally": {
+   "id": "T1414457909",
+   "name": "George McNally"
+  },
+  "Derry|John Kerr": {
+   "id": "T1268006580",
+   "name": "John Kerr"
+  },
+  "Ards|Stanley McCoy": {
+   "id": "T3605145931",
+   "name": "Stanley McCoy"
+  },
+  "Ards|Mrs. Kathleen Winifred Coulter": {
+   "id": "T2175241543",
+   "name": "Kathleen Coulter"
+  },
+  "Omagh|Seamus Kerr": {
+   "id": "T1655780924",
+   "name": "Seamus Kerr"
+  },
+  "Omagh|John Hadden": {
+   "id": "T3653497944",
+   "name": "John Hadden"
+  },
+  "Omagh|Patrick Joseph (Paddy) Walsh": {
+   "id": "T1797547533",
+   "name": "Patrick Walsh"
+  },
+  "Omagh|Joseph Francis Eugene (Frank) McElroy": {
+   "id": "T1515070451",
+   "name": "Francis McElroy"
+  },
+  "Banbridge|Jim Barr": {
+   "id": "T431687836",
+   "name": "Robert Barr"
+  },
+  "Banbridge|Robert McIlroy": {
+   "id": "T2760080979-banbridge",
+   "name": "Robert McIlroy"
+  },
+  "Banbridge|Tom Howe": {
+   "id": "T1307826536",
+   "name": "Thompson Howe"
+  },
+  "Armagh|Mervyn Spratt": {
+   "id": "T1011232486",
+   "name": "Mervyn Spratt"
+  },
+  "Banbridge|Ivan Gault": {
+   "id": "T3993251875",
+   "name": "Ivan Gault"
+  },
+  "Belfast|Nelson McCausland": {
+   "id": "T2774157407",
+   "name": "Nelson McCausland"
+  },
+  "Belfast|Sean McKnight": {
+   "id": "T2034192346",
+   "name": "Sean McKnight"
+  },
+  "Belfast|Clarke Gibson": {
+   "id": "T3330220996",
+   "name": "Clarke Gibson"
+  },
+  "Belfast|Mrs. Pip Glendinning": {
+   "id": "T1271623782",
+   "name": "Pip Glendinning"
+  },
+  "Belfast|Harry Fletcher": {
+   "id": "T2892518720",
+   "name": "Harry Fletcher"
+  },
+  "Belfast|Sean Mullan": {
+   "id": "T97111434",
+   "name": "Sean Mullan"
+  },
+  "Belfast|Gerry McCann": {
+   "id": "T2720654939",
+   "name": "Gerald McCann"
+  },
+  "Carrickfergus|Stewart Dickson": {
+   "id": "T2213250106",
+   "name": "Stewart Dickson"
+  },
+  "Ards|William Gilmore": {
+   "id": "T2522274957",
+   "name": "William Gilmore"
+  },
+  "Derry|Mervyn Lindsay": {
+   "id": "T192878693",
+   "name": "Mervyn Lindsay"
+  },
+  "Derry|Hugh O'Neill (Patrick O'Neill in the News Letter)": {
+   "id": "T3400785740",
+   "name": "Hugh O'Neill"
+  },
+  "Derry|Jack Allen": {
+   "id": "T2426291746",
+   "name": "Jack Allen"
+  },
+  "Derry|Gerald (Gerry) O'Grady": {
+   "id": "T3653495121",
+   "name": "Gerard O'Grady"
+  },
+  "Derry|Miss Nora Milligan (Eleanor J.)": {
+   "printed": "Nora Milligan"
+  },
+  "Strabane|Patrick J. Hassan": {
+   "name": "Patrick J. Hassan"
+  }
+ },
+ "contests": {
+  "1973-09-26|Belfast|D": {
+   "council": "Belfast",
+   "vacancyDigest": "473ee3e6faf9",
+   "date": "1973-09-03",
+   "pollFixedFor": "1973-09-26",
+   "cause": "the murder of Senator Paddy Wilson (SDLP) in June 1973"
+  },
+  "1973-10-24|Belfast|A": {
+   "council": "Belfast",
+   "vacancyDigest": "00bd24d5f953",
+   "cause": "the death of Patricia Carson (Alliance)",
+   "turnoutInCheck": true,
+   "check": "Turnout printed 21.7 pc, but 8,312 of the printed electorate is 20.3 pc. The Belfast Telegraph prints 1,260 for Mason, which would leave Egerton 1,348."
+  },
+  "1973-11-21|Magherafelt|A": {
+   "council": "Magherafelt",
+   "vacancyDigest": "bca0e84f18fe",
+   "cause": "the disqualification of Francis Donnelly (Republican Clubs) by the council"
+  },
+  "1973-11-28|Carrickfergus|B": {
+   "council": "Carrickfergus",
+   "vacancyDigest": "abde149b1ebf",
+   "cause": "the death of Sam Campbell"
+  },
+  "1973-12-05|North Down|D (Holywood)": {
+   "council": "North Down",
+   "vacancyDigest": "f51b4f210669",
+   "area": "D",
+   "check": "Kennedy's 1,689 is the only first-preference figure in the reports found; the quota of 1,648 is as printed."
+  },
+  "1973-12-05|North Down|C": {
+   "council": "North Down",
+   "vacancyDigest": "7963e4500d71",
+   "cause": "the resignation of Jean Foster (Alliance)",
+   "firstCountOnly": true,
+   "electedAt": 2,
+   "check": "The reports found give no first preferences: Gill was elected on the second count with 1,278; quota 1,383 and total poll 2,784 as printed."
+  },
+  "1974-09-12|Down|B (Downpatrick and Lecale coast)": {
+   "council": "Down",
+   "vacancyDigest": "e0d6d32122b3",
+   "area": "B",
+   "cause": "the resignation of Bill Hampton (Independent)",
+   "validWorkedOut": true,
+   "check": "Valid poll worked out from the quota of 2,890. The reports print 1,140, 846 and 791 for Lowe, Chambers and Magee without the count: with the 2,747 and 471 they come to 5,995, more than the quota allows, and with the 2,921 of the second count they leave 81 papers not transferred, so they are filed as second-count totals and the three first preferences (2,561 together) are blank."
+  },
+  "1974-10-30|Castlereagh|C": {
+   "council": "Castlereagh",
+   "vacancyDigest": "be5278799698",
+   "date": "1974-10-08",
+   "pollFixedFor": "1974-10-30",
+   "cause": "the resignation of John Black (Unionist)"
+  },
+  "1974-11-20|Belfast|D": {
+   "council": "Belfast",
+   "vacancyDigest": "e1cea364e3d4",
+   "pollFixedFor": "1974-11-20",
+   "cause": "the resignation of Raymond O'Hagan (Republican Clubs)"
+  },
+  "1975-01-13|Newtownabbey|C": {
+   "council": "Newtownabbey",
+   "vacancyDigest": "babebc12d31d",
+   "cause": "the resignation of Trevor Strain"
+  },
+  "1975-02-05|Carrickfergus|B": {
+   "council": "Carrickfergus",
+   "vacancyDigest": "968396a591a6",
+   "cause": "the death of Alderman James Craig (DUP), the deputy mayor",
+   "turnoutInCheck": true,
+   "turnoutConflicts": true,
+   "check": "Turnout printed 42 pc by the Belfast News-Letter, 37 pc by the Belfast Telegraph and the Larne Times. Those two print 947 for Mrs Craig at the second count; the News-Letter's transfers (46 and 241) give 997."
+  },
+  "1975-03-25|Ballymena|D": {
+   "council": "Ballymena",
+   "vacancyDigest": "598a505f1ec7",
+   "pollFixedFor": "1975-03-25",
+   "cause": "the resignation of Robert Pinkerton"
+  },
+  "1975-03-26|Down|A": {
+   "council": "Down",
+   "vacancyDigest": "ec194f2d0a0d",
+   "date": "1975-03-25",
+   "cause": "the resignation of John Cleland (Vanguard)",
+   "datedFromReport": "1975-03-26",
+   "check": "The Irish News prints 1,478 for Laverty and 1,081 for Hutton. The Belfast Telegraph of Wednesday 26 March 1975 already has the second count."
+  },
+  "1975-09-11|Ards|A (Peninsula)": {
+   "council": "Ards",
+   "vacancyDigest": "d09c6c212b11",
+   "area": "A",
+   "cause": "the death of T. G. H. Pollock",
+   "firstCountOnly": true,
+   "electedAt": 2,
+   "check": "Caughey was elected on the second count; its figures are not in the reports found."
+  },
+  "1975-09-11|Newtownabbey|A": {
+   "council": "Newtownabbey",
+   "vacancyDigest": "9b61bbacd97d",
+   "pollFixedFor": "1975-09-11",
+   "cause": "the death of James Craig"
+  },
+  "1975-11-06|North Down|C (Bangor West and Helen's Bay)": {
+   "council": "North Down",
+   "vacancyDigest": "f51b4f210669",
+   "area": "C",
+   "check": "Electorate printed as about 10,000."
+  },
+  "1976-08-26|Belfast|H": {
+   "council": "Belfast",
+   "vacancyDigest": "ddfa5d325998",
+   "cause": "the resignation of Tom Donnelly, elected for the SDLP and latterly an Independent"
+  },
+  "1976-08-26|Lisburn|B": {
+   "council": "Lisburn",
+   "vacancyDigest": "ab803cefd4d8",
+   "cause": "the resignation of Harold McKeever (UPNI)"
+  },
+  "1976-10-13|Newtownabbey|C": {
+   "council": "Newtownabbey",
+   "vacancyDigest": "eb5879afe958",
+   "cause": "the resignation of Peter Johnston (Alliance)",
+   "stillIn": {
+    "2": [
+     "Robert Caul",
+     "George Jones"
+    ]
+   },
+   "check": "The report prints McCormick's first preferences, Dowds's 745 when he went out at the second count, and the final figures of Caul (1,223) and Jones (1,048)."
+  },
+  "1976-11-11|North Down|C (Bangor West and Crawfordsburn)": {
+   "council": "North Down",
+   "vacancyDigest": "7f88a509acbe",
+   "area": "C",
+   "cause": "the death of John Calvert (Alliance)"
+  },
+  "1976-12-16|Ballymoney|B": {
+   "council": "Ballymoney",
+   "vacancyDigest": "623a0cabd0e2",
+   "check": "The first preferences of McAlonan and McDowell are worked out: the printed final total less the printed transfer.",
+   "cause": "the departure of Jim McClements (SDLP) to live in Co. Wexford"
+  },
+  "1977-12-07|Ballymena|C": {
+   "council": "Ballymena",
+   "vacancyDigest": "f55906735b8a",
+   "cause": "the resignation of David Allen (Independent Unionist)",
+   "electedAt": 2,
+   "check": "Simpson's 1,060 first preferences are worked out: the printed 1,347 at the second count less the printed transfer of 287. Clarke was printed as 91 short of the quota, which makes it 1,400. Simpson was elected by 15 votes, below the quota.",
+   "validWorkedOut": true
+  },
+  "1978-02-01|Limavady|A": {
+   "council": "Limavady",
+   "vacancyDigest": "2cd764f390d4",
+   "cause": "the death of Michael Nicholas (SDLP)"
+  },
+  "1978-06-08|Ballymena|C": {
+   "council": "Ballymena",
+   "vacancyDigest": "083377b3185e",
+   "cause": "the death of Albert Young (DUP)"
+  },
+  "1978-06-08|Craigavon|B": {
+   "council": "Craigavon",
+   "vacancyDigest": "6d743725ee48",
+   "cause": "the resignation of Alderman John Wright (Official Unionist)",
+   "validWorkedOut": true,
+   "check": "The paper prints 6,175 valid votes, but the votes and the quota give 6,157."
+  },
+  "1978-09-27|Ballymena|D": {
+   "council": "Ballymena",
+   "vacancyDigest": "7c618d57e7f8",
+   "cause": "the death of William Rainey (Official Unionist)",
+   "turnoutInCheck": true,
+   "check": "Turnout printed as just under 50 pc. The Belfast News-Letter prints 2,637 for McCaughey at the second count; 1,794 and the printed transfer of 833 make 2,627. It also prints an electorate of 11,819, that of 1977."
+  },
+  "1978-11-08|Antrim|C": {
+   "council": "Antrim",
+   "vacancyDigest": "f1b126ecb9cf",
+   "quotaWorkedOut": true,
+   "cause": "the resignation of Sam McCombe (Official Unionist)",
+   "check": "Marks was printed as 34 votes short of the quota."
+  },
+  "1979-02-08|Londonderry|B (Waterside)": {
+   "council": "Derry",
+   "vacancyDigest": "957f0160b239",
+   "area": "B",
+   "cause": "the death of Kathleen Milligan (Official Unionist) in November 1978",
+   "check": "The Derry Journal prints 694 papers not transferred in all; the printed totals give 819."
+  },
+  "1979-04-03|Castlereagh|B": {
+   "council": "Castlereagh",
+   "vacancyDigest": "8372fd448f60",
+   "cause": "the resignation of Tom McQueen (Alliance)",
+   "electorateRounded": true,
+   "check": "Electorate printed as 18,900."
+  },
+  "1979-04-03|Dungannon|A": {
+   "council": "Dungannon",
+   "vacancyDigest": "de5cda69e14e",
+   "cause": "the resignation of Major J. Hamilton Stubber (Official Unionist), on becoming Lord Lieutenant of Tyrone, and the death of Joseph Higgins (SDLP)",
+   "check": "Haslett's surplus of 18 was not transferred."
+  },
+  "1979-06-27|Craigavon|D": {
+   "council": "Craigavon",
+   "vacancyDigest": "20c598aff942",
+   "cause": "the death of Alderman James Baird and the resignation of Tom Creith (both Official Unionist)",
+   "check": "Of Baird's surplus of 708, 702 votes were transferred as printed.",
+   "spoiledWorkedOut": true
+  },
+  "1979-08-16|Castlereagh|C": {
+   "council": "Castlereagh",
+   "vacancyDigest": "6f9cd9f9b1a2",
+   "cause": "the death of Elizabeth Rea (Official Unionist)",
+   "check": "Electorate printed as about 11,000."
+  },
+  "1979-11-15|Larne|C": {
+   "council": "Larne",
+   "vacancyDigest": "275c2344808f",
+   "validWorkedOut": true,
+   "cause": "the resignation of Tommy Seymour, a former mayor, in September 1979",
+   "check": "The paper calls 2,587 the total valid poll; it is the votes and the 32 spoilt papers together."
+  },
+  "1980-02-28|North Down|D": {
+   "council": "North Down",
+   "vacancyDigest": "1b6e157b3d2a",
+   "cause": "the resignation of Keith Jones (Alliance)"
+  },
+  "1980-02-28|Strabane|town area": {
+   "council": "Strabane",
+   "vacancyDigest": "4271df4e6237",
+   "area": "C",
+   "cause": "the resignation of William Carlin (SDLP) in November 1979"
+  },
+  "1980-06-19|Strabane|town area": {
+   "council": "Strabane",
+   "vacancyDigest": "b7f3f21af31a",
+   "area": "C",
+   "cause": "the resignation of John McKelvey (SDLP) in April 1980",
+   "check": "Gallagher's 208 is worked out from the printed majority of 666."
+  },
+  "1980-08-14|Larne|A": {
+   "council": "Larne",
+   "vacancyDigest": "067d3305146d",
+   "cause": "the murder of John Turnly (Irish Independence Party) in June 1980",
+   "turnoutInCheck": true,
+   "check": "Turnout printed 45 pc by the Irish News, about 46 pc by the Belfast Telegraph."
+  },
+  "1980-08-28|Ballymoney|A": {
+   "council": "Ballymoney",
+   "vacancyDigest": "c14dff068228",
+   "cause": "the death of Alderman Joseph Bamford (Official Unionist)"
+  },
+  "1981-01-28|Belfast|G": {
+   "council": "Belfast",
+   "vacancyDigest": "c41817778819",
+   "cause": "the death of Mary McKeown (Alliance)",
+   "validWorkedOut": true,
+   "check": "The Belfast Telegraph prints 4,961 valid votes, but the votes and the quota give 4,991."
+  },
+  "1981-09-30|Newry and Mourne|E": {
+   "council": "Newry and Mourne",
+   "vacancyDigest": "88d5c94c46c6",
+   "cause": "Tom Lynch (Anti H-Block) not taking his seat"
+  },
+  "1982-02-10|Craigavon|B": {
+   "council": "Craigavon",
+   "vacancyDigest": "772f6d78e883",
+   "cause": "the death of Alderman Herbert Whitten (Official Unionist)"
+  },
+  "1982-06-24|Belfast|B": {
+   "council": "Belfast",
+   "vacancyDigest": "ed96f1067e5d",
+   "cause": "the death of Joss Cardwell in April 1982"
+  },
+  "1982-09-16|Londonderry|B (Waterside)": {
+   "council": "Derry",
+   "vacancyDigest": "7210f4182d2e",
+   "area": "B",
+   "cause": "the death of Anna Hay (DUP), a former deputy mayor",
+   "check": "McNally's 1,716 is worked out from his printed total of 2,171 and transfer of 455."
+  },
+  "1982-10-27|Banbridge|B": {
+   "council": "Banbridge",
+   "vacancyDigest": "74827da15790",
+   "pollFixedFor": "1982-10-27",
+   "cause": "the death of Matthew Bailey (Official Unionist)"
+  },
+  "1982-12-01|Ards|Comber, Ballygowan and Killinchy": {
+   "council": "Ards",
+   "vacancyDigest": "d31bba70020f",
+   "area": "C",
+   "cause": "the death of Hamilton McKeag (Official Unionist), a former mayor"
+  },
+  "1983-03-22|Omagh|D (Carrickmore)": {
+   "council": "Omagh",
+   "vacancyDigest": "892cf8a07f72",
+   "area": "D",
+   "cause": "the resignation of Brendan Martin (SDLP)"
+  },
+  "1983-03-24|Banbridge|B (Dromore)": {
+   "council": "Banbridge",
+   "vacancyDigest": "72782251f407",
+   "area": "B",
+   "cause": "the death of Douglas Gamble (Official Unionist)",
+   "check": "The Dromore Leader prints 2,932 for Barr at the second count, but his transfer of 260 makes 2,922; it prints 9,891 electors, and 9,819 fits the printed turnout."
+  },
+  "1983-06-14|Armagh|B": {
+   "council": "Armagh",
+   "vacancyDigest": "e83678780df3",
+   "cause": "the death of Noel Little (UUUP)",
+   "turnoutInCheck": true,
+   "check": "Turnout printed 46.38 pc, but 5,255 of the printed electorate is 45.63 pc."
+  },
+  "1983-12-08|Banbridge|A": {
+   "council": "Banbridge",
+   "vacancyDigest": "d4f5df887b82",
+   "cause": "the resignation of Norman Ferguson (Official Unionist), on becoming chairman of the Housing Executive",
+   "turnoutInCheck": true,
+   "turnoutConflicts": true,
+   "check": "McDermott's 893 is worked out from the printed majority of 2,374. Turnout printed 33.75 pc of 11,765, but the votes alone are 35.4 pc of it."
+  },
+  "1984-01-26|Belfast|H": {
+   "council": "Belfast",
+   "vacancyDigest": "6b30f15397d9",
+   "cause": "the death of Billy Annon, elected for the DUP"
+  },
+  "1984-03-20|Dungannon|D": {
+   "council": "Dungannon",
+   "vacancyDigest": "c00468f57e1b",
+   "cause": "the unseating of Michael McLoughlin (Independent) for non-attendance"
+  },
+  "1984-03-22|Belfast|F": {
+   "council": "Belfast",
+   "vacancyDigest": "ac549b6c68e6",
+   "cause": "the unseating of Sean Flynn (IRSP) for three months' non-attendance",
+   "check": "The transfers at the last count are the differences between the printed totals; McKnight won by 69 after a recount, below the quota. Two electorates are printed: 16,968 (Belfast Telegraph) and 16,568 (Belfast News-Letter)."
+  },
+  "1984-03-29|Carrickfergus|C": {
+   "council": "Carrickfergus",
+   "vacancyDigest": "feaea9eb42e9",
+   "cause": "the death of William McKeown (DUP)"
+  },
+  "1984-06-27|Ards|B": {
+   "council": "Ards",
+   "vacancyDigest": "139fbcb6f9cb",
+   "pollFixedFor": "1984-06-27",
+   "cause": "the death of Alderman Hugh Boyd (DUP)"
+  },
+  "1984-09-06|Londonderry|A (Waterside Rural)": {
+   "council": "Derry",
+   "vacancyDigest": "fa893c83b368",
+   "area": "A",
+   "cause": "the death of Alderman Tom Doherty (SDLP)"
+  }
+ },
+ "fills": {
+  "1973-11-28/cookstown-area-a.json": {
+   "countInfo": {
+    "Turnout_Pct": "78.8"
+   }
+  },
+  "1979-04-10/fermanagh-area-d.json": {
+   "countInfo": {
+    "Spoiled": "62",
+    "Total_Poll": "5875",
+    "Turnout_Pct": "79"
+   },
+   "text": {
+    "Turnout 79 pc printed.": "62 spoilt papers printed; 5,813+62 = 5,875 total (derived). Turnout 79 pc printed, of an electorate printed as 7,400."
+   },
+   "sources": [
+    {
+     "title": "Fermanagh Herald, 14 April 1979, p. 1; Fermanagh Herald, 21 April 1979, p. 9",
+     "publisher": "Fermanagh Herald (via the Irish Newspaper Archives)",
+     "urls": [
+      "https://irishnewsarchive.com/?a=d&d=FMH19790414.1.1",
+      "https://irishnewsarchive.com/?a=d&d=FMH19790421.1.9"
+     ]
+    }
+   ]
+  },
+  "1983-06-29/belfast-area-d.json": {
+   "countInfo": {
+    "Turnout_Pct": "44.8"
+   }
+  },
+  "1985-08-28/knockiveagh.json": {
+   "text": {
+    "for one seat in Knockiveagh (Banbridge).": "for one seat in Knockiveagh (Banbridge), caused by the death of Raymond McCullough (Official Unionist)."
+   },
+   "sources": [
+    {
+     "title": "Belfast Telegraph, 29 August 1985, p. 1; Irish News, 9 December 1985, p. 3; Belfast Telegraph, 9 December 1985, p. 25",
+     "publisher": "Belfast Telegraph / Irish News (via the Irish Newspaper Archives)",
+     "urls": [
+      "https://irishnewsarchive.com/?a=d&d=BTG19850829.1.1",
+      "https://irishnewsarchive.com/?a=d&d=INW19851209.1.3",
+      "https://irishnewsarchive.com/?a=d&d=BTG19851209.1.25"
+     ]
+    }
+   ],
+   "candidates": {
+    "McCullough": {
+     "Firstname": "Vivienne",
+     "candidateName": "Vivienne McCullough",
+     "Name_As_Printed": "McCullough",
+     "Party_Name": "Independent Unionist",
+     "Party_Colour": "#AADFFF",
+     "Party_Basis": "Printed 'U'; the Belfast Telegraph (29 August 1985, p. 1) gives Miss Vivienne McCullough, Independent Unionist"
+    }
+   }
+  }
+ }
+}

@@ -42,16 +42,17 @@ import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-
  * @typedef {{ slug?: string, title?: string, date?: string | null }} ConstituencyContestRef  one of a constituency record's contests
  * @typedef {{ slug: string, title: string, previous: ConstituencyContestRef | null, next: ConstituencyContestRef | null }} ElectionPageConstituency
  *   the contest's constituency page, with the contests before and after this one there
- * @typedef {{ title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text: string[], by: string }, interactiveUrl?: string, bodySlug?: string,
- *   partySummary?: Array<{ party?: string, seats?: number, stood?: number, votes?: number, share?: number, colour?: string, unopposedSeats?: number }>,
+ * @typedef {{ title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text?: string[], by?: string, quotations?: import('@civgraph/ui/templates/components/index.js').Quotation[] }, interactiveUrl?: string, bodySlug?: string,
+ *   partySummary?: Array<{ party?: string, seats?: number, stood?: number, votes?: number, share?: number, colour?: string, unopposedSeats?: number, votesNotRecorded?: number }>,
  *   totals?: { seats?: number, validPoll?: number, constituencies?: number },
  *   references?: Array<{ label?: string, url?: string, source?: string, role?: string, note?: string }>,
  *   thumbnail?: { kind?: string, url?: string, alt?: string } }} ElectionPageCard  the election_cards card fields the page reads
  * @typedef {{ card?: ElectionPageCard | null, previous?: ElectionPageNeighbour | null, next?: ElectionPageNeighbour | null }} ElectionPageExtras
+ * @typedef {import('@civgraph/core/article-agreements.mjs').AgreeingArticle} AgreeingArticle  an academic article that agrees with the election's figures
  * @typedef {import('@civgraph/core/election-literature.mjs').LiteratureItem} LiteratureItem  a link to an item of election literature (w40-leaflets)
  * @typedef {({ kind: 'contest', election: ElectionPageElection, contest: ElectionPageContest, candidates: ElectionPageCandidate[], citations: ElectionPageCitation[],
  *     counts?: ElectionPageCount[], constituency?: ElectionPageConstituency | null, electionCard?: ElectionPageCard | null, literature?: LiteratureItem[] }
- *   | { kind: 'overall' | 'election', election: ElectionPageElection, contests: ElectionPageContestItem[], sources?: ElectionPageSource[], elected?: ElectionPageElected[], literature?: LiteratureItem[] }) & ElectionPageExtras} ElectionPage
+ *   | { kind: 'overall' | 'election', election: ElectionPageElection, contests: ElectionPageContestItem[], sources?: ElectionPageSource[], elected?: ElectionPageElected[], literature?: LiteratureItem[], articles?: AgreeingArticle[] }) & ElectionPageExtras} ElectionPage
  */
 
 /**
@@ -69,6 +70,16 @@ const orElse = (promise, fallback) => promise.catch(() => fallback);
  * @returns {ElectionPageCard | null}
  */
 const cardOf = (row) => /** @type {ElectionPageCard | null} */ (parseJson(row?.['card'] ?? null));
+
+/**
+ * The articles of an election's detail, from the JSON the query extracts.
+ * @param {Record<string, unknown> | null | undefined} row
+ * @returns {AgreeingArticle[]}
+ */
+const agreeingArticles = (row) => {
+  const list = parseJson(row?.['articles'] ?? null);
+  return Array.isArray(list) ? /** @type {AgreeingArticle[]} */ (list) : [];
+};
 
 /**
  * The constituency page of a contest, by its slug (the body's slug and the contest's), with the
@@ -145,7 +156,10 @@ export async function loadElectionPage(source, meta) {
   ])));
   // Election literature about the election as a whole (w40-leaflets): manifestos, referendum leaflets.
   const literature = literatureItems(await orElse(db.all(ELECTIONS_API.electionLiterature, [e.key]), []));
-  return { kind: /-overall-results$/.test(meta.slug) ? 'overall' : 'election', election, contests, sources, elected, card, previous, next, literature };
+  const overall = /-overall-results$/.test(meta.slug);
+  // The academic articles that agree with the election's figures (w64-papers): the election's own page only.
+  const articles = overall ? [] : agreeingArticles(await orElse(db.first(RECORD_PAGE_QUERIES.electionArticles, [electionSlug]), null));
+  return { kind: overall ? 'overall' : 'election', election, contests, sources, elected, card, previous, next, literature, articles };
 }
 
 /**

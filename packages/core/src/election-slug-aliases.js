@@ -60,6 +60,9 @@ export const ELECTION_SLUG_ALIASES = [
   // as the general rounds of 1973 and 1993 already did.
   ['local-government-north-down-1993-10-20-lg93-nod-holywood', 'local-government-north-down-1993-10-20-holywood'],
   ['local-government-local-government-districts-1975-05-29-lg73-nod-area-b', 'local-government-local-government-districts-1975-05-29-north-down-area-b'],
+  // Cookstown Area A's by-election of 28 November 1973 was the day's only one on file until
+  // Carrickfergus Area B's was found (27 Dec 2026): the day is one election of both councils now.
+  ['local-government-cookstown-1973-11-28', 'local-government-local-government-districts-1973-11-28'],
   // Killultagh's 1999 by-election was filed under its count date (1 July) until 13 Nov 2026; it is
   // filed by its poll date, 30 June 1999, as the Electoral Office's result sheet gives it.
   ['local-government-lisburn-1999-07-01', 'local-government-lisburn-1999-06-30'],
@@ -993,6 +996,22 @@ export const RETIRED_CONTEST_SLUGS = [
   // Armagh County Council 1967 'Killyman', the Portadown News's local name, is the Drumcree county
   // division (w49-labels, 8 Dec 2026; owner approval of 8 Dec 2026).
   ['armagh-county-council-1967-06-01-killyman', 'armagh-county-council-1967-06-01-drumcree'],
+  // Skibbereen and Muinebeag, misspelt by the import, take the names the Department's results books
+  // and the census print (area-names-2026-12-26, source-checked-fixes.json).
+  ['ireland-local-1960-06-23-mhuinebeag', 'ireland-local-1960-06-23-muinebeag'],
+  ['ireland-local-1967-06-28-mhuinebeag', 'ireland-local-1967-06-28-muinebeag'],
+  ['ireland-local-1974-06-18-muinebhheag', 'ireland-local-1974-06-18-muinebheag'],
+  ['ireland-local-1974-06-18-skibereen', 'ireland-local-1974-06-18-skibbereen'],
+  ['ireland-local-1979-06-07-muinebhheag', 'ireland-local-1979-06-07-muinebeag'],
+  ['ireland-local-1979-06-07-skibereen', 'ireland-local-1979-06-07-skibbereen'],
+  ['ireland-local-1985-06-20-muinebhheag', 'ireland-local-1985-06-20-muinebeag'],
+  ['ireland-local-1985-06-20-skibereen', 'ireland-local-1985-06-20-skibbereen'],
+  ['ireland-local-1991-06-27-muinebhheag', 'ireland-local-1991-06-27-muinebeag'],
+  ['ireland-local-1991-06-27-skibereen', 'ireland-local-1991-06-27-skibbereen'],
+  ['ireland-local-1999-06-10-muinebhheag', 'ireland-local-1999-06-11-muinebeag'],
+  ['ireland-local-1999-06-10-skibereen', 'ireland-local-1999-06-11-skibbereen'],
+  ['ireland-local-1999-06-11-muinebhheag', 'ireland-local-1999-06-11-muinebeag'],
+  ['ireland-local-1999-06-11-skibereen', 'ireland-local-1999-06-11-skibbereen'],
 ];
 
 /** An election's source record is this prefix and the election's or contest's slug. */

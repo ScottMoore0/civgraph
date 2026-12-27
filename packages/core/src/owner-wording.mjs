@@ -11,30 +11,97 @@
  *   i18n:<key>                       a keyed line of data/i18n/strings/*.txt (its English)
  *   data-entry:<id>:<field>          a field of a statistic (data/database/data-entries/*.json),
  *                                    a dotted path for a nested one (cellText.Join.same)
+ *   facts-text:<file>:<key>          a text of data/facts/<file>.json, which an import writes into the
+ *                                    facts it loads (the Northern Ireland Yearbooks' source notes)
+ *   map-reference:<map>:<label>      the note of a map's reference (data/database/maps.json),
+ *                                    named by the start of its label
+ *   map-data-note:<map>              a map's data note (data/database/maps.json, dataNote)
+ *   map-orders:<map>                 the orders a map follows and where they are printed (maps.json,
+ *                                    boundaryOrders and boundaryOrdersSource; ordersText below)
+ *   source-kind:<kind>               a kind of source's label (data/registries/source-kinds.json)
+ *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
+ *                                    (data/texts/<file>.md), named by its first words
+ *   row-facts:<row>                  what a catalogue row is, as a sentence or quotation and a table
+ *                                    (data/catalogue/row-facts.json; packages/core/src/row-facts.mjs)
+ *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
+ *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
+ *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
+ *
+ * Patterns (owner, 24 Dec 2026: "I approve the patterns and tables."): the register's `patterns`
+ * sign off a sentence with blanks (packages/core/src/owner-notes.mjs), each with his words and day
+ * and the words as approved; their words in use are keyed in data/i18n/strings/patterns.txt. An
+ * item whose status is "generated" is a note made of `parts`, each a pattern and its facts; it
+ * passes only when every place holds exactly the approved patterns filled from those facts (and,
+ * for a part `from: 'table'`, from the census table of the statistic at that place). A pattern
+ * that is not approved, has changed since, or is unknown stops the publish, as does a hand-edited
+ * note.
+ */
+
+import { composeNote } from './owner-notes.mjs';
+
+/**
+ * The words a map's orders put before readers: a line an order, then where they are printed; null when it has none.
+ * @param {{ boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string } | undefined} map
+ * @returns {string | null}
+ */
+export function ordersText(map) {
+  if (!map?.boundaryOrders?.length) return null;
+  const lines = map.boundaryOrders.map((o) => `${o.divisions}, made ${o.made}: ${(o.purposes || []).map((p) => p.join(' ')).join('; ')}`);
+  return [...lines, map.boundaryOrdersSource].filter(Boolean).join('\n');
+}
+
+/**
+ * @typedef {{ on: string, text: string, words?: string }} Approval
+ * @typedef {{ id: string, status: 'draft' | 'approved' | 'generated', at: string[], approved?: Approval, parts?: import('./owner-notes.mjs').NotePart[] }} WordingItem
+ * @typedef {{ id: string, status: 'draft' | 'approved', fills?: string, approved?: Approval }} WordingPattern
+ * @typedef {{ schemaVersion: number, about?: string, patterns?: WordingPattern[], items: WordingItem[] }} WordingRegister
+ * @typedef {{ patternWords?: (id: string) => string | null, tableAt?: (place: string) => import('./owner-notes.mjs').TableFacts | null }} PatternSources
+ *   patternWords: a pattern's words as the site uses them (its keyed line); tableAt: the census table of the statistic at a place
  */
 
 /**
- * @typedef {{ id: string, status: 'draft' | 'approved', at: string[], approved?: { on: string, text: string, words?: string } }} WordingItem
- * @typedef {{ schemaVersion: number, about?: string, items: WordingItem[] }} WordingRegister
+ * The patterns the owner approved as they stand: each one's approved words, by id. A pattern that
+ * is a draft, or whose words in use differ from those he approved, is left out (and refused).
+ * @param {WordingRegister} register
+ * @param {(id: string) => string | null} patternWords
+ * @returns {{ approved: Map<string, string>, refusals: string[] }}
  */
+export function approvedPatterns(register, patternWords) {
+  /** @type {Map<string, string>} */
+  const approved = new Map();
+  /** @type {string[]} */
+  const refusals = [];
+  const ids = new Set();
+  for (const pattern of register.patterns || []) {
+    if (ids.has(pattern.id)) refusals.push(`pattern ${pattern.id}: listed twice`);
+    ids.add(pattern.id);
+    const words = patternWords(pattern.id);
+    if (words === null) refusals.push(`pattern ${pattern.id}: its words are not keyed`);
+    else if (pattern.status !== 'approved' || !pattern.approved?.text || !pattern.approved.on) refusals.push(`pattern ${pattern.id}: a draft the owner has not approved: "${words}"`);
+    else if (pattern.approved.text !== words) refusals.push(`pattern ${pattern.id}: changed since the owner approved it`);
+    else approved.set(pattern.id, pattern.approved.text);
+  }
+  return { approved, refusals };
+}
 
 /**
  * Why the publish must wait: one line an item that is a draft, has changed since it was approved,
  * or cannot be found where it says it is used. None when every item is approved as it stands.
  * @param {WordingRegister} register
  * @param {(place: string) => string | null} textAt  the text at a place, or null when there is none
+ * @param {PatternSources} [sources]  for the patterns and the notes made from them
  * @returns {string[]}
  */
-export function wordingRefusals(register, textAt) {
-  /** @type {string[]} */
-  const out = [];
+export function wordingRefusals(register, textAt, sources = {}) {
+  const { approved, refusals: out } = approvedPatterns(register, sources.patternWords || (() => null));
   const ids = new Set();
   for (const item of register.items || []) {
     if (ids.has(item.id)) out.push(`${item.id}: listed twice`);
     ids.add(item.id);
     if (!item.at?.length) { out.push(`${item.id}: used nowhere (at is empty)`); continue; }
+    if (item.status === 'generated') { out.push(...generatedRefusals(item, textAt, approved, sources.tableAt || (() => null))); continue; }
     const texts = item.at.map((place) => ({ place, text: textAt(place) }));
     const missing = texts.filter((t) => t.text === null);
     for (const t of missing) out.push(`${item.id}: no text at ${t.place}`);
@@ -44,6 +111,30 @@ export function wordingRefusals(register, textAt) {
     const text = /** @type {string} */ (distinct[0]);
     if (item.status !== 'approved') out.push(`${item.id}: a draft the owner has not approved: "${text}"`);
     else if (!item.approved || item.approved.text !== text) out.push(`${item.id}: changed since the owner approved it`);
+  }
+  return out;
+}
+
+/**
+ * Why a note made from patterns stops the publish: at each place, the note must be exactly its
+ * parts' approved patterns filled from its facts.
+ * @param {WordingItem} item
+ * @param {(place: string) => string | null} textAt
+ * @param {Map<string, string>} approved  the approved patterns' words, by id
+ * @param {(place: string) => import('./owner-notes.mjs').TableFacts | null} tableAt
+ * @returns {string[]}
+ */
+function generatedRefusals(item, textAt, approved, tableAt) {
+  if (!item.parts?.length) return [`${item.id}: a note from patterns with no parts`];
+  /** @type {string[]} */
+  const out = [];
+  for (const place of item.at) {
+    const needsTable = item.parts.some((p) => p.from === 'table');
+    const { text, problems } = composeNote(item.parts, (id) => approved.get(id) ?? null, needsTable ? tableAt(place) : null);
+    if (problems.length) { out.push(...problems.map((p) => `${item.id}: ${p}`)); continue; }
+    const found = textAt(place);
+    if (found === null) out.push(`${item.id}: no text at ${place}`);
+    else if (found !== text) out.push(`${item.id}: the note at ${place} is not its approved patterns filled from its facts`);
   }
   return out;
 }

@@ -2,14 +2,18 @@
 /**
  * One format for every map layer's references (owner, 11 Nov 2026):
  *
- *   references: [{ label, url?, note? }, ...]
+ *   references: [{ label, url?, note?, fields? }, ...]
+ *
+ * fields: a reference's facts as [field, value] pairs, each field one of
+ * packages/core/src/reference-fields.mjs (owner, 24 Dec 2026, the structured-labels table, 45-49).
  *
  * The maps database (data/database/maps.json), the renderer's layer records
  * (render/metadata/maps-test.json) and the census statistics (data/database/data-entries/*.json)
  * all cite their sources this way, and the map's sources panel and Browse show them as written.
  *
  * Fails when, in any of the files:
- *   - `references` is not an array of objects, or an entry has a key other than label/url/note;
+ *   - `references` is not an array of objects, or an entry has a key other than label/url/note/fields;
+ *   - fields is not a list of [field, value] pairs, each field a known one and each value words;
  *   - a label is missing or empty, or has stray spaces (leading, trailing or doubled);
  *   - a url is not one http(s) address without spaces, or a note is present but empty;
  *   - two entries of one layer cite the same label and url (an exact duplicate);
@@ -28,17 +32,18 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partFiles } from '@civgraph/registries/data-entries.mjs';
+import { REFERENCE_FIELD_TEXT } from '@civgraph/core/reference-fields.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-export const KEYS = ['label', 'url', 'note'];
+export const KEYS = ['label', 'url', 'note', 'fields'];
 export const SOURCE_NOTES_LABEL = 'Source notes';
 
 /**
  * A reference as it may be written before normalising: the one format's keys, or the older
  * url/file, title/name and description spellings, with values as the JSON has them.
- * @typedef {{ label?: unknown, url?: unknown, note?: unknown, file?: unknown, title?: unknown, name?: unknown, description?: unknown }} RawReference
+ * @typedef {{ label?: unknown, url?: unknown, note?: unknown, fields?: unknown, file?: unknown, title?: unknown, name?: unknown, description?: unknown }} RawReference
  */
-/** @typedef {{ label: string, url?: string, note?: string }} CleanReference a reference in the one format */
+/** @typedef {{ label: string, url?: string, note?: string, fields?: [string, string][] }} CleanReference a reference in the one format */
 /**
  * A record of one of the three files (a map, a layer or a data entry), as far as this reads it.
  * @typedef {{ id?: string, sourceMapId?: string, references?: unknown, sourceNotes?: unknown, [field: string]: unknown }} ReferencingRecord
@@ -103,7 +108,16 @@ export function referenceProblems(refs) {
   refs.forEach(/** @param {Record<string, unknown> | null} r @param {number} i */ (r, i) => {
     const at = `reference ${i + 1}`;
     if (!r || typeof r !== 'object' || Array.isArray(r)) { out.push(`${at} is not an object`); return; }
-    for (const k of Object.keys(r)) if (!KEYS.includes(k)) out.push(`${at} has the key "${k}" (only label, url, note)`);
+    for (const k of Object.keys(r)) if (!KEYS.includes(k)) out.push(`${at} has the key "${k}" (only label, url, note, fields)`);
+    if (r['fields'] !== undefined) {
+      const fields = r['fields'];
+      if (!Array.isArray(fields) || !fields.length) out.push(`${at}'s fields are not a list of [field, value] pairs`);
+      else fields.forEach((/** @type {unknown} */ f, j) => {
+        const [field, value] = Array.isArray(f) ? f : [];
+        if (!Array.isArray(f) || f.length !== 2 || !Object.hasOwn(REFERENCE_FIELD_TEXT, String(field))) out.push(`${at}'s field ${j + 1} is not a known [field, value] pair`);
+        else if (typeof value !== 'string' || !value.trim() || value !== squash(value)) out.push(`${at}'s field ${field} has no value or stray spaces`);
+      });
+    }
     if (typeof r['label'] !== 'string' || !r['label'].trim()) out.push(`${at} has no label`);
     else if (r['label'] !== squash(r['label'])) out.push(`${at}'s label has stray spaces`);
     if (r['url'] !== undefined && !(typeof r['url'] === 'string' && /^https?:\/\/\S+$/.test(r['url']))) out.push(`${at}'s url is not an http(s) address without spaces`);
@@ -142,6 +156,7 @@ export function normaliseReferences(refs, { sourceNotes } = {}) {
     // the typeof test has just seen a string
     const note = typeof (r.note ?? r.description) === 'string' ? /** @type {string} */ (r.note ?? r.description).trim() : '';
     if (note) out.note = note;
+    if (Array.isArray(r.fields)) out.fields = /** @type {[string, string][]} */ (r.fields);
     const key = `${out.label.toLowerCase()}|${out.url || ''}`;
     const prev = byKey.get(key);
     if (prev) { if (!prev.note && out.note) prev.note = out.note; return; }

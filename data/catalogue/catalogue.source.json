@@ -199,6 +199,7 @@
    "name": "Ecclesiastical Areas",
    "kind": "Boundary",
    "series": [
+    "ecclesiastical-areas-catholic-parishes",
     "ecclesiastical-areas-catholic-dioceses-and-parishes",
     "ecclesiastical-areas-catholic-dioceses-and-parishes--ireland"
    ],
@@ -728,6 +729,14 @@
         "census-statistics-married",
         "census-statistics-never-married"
        ]
+      },
+      {
+       "id": "census-statistics-returned-1659",
+       "name": "People returned about 1659",
+       "rows": [
+        "census-statistics-people-returned-1659",
+        "census-statistics-english-or-scots-1659"
+       ]
       }
      ]
     },
@@ -751,7 +760,8 @@
        "name": "Household Size",
        "rows": [
         "census-statistics-average-household-size",
-        "census-statistics-one-person-households"
+        "census-statistics-one-person-households",
+        "census-statistics-people-per-house-historic"
        ]
       },
       {
@@ -868,7 +878,9 @@
         "census-statistics-born-in-roi",
         "census-statistics-born-in-gb",
         "census-statistics-roi-born-in-uk",
-        "census-statistics-born-outside-ireland-uk"
+        "census-statistics-born-outside-ireland-uk",
+        "census-statistics-born-outside-county-historic",
+        "census-statistics-born-outside-ireland-historic"
        ]
       },
       {
@@ -911,7 +923,8 @@
         "census-statistics-religion-catholic",
         "census-statistics-religion-presbyterian",
         "census-statistics-religion-church-of-ireland",
-        "census-statistics-no-religion"
+        "census-statistics-no-religion",
+        "census-statistics-methodists-historic"
        ]
       },
       {
@@ -1416,6 +1429,13 @@
         "census-statistics-district-councillors-1901",
         "census-statistics-poor-law-guardians-1901"
        ]
+      },
+      {
+       "id": "census-statistics-electors-1971-group",
+       "name": "Electors, 1971",
+       "rows": [
+        "census-statistics-electors-1971"
+       ]
       }
      ]
     }
@@ -1476,6 +1496,9 @@
     },
     {
      "topic": "female-share",
+     "with": [
+      "female-share-historic"
+     ],
      "words": [
       "women",
       "men",
@@ -1493,7 +1516,8 @@
      "topic": "age-0-14",
      "name": "Children under 15",
      "with": [
-      "roi-age-0-14"
+      "roi-age-0-14",
+      "under-15-historic"
      ],
      "words": [
       "kids",
@@ -1518,7 +1542,8 @@
      "topic": "age-65-plus",
      "name": "Aged 65 and over",
      "with": [
-      "roi-age-65-plus"
+      "roi-age-65-plus",
+      "aged-65-historic"
      ],
      "words": [
       "elderly",
@@ -1569,6 +1594,9 @@
     },
     {
      "topic": "household-size",
+     "with": [
+      "people-per-home-historic"
+     ],
      "words": [
       "people per home",
       "family size"
@@ -1822,6 +1850,7 @@
      "with": [
       "roi-catholic",
       "roman-catholics-historic",
+      "roman-catholics-returns",
       "island-catholic"
      ],
      "words": [
@@ -1833,7 +1862,8 @@
     {
      "topic": "religion-presbyterian",
      "with": [
-      "presbyterians-historic"
+      "presbyterians-historic",
+      "presbyterians-returns"
      ],
      "words": [
       "protestant",
@@ -1844,7 +1874,8 @@
     {
      "topic": "religion-church-of-ireland",
      "with": [
-      "church-of-ireland-historic"
+      "church-of-ireland-historic",
+      "church-of-ireland-returns"
      ],
      "words": [
       "protestant",
@@ -1887,7 +1918,8 @@
      "name": "Irish language",
      "with": [
       "roi-irish-speakers",
-      "irish-speakers-historic"
+      "irish-speakers-historic",
+      "irish-speakers-returns"
      ],
      "words": [
       "irish speakers",
@@ -2021,6 +2053,9 @@
     },
     {
      "topic": "cannot-read-or-write",
+     "with": [
+      "cannot-read-or-write-returns"
+     ],
      "words": [
       "illiteracy",
       "literacy"
@@ -2063,7 +2098,8 @@
      "topic": "farming",
      "name": "Work in farming, forestry or fishing",
      "with": [
-      "roi-farming"
+      "roi-farming",
+      "farming-historic"
      ],
      "words": [
       "farmers",
@@ -2296,6 +2332,30 @@
       "board of guardians",
       "poor law union"
      ]
+    },
+    {
+     "topic": "people-per-seat",
+     "words": [
+      "constituency population",
+      "representation",
+      "people per TD"
+     ]
+    },
+    {
+     "topic": "parliamentary-electors",
+     "words": [
+      "electorate",
+      "voters",
+      "register"
+     ]
+    },
+    {
+     "topic": "electors-1971",
+     "words": [
+      "electorate",
+      "voters",
+      "register"
+     ]
     }
    ],
    "areas": [
@@ -2363,6 +2423,12 @@
      "type": "LGD 2014",
      "name": "Council",
      "official": "Local Government Districts 2014",
+     "size": 1
+    },
+    {
+     "type": "LGD 1973",
+     "name": "Council before 1985",
+     "official": "Local Government Districts 1973",
      "size": 1
     },
     {
@@ -2444,6 +2510,90 @@
      "size": 3
     },
     {
+     "type": "Barony",
+     "name": "Barony",
+     "official": "Baronies",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1947",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1947",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1961",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1961",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1969",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1969",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1974",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1974",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1980",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1980",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1983",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1983",
+     "size": 2
+    },
+    {
+     "type": "Dáil constituency 1990",
+     "name": "Constituency",
+     "official": "Dáil constituencies 1990",
+     "size": 2
+    },
+    {
+     "type": "Stormont constituency 1929",
+     "name": "Stormont constituency",
+     "official": "Parliament of Northern Ireland constituencies 1929",
+     "size": 2
+    },
+    {
+     "type": "Westminster constituency 1885",
+     "name": "Westminster constituency",
+     "official": "Westminster constituencies 1885",
+     "size": 2
+    },
+    {
+     "type": "Westminster constituency 1920",
+     "name": "Westminster constituency",
+     "official": "Westminster constituencies 1920",
+     "size": 2
+    },
+    {
+     "type": "Westminster constituency 1948",
+     "name": "Westminster constituency",
+     "official": "Westminster constituencies 1948",
+     "size": 2
+    },
+    {
+     "type": "County electoral division 1924",
+     "name": "County electoral division",
+     "official": "County Electoral Divisions 20 Jun 1924",
+     "size": 2
+    },
+    {
+     "type": "County electoral division 1935",
+     "name": "County electoral division",
+     "official": "County Electoral Divisions 26 Jun 1935",
+     "size": 2
+    },
+    {
      "type": "CED 1911",
      "name": "County electoral division",
      "official": "County Electoral Divisions 1911",
@@ -2462,9 +2612,75 @@
      "size": 3
     },
     {
+     "type": "DED 1936",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1936",
+     "size": 3
+    },
+    {
+     "type": "DED 1946",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1946",
+     "size": 3
+    },
+    {
+     "type": "DED 1951",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1951",
+     "size": 3
+    },
+    {
+     "type": "DED 1956",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1956",
+     "size": 3
+    },
+    {
+     "type": "DED 1961",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1961",
+     "size": 3
+    },
+    {
+     "type": "DED 1966",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1966",
+     "size": 3
+    },
+    {
+     "type": "DED 1971",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1971",
+     "size": 3
+    },
+    {
+     "type": "DED 1981",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1981",
+     "size": 3
+    },
+    {
+     "type": "DED 1986",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1986",
+     "size": 3
+    },
+    {
+     "type": "Civil parish",
+     "name": "Civil parish",
+     "official": "Civil parishes",
+     "size": 3
+    },
+    {
      "type": "Settlement 2015",
      "name": "Town or village",
      "official": "Settlements 2015",
+     "size": 3
+    },
+    {
+     "type": "Settlement",
+     "name": "Town",
+     "official": "Towns",
      "size": 3
     },
     {
@@ -2519,6 +2735,12 @@
      "type": "Small Area and Data Zone",
      "name": "Small area, about 100 to 200 homes",
      "official": "CSO Small Areas 2022 and NISRA Data Zones 2021",
+     "size": 5
+    },
+    {
+     "type": "Townland",
+     "name": "Townland",
+     "official": "Townlands",
      "size": 5
     }
    ],
@@ -4733,6 +4955,17 @@
     "east-west-bann": "West of the Bann",
     "west-bann-sperrins": "West of the Sperrins"
    }
+  },
+  {
+   "id": "ecclesiastical-areas-catholic-parishes",
+   "name": "Catholic Parishes",
+   "subject": "ecclesiastical-areas",
+   "scope": "Ireland",
+   "arrangement": "set",
+   "members": [
+    "catholic-parishes"
+   ],
+   "undated": true
   },
   {
    "id": "ecclesiastical-areas-catholic-dioceses-and-parishes",
@@ -8367,6 +8600,551 @@
    "date": "2026-12-23"
   },
   {
+   "id": "ireland-1901-irish-speakers-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-irish-speakers-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-1911-irish-speakers-change-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-cannot-read-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-roman-catholics-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-church-of-ireland-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-presbyterians-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-born-outside-county-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-born-outside-ireland-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-farming-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-under-15-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-aged-65-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-people-per-home-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-born-outside-county-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-born-outside-ireland-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-farming-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-under-15-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-aged-65-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-people-per-home-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-children-per-married-woman-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-children-still-living-returns-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1936-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1926-1936-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1946-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1936-1946-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1951-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1946-1951-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1956-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1951-1956-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1961-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1956-1961-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1966-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1961-1966-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1971-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1966-1971-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1981-population-density-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1971-1981-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1979-1981-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "roi-1971-1979-population-change-ded",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1841-population-density-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1851-population-density-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1881-population-density-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1891-population-density-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-population-density-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-population-density-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1841-1851-population-change-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1841-1911-population-change-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1841-people-per-house-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1851-people-per-house-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1891-people-per-house-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-people-per-house-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-people-per-house-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1851-valuation-per-acre-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-valuation-per-acre-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-valuation-per-acre-townland",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1891-catholic-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1891-churchofireland-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1891-presbyterian-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1891-methodist-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-catholic-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-churchofireland-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-presbyterian-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1901-methodist-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-catholic-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-churchofireland-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-presbyterian-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ireland-1911-methodist-parish",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "catholic-parishes",
+   "by": "Scott Moore (approved in chat 24 Dec 2026: \"Do you sign off the 68 maps numbered 1 to 21, 24 to 43, 46 to 57, 59 to 72, and 81?\" \"Yes, I sign off the maps.\")",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "ni-1971-electors-ward1972",
+   "by": "Scott Moore (approved in chat 25 Dec 2026: \"Do you sign off maps 22 and 23?\" \"Yes, I sign them off.\")",
+   "date": "2026-12-25"
+  },
+  {
+   "id": "ni-1971-electors-lgd1972",
+   "by": "Scott Moore (approved in chat 25 Dec 2026: \"Do you sign off maps 22 and 23?\" \"Yes, I sign them off.\")",
+   "date": "2026-12-25"
+  },
+  {
+   "id": "roi-1946-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1951-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1956-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1961-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1966-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1971-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1979-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1986-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1991-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1926-parliamentary-electors-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1937-people-per-seat-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1937-parliamentary-electors-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1937-people-per-seat-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1937-parliamentary-electors-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1951-people-per-seat-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1951-parliamentary-electors-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1951-people-per-seat-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1951-parliamentary-electors-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1961-people-per-seat-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1961-parliamentary-electors-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1961-people-per-seat-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1961-parliamentary-electors-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1966-people-per-seat-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1966-parliamentary-electors-stormont",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1966-people-per-seat-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1966-parliamentary-electors-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1926-population-county-ed",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ni-1937-population-county-ed",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: item 6, sign-off of the constituency and division census maps shown on five pages of pictures, except the 1981 Dáil map: \"I approve\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1981-people-per-seat-dail",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"Do you sign off the 1981 Dáil map (people per seat, by constituency)?\" \"I approve the Dail maps\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ireland-1659-people-returned-barony",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I sign off the 1659 census maps\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ireland-1659-english-or-scots-barony",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I sign off the 1659 census maps\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ireland-1659-english-or-scots-parish",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I sign off the 1659 census maps\"; confirmed with its corrected figures, 808 parishes in place of 825, 27 Dec 2026, message 55 in the Civgraph Telegram group: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1926-population-density-ded",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1926-female-share-ded",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1986-population-density-ded",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1991-population-density-ded",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1981-1986-population-change-ded",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "roi-1986-1991-population-change-ded",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "ireland-1891-people-per-seat-westminster",
+   "by": "Scott Moore (approved in chat 26 Dec 2026: \"I approve\", a standing rule for statistics maps; signed off by that rule, not looked at one by one)",
+   "date": "2026-12-26"
+  },
+  {
    "id": "baronies-all-island",
    "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
    "date": "2026-12-26"
@@ -8410,6 +9188,61 @@
    "id": "translink-bus-stops-2026-11",
    "by": "Scott Moore (approved in chat 26 Dec 2026, on the sheet of all nine maps: \"Add the maps to the site, it's fine.\")",
    "date": "2026-12-26"
+  },
+  {
+   "id": "ireland-1821-population-density-barony",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1831-population-density-barony",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1821-population-density-parish",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1831-population-density-parish",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1861-population-density-townland",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1871-population-density-townland",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1891-valuation-per-acre-townland",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1893-parliamentary-electors-westminster",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ireland-1659-people-returned-parish",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "roi-1926-under-15-returns-ded",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "roi-1926-aged-65-returns-ded",
+   "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
+   "date": "2026-12-27"
   }
  ],
  "electionsHidden": [

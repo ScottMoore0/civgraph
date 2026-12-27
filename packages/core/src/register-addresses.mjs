@@ -106,6 +106,16 @@ export function withoutPayerAddresses(text, category) {
  */
 
 /**
+ * Whether an interest has anything to show: a nil return, or text left once the addresses are out.
+ * One whose only text was a donor's address has nothing, and would be a heading over an empty space.
+ * @param {{ category?: unknown, interestText?: unknown, interestSummary?: unknown, isNone?: unknown }} interest
+ * @returns {boolean}
+ */
+export function interestHasContent(interest) {
+  return Boolean(interest.isNone || withoutPayerAddresses(interest.interestText || interest.interestSummary || '', interest.category).trim());
+}
+
+/**
  * A register entry (its card or its full record) with every text cleared of payers' and donors'
  * addresses: the entry's description and summary, and each interest's text and summary. A summary
  * of several categories ("Employment and earnings: … / Land and property: …") is cleared part by

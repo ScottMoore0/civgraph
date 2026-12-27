@@ -9,7 +9,7 @@ const path = require('path');
 // (scripts/build/build-test2-election-summaries.mjs, 14 Nov 2026), and the swingometer and pivot
 // cases the extracts and DuckDB's WebAssembly.
 const ROOT = path.join(__dirname, '..', '..');
-const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite')) || Boolean(process.env['PARITY_BASE_URL']);
 const EXTRACTS = fs.existsSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'));
 const WASM = fs.existsSync(path.join(ROOT, 'src', 'libs', 'duckdb-wasm-1.29.0', 'duckdb-eh.wasm'));
 const NI_2022 = 'northern-ireland-assembly-2022-05-05';

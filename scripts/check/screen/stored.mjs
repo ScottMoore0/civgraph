@@ -11,7 +11,7 @@
  *   key: string, seq: number, name: string, body: string, slug: string, referendum: boolean, places: number,
  *   features: Array<{ id: unknown, name: unknown }>, layerId: string | null,
  *   facts: Record<string, number | null>, derived: Record<string, Array<number | null>>,
- *   candidates: StoredCandidate[], parties: Array<{ id: string, party: string, stood: number, elected: number, votes: number }>, sources: Array<{ title: string, url: string, article: boolean }>,
+ *   candidates: StoredCandidate[], parties: Array<{ id: string, party: string, stood: number, elected: number, seats: number, votes: number }>, repeats: boolean, sources: Array<{ title: string, url: string, article: boolean }>,
  * }} StoredContest
  */
 
@@ -64,6 +64,7 @@ export function storedReader(db) {
       /** @type {StoredCandidate[]} */ (people.get(seq)).push(/** @type {StoredCandidate} */ ({
         names: [r['name'], meta.displayName, r['name_as_printed']].filter(Boolean).map(String), party: String(r['party_label'] || ''), partyId: String(r['party_id'] || r['party_label'] || ''),
         votes: num(r['first_prefs']), elected: r['elected'] === 1, excludedAt: num(r['excluded_at']), counts: totals.get(`${seq}/${r['ord']}`) || new Map(),
+        seats: r['elected'] === 1 ? Number(meta.seats) || 1 : 0,
       }));
     }
     const areas = new Map(features.all(key).map((f) => [Number(f['contest_seq']), f]));
@@ -77,12 +78,12 @@ export function storedReader(db) {
       const spoiled = num(meta.spoiled);
       const electorate = num(c['electorate']);
       const votes = candidates.reduce((n, p) => n + (p.votes || 0), 0);
-      /** @type {Map<string, { id: string, party: string, stood: number, elected: number, votes: number }>} */
+      /** @type {Map<string, { id: string, party: string, stood: number, elected: number, seats: number, votes: number }>} */
       const parties = new Map();
       for (const p of candidates) {
-        const id = /** @type {{ partyId: string }} */ (/** @type {unknown} */ (p)).partyId;
-        const row = parties.get(id) || { id, party: p.party, stood: 0, elected: 0, votes: 0 };
-        row.stood += 1; row.elected += p.elected ? 1 : 0; row.votes += p.votes || 0;
+        const { partyId: id, seats } = /** @type {{ partyId: string, seats: number }} */ (/** @type {unknown} */ (p));
+        const row = parties.get(id) || { id, party: p.party, stood: 0, elected: 0, seats: 0, votes: 0 };
+        row.stood += 1; row.elected += p.elected ? 1 : 0; row.seats += seats; row.votes += p.votes || 0;
         parties.set(id, row);
       }
       const matches = Array.isArray(meta.featureMatches) && meta.featureMatches.length ? meta.featureMatches : area ? [{ id: area['feature_id'], name: area['feature_name'] }] : [];
@@ -98,6 +99,8 @@ export function storedReader(db) {
           turnout: [share(total), share(valid), share(votes || null)],
         },
         candidates, parties: [...parties.values()],
+        // The 1996 Forum's regional lists: the constituencies' votes again, for 20 more seats.
+        repeats: c['slug'] === 'regional-list',
         sources: citations.all(String(c['source_file'] || '').replace(SOURCE_ROOT, '')).map((s) => ({ title: String(s['title'] || s['publisher'] || ''), url: String(s['url'] || ''), article: s['scope'] === 'article' })),
       });
     });

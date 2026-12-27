@@ -1,10 +1,2390 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-07T00:52:07.235Z",
+  "generatedAt": "2026-12-26T04:56:31.379Z",
   "kind": "ni-register-interests",
   "shard": "ni-register-interests-060.json",
   "total": 750,
   "interests": [
+    {
+      "id": "ni-register-interest:mla-pdf:cae49e9af66cc28a",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Shareholdings",
+      "categoryNumber": 9,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-02-25",
+      "editionDate": "2011-02-25",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:49916b3d1c7108b2",
+      "sourceTitle": "NI Assembly Register of Members Interests (25 February 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_250211.pdf",
+      "sourcePageStart": 59,
+      "sourcePageEnd": 59,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Shareholdings",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:92af990b59a00dad",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Unremunerated interests",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-02-25",
+      "editionDate": "2011-02-25",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:f54e2a4d3e007ed7",
+      "sourceTitle": "NI Assembly Register of Members Interests (25 February 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register250211.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Unremunerated interests",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:e3891a05a96aa36f",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Unremunerated Interests",
+      "categoryNumber": 11,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-02-25",
+      "editionDate": "2011-02-25",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:49916b3d1c7108b2",
+      "sourceTitle": "NI Assembly Register of Members Interests (25 February 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_250211.pdf",
+      "sourcePageStart": 59,
+      "sourcePageEnd": 59,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Unremunerated Interests",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:26d9e4c85ba49c14",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "29 July 2009, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:584091b262168b44",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "27 January 2010, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:773203072361b6b8",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "28 October 2009, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:78afa3fbbdb08142",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "18 December 2009, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:795da9eaced6794d",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "28 September 2009, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:7ad6e4768e5deef9",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "26 November 2009, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:7c6ef57843f0d207",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "28 October 2009, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:9c094fafc8698cf8",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "28 September 2009, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:a57a1da542dbd95e",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "26 August 2009, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:ad28ae3a0d1ea45e",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "26 November 2009, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:d7c423d4a1c71f58",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "27 January 2010, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:e88adf451f6253b5",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "29 July 2009, gross monthly salary of £3150.09 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:e8fe4c553ec74cb0",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "26 August 2009, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:fac686b4f162048a",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "18 December 2009, gross monthly salary of £3591.75 (Registered 2 February 2010)",
+      "isNone": false,
+      "date": "2011-02-28",
+      "earliestDeclaration": "2010-02-03",
+      "latestDeclaration": "2011-02-28",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:5d681e3272e16109",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Directorships",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Directorships",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:6e7cbb943ace51af",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Directorships",
+      "categoryNumber": 1,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Directorships",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:35ae74493717082a",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Elected/Public Office",
+      "interestText": "Minister of Agriculture and Rural Development. Gross annual remuneration: £37,801. Average hours worked per week: 50*. Member of Parliament. Unremunerated (expenses only received).* *Note: I do not receive a salary as MP for Fermanagh South Tyrone. I receive expenses only. Including the hours spent as a Minister I work an average of 70 - 80 hours per week. The balance is spent on constituency work as MP and MLA. It would be very difficult to apportion the hours worked between the two roles.",
+      "isNone": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Elected/Public Office",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:fba48a58988e191c",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Elected/Public Office",
+      "categoryNumber": 3,
+      "interestText": "Minister of Agriculture and Rural Development. Gross annual remuneration: £37,801. Average hours worked per week: 50*. Member of Parliament. Unremunerated (expenses only received).* *Note: I do not receive a salary as MP for Fermanagh South Tyrone. I receive expenses only. Including the hours spent as a Minister I work an average of 70 - 80 hours per week. The balance is spent on constituency work as MP and MLA. It would be very difficult to apportion the hours worked between the two roles.",
+      "isNone": false,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Elected/Public Office",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:218ee892ee471a3d",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Electoral Support and Political Donations",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Electoral Support and Political Donations",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:c8aff34f13932726",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Electoral Support and Political Donations",
+      "categoryNumber": 4,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Electoral Support and Political Donations",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:f40d9560df69b93e",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Family members who benefit from Assembly Members' Allowances",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Family members who benefit from Assembly Members' Allowances",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:a72e438df04b6dad",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Family members who benefit from Assembly Members' Allowances",
+      "categoryNumber": 12,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Family members who benefit from Assembly Members' Allowances",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:3fb835e21295a59d",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Gifts, benefits and hospitality (UK)",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Gifts, benefits and hospitality (UK)",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:4c8442020567c395",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Gifts, benefits and hospitality (UK)",
+      "categoryNumber": 5,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Gifts, benefits and hospitality (UK)",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:4c9b87307dcec8ac",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Land and Property",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Land and Property",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:ee29bc4c6d4f72d4",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Land and Property",
+      "categoryNumber": 8,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Land and Property",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:f2dcd59fb8592421",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Miscellaneous Interests",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Miscellaneous Interests",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:7f204fa3d59a1e58",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Miscellaneous Interests",
+      "categoryNumber": 10,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Miscellaneous Interests",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:0acc3ac5095dcca6",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Overseas benefits and gifts",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Overseas benefits and gifts",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:56266a048f5a5f0c",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Overseas benefits and gifts",
+      "categoryNumber": 7,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Overseas benefits and gifts",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:6b8e9b0b5c5de00f",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Overseas visits",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Overseas visits",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:c6339c71771dd9c4",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Overseas visits",
+      "categoryNumber": 6,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Overseas visits",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:8e56388e14648431",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Remunerated Employment, Office, Profession, etc",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Remunerated Employment, Office, Profession, etc",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:02ebbbebaac4a8ab",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Remunerated Employment, Office, Profession, etc",
+      "categoryNumber": 2,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Remunerated Employment, Office, Profession, etc",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:519035b8907646b3",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Shareholdings",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Shareholdings",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:54282f6893f01d73",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Shareholdings",
+      "categoryNumber": 9,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Shareholdings",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:4b05cd395d165839",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Unremunerated interests",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:c620ac99234aa1a1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Unremunerated interests",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:fb5fc04d0ec94d72",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Unremunerated Interests",
+      "categoryNumber": 11,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-03-24",
+      "editionDate": "2011-03-24",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:1976d2665418feb1",
+      "sourceTitle": "NI Assembly Register of Members Interests (24 March 2011)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "sourcePageStart": 60,
+      "sourcePageEnd": 60,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Unremunerated Interests",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:16ac56bf4f8bf424",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "28 April 2010, gross monthly salary of £3591.75 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:1fc359cd1a7fd51a",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "28 April 2010, gross monthly salary of £3150.09 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:27e7dbbcfff6ab94",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "24 February 2010, gross monthly salary of £3150.09 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:4bfc2389bf6b51a9",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "24 February 2010, gross monthly salary of £3591.75 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:703f10207bdd9d16",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "29 March 2010, gross monthly salary of £3591.75 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:9526691f2eb63eb6",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "29 May 2010, gross monthly salary of £3591.75 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3591.75",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:a372dc17f0e72ddf",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "29 May 2010, gross monthly salary of £3150.09 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mp:cbc091aa76c0e3ca",
+      "type": "register-interest",
+      "chamber": "House of Commons of the United Kingdom",
+      "memberType": "MP",
+      "jurisdiction": "Northern Ireland",
+      "publicWhipId": "uk.org.publicwhip/person/10913",
+      "memberName": "Michelle Gildernew",
+      "category": "Remunerated employment, office, profession etc",
+      "interestText": "29 March 2010, gross monthly salary of £3150.09 (Registered 21 June 2010)",
+      "isNone": false,
+      "date": "2011-06-20",
+      "earliestDeclaration": "2010-09-06",
+      "latestDeclaration": "2011-06-20",
+      "newInLatest": false,
+      "declaredInLatest": false,
+      "extractedSum": "3150.09",
+      "constituencies": [
+        "Fermanagh and South Tyrone"
+      ],
+      "electionDates": [
+        "2001-06-07",
+        "2005-05-05",
+        "2010-05-06",
+        "2017-06-08",
+        "2019-12-12"
+      ],
+      "parties": [
+        "Sinn Féin"
+      ],
+      "filterBasis": "Matched by member_name to local UK House of Commons election winners in Northern Ireland, 1997 onward",
+      "provider": [
+        "UK Parliament",
+        "TheyWorkForYou/Public Whip derived identifiers"
+      ],
+      "sourceKind": "filtered-westminster-csv",
+      "sourceRecordId": "ni-register:mp:full-csv",
+      "sourceTitle": "Northern Ireland MPs extracted from supplied Westminster register CSV",
+      "extractionMethod": "ni-mp-csv-name-match",
+      "extractionConfidence": "high",
+      "sourceExtracts": [
+        {
+          "id": "full-csv",
+          "sourceFile": "register_of_interests.csv",
+          "title": "Northern Ireland MPs extracted from supplied Westminster register CSV"
+        }
+      ],
+      "sourceExtractIds": [
+        "full-csv"
+      ],
+      "keywords": [
+        "register of interests",
+        "MP",
+        "Northern Ireland",
+        "Remunerated employment, office, profession etc",
+        "Michelle Gildernew"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:14051b7cbc75e41f",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Directorships",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-06-29",
+      "editionDate": "2011-06-29",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:68bfd15973a85924",
+      "sourceTitle": "NI Assembly Register of Members Interests (29 June 2011)",
+      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/29-june-2011/",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Directorships",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:7dbeca89887151ec",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Directorships",
+      "categoryNumber": 1,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2011-06-29",
+      "editionDate": "2011-06-29",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:3812fd3ee6294713",
+      "sourceTitle": "NI Assembly Register of Members Interests (29 June 2011)",
+      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_290611.pdf",
+      "sourcePageStart": 46,
+      "sourcePageEnd": 46,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Directorships",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:bfc211c9e2979ed1",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Elected/Public Office",
+      "interestText": "Member of Parliament. Unremunerated (expenses only received). Note: I work an average of 70 - 80 hours per week. It would be very difficult to apportion the hours worked between my roles as MP and MLA.",
+      "isNone": false,
+      "date": "2011-06-29",
+      "editionDate": "2011-06-29",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:68bfd15973a85924",
+      "sourceTitle": "NI Assembly Register of Members Interests (29 June 2011)",
+      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/29-june-2011/",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Elected/Public Office",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-pdf:fb599a5954e1618a",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Elected/Public Office",
+      "categoryNumber": 3,
+      "interestText": "Member of Parliament. Unremunerated (expenses only received). Note: I work an average of 70 - 80 hours per week. It would be very difficult to apportion the hours worked between my roles as MP and MLA.",
+      "isNone": false,
+      "inferredEmptyCategory": false,
+      "date": "2011-06-29",
+      "editionDate": "2011-06-29",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:3812fd3ee6294713",
+      "sourceTitle": "NI Assembly Register of Members Interests (29 June 2011)",
+      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_290611.pdf",
+      "sourcePageStart": 46,
+      "sourcePageEnd": 46,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Elected/Public Office",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone",
+        "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:1cde45876b50f304",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Michelle Gildernew",
+      "memberHeading": "GILDERNEW, Michelle (Fermanagh and South Tyrone)",
+      "constituency": "Fermanagh and South Tyrone",
+      "category": "Electoral Support and Political Donations",
+      "interestText": "None.",
+      "isNone": true,
+      "date": "2011-06-29",
+      "editionDate": "2011-06-29",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:68bfd15973a85924",
+      "sourceTitle": "NI Assembly Register of Members Interests (29 June 2011)",
+      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/29-june-2011/",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Electoral Support and Political Donations",
+        "Michelle Gildernew",
+        "Fermanagh and South Tyrone"
+      ]
+    },
     {
       "id": "ni-register-interest:mla-pdf:e2e123a758b5aadb",
       "type": "register-interest",
@@ -7400,7 +9780,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:7ace7bdf5c6c666a",
+      "id": "ni-register-interest:mla-pdf:554c66716f0ef56e",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -7410,7 +9790,7 @@
       "constituency": "Lagan Valley",
       "category": "Employment and Earnings",
       "categoryNumber": 1,
-      "interestText": "Lisburn and Castlereagh City Council: Councillor. Remuneration: �785.39 (final payment from Councillor allowance). I commenced a career break with Lisburn and Castlereagh City Council on 10 July 2024. (Registered 26 July 2024) �",
+      "interestText": "Lisburn and Castlereagh City Council: Councillor. Remuneration: £785.39 (final payment from Councillor allowance). I commenced a career break with Lisburn and Castlereagh City Council on 10 July 2024. (Registered 26 July 2024) †",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2025-07-02",
@@ -7844,7 +10224,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:52d07426b37ec9fd",
+      "id": "ni-register-interest:mla-pdf:73b4cf4d0cad12ca",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -7854,7 +10234,7 @@
       "constituency": "Strangford",
       "category": "Elected/Public Office",
       "categoryNumber": 3,
-      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.).",
+      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.).",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2007-11-25",
@@ -7918,7 +10298,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:5ab4d5dd240c8551",
+      "id": "ni-register-interest:mla-pdf:51afc892d1b99069",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -7928,7 +10308,7 @@
       "constituency": "Strangford",
       "category": "Family members who benefit from Assembly Members' Allowances",
       "categoryNumber": 12,
-      "interestText": "I employ my brother as a researcher/office manager. Register of Members� Interests � Sixth Edition",
+      "interestText": "I employ my brother as a researcher/office manager.",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2007-11-25",
@@ -7941,7 +10321,7 @@
       "sourceTitle": "NI Assembly Register of Members Interests (25 November 2007)",
       "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_251107.pdf",
       "sourcePageStart": 85,
-      "sourcePageEnd": 86,
+      "sourcePageEnd": 85,
       "extractionMethod": "pdf-text-heading-parser",
       "extractionConfidence": "medium",
       "keywords": [
@@ -7955,7 +10335,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:4e29d1c009b91f09",
+      "id": "ni-register-interest:mla-pdf:dc04dbbfd2ea6894",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -7965,7 +10345,7 @@
       "constituency": "Strangford",
       "category": "Gifts, benefits and hospitality (UK)",
       "categoryNumber": 5,
-      "interestText": "On 9th April 2007 I visited the Safeguarding Children�s Project Team in Manchester. The cost of the flights was met by Barnardos.",
+      "interestText": "On 9th April 2007 I visited the Safeguarding Children’s Project Team in Manchester. The cost of the flights was met by Barnardos.",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2007-11-25",
@@ -8103,7 +10483,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:bfc26120a8fb367d",
+      "id": "ni-register-interest:mla-pdf:1deeb40215c80e88",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -8113,7 +10493,7 @@
       "constituency": "Strangford",
       "category": "Overseas visits",
       "categoryNumber": 6,
-      "interestText": "On 26th June 2007 � 7th July 2007 I made an educational visit to the United States. The cost was met by the American Council of Young Political Leaders. On 2nd December 2008 � 6th December 2008 I made an educational visit to Kenya. The cost was met by the Westminster Foundation.",
+      "interestText": "On 26th June 2007 – 7th July 2007 I made an educational visit to the United States. The cost was met by the American Council of Young Political Leaders. On 2nd December 2008 – 6th December 2008 I made an educational visit to Kenya. The cost was met by the Westminster Foundation.",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2007-11-25",
@@ -8251,7 +10631,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-html:a3c38b405bc27651",
+      "id": "ni-register-interest:mla-html:c47efd9efa94df22",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -8260,7 +10640,7 @@
       "memberHeading": "McILVEEN, Michelle (Strangford)",
       "constituency": "Strangford",
       "category": "Elected/Public Office",
-      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.).",
+      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.).",
       "isNone": false,
       "date": "2009-11-25",
       "editionDate": "2009-11-25",
@@ -8347,7 +10727,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-html:0946bc9b4d99ff48",
+      "id": "ni-register-interest:mla-html:e17a9c120bfcf4e1",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -8356,7 +10736,7 @@
       "memberHeading": "McILVEEN, Michelle (Strangford)",
       "constituency": "Strangford",
       "category": "Gifts, benefits and hospitality (UK)",
-      "interestText": "On 9th April 2007 I visited the Safeguarding Children�s Project Team in Manchester. The cost of the flights was met by Barnardos.",
+      "interestText": "On 9th April 2007 I visited the Safeguarding Children’s Project Team in Manchester. The cost of the flights was met by Barnardos.",
       "isNone": false,
       "date": "2009-11-25",
       "editionDate": "2009-11-25",
@@ -8475,7 +10855,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-html:d946588b720628bf",
+      "id": "ni-register-interest:mla-html:2cb84421fcaabed8",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -8484,7 +10864,7 @@
       "memberHeading": "McILVEEN, Michelle (Strangford)",
       "constituency": "Strangford",
       "category": "Overseas visits",
-      "interestText": "On 26th June 2007 � 7th July 2007 I made an educational visit to the United States. The cost was met by the American Council of Young Political Leaders. On 2nd December 2008 � 6th December 2008 I made an educational visit to Kenya. The cost was met by the Westminster Foundation.",
+      "interestText": "On 26th June 2007 – 7th July 2007 I made an educational visit to the United States. The cost was met by the American Council of Young Political Leaders. On 2nd December 2008 – 6th December 2008 I made an educational visit to Kenya. The cost was met by the Westminster Foundation.",
       "isNone": false,
       "date": "2009-11-25",
       "editionDate": "2009-11-25",
@@ -9024,7 +11404,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:543d6ebc5d106c2c",
+      "id": "ni-register-interest:mla-pdf:06aeb29b86cc81cd",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -9034,7 +11414,7 @@
       "constituency": "Strangford",
       "category": "Elected/Public Office",
       "categoryNumber": 3,
-      "interestText": "Co uncillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.).",
+      "interestText": "Co uncillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.).",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2010-03-09",
@@ -9231,7 +11611,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:860f766c8550f2c0",
+      "id": "ni-register-interest:mla-pdf:3ecd4a55edc6e1a3",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -9241,7 +11621,7 @@
       "constituency": "Strangford",
       "category": "Gifts, benefits and hospitality (UK)",
       "categoryNumber": 5,
-      "interestText": "O n 9th April 2007 I visited the Safeguarding Children�s Project Team in Manchester. The cost of the flights was met by Barnardos.",
+      "interestText": "O n 9th April 2007 I visited the Safeguarding Children’s Project Team in Manchester. The cost of the flights was met by Barnardos.",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2010-03-09",
@@ -9507,7 +11887,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:fb32e91ceb537aff",
+      "id": "ni-register-interest:mla-pdf:4440e4b7bef624e0",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -9517,7 +11897,7 @@
       "constituency": "Strangford",
       "category": "Overseas visits",
       "categoryNumber": 6,
-      "interestText": "O n 26th June 2007 � 7th July 2007 I made an educational visit to the United States. The cost was met by the American Council of Young Political Leaders. On 2nd December 2008 � 6th December 2008 I made an educational visit to Kenya. The cost was met by the Westminster Foundation.",
+      "interestText": "O n 26th June 2007 – 7th July 2007 I made an educational visit to the United States. The cost was met by the American Council of Young Political Leaders. On 2nd December 2008 – 6th December 2008 I made an educational visit to Kenya. The cost was met by the Westminster Foundation.",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2010-03-09",
@@ -10556,7 +12936,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:1890d4a3da3f9ffd",
+      "id": "ni-register-interest:mla-pdf:02034351f2f9275f",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -10566,7 +12946,7 @@
       "constituency": "Strangford",
       "category": "Elected/Public Office",
       "categoryNumber": 3,
-      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.).",
+      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.).",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2010-09-13",
@@ -11384,7 +13764,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:448ceaa1bb07ed06",
+      "id": "ni-register-interest:mla-pdf:dd4d04c52e330d72",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -11394,7 +13774,7 @@
       "constituency": "Strangford",
       "category": "Elected/Public Office",
       "categoryNumber": 3,
-      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Notification recieved that the above interest has ceased w.e.f. 31 October 2010. (Registered 23 November 2010) � Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.). Notification recieved that the above interest has ceased w.e.f. July 2010. (Registered 23 November 2010) �",
+      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Notification recieved that the above interest has ceased w.e.f. 31 October 2010. (Registered 23 November 2010) † Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.). Notification recieved that the above interest has ceased w.e.f. July 2010. (Registered 23 November 2010) †",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2010-11-29",
@@ -12074,7 +14454,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:9f86b9dd1e4efae0",
+      "id": "ni-register-interest:mla-pdf:1f63447077b723cf",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -12084,7 +14464,7 @@
       "constituency": "Strangford",
       "category": "Unremunerated Interests",
       "categoryNumber": 11,
-      "interestText": "Director, Ards Business Centre, Newtownards. Member, Ulster-Scots Academy Implementation Group. Notification recieved that the above interest has ceased. (Registered 23 November 2010) � Member, Association of Loyal Orangewomen. Family business, McIlveen Motors Ltd.",
+      "interestText": "Director, Ards Business Centre, Newtownards. Member, Ulster-Scots Academy Implementation Group. Notification recieved that the above interest has ceased. (Registered 23 November 2010) † Member, Association of Loyal Orangewomen. Family business, McIlveen Motors Ltd.",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2010-11-29",
@@ -12212,7 +14592,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:42b65be32c2b3f1c",
+      "id": "ni-register-interest:mla-pdf:b66818a006b8d306",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -12222,7 +14602,7 @@
       "constituency": "Strangford",
       "category": "Elected/Public Office",
       "categoryNumber": 3,
-      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Notification recieved that the above interest has ceased w.e.f. 31 October 2010. (Registered 23 November 2010) Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.). Notification recieved that the above interest has ceased w.e.f. July 2010. (Registered 23 November 2010)",
+      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Notification recieved that the above interest has ceased w.e.f. 31 October 2010. (Registered 23 November 2010) Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.). Notification recieved that the above interest has ceased w.e.f. July 2010. (Registered 23 November 2010)",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2011-02-25",
@@ -13040,7 +15420,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:f583342405888960",
+      "id": "ni-register-interest:mla-pdf:403e4776c398423a",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -13050,7 +15430,7 @@
       "constituency": "Strangford",
       "category": "Elected/Public Office",
       "categoryNumber": 3,
-      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: �9,738. Average hours worked per month: 40 (approx.). Notification received that the above entry ceased w.e.f. 23rd December 2010. (Registered 23 March 2011) � Member, Ards, District Policing Partnership. Gross annual remuneration: �2,520. Average hours worked per month: 10 (approx.). Notification received that the above entry ceased w.e.f. 23rd December 2010. (Registered 23 March 2011) � Member, Ards and North Down Transition Committee. Gross annual remuneration �2,700. Average hours worked per month: 6 (approx.). Notification recieved that the above interest has ceased w.e.f. 31 October 2010. (Registered 23 November 2010) Member, DOE Policy Development Panel B. Gross annual remuneration: �2,700. Average hours worked per month: 4 (approx.). Notification recieved that the above interest has ceased w.e.f. July 2010. (Registered 23 November 2010) Governor, Castle Gardens Primary School. Unremunerated. (Registered 23 March 2011) �",
+      "interestText": "Councillor, Ards Borough Council. Gross annual remuneration: £9,738. Average hours worked per month: 40 (approx.). Notification received that the above entry ceased w.e.f. 23rd December 2010. (Registered 23 March 2011) † Member, Ards, District Policing Partnership. Gross annual remuneration: £2,520. Average hours worked per month: 10 (approx.). Notification received that the above entry ceased w.e.f. 23rd December 2010. (Registered 23 March 2011) † Member, Ards and North Down Transition Committee. Gross annual remuneration £2,700. Average hours worked per month: 6 (approx.). Notification recieved that the above interest has ceased w.e.f. 31 October 2010. (Registered 23 November 2010) Member, DOE Policy Development Panel B. Gross annual remuneration: £2,700. Average hours worked per month: 4 (approx.). Notification recieved that the above interest has ceased w.e.f. July 2010. (Registered 23 November 2010) Governor, Castle Gardens Primary School. Unremunerated. (Registered 23 March 2011) †",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2011-03-24",
@@ -21026,7 +23406,7 @@
       ]
     },
     {
-      "id": "ni-register-interest:mla-pdf:38026ca076b59919",
+      "id": "ni-register-interest:mla-pdf:592ff3bbb783e13d",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
       "memberType": "MLA",
@@ -21036,7 +23416,7 @@
       "constituency": "Strangford",
       "category": "Overseas visits",
       "categoryNumber": 6,
-      "interestText": "27th-30th May 2013. I attended a Study Group Scheme in Bern, Switzerland. The Union of European Football Associations (UEFA) met the cost of the trip. (Registered 24 June 2013) �",
+      "interestText": "27th-30th May 2013. I attended a Study Group Scheme in Bern, Switzerland. The Union of European Football Associations (UEFA) met the cost of the trip. (Registered 24 June 2013) †",
       "isNone": false,
       "inferredEmptyCategory": false,
       "date": "2013-07-03",
@@ -25150,1864 +27530,6 @@
         "MLA",
         "Northern Ireland Assembly",
         "Shareholdings",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:532af0735689434d",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Unremunerated interests",
-      "interestText": "Director, Ards Business Centre, Newtonards. Member, Association of Loyal Orangewomen.",
-      "isNone": false,
-      "date": "2014-11-14",
-      "editionDate": "2014-11-14",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:f98216522851fd31",
-      "sourceTitle": "NI Assembly Register of Members Interests (14 November 2014)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/14-november-2014/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated interests",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:1fc6d245f1412b9e",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Unremunerated Interests",
-      "categoryNumber": 11,
-      "interestText": "Director, Ards Business Centre, Newtonards. Member, Association of Loyal Orangewomen. 12. Family members who benefit from Office Cost Expenditure I employ my brother as a researcher and office manager.",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2014-11-14",
-      "editionDate": "2014-11-14",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d2a3d325d0648fc3",
-      "sourceTitle": "NI Assembly Register of Members Interests (14 November 2014)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_14-nov-14.pdf",
-      "sourcePageStart": 94,
-      "sourcePageEnd": 94,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated Interests",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:36df245f0c84f66c",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Directorships",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Directorships",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:619c9bc1374644f7",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Directorships",
-      "categoryNumber": 1,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Directorships",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:a9be7ed15bb41073",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Elected/Public Office",
-      "interestText": "Board of Governors, Castle Gardens Primary School, Newtonards. Unremunerated. Board of Governors, Killinchy Primary School (since November 2011). Unremunerated. (Registered 23 April 2012) Board of Governors, Nendrum College Comber with effect from 18th November 2014. (Registered 26 November 2014) †",
-      "isNone": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Elected/Public Office",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:84c435906c785be7",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Elected/Public Office",
-      "categoryNumber": 3,
-      "interestText": "Board of Governors, Castle Gardens Primary School, Newtownards. Unremunerated. Board of Governors, Killinchy Primary School (since November 2011). Unremunerated. (Registered 23 April 2012) Board of Governors, Nendrum College Comber with effect from 18th November 2014. (Registered 26 November 2014) �",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Elected/Public Office",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:01f194e95620af87",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Electoral Support and Political Donations",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Electoral Support and Political Donations",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:affda2064799d141",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Electoral Support and Political Donations",
-      "categoryNumber": 4,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Electoral Support and Political Donations",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:ea87384a05259926",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Family members who benefit from Office Cost Expenditure",
-      "interestText": "I employ my brother as a researcher and office manager.",
-      "isNone": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Family members who benefit from Office Cost Expenditure",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:ce45f440726a11e4",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Gifts, benefits and hospitality (UK)",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Gifts, benefits and hospitality (UK)",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:94fb2d09f966249f",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Gifts, benefits and hospitality (UK)",
-      "categoryNumber": 5,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Gifts, benefits and hospitality (UK)",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:91b25c334859300c",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Land and Property",
-      "interestText": "Residential Property, Belfast from which rental income is received. Residential Property, Newtonards from which rental income is received.",
-      "isNone": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Land and Property",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:381f2d609df9c2b6",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Land and Property",
-      "categoryNumber": 8,
-      "interestText": "Residential Property, Belfast from which rental income is received. Residential Property, Newtonards from which rental income is received.",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Land and Property",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:e4d52dd1c900afd8",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Miscellaneous Interests",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Miscellaneous Interests",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:9be52b16ea926f8e",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Miscellaneous Interests",
-      "categoryNumber": 10,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Miscellaneous Interests",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:989ea61a530f4323",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas benefits and gifts",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas benefits and gifts",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:35c8a8ea97bb6801",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas benefits and gifts",
-      "categoryNumber": 7,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas benefits and gifts",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:6c64dca0808e1afa",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas visits",
-      "interestText": "27th-30th May 2013. I attended a Study Group Scheme in Bern, Switzerland. The Union of European Football Associations (UEFA) met the cost of the trip. (Registered 24 June 2013) 23rd August to 5th September 2014. I visited China as a guest of the Chinese Government having been invited by the Minister Counsellor for Culture at the Chinese Embassy in London. The cost of the visit was met by the Chinese Government. (Registered 26 November 2014) †",
-      "isNone": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas visits",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:3d4ef94d8edbb8ac",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas visits",
-      "categoryNumber": 6,
-      "interestText": "27th-30th May 2013. I attended a Study Group Scheme in Bern, Switzerland. The Union of European Football Associations (UEFA) met the cost of the trip. (Registered 24 June 2013) 23rd August to 5th September 2014. I visited China as a guest of the Chinese Government having been invited by the Minister Counsellor for Culture at the Chinese Embassy in London. The cost of the visit was met by the Chinese Government. (Registered 26 November 2014) �",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas visits",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:87f151c93a3ae559",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Remunerated Employment, Office, Profession, etc",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Remunerated Employment, Office, Profession, etc",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:826660e6d15a64db",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Remunerated Employment, Office, Profession, etc",
-      "categoryNumber": 2,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Remunerated Employment, Office, Profession, etc",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:f2244d220a58215a",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Shareholdings",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Shareholdings",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:fcc4de2d2136e583",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Shareholdings",
-      "categoryNumber": 9,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 89,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Shareholdings",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:e42cf3b11f17a50a",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Unremunerated interests",
-      "interestText": "Director, Ards Business Centre, Newtonards. Member, Association of Loyal Orangewomen.",
-      "isNone": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2da1bfec24e69cf6",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated interests",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:8060f887fc88463f",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Unremunerated Interests",
-      "categoryNumber": 11,
-      "interestText": "Director, Ards Business Centre, Newtonards. Member, Association of Loyal Orangewomen. 12. Family members who benefit from Office Cost Expenditure I employ my brother as a researcher and office manager.",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-02-24",
-      "editionDate": "2015-02-24",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:d07a7e23083e9481",
-      "sourceTitle": "NI Assembly Register of Members Interests (24 February 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
-      "sourcePageStart": 89,
-      "sourcePageEnd": 90,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated Interests",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:89e9446722a838e7",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Directorships",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Directorships",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:b77da49c9f3b25e3",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Directorships",
-      "categoryNumber": 1,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Directorships",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:a0c9e34c8b4b0cfc",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Elected/Public Office",
-      "interestText": "Board of Governors, Castle Gardens Primary School, Newtownards. Unremunerated. Board of Governors, Killinchy Primary School (since November 2011). Unremunerated. (Registered 23 April 2012) Board of Governors, Nendrum College Comber with effect from 18th November 2014. (Registered 26 November 2014)",
-      "isNone": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Elected/Public Office",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:48947ed3b9415475",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Elected/Public Office",
-      "categoryNumber": 3,
-      "interestText": "Board of Governors, Castle Gardens Primary School, Newtownards. Unremunerated. Board of Governors, Killinchy Primary School (since November 2011). Unremunerated. (Registered 23 April 2012) Board of Governors, Nendrum College Comber with effect from 18th November 2014. (Registered 26 November 2014)",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Elected/Public Office",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:ccc2adfeac9751c2",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Electoral Support and Political Donations",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Electoral Support and Political Donations",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:35eef5684e746205",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Electoral Support and Political Donations",
-      "categoryNumber": 4,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Electoral Support and Political Donations",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:c6a0381f1d2c523f",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Family members who benefit from Office Cost Expenditure",
-      "interestText": "I employ my brother as a researcher and office manager.",
-      "isNone": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Family members who benefit from Office Cost Expenditure",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:36a39969d417ceac",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Gifts, benefits and hospitality (UK)",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Gifts, benefits and hospitality (UK)",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:a6218fb4c677fef6",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Gifts, benefits and hospitality (UK)",
-      "categoryNumber": 5,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Gifts, benefits and hospitality (UK)",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:bc8412c5279935af",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Land and Property",
-      "interestText": "Residential Property, Belfast from which rental income is received. Residential Property, Newtonards from which rental income is received.",
-      "isNone": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Land and Property",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:50dc40f6b2ecc07b",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Land and Property",
-      "categoryNumber": 8,
-      "interestText": "Residential Property, Belfast from which rental income is received. Residential Property, Newtonards from which rental income is received.",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Land and Property",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:eaa02057af4274e1",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Miscellaneous Interests",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Miscellaneous Interests",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:6a7c658a67b55425",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Miscellaneous Interests",
-      "categoryNumber": 10,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Miscellaneous Interests",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:a3fdc84a81629e87",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas benefits and gifts",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas benefits and gifts",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:3b1b832df60faa0f",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas benefits and gifts",
-      "categoryNumber": 7,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas benefits and gifts",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:f071e6c8623a69e2",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas visits",
-      "interestText": "27th-30th May 2013. I attended a Study Group Scheme in Bern, Switzerland. The Union of European Football Associations (UEFA) met the cost of the trip. (Registered 24 June 2013) 23rd August to 5th September 2014. I visited China as a guest of the Chinese Government having been invited by the Minister Counsellor for Culture at the Chinese Embassy in London. The cost of the visit was met by the Chinese Government. (Registered 26 November 2014)",
-      "isNone": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas visits",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:7894cde5b9fd996a",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Overseas visits",
-      "categoryNumber": 6,
-      "interestText": "27th-30th May 2013. I attended a Study Group Scheme in Bern, Switzerland. The Union of European Football Associations (UEFA) met the cost of the trip. (Registered 24 June 2013) 23rd August to 5th September 2014. I visited China as a guest of the Chinese Government having been invited by the Minister Counsellor for Culture at the Chinese Embassy in London. The cost of the visit was met by the Chinese Government. (Registered 26 November 2014)",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas visits",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:4f22475485151dde",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Remunerated Employment, Office, Profession, etc",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Remunerated Employment, Office, Profession, etc",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:fd966acaad22ea5b",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Remunerated Employment, Office, Profession, etc",
-      "categoryNumber": 2,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Remunerated Employment, Office, Profession, etc",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:d39ea552d161a3e2",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Shareholdings",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Shareholdings",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:0b2c3dde8f5447e8",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Shareholdings",
-      "categoryNumber": 9,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 85,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Shareholdings",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:eb686c678c0d1ec6",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Unremunerated interests",
-      "interestText": "Director, Ards Business Centre, Newtonards. Member, Association of Loyal Orangewomen.",
-      "isNone": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:4b123d39054ba8f1",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated interests",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:0b37f153bc650799",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Unremunerated Interests",
-      "categoryNumber": 11,
-      "interestText": "Director, Ards Business Centre, Newtonards. Member, Association of Loyal Orangewomen. 12. Family members who benefit from Office Cost Expenditure I employ my brother as a researcher and office manager.",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-07-03",
-      "editionDate": "2015-07-03",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
-      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
-      "sourcePageStart": 85,
-      "sourcePageEnd": 86,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated Interests",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:b50600a8853f23a4",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Directorships",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-10-21",
-      "editionDate": "2015-10-21",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2dd767ee1eafd2fa",
-      "sourceTitle": "NI Assembly Register of Members Interests (21 October 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/21-october-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Directorships",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:0c9a9036b3ff4f64",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Directorships",
-      "categoryNumber": 1,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-10-21",
-      "editionDate": "2015-10-21",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:1b66909f7c32aae0",
-      "sourceTitle": "NI Assembly Register of Members Interests (21 October 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/211015.pdf",
-      "sourcePageStart": 87,
-      "sourcePageEnd": 87,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Directorships",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:9fb7e019407d76ac",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Elected/Public Office",
-      "interestText": "Board of Governors, Castle Gardens Primary School, Newtownards. Unremunerated. Board of Governors, Killinchy Primary School (since November 2011). Unremunerated. (Registered 23 April 2012) Board of Governors, Nendrum College Comber with effect from 18th November 2014. (Registered 26 November 2014)",
-      "isNone": false,
-      "date": "2015-10-21",
-      "editionDate": "2015-10-21",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2dd767ee1eafd2fa",
-      "sourceTitle": "NI Assembly Register of Members Interests (21 October 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/21-october-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Elected/Public Office",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:031e4c7234dd3d0e",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Elected/Public Office",
-      "categoryNumber": 3,
-      "interestText": "Board of Governors, Castle Gardens Primary School, Newtownards. Unremunerated. Board of Governors, Killinchy Primary School (since November 2011). Unremunerated. (Registered 23 April 2012) Board of Governors, Nendrum College Comber with effect from 18th November 2014. (Registered 26 November 2014)",
-      "isNone": false,
-      "inferredEmptyCategory": false,
-      "date": "2015-10-21",
-      "editionDate": "2015-10-21",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:1b66909f7c32aae0",
-      "sourceTitle": "NI Assembly Register of Members Interests (21 October 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/211015.pdf",
-      "sourcePageStart": 87,
-      "sourcePageEnd": 87,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Elected/Public Office",
-        "Michelle McIlveen",
-        "Strangford",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:314f2a9be08436f2",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Electoral Support and Political Donations",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2015-10-21",
-      "editionDate": "2015-10-21",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:2dd767ee1eafd2fa",
-      "sourceTitle": "NI Assembly Register of Members Interests (21 October 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/21-october-2015/",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Electoral Support and Political Donations",
-        "Michelle McIlveen",
-        "Strangford"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:33099fc60ba73d5b",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Michelle McIlveen",
-      "memberHeading": "MCILVEEN, Michelle (Strangford)",
-      "constituency": "Strangford",
-      "category": "Electoral Support and Political Donations",
-      "categoryNumber": 4,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2015-10-21",
-      "editionDate": "2015-10-21",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:1b66909f7c32aae0",
-      "sourceTitle": "NI Assembly Register of Members Interests (21 October 2015)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/211015.pdf",
-      "sourcePageStart": 87,
-      "sourcePageEnd": 87,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Electoral Support and Political Donations",
         "Michelle McIlveen",
         "Strangford",
         "PDF"

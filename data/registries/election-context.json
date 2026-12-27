@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only); `sameNameComparison`, the bodies whose constituencies are compared with those of the same name when the boundaries changed (the Dáil; owner, 6 Dec 2026), always labelled so and never a notional result; `sittingMembers`, the bodies whose election pages list the sitting members who lost their seats or did not stand (C15, 7 Dec 2026), those that say why it is not given, and the members who left a seat that was still empty at the next general election, each sourced (the Dáil's were compared with Wikipedia's lists of changes on 7 Dec 2026). Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
+ "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only); `sameNameComparison`, the bodies whose constituencies are compared with those of the same name when the boundaries changed (the Dáil; owner, 6 Dec 2026), always labelled so and never a notional result; `sittingMembers`, the bodies whose election pages list the sitting members who lost their seats or did not stand (C15, 7 Dec 2026), those that say why it is not given, and the members who left a seat that was still empty at the next general election, each sourced (the Dáil's were compared with Wikipedia's lists of changes on 7 Dec 2026). `sourceTexts`, sections of books the site gives in full (owner, 23 Dec 2026: two of the Ulster Year Book), each with the page that holds it and the bodies and dates whose pages link to it. Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
  "sameNameComparison": [
   "dail-eireann"
  ],
@@ -3512,6 +3512,54 @@
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
    "heldIn": "data/elections/dail-official-results.json"
+  }
+ ],
+ "sourceTexts": [
+  {
+   "id": "ulster-year-book-1962",
+   "path": "/pages/ulster-year-book-1962",
+   "title": "The Ulster Year Book, 1960–62: Government",
+   "book": "The Ulster Year Book, 1960–62",
+   "publisher": "Her Majesty's Stationery Office, Belfast",
+   "published": "1962",
+   "section": "2",
+   "pages": "20–41",
+   "text": "data/texts/ulster-year-book-1962-government.md",
+   "links": [
+    {
+     "body": "parliament-of-northern-ireland",
+     "from": "1921-05-24",
+     "to": "1972-12-31"
+    },
+    {
+     "councils": "northern-ireland-before-1973",
+     "from": "1960-01-01",
+     "to": "1972-12-31"
+    }
+   ]
+  },
+  {
+   "id": "ulster-year-book-1973",
+   "path": "/pages/ulster-year-book-1973",
+   "title": "The Ulster Year Book, 1973: Government",
+   "book": "The Ulster Year Book, 1973",
+   "publisher": "Her Majesty's Stationery Office, Belfast",
+   "published": "1973",
+   "section": "2",
+   "pages": "20–28",
+   "text": "data/texts/ulster-year-book-1973-government.md",
+   "links": [
+    {
+     "councils": "northern-ireland-before-1973",
+     "from": "1964-01-01",
+     "to": "1972-12-31"
+    },
+    {
+     "body": "local-government",
+     "from": "1973-05-30",
+     "to": "1973-12-31"
+    }
+   ]
   }
  ]
 }

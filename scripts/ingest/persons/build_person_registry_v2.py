@@ -38,6 +38,7 @@ import display_names
 import ei_relatives
 import kept_apart
 import person_id_issued
+import person_join_rule
 import person_lifespans
 import published_person_ids
 
@@ -220,6 +221,43 @@ def label_blanked_identity_keys():
     return out
 
 
+
+# An id's span and the silence that make it two careers (split_implausible_careers, and the joins after it).
+MAX_PLAUSIBLE_SPAN, MIN_SILENCE = 60, 25
+
+def split_implausible_careers(groups, rows):
+    """IMPLAUSIBLE CAREERS ARE SPLIT AT THEIR LONGEST SILENCE (see the build). An id that spans more than 60
+    years with a gap of 25 or more is two careers; each half keeps the id, keyed with its years.
+
+    A row a declared key took off a candidacy id (label-blanked-identity-keys.csv; the row's `was_id`)
+    still counts towards that id's span. Splitting a man's earliest or latest rows off must not shorten the
+    id's span below 60 years and so join the two namesakes this rule kept apart: the Clogher Robert Reid of
+    1905-08 and the Ballymena one of 1958-64 were held apart only by the Armagh rows of 1899, which the split
+    of 23 Dec 2026 gave a key of their own (w64-combined, 24 Dec 2026). A half with no rows is never made.
+    Changes groups in place; returns [(key, last year before the silence, first year after)]."""
+    moved_years = collections.defaultdict(set)
+    for r in rows:
+        if r.get('was_id') and r['year']:
+            moved_years[r['was_id']].add(r['year'])
+    career_splits = []
+    for k in [k for k in groups if k[0] in ('src', 'id')]:
+        own = sorted({r['year'] for r in groups[k] if r['year']})
+        yrs = sorted(set(own) | (moved_years.get(k[1], set()) if k[0] == 'id' else set()))
+        if len(yrs) < 2 or yrs[-1] - yrs[0] <= MAX_PLAUSIBLE_SPAN:
+            continue
+        gap, last_before, first_after = max((yrs[i + 1] - yrs[i], yrs[i], yrs[i + 1]) for i in range(len(yrs) - 1))
+        if gap < MIN_SILENCE:
+            continue
+        early = [r for r in groups[k] if (r['year'] or 0) <= last_before]
+        late = [r for r in groups[k] if (r['year'] or 0) >= first_after]
+        if not early or not late:
+            continue
+        del groups[k]
+        groups[k + ('%d-%d' % (min((r['year'] for r in early if r['year']), default=last_before), last_before),)] = early
+        groups[k + ('%d-%d' % (first_after, max((r['year'] for r in late if r['year']), default=first_after)),)] = late
+        career_splits.append((k, last_before, first_after))
+    return career_splits
+
 def declared_row(keys, election, constituency, candidate):
     """The row of label-blanked-identity-keys.csv that lists this candidacy: its name, or, where two
     candidates of one name stood in one contest, the name and the first preferences
@@ -296,6 +334,7 @@ def scan():
     rows = []
     councils = {}
     blanked, blanked_used = label_blanked_identity_keys(), set()
+    rule = person_join_rule.Reader(REPO)
     def council_of(source_file):
         if not source_file:
             return ''
@@ -314,6 +353,7 @@ def scan():
         date = str(d.get('date') or '')
         yr = date[:4]
         for r in d.get('results') or []:
+            contest = rule.contest(d, r)
             area = council_area(council_of(r.get('sourceFile'))) if d.get('bodySlug') == 'ireland-local' else ''
             for c in (r.get('candidates') or []):
                 nm = (c.get('name') or '').strip()
@@ -327,17 +367,21 @@ def scan():
                 cid = str(c.get('id') or '').strip()
                 src = str(c.get('sourcePersonId') or '').strip()
                 bk = declared_row(blanked, d.get('key'), r.get('constituency'), c)
+                was_id = ''
                 if bk in blanked:
+                    was_id = cid
                     cid, src = declared_identity(blanked[bk], cid, src)
                     blanked_used.add(bk)
-                rows.append({'id': cid, 'name': nm, 'area': area,
+                    was_id = was_id if was_id != cid else ''
+                rows.append({'id': cid, 'was_id': was_id, 'name': nm, 'area': area,
                              'cons': str(r.get('constituency') or ''),
                              'src': src,
                              'key': d.get('key'), 'body': d.get('bodySlug'),
                              'year': int(yr) if yr.isdigit() else 0,
                              'date': date,
                              'party': party_of(c),
-                             'off': official_ids(c)})
+                             'off': official_ids(c),
+                             'facts': rule.candidacy(contest, c)})
     check_label_blanked_used(blanked, blanked_used)
     return rows
 
@@ -579,21 +623,7 @@ def main():
     # nothing else. It is still a rule, not a proof, and it only ever splits: a wrong split
     # is visible and fixable, a wrong merge is neither. Each half keeps the id and records
     # its years as `era`, which the stamper uses to pick the right half for a contest.
-    MAX_PLAUSIBLE_SPAN, MIN_SILENCE = 60, 25
-    career_splits = []
-    for k in [k for k in groups if k[0] in ('src', 'id')]:
-        yrs = sorted({r['year'] for r in groups[k] if r['year']})
-        if len(yrs) < 2 or yrs[-1] - yrs[0] <= MAX_PLAUSIBLE_SPAN:
-            continue
-        gap, last_before, first_after = max((yrs[i + 1] - yrs[i], yrs[i], yrs[i + 1]) for i in range(len(yrs) - 1))
-        if gap < MIN_SILENCE:
-            continue
-        early = [r for r in groups[k] if (r['year'] or 0) <= last_before]
-        late = [r for r in groups[k] if (r['year'] or 0) >= first_after]
-        del groups[k]
-        groups[k + ('%d-%d' % (yrs[0], last_before),)] = early
-        groups[k + ('%d-%d' % (first_after, yrs[-1]),)] = late
-        career_splits.append((k, last_before, first_after))
+    career_splits = split_implausible_careers(groups, rows)
 
     # OFFICIAL IDS DECIDE. The Houses of the Oireachtas, the NI Assembly, the UK Parliament
     # and Democracy Club each give a person one id (data/elections/persons/
@@ -840,6 +870,18 @@ def main():
                 by_name[nm].append(k)
     apart_rules = kept_apart.load()
     merges, review = {}, []
+    # A NAME IS NOT ENOUGH (person_join_rule.py; owner, 23 Dec 2026). A name join between two systems
+    # that the last registry did not make already needs two facts besides the name, no gap of more than
+    # 15 years and no move across the border. Without them the two stay two people, which can be seen
+    # and mended. A join the last registry made is not undone here: the owner decides those.
+    held_by_rule = []
+
+    def new_and_unsupported(ks):
+        if set.intersection(*[prev_by_source.get(k[1], set()) for k in ks]):
+            return False
+        return any(not person_join_rule.supported([r['facts'] for r in groups[k]],
+                                                  [r['facts'] for o in ks if o != k for r in groups[o]]) for k in ks)
+
     for nm, keys in by_name.items():
         if len(keys) < 2:
             continue
@@ -858,11 +900,17 @@ def main():
                     and not any(kept_apart.apart(apart_rules, kept_apart.group_keys(groups[a]),
                                                  kept_apart.group_keys(groups[b]))
                                 for i, a in enumerate(keys) for b in keys[i + 1:]):
+                if new_and_unsupported(keys):
+                    held_by_rule.append(nm)
+                    review.append(nm)
+                    continue
                 for k in keys[1:]:
                     merges[k] = keys[0]
                 continue
         review.append(nm)
     review = set(review)
+    if held_by_rule:
+        print(f'{len(held_by_rule):,} new name join(s) held back by the rule on joins: ' + ', '.join(sorted(held_by_rule)[:12]))
 
     merged = collections.defaultdict(list)
     for k, v in groups.items():
@@ -1168,6 +1216,16 @@ def main():
             for pid in prev_by_key.get(k[1], set()):
                 if prev[pid].get('keyedBy') == 'name':
                     evidence.append(((0, 0, 1), span_fit(pid, v), len(v), -pid, name_fit(pid, v), str(k), k, pid))
+        # A prior entity that held no source, person or official id was its name and its years alone (the
+        # 2014 Dail candidate John Kelly, 111135, whose ElectionsIreland id the era rule sets aside). A group
+        # with no ids of its own whose years fall in that entity's span is it; one whose years do not is not.
+        # Left to the visiting order, the larger Glenties John Kelly of 1979-85 took 111135 by name (w64-combined,
+        # 24 Dec 2026). A declared key joins nothing on the name.
+        if not persons and not sources and not offs and not any(r.get('id') in declared for r in v if r.get('id')):
+            for pid in set().union(*[prev_by_key.get(matchkey(r['name']), set()) for r in v]):
+                e = prev[pid]
+                if not (e.get('sourceIds') or e.get('sourcePersonIds') or e.get('officialPersonIds')) and span_fit(pid, v) > 0:
+                    evidence.append(((0, 0, 1), span_fit(pid, v), len(v), -pid, name_fit(pid, v), str(k), k, pid))
     by_evidence = {}
     for score, _fit, _size, _neg, _named, _sk, k, pid in sorted(evidence, key=lambda t: t[:6], reverse=True):
         if k in by_evidence or pid in by_evidence.values():
@@ -1205,8 +1263,13 @@ def main():
             # A half held back from its survivor's prior join takes the drop id it had (above).
             back = held_back.get(k)
             kept = None if back is not None else by_evidence.get(k)
+            # A DECLARED KEY JOINS NOTHING ON THE NAME, here as in curated_name_guard: a group split off
+            # under one (w64-person-rules' Strabane John Kelly of 1907-13) is visited before a smaller
+            # namesake whose only tie to its published id is the name, and took it by name: 111135, the
+            # 2014 Dail candidate's page, went to the Strabane councillor (w64-combined, 24 Dec 2026).
+            by_name = set() if any(r.get('id') in declared for r in v if r.get('id')) else mks
             if kept is None and back is None:
-                kept = reclaim(group_persons, group_sources, mks, seen_pid)
+                kept = reclaim(group_persons, group_sources, by_name, seen_pid)
             # No prior person is this group's own: if the last build merged it away, its drop id
             # (person_id_issued.reclaim_drop), so a re-stamp with no input change is a no-op.
             if back is None and kept is None and drops:
@@ -1217,7 +1280,7 @@ def main():
                     pointed |= prev_by_source.get(sid, set())
                 for o in {o for r in v for o in r['off']}:
                     pointed |= prev_by_official.get(o, set())
-                for mk in mks:
+                for mk in by_name:
                     pointed |= prev_by_key.get(mk, set()) | prev_by_namerows.get(mk, set())
                 back = person_id_issued.reclaim_drop(pointed, person_id_issued.group_years(r['year'] for r in v), drops, seen_pid)
                 if back in prev:  # a drop id is never a live id; refuse one that somehow is

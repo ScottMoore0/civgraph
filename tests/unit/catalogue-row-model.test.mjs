@@ -9,7 +9,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { alternateDatesText, catalogueTrail, comparable, countEdition, datedList, detailHolders, hasNoMaps, isAlternateDate, listsRow, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
+import { aboutFor, alternateDatesText, catalogueTrail, comparable, countEdition, datedList, detailHolders, hasNoMaps, isAlternateDate, listsRow, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
 import { otherSubject } from '../../scripts/build/catalogue/records.mjs';
 
 /** @type {Record<string, any>} */
@@ -245,4 +245,29 @@ test("a map's alternate dates read in date order, each with its note; anything e
   assert.ok(isAlternateDate({ date: '1919' }));
   assert.ok(!isAlternateDate({ date: '1919', note: ' ' }));
   assert.ok(!isAlternateDate('1919'));
+});
+
+test('a topic description written for one place and measure shows only with a statistic of them (Phelim Birch\'s Catholicism text)', () => {
+  const about = { text: ['Census statistics on Catholicism in Northern Ireland.'], by: 'Phelim Birch', for: { place: 'Northern Ireland', measures: ['Catholic'] } };
+  const s = /** @type {any} */ ({ id: 'r', measures: ['Catholic', 'Presbyterian Church in Ireland', 'Church of Ireland'], members: [] });
+  assert.equal(aboutFor(s, { id: 'a', at: [0, '2021', 3, 0], measure: 0 }, about), about);
+  assert.equal(aboutFor(s, { id: 'b', at: [0, '2021', 3, 0], measure: 1 }, about), undefined);
+  assert.equal(aboutFor(s, { id: 'c', at: [0, '2021', 3, 0], measure: 2 }, about), undefined);
+  assert.equal(aboutFor(s, { id: 'd', at: [1, '2022', 3, 0], measure: 0 }, about), undefined);
+  assert.equal(aboutFor(s, { id: 'e', at: [2, '1911', 3, 0], measure: 0 }, about), undefined);
+  const placeOnly = { text: ['Census statistics on usual resident population in Northern Ireland.'], for: { place: 'Northern Ireland' } };
+  assert.equal(aboutFor(s, { id: 'f', at: [0, '2021', 3, 0], measure: 2 }, placeOnly), placeOnly);
+  assert.equal(aboutFor(s, { id: 'g', at: [1, '1936', 3, 0], measure: 0 }, placeOnly), undefined);
+  const unscoped = { text: ['x'] };
+  assert.equal(aboutFor(s, { id: 'h', at: [2, '1911', 3, 0], measure: 1 }, unscoped), unscoped);
+});
+
+test('the statistics descriptions say the place they were written for, so no Northern Ireland text shows on a map of elsewhere', () => {
+  const rows = JSON.parse(readFileSync(new URL('../../data/catalogue/descriptions.json', import.meta.url), 'utf8')).rows;
+  for (const [id, row] of Object.entries(rows)) {
+    if (!id.startsWith('census-statistics-')) continue;
+    const text = (row.text || []).join(' ');
+    if (/Northern Ireland/.test(text)) assert.equal(row.for?.place, 'Northern Ireland', `${id} names Northern Ireland but is shown for every place`);
+  }
+  assert.deepEqual(rows['census-statistics-religion'].for, { place: 'Northern Ireland', measures: ['Catholic'] });
 });

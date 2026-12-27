@@ -26,6 +26,8 @@ const PAGES = [
   { name: 'contact', url: '/pages/contact.html' },
   { name: 'report', url: '/pages/report.html' },
   { name: 'submit', url: '/pages/submit.html' },
+  { name: 'ulster-year-book-1962', url: '/pages/ulster-year-book-1962.html' },
+  { name: 'ulster-year-book-1973', url: '/pages/ulster-year-book-1973.html' },
   { name: 'privacy', url: '/pages/privacy.html' },
   { name: 'downloads', url: '/pages/downloads.html' },
   { name: 'apps', url: '/apps/' },

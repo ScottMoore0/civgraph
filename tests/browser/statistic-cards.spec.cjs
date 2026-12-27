@@ -446,7 +446,8 @@ test('Population opens as Counties does: its topics, then place, year and area; 
   await page.locator('[data-cn-tab="statistics"]').click();
   const row = card(page, POPULATION);
   await row.locator('[data-cn-expand]').click();
-  await expect(detailsFor(page, POPULATION).locator('option')).toHaveText(['Usual Resident Population', 'Enumerated Population', 'Age', 'Sex', 'Age & Sex', 'Marriage/Civil Partnership']);
+  await expect(detailsFor(page, POPULATION).locator('option')).toHaveText(['Usual Resident Population', 'Enumerated Population', 'Age', 'Sex', 'Age & Sex', 'Marriage/Civil Partnership',
+    'People returned about 1659', 'People per seat', 'Parliamentary electors']);
   await expect(panelChoice(page, POPULATION, 'measure').locator('option:checked')).toHaveText('Population');
   await detailsFor(page, POPULATION).selectOption({ label: 'Age' });
   await expect(detailsFor(page, POPULATION)).toBeFocused();

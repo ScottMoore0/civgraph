@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "about": "Notes on electorates that are right as printed but mislead: one entry a period and body. Put on every contest of the body in the period that has an electorate (scripts/build/election-manifest/bundle.mjs, packages/core/src/electorate-notes.mjs). text, listLabel, realLabel and realText are the owner's words (data/owner-wording.json, places electorate-note:<id>:<field>; approved 24 Dec 2026, the structured-labels table, 57, 58). places are the constituencies and years for which the source gives both numbers: a contest of that constituency in that year shows both, \"On the list\" and \"Real electors\"; every other contest says only that its electorate is of electors on the list. Owner approval of the note: 23 Dec 2026, item 4.",
+  "notes": [
+    {
+      "id": "ireland-1833-49",
+      "body": "house-of-commons-of-the-united-kingdom",
+      "from": "1833-01-01",
+      "to": "1849-12-31",
+      "text": "Certificates lasted eight years, so people who had died or moved stayed on the list.",
+      "listLabel": "On the list",
+      "realLabel": "Real electors",
+      "realText": "about {real}",
+      "source": "K. T. Hoppen, Elections, Politics, and Society in Ireland 1832–1885 (Oxford: Clarendon Press, 1984), pp. 5–7",
+      "places": [
+        {
+          "constituency": "Clonmel",
+          "year": 1837,
+          "nominal": 795,
+          "real": 526
+        },
+        {
+          "constituency": "Belfast",
+          "year": 1840,
+          "nominal": 6000,
+          "real": 1900
+        },
+        {
+          "constituency": "County Cork",
+          "year": 1840,
+          "nominal": 6700,
+          "real": 4400
+        },
+        {
+          "constituency": "Dublin City",
+          "year": 1840,
+          "nominal": 18000,
+          "real": 9000
+        },
+        {
+          "constituency": "County Dublin",
+          "year": 1840,
+          "nominal": 4000,
+          "real": 2900
+        },
+        {
+          "constituency": "Longford",
+          "year": 1840,
+          "nominal": 2731,
+          "real": 1294
+        },
+        {
+          "constituency": "Mayo",
+          "year": 1840,
+          "nominal": 2057,
+          "real": 650
+        },
+        {
+          "constituency": "Waterford City",
+          "year": 1840,
+          "nominal": 2654,
+          "real": 1148
+        },
+        {
+          "constituency": "Dundalk",
+          "year": 1841,
+          "nominal": 559,
+          "real": 300
+        },
+        {
+          "constituency": "Coleraine",
+          "year": 1842,
+          "nominal": 368,
+          "real": 240
+        },
+        {
+          "constituency": "Kinsale",
+          "year": 1847,
+          "nominal": 429,
+          "real": 213
+        }
+      ]
+    }
+  ]
+}

@@ -120,6 +120,8 @@ export const TOP_LEVEL_PAGES = [
   '/qub',
   '/pages/about',
   '/pages/census-explorer',
+  '/pages/townlands',
+  '/pages/census-answers',
   // Not /pages/status: off the menus and out of search engines since 18 Dec 2026 (owner approval);
   // its address still works, with a noindex line.
   '/pages/api',
@@ -128,6 +130,9 @@ export const TOP_LEVEL_PAGES = [
   // Phelim Birch's two forms (owner approval 18 Dec 2026).
   '/pages/report',
   '/pages/submit',
+  // Two sections of the Ulster Year Book in full (owner, 23 Dec 2026).
+  '/pages/ulster-year-book-1962',
+  '/pages/ulster-year-book-1973',
   // The information pages the owner has made public (none now: Licence and How to cite are sections of About).
   ...livePages().map((p) => p.path),
 ];

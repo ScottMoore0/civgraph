@@ -23,6 +23,9 @@
  * approval of the upload). validate --lock records the SHA-256 of every batch input in
  * state/SHA256SUMS; after that every command refuses to run if one has changed. Nothing here pushes or deploys, and
  * nothing runs .claude/publish/: publishing needs the owner's approval in chat.
+ *
+ * Every source id of a batch or plugin must be a row of the private holdings list, or a name one
+ * records under aka (scripts/lib/holdings.mjs); without the list, as in CI, a note says so.
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -34,6 +37,8 @@ import { checkLock, drift, git, readStates, scaffoldManifest, writeLock, writeSt
 import { stageBatch } from '@civgraph/intake/stage.mjs';
 import { commandAllowed } from '@civgraph/intake/statuses.mjs';
 import { PLUGIN_COMMANDS, pluginMain } from '@civgraph/intake/plugin-cli.mjs';
+import { sourceNameProblems } from '@civgraph/intake/source-names.mjs';
+import { readMaster, unknownSourceIds } from '../lib/holdings.mjs';
 
 const COMMANDS = new Set(['init', 'validate', 'plan', 'stage', 'upload', 'post-upload', 'report', 'status']);
 const FLAGS = new Set(['--write', '--dry-run', '--yes', '--json', '--verbose', '--lock', '--manifest', '--repo', '--out', '--repo-label', '--title']);
@@ -91,12 +96,12 @@ function printValidation({ errors, warnings }, log) {
 }
 
 /**
- * Entry point, with spawn and log injectable for tests. Returns the exit code.
+ * Entry point, with spawn, log and the look-up of source names injectable for tests. Returns the exit code.
  * @param {string[]} argv
- * @param {{ spawn?: Spawn, log?: Log, err?: Log }} [io]
+ * @param {{ spawn?: Spawn, log?: Log, err?: Log, unknownSources?: import('@civgraph/intake/source-names.mjs').UnknownSources }} [io]
  * @returns {number}
  */
-export function main(argv, { spawn, log = console.log, err = console.error } = {}) {
+export function main(argv, { spawn, log = console.log, err = console.error, unknownSources } = {}) {
   let opts;
   try {
     opts = parseArgs(argv);
@@ -148,6 +153,11 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
   }
 
   const validation = validateBatch(batch);
+  if (!validation.errors.length) { // the shape first: a broken manifest may have no sources to look up
+    const names = sourceNameProblems(batch.manifest.sources, unknownSources);
+    validation.errors.push(...names.errors);
+    if (opts.command === 'validate') for (const n of names.notes) log(`note: ${n}`);
+  }
   if (opts.command === 'validate') {
     printValidation(validation, log);
     if (!validation.errors.length && opts.flags.has('--lock')) {
@@ -259,9 +269,15 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
   }
 }
 
+/** The look-up in the private list; null where there is none. @type {import('@civgraph/intake/source-names.mjs').UnknownSources} */
+function unknownInHoldings(ids) {
+  const held = readMaster();
+  return held && unknownSourceIds(held.master, ids);
+}
+
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   const argv = process.argv.slice(2);
-  if (PLUGIN_COMMANDS.has(/** @type {string} */ (argv[0]))) pluginMain(argv).then((code) => { process.exitCode = code; });
-  else process.exitCode = main(argv);
+  if (PLUGIN_COMMANDS.has(/** @type {string} */ (argv[0]))) pluginMain(argv, { unknownSources: unknownInHoldings }).then((code) => { process.exitCode = code; });
+  else process.exitCode = main(argv, { unknownSources: unknownInHoldings });
 }

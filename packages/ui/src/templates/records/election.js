@@ -8,18 +8,19 @@
  */
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
-import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
+import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
 import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
-  backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, recordHeader, recordLayout, recordSection,
+  backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, quotations, recordHeader, recordLayout, recordSection,
   refList, refMarks,
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { cardReferences, countGrid, providerGroups } from './page-facts.js';
-import { contestLiteratureSection, electionLiteratureSection } from './literature.js';
+import { agreeingArticlesSection, contestLiteratureSection, electionLiteratureSection } from './literature.js';
+import { sourceTextsSection } from './source-texts.js';
 
 /**
  * @typedef {import('@civgraph/api/pages/election.js').ElectionPage} ElectionPage
@@ -409,7 +410,7 @@ export function electionBody(page, { canonical, links } = {}) {
             numberText(p.stood),
             numberText(p.seats),
             ...(anyUnopposed ? [Number(p.unopposedSeats) > 0 ? numberText(p.unopposedSeats) : ''] : []),
-            noPoll ? '' : numberText(p.votes),
+            noPoll || partyVotesNotRecorded(p) ? '' : numberText(p.votes),
             noPoll ? '' : percentText(p.share),
           ];
         }),
@@ -447,19 +448,19 @@ export function electionBody(page, { canonical, links } = {}) {
         body: card.descriptionBy ? html`<blockquote class="cg-citation-block"><p>${card.description}</p></blockquote>` : html`<p>${card.description}</p>`,
       })
       : '';
-    // Why the election was called and what followed, in its author's words; no heading without one.
+    // Why the election was called and what followed, in its author's words, then in quotations; no heading without either.
     const context = card?.context
       ? recordSection({
         id: 'context',
         title: 'Context',
-        note: `By ${card.context.by}`,
-        body: html`<blockquote class="cg-citation-block">${card.context.text.map((p) => html`<p>${p}</p>`)}</blockquote>`,
+        note: card.context.by ? `By ${card.context.by}` : undefined,
+        body: html`${card.context.text?.length ? html`<blockquote class="cg-citation-block">${card.context.text.map((p) => html`<p>${p}</p>`)}</blockquote>` : ''}${quotations(card.context.quotations)}`,
       })
       : '';
     body = recordLayout({
       header,
       infobox: box,
-      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, electionLiteratureSection(page.literature || []), openDataSection(election)],
+      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, agreeingArticlesSection(page.articles), sourceTextsSection({ bodySlug: String(election.meta?.bodySlug || page.card?.bodySlug || String(election.key || '').split('__')[0]), from: election.date, to: election.date }), electionLiteratureSection(page.literature || []), openDataSection(election)],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
     jsonLd = {

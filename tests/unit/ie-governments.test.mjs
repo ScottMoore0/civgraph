@@ -137,7 +137,10 @@ test('GOV-08 department renames join the ministers’ titles: each cites its ord
   const doc = json('data/offices/offices.json');
   const ids = new Set(doc.offices.map((o) => o.id));
   assert.ok(doc.renames.length >= 80, `${doc.renames.length}`);
-  for (const r of doc.renames) {
+  // the one rename that is not a department's: the President of the Executive Council became the Taoiseach under the Constitution (w64-papers)
+  const taoiseach = doc.renames.filter((r) => r.to === 'taoiseach');
+  assert.deepEqual(taoiseach.map((r) => [r.from, r.date, r.citations[0]?.url]), [['ie-president-executive-council', '1937-12-29', 'https://www.irishstatutebook.ie/eli/cons/en/html']]);
+  for (const r of doc.renames.filter((x) => x.to !== 'taoiseach')) {
     assert.match(r.citations[0]?.url || '', /^https:\/\/www\.irishstatutebook\.ie\/eli\/\d{4}\/si\/\d+\/made\/en\/html$/, r.fromName);
     for (const id of [r.from, r.to]) if (id) assert.ok(ids.has(id), id);
   }

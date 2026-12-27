@@ -637,6 +637,12 @@ export default {
    "Ulster Third Way"
   ]
  ],
+ "spellingsUntil": [
+  [
+   "Protestant Unionist",
+   "1971-10-01"
+  ]
+ ],
  "printedForms": [
   [
    "DUP",

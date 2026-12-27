@@ -3,7 +3,8 @@
  * quoted when it holds a comma, a quote or a line break). A field that would start a spreadsheet
  * formula (an equals, plus, minus or at sign first) is written with a leading apostrophe, so a
  * downloaded list cannot run one
- * (Browse's list exports, 28 Nov 2026). Pure: the Workers and Node use it.
+ * (Browse's list exports, 28 Nov 2026). And read back, as the site's own CSV files are (parseCsv).
+ * Pure: the Workers, the pages and Node use it.
  */
 
 /**
@@ -25,4 +26,37 @@ export function csvField(value) {
  */
 export function toCsv(headers, rows) {
   return `${[headers, ...rows].map((row) => row.map(csvField).join(',')).join('\r\n')}\r\n`;
+}
+
+/**
+ * A CSV document read back: its header, and each row by column name. Quoted cells, doubled quotes, CRLF or LF.
+ * @param {unknown} text
+ */
+export function parseCsv(text) {
+  /** @type {string[][]} */
+  const records = [];
+  /** @type {string[]} */
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  const src = String(text || '').replace(/^﻿/, '');
+  for (let i = 0; i < src.length; i += 1) {
+    const c = src[i];
+    if (quoted) {
+      if (c === '"' && src[i + 1] === '"') { cell += '"'; i += 1; } else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && src[i + 1] === '\n') i += 1;
+      row.push(cell); cell = '';
+      if (row.some((v) => v !== '')) records.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some((v) => v !== '')) records.push(row);
+  const header = records.shift() || [];
+  const rows = records.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
+  return { header, rows };
 }

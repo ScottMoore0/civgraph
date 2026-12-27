@@ -247,6 +247,8 @@ function buildStvModel(summary, base) {
       return v === undefined || v === null || !Number.isFinite(v) ? null : v;
     });
   });
+  // The flow of votes cannot be drawn from a first count that is not all known.
+  if (sourceCandidates.some((c, i) => raw[i]?.[0] === null && (c.firstPrefs ?? null) === null)) return emptyModel(base);
   const lastRecorded = raw.map((row) => row.reduce((at, v, i) => (v !== null ? i : at), -1));
   /** @type {TransferCandidate[]} */
   const candidates = sourceCandidates.map((c, ci) => ({
