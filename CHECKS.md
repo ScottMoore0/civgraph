@@ -206,9 +206,10 @@ whose inputs fell outside a filter never ran (the `docs/**` gap, closed 2026-09-
 
 These run only when someone names them. They are not part of any gate.
 - **Map app browser scripts named for `/test2`.** `test:performance:test2`,
-  `test:performance:test2:cold`, `check:performance:test2:cold`, `test:visual:test2` and
-  `audit:test2:parity` measure or compare the live map app; they keep their old names until
-  the script renames (renames.csv).
+  `test:performance:test2:cold`, `check:performance:test2:cold` measure the live map app; they keep their old names
+  until the script renames (renames.csv). `test:visual:test2` runs `map-page-layout.spec.cjs`, which is also in
+  `test:browser:maps` (27 Dec 2026). `audit:test2:parity` compared the app with the Leaflet home page before the
+  change of October 2026; that page is archived, so the audit has nothing left to compare and cannot pass.
 - **Reports and curator tools.** `audit:test2:elections` (the blocking half is in
   `check:test2`), `catalogue:check`, `records:verify` (local),
   `monitor:test2:cdn` (network), `lint:strict`, `test:browser` (the whole Playwright

@@ -197,7 +197,7 @@ test('the root configs and the browser checks are checked under strict', async (
   const strict = await checkedFiles('tsconfig.pipeline-strict.json');
   for (const rel of ['eslint.config.mjs', 'config/playwright.config.cjs']) assert.ok(strict.includes(rel), `${rel} is in tsconfig.pipeline-strict.json`);
   const browser = await checkedFiles('tsconfig.pipeline-playwright.json');
-  for (const rel of ['scripts/check/browser/cold-load.mjs', 'scripts/check/browser/mobile-performance.mjs', 'scripts/check/browser/shell-visual.mjs']) assert.ok(browser.includes(rel), `${rel} is in tsconfig.pipeline-playwright.json`);
+  for (const rel of ['scripts/check/browser/cold-load.mjs', 'scripts/check/browser/mobile-performance.mjs']) assert.ok(browser.includes(rel), `${rel} is in tsconfig.pipeline-playwright.json`);
 });
 
 test('tsconfig.pipeline-playwright.json keeps the pipeline options under full strict, with the DOM library', () => {
