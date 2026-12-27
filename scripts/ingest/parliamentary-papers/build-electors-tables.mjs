@@ -25,6 +25,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { baronyStatistic, baronyTable } from './electors-by-barony.mjs';
+import { loansTable } from './lgb-loans.mjs';
 import { LGB_PAPERS, LGB_SUMS } from './lgb-reports.mjs';
 
 /** @typedef {{ area: string, page: string, figures: string[], note: string }} Line */
@@ -257,6 +258,8 @@ export function outputs(text) {
       entries.push(baronyStatistic({ ...year, csv: name, cite: paper.cite, basis: r.basis, source: sourceOf(paper, r.paper.slice(0, 4)), labels: LABELS, notes: map.notes }));
     }
   }
+  const loans = loansTable(readFileSync(path.join(REPO_ROOT, HERE, 'lgb-loans.txt'), 'utf8'));
+  files.set(`data/census/derived/ireland-1883-1897-sanitary-loans-${EDITION}.csv`, [loans.header, ...loans.rows].map((l) => l.map(cell).join(',')).join('\n') + '\n');
   files.set(ENTRIES, `${JSON.stringify({ dataEntries: entries }, null, 2)}\n`);
   return files;
 }
