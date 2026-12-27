@@ -135,6 +135,11 @@ function combined(areas, key, year, places) {
   return `${counts.filter((n) => n > 1).reduce((sum, n) => sum + n, 0)} of ${counts.reduce((sum, n) => sum + n, 0).toLocaleString('en-GB')} ${places}`;
 }
 
+/** The areas the map draws: 339 baronies, 2,422 civil parishes (an id drawn twice is one parish). */
+const DRAWN = { barony: 339, parish: 2422 };
+/** The areas with no figure, as "181 of 2,422 parishes". @param {'barony' | 'parish'} level @param {number} shown @param {string} places */
+export const blankOf = (level, shown, places) => `${(DRAWN[level] - shown).toLocaleString('en-GB')} of ${DRAWN[level].toLocaleString('en-GB')} ${places}`;
+
 /** @param {number} year @param {'barony' | 'parish'} level @param {string} csv @param {[string, string][]} noteFields */
 function statistic(year, level, csv, noteFields) {
   const barony = level === 'barony';
@@ -170,8 +175,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       writeFileSync(path.join(REPO_ROOT, csv), csvOf(lines));
       const missing = baronyAreas.filter((a) => Number(a.census) === year && a.shown !== 'yes').flatMap((a) => a.baronies.split(';')).map((key) => { const [county = '', barony = ''] = key.split('|'); return baronyName({ county, barony }); });
       entries.push(statistic(year, level, csv, level === 'barony'
-        ? [['combined', combined(baronyAreas, 'civ_fid', year, 'baronies')], ['notOnMap', missing.join('; ')]]
-        : [['combined', combined(parishAreas, 'area_id', year, 'parishes')]]));
+        ? [['combined', combined(baronyAreas, 'civ_fid', year, 'baronies')], ['blank', blankOf(level, lines.length - 1, 'baronies')], ['notOnMap', missing.join('; ')]]
+        : [['combined', combined(parishAreas, 'area_id', year, 'parishes')], ['blank', blankOf(level, lines.length - 1, 'parishes')]]));
       console.log(`${csv}: ${lines.length - 1} areas`);
     }
   }

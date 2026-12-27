@@ -261,7 +261,17 @@
     "label": "people known to be under 15 or not"
    },
    "noFigureNote": "Blank divisions have no confirmed figure.",
-   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
+   "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure.",
+   "noteFields": [
+    [
+     "blank",
+     "9 of 3,048 divisions"
+    ],
+    [
+     "againstPrinted",
+     "0.27 points lower on average"
+    ]
+   ]
   },
   {
    "id": "roi-1926-aged-65-returns-ded",
@@ -356,6 +366,16 @@
     "label": "people whose age is known"
    },
    "noFigureNote": "Blank divisions have no confirmed figure.",
+   "noteFields": [
+    [
+     "blank",
+     "27 of 3,048 divisions"
+    ],
+    [
+     "ageNotKnown",
+     "120,531 people"
+    ]
+   ],
    "legendNote": "Divisions are blank where the returns do not match the printed population, and some share one figure."
   }
  ]

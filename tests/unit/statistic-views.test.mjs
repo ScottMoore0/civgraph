@@ -56,6 +56,24 @@ test('printed figures that look wrong are fields and a small table, in the key a
   assert.ok(!statisticKeyHtml(stat).includes('statistic-note'));
 });
 
+test('a map that leaves areas blank says how many, and why, as the owner approved (27 Dec 2026)', () => {
+  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+  const entry = (part, id) => JSON.parse(read(`data/database/data-entries/${part}.json`)).dataEntries.find((e) => e.id === id);
+  const key = (part, id) => statisticKeyHtml({ ...stat, noteFacts: entry(part, id) });
+  for (const [part, id, field, value] of [
+    ['history-1821-1831', 'ireland-1821-population-density-parish', 'Blank', '181 of 2,422 parishes'],
+    ['history-1821-1831', 'ireland-1831-population-density-parish', 'Blank', '97 of 2,422 parishes'],
+    ['history-1659', 'ireland-1659-people-returned-parish', 'No return', 'Cavan, Galway, Mayo, Tyrone, Wicklow; parts of Cork and Meath'],
+    ['history-1926', 'roi-1926-aged-65-returns-ded', 'Age not known', '120,531 people'],
+    ['history-1926', 'roi-1926-under-15-returns-ded', 'Against the printed county figures', '0.27 points lower on average'],
+  ]) assert.ok(key(part, id).includes(`<dt>${field}</dt><dd>${value}</dd>`), `${id}: ${field}`);
+  // The count is the table's own: a parish with a figure has a row.
+  for (const id of ['ireland-1821-population-density-parish', 'ireland-1831-population-density-parish']) {
+    const { csv, noteFields } = entry('history-1821-1831', id);
+    assert.equal(noteFields.find(([field]) => field === 'blank')[1], `${2422 - parseCsv(read(csv)).rows.length} of 2,422 parishes`);
+  }
+});
+
 test('the 1961 rates beside the printed ones are worked out from the table', () => {
   const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
   const { noteTable } = JSON.parse(read('data/database/data-entries/census-seats.json')).dataEntries.find((e) => e.id === 'ni-1961-parliamentary-electors-stormont');

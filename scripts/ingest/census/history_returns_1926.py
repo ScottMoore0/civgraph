@@ -91,7 +91,7 @@ STATEMENT = {'label': 'The National Archives, Ireland, permission to reuse the 1
 WORDS = ['ded', 'irish free state', '1926']
 
 
-def statistics():
+def statistics(rows):
     """The words a reader sees are the 1911 maps', with the year changed; what is new is a draft in data/owner-wording.json."""
     def aged(slug, name, column, base, counted, words, topic, breaks, **rest):
         return entry(
@@ -99,6 +99,8 @@ def statistics():
             columns=['District', 'County', f'{column}_1926', base, 'Shown_with_1926', f'{column}_pct_1926'], keywords=[*words, *WORDS, 'national archives'], source=RETURNS, references=[STATEMENT],
             **{**CSV, 'provider': 'The National Archives, Ireland'}, topic=topic, topicLabel=f'{name} (early censuses)', theme='age', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
             numeratorColumn=f'{column}_1926', denominator={'column': base, 'label': counted}, noFigureNote='', **rest)
+    blank = lambda column: ['blank', f'{sum(r[column] in (None, "") for r in rows)} of {len(rows):,} divisions']
+    unknown = sum(int(r['Population_1926']) - int(r['Age_answered_1926']) for r in rows if r['Aged_65_and_over_pct_1926'] not in (None, ''))
     return [
         entry('roi-1926-population-density-ded', 'Population density 1926 (by District Electoral Division)', value='People_per_km2', label='People per km²',
               columns=['District', 'County', 'Population_1926', 'Acres', 'People_per_km2'], keywords=['population density', *WORDS], source=PRINT, **CSV, table='HCA25',
@@ -108,8 +110,11 @@ def statistics():
               topic='female-share-historic', topicLabel='Female population share (1926)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
               numeratorColumn='Females_1926', denominator={'column': 'Population_1926', 'label': 'people'}),
         aged('under-15', 'People aged under 15', 'Under_15', 'Under_15_or_not_1926', 'people known to be under 15 or not', ['age', 'children'], 'under-15-historic', [23, 26, 28, 30, 32, 35],
-             legendNote='Divisions are blank where the returns do not match the printed population, and some share one figure.'),
-        aged('aged-65', 'People aged 65 and over', 'Aged_65_and_over', 'Age_answered_1926', 'people whose age is known', ['age', 'older people'], 'aged-65-historic', [4, 6, 8, 10, 12, 15]),
+             legendNote='Divisions are blank where the returns do not match the printed population, and some share one figure.',
+             # The mean difference from the county figures of the printed census (w69-1926-all, 26 Dec 2026).
+             noteFields=[blank('Under_15_pct_1926'), ['againstPrinted', '0.27 points lower on average']]),
+        aged('aged-65', 'People aged 65 and over', 'Aged_65_and_over', 'Age_answered_1926', 'people whose age is known', ['age', 'older people'], 'aged-65-historic', [4, 6, 8, 10, 12, 15],
+             noteFields=[blank('Aged_65_and_over_pct_1926'), ['ageNotKnown', f'{unknown:,} people']]),
     ]
 
 
@@ -117,6 +122,6 @@ if __name__ == '__main__':
     rows = divisions(Path(os.environ['CIVGRAPH_CENSUS_1926_DIR']))
     write_csv(TABLE, rows)
     print('  no share under 15:', sum(r['Under_15_pct_1926'] is None for r in rows), '| none 65 and over:', sum(r['Aged_65_and_over_pct_1926'] is None for r in rows), '| neither:', sum(r['Under_15_or_not_1926'] is None and r['Age_answered_1926'] is None for r in rows))
-    made = statistics()
+    made = statistics(rows)
     OUT_ENTRIES.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT_ENTRIES.name}: {len(made)} statistics')

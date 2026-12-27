@@ -9,7 +9,7 @@
 
 /**
  * The labels. "Boundaries", "Not on the map" and "As printed" are lines the site already has;
- * "Calculated by Civgraph" and "Combined figure" are map.statistic_note.* of data/i18n/strings/app.txt (R10).
+ * the others are map.statistic_note.* of data/i18n/strings/app.txt (R10).
  */
 export const STATISTIC_NOTE_TEXT = Object.freeze({
   boundaries: 'Boundaries',
@@ -17,6 +17,10 @@ export const STATISTIC_NOTE_TEXT = Object.freeze({
   asPrinted: 'As printed',
   calculated: 'Calculated by Civgraph',
   combined: 'Combined figure',
+  blank: 'Blank',
+  noReturn: 'No return',
+  ageNotKnown: 'Age not known',
+  againstPrinted: 'Against the printed county figures',
 });
 
 /** @typedef {keyof typeof STATISTIC_NOTE_TEXT} NoteWord */

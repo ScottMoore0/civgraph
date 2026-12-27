@@ -49,6 +49,8 @@ NOT_POLL_TAX = '“My own point of view is that the Returns here printed are not
 CAUTION = '“in any use that may be made of these returns for the purpose of estimating the constituent elements of the population as regards countries of origin, the greatest caution, as Dr. Eoin MacNeill has intimated to me … is necessary.” (S. Pender, p. xviii)'
 # The cities and towns with a return of their own, which no barony's figure counts.
 TOWNS_APART = ['Bandon', 'Dublin city', 'Enniscorthy', 'Kilkenny city', 'Kinsale', 'Mallow', 'New Ross', 'Waterford city', 'Wexford', 'Youghal']
+PARISHES_DRAWN = 2422
+NO_RETURN = 'Cavan, Galway, Mayo, Tyrone, Wicklow; parts of Cork and Meath'
 BLANK = {'barony': 'Blank: no return', 'parish': 'Blank: no return, parish not named, or not matched'}
 MEASURES = [
     dict(topic='people-returned-1659', label='People returned about 1659', column='People_per_km2', value='People per km²', unit='density', domain=[0, 60], breaks=[2, 4, 6, 8, 10, 15, 25], note=f'{POLL_TAX} {NOT_POLL_TAX}', words=['population']),
@@ -65,8 +67,8 @@ PLACES = {
 COLUMN_LABELS = {'Barony_1659': 'As returned', 'Parish_1659': 'As returned', 'English_or_Scots': 'English or Scots', 'Settlers_headed': 'Headed in the book', 'Counted_with': 'Combined figure'}
 
 
-def statistics(combined):
-    """The entries. combined: how many of the map's areas share a figure, a kind ("118 of 256")."""
+def statistics(combined, parishes):
+    """The entries. combined: how many of the map's areas share a figure, a kind ("118 of 256"); parishes: how many parishes have a figure."""
     entries = []
     for m in MEASURES:
         for kind, p in PLACES.items():
@@ -77,7 +79,7 @@ def statistics(combined):
             entry.update(year=1659, topic=m['topic'], topicLabel=m['label'], theme='population', unit=m['unit'], ramp='viridis', domain=m['domain'], breaks=m['breaks'])
             entry.update({k: m[k] for k in ('numeratorColumn', 'denominator') if k in m})
             entry.update(legendNote=m['note'], noFigureNote=BLANK[kind])
-            entry['noteFields'] = [['combined', combined[kind]], *([['notOnMap', ', '.join(TOWNS_APART)]] if kind == 'barony' else [])]
+            entry['noteFields'] = [['combined', combined[kind]], *([['notOnMap', ', '.join(TOWNS_APART)]] if kind == 'barony' else [['blank', f'{PARISHES_DRAWN - parishes:,} of {PARISHES_DRAWN:,} parishes'], ['noReturn', NO_RETURN]])]
             entries.append(entry)
     return dict(dataEntries=entries)
 
@@ -350,7 +352,7 @@ def main():
     combined = {'barony': f'{sum(shared)} of {len(barony_rows)} baronies', 'parish': f'{sum(bool(r[9]) for r in parish_rows)} of {len(parish_rows)} parishes'}
     if len(set(by_unit) - set(joined_to)) != len(TOWNS_APART):
         raise SystemExit(f'towns returned apart: {sorted(set(by_unit) - set(joined_to))}')
-    size['history-1659.json'] = write(os.path.join(args.out, 'data/database/data-entries/history-1659.json'), json.dumps(statistics(combined), ensure_ascii=False, indent=1) + '\n')
+    size['history-1659.json'] = write(os.path.join(args.out, 'data/database/data-entries/history-1659.json'), json.dumps(statistics(combined, len(parish_rows)), ensure_ascii=False, indent=1) + '\n')
 
     # --- the full tables, matched or not ---
     out = lambda name, header, body: size.__setitem__(name, write_csv(os.path.join(args.out, FOLDER, name), header, body))

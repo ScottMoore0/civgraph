@@ -2,6 +2,7 @@
 writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-3/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
+import csv
 import json
 import os
 import re
@@ -53,6 +54,18 @@ def townlands(table):
 def book(year):
     """The book a census is read from: 1841 is in the book of 1851, 1861 to 1881 in that of 1891."""
     return 1851 if year <= 1851 else 1891 if year <= 1891 else year
+
+
+# The maps whose key counts the townlands left blank (the owner, 27 Dec 2026: "Show the blank areas and say how many there are").
+COUNTED_BLANK = ('ireland-1861-population-density-townland', 'ireland-1871-population-density-townland', 'ireland-1891-valuation-per-acre-townland')
+
+
+def with_blanks(made):
+    for item in made:
+        if item['id'] in COUNTED_BLANK:
+            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline=''))]
+            item['noteFields'] = [['blank', f"{sum(not f for f in figures):,} of {len(figures):,} townlands"]]
+    return made
 
 
 def townland_entries():
@@ -140,7 +153,7 @@ def index():
 
 
 if __name__ == '__main__':
-    made = townland_entries() + parish_entries()
+    made = with_blanks(townland_entries()) + parish_entries()
     OUT.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     (REPO / FOLDER / 'index.json').write_text(json.dumps({'counties': index()}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT.name}: {len(made)} entries')
