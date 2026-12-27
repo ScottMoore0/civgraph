@@ -1,0 +1,421 @@
+{
+  "dataEntries": [
+    {
+      "type": "data-entry",
+      "category": "data-population",
+      "description": "",
+      "logarithmic": false,
+      "geography": "pc-1885-ireland",
+      "joinKey": "C1885",
+      "csvKeyColumn": "Constituency",
+      "areaType": "Westminster constituency 1885",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "unit": "percent",
+      "ramp": "viridis",
+      "legendNote": "The boundaries are those of 1885.",
+      "id": "ireland-1881-catholic-westminster",
+      "slug": "ireland-1881-catholic-westminster",
+      "name": "Roman Catholics 1881 (by Westminster constituency, Ulster)",
+      "valueColumn": "Roman_Catholic_pct",
+      "valueLabel": "Roman Catholics (%)",
+      "tableColumns": [
+        "Geography",
+        "Population_1881",
+        "Roman_Catholic",
+        "Church_of_Ireland",
+        "Presbyterian",
+        "Methodist",
+        "Other",
+        "Not_stated",
+        "Page"
+      ],
+      "columnLabels": {
+        "Not_stated": "Information refused",
+        "Page": "Page in the paper"
+      },
+      "keywords": [
+        "census",
+        "historic",
+        "data",
+        "religion",
+        "roman catholics",
+        "constituency",
+        "westminster",
+        "ulster",
+        "1881"
+      ],
+      "table": "H.C. 1884-85 (335)",
+      "source": {
+        "title": "Return of the religious denominations of the population in each constituency formed in Ulster by the Redistribution of Seats Act, 1885 (H.C. 1884-85 (335), lxii, 339), pp. 2–3",
+        "url": "https://archive.org/details/op1251623-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "csv": "data/census/derived/ireland-1881-westminster-constituency-ulster-religion-2026-12-27.csv",
+      "year": 1881,
+      "topic": "roman-catholics-historic",
+      "topicLabel": "Roman Catholics (early censuses)",
+      "theme": "religion",
+      "domain": [
+        0,
+        100
+      ],
+      "breaks": [
+        10,
+        25,
+        50,
+        75,
+        90,
+        95,
+        99
+      ],
+      "numeratorColumn": "Roman_Catholic",
+      "denominator": {
+        "column": "Population_1881",
+        "label": "people"
+      },
+      "noteFields": [
+        [
+          "blank",
+          "68 of 101 constituencies"
+        ]
+      ]
+    },
+    {
+      "type": "data-entry",
+      "category": "data-population",
+      "description": "",
+      "logarithmic": false,
+      "geography": "pc-1885-ireland",
+      "joinKey": "C1885",
+      "csvKeyColumn": "Constituency",
+      "areaType": "Westminster constituency 1885",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "unit": "percent",
+      "ramp": "viridis",
+      "legendNote": "The boundaries are those of 1885.",
+      "id": "ireland-1881-churchofireland-westminster",
+      "slug": "ireland-1881-churchofireland-westminster",
+      "name": "Church of Ireland 1881 (by Westminster constituency, Ulster)",
+      "valueColumn": "Church_of_Ireland_pct",
+      "valueLabel": "Church of Ireland (%)",
+      "tableColumns": [
+        "Geography",
+        "Population_1881",
+        "Roman_Catholic",
+        "Church_of_Ireland",
+        "Presbyterian",
+        "Methodist",
+        "Other",
+        "Not_stated",
+        "Page"
+      ],
+      "columnLabels": {
+        "Not_stated": "Information refused",
+        "Page": "Page in the paper"
+      },
+      "keywords": [
+        "census",
+        "historic",
+        "data",
+        "religion",
+        "church of ireland",
+        "constituency",
+        "westminster",
+        "ulster",
+        "1881"
+      ],
+      "table": "H.C. 1884-85 (335)",
+      "source": {
+        "title": "Return of the religious denominations of the population in each constituency formed in Ulster by the Redistribution of Seats Act, 1885 (H.C. 1884-85 (335), lxii, 339), pp. 2–3",
+        "url": "https://archive.org/details/op1251623-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "csv": "data/census/derived/ireland-1881-westminster-constituency-ulster-religion-2026-12-27.csv",
+      "year": 1881,
+      "topic": "church-of-ireland-historic",
+      "topicLabel": "Church of Ireland (early censuses)",
+      "theme": "religion",
+      "domain": [
+        0,
+        100
+      ],
+      "breaks": [
+        1,
+        5,
+        10,
+        20,
+        30,
+        50
+      ],
+      "numeratorColumn": "Church_of_Ireland",
+      "denominator": {
+        "column": "Population_1881",
+        "label": "people"
+      },
+      "noteFields": [
+        [
+          "blank",
+          "68 of 101 constituencies"
+        ]
+      ]
+    },
+    {
+      "type": "data-entry",
+      "category": "data-population",
+      "description": "",
+      "logarithmic": false,
+      "geography": "pc-1885-ireland",
+      "joinKey": "C1885",
+      "csvKeyColumn": "Constituency",
+      "areaType": "Westminster constituency 1885",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "unit": "percent",
+      "ramp": "viridis",
+      "legendNote": "The boundaries are those of 1885.",
+      "id": "ireland-1881-presbyterian-westminster",
+      "slug": "ireland-1881-presbyterian-westminster",
+      "name": "Presbyterians 1881 (by Westminster constituency, Ulster)",
+      "valueColumn": "Presbyterian_pct",
+      "valueLabel": "Presbyterians (%)",
+      "tableColumns": [
+        "Geography",
+        "Population_1881",
+        "Roman_Catholic",
+        "Church_of_Ireland",
+        "Presbyterian",
+        "Methodist",
+        "Other",
+        "Not_stated",
+        "Page"
+      ],
+      "columnLabels": {
+        "Not_stated": "Information refused",
+        "Page": "Page in the paper"
+      },
+      "keywords": [
+        "census",
+        "historic",
+        "data",
+        "religion",
+        "presbyterians",
+        "constituency",
+        "westminster",
+        "ulster",
+        "1881"
+      ],
+      "table": "H.C. 1884-85 (335)",
+      "source": {
+        "title": "Return of the religious denominations of the population in each constituency formed in Ulster by the Redistribution of Seats Act, 1885 (H.C. 1884-85 (335), lxii, 339), pp. 2–3",
+        "url": "https://archive.org/details/op1251623-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "csv": "data/census/derived/ireland-1881-westminster-constituency-ulster-religion-2026-12-27.csv",
+      "year": 1881,
+      "topic": "presbyterians-historic",
+      "topicLabel": "Presbyterians (early censuses)",
+      "theme": "religion",
+      "domain": [
+        0,
+        100
+      ],
+      "breaks": [
+        1,
+        5,
+        10,
+        25,
+        50,
+        75
+      ],
+      "numeratorColumn": "Presbyterian",
+      "denominator": {
+        "column": "Population_1881",
+        "label": "people"
+      },
+      "noteFields": [
+        [
+          "blank",
+          "68 of 101 constituencies"
+        ]
+      ]
+    },
+    {
+      "type": "data-entry",
+      "category": "data-population",
+      "description": "",
+      "logarithmic": false,
+      "geography": "pc-1885-ireland",
+      "joinKey": "C1885",
+      "csvKeyColumn": "Constituency",
+      "areaType": "Westminster constituency 1885",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "unit": "percent",
+      "ramp": "viridis",
+      "legendNote": "The boundaries are those of 1885.",
+      "id": "ireland-1881-methodist-westminster",
+      "slug": "ireland-1881-methodist-westminster",
+      "name": "Methodists 1881 (by Westminster constituency, Ulster)",
+      "valueColumn": "Methodist_pct",
+      "valueLabel": "Methodists (%)",
+      "tableColumns": [
+        "Geography",
+        "Population_1881",
+        "Roman_Catholic",
+        "Church_of_Ireland",
+        "Presbyterian",
+        "Methodist",
+        "Other",
+        "Not_stated",
+        "Page"
+      ],
+      "columnLabels": {
+        "Not_stated": "Information refused",
+        "Page": "Page in the paper"
+      },
+      "keywords": [
+        "census",
+        "historic",
+        "data",
+        "religion",
+        "methodists",
+        "constituency",
+        "westminster",
+        "ulster",
+        "1881"
+      ],
+      "table": "H.C. 1884-85 (335)",
+      "source": {
+        "title": "Return of the religious denominations of the population in each constituency formed in Ulster by the Redistribution of Seats Act, 1885 (H.C. 1884-85 (335), lxii, 339), pp. 2–3",
+        "url": "https://archive.org/details/op1251623-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1885); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "csv": "data/census/derived/ireland-1881-westminster-constituency-ulster-religion-2026-12-27.csv",
+      "year": 1881,
+      "topic": "methodists-historic",
+      "topicLabel": "Methodists (early censuses)",
+      "theme": "religion",
+      "domain": [
+        0,
+        100
+      ],
+      "breaks": [
+        0.5,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "numeratorColumn": "Methodist",
+      "denominator": {
+        "column": "Population_1881",
+        "label": "people"
+      },
+      "noteFields": [
+        [
+          "blank",
+          "68 of 101 constituencies"
+        ]
+      ]
+    },
+    {
+      "type": "data-entry",
+      "category": "data-population",
+      "description": "",
+      "logarithmic": false,
+      "geography": "pc-1885-ireland",
+      "joinKey": "C1885",
+      "csvKeyColumn": "Constituency",
+      "areaType": "Westminster constituency 1885",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "unit": "percent",
+      "ramp": "viridis",
+      "legendNote": "The boundaries are those of 1885.",
+      "id": "ireland-1885-illiterate-voters-westminster",
+      "slug": "ireland-1885-illiterate-voters-westminster",
+      "name": "Illiterate voters 1885 (by Westminster constituency)",
+      "valueColumn": "Illiterate_voters_pct",
+      "valueLabel": "Illiterate voters, % of votes cast (calculated by Civgraph)",
+      "tableColumns": [
+        "Geography",
+        "Illiterate_voters_1885",
+        "Votes_cast_1885",
+        "Page",
+        "Note"
+      ],
+      "columnLabels": {
+        "Page": "Page in the paper"
+      },
+      "keywords": [
+        "historic",
+        "data",
+        "literacy",
+        "illiterate",
+        "voters",
+        "election",
+        "constituency",
+        "westminster",
+        "1885"
+      ],
+      "table": "H.C. 1886 (113)",
+      "source": {
+        "title": "Return showing the number of illiterate voters who recorded their votes at the last general election in Ireland (H.C. 1886 (113), lii, 619), pp. 1–5",
+        "url": "https://archive.org/details/op1251966-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1886); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "csv": "data/census/derived/ireland-1885-illiterate-voters-westminster-constituency-2026-12-27.csv",
+      "year": 1885,
+      "topic": "illiterate-voters",
+      "topicLabel": "Illiterate voters",
+      "theme": "population",
+      "domain": [
+        0,
+        60
+      ],
+      "breaks": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40
+      ],
+      "numeratorColumn": "Illiterate_voters_1885",
+      "denominator": {
+        "column": "Votes_cast_1885",
+        "label": "votes cast"
+      },
+      "noteFields": [
+        [
+          "blank",
+          "22 of 101 constituencies"
+        ]
+      ]
+    }
+  ]
+}
