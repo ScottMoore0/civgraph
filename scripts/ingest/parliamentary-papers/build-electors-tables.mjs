@@ -12,6 +12,7 @@
  *   = the totals printed under the columns
  *   ! column|why the printed total, or a printed line, is not the sum of its parts
  *
+ * A sum of money is 23.15.1 for £23 15s. 1d.; the files give it in pounds, 23.7542, which is exact to the penny.
  * "-" is a dash or nothing in the return (none), "." no figure printed, "?" one that could not be settled.
  * The run stops where a column does not add up to its printed total, or a line's classes to its electors, and
  * no "!" or note says why: so a misread figure cannot pass unseen, and a slip of the press is kept and named.
@@ -86,7 +87,13 @@ export function parseReturns(text) {
   return returns;
 }
 
-const number = (/** @type {string | undefined} */ f) => (f && /^\d+$/.test(f) ? Number(f) : 0);
+/** A figure as a number, and £ s. d. as pence. */
+const number = (/** @type {string | undefined} */ f) => {
+  const [, pounds, s, d] = f?.match(/^(\d+)(?:\.(\d+)\.(\d+))?$/) ?? [];
+  if (pounds === undefined) return 0;
+  return s === undefined ? Number(pounds) : Number(pounds) * 240 + Number(s) * 12 + Number(d);
+};
+const written = (/** @type {string} */ f) => (f === '-' ? '0' : /\.\d+\./.test(f) ? (number(f) / 240).toFixed(4) : f);
 /** The columns that are the sum of others on the line. @type {Record<string, string[]>} */
 const SUMS = {
   Land_acres: ['Land_rateable_acres', 'Land_exempt_acres'],
@@ -104,7 +111,7 @@ export function faults(r) {
     if (l.figures.length !== r.columns.length) out.push(`${r.table} ${l.area}: ${l.figures.length} figures for ${r.columns.length} columns`);
     if (seen.has(l.area)) out.push(`${r.table} ${l.area}: twice`);
     seen.add(l.area);
-    if (!l.figures.every((f) => /^(\d+|[-.?])$/.test(f))) out.push(`${r.table} ${l.area}: not a figure`);
+    if (!l.figures.every((f) => /^(\d+(\.1?\d\.1?\d)?|[-.?])$/.test(f))) out.push(`${r.table} ${l.area}: not a figure`);
     const at = (/** @type {string} */ column) => l.figures[r.columns.indexOf(column)];
     for (const [column, parts] of Object.entries(SUMS)) {
       // A part ending in "?" is one that not every year, or every province, has.
@@ -143,6 +150,9 @@ function classSum(r, l) {
 const cell = (/** @type {string} */ v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 const file = (/** @type {string} */ table, /** @type {string} */ kind) => `data/census/derived/ireland-${table}${kind}-${EDITION}.csv`;
 
+/** What the two parts of an area's name are, "Antrim / Doagh", where they are not a union and its county. @type {Record<string, string[]>} */
+const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'] };
+
 /** The tables as files: the county seats apart from the boroughs, since only the counties have a map. @param {Return} r @returns {{ file: string, header: string[], rows: string[][] }[]} */
 export function tablesOf(r) {
   const total = totalColumn(r);
@@ -152,11 +162,11 @@ export function tablesOf(r) {
     if (!paper) throw new Error(`${r.table} ${l.area}: no paper ${other ?? r.paper}`);
     const sum = classSum(r, l);
     const added = total >= 0 && l.figures[total] === '?' && sum !== null;
-    const figures = l.figures.map((f, i) => (added && i === total ? String(sum) : known(f) ? (f === '-' ? '0' : f) : ''));
+    const figures = l.figures.map((f, i) => (added && i === total ? String(sum) : known(f) ? written(f) : ''));
     return [...figures, page, [added ? 'No total printed: the classes added' : '', l.note].filter(Boolean).join('; '), r.basis, `${paper.cite}`, `https://archive.org/details/${paper.item}-1001`];
   };
   const rest = [...r.columns, 'Page', 'Note', 'Register', 'Paper', 'Scan'];
-  if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: ['Geography', r.areas === 'province-year-part' ? 'Year' : 'County', ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
+  if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: [...(PARTS[r.areas] ?? ['Geography', 'County']), ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
   if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: [r.areas.endsWith('year') ? 'Year' : 'Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
   const counties = r.lines.filter((l) => / county$/.test(l.area));
   const boroughs = r.lines.filter((l) => !/ county$/.test(l.area));

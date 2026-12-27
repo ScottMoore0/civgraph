@@ -15,6 +15,8 @@ export const LGB_PAPERS = Object.fromEntries(REPORTS.map(([year, item, nth, comm
   item, title: `Local Government Board for Ireland, ${nth} report`, cite: `Local Government Board for Ireland, ${nth} report, ${year} [C. ${command}]`,
 }]));
 
+const CAUSES = ['Age', 'Apoplexy', 'Asthma', 'Atrophy', 'Brain_disease', 'Cancer', 'Childbirth', 'Cholera', 'Consumption', 'Convulsions', 'Croup', 'Diarrhoea', 'Dropsy', 'Dysentery', 'Dyspepsia', 'Epilepsy', 'Fever', 'Gangrene', 'Heart_disease', 'Whooping_cough',
+  'Bowels', 'Kidneys', 'Liver', 'Lungs', 'Measles', 'Paralysis', 'Pleurisy', 'Rheumatism', 'Scarlet_fever', 'Scrofula', 'Smallpox', 'Ulcer', 'Other_diseases'];
 const PROVINCES = ['Ulster', 'Munster', 'Leinster', 'Connaught'];
 
 /** @type {Record<string, string[]>} */
@@ -30,6 +32,12 @@ export const LGB_SUMS = {
   ...Object.fromEntries(['at_start', 'new', 'treated'].map((w) => [`Hospital_cases_${w}`, ['Fever', 'Other', 'Injured'].map((c) => `${c}_cases_${w}`)])),
   School_receipts_pounds: ['From_union_pounds', 'Parliamentary_grant_pounds'],
   School_expenditure_pounds: ['Children_maintenance_pounds', 'Establishment_pounds', 'Loan_interest_pounds'],
+  Deaths_all_causes: CAUSES,
+  Night_lodgers: ['Night_lodgers_men', 'Night_lodgers_women', 'Night_lodgers_children'],
+  Night_lodgers_at_week_end: ['Men_at_week_end', 'Women_at_week_end', 'Children_at_week_end'],
+  ...Object.fromEntries(['Lunatics', 'Idiots'].flatMap((c) => [['men', 'women'], ['all']].flat().map((w) => [w === 'all' ? c : `${c}_${w}`, w === 'all' ? [`${c}_men`, `${c}_women`] : [`${c}_not_epileptic_${w}`, `${c}_epileptic_${w}`]]))),
+  Emigrants_1883: ['To_Canada_1883', 'To_Australia_1883', 'To_United_States_1883'],
+  Persons_emigrated: ['Persons_to_Canada', 'Persons_to_United_States', 'Persons_to_Australia'],
   Vaccinated_in_workhouses: ['Workhouse_successful', 'Workhouse_unsuccessful'],
   Vaccinated: ['Vaccinated_in_workhouses', 'Vaccinated_in_dispensary_districts'],
   Persons_relieved: ['In_workhouse', 'Outdoor', 'In_institutions'],
