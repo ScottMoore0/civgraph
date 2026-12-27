@@ -33,6 +33,7 @@ export const LGB_SUMS = {
   School_receipts_pounds: ['From_union_pounds', 'Parliamentary_grant_pounds'],
   School_expenditure_pounds: ['Children_maintenance_pounds', 'Establishment_pounds', 'Loan_interest_pounds'],
   Deaths_all_causes: CAUSES,
+  Authorised: ['Built', 'In_progress', 'Not_begun', 'Abandoned'],
   Night_lodgers: ['Night_lodgers_men', 'Night_lodgers_women', 'Night_lodgers_children'],
   Night_lodgers_at_week_end: ['Men_at_week_end', 'Women_at_week_end', 'Children_at_week_end'],
   ...Object.fromEntries(['Lunatics', 'Idiots'].flatMap((c) => [['men', 'women'], ['all']].flat().map((w) => [w === 'all' ? c : `${c}_${w}`, w === 'all' ? [`${c}_men`, `${c}_women`] : [`${c}_not_epileptic_${w}`, `${c}_epileptic_${w}`]]))),
