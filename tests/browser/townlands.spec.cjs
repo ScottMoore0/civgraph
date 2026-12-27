@@ -8,7 +8,7 @@ const { test, expect } = require('./helpers/no-tile-network.cjs');
 const FIXTURES = path.join(__dirname, '..', 'fixtures', 'townlands');
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/\/data\/census\/derived\/(townlands|townland-tables-5)\//, (route) => {
+  await page.route(/\/data\/census\/derived\/(townlands|townland-tables-6)\//, (route) => {
     const name = path.basename(new URL(route.request().url()).pathname);
     return route.fulfill({ body: readFileSync(path.join(FIXTURES, name), 'utf8'), contentType: name.endsWith('.json') ? 'application/json' : 'text/csv' });
   });

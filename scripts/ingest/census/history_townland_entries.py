@@ -1,5 +1,5 @@
 """The statistics of the townland and civil parish tables (history_townlands.py, history_parish_religion.py):
-writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-5/index.json.
+writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-6/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
 import csv
@@ -12,7 +12,7 @@ from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
-FOLDER = 'data/census/derived/townland-tables-5'
+FOLDER = 'data/census/derived/townland-tables-6'
 NI = ('antrim', 'armagh', 'down', 'fermanagh', 'londonderry', 'tyrone')
 COUNTIES = sorted((*NI, 'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin', 'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
                    'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan', 'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford',
@@ -22,6 +22,8 @@ YEARS = (1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911)
 BOOKS = (1851, 1891, 1901, 1911)
 # Two books the CSO's set lacks, in the University of Southampton's copies.
 ELSEWHERE = {('dublin', 1851): 'op1247341-1001', ('limerick', 1901): 'op1254512-1001'}
+# The Munster volume of 1891 in the University's copy: read where the CSO's lacks a page (Cork) or has it damaged (Clare, Limerick).
+SECOND_COPY = {('clare', 1891): 'op1252986-1001', ('cork', 1891): 'op1252986-1001', ('limerick', 1891): 'op1252986-1001'}
 ARCHIVE = 'https://archive.org/details/civgraph-cso-historical-reports'
 # Draft wording: data/owner-wording.json.
 # The notes under these maps (legendNote, noFigureNote) are written from the owner's approved patterns:
@@ -32,7 +34,7 @@ UNCLEAR_LABEL = {'Unclear': 'Figures not confirmed'}
 # The valuation maps' label, as the owner approved it (24 Dec 2026; data/owner-wording.json townland-valuation-label).
 VALUATION_LABEL = 'Rateable value, £ per acre a year'
 # The figures are the printed census's, published 1843 to 1913 under a Crown copyright long run out; only the figures are
-# taken from the scans of the books (the CSO's, CC BY 4.0, and the two Southampton copies in ELSEWHERE). So the census is
+# taken from the scans of the books (the CSO's, CC BY 4.0, and the Southampton copies in ELSEWHERE and SECOND_COPY). So the census is
 # the provider and the figures public domain, as the towns' figures (history_town_populations.py) and the Local Government Board's return of 1901 (w64-combined, 24 Dec 2026).
 # The licence's name as the owner approved it (24 Dec 2026, number 139): data/owner-wording.json (townland-licence).
 PROVIDER = 'Census of Ireland'
@@ -149,6 +151,9 @@ def index():
                 url = f'https://archive.org/download/{item}/{item}.pdf'
             # Cork and Tipperary are two books each in 1851, and King's and Queen's County were found elsewhere: no link.
             mine[str(year)] = {'title': f'Census of Ireland {year}, {OLD_NAMES.get(county, "County " + name)}', **({'url': url} if url else {})}
+            if (county, year) in SECOND_COPY:
+                item = SECOND_COPY[(county, year)]
+                mine[f'{year}b'] = {'title': mine[str(year)]['title'], 'url': f'https://archive.org/download/{item}/{item}.pdf'}
         out[county] = {'name': name, 'map': f'{county}-townlands', 'books': mine}
     return out
 

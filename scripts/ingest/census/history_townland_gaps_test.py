@@ -157,6 +157,12 @@ class Gaps(unittest.TestCase):
             T.one_line_held_twice({'1891': rows})
             self.assertEqual(sum(r.id == '1' for r in rows), kept)
 
+    def test_a_line_read_in_a_second_copy_cites_that_copy(self):
+        held, second, other = (T.Row.by_eye('1891', 'gap1', '1', 'Court', 'Kildimo', page, {}) for page in (47, 48, 9))
+        second.copy_page, other.printed_in = 588, 'clare'
+        self.assertEqual(T.pages_of('limerick', '1891', [held, second]), '1891:47 1891b:588')
+        self.assertEqual(T.pages_of('limerick', '1891', [other]), '1891@clare:9')
+
     def test_acres_cut_a_row_out_are_given_back(self):
         def line(book, y, i, area, people=9):
             r = T.Row.by_eye(book, 'sheet', i, 'Drumogher', 'Armagh', 24, {'area': (area, False), 'val': ((341, 10, 0), False), 'p1891': (people, False)})

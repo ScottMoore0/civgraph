@@ -11,7 +11,8 @@ page and y say which line of the program's; a line read by eye has no y, and is 
 where the line was found to be that townland's by its printed name with its parish or the acres another book prints for the
 townland, never by its name alone; `parts` where the townland is printed in several lines. `readings` are further readings by eye, each made without sight of any other. `in_note`: the
 book prints a letter for the cell and gives one figure with another place's in a note. `new`: the program has no such line;
-`printed_in` names the county in whose book it stands, where that is another.
+`printed_in` names the county in whose book it stands, where that is another; `copy_page` is its page in the second copy of
+the book, where the first lacks the page or has it damaged.
 `misprint`: the measures read rightly but misprinted, as the other books and the map show: the figure is marked unclear.
 So is one figure printed for the townland's parts in two parishes, which the map draws apart. `why` says which.
 `unsettled`: measures looked at again whose print cannot be made out for certain: marked unclear too.
@@ -86,7 +87,7 @@ def take(folder, slug, books, gaz, n, by_eye):
             n['gaps: lines of the program taken off, cut a row out'] += len(out)
         if x.get('new'):
             r = by_eye(book, 'gap1', i, x['label'], x.get('parish', ''), x['page'], {}, x.get('sheet'))
-            r.reads, r.printed_in = {}, x.get('printed_in', '')
+            r.reads, r.printed_in, r.copy_page = {}, x.get('printed_in', ''), x.get('copy_page', 0)
             rows.append(r)
             n['gaps: lines the program does not have'] += 1
         else:

@@ -70,6 +70,13 @@ test('a townland whose county boundary has moved cites the other county\'s book'
   assert.deepEqual([second.book, second.pages.map((p) => p.url)], ['1891 (County Galway)', ['https://example.org/galway.pdf#page=52', 'https://example.org/galway.pdf#page=53']]);
 });
 
+test('a page read in a second copy of a book links to that copy', () => {
+  const county = { name: 'Cork', map: '', books: { 1891: { title: 'Census of Ireland 1891, County Cork', url: 'https://example.org/a.pdf' }, '1891b': { title: 'Census of Ireland 1891, County Cork', url: 'https://example.org/b.pdf' } } };
+  const [first, second] = sourcePages({ Pages: '1891:141 1891b:266' }, county);
+  assert.deepEqual([first.book, first.pages[0].url], ['1891', 'https://example.org/a.pdf#page=141']);
+  assert.deepEqual([second.book, second.title, second.pages], ['1891', 'Census of Ireland 1891, County Cork', [{ page: '266', url: 'https://example.org/b.pdf#page=266' }]]);
+});
+
 test('the years two census books print differently are named', () => {
   assert.deepEqual(bookDifferences({ Books_differ: '1861: 7 in the 1891 book, 8 in the 1881 book; 1871: 89 in the 1891 book, 99 in the 1881 book' }),
     [{ year: '1861', book: '1891', people: 7 }, { year: '1861', book: '1881', people: 8 }, { year: '1871', book: '1891', people: 89 }, { year: '1871', book: '1881', people: 99 }]);

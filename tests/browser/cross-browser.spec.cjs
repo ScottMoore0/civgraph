@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ response: answer, headers: { ...without(answer.headers(), 'content-encoding', 'content-length'), 'access-control-allow-origin': '*' } });
   });
   await page.route(/photon\.komoot\.io|nominatim/, (route) => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
-  await page.route(/\/data\/census\/derived\/(townlands|townland-tables-5)\//, (route) => {
+  await page.route(/\/data\/census\/derived\/(townlands|townland-tables-6)\//, (route) => {
     const name = path.basename(new URL(route.request().url()).pathname);
     return route.fulfill({ body: fs.readFileSync(path.join(FIXTURES, name), 'utf8'), contentType: name.endsWith('.json') ? 'application/json' : 'text/csv' });
   });

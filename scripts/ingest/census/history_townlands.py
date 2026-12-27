@@ -1,4 +1,4 @@
-"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-5/<county>-<table>.csv,
+"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-6/<county>-<table>.csv,
 table = people, houses, land or about (males and females, barony, and the
 printed pages), one row a townland of the site's townland maps.
 
@@ -125,6 +125,7 @@ class Row:
         self.houses_by_eye = set()        # the years whose houses two readers made out alike
         self.acres_with_another, self.book_of_1881, self.paired = False, {}, False
         self.printed_in, self.partial, self.sound = '', False, False
+        self.copy_page = 0      # its page in the second copy of the book, where the line was read there
         self.nil = set()        # the years whose dot was read by eye as nobody
         self.misprint = set()   # the measures the book itself misprints (history_townland_gaps.py): shown, never sure
         self.beside_name = set()    # acres or valuation read by eye beside the townland's own printed name (history_townland_gaps.py)
@@ -1831,11 +1832,13 @@ def one_line_read_twice(r, i, name, cells):
 
 
 def pages_of(slug, book, lines):
-    """'1891:12+13', or '1891@galway:12' where the lines are in another county's book."""
+    """'1891:12+13', '1891@galway:12' where the lines are in another county's book, '1891b:266' where they were read in the
+    second copy of the book (history_townland_entries.py, SECOND_COPY)."""
     out = collections.defaultdict(set)
     for r in lines:
-        out[r.printed_in or slug].add(r.page + PAGE_SHIFT.get((r.printed_in or slug, book), 0))
-    return ' '.join(f'{book}{"" if c == slug else "@" + COUNTIES.get(c, c).lower()}:{"+".join(map(str, sorted(pages)))}' for c, pages in out.items())
+        county = r.printed_in or slug
+        out[county, 'b' if r.copy_page else ''].add(r.copy_page or r.page + PAGE_SHIFT.get((county, book), 0))
+    return ' '.join(f'{book}{copy}{"" if c == slug else "@" + COUNTIES.get(c, c).lower()}:{"+".join(map(str, sorted(pages)))}' for (c, copy), pages in out.items())
 
 
 def unsettled(slug, own, tables):
