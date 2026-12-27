@@ -45,6 +45,7 @@ import re
 import runpy
 import subprocess
 import sys
+import threading
 from urllib.parse import parse_qs, unquote
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -60,27 +61,36 @@ CATALOGUE_VIEWS = {'pane': 'catalogue.json', 'places': 'places.json', 'people': 
 PANE_SPLIT = {'pane-core': 'catalogue-core.json', 'contests': 'contests.json', 'map-notes': 'map-notes.json'}
 
 
+_PANE_SPLIT_LOCK = threading.Lock()
+
+
 def _pane_split_file(view):
-    """The file of a part of the pane (?view=pane-core, contests or map-notes), made from catalogue.json."""
+    """The file of a part of the pane (?view=pane-core, contests or map-notes), made from catalogue.json.
+    One request makes the files while the others wait, and each appears only when it is whole: a
+    browser that asked meanwhile used to get half a file and draw no catalogue (27 Dec 2026)."""
     whole = os.path.join(REPO, 'data', 'catalogue', 'catalogue.json')
     out_dir = os.path.join(REPO, 'tmp', 'catalogue-split')
-    out = os.path.join(out_dir, PANE_SPLIT[view])
-    try:
-        if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(whole):
-            return out
-        with open(whole, encoding='utf-8') as f:
-            doc = json.load(f)
-    except OSError:
-        return None
-    index, texts = doc.pop('contestIndex', {}), doc.pop('electionTexts', {})
-    notes = {map_id: record.pop('note') for map_id, record in doc.get('maps', {}).items() if 'note' in record}
-    version = doc.get('schemaVersion', 1)
-    parts = {'pane-core': doc, 'contests': {'schemaVersion': version, 'contestIndex': index, 'electionTexts': texts}, 'map-notes': {'schemaVersion': version, 'notes': notes}}
-    os.makedirs(out_dir, exist_ok=True)
-    for name, part in parts.items():
-        with open(os.path.join(out_dir, PANE_SPLIT[name]), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(json.dumps(part, ensure_ascii=False, separators=(',', ':')) + '\n')
-    return out
+    outs = {name: os.path.join(out_dir, file) for name, file in PANE_SPLIT.items()}
+    with _PANE_SPLIT_LOCK:
+        try:
+            made = os.path.getmtime(whole)
+            if all(os.path.exists(out) and os.path.getmtime(out) >= made for out in outs.values()):
+                return outs[view]
+            with open(whole, encoding='utf-8') as f:
+                doc = json.load(f)
+        except OSError:
+            return None
+        index, texts = doc.pop('contestIndex', {}), doc.pop('electionTexts', {})
+        notes = {map_id: record.pop('note') for map_id, record in doc.get('maps', {}).items() if 'note' in record}
+        version = doc.get('schemaVersion', 1)
+        parts = {'pane-core': doc, 'contests': {'schemaVersion': version, 'contestIndex': index, 'electionTexts': texts}, 'map-notes': {'schemaVersion': version, 'notes': notes}}
+        os.makedirs(out_dir, exist_ok=True)
+        for name, part in parts.items():
+            half = f'{outs[name]}.{os.getpid()}'  # its own name, for a second server on the same files
+            with open(half, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(json.dumps(part, ensure_ascii=False, separators=(',', ':')) + '\n')
+            os.replace(half, outs[name])
+    return outs[view]
 
 
 def _rewrites():
