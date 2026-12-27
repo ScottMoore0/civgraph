@@ -26,6 +26,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { openSqliteHandle } from '@civgraph/storage/node';
+import { withRecords, written } from './fixes-text.mjs';
 
 const BATCH = 'parliamentary-returns-2026-12-25';
 const READ = '2026-12-25';
@@ -175,9 +176,6 @@ export function joined(record, row) {
   };
 }
 
-/** A record as source-checked-fixes.json writes it. @param {unknown} record */
-const written = (record) => JSON.stringify(record, null, 2).replace(/^/gm, '    ');
-
 /** The electorate each contest shows in a records build. @param {string} file @returns {Map<string, number | null>} */
 function shownIn(file) {
   const db = openSqliteHandle(file, { readOnly: true });
@@ -189,24 +187,8 @@ function shownIn(file) {
   }
 }
 
-/**
- * The corrections file with this batch's note and records put in, the rest of its text as it was: its
- * accents are written two ways, so writing the whole of it anew would touch thousands of other lines.
- * @param {string} text @param {ReturnType<typeof fill>[]} fills
- */
-export function withFills(text, fills) {
-  const own = `    {\n      "batch": ${JSON.stringify(BATCH)},`;
-  let out = text.split('\n').filter((line) => !line.startsWith(`    ${JSON.stringify(BATCH)}: `)).join('\n');
-  for (let at = out.indexOf(own); at >= 0; at = out.indexOf(own)) {
-    const end = out.indexOf('\n    }', at) + '\n    }'.length;
-    out = out[end] === ',' ? out.slice(0, at) + out.slice(end + 2) : out.slice(0, at).replace(/,\n$/, '\n') + out.slice(end + 1);
-  }
-  const block = fills.map(written).join(',\n');
-  out = out.replace(/^  "batches": \{\n/m, (open) => `${open}    ${JSON.stringify(BATCH)}: ${JSON.stringify(FILLS_NOTE)},\n`);
-  const close = out.lastIndexOf('\n  ]\n}');
-  if (close < 0 || out[close - 1] !== '}') throw new Error('source-checked-fixes.json: its last record was not found');
-  return `${out.slice(0, close)},\n${block}${out.slice(close)}`;
-}
+/** The corrections file with this batch's note and records put in. @param {string} text @param {ReturnType<typeof fill>[]} fills */
+export const withFills = (text, fills) => withRecords(text, BATCH, FILLS_NOTE, fills);
 
 function main() {
   const at = process.argv.indexOf('--records');
