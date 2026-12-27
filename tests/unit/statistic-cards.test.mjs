@@ -171,6 +171,13 @@ test('a card of nothing but the most common offers one category from the card it
   assert.deepEqual(shows.map((o) => [o.id, o.label]), [['oil', 'One category'], ['heating', 'Most common: Central Heating']]);
 });
 
+test('a lone average is named where its card has other figures, and not where it has none', () => {
+  const rooms = [{ id: 'crowded', at: [0, '2021', 0, 0], measure: 0 }, { id: 'rooms', at: [0, '2001', 1, 0], measure: 1 }];
+  const shows = (items, kinds) => statisticChoices(items, AREAS, 'rooms', ['Crowded', 'Average rooms'], { shows: kinds, name: 'Persons Per Room' }).shows.map((o) => o.label);
+  assert.deepEqual(shows(rooms, [0, 2]), ['Average']);
+  assert.deepEqual(shows([{ ...rooms[1], measure: 0 }], [2]), []);
+});
+
 test('the kind shown holds when the place, year or area changes, and its menu of measures lists its kind only', () => {
   const c = shown('most-ni');
   assert.deepEqual([c.places[1].id, c.years.map((y) => y.id), c.measures], ['most-roi', ['most-ni', 'most-ni-01'], []]);

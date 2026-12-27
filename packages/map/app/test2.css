@@ -993,6 +993,12 @@ body.test2-election-pane-resizing * {
   border-radius: 2px;
 }
 
+/* A long name goes on under its first word, not under the square. */
+#featureInfo :has(> .feature-info__swatch) {
+  padding-left: 16px;
+  text-indent: -16px;
+}
+
 #featureInfo .feature-info__statistic-source {
   margin: 4px 0 6px;
   color: var(--color-text-muted);

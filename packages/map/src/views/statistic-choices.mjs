@@ -145,7 +145,7 @@ export function statisticChoices(items, areas, id, measures = [], { shows = [], 
 /**
  * What the Show menu offers for the statistic shown: each kind of figure its card, or one that
  * answers the same question, has for the same place, year and area. None where there is only one,
- * unless that is the most common category, which the reader has to be told.
+ * unless the reader has to be told what it is: the most common category, or an average in a card of other figures.
  * @param {StatisticItem} chosen @param {StatisticVersion} own its card @param {StatisticVersion[]} versions
  * @returns {ChoiceOption[]}
  */
@@ -161,7 +161,8 @@ function showOptions(chosen, own, versions) {
     const item = card === own && there.includes(chosen) ? chosen : least(there, (x) => [measureOf(x)]);
     return item ? [{ id: item.id, label: show && versions.length ? `${label}: ${card.name}` : label, short: label }] : [];
   }));
-  return options.length > 1 || showOf(own, chosen) === 1 ? options : [];
+  const kind = showOf(own, chosen);
+  return options.length > 1 || kind === 1 || (kind === 2 && own.items.some((item) => showOf(own, item) !== 2)) ? options : [];
 }
 
 /**

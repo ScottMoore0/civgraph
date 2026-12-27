@@ -187,7 +187,8 @@ function seriesRow(id, name, parts) {
   for (const part of parts) {
     const from = row.measures.length;
     row.topics.push({ id: part.id, name: part.name, from, scope: part.scope || '', ...(part.aliases?.length ? { aliases: part.aliases } : {}), ...(part.versions ? { versions: part.versions } : {}) });
-    row.measures.push(...(part.measures || [part.name]));
+    // A topic of the most common category alone says so ("Citizenship: Most common").
+    row.measures.push(...(part.measures || [part.shows?.[0] === 1 ? 'Most common' : part.name]));
     for (const [old, i] of Object.entries(part.formerly || {})) row.formerly[old] = from + i;
     for (const [i, show] of Object.entries(part.shows || {})) row.shows = { ...row.shows, [from + Number(i)]: show };
     for (const m of part.members) {

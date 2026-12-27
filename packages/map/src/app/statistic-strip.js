@@ -68,11 +68,14 @@ function fitLine(item, twoLines) {
       // The name keeps the 64 px it has, or its own width where that is less.
       const words = /** @type {HTMLElement[]} */ ([...item.querySelectorAll('.test2-statistic-strip__name > *')]);
       item.style.setProperty('--name', `${Math.min(64, Math.max(...words.map((word) => word.offsetWidth)))}px`);
+      // Where the menus end, not their scrollWidth: Safari counts a select's own width in it, which nobody sees.
+      const inside = () => [...menus.children].every((menu) => menu.getBoundingClientRect().right <= menus.getBoundingClientRect().right + 0.5)
+        && texts.every((text) => text.scrollWidth <= text.clientWidth);
       const lowest = () => {
         let best = { layout: 'own', height: Infinity };
         for (const layout of ['close', 'under', 'own']) {
           item.dataset['menus'] = layout;
-          const whole = fitKey(item, twoLines) && menus.scrollWidth <= menus.clientWidth;
+          const whole = fitKey(item, twoLines) && inside();
           if (whole && item.offsetHeight < best.height) best = { layout, height: item.offsetHeight };
         }
         return best;
