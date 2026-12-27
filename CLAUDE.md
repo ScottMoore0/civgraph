@@ -5,6 +5,28 @@
 Nothing is pushed, deployed or published without the owner's explicit approval in
 chat. Commit locally, then stop and ask.
 
+## Central index of sources (crucial, apply always)
+
+Keeping the central index accurate, fully detailed and up to date is crucial and
+essential. The owner has said he cannot stress this enough. It is private:
+`.claude/holdings/sources.json`, with the item lists in `.claude/holdings/items/`.
+
+- **Same step, not later.** Whenever a source is found, named by someone, obtained,
+  read, extracted, put on the site or ruled out, write it in the index in that step.
+- **Item by item.** A collection's entry lists every item in it: title, date, address,
+  held or not, where each copy is, how far it has been read, and what it feeds. A
+  count such as "116 papers" is not enough.
+- **Check it first.** Before downloading, requesting or scanning anything, or asking the
+  owner to approve that, search the index and its item lists by title and by item number.
+- **Record what is not held too**, with where it could be got and what it would settle.
+- **Accurate.** Take what is held from the files on disk, not from memory. Correct a wrong
+  or stale entry as soon as it is noticed.
+- **Work is not done until its sources are in.** Say this in every helper's brief, and
+  check the entries before calling the job finished.
+
+Change it only through `updateMaster` (`scripts/lib/holdings-write.mjs`), then run
+`npm run holdings:check`. Never commit, upload or publish the index or its item lists.
+
 ## Architecture rules (apply always)
 
 - Before writing or moving code, read `docs/ARCHITECTURE-RULES.md` (15 rules, each naming the check that holds it); `npm run check:architecture` runs the mechanical ones.
