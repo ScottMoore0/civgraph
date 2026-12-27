@@ -231,7 +231,7 @@ function statistic(r, counties) {
 }
 
 /** Every table read, as text. */
-export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt', 'lgb-dispensary-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
 
 /** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {
