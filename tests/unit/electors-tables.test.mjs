@@ -53,3 +53,24 @@ test('ELTAB-05 the parts of the unions in two or more counties add up to each un
   const wrong = text.replace('Ardee / Louth|2|65909 31 ', 'Ardee / Louth|2|65909 32 ');
   assert.deepEqual(parseReturns(wrong).flatMap(faults), ['1872-union-county-parts Ardee / Louth Land_acres: adds to 65941, 65940 printed', '1872-union-county-parts Land_exempt_acres: adds to 39, 38 printed']);
 });
+
+test('ELTAB-06 every poor relief table of the Local Government Board adds up line by line and province by province', () => {
+  const years = returns.filter((r) => /-poor-relief-union$/.test(r.table));
+  assert.deepEqual(years.map((r) => [r.year, r.lines.length, r.totals.length]), [
+    [1882, 163, 4], [1883, 163, 4], [1884, 163, 4], [1885, 163, 4], [1886, 162, 4], [1887, 161, 4], [1889, 161, 4],
+    [1890, 160, 4], [1891, 160, 4], [1892, 159, 4], [1893, 159, 4], [1894, 159, 4], [1895, 159, 4], [1896, 159, 4],
+  ]);
+  const wrong = text.replace('Antrim / Antrim|228-235|', 'Antrim / Antrim|228-235|9');
+  assert.equal(parseReturns(wrong).flatMap(faults).length, 2);
+});
+
+test('ELTAB-07 the workhouses held in the year what their unions together report, and a line from an earlier report is cited to it', () => {
+  const year = table('1859-1896-workhouse-admissions-year');
+  for (const r of returns.filter((t) => /-poor-relief-union$/.test(t.table))) {
+    const ireland = r.totals.reduce((n, [, workhouse]) => n + Number(workhouse), 0);
+    assert.equal(String(ireland), year.lines.find((l) => l.area === String(r.year))?.figures[8], String(r.year));
+  }
+  const file = String(outputs(text).get('data/census/derived/ireland-1859-1896-workhouse-admissions-year-2026-12-27.csv')).split('\n');
+  assert.match(String(file.find((l) => l.startsWith('1859,'))), /,7,.*eleventh report, 1883 \[C\. 3581\]/);
+  assert.match(String(file.find((l) => l.startsWith('1896,'))), /,10,.*twenty-fifth report, 1897 \[C\. 8599\]/);
+});

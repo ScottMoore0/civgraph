@@ -13,8 +13,9 @@ export default definePlugin({
     { id: 'uk-pp-ireland-electors', title: 'Parliamentary Papers: returns of electors in Ireland', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
     { id: 'uk-pp-ireland-eppi', title: 'Parliamentary Papers on Ireland (EPPI series)', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
     { id: 'uk-pp-ireland-eppi-2', title: 'Parliamentary Papers on Ireland (EPPI series): rest of the worklist', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
+    { id: 'lgb-ireland-reports-1883-1897', title: 'Annual reports of the Local Government Board for Ireland, 1883 to 1897', publisher: 'Local Government Board for Ireland', rights: 'facts-with-citation', note: TERMS },
   ],
-  data: ['electors-returns.csv', 'electors-tables.txt', 'union-tables.txt', 'electors-baronies.csv', 'voters-returns.csv', 'ulster-seats-1881.csv', 'illiterate-voters-1885.csv'],
+  data: ['electors-returns.csv', 'electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt', 'electors-baronies.csv', 'voters-returns.csv', 'ulster-seats-1881.csv', 'illiterate-voters-1885.csv'],
   inputs: { recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the electorate each contest shows' } },
   steps: {
     'electors-1833-84': {

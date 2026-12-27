@@ -3,11 +3,12 @@
 /**
  * The House of Commons returns of electors in Ireland, 1825 to 1884, as tables, and the county figures as statistics.
  *
- * union-tables.txt holds, in the same form, the returns on the poor law unions, which have no map of their own here.
+ * union-tables.txt holds, in the same form, the returns on the poor law unions, which have no map of their own here,
+ * and lgb-tables.txt the poor relief tables of the Local Government Board.
  * electors-tables.txt holds every table as read from the page images, one block a table:
  *
  *   # table|year|areas|paper|what the electors were|its columns
- *   Area|page|a figure a column|note
+ *   Area|page|a figure a column|note      (page is paper@page where the line is from another paper than the table)
  *   = the totals printed under the columns
  *   ! column|why the printed total, or a printed line, is not the sum of its parts
  *
@@ -23,6 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { baronyStatistic, baronyTable } from './electors-by-barony.mjs';
+import { LGB_PAPERS, LGB_SUMS } from './lgb-reports.mjs';
 
 /** @typedef {{ area: string, page: string, figures: string[], note: string }} Line */
 /** @typedef {{ table: string, year: number, areas: string, paper: string, basis: string, columns: string[], lines: Line[], totals: string[][], slips: Map<string, string> }} Return */
@@ -52,6 +54,7 @@ export const PAPERS = {
   '1860-128': { item: 'op1248367', title: 'Returns relating to the electors of the counties, cities and boroughs of Ireland', cite: 'H.C. 1860 (128), lv, 261' },
   '1872-399': { item: 'op1249892', title: 'Return of unions and electoral divisions in Ireland which extend into two or more counties; map', cite: 'H.C. 1872 (399), li, 827' },
   '1874-45': { item: 'op1250128', title: 'Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland', cite: 'H.C. 1874 (45), liii, 557' },
+  ...LGB_PAPERS,
   '1884-164': { item: 'op1251800', title: 'Return of the population, area, valuation, voters and holdings of the counties and boroughs of Ireland', cite: 'H.C. 1884 (164), lxii, 221' },
 };
 
@@ -89,6 +92,7 @@ const SUMS = {
   Land_acres: ['Land_rateable_acres', 'Land_exempt_acres'],
   Total_area_acres: ['Land_acres', 'Water_acres'],
   Valuation_pounds: ['Land_rateable_pounds', 'Land_exempt_pounds', 'Buildings_rateable_pounds', 'Buildings_exempt_pounds', 'Other_rateable_pounds', 'Other_exempt_pounds'],
+  ...LGB_SUMS,
 };
 const known = (/** @type {string | undefined} */ f) => f !== undefined && f !== '?' && f !== '.';
 
@@ -139,17 +143,19 @@ const file = (/** @type {string} */ table, /** @type {string} */ kind) => `data/
 
 /** The tables as files: the county seats apart from the boroughs, since only the counties have a map. @param {Return} r @returns {{ file: string, header: string[], rows: string[][] }[]} */
 export function tablesOf(r) {
-  const paper = /** @type {{ item: string, title: string, cite: string }} */ (PAPERS[r.paper]);
   const total = totalColumn(r);
   const row = (/** @type {Line} */ l) => {
+    const [page = '', other] = l.page.split('@').reverse();
+    const paper = PAPERS[other ?? r.paper];
+    if (!paper) throw new Error(`${r.table} ${l.area}: no paper ${other ?? r.paper}`);
     const sum = classSum(r, l);
     const added = total >= 0 && l.figures[total] === '?' && sum !== null;
     const figures = l.figures.map((f, i) => (added && i === total ? String(sum) : known(f) ? (f === '-' ? '0' : f) : ''));
-    return [...figures, l.page, [added ? 'No total printed: the classes added' : '', l.note].filter(Boolean).join('; '), r.basis, `${paper.cite}`, `https://archive.org/details/${paper.item}-1001`];
+    return [...figures, page, [added ? 'No total printed: the classes added' : '', l.note].filter(Boolean).join('; '), r.basis, `${paper.cite}`, `https://archive.org/details/${paper.item}-1001`];
   };
   const rest = [...r.columns, 'Page', 'Note', 'Register', 'Paper', 'Scan'];
   if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: ['Geography', 'County', ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
-  if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: ['Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
+  if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: [r.areas === 'year' ? 'Year' : 'Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
   const counties = r.lines.filter((l) => / county$/.test(l.area));
   const boroughs = r.lines.filter((l) => !/ county$/.test(l.area));
   const name = (/** @type {Line} */ l) => l.area.replace(/ county$/, '');
@@ -213,7 +219,7 @@ function statistic(r, counties) {
 }
 
 /** Every table read, as text. */
-export const readTables = () => ['electors-tables.txt', 'union-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
+export const readTables = () => ['electors-tables.txt', 'union-tables.txt', 'lgb-tables.txt'].map((name) => readFileSync(path.join(REPO_ROOT, HERE, name), 'utf8')).join('\n');
 
 /** Every file this step writes. @param {string} text the tables read */
 export function outputs(text) {
