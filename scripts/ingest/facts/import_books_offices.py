@@ -36,7 +36,7 @@ Journal of the County Louth Archaeological and Historical Society. Its rows are 
 same rule of names. Run it after county-histories, whose mayor of 1506 is the mayor of 1515 ("2d time Mayor").
 
 --set haydn-bishops (w80-bishops): bishops of the Church of Ireland in the lists of Haydn and Ockerby, The Book of Dignities (1890), where an almanack
-or Thom's directory gives the same year of appointment. Its rows are in the repository, data/facts/haydn-bishops-offices.json. An end is a year or day a
+or Thom's directory gives the same year of appointment, or where Haydn alone prints both the year and how it ended. Its rows are in the repository, data/facts/haydn-bishops-offices.json. An end is a year or day a
 source prints for that bishop at that see, never the start of the next man; without one, stillInPostOn is the year before the last almanack that names him.
 One person holds two sees only where a source says he moved from one to the other. Run it after dib-bishops and irish-parliament, whose people it uses.
 
@@ -188,7 +188,8 @@ SETS = {
         'tag': '@w80-haydn-bishops',
         'description': (
             'Bishops of the Church of Ireland from the lists in Haydn and Ockerby, The Book of Dignities (1890), where an Irish almanack of 1769 to '
-            '1832 or Thom\'s directory of 1857 or 1884 gives the same year of appointment. An end is one a source prints for that bishop at that see, '
+            '1832 or Thom\'s directory of 1857 or 1884 gives the same year of appointment, or where Haydn alone prints both the year and how the term '
+            'ended and nothing held disagrees. An end is one a source prints for that bishop at that see, '
             'never the start of the next bishop; otherwise stillInPostOn is the year before the last almanack that names him. A term on which the '
             'sources differ is left out. Written by scripts/ingest/facts/import_books_offices.py --set haydn-bishops from '
             'data/facts/haydn-bishops-offices.json (w80-bishops).'),

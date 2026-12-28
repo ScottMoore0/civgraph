@@ -1,7 +1,53 @@
 {
  "schemaVersion": 1,
- "description": "Bishops of the Church of Ireland from the lists in Haydn and Ockerby, The Book of Dignities (1890), where an Irish almanack of 1769 to 1832 or Thom's directory of 1857 or 1884 gives the same year of appointment. An end is one a source prints for that bishop at that see, never the start of the next bishop; otherwise stillInPostOn is the year before the last almanack that names him. A term on which the sources differ is left out. Written by scripts/ingest/facts/import_books_offices.py --set haydn-bishops from data/facts/haydn-bishops-offices.json (w80-bishops).",
+ "description": "Bishops of the Church of Ireland from the lists in Haydn and Ockerby, The Book of Dignities (1890), where an Irish almanack of 1769 to 1832 or Thom's directory of 1857 or 1884 gives the same year of appointment, or where Haydn alone prints both the year and how the term ended and nothing held disagrees. An end is one a source prints for that bishop at that see, never the start of the next bishop; otherwise stillInPostOn is the year before the last almanack that names him. A term on which the sources differ is left out. Written by scripts/ingest/facts/import_books_offices.py --set haydn-bishops from data/facts/haydn-bishops-offices.json (w80-bishops).",
  "tenures": [
+  {
+   "id": "church-of-ireland-archbishop-armagh:954074:1562",
+   "personId": "954074",
+   "officeId": "church-of-ireland-archbishop-armagh",
+   "start": "1562",
+   "startPrecision": "year",
+   "end": "1567",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 595, 616",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "595",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 595, 616",
+     "fact": "archbishop-armagh-1562-adam-loftus@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-cashel:900908:1691",
+   "personId": "900908",
+   "officeId": "church-of-ireland-archbishop-cashel",
+   "start": "1691",
+   "startPrecision": "year",
+   "end": "1694",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 616, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "626",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 616, 626",
+     "fact": "archbishop-cashel-1691-narcissus-marsh@w80-haydn-bishops"
+    }
+   ]
+  },
   {
    "id": "church-of-ireland-archbishop-cashel:954004:1754",
    "personId": "954004",
@@ -41,6 +87,29 @@
      "page": "50",
      "citation": "Samuel Watson, The Gentleman's and Citizen's Almanack, 1774, p. 50",
      "fact": "archbishop-cashel-1754-michael-cox@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-dublin-and-glendalough:954103:1729",
+   "personId": "954103",
+   "officeId": "church-of-ireland-archbishop-dublin-and-glendalough",
+   "start": "1729",
+   "startPrecision": "year",
+   "end": "1742",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 616",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "616",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 616",
+     "fact": "archbishop-dublin-and-glendalough-1729-john-hoadley@w80-haydn-bishops"
     }
    ]
   },
@@ -190,6 +259,52 @@
      "page": "902",
      "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 902",
      "fact": "archbishop-dublin-and-glendalough-1864-richard-chenevix-trench@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-tuam:954078:1595",
+   "personId": "954078",
+   "officeId": "church-of-ireland-archbishop-tuam",
+   "start": "1595",
+   "startPrecision": "year",
+   "end": "1609",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "resigned",
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 611",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "611",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 611",
+     "fact": "archbishop-tuam-1595-nehemiah-donellan@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-archbishop-tuam:954081:1667",
+   "personId": "954081",
+   "officeId": "church-of-ireland-archbishop-tuam",
+   "start": "1667",
+   "startPrecision": "year",
+   "end": "1678",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 611, 616",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "611",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 611, 616",
+     "fact": "archbishop-tuam-1667-john-parker@w80-haydn-bishops"
     }
    ]
   },
@@ -409,6 +524,52 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-clogher:954089:1691",
+   "personId": "954089",
+   "officeId": "church-of-ireland-bishop-clogher",
+   "start": "1691",
+   "startPrecision": "year",
+   "end": "1697",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 599",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "596",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 599",
+     "fact": "bishop-clogher-1691-richard-tennison@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clogher:954092:1697",
+   "personId": "954092",
+   "officeId": "church-of-ireland-bishop-clogher",
+   "start": "1697",
+   "startPrecision": "year",
+   "end": "1717",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 601",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "596",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 601",
+     "fact": "bishop-clogher-1697-st-george-ash@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-clogher:954007:1758",
    "personId": "954007",
    "officeId": "church-of-ireland-bishop-clogher",
@@ -597,6 +758,213 @@
      "page": "129-130",
      "citation": "The Treble Almanack, 1832, pp. 129-130",
      "fact": "bishop-clogher-1822-robert-ponsonby-tottenham@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954099:1722",
+   "personId": "954099",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1722",
+   "startPrecision": "year",
+   "end": "1724",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 636",
+     "fact": "bishop-clonfert-1722-theophilus-bolton@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954100:1724",
+   "personId": "954100",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1724",
+   "startPrecision": "year",
+   "end": "1729",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 622, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 622, 636",
+     "fact": "bishop-clonfert-1724-arthur-price@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954104:1730",
+   "personId": "954104",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1730",
+   "startPrecision": "year",
+   "end": "1732",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 631, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 631, 636",
+     "fact": "bishop-clonfert-1730-edward-synge@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954105:1732",
+   "personId": "954105",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1732",
+   "startPrecision": "year",
+   "end": "1735",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 613, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 613, 636",
+     "fact": "bishop-clonfert-1732-mordecai-cary@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954107:1735",
+   "personId": "954107",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1735",
+   "startPrecision": "year",
+   "end": "1752",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 604, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 604, 636",
+     "fact": "bishop-clonfert-1735-john-whitcombe@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954017:1752",
+   "personId": "954017",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1752",
+   "startPrecision": "year",
+   "end": "1753",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 604, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 604, 636",
+     "fact": "bishop-clonfert-1752-arthur-smyth@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954114:1753",
+   "personId": "954114",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1753",
+   "startPrecision": "year",
+   "end": "1758",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 622, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 622, 636",
+     "fact": "bishop-clonfert-1753-william-carmichael@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954009:1758",
+   "personId": "954009",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1758",
+   "startPrecision": "year",
+   "end": "1762",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 636",
+     "fact": "bishop-clonfert-1758-william-gore@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clonfert:954010:1762",
+   "personId": "954010",
+   "officeId": "church-of-ireland-bishop-clonfert",
+   "start": "1762",
+   "startPrecision": "year",
+   "end": "1763",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 605, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 605, 636",
+     "fact": "bishop-clonfert-1762-john-oswald@w80-haydn-bishops"
     }
    ]
   },
@@ -836,6 +1204,144 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-cloyne:901475:1692",
+   "personId": "901475",
+   "officeId": "church-of-ireland-bishop-cloyne",
+   "start": "1692",
+   "startPrecision": "year",
+   "end": "1694",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 626, 630",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "630",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 626, 630",
+     "fact": "bishop-cloyne-1692-william-palliser@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cloyne:954091:1694",
+   "personId": "954091",
+   "officeId": "church-of-ireland-bishop-cloyne",
+   "start": "1694",
+   "startPrecision": "year",
+   "end": "1695",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 605, 630",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "630",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 605, 630",
+     "fact": "bishop-cloyne-1694-tobias-pullen@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cloyne:954092:1695",
+   "personId": "954092",
+   "officeId": "church-of-ireland-bishop-cloyne",
+   "start": "1695",
+   "startPrecision": "year",
+   "end": "1697",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 631",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "631",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 631",
+     "fact": "bishop-cloyne-1695-st-george-ash@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cloyne:954093:1697",
+   "personId": "954093",
+   "officeId": "church-of-ireland-bishop-cloyne",
+   "start": "1697",
+   "startPrecision": "year",
+   "end": "1702",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 631",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "631",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 631",
+     "fact": "bishop-cloyne-1697-john-pooley@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cloyne:954104:1732",
+   "personId": "954104",
+   "officeId": "church-of-ireland-bishop-cloyne",
+   "start": "1732",
+   "startPrecision": "year",
+   "end": "1734",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 622, 631",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "631",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 622, 631",
+     "fact": "bishop-cloyne-1732-edward-synge@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cloyne:954018:1767",
+   "personId": "954018",
+   "officeId": "church-of-ireland-bishop-cloyne",
+   "start": "1767",
+   "startPrecision": "year",
+   "end": "1768",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 631",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "631",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 631",
+     "fact": "bishop-cloyne-1767-frederick-hervey@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-cloyne:954025:1781",
    "personId": "954025",
    "officeId": "church-of-ireland-bishop-cloyne",
@@ -907,6 +1413,29 @@
      "page": "129-130",
      "citation": "The Treble Almanack, 1832, pp. 129-130",
      "fact": "bishop-cloyne-1826-john-brinkley@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cork-and-ross:954087:1678",
+   "personId": "954087",
+   "officeId": "church-of-ireland-bishop-cork-and-ross",
+   "start": "1678",
+   "startPrecision": "year",
+   "end": "1699",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 607, 632",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "632",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 607, 632",
+     "fact": "bishop-cork-and-ross-1678-edward-wetenhall@w80-haydn-bishops"
     }
    ]
   },
@@ -1093,6 +1622,29 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-cork-cloyne-and-ross:954080:1663",
+   "personId": "954080",
+   "officeId": "church-of-ireland-bishop-cork-cloyne-and-ross",
+   "start": "1663",
+   "startPrecision": "year",
+   "end": "1678",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 630, 631",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "631",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 630, 631",
+     "fact": "bishop-cork-cloyne-and-ross-1663-edward-synge@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-cork-cloyne-and-ross:954062:1848",
    "personId": "954062",
    "officeId": "church-of-ireland-bishop-cork-cloyne-and-ross",
@@ -1187,6 +1739,75 @@
      "page": "912",
      "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 912",
      "fact": "bishop-cork-cloyne-and-ross-1878-robert-samuel-gregg@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry:901457:1691",
+   "personId": "901457",
+   "officeId": "church-of-ireland-bishop-derry",
+   "start": "1691",
+   "startPrecision": "year",
+   "end": "1703",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 616",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "601",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 616",
+     "fact": "bishop-derry-1691-william-king@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry:954097:1718",
+   "personId": "954097",
+   "officeId": "church-of-ireland-bishop-derry",
+   "start": "1718",
+   "startPrecision": "year",
+   "end": "1726",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "601",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 626",
+     "fact": "bishop-derry-1718-william-nicholson@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry:954109:1745",
+   "personId": "954109",
+   "officeId": "church-of-ireland-bishop-derry",
+   "start": "1745",
+   "startPrecision": "year",
+   "end": "1747",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 601",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "601",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 601",
+     "fact": "bishop-derry-1745-george-stone@w80-haydn-bishops"
     }
    ]
   },
@@ -1332,6 +1953,121 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-down-and-connor:954108:1739",
+   "personId": "954108",
+   "officeId": "church-of-ireland-bishop-down-and-connor",
+   "start": "1739",
+   "startPrecision": "year",
+   "end": "1743",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 604",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "604",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 604",
+     "fact": "bishop-down-and-connor-1739-carew-reynell@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-connor:954002:1743",
+   "personId": "954002",
+   "officeId": "church-of-ireland-bishop-down-and-connor",
+   "start": "1743",
+   "startPrecision": "year",
+   "end": "1752",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 604, 611",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "604",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 604, 611",
+     "fact": "bishop-down-and-connor-1743-john-ryder@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-connor:954107:1752",
+   "personId": "954107",
+   "officeId": "church-of-ireland-bishop-down-and-connor",
+   "start": "1752",
+   "startPrecision": "year",
+   "end": "1752",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 604, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "604",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 604, 626",
+     "fact": "bishop-down-and-connor-1752-john-whitcombe@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-connor:954113:1752",
+   "personId": "954113",
+   "officeId": "church-of-ireland-bishop-down-and-connor",
+   "start": "1752",
+   "startPrecision": "year",
+   "end": "1753",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 602, 604",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "604",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 602, 604",
+     "fact": "bishop-down-and-connor-1752-robert-downes@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-and-connor:954017:1753",
+   "personId": "954017",
+   "officeId": "church-of-ireland-bishop-down-and-connor",
+   "start": "1753",
+   "startPrecision": "year",
+   "end": "1765",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 604",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "604",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 604",
+     "fact": "bishop-down-and-connor-1753-arthur-smyth@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-down-and-connor:954012:1765",
    "personId": "954012",
    "officeId": "church-of-ireland-bishop-down-and-connor",
@@ -1448,6 +2184,213 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-dromore:954079:1606",
+   "personId": "954079",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1606",
+   "startPrecision": "year",
+   "end": "1611",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 604",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "604",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 604",
+     "fact": "bishop-dromore-1606-john-todd@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954094:1713",
+   "personId": "954094",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1713",
+   "startPrecision": "year",
+   "end": "1717",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 605",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 605",
+     "fact": "bishop-dromore-1713-john-sterne@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954096:1717",
+   "personId": "954096",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1717",
+   "startPrecision": "year",
+   "end": "1727",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 605",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 605",
+     "fact": "bishop-dromore-1717-ralph-lambert@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954102:1727",
+   "personId": "954102",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1727",
+   "startPrecision": "year",
+   "end": "1732",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 605, 617",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 605, 617",
+     "fact": "bishop-dromore-1727-charles-cobbe@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954112:1744",
+   "personId": "954112",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1744",
+   "startPrecision": "year",
+   "end": "1745",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 605, 617",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 605, 617",
+     "fact": "bishop-dromore-1744-thomas-fletcher@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954001:1745",
+   "personId": "954001",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1745",
+   "startPrecision": "year",
+   "end": "1745",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 605, 632",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 605, 632",
+     "fact": "bishop-dromore-1745-jemmett-browne@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954010:1763",
+   "personId": "954010",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1763",
+   "startPrecision": "year",
+   "end": "1763",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 602, 605",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 602, 605",
+     "fact": "bishop-dromore-1763-john-oswald@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954015:1763",
+   "personId": "954015",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1763",
+   "startPrecision": "year",
+   "end": "1765",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 605, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 605, 622",
+     "fact": "bishop-dromore-1763-edward-young@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-dromore:954016:1765",
+   "personId": "954016",
+   "officeId": "church-of-ireland-bishop-dromore",
+   "start": "1765",
+   "startPrecision": "year",
+   "end": "1766",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 605",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "605",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 605",
+     "fact": "bishop-dromore-1765-henry-maxwell@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-dromore:954023:1775",
    "personId": "954023",
    "officeId": "church-of-ireland-bishop-dromore",
@@ -1541,6 +2484,144 @@
      "page": "129-130",
      "citation": "The Treble Almanack, 1832, pp. 129-130",
      "fact": "bishop-dromore-1819-james-saurin@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-elphin:954075:1580",
+   "personId": "954075",
+   "officeId": "church-of-ireland-bishop-elphin",
+   "start": "1580",
+   "startPrecision": "year",
+   "end": "1584",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 608",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "608",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 608",
+     "fact": "bishop-elphin-1580-thomas-chester@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-elphin:954076:1584",
+   "personId": "954076",
+   "officeId": "church-of-ireland-bishop-elphin",
+   "start": "1584",
+   "startPrecision": "year",
+   "end": "1611",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "resigned",
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 608",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "608",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 608",
+     "fact": "bishop-elphin-1584-john-linch@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-elphin:954081:1661",
+   "personId": "954081",
+   "officeId": "church-of-ireland-bishop-elphin",
+   "start": "1661",
+   "startPrecision": "year",
+   "end": "1667",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 611",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "608",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 611",
+     "fact": "bishop-elphin-1661-john-parker@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-elphin:954083:1667",
+   "personId": "954083",
+   "officeId": "church-of-ireland-bishop-elphin",
+   "start": "1667",
+   "startPrecision": "year",
+   "end": "1685",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 608",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "608",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 608",
+     "fact": "bishop-elphin-1667-john-hudson@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-elphin:954098:1720",
+   "personId": "954098",
+   "officeId": "church-of-ireland-bishop-elphin",
+   "start": "1720",
+   "startPrecision": "year",
+   "end": "1724",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 608",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "608",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 608",
+     "fact": "bishop-elphin-1720-henry-downs@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-elphin:954099:1724",
+   "personId": "954099",
+   "officeId": "church-of-ireland-bishop-elphin",
+   "start": "1724",
+   "startPrecision": "year",
+   "end": "1730",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "608",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 626",
+     "fact": "bishop-elphin-1724-theophilus-bolton@w80-haydn-bishops"
     }
    ]
   },
@@ -1716,6 +2797,213 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:900908:1683",
+   "personId": "900908",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1683",
+   "startPrecision": "year",
+   "end": "1691",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 622, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 622, 626",
+     "fact": "bishop-ferns-and-leighlin-1683-narcissus-marsh@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:900819:1722",
+   "personId": "900819",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1722",
+   "startPrecision": "year",
+   "end": "1727",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 607, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 607, 622",
+     "fact": "bishop-ferns-and-leighlin-1722-josiah-hort@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954103:1727",
+   "personId": "954103",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1727",
+   "startPrecision": "year",
+   "end": "1729",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 616, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 616, 622",
+     "fact": "bishop-ferns-and-leighlin-1727-john-hoadley@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954100:1729",
+   "personId": "954100",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1729",
+   "startPrecision": "year",
+   "end": "1734",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 622",
+     "fact": "bishop-ferns-and-leighlin-1729-arthur-price@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954104:1734",
+   "personId": "954104",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1734",
+   "startPrecision": "year",
+   "end": "1740",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 622",
+     "fact": "bishop-ferns-and-leighlin-1734-edward-synge@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954109:1740",
+   "personId": "954109",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1740",
+   "startPrecision": "year",
+   "end": "1743",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 617, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 617, 622",
+     "fact": "bishop-ferns-and-leighlin-1740-george-stone@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954113:1744",
+   "personId": "954113",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1744",
+   "startPrecision": "year",
+   "end": "1752",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 604, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 604, 622",
+     "fact": "bishop-ferns-and-leighlin-1744-robert-downes@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954007:1752",
+   "personId": "954007",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1752",
+   "startPrecision": "year",
+   "end": "1758",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 622",
+     "fact": "bishop-ferns-and-leighlin-1752-john-garnet@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954013:1761",
+   "personId": "954013",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1761",
+   "startPrecision": "year",
+   "end": "1765",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 617, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 617, 622",
+     "fact": "bishop-ferns-and-leighlin-1761-charles-jackson@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-ferns-and-leighlin:954015:1765",
    "personId": "954015",
    "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
@@ -1832,6 +3120,29 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-ferns-and-leighlin:954117:1809",
+   "personId": "954117",
+   "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
+   "start": "1809",
+   "startPrecision": "year",
+   "end": "1820",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 622",
+     "fact": "bishop-ferns-and-leighlin-1809-percy-jocelyn@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-ferns-and-leighlin:954043:1820",
    "personId": "954043",
    "officeId": "church-of-ireland-bishop-ferns-and-leighlin",
@@ -1892,6 +3203,75 @@
      "page": "129-130",
      "citation": "The Treble Almanack, 1832, pp. 129-130",
      "fact": "bishop-ferns-and-leighlin-1822-thomas-elrington@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kildare:954082:1661",
+   "personId": "954082",
+   "officeId": "church-of-ireland-bishop-kildare",
+   "start": "1661",
+   "startPrecision": "year",
+   "end": "1667",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 617, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "617",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 617, 626",
+     "fact": "bishop-kildare-1661-thomas-price@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kildare:901395:1705",
+   "personId": "901395",
+   "officeId": "church-of-ireland-bishop-kildare",
+   "start": "1705",
+   "startPrecision": "year",
+   "end": "1732",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 617",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "617",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 617",
+     "fact": "bishop-kildare-1705-welbore-ellis@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kildare:954109:1743",
+   "personId": "954109",
+   "officeId": "church-of-ireland-bishop-kildare",
+   "start": "1743",
+   "startPrecision": "year",
+   "end": "1745",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 617",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "617",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 617",
+     "fact": "bishop-kildare-1743-george-stone@w80-haydn-bishops"
     }
    ]
   },
@@ -2012,6 +3392,75 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-killala-and-achonry:954084:1670",
+   "personId": "954084",
+   "officeId": "church-of-ireland-bishop-killala-and-achonry",
+   "start": "1670",
+   "startPrecision": "year",
+   "end": "1679",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 613, 620",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "613",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 613, 620",
+     "fact": "bishop-killala-and-achonry-1670-thomas-otway@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killala-and-achonry:954088:1681",
+   "personId": "954088",
+   "officeId": "church-of-ireland-bishop-killala-and-achonry",
+   "start": "1681",
+   "startPrecision": "year",
+   "end": "1682",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 613",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "613",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 613",
+     "fact": "bishop-killala-and-achonry-1681-william-smith@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killala-and-achonry:954101:1726",
+   "personId": "954101",
+   "officeId": "church-of-ireland-bishop-killala-and-achonry",
+   "start": "1726",
+   "startPrecision": "year",
+   "end": "1730",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 613",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "613",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 613",
+     "fact": "bishop-killala-and-achonry-1726-robert-howard@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-killala-and-achonry:954008:1759",
    "personId": "954008",
    "officeId": "church-of-ireland-bishop-killala-and-achonry",
@@ -2050,6 +3499,29 @@
      "page": "52",
      "citation": "Samuel Watson, The Gentleman's and Citizen's Almanack, 1774, p. 52",
      "fact": "bishop-killala-and-achonry-1759-samuel-hutchinson@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killala-and-achonry:954028:1781",
+   "personId": "954028",
+   "officeId": "church-of-ireland-bishop-killala-and-achonry",
+   "start": "1781",
+   "startPrecision": "year",
+   "end": "1784",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 613, 639",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "613",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 613, 639",
+     "fact": "bishop-killala-and-achonry-1781-william-cecil-pery@w80-haydn-bishops"
     }
    ]
   },
@@ -2182,6 +3654,144 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-killaloe:901341:1696",
+   "personId": "901341",
+   "officeId": "church-of-ireland-bishop-killaloe",
+   "start": "1696",
+   "startPrecision": "year",
+   "end": "1713",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 602, 634",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "634",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 602, 634",
+     "fact": "bishop-killaloe-1696-thomas-lindsay@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe:954095:1713",
+   "personId": "954095",
+   "officeId": "church-of-ireland-bishop-killaloe",
+   "start": "1713",
+   "startPrecision": "year",
+   "end": "1714",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 620, 634",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "634",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 620, 634",
+     "fact": "bishop-killaloe-1713-thomas-vesey@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe:900917:1714",
+   "personId": "900917",
+   "officeId": "church-of-ireland-bishop-killaloe",
+   "start": "1714",
+   "startPrecision": "year",
+   "end": "1716",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 602, 634",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "634",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 602, 634",
+     "fact": "bishop-killaloe-1714-nicholas-forster@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe:954110:1740",
+   "personId": "954110",
+   "officeId": "church-of-ireland-bishop-killaloe",
+   "start": "1740",
+   "startPrecision": "year",
+   "end": "1742",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 607, 634",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "634",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 607, 634",
+     "fact": "bishop-killaloe-1740-joseph-story@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe:954002:1742",
+   "personId": "954002",
+   "officeId": "church-of-ireland-bishop-killaloe",
+   "start": "1742",
+   "startPrecision": "year",
+   "end": "1743",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 604, 634",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "634",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 604, 634",
+     "fact": "bishop-killaloe-1742-john-ryder@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe:954001:1743",
+   "personId": "954001",
+   "officeId": "church-of-ireland-bishop-killaloe",
+   "start": "1743",
+   "startPrecision": "year",
+   "end": "1745",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 632, 634",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "634",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 632, 634",
+     "fact": "bishop-killaloe-1743-jemmett-browne@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-killaloe-and-kilfenora:954003:1752",
    "personId": "954003",
    "officeId": "church-of-ireland-bishop-killaloe-and-kilfenora",
@@ -2252,6 +3862,29 @@
      "page": "52",
      "citation": "Samuel Watson, The Gentleman's and Citizen's Almanack, 1774, p. 52",
      "fact": "bishop-killaloe-and-kilfenora-1771-robert-fowler@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe-and-kilfenora:954116:1779",
+   "personId": "954116",
+   "officeId": "church-of-ireland-bishop-killaloe-and-kilfenora",
+   "start": "1779",
+   "startPrecision": "year",
+   "end": "1780",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 631, 635",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "635",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 631, 635",
+     "fact": "bishop-killaloe-and-kilfenora-1779-george-chinnery@w80-haydn-bishops"
     }
    ]
   },
@@ -2384,6 +4017,29 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-killaloe-and-kilfenora:954056:1828",
+   "personId": "954056",
+   "officeId": "church-of-ireland-bishop-killaloe-and-kilfenora",
+   "start": "1828",
+   "startPrecision": "year",
+   "end": "1831",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 635",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "635",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 635",
+     "fact": "bishop-killaloe-and-kilfenora-1828-richard-ponsonby@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-killaloe-and-kilfenora:954058:1831",
    "personId": "954058",
    "officeId": "church-of-ireland-bishop-killaloe-and-kilfenora",
@@ -2412,6 +4068,29 @@
      "page": "129-130",
      "citation": "The Treble Almanack, 1832, pp. 129-130",
      "fact": "bishop-killaloe-and-kilfenora-1831-edmund-knox@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh:954118:1836",
+   "personId": "954118",
+   "officeId": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh",
+   "start": "1836",
+   "startPrecision": "year",
+   "end": "1839",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 627, 636",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "636",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 627, 636",
+     "fact": "bishop-killaloe-kilfenora-clonfert-and-kilmacduagh-1836-stephen-c-sandes@w80-haydn-bishops"
     }
    ]
   },
@@ -2477,6 +4156,29 @@
      "page": "ix",
      "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. ix",
      "fact": "bishop-killaloe-kilfenora-clonfert-and-kilmacduagh-1862-william-fitzgerald@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kilmore:954077:1585",
+   "personId": "954077",
+   "officeId": "church-of-ireland-bishop-kilmore",
+   "start": "1585",
+   "startPrecision": "year",
+   "end": "1589",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 595, 607",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "607",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 595, 607",
+     "fact": "bishop-kilmore-1585-john-garvey@w80-haydn-bishops"
     }
    ]
   },
@@ -2578,6 +4280,52 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-kilmore-and-ardagh:901381:1714",
+   "personId": "901381",
+   "officeId": "church-of-ireland-bishop-kilmore-and-ardagh",
+   "start": "1714",
+   "startPrecision": "year",
+   "end": "1727",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 607, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "607",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 607, 626",
+     "fact": "bishop-kilmore-and-ardagh-1714-timothy-godwin@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kilmore-and-ardagh:900819:1727",
+   "personId": "900819",
+   "officeId": "church-of-ireland-bishop-kilmore-and-ardagh",
+   "start": "1727",
+   "startPrecision": "year",
+   "end": "1742",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 607, 611",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "607",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 607, 611",
+     "fact": "bishop-kilmore-and-ardagh-1727-josiah-hort@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-kilmore-elphin-and-ardagh:954070:1874",
    "personId": "954070",
    "officeId": "church-of-ireland-bishop-kilmore-elphin-and-ardagh",
@@ -2607,6 +4355,98 @@
      "page": "897",
      "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 897",
      "fact": "bishop-kilmore-elphin-and-ardagh-1874-john-r-darley@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-leighlin:954073:1550",
+   "personId": "954073",
+   "officeId": "church-of-ireland-bishop-leighlin",
+   "start": "1550",
+   "startPrecision": "year",
+   "end": "1555",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 622",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 622",
+     "fact": "bishop-leighlin-1550-robert-travers@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick:954080:1660",
+   "personId": "954080",
+   "officeId": "church-of-ireland-bishop-limerick",
+   "start": "1660",
+   "startPrecision": "year",
+   "end": "1663",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 631, 638",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "638",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 631, 638",
+     "fact": "bishop-limerick-1660-edward-synge@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe:900800:1672",
+   "personId": "900800",
+   "officeId": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe",
+   "start": "1672",
+   "startPrecision": "year",
+   "end": "1678",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 611, 639",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "639",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 611, 639",
+     "fact": "bishop-limerick-ardfert-and-aghadoe-1672-john-vesey@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe:901150:1678",
+   "personId": "901150",
+   "officeId": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe",
+   "start": "1678",
+   "startPrecision": "year",
+   "end": "1691",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 608, 639",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "639",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 608, 639",
+     "fact": "bishop-limerick-ardfert-and-aghadoe-1678-simon-digby@w80-haydn-bishops"
     }
    ]
   },
@@ -2932,6 +4772,98 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-meath:902087:1584",
+   "personId": "902087",
+   "officeId": "church-of-ireland-bishop-meath",
+   "start": "1584",
+   "startPrecision": "year",
+   "end": "1605",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 616",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "599",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 616",
+     "fact": "bishop-meath-1584-thomas-jones@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-meath:954098:1724",
+   "personId": "954098",
+   "officeId": "church-of-ireland-bishop-meath",
+   "start": "1724",
+   "startPrecision": "year",
+   "end": "1727",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 601",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "599",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 601",
+     "fact": "bishop-meath-1724-henry-downs@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-meath:954100:1734",
+   "personId": "954100",
+   "officeId": "church-of-ireland-bishop-meath",
+   "start": "1734",
+   "startPrecision": "year",
+   "end": "1744",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "599",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 626",
+     "fact": "bishop-meath-1734-arthur-price@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-meath:954017:1765",
+   "personId": "954017",
+   "officeId": "church-of-ireland-bishop-meath",
+   "start": "1765",
+   "startPrecision": "year",
+   "end": "1766",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 616",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "599",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 616",
+     "fact": "bishop-meath-1765-arthur-smyth@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-meath:954016:1766",
    "personId": "954016",
    "officeId": "church-of-ireland-bishop-meath",
@@ -3045,6 +4977,121 @@
      "page": "129-130",
      "citation": "The Treble Almanack, 1832, pp. 129-130",
      "fact": "bishop-meath-1823-nathaniel-alexander@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory:954086:1678",
+   "personId": "954086",
+   "officeId": "church-of-ireland-bishop-ossory",
+   "start": "1678",
+   "startPrecision": "year",
+   "end": "1679",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 620",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "620",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 620",
+     "fact": "bishop-ossory-1678-michael-ward@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory:954090:1693",
+   "personId": "954090",
+   "officeId": "church-of-ireland-bishop-ossory",
+   "start": "1693",
+   "startPrecision": "year",
+   "end": "1714",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 620",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "620",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 620",
+     "fact": "bishop-ossory-1693-john-hartstonge@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory:954106:1735",
+   "personId": "954106",
+   "officeId": "church-of-ireland-bishop-ossory",
+   "start": "1735",
+   "startPrecision": "year",
+   "end": "1740",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 620, 627",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "620",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 620, 627",
+     "fact": "bishop-ossory-1735-charles-este@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory:954004:1743",
+   "personId": "954004",
+   "officeId": "church-of-ireland-bishop-ossory",
+   "start": "1743",
+   "startPrecision": "year",
+   "end": "1754",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 620, 626",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "620",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 620, 626",
+     "fact": "bishop-ossory-1743-michael-cox@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory:954115:1756",
+   "personId": "954115",
+   "officeId": "church-of-ireland-bishop-ossory",
+   "start": "1756",
+   "startPrecision": "year",
+   "end": "1765",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 599, 620",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "620",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 599, 620",
+     "fact": "bishop-ossory-1756-richard-pocock@w80-haydn-bishops"
     }
    ]
   },
@@ -3277,6 +5324,29 @@
    ]
   },
   {
+   "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin:954072:1875",
+   "personId": "954072",
+   "officeId": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
+   "start": "1875",
+   "startPrecision": "year",
+   "end": "1878",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 622, 632",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "622",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 622, 632",
+     "fact": "bishop-ossory-ferns-and-leighlin-1875-robert-samuel-gregg@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
    "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin:954071:1878",
    "personId": "954071",
    "officeId": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
@@ -3306,6 +5376,121 @@
      "page": "906",
      "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 906",
      "fact": "bishop-ossory-ferns-and-leighlin-1878-william-pakenham-walsh@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-raphoe:954085:1671",
+   "personId": "954085",
+   "officeId": "church-of-ireland-bishop-raphoe",
+   "start": "1671",
+   "startPrecision": "year",
+   "end": "1681",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), p. 601",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "601",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), p. 601",
+     "fact": "bishop-raphoe-1671-ezekiel-hopkins@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-raphoe:954088:1682",
+   "personId": "954088",
+   "officeId": "church-of-ireland-bishop-raphoe",
+   "start": "1682",
+   "startPrecision": "year",
+   "end": "1693",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 607",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "601",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 607",
+     "fact": "bishop-raphoe-1682-william-smith@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-raphoe:901341:1713",
+   "personId": "901341",
+   "officeId": "church-of-ireland-bishop-raphoe",
+   "start": "1713",
+   "startPrecision": "year",
+   "end": "1714",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 596, 602",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "602",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 596, 602",
+     "fact": "bishop-raphoe-1713-thomas-lindsay@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-raphoe:900441:1714",
+   "personId": "900441",
+   "officeId": "church-of-ireland-bishop-raphoe",
+   "start": "1714",
+   "startPrecision": "year",
+   "end": "1716",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 602, 611",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "602",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 602, 611",
+     "fact": "bishop-raphoe-1714-edward-singe@w80-haydn-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-raphoe:954111:1744",
+   "personId": "954111",
+   "officeId": "church-of-ireland-bishop-raphoe",
+   "start": "1744",
+   "startPrecision": "year",
+   "end": "1747",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the year as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Haydn, J.; Ockerby, H., The Book of Dignities (London, 1890), pp. 601, 602",
+     "publisher": "W. H. Allen and Co.",
+     "url": "https://archive.org/details/bookofdignitiesc00haydrich",
+     "page": "602",
+     "citation": "Haydn and Ockerby, The Book of Dignities (1890), pp. 601, 602",
+     "fact": "bishop-raphoe-1744-william-barnard@w80-haydn-bishops"
     }
    ]
   },

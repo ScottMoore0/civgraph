@@ -15,12 +15,13 @@ const others = readdirSync(path.join(ROOT, 'data/offices/tenures')).filter((f) =
 const see = (t) => t.officeId.replace('church-of-ireland-', '');
 const year = (d) => Number(String(d).slice(0, 4));
 
-test('every term cites Haydn, and a second book that gives the year of appointment', () => {
-  assert.equal(tenures.length, 101);
+test('every term cites Haydn, and a second book that gives the year of appointment or an end that Haydn prints', () => {
+  assert.equal(tenures.length, 196);
+  assert.equal(tenures.filter((t) => t.citations.length > 1).length, 101);
   for (const t of tenures) {
     assert.match(t.citations[0].title, /^Haydn, J\.; Ockerby, H\., The Book of Dignities \(London, 1890\), pp?\. \d/, t.id);
     assert.match(t.start, /^\d{4}$/, t.id);
-    assert.ok(t.citations.length > 1 && t.citations.every((c) => c.page && c.url.startsWith('https://archive.org/details/')), t.id);
+    assert.ok((t.citations.length > 1 || t.end) && t.citations.every((c) => c.page && c.url.startsWith('https://archive.org/details/')), t.id);
   }
 });
 
@@ -48,7 +49,8 @@ test('no term lies across the term of another bishop of the same see', () => {
 test('terms on which the sources differ stay out', () => {
   const has = (office, start) => tenures.some((t) => see(t) === office && t.start === start);
   for (const [office, start] of [['archbishop-armagh', '1800'], ['archbishop-dublin-and-glendalough', '1660'], ['archbishop-dublin-and-glendalough', '1663'], ['archbishop-dublin-and-glendalough', '1831'],
-    ['bishop-meath', '1610'], ['bishop-kilmore', '1774'], ['bishop-cloyne', '1794'], ['bishop-clonfert', '1802'], ['bishop-killaloe', '1746']]) assert.ok(!has(office, start), `${office} ${start}`);
+    ['bishop-meath', '1610'], ['bishop-kilmore', '1774'], ['bishop-cloyne', '1794'], ['bishop-clonfert', '1802'], ['bishop-killaloe', '1746'],
+    ['bishop-limerick', '1551'], ['bishop-meath', '1554'], ['bishop-ross', '1563'], ['bishop-kildare', '1732'], ['bishop-derry', '1634']]) assert.ok(!has(office, start), `${office} ${start}`);
   assert.ok(!tenures.some((t) => year(t.start) >= 1640 && year(t.start) < 1660), 'the vacancies of the 1640s and 1650s');
 });
 
@@ -57,6 +59,8 @@ test('a bishop who moved is one person, and a person the site had keeps his numb
   const named = (/** @type {string} */ name) => persons.filter((p) => p.displayName === name && Number(p.personId) >= 954001 && Number(p.personId) <= 954999).map((p) => p.personId);
   assert.deepEqual(named('William FitzGerald').map(at), [['bishop-cork-cloyne-and-ross 1857', 'bishop-killaloe-kilfenora-clonfert-and-kilmacduagh 1862']]);
   assert.equal(named('Robert Fowler').length, 2, 'the archbishop of Dublin and the later bishop of Ossory');
+  assert.equal(new Set(named('Edward Synge')).size, 2, 'neither is the archbishop of Tuam');
+  assert.deepEqual(at('900441'), ['bishop-raphoe 1714'], 'the archbishop of Tuam');
   assert.ok(at('920071').includes('bishop-clonfert 1782'), 'John Law');
   for (const t of tenures.filter((x) => Number(x.personId) < 954001)) assert.equal(t.matchedBy, 'the person Civgraph holds: the name, the see and the years agree');
 });
