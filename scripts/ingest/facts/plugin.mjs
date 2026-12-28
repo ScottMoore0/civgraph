@@ -267,6 +267,12 @@ export default definePlugin({
       title: 'Load the yearly officers and High Sheriffs in the county and town histories (data/offices/tenures/books-county-histories.json, fourteen new offices, persons from 934001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'county-histories', '--rows', '{input:countyHistories}', '--write'],
     },
+    // Years D'Alton's list of the mayors of Drogheda leaves empty (w79-gaps-votes). After county-histories, one of whose mayors it uses. Its rows
+    // are in the repository.
+    'drogheda-articles': {
+      title: 'Load the mayors of Drogheda named in three journal articles, 1354 to 1585 (data/offices/tenures/journal-drogheda-mayors.json, persons from 953001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-articles', '--rows', 'data/facts/drogheda-articles-offices.json', '--write'],
+    },
     // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
     // whose people and offices it shares.
     'dib-bishops': {
