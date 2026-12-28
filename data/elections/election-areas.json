@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "description": "Elections drawn on a map whose areas are not named, or not divided, as the contests are. Each contest is given its areas by the map's own names (with the county where the map has a name twice), each area once; source is the law or map that defines them. Every contest of the election that has an area must be here: only university seats, which have none, are left out. Read by scripts/build/election-manifest/geography.mjs.",
+  "elections": [
+    {
+      "election": "ireland-local__1920-01-15",
+      "sourceMapId": "eds-1919-04-01-leinster",
+      "source": "Census of Ireland 1911, County Louth, Table VII, note (e): Dundalk Urban Nos. 1, 2, 3 and 4 are identical with Middle, North, South and Seatown Wards",
+      "areas": {
+        "Dundalk Middle Ward": ["DUNDALK No. 1 URBAN"],
+        "Dundalk North Ward": ["DUNDALK No. 2 URBAN"],
+        "Dundalk South Ward": ["DUNDALK No. 3  URBAN"],
+        "Dundalk Seatown Ward": ["DUNDALK No. 4 URBAN"]
+      }
+    },
+    {
+      "election": "dail-eireann__1921-05-24",
+      "sourceMapId": "pc-1918-ireland",
+      "source": "Government of Ireland Act 1920, Fifth Schedule, Part I",
+      "areas": {
+        "Carlow Kilkenny": ["Carlow", "Kilkenny N", "Kilkenny S"],
+        "Cavan": ["Cavan E", "Cavan W"],
+        "Clare": ["Clare E", "Clare W"],
+        "Cork Borough": ["Cork City"],
+        "Cork East & North East": ["Cork E", "Cork NE"],
+        "Cork Mid, North, South, South East & West": ["Cork Mid", "Cork N", "Cork S", "Cork SE", "Cork W"],
+        "Donegal": ["Donegal E", "Donegal N", "Donegal S", "Donegal W"],
+        "Dublin County": ["Dublin County N", "Dublin County S", "Pembroke", "Rathmines"],
+        "Dublin Mid": ["Dublin College Green", "Dublin Harbour"],
+        "Dublin North West": ["Dublin Clontarf", "Dublin St James's", "Dublin St Michan's"],
+        "Dublin South": ["Dublin St Patrick's", "Dublin St Stephen's Green"],
+        "Galway": ["Connemara", "Galway E", "Galway N", "Galway S"],
+        "Kerry Limerick West": ["Kerry E", "Kerry N", "Kerry S", "Kerry W", "Limerick W"],
+        "Kildare Wicklow": ["Kildare N", "Kildare S", "Wicklow E", "Wicklow W"],
+        "Leitrim Roscommon North": ["Leitrim", "Leitrim S", "Roscommon N"],
+        "Leix Offaly": ["King's County", "Birr", "Queen's County", "Leix"],
+        "Limerick City and East": ["LimerickCity", "Limerick E"],
+        "Longford Westmeath": ["Longford", "Longford S", "Westmeath", "Westmeath S"],
+        "Louth Meath": ["Louth", "Louth S", "Meath N", "Meath S"],
+        "Mayo North and West": ["Mayo N", "Mayo W"],
+        "Mayo South Roscommon South": ["Mayo S", "Roscommon S"],
+        "Monaghan": ["Monaghan N", "Monaghan S"],
+        "Sligo Mayo East": ["Sligo N", "Sligo S", "Mayo E"],
+        "Tipperary Mid, North and South": ["Tipperary Mid", "Tipperary N", "Tipperary S"],
+        "Waterford Tipperary East": ["Waterford", "Waterford E", "Waterford City", "Tipperary E"],
+        "Wexford": ["Wexford N", "Wexford S"]
+      }
+    },
+    {
+      "election": "dail-eireann__1922-06-16",
+      "sourceMapId": "pc-1918-ireland",
+      "source": "Government of Ireland Act 1920, Fifth Schedule, Part I",
+      "areas": {
+        "Carlow Kilkenny": ["Carlow", "Kilkenny N", "Kilkenny S"],
+        "Cavan": ["Cavan E", "Cavan W"],
+        "Clare": ["Clare E", "Clare W"],
+        "Cork Borough": ["Cork City"],
+        "Cork East & North East": ["Cork E", "Cork NE"],
+        "Cork Mid, North, South, South East & West": ["Cork Mid", "Cork N", "Cork S", "Cork SE", "Cork W"],
+        "Donegal": ["Donegal E", "Donegal N", "Donegal S", "Donegal W"],
+        "Dublin County": ["Dublin County N", "Dublin County S", "Pembroke", "Rathmines"],
+        "Dublin Mid": ["Dublin College Green", "Dublin Harbour"],
+        "Dublin North West": ["Dublin Clontarf", "Dublin St James's", "Dublin St Michan's"],
+        "Dublin South": ["Dublin St Patrick's", "Dublin St Stephen's Green"],
+        "Galway": ["Connemara", "Galway E", "Galway N", "Galway S"],
+        "Kerry Limerick West": ["Kerry E", "Kerry N", "Kerry S", "Kerry W", "Limerick W"],
+        "Kildare Wicklow": ["Kildare N", "Kildare S", "Wicklow E", "Wicklow W"],
+        "Leitrim Roscommon North": ["Leitrim", "Leitrim S", "Roscommon N"],
+        "Leix Offaly": ["King's County", "Birr", "Queen's County", "Leix"],
+        "Limerick City and East": ["LimerickCity", "Limerick E"],
+        "Longford Westmeath": ["Longford", "Longford S", "Westmeath", "Westmeath S"],
+        "Louth Meath": ["Louth", "Louth S", "Meath N", "Meath S"],
+        "Mayo North & West": ["Mayo N", "Mayo W"],
+        "Mayo South Roscommon South": ["Mayo S", "Roscommon S"],
+        "Monaghan": ["Monaghan N", "Monaghan S"],
+        "Sligo Mayo East": ["Sligo N", "Sligo S", "Mayo E"],
+        "Tipperary Mid, North & South": ["Tipperary Mid", "Tipperary N", "Tipperary S"],
+        "Waterford Tipperary East": ["Waterford", "Waterford E", "Waterford City", "Tipperary E"],
+        "Wexford": ["Wexford N", "Wexford S"]
+      }
+    },
+    {
+      "election": "dail-eireann__1924-03-19",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Dublin County": ["DUBLIN COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "dail-eireann__1924-05-28",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Limerick": ["LIMERICK COUNTY COUNCIL", "LIMERICK CORPORATION"]
+      }
+    },
+    {
+      "election": "dail-eireann__1924-11-20",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Donegal": ["TIRCONAILL COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "seanad-eireann__1925-12-06",
+      "sourceMapId": "roi-1938",
+      "source": "Constitution of the Irish Free State, on the election of the Seanad: 'the Irish Free State shall form one electoral area' (as read in the Dáil, 4 October 1922)",
+      "areas": {
+        "Irish Free State": ["Republic of Ireland"]
+      }
+    },
+    {
+      "election": "dail-eireann__1926-02-18",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Dublin County": ["DUBLIN COUNTY COUNCIL"],
+        "Laois-Offaly": ["LEIX COUNTY COUNCIL", "OFFALY COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "dail-eireann__1927-11-03",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Carlow-Kilkenny": ["CARLOW COUNTY COUNCIL", "KILKENNY COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1928-05-23",
+      "sourceMapId": "ded-1928-04-17",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Castle Ward": ["CASTLE (BANGOR)"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1928-12-21",
+      "sourceMapId": "ded-1928-04-17",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Castle Ward": ["CASTLE (BANGOR)"]
+      }
+    },
+    {
+      "election": "dail-eireann__1929-06-07",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Leitrim-Sligo": ["LEITRIM COUNTY COUNCIL", "SLIGO COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1929-10-10",
+      "sourceMapId": "ded-1929-01-23",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Princetown Ward": ["PRINCETOWN"]
+      }
+    },
+    {
+      "election": "dail-eireann__1930-06-13",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Longford-Westmeath": ["LONGFORD COUNTY COUNCIL", "WESTMEATH COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "dail-eireann__1930-12-09",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Dublin County": ["DUBLIN COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1931-06-17",
+      "sourceMapId": "ded-1930-11-25",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Ballyholme Ward": ["BALLYHOLME"]
+      }
+    },
+    {
+      "election": "dail-eireann__1931-06-29",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Kildare": ["KILDARE COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1932-10-31",
+      "sourceMapId": "ded-1930-11-25",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Princetown Ward": ["PRINCETOWN"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1933-06-16",
+      "sourceMapId": "ded-1933-04-24",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Castle Ward": ["CASTLE (BANGOR)"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1935-03-15",
+      "sourceMapId": "ded-1934-08-01",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Clifton Ward": [{ "name": "CLIFTON", "county": "DOWN" }]
+      }
+    },
+    {
+      "election": "dail-eireann__1935-06-17",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Dublin County": ["DUBLIN COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "dail-eireann__1935-06-19",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Galway": ["GALWAY COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1936-06-24",
+      "sourceMapId": "ded-1936-04-01",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Ballyholme Ward (Alderman)": ["BALLYHOLME"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1936-07-27",
+      "sourceMapId": "ded-1936-04-01",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Ballyholme Ward": ["BALLYHOLME"]
+      }
+    },
+    {
+      "election": "dail-eireann__1936-08-13",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Galway": ["GALWAY COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "dail-eireann__1936-08-17",
+      "sourceMapId": "local-authorities-1921",
+      "source": "Electoral Act 1923 (no. 12 of 1923), Eighth Schedule: whole counties as constituted on 1 January 1923",
+      "areas": {
+        "Wexford": ["WEXFORD COUNTY COUNCIL"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1937-06-04",
+      "sourceMapId": "ded-1937-04-01",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Clifton Ward (Alderman)": [{ "name": "CLIFTON", "county": "DOWN" }]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1939-03-30",
+      "sourceMapId": "ded-1938-05-23",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Clifton Ward": [{ "name": "CLIFTON", "county": "DOWN" }]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1939-04-28",
+      "sourceMapId": "ded-1939-04-01",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Castle Ward (Alderman)": ["CASTLE (BANGOR)"]
+      }
+    },
+    {
+      "election": "bangor-borough-council__1939-06-26",
+      "sourceMapId": "ded-1939-05-23",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Castle Ward": ["CASTLE (BANGOR)"]
+      }
+    },
+    {
+      "election": "dail-eireann__1944-11-10",
+      "sourceMapId": "dail-1947",
+      "source": "Electoral (Revision of Constituencies) Act 1935 (no. 5 of 1935) and Electoral (Amendment) Act 1947: South Kerry is County Kerry less North Kerry, and North Kerry is the same 94 divisions in both",
+      "laterEdition": true,
+      "areas": {
+        "Kerry South": ["South Kerry"]
+      }
+    },
+    {
+      "election": "lisnaskea-rural-district-council__1964-08-04",
+      "sourceMapId": "ded-1964-06-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Derrysteaton": ["DERRYSTEATON"]
+      }
+    },
+    {
+      "election": "ballymena-borough-council__1967-11-20",
+      "sourceMapId": "ded-1967-04-01",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Market Ward": ["BALLYMENA No. 1 URBAN (MARKET)"],
+        "Town Hall Ward": ["BALLYMENA No. 2 URBAN (TOWN HALL)"]
+      }
+    },
+    {
+      "election": "magherafelt-rural-district-council__1971-04-08",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Salterstown": ["SALTERSTOWN"]
+      }
+    },
+    {
+      "election": "omagh-rural-district-council__1971-04-14",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Glenlark": ["GLENLARK"]
+      }
+    },
+    {
+      "election": "whitehead-urban-district-council__1971-04-14",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Whitehead": ["WHITEHEAD URBAN"]
+      }
+    },
+    {
+      "election": "magherafelt-rural-district-council__1971-04-27",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Moneymore": ["MONEYMORE"]
+      }
+    },
+    {
+      "election": "larne-rural-district-council__1971-05-19",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Glenarm North": ["GLENARM NORTH"]
+      }
+    },
+    {
+      "election": "warrenpoint-urban-district-council__1971-06-10",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "East Ward": ["WARRENPOINT EAST"]
+      }
+    },
+    {
+      "election": "cookstown-rural-district-council__1971-06-17",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Beaghmore": ["BEAGHMORE"]
+      }
+    },
+    {
+      "election": "ballycastle-urban-district-council__1971-07-14",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "North": ["BALLYCASTLE NORTH"]
+      }
+    },
+    {
+      "election": "ballycastle-rural-district-council__1971-07-15",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "The Fair Head": ["THE FAIR HEAD"]
+      }
+    },
+    {
+      "election": "ballymena-rural-district-council__1971-08-19",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Newtowncrommelin": ["NEWTOWN CROMMELIN"]
+      }
+    },
+    {
+      "election": "hillsborough-rural-district-council__1971-10-25",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Maze": ["MAZE"]
+      }
+    },
+    {
+      "election": "magherafelt-rural-district-council__1971-11-04",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Rocktown": ["ROCKTOWN"]
+      }
+    },
+    {
+      "election": "antrim-rural-district-council__1972-02-02",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Ballyrobin": ["BALLYROBIN"]
+      }
+    },
+    {
+      "election": "ballymena-borough-council__1972-02-02",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Market Ward": ["BALLYMENA No. 1 URBAN (MARKET)"]
+      }
+    },
+    {
+      "election": "magherafelt-rural-district-council__1972-02-03",
+      "sourceMapId": "ded-1969-04-02",
+      "source": "the ward map in force on the day",
+      "areas": {
+        "Swatragh": ["SWATRAGH"]
+      }
+    },
+    {
+      "election": "udaras-na-gaeltachta__1984-10-17",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "source": "Údarás na Gaeltachta Act 1979 (no. 5 of 1979), section 29; S.I. No. 355 of 1979, regulation 4",
+      "areas": {
+        "Gaeltacht Chiarraí, Chorcaí agus Phort Láirge": ["KERRY", "CORK", "WATERFORD"],
+        "Gaeltacht Dhún na nGall": ["DONEGAL"],
+        "Gaeltacht na Gaillimhe, Mhaigh Eo agus na Mí": ["GALWAY", "MAYO", "MEATH"]
+      }
+    },
+    {
+      "election": "udaras-na-gaeltachta__1989-06-15",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "source": "Údarás na Gaeltachta Act 1979 (no. 5 of 1979), section 29; S.I. No. 355 of 1979, regulation 4",
+      "areas": {
+        "Gaeltacht Chiarraí, Chorcaí agus Phort Láirge": ["KERRY", "CORK", "WATERFORD"],
+        "Gaeltacht Dhún na nGall": ["DONEGAL"],
+        "Gaeltacht na Gaillimhe, Mhaigh Eo agus na Mí": ["GALWAY", "MAYO", "MEATH"]
+      }
+    },
+    {
+      "election": "udaras-na-gaeltachta__1994-06-09",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "source": "Údarás na Gaeltachta Act 1979 (no. 5 of 1979), section 29; S.I. No. 355 of 1979, regulation 4",
+      "areas": {
+        "Gaeltacht Chiarraí, Chorcaí agus Phort Láirge": ["KERRY", "CORK", "WATERFORD"],
+        "Gaeltacht Dhún na nGall": ["DONEGAL"],
+        "Gaeltacht na Gaillimhe, Mhaigh Eo agus na Mí": ["GALWAY", "MAYO", "MEATH"]
+      }
+    },
+    {
+      "election": "udaras-na-gaeltachta__1999-12-04",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "source": "S.I. No. 341 of 1999, regulation 4",
+      "areas": {
+        "Gaeltacht Chiarraí": ["KERRY"],
+        "Gaeltacht Chorcaí": ["CORK"],
+        "Gaeltacht Dhún na nGall": ["DONEGAL"],
+        "Gaeltacht Mhaigh Eo": ["MAYO"],
+        "Gaeltacht na Gaillimhe": ["GALWAY"],
+        "Gaeltacht na Mí": ["MEATH"],
+        "Gaeltacht Phort Láirge": ["WATERFORD"]
+      }
+    },
+    {
+      "election": "udaras-na-gaeltachta__2005-04-02",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "source": "S.I. No. 341 of 1999, regulation 4",
+      "areas": {
+        "Gaeltacht Chiarraí": ["KERRY"],
+        "Gaeltacht Chorcaí": ["CORK"],
+        "Gaeltacht Dhún na nGall": ["DONEGAL"],
+        "Gaeltacht Mhaigh Eo": ["MAYO"],
+        "Gaeltacht na Gaillimhe": ["GALWAY"],
+        "Gaeltacht na Mí": ["MEATH"],
+        "Gaeltacht Phort Láirge": ["WATERFORD"]
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { isPartyInternalBody } from '../../lib/election-names.mjs';
 import { electionBody, geographyRuleFor } from '@civgraph/registries/election-bodies.mjs';
 import { areaCandidateColours, areaCountSheet, areaFeatureNames } from '@civgraph/core/area-results.mjs';
 import { markSharedFeatureNames } from '@civgraph/map/election/area-join.mjs';
-import { ROOT, ELECTION_ROOT, ELECTION_BODIES, PRE1973_COUNCIL_BODY_SLUGS, NI_COUNCILS_1923_67_RESULTS_ONLY_BODY_SLUGS, PR1920_ONLY_COUNCIL_BODY_SLUGS, ARMAGH_PILOT_RESULTS_ONLY_BODY_SLUGS } from './context.mjs';
+import { ROOT, ELECTION_ROOT, ELECTION_AREAS, ELECTION_BODIES, PRE1973_COUNCIL_BODY_SLUGS, NI_COUNCILS_1923_67_RESULTS_ONLY_BODY_SLUGS, PR1920_ONLY_COUNCIL_BODY_SLUGS, ARMAGH_PILOT_RESULTS_ONLY_BODY_SLUGS } from './context.mjs';
 import { normalizeName, readJson, slash } from './records.mjs';
 import { normalizeFeatureMatch, buildFeatureLookup, matchFeature } from './feature-matching.mjs';
 import { featureIndexForLayer } from './feature-indexes.mjs';
@@ -36,10 +36,19 @@ const MAYOR_PLEBISCITE_FEATURES = Object.freeze({
 const firstYearOf1984Areas = (entry) => (String(entry.date || '') < '1985-05-15' ? Infinity : 1985);
 
 /**
+ * The elections listed one by one with their map and areas, by election key.
+ * @type {Map<string, Geography>}
+ */
+const LISTED_ELECTIONS = new Map((/** @type {{ elections: Array<{ election: string, sourceMapId: string, areas: Geography['areas'] }> }} */ (existsSync(ELECTION_AREAS) ? readJson(ELECTION_AREAS) : { elections: [] }).elections)
+  .map(({ election, sourceMapId, areas }) => [election, { sourceMapId, areas }]));
+
+/**
  * @param {ElectionEntry} entry
  * @returns {Geography}
  */
 export function resolveElectionGeography(entry) {
+  const listed = LISTED_ELECTIONS.get(electionKey(entry));
+  if (listed) return listed;
   const year = Number(String(entry.date).slice(0, 4));
   const body = entry.body;
   // A body the election-bodies registry gives a map for (the Mayor of Limerick: the 2024 council
@@ -51,10 +60,11 @@ export function resolveElectionGeography(entry) {
       : { sourceMapId: registered.sourceMapId };
   }
   if (entry.bodySlug === 'ireland-local') {
-    // The Republic's local electoral areas. There is no layer before 2008, so 1991-2004
-    // publish as results without a map. 2024 was contested on areas revised in 2023; until
-    // a 2024 layer exists it is matched against the 2019 set, and areas that changed stay
-    // unmatched rather than drawn on the wrong shape.
+    // The Republic's local electoral areas. There is no layer before 2008, so 1934-2004
+    // publish as results without a map; Dundalk's wards of 1920 are in election-areas.json.
+    // 2024 was contested on areas revised in 2023; until a 2024 layer exists it is matched
+    // against the 2019 set, and areas that changed stay unmatched rather than drawn on the
+    // wrong shape.
     return sourceByYear(year, [
       [2019, 'roi-lea-2019'],
       [2014, 'roi-lea-2014'],
@@ -139,10 +149,9 @@ export function resolveElectionGeography(entry) {
     if (date >= '1969-06-18') return { sourceMapId: 'dail-1969' };
     if (date >= '1961-10-04') return { sourceMapId: 'dail-1961' };
     if (date >= '1948-02-04') return { sourceMapId: 'dail-1947' };
-    // 1921-1944 stay unassigned deliberately. No converted layer fits -- the best
-    // candidate is dail-1947 at 35-70%, i.e. the wrong boundary set. The catalogue
-    // has dail-1923 and dail-1935 entries but neither has a source file, so they
-    // cannot be converted from anything currently held.
+    // 1923-1947 stay unassigned: dail-1947 is the wrong boundary set, and the catalogue's
+    // dail-1923 and dail-1935 have no source file. 1921, 1922 and the by-elections in
+    // constituencies another map draws whole are in election-areas.json.
     return { sourceMapId: null };
   }
   if (body === 'President of Ireland') return { sourceMapId: 'roi-1938', singleConstituency: true };
@@ -229,6 +238,8 @@ function pre1973CouncilGeography(entry) {
   // County Armagh pilot bodies: whole-town polls, 1920 PR areas, county electoral divisions and
   // rural DEDs with no layer confirmed to draw them, so shown as results without a map.
   if (ARMAGH_PILOT_RESULTS_ONLY_BODY_SLUGS.has(entry.bodySlug)) return { sourceMapId: null };
+  // Their general rounds are drawn by year (build-ni-local-grouped.mjs); the by-elections whose ward
+  // the ward map of the day has are in election-areas.json.
   if (NI_COUNCILS_1923_67_RESULTS_ONLY_BODY_SLUGS.has(entry.bodySlug)) return { sourceMapId: null };
   if (entry.bodySlug !== 'strabane-urban-district-council') {
     if (entry.bodySlug === 'belfast-county-borough-council' && date.startsWith('1920')) {
