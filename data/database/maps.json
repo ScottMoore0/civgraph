@@ -642,7 +642,8 @@
       "category": "local-government",
       "maps": [
         "elb-1993",
-        "elb-1984"
+        "elb-1984",
+        "elb-1973"
       ]
     },
     {
@@ -1385,7 +1386,8 @@
       "hidden": true,
       "maps": [
         "elb-1993",
-        "elb-1984"
+        "elb-1984",
+        "elb-1973"
       ]
     },
     {
@@ -9270,6 +9272,49 @@
       ],
       "sourceCredits": [
         "Derived from Local Government Districts 1984, Scott Moore"
+      ]
+    },
+    {
+      "id": "elb-1973",
+      "name": "Education and Library Boards 1973",
+      "slug": "elb-1973",
+      "category": "education",
+      "provider": [
+        "Scott Moore"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/ELB1973_2026-12-28.fgb"
+      },
+      "style": {
+        "color": "#c7c000",
+        "weight": 2
+      },
+      "labelProperty": "NAME",
+      "keywords": [
+        "education",
+        "library board",
+        "1973",
+        "ELB"
+      ],
+      "date": "1973-10-01",
+      "featured": true,
+      "references": [
+        {
+          "label": "Education and Library Boards 1973",
+          "note": "Formed by combining 1973 Local Government Districts."
+        },
+        {
+          "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
+          "url": "https://www.legislation.gov.uk/nisro/1972/131/contents/made"
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1972 (S.I. 1972 No. 1263 (N.I. 12)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1972/1263",
+          "note": "Lists the districts that make up each Board."
+        }
+      ],
+      "sourceCredits": [
+        "Derived from Local Government Districts 1973, Scott Moore"
       ]
     },
     {
