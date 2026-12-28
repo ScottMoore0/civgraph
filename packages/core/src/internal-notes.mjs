@@ -131,6 +131,7 @@ export const MAY_HOLD_NOTE = new RegExp(`${INTERNAL_NOTE.source}|"(?:${INTERNAL_
 export function publicText(text) {
   if (!MAY_HOLD_NOTE.test(text)) return text;
   if (!/^[[{]/.test(text)) return publicNote(text);
-  // A file's last line break stays, so that a stored document is its file less the notes.
-  try { return JSON.stringify(publicValue(JSON.parse(text))) + (text.endsWith('\n') ? '\n' : ''); } catch { return text; }
+  // A file's indentation and last line break stay, so that a stored document is its file less the notes.
+  const indent = /^[[{]\r?\n([ \t]+)/.exec(text)?.[1];
+  try { return JSON.stringify(publicValue(JSON.parse(text)), null, indent) + (text.endsWith('\n') ? '\n' : ''); } catch { return text; }
 }

@@ -61,8 +61,9 @@ test("three wordings of the last week of 2026 go too: an approval after a colon,
   assert.deepEqual(publicValue({ jobs: ['w64-papers', 'W64 bus', 'w6-east'] }), { jobs: ['W64 bus', 'w6-east'] });
 });
 
-test("a cleaned document keeps its file's last line break", () => {
+test("a cleaned document keeps its file's indentation and last line break", () => {
   assert.equal(publicText('{"hiddenReason":"x","id":"a"}\n'), '{"id":"a"}\n');
+  assert.equal(publicText('{\n  "hiddenReason": "x",\n  "id": "a",\n  "list": [\n    1\n  ]\n}\n'), '{\n  "id": "a",\n  "list": [\n    1\n  ]\n}\n');
 });
 
 test('no public layer or map record names a folder on a computer', () => {
