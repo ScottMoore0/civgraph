@@ -21,7 +21,7 @@ test('every term cites Haydn, and a second book that gives the year of appointme
   for (const t of tenures) {
     assert.match(t.citations[0].title, /^Haydn, J\.; Ockerby, H\., The Book of Dignities \(London, 1890\), pp?\. \d/, t.id);
     assert.match(t.start, /^\d{4}$/, t.id);
-    assert.ok((t.citations.length > 1 || t.end) && t.citations.every((c) => c.page && c.url.startsWith('https://archive.org/details/')), t.id);
+    assert.ok((t.citations.length > 1 || t.end) && t.citations.every((c) => c.page && /^https:\/\/(archive\.org\/details|doi\.org)\//.test(c.url)), t.id);
   }
 });
 
@@ -30,6 +30,11 @@ test('a term has an end a source prints, or the last year an almanack shows the 
     assert.ok(Boolean(t.end) !== Boolean(t.stillInPostOn), t.id);
     assert.ok((t.end || t.stillInPostOn) >= t.start, t.id);
   }
+});
+
+test('five deaths of 1803 to 1807 come from Parliamentary History', () => {
+  const dead = tenures.filter((t) => t.citations.some((c) => c.kind === 'academic')).map((t) => `${see(t)} ${t.start}-${t.end} ${t.ended}`).sort();
+  assert.deepEqual(dead, ['bishop-cork-and-ross 1794-1805 died', 'bishop-derry 1768-1803 died', 'bishop-down-and-connor 1783-1804 died', 'bishop-kildare 1790-1804 died', 'bishop-raphoe 1780-1807 died']);
 });
 
 test('no term lies across the term of another bishop of the same see', () => {
