@@ -154,4 +154,12 @@ test('the Browse page of the contest, whatever its election is filed as', () => 
   assert.match(text, /Ballot 1<\/th>.*Ballot 2<\/th>.*Ballot 3<\/th>/s);
   assert.equal(text.match(/aria-label="not on this ballot"/g).length, 5);
   assert.doesNotMatch(text, /Valid poll|Count by count|Count 1|Quota|Transfer|<th[^>]*>%/);
+  // the members of a House voted: no map to open, on the contest's page or the election's (whose
+  // contest rows carry no meta: its voting system says it, given by the manifest)
+  assert.doesNotMatch(text, /Open on the map/);
+  const { meta: _meta, ...row } = page.contest;
+  const whole = (votingSystem) => String(electionBody({ kind: 'election', card: null, election: { ...page.election, votingSystem }, contests: [row] }).body);
+  assert.doesNotMatch(whole(REPEATED_BALLOT), /Open on the map/);
+  assert.match(whole('stv-hare'), /Open on the map/);
+  assert.match(String(electionBody({ ...page, contest: { ...page.contest, meta: JSON.stringify({ contestStatus: 'contested' }) } }).body), /Open on the map/);
 });

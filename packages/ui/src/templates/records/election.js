@@ -275,7 +275,9 @@ export function electionBody(page, { canonical, links } = {}) {
   const refs = createRefs();
   const card = page.card || null;
   const mapUrl = card?.interactiveUrl || ('electionCard' in page ? page.electionCard?.interactiveUrl : '') || `/maps/#layers=election-${election.slug}`;
-  const actions = [{ href: mapUrl, label: 'Open on the map', primary: true }];
+  // Repeated ballots are the votes of a House's own members: there is no map to open.
+  const noMap = election.votingSystem === REPEATED_BALLOT || (page.kind === 'contest' && contestBallots(page.contest));
+  const actions = noMap ? [] : [{ href: mapUrl, label: 'Open on the map', primary: true }];
   // The references of the card (the overview articles and Wikidata, the result pages and printed
   // works), numbered after the results' sources: a source both give is numbered once.
   const citeCard = () => cardReferences(card?.references, refs.items().map((i) => i.label)).map((r) => refs.cite(r));
