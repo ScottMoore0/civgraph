@@ -39,6 +39,15 @@ class OwnLines(unittest.TestCase):
         place({'1851': [a, b], '1891': [c]}, {'1': ('Derryreel', 'Clondahorky')}, {'1': 1532.4})
         self.assertEqual(c.id, '')
 
+    def test_two_lines_read_on_their_pages_are_both_kept(self):
+        for read, kept in ((True, ('1', '1')), (False, ('1', ''))):
+            a = line('1851', '1', 'Ballybricken, East', 'Inch', (185, 2, 12), {'p1841': 108, 'p1851': 45}, 6)
+            b = line('1851', '1', 'Ballybricken, East', 'Caherelly', (31, 2, 7), {'p1841': 54, 'p1851': 11}, 4)
+            c = line('1881', '1', 'Ballybricken, East', 'Inch', None, {'p1841': 108, 'p1851': 45, 'p1881': 20}, 245)
+            b.two_lines = read
+            place({'1851': [a, b], '1881': [c]}, {'1': ('Ballybricken East', 'Inch')}, {'1': 185.6})
+            self.assertEqual((a.id, b.id), kept)
+
     def test_the_rest_of_a_townland_is_looked_for(self):
         a = line('1851', '1', 'Drumart', 'Loughgall', (92, 3, 11), {'p1841': 147, 'p1851': 69}, 14)
         b = line('1851', '', 'Drumart', 'Grange', (88, 2, 13), {'p1841': 13, 'p1851': 37}, 12)
@@ -410,6 +419,21 @@ class Figures(unittest.TestCase):
         p = {f'Population_{y}': v for y, v in zip(T.YEARS, (5, 0, 0, 0, 0, 0, 0, 0))}
         self.assertEqual(T.no_count(p, {}), [])
 
+    def test_an_islands_valuation_given_with_anothers_leaves_its_noughts(self):
+        p = {f'Population_{y}': v for y, v in zip(T.YEARS, (3, 3, 3, 3, 3, 0, 3, 3))}
+        for whole, withheld in ((True, []), (False, [1891])):
+            r = line('1891', '1', 'Rath Island', 'Rath', (9, 0, 0), {})
+            r.whole, r.reads = whole, {'gap1': {'val': (None, True), 'p1891': (0, False)}}
+            self.assertEqual(T.no_count(p, {'1891': [r]}), withheld)
+
+    def test_an_island_printed_by_its_name_stands_whatever_its_shore(self):
+        for whole, stands in ((True, True), (False, False)):
+            a, b = line('1901', '1', 'Rath Island', 'Rath', (2, 0, 0), {}), line('1891', '1', 'Rath Island', 'Rath', (2, 0, 0), {})
+            a.whole = whole
+            a.partial = b.partial = True
+            T.whole_islands({'1901': [a], '1891': [b]})
+            self.assertEqual((T.far_off(b, 9), b.sound and not b.partial), (not stands, stands))
+
 
 class DrawnAgain(unittest.TestCase):
     """The shapes that draw a place the maps have already drawn (townland-second-shapes.json)."""
@@ -497,6 +521,14 @@ class Pieces(unittest.TestCase):
     def test_acres_in_doubt_count_only_where_two_books_print_them(self):
         self.assertEqual(self.found('158', land={'Unclear': 'area 1891'})[0][2], 'no acres printed')
         self.assertEqual(self.found('158', land={'Unclear': 'area 1891', 'Acres_1901': '158'})[0][2], 'fits')
+
+    def test_a_shape_of_another_name_is_taken_only_if_listed_and_if_it_fits(self):
+        import find_townland_pieces as F
+        row = lambda name, people: {'Geography': name, 'Parish': 'Rath', 'Same_ground_as': '', 'Population_1891': people, 'Unclear': ''}
+        acres = lambda a: {**{f'Acres_{b}': '' for b in F.BOOKS}, 'Acres_1891': a, 'Unclear': ''}
+        for printed, found in (('100', 'fits'), ('80', 'acres do not fit')):
+            got = list(F.pieces_of({'1': row('Abbey', '20'), '2': row('Abbey (Detached Portion)', '')}, {'1': acres(printed), '2': acres('')}, {'1': 80, '2': 20}, {'2': '1'}))
+            self.assertEqual([(x[0], x[1], x[4]) for x in got], [('2', '1', found)])
 
     def test_a_place_that_is_not_named_a_part_is_left(self):
         self.assertEqual(self.found('158', name='Abbey'), [])

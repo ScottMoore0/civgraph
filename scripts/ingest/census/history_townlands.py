@@ -135,6 +135,8 @@ class Row:
         self.nil = set()        # the years whose dot was read by eye as nobody
         self.misprint = set()   # the measures the book itself misprints (history_townland_gaps.py): shown, never sure
         self.beside_name = set()    # acres or valuation read by eye beside the townland's own printed name (history_townland_gaps.py)
+        self.whole = False      # an island printed by its name: all of it, whatever its shore was measured as (history_townland_gaps.py)
+        self.two_lines = False  # one of the two lines of a townland printed in two parishes, both read on their pages (history_townland_gaps.py, `second`)
         self.proved = set()     # the columns of a volume's line that the page itself proves (history_townland_gaps.py)
         self.doubt, self.added_up, self.sheets, self.lines = False, {}, {}, {}
         self.id = re.sub(r'\.0$', '', (cross or {}).get('townland_id', ''))
@@ -738,7 +740,7 @@ def own_lines(books, gaz, sizes):
         for i, found in mine.items():
             if len(found) < 2:
                 continue
-            keep = whole_townland(found, i, gaz[i], sizes, elsewhere, in_parts, [rs for b, rs in lines_of[i].items() if b != book])
+            keep = found if any(r.two_lines for r in found) else whole_townland(found, i, gaz[i], sizes, elsewhere, in_parts, [rs for b, rs in lines_of[i].items() if b != book])
             split.update(map(id, keep if len(keep) > 1 else ()))
             for r in found:
                 if r not in keep:
@@ -803,7 +805,26 @@ def own_lines(books, gaz, sizes):
     n['placed by the acres and the people another book prints'] = placed_by_acres_and_people(books, gaz)
     n['ground another book prints the same'] = same_ground_twice(books, gaz, sizes)      # with the lines just placed
     n["a neighbour's people, by two other books"] = odd_one_out(books)
+    n['islands printed by their names'] = whole_islands(books)
     return n
+
+
+def whole_islands(books):
+    """Marks as sound the lines read to be all of an island (gaps: whole), and another book's line of it with the same acres:
+    no line left over can be the rest of an island. Returns how many islands."""
+    own = collections.defaultdict(list)
+    for rows in books.values():
+        for r in rows:
+            if r.id and not r.town:
+                own[r.id].append(r)
+    islands = [rows for rows in own.values() if any(r.whole for r in rows)]
+    for rows in islands:
+        known = {printed_acres(r) for r in rows if r.whole} - {None}
+        for r in rows:
+            if r.whole or any(abs((printed_acres(r) or 0) - a) < .02 for a in known):
+                r.whole = r.sound = True
+                r.doubt = r.partial = False
+    return len(islands)
 
 
 def by_name_alone(r, g, size, alone_of_name):
@@ -940,6 +961,8 @@ def another_places_lines(books, gaz, sizes):
 
 def far_off(r, size):
     """Whether the printed acres are over three times the map's, or under a third of them, and it is not a scrap of land."""
+    if r.whole:
+        return False
     a = printed_acres(r)
     if a is None:       # under a bracket: the acres of several lines, and its people may be theirs together
         under = [c['area'][0] for c in r.reads.values() if 'area' in c and c['area'][0]] or ([r.area] if r.area else [])
@@ -1300,7 +1323,12 @@ def no_count(p, mine):
         nil = nil and min(before, after) < 20 and not town
         if nil and not any(c.get(f'p{y}', (None, False))[1] for r in lines for c in r.reads.values()):
             continue
-        if max([*beside, before, after], default=0) >= 20 or town or any(joint for r in lines for c in r.reads.values() for _, joint in c.values()):
+        # what the book of the census itself gives with another place, where it prints the townland at all; an island's valuation
+        # may be given with another's, but nobody lives on another's ground
+        home = [r for r in lines if r.book == ('1851' if y == 1841 else str(y))] or lines
+        under = any(joint for r in home for c in r.reads.values() for m, (_, joint) in c.items()
+                    if m == f'p{y}' or m in ('area', 'val') and not r.whole or m[0] != 'p' and m not in ('area', 'val'))
+        if max([*beside, before, after], default=0) >= 20 or town or under:
             out.append(y)
     return out
 

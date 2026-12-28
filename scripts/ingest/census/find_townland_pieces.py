@@ -13,9 +13,30 @@ from pathlib import Path
 from history_townlands import COUNTIES, HERE, SECOND, close
 
 PIECES = HERE / 'townland-pieces.json'
-# Drawn in two parishes, and printed in one line in the first: Beggarsbush (Dublin), 116 acres 2 roods 21 perches in 1851, before the
-# parish of St. Bartholomew was made.
-BY_HAND = {'dublin': {'50617': '50631'}}
+# Shapes not named "Part of": a detached portion, or a second shape of the townland's name in its parish or beside it. Each was read
+# on the page: the books print one line, of the acres of all the shapes together, or lines that add up to them. Where the earlier
+# books print the main shape alone (Island More, Drumard Jones, Killester Demesne and nine more) the shape is not in this list.
+# Beggarsbush (Dublin, 50617) is drawn in two parishes, and printed in one line in the first: 116 acres 2 roods 21 perches in 1851,
+# before the parish of St. Bartholomew was made.
+BY_HAND = {
+    'antrim': {'876': '965', '920': '965', '1664': '1597'},
+    'armagh': {'6446': '6329', '9198': '9190', '9216': '9224', '9264': '9280'},
+    'carlow': {'32715': '39247', '32716': '47939'},
+    'clare': {'5461': '7131'},
+    'cork': {'1959': '24968', '1960': '24968', '1961': '24968', '2111': '24968', '40418': '25539', '40419': '25539'},
+    'donegal': {'4753': '22138'},
+    'down': {'3348': '3220', '5262': '5083', '5643': '5636', '7095': '7182', '7646': '7602', '7877': '7810', '7977': '8009', '9561': '9549', '9562': '9549', '9565': '9559'},
+    'dublin': {'1874': '16696', '1905': '16696', '39148': '4890', '39454': '4890', '39503': '4890', '50376': '32993', '50538': '50540', '50569': '50568', '50617': '50631', '50778': '50776', '50782': '50784'},
+    'galway': {'18955': '22167', '31017': '31118'},
+    'kildare': {'42659': '43513'},
+    'laois': {'36096': '37061'},
+    'londonderry': {'770': '724', '2209': '2248'},
+    'longford': {'4986': '11695'},
+    'mayo': {'21279': '40263'},
+    'tipperary': {'40135': '40136'},
+    'tyrone': {'2734': '2544', '3611': '3617', '3624': '3662', '3898': '3919', '4313': '4370', '5041': '4745', '5888': '5763', '6036': '5935'},
+    'waterford': {'39441': '22888', '39629': '7766', '42875': '43792', '43041': '43792'},
+}
 PART = re.compile(r'\bpart of\b', re.I)
 BOOKS = ('1891', '1851', '1901', '1911')
 FIGURES = re.compile(r'^(Population|Houses|Inhabited|Acres|Valuation|Males|Females)_\d')

@@ -90,6 +90,40 @@ class Gaps(unittest.TestCase):
         self.assertEqual(self.take({'1891': [r]}, entry(y=7, readings=[{'p1891': 3}]))['gaps: line not found'], 1)
         self.assertEqual(r.reads, {})
 
+    def test_a_line_is_found_by_its_acres_where_the_page_gives_no_place(self):
+        a, b = (line('1891', '1', 'Rathdrumin', 'Rath', area, {}, y=0) for area in ((40, 2, 0), (9, 0, 0)))
+        self.take({'1891': [a, b]}, entry(y=0, acres=9, readings=[{'val': [12, 5, 0]}] * 2))
+        self.assertEqual((a.reads, b.settle('val')[:2]), ({}, ((12, 5, 0), True)))
+
+    def test_the_townlands_own_line_comes_before_the_same_line_read_again(self):
+        a, b = (line('1891', i, 'Rathdrumin', 'Rath', (9, 0, 0), {}, y=0) for i in ('', '1'))
+        self.take({'1891': [a, b]}, entry(y=0, acres=9, readings=[{'val': [12, 5, 0]}] * 2))
+        self.assertEqual((a.reads, b.settle('val')[:2]), ({}, ((12, 5, 0), True)))
+
+    def test_the_second_line_of_a_townland_in_two_parishes_leaves_the_first(self):
+        for second, kept in ((True, '1'), (False, '')):
+            a, b = line('1891', '1', 'Rathdrumin', 'Rath', (40, 0, 0), {}), line('1891', '', 'Rathdrumin', 'Mallow', (9, 0, 0), {}, y=300)
+            self.take({'1891': [a, b]}, entry(y=300, place='its printed name', second=second))
+            self.assertEqual((a.id, b.id), (kept, '1'))
+
+    def test_the_second_line_read_before_is_not_counted_twice(self):
+        a, b = line('1891', '1', 'Rathdrumin', 'Mallow', (9, 0, 0), {}, y=0), line('1891', '', 'Rathdrumin', 'Mallow', (9, 0, 0), {}, y=300)
+        books = {'1891': [a, b]}
+        self.take(books, entry(y=300, place='its printed name', second=True))
+        self.assertEqual([(r.id, r.y) for r in books['1891']], [('1', 300)])
+
+    def test_a_line_of_another_place_is_taken_off(self):
+        a, b = line('1891', '1', 'Rathdrum', 'Rath', (9, 0, 0), {}), line('1891', '1', 'Rathdrumin', 'Rath', (40, 0, 0), {}, y=300)
+        books = {'1891': [a, b]}
+        n = self.take(books, entry(label='Rathdrum', off='another townland'))
+        self.assertEqual((books['1891'], n["gaps: another place's lines taken off"]), ([b], 1))
+
+    def test_an_islands_line_read_twice_is_one(self):
+        a, b = line('1891', '1', 'Rath Island', 'Rath', (9, 0, 0), {}), line('1891', '', 'Rath', '', (9, 0, 0), {}, y=0)
+        books = {'1891': [a, b]}
+        self.take(books, entry(label='Rath Island', whole='an island printed by its name'))
+        self.assertEqual((books['1891'], a.whole), ([a], True))
+
     def test_a_line_of_the_1881_book_is_added_but_not_for_a_townland_in_parts(self):
         books = {'1891': []}
         self.take(books, entry(book='1881', y=0, readings=[{'p1861': 31}, {'p1861': 31}], nil=[1871]), then=[{'1'}, set()])
@@ -162,6 +196,14 @@ class Gaps(unittest.TestCase):
         second.copy_page, other.printed_in = 588, 'clare'
         self.assertEqual(T.pages_of('limerick', '1891', [held, second]), '1891:47 1891b:588')
         self.assertEqual(T.pages_of('limerick', '1891', [other]), '1891@clare:9')
+
+    def test_another_places_line_of_the_1881_images_is_taken_off(self):
+        a = T.Row.by_eye(gaps.IMAGES, 'volume', '1', 'Rathdrum', 'Rath', 352, {})
+        volumes = {gaps.IMAGES: [a]}
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'Louth.json').write_text(json.dumps([entry(book=gaps.IMAGES, y=0, off='another townland')]), encoding='utf-8')
+            gaps.lines_of_volumes(folder, 'Louth', volumes, T.Row.by_eye, set(), collections.Counter())
+        self.assertEqual(volumes, {gaps.IMAGES: []})
 
     def test_acres_cut_a_row_out_are_given_back(self):
         def line(book, y, i, area, people=9):
