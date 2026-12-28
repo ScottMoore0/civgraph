@@ -187,8 +187,8 @@ test('ELTAB-15 a barony the map draws elsewhere than in 1842 is blank, with Drog
   const rows = parseCsv(String(files.get(String(tenements?.csv)))).rows;
   assert.equal(notes['blank'], `${339 - rows.length} of 339 baronies`);
   assert.equal(notes['combined'], '96 of 317 baronies');
-  assert.equal(notes['notOnMap'], 'Donore, Dublin; St. Sepulchre, Dublin');
-  assert.match(String(notes['changed']), /Naas South, Kildare; Nethercross, Dublin; Newcastle, Dublin; Offaly East, Kildare/);
+  assert.equal(notes['notOnMap'], 'Dublin: Donore, St. Sepulchre');
+  assert.match(String(notes['changed']), /Dublin: Castleknock, Coolock, Nethercross, Newcastle, Rathdown, Uppercross; Galway: Athenry; Kildare: Naas South, Offaly East, Offaly West/);
   assert.ok(rows.every((r) => r['Geography'] && r['Under_5_pct'] && r['Geography'] !== 'Drogheda'));
   assert.equal(rows.find((r) => r['civ_fid'] === '132')?.['Geography'], 'Iveagh Lower, Lower Half');
   for (const e of dataEntries.filter((x) => x.joinKey === 'COUNTY')) {

@@ -28,7 +28,13 @@ const NAMELESS = { 132: 'Iveagh Lower, Lower Half' };
 /** The share of a barony's people whose parishes may have moved before it is left blank. */
 const MOVED = 0.2;
 
-const place = (/** @type {string} */ key) => { const [county, barony] = key.split('|'); return `${barony}, ${county}`; };
+/** Names under their counties, "Dublin: Coolock, Newcastle; Kildare: Naas South". @param {string[]} places each "county|barony" */
+function underCounties(places) {
+  /** @type {Map<string, string[]>} */
+  const by = new Map();
+  for (const [county = '', barony = ''] of places.map((p) => p.split('|')).sort((a, b) => a.join().localeCompare(b.join()))) by.set(county, [...(by.get(county) ?? []), barony]);
+  return [...by].map(([county, names]) => `${county}: ${names.join(', ')}`).join('; ');
+}
 /** A name partly in capitals, "CARBERY EAST (West Division)", as the others are. @param {string} name */
 const label = (name) => baronyLabel(name).replace(/\b[A-Z]{3,}\b/g, (word) => word[0] + word.slice(1).toLowerCase());
 
@@ -75,10 +81,10 @@ export function baronyTable(r) {
     const parts = [...new Set(lines.flatMap((l) => l ?? []))];
     const { left = 0, joined = 0 } = change.get(area.baronies) ?? {};
     if (!parts.length) continue;
-    if (!area.civ_fid) { blank.notOnMap.push(...keys.map(place)); continue; }
+    if (!area.civ_fid) { blank.notOnMap.push(...keys); continue; }
     const names = area.map_names.split(';');
     const county = [...new Set(keys.map((k) => k.split('|')[0]))].join(', ');
-    const drawn = [...new Set(names.map((name) => `${label(name)}, ${county}`))];
+    const drawn = [...new Set(names.map((name) => `${county}|${label(name)}`))];
     if (area.shown !== 'yes' || Math.max(left, joined) > MOVED) { blank.changed.push(...drawn); continue; }
     const figures = COLUMNS.map((c) => {
       // East Muskerry's tenements are all on the line of its East Riding.
@@ -96,7 +102,7 @@ export function baronyTable(r) {
   for (const row of rows) shared.set(`${row[2]}|${row[3]}`, [...(shared.get(`${row[2]}|${row[3]}`) ?? []), row]);
   const together = [...shared.values()].filter((s) => s.length > 1).reduce((n, s) => n + s.length, 0);
   /** @type {string[][]} */
-  const notes = [['combined', `${together} of ${rows.length} baronies`], ['notCounted', 'Boroughs and cities'], ['blank', blankOf('barony', rows.length, 'baronies')], ...Object.entries(blank).filter(([, names]) => names.length).map(([field, names]) => [field, names.sort().join('; ')])];
+  const notes = [['combined', `${together} of ${rows.length} baronies`], ['notCounted', 'Boroughs and cities'], ['blank', blankOf('barony', rows.length, 'baronies')], ...Object.entries(blank).filter(([, names]) => names.length).map(([field, names]) => [field, underCounties(names)])];
   return { header: ['civ_fid', 'Geography', 'County', 'Baronies_in_the_return', ...COLUMNS, 'Under_5_pct', 'Page', 'Paper', 'Scan'], rows, notes };
 }
 
