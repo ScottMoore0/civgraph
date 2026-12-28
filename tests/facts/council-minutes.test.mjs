@@ -404,7 +404,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
   const sameWords = {
     // same words: begin
     'Disqualified under section 57, Local Government Act 1941': [
-      'councillor-limerick-county:100664:by-1925-07-06',
+      'councillor-limerick-county:100664:by-1928-07-10',
       'councillor-limerick-county:179254:by-1960-07-12',
       'councillor-limerick-county:940133:by-1934-07-10',
       'councillor-limerick-county:940137:1939-10-28',
@@ -581,4 +581,16 @@ test('the Finance Committee of Galway County Council: one chairman at a time fro
     if (i) assert.ok(last(/** @type {typeof t} */ (terms[i - 1])) <= from, t.id);
     assert.ok(tenures.some((x) => x.personId === t.personId && x.officeId === 'councillor-galway-county' && (x.startBy || x.start || '') <= last(t) && last(x) >= from), t.id);
   });
+});
+
+test('ten members in office after 1955 are entries of their own beside the people held, until the owner answers', () => {
+  const on = (/** @type {string} */ office, /** @type {string} */ id) => tenures.filter((t) => t.officeId === office && t.personId === id).length;
+  for (const [town, pairs] of Object.entries({
+    'loughrea-town-commissioners': [['942493', '112797'], ['942494', '110253'], ['942495', '119005'], ['942496', '111196'], ['942497', '118065']],
+    'tuam-town-commissioners': [['942717', '118207'], ['942718', '101831'], ['942719', '103567']],
+  })) for (const [apart, held] of pairs) {
+    assert.ok(on(`councillor-${town}`, apart || ''), apart);
+    assert.ok(!tenures.some((t) => t.personId === held && t.officeId.endsWith(town)), held);
+  }
+  for (const [first, later] of [['940008', '100664'], ['940032', '940138']]) assert.deepEqual([on('councillor-limerick-county', first || ''), on('councillor-limerick-county', later || '') > 0], [1, true], first);
 });
