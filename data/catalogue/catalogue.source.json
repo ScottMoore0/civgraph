@@ -2963,6 +2963,9 @@
     "admin-areas-1966-07-04": "1966",
     "admin-areas-1965-04-01": "1965",
     "admin-areas-1937-04-01": "1937"
+   },
+   "rowNames": {
+    "admin-areas-1936-04-01": "Rural and Urban Districts (Northern Ireland)"
    }
   },
   {
@@ -3035,7 +3038,7 @@
     "administrative-counties-1899"
    ],
    "range": [
-    1899,
+    1915,
     1921
    ]
   },
@@ -3374,8 +3377,8 @@
     "pc-1920",
     "osni-open-data-50k-boundaries-parliamentary-constituencies",
     "bcni2018",
-    "bcn-revised-proposals",
-    "bcn-final-recommendations"
+    "bcn-final-recommendations",
+    "bcn-revised-proposals"
    ],
    "variantOf": {
     "osni-open-data-50k-boundaries-parliamentary-constituencies": "pc-2008"
@@ -3384,11 +3387,16 @@
     "pc-1918-ireland": "1918",
     "pc-1885-ireland": "1885",
     "osni-open-data-50k-boundaries-parliamentary-constituencies": "1:50,000",
-    "pc-1982": "1982",
+    "pc-1982": "1983",
     "pc-1920": "1920",
     "bcni2018": "2016 (unused)",
-    "bcn-final-recommendations": "2018 final recommendations (unused)",
-    "bcn-revised-proposals": "2018 revised proposals (unused)"
+    "bcn-final-recommendations": "Sep 2018 (unused)",
+    "bcn-revised-proposals": "Jan 2018 (unused)",
+    "pc-2023": "2023 (current)",
+    "pc-2008": "2008",
+    "pc-1995": "1995",
+    "pc-1970": "1970",
+    "pc-1948": "1948"
    },
    "kind": "Boundary",
    "versionLabels": {
@@ -3471,7 +3479,7 @@
    "labels": {
     "dcc-electoral-divisions": "Dublin City",
     "ed-boundaries-dlr": "Dún Laoghaire-Rathdown",
-    "electoral-divisions-fcc2": "County Dublin",
+    "electoral-divisions-fcc2": "Dublin City & County",
     "oda-map-00343-galway-city-electoral-divisions": "Galway City",
     "district-electoral-divisions-boundaries": "Monaghan",
     "eds-1926": "1 Oct 1921",
@@ -3544,7 +3552,33 @@
    },
    "noOrders": [
     "eds-1926"
-   ]
+   ],
+   "units": {
+    "eds-roi-1921-05-03": "District Electoral Divisions/Wards",
+    "eds-1926": "District Electoral Divisions/Wards",
+    "eds-roi-1931": "District Electoral Divisions/Wards",
+    "eds-roi-1936": "District Electoral Divisions/Wards",
+    "eds-roi-1941": "District Electoral Divisions/Wards",
+    "eds-roi-1942": "District Electoral Divisions/Wards",
+    "eds-roi-1943": "District Electoral Divisions/Wards",
+    "eds-roi-1944": "District Electoral Divisions/Wards",
+    "eds-roi-1946": "District Electoral Divisions/Wards",
+    "eds-roi-1950": "District Electoral Divisions/Wards",
+    "eds-roi-1953": "District Electoral Divisions/Wards",
+    "eds-roi-1954": "District Electoral Divisions/Wards",
+    "eds-roi-1955": "District Electoral Divisions/Wards",
+    "eds-roi-1957": "District Electoral Divisions/Wards",
+    "eds-roi-1965": "District Electoral Divisions/Wards",
+    "eds-roi-1966": "District Electoral Divisions/Wards",
+    "eds-roi-1970": "District Electoral Divisions/Wards",
+    "eds-1971": "District Electoral Divisions/Wards",
+    "eds-1977": "District Electoral Divisions/Wards",
+    "eds-1980": "District Electoral Divisions/Wards",
+    "eds-1983": "District Electoral Divisions/Wards",
+    "eds-roi-1985": "District Electoral Divisions/Wards",
+    "eds-1986": "District Electoral Divisions/Wards",
+    "eds-1994": "District Electoral Divisions/Wards"
+   }
   },
   {
    "id": "roads-and-traffic-pothole-enquiries",
@@ -3631,7 +3665,7 @@
     "lgd-1993": "Largescale"
    },
    "labels": {
-    "lgd-1991-provisional": "1991 (proposed)",
+    "lgd-1991-provisional": "1991 (unused)",
     "lgd-2022-final-recommendations": "2022 (proposed)",
     "osni-open-data-50k-boundaries-local-government-districts-1993": "1:50,000"
    },
@@ -3662,7 +3696,8 @@
    "labels": {
     "mid-ulster-council-wards2": "Mid Ulster",
     "osni-open-data-50k-boundaries-wards-1993": "1:50,000",
-    "wards-2022-final-recommendations": "2022 (not in force)"
+    "wards-2022-final-recommendations": "2022 (proposed)",
+    "wards-1993": "1992"
    },
    "kind": "Boundary",
    "versionLabels": {
@@ -3764,7 +3799,7 @@
     "dlr-local-electoral-areas": "Dún Laoghaire-Rathdown",
     "oda-map-00140-electoral-areas-roscommon": "Roscommon",
     "oda-map-00153-local-election-areas": "Galway County",
-    "roi-lea-2008": "2008"
+    "roi-lea-2008": "2009"
    },
    "kind": "Boundary",
    "localOf": {
@@ -3801,8 +3836,9 @@
    ],
    "labels": {
     "mid-ulster-council-district-electoral-areas2": "Mid Ulster",
-    "deas-1992-provisional": "1992 (proposed)",
-    "osni-open-data-50k-boundaries-district-electoral-areas-1993": "1:50,000"
+    "deas-1992-provisional": "1992 (unused)",
+    "osni-open-data-50k-boundaries-district-electoral-areas-1993": "1:50,000",
+    "deas-2012": "2014 (current)"
    },
    "kind": "Boundary",
    "versionLabels": {
@@ -3810,7 +3846,11 @@
    },
    "localOf": {
     "mid-ulster-council-district-electoral-areas2": "deas-2012"
-   }
+   },
+   "range": [
+    1973,
+    "present"
+   ]
   },
   {
    "id": "constituencies-european-parliament-constituencies",
@@ -3829,7 +3869,7 @@
    "kind": "Boundary",
    "unit": "Constituencies",
    "labels": {
-    "mep-1979": "1979"
+    "mep-1979": "1978"
    },
    "current": [
     "mep-2024"
@@ -3916,7 +3956,7 @@
   },
   {
    "id": "settlements-settlements--ni",
-   "name": "Settlements",
+   "name": "Settlement Development Limits",
    "subject": "settlements",
    "scope": "Northern Ireland",
    "arrangement": "editions",
@@ -4111,10 +4151,10 @@
     "fingal-polling-station-data"
    ],
    "labels": {
-    "oda-map-00358-galway-city-polling-districts-opendata": "Galway City (2021)",
-    "oda-map-00156-polling-districts-roscommon": "Roscommon (2014)",
-    "oda-map-00157-polling-districts-2019-sdcc": "South Dublin (2019)",
-    "oda-map-00150-co-wicklow-polling-districts": "Wicklow (2019)",
+    "oda-map-00358-galway-city-polling-districts-opendata": "Galway City",
+    "oda-map-00156-polling-districts-roscommon": "Roscommon",
+    "oda-map-00157-polling-districts-2019-sdcc": "South Dublin",
+    "oda-map-00150-co-wicklow-polling-districts": "Wicklow",
     "fingal-polling-station-data": "Fingal (2011 and 2016 general elections)"
    },
    "kind": "Boundary",
@@ -4191,7 +4231,13 @@
     "ded-1922-11-06",
     "ded-1922-10-31"
    ],
-   "kind": "Boundary"
+   "kind": "Boundary",
+   "labels": {
+    "ded-1921-05-03": "1921"
+   },
+   "rowNames": {
+    "ded-1925-06-24": "District Electoral Divisions (Northern Ireland)"
+   }
   },
   {
    "id": "electoral-divisions-district-electoral-divisions--ireland",
@@ -4219,7 +4265,7 @@
     "eds-1915": "1914",
     "eds-1914": "1913",
     "eds-1912": "1912",
-    "eds-1911": "1910"
+    "eds-1911": "29 Apr 1910"
    }
   },
   {
@@ -4270,6 +4316,10 @@
    "noCount": true,
    "undated": [
     "census-grid-2021"
+   ],
+   "range": [
+    2001,
+    2021
    ]
   },
   {
@@ -4280,47 +4330,47 @@
    "arrangement": "set",
    "members": [
     "nuts-1-2024-2027",
-    "nuts-2-2024-2027",
-    "nuts-3-2024-2027",
-    "nuts-2-2016-2021",
-    "nuts-3-2016-2021",
     "nuts-1-2003-2021",
-    "nuts-2-2003-2013",
-    "nuts-3-2003-2013",
     "nuts-1-1999",
-    "nuts-2-1999",
-    "nuts-3-1999",
     "nuts-1-1995",
-    "nuts-2-1995",
-    "nuts-3-1995",
     "nuts-1-1981-1992",
+    "nuts-2-2024-2027",
+    "nuts-2-2016-2021",
+    "nuts-2-all-ireland",
+    "nuts-2-1999",
+    "nuts-2-1995",
     "nuts-2-1981-1992",
+    "nuts-3-2024-2027",
+    "nuts-3-2016-2021",
+    "nuts-3-2003-2013",
+    "nuts-3-1999",
+    "nuts-3-1995",
     "nuts-3-1981-1992",
     "tailte-nuts2-boundaries-ungeneralised",
     "tailte-nuts3-boundaries-generalised-20m",
-    "nuts-2-all-ireland"
+    "nuts-2-2003-2013"
    ],
    "labels": {
-    "nuts-1-2024-2027": "NUTS 2024-27 Level 1 (current)",
-    "nuts-2-2024-2027": "NUTS 2024-27 Level 2 (current)",
-    "nuts-3-2024-2027": "NUTS 2024-27 Level 3 (current)",
-    "nuts-2-2016-2021": "NUTS 2016-21 Level 2",
-    "nuts-3-2016-2021": "NUTS 2016-21 Level 3",
-    "nuts-1-2003-2021": "NUTS 2003-21 Level 1",
-    "nuts-2-2003-2013": "NUTS 2003-13 Level 2",
-    "nuts-3-2003-2013": "NUTS 2003-13 Level 3",
-    "nuts-1-1999": "NUTS 1999 Level 1",
-    "nuts-2-1999": "NUTS 1999 Level 2",
-    "nuts-3-1999": "NUTS 1999 Level 3",
-    "nuts-1-1995": "NUTS 1995 Level 1",
-    "nuts-2-1995": "NUTS 1995 Level 2",
-    "nuts-3-1995": "NUTS 1995 Level 3",
-    "nuts-1-1981-1992": "NUTS 1981-92 Level 1",
-    "nuts-2-1981-1992": "NUTS 1981-92 Level 2",
-    "nuts-3-1981-1992": "NUTS 1981-92 Level 3",
+    "nuts-1-2024-2027": "NUTS 1, 2024-27 (current)",
+    "nuts-2-2024-2027": "NUTS 2, 2024-27 (current)",
+    "nuts-3-2024-2027": "NUTS 3, 2024-27 (current)",
+    "nuts-2-2016-2021": "NUTS 2, 2016-21",
+    "nuts-3-2016-2021": "NUTS 3, 2016-21",
+    "nuts-1-2003-2021": "NUTS 1, 2003-21",
+    "nuts-2-2003-2013": "NUTS 2, 2003-13 (built from council maps)",
+    "nuts-3-2003-2013": "NUTS 3, 2003-13",
+    "nuts-1-1999": "NUTS 1, 1999",
+    "nuts-2-1999": "NUTS 2, 1999",
+    "nuts-3-1999": "NUTS 3, 1999",
+    "nuts-1-1995": "NUTS 1, 1995",
+    "nuts-2-1995": "NUTS 2, 1995",
+    "nuts-3-1995": "NUTS 3, 1995",
+    "nuts-1-1981-1992": "NUTS 1, 1981-92",
+    "nuts-2-1981-1992": "NUTS 2, 1981-92",
+    "nuts-3-1981-1992": "NUTS 3, 1981-92",
     "tailte-nuts2-boundaries-ungeneralised": "Republic of Ireland",
-    "tailte-nuts3-boundaries-generalised-20m": "Republic of Ireland, generalised 20 m",
-    "nuts-2-all-ireland": "CSO and OSNI (2011)"
+    "tailte-nuts3-boundaries-generalised-20m": "Republic of Ireland Generalised 20m",
+    "nuts-2-all-ireland": "NUTS 2, 2003-13"
    },
    "units": {
     "nuts-1-2024-2027": "NUTS 1 Regions",
@@ -4360,18 +4410,28 @@
      2006,
      2010,
      2013
+    ],
+    "nuts-2-all-ireland": [
+     2006,
+     2010,
+     2013
     ]
    },
    "variantOf": {
     "tailte-nuts2-boundaries-ungeneralised": "nuts-2-2016-2021",
     "tailte-nuts3-boundaries-generalised-20m": "nuts-3-2016-2021",
-    "nuts-2-all-ireland": "nuts-2-2003-2013"
+    "nuts-2-2003-2013": "nuts-2-all-ireland"
    },
    "versionLabels": {
     "nuts-2-2016-2021": "Built from council maps",
     "nuts-3-2016-2021": "Built from council maps",
-    "nuts-2-2003-2013": "Built from council maps"
-   }
+    "nuts-2-all-ireland": "CSO and OSNI (2011)"
+   },
+   "range": [
+    1981,
+    "present"
+   ],
+   "ownNames": true
   },
   {
    "id": "census-itl-regions",
@@ -4385,9 +4445,9 @@
     "itl-3-2021-2025"
    ],
    "labels": {
-    "itl-1-2021-2025": "ITL 1 2021-25 (current)",
-    "itl-2-2021-2025": "ITL 2 2021-25 (current)",
-    "itl-3-2021-2025": "ITL 3 2021-25 (current)"
+    "itl-1-2021-2025": "ITL 1",
+    "itl-2-2021-2025": "ITL 2",
+    "itl-3-2021-2025": "ITL 3"
    },
    "units": {
     "itl-1-2021-2025": "ITL 1 Regions",
@@ -4404,7 +4464,12 @@
     "itl-3-2021-2025": [
      2025
     ]
-   }
+   },
+   "range": [
+    2021,
+    "present"
+   ],
+   "ownNames": true
   },
   {
    "id": "noise-and-air-quality-environmental-noise",
@@ -4759,7 +4824,7 @@
    "labels": {
     "stormont-1920": "1920 Parliament",
     "stormont-1929": "1929 Parliament",
-    "stormont-1969": "1969 Parliament",
+    "stormont-1969": "1968 Parliament",
     "assembly-areas-1970": "1973 Assembly",
     "constitutional-convention-1975": "1975 Convention",
     "assembly-areas-1982": "1982 Assembly",
@@ -4913,7 +4978,7 @@
    ],
    "kind": "Boundary",
    "range": [
-    1984,
+    1985,
     2015
    ]
   },
@@ -5173,10 +5238,9 @@
     "county-ed-1922-10-31"
    ],
    "kind": "Boundary",
-   "range": [
-    1921,
-    1924
-   ]
+   "labels": {
+    "county-ed-1924-06-20": "1924"
+   }
   },
   {
    "id": "electoral-divisions-county-electoral-divisions--ireland",
@@ -5199,7 +5263,10 @@
    "members": [
     "dublin-electoral-counties-1985"
    ],
-   "kind": "Boundary"
+   "kind": "Boundary",
+   "units": {
+    "dublin-electoral-counties-1985": "Electoral Counties"
+   }
   },
   {
    "id": "aerial-imagery-and-elevation-elevation-models",
@@ -5441,6 +5508,9 @@
    ],
    "labels": {
     "cso-urban-areas-2022": "Census 2022"
+   },
+   "units": {
+    "cso-urban-areas-2022": "Urban Areas"
    }
   },
   {
@@ -5529,7 +5599,10 @@
     "av-referendum-2011"
    ],
    "toBeAdded": [],
-   "kind": "Boundary"
+   "kind": "Boundary",
+   "units": {
+    "av-referendum-2011": "Counting Areas"
+   }
   },
   {
    "id": "sport-and-recreation-sports-and-leisure-facilities",
@@ -6725,6 +6798,10 @@
      2011,
      2016
     ]
+   },
+   "units": {
+    "eds-2022": "Electoral Divisions",
+    "eds-2006": "Electoral Divisions"
    }
   },
   {
@@ -9427,5 +9504,16 @@
   "water-quality-river-water-quality--roi": "water-quality-river-water-quality",
   "water-quality-water-monitoring-points--roi": "water-quality-water-monitoring-points",
   "water-quality-wfd-status": "rivers-lakes-and-catchments-rivers-and-lakes"
+ },
+ "doubledIds": {
+  "dail-constituencies-2013": "his 2013 map and South Dublin's excerpt of it",
+  "westminster-constituencies-jan-2018-unused": "his Jan 2018 map and his 2016 map",
+  "small-areas-2011": "the Republic's Small Areas of 2011 and Northern Ireland's"
+ },
+ "titlesHeld": {
+  "eds-2006": "his list names the map of 2006, 2011 and 2016 \"Census 2022\"",
+  "elb-1984": "his heading says 1985, his name 1984",
+  "stormont-1969": "his heading says 1968, his name 1969",
+  "nuts-1-2024-2027": "his name lacks the comma his heading has"
  }
 }

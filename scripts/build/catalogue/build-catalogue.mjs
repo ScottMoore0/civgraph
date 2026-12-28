@@ -43,7 +43,7 @@ import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
 import { currentLabel, editionYears, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
-import { settleCategory, settleDetails, shortIds } from './map-details.mjs';
+import { settleCategory, settleDetails, shortIds, wordsOf } from './map-details.mjs';
 import { shortLinks, withShortLinks } from './short-links.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
 import { MONTH_NAMES } from '@civgraph/core/format.js';
@@ -91,7 +91,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * @typedef {{
  *   shelves: SourceShelf[], subjects: SourceSubject[], series: SourceSeries[],
- *   hidden?: { id: string, why?: string, to?: string, route?: string }[], electionsHidden?: string[],
+ *   hidden?: { id: string, why?: string, to?: string, route?: string }[], electionsHidden?: string[], doubledIds?: Record<string, string>, titlesHeld?: Record<string, string>,
  *   seriesRedirects?: Record<string, string>
  * }} CatalogueSource
  */
@@ -107,7 +107,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   alternateDates?: { date: string, note?: string }[]
  * }} MapOut
  */
-/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number, rowName?: string }} Member */
+/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number, rowName?: string, title?: string }} Member */
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
@@ -1039,6 +1039,8 @@ const labelFieldsOf = (id) => {
 };
 /** Each short id given out, and to what. @type {Map<string, string>} */
 const shortTaken = new Map();
+/** How often each ID held back as doubled (source.doubledIds) is really in his document. @type {Map<string, number>} */
+const doubledSeen = new Map();
 for (const s of seriesOut) {
   if (s.topics) continue;
   const row = texts.rows[s.id];
@@ -1047,11 +1049,13 @@ for (const s of seriesOut) {
   // Their IDs, for short links and the names of files (shortIds).
   const short = shortIds({ row, members, headings: texts.maps });
   for (const [id, of] of /** @type {[string, string][]} */ ([...(short.row ? [[short.row, `row ${s.id}`]] : []), ...[...short.maps].map(([map, id]) => [id, map])])) {
+    // One the document gives to two maps is no address of either until he says whose it is.
+    if (source.doubledIds?.[id]) { doubledSeen.set(id, (doubledSeen.get(id) || 0) + 1); continue; }
     if (shortTaken.has(id)) throw new Error(`the ID ${id} of Phelim Birch's document names both ${shortTaken.get(id)} and ${of}`);
     shortTaken.set(id, of);
   }
-  if (short.row) s.shortId = short.row;
-  for (const [map, id] of short.maps) /** @type {MapOut} */ (out.maps[map]).shortId = id;
+  if (short.row && shortTaken.has(short.row)) s.shortId = short.row;
+  for (const [map, id] of short.maps) if (shortTaken.has(id)) /** @type {MapOut} */ (out.maps[map]).shortId = id;
   const trail = [sectionLabelOfKind(s.kind), source.shelves.find((x) => x.id === s.shelf)?.name || '', s.fullName || s.name].join(' › ');
   for (const list of row?.details || []) {
     if (list.fields['dates']) detailDifferences.push(...settleCategory(list, { id: s.id, slug: s.slug, years: s.years, present: Boolean(s.present), scope: s.scope, by: /** @type {Described} */ (describedBy(row)).by || '', links: (row?.links || []).map((l) => l.url) }));
@@ -1066,18 +1070,23 @@ for (const s of seriesOut) {
     /** @type {import('./map-details.mjs').DetailsOut | undefined} */
     let details;
     if (lists[0]) {
+      // The name his list gives the map, on its Details page, in the layers panel and the legend (mapTitle).
+      const ownTitle = members.length === 1 ? m.rowName || s.fullName || s.name : s.ownNames ? m.label : `${m.rowName || s.fullName || s.name}, ${m.label}`;
+      const title = formatDatesInText(wordsOf(lists[0].fields['name']));
+      if (title && !/\?/.test(title) && !source.titlesHeld?.[m.id] && title !== ownTitle) m.title = title;
       const rec = /** @type {MapOut} */ (out.maps[m.id]);
       const record = /** @type {MapRecord} */ (mapById.get(m.id));
       const rights = mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (record), resolveLicence);
       const settled = settleDetails(lists[0], {
         id: m.id,
-        name: m.label === s.name ? m.rowName || s.fullName || s.name : `${m.rowName || s.fullName || s.name}, ${m.label}`,
+        name: m.title || ownTitle,
         date: rec.date,
         provider: rec.provider || [],
         section: trail,
         extent: s.scope,
         labels: labelFieldsOf(m.id),
-        features: rec.noCount ? null : rec.features || null,
+        // His list asks for a count or not, whatever the row shows (its "noCount" is the row's).
+        features: rec.features || null,
         unit: rec.unit || s.name,
         licences: rights.licence ? [{ name: rights.licence.name, ...(rights.licence.url ? { url: rights.licence.url } : {}) }] : rights.licences.map((l) => ({ name: l.name, ...(l.url ? { url: l.url } : {}), credit: l.credit })),
         links: (row?.links || []).map((l) => l.url),
@@ -1103,6 +1112,7 @@ for (const s of seriesOut) {
     };
   });
 }
+for (const id of Object.keys(source.doubledIds || {})) if ((doubledSeen.get(id) || 0) < 2) throw new Error(`the ID ${id} is no longer doubled in Phelim Birch's document: take it out of doubledIds`);
 // A map whose row the pane does not list, or a topic's, keeps its own description.
 for (const [id, own] of Object.entries(descriptions.maps || {})) {
   if (out.maps[id] && !aboutDoc.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}), ...(own.sources ? { sources: own.sources } : {}) });

@@ -304,6 +304,8 @@ export function mapTitle(s, id) {
   // A statistic goes by its topic, not by the series the topic is in: "Religion: Catholic, NI 2021, by council".
   const topic = member && topicOf(s, member);
   if (topic) return `${topic.fullName || topic.name}${topicMeasures(s, topic).length > 1 ? ': ' : ', '}${statisticLabel(s, member)}`;
+  // The name Phelim Birch's document gives the map (its details list, "Layer list/details page/tab name").
+  if (member?.title) return member.title;
   // A row that shares its name with another goes by its full one; some maps go by another name than
   // their row's ("District Electoral Divisions/Wards, 1994"), or by their own alone ("Garda Regions").
   const name = member?.rowName || s.fullName || s.name;

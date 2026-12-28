@@ -170,6 +170,8 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
 export interface CatalogueRowMember extends CatalogueMember {
   /** The name the map goes by in place of its row's ("District Electoral Divisions/Wards"). */
   rowName?: string;
+  /** The map's whole name, where Phelim Birch's document gives it one its row and label do not make. */
+  title?: string;
   version?: string;
   /** A statistic's place, year and area among its topic's choices. */
   at?: import('../views/statistic-choices.mjs').StatisticAt;

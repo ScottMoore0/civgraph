@@ -608,6 +608,7 @@
       "scope": "Northern Ireland",
       "category": "transport",
       "maps": [
+        "translink-bus-stops-2026-11",
         "translink-bus-stops-2026",
         "translink-bus-stops-2024"
       ]
@@ -2576,7 +2577,7 @@
       "name": "Local Electoral Areas 2008",
       "slug": "roi-lea-2008",
       "category": "local-government",
-      "date": "2009-02-05",
+      "date": "2009-02-13",
       "provider": [
         "CSO"
       ],
@@ -3648,7 +3649,7 @@
       "slug": "highlands-without-settlements",
       "category": "physical-geography",
       "description": "Areas of Northern Ireland at 243m (797ft) or higher elevation - above the highest point within any settlement (Hannahstown at 242.9m). Generated from OSNI 50m DTM.",
-      "date": "2026",
+      "date": "2014-11",
       "provider": [
         "Scott Moore",
         "Land & Property Services (OSNI)"
@@ -3671,6 +3672,10 @@
       "featured": true,
       "descriptionBy": "Scott Moore",
       "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Settlement Development Limits 2015",
+          "url": "https://admin.opendatani.gov.uk/dataset/settlement-development-limits-2015"
+        },
         {
           "label": "OSNI Open Data — 50m DTM",
           "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50m-dtm",
@@ -3958,7 +3963,6 @@
         "Cargan",
         "199m"
       ],
-      "date": 2026,
       "featured": true,
       "descriptionBy": "Scott Moore",
       "references": [
@@ -4774,7 +4778,7 @@
         "1993",
         "electoral"
       ],
-      "date": "1993-05-19",
+      "date": "1992-08-01",
       "variants": [
         {
           "id": "wards-1993-largescale",
@@ -6974,7 +6978,7 @@
         "electoral",
         "district"
       ],
-      "date": "2014-05-22",
+      "date": "2014-02-12",
       "references": [
         {
           "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (2012) - Open Data NI",
@@ -9431,7 +9435,7 @@
       "name": "Provinces of Ireland 1899",
       "slug": "provinces-1899",
       "category": "counties",
-      "date": "1899",
+      "date": "1899-04-01",
       "provider": [
         "Phelim Birch"
       ],
@@ -10503,7 +10507,7 @@
       "slug": "nuts-2-all-ireland",
       "category": "census",
       "featured": true,
-      "date": "2011",
+      "date": "2003",
       "provider": [
         "CSO",
         "Land & Property Services (OSNI)"
@@ -50934,7 +50938,7 @@
         "weight": 2
       },
       "labelProperty": "PC_Name",
-      "date": 2018,
+      "date": "2018-09-05",
       "description": "Boundary Commission for Northern Ireland — Final Recommendations for the abandoned 2018 Westminster redistribution.",
       "keywords": [
         "constituency",
@@ -50968,7 +50972,7 @@
         "weight": 2
       },
       "labelProperty": "DIST_NAME",
-      "date": 2018,
+      "date": "2018-01-30",
       "description": "Boundary Commission for Northern Ireland — Revised Proposals (January 2018) for the abandoned 2018 Westminster redistribution.",
       "keywords": [
         "constituency",
@@ -51028,11 +51032,12 @@
           "note": "OGL v3.0"
         }
       ],
-      "date": 2012
+      "date": "2014-02-12"
     },
     {
       "id": "osni-open-data-50k-boundaries-district-electoral-areas-1993",
       "name": "District Electoral Areas (1993) — OSNI 1:50,000",
+      "date": "1993-05-19",
       "slug": "osni-open-data-50k-boundaries-district-electoral-areas-1993",
       "category": "deas",
       "provider": [
@@ -51205,7 +51210,7 @@
     {
       "id": "osni-open-data-50k-boundaries-wards-1993",
       "name": "Wards (1993) — OSNI 1:50,000",
-      "date": "1993-05-19",
+      "date": "1992-08-01",
       "slug": "osni-open-data-50k-boundaries-wards-1993",
       "category": "wards",
       "provider": [
@@ -53084,7 +53089,7 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2014,
+      "date": "2014-03",
       "labelProperty": "Polling_District"
     },
     {
@@ -56606,7 +56611,7 @@
         }
       ],
       "labelProperty": "COUNTY",
-      "date": 1982,
+      "date": "1982-12-02",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
@@ -56650,7 +56655,7 @@
         }
       ],
       "labelProperty": "COUNTY",
-      "date": 1982
+      "date": "1982-12-02"
     },
     {
       "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
@@ -57091,6 +57096,7 @@
     {
       "id": "tailte-nuts2-boundaries-ungeneralised",
       "name": "NUTS2 Boundaries Ungeneralised (Tailte Éireann)",
+      "date": "2016",
       "slug": "tailte-nuts2-boundaries-ungeneralised",
       "category": "regional-divides",
       "provider": [
@@ -57135,6 +57141,7 @@
     {
       "id": "tailte-nuts3-boundaries-generalised-20m",
       "name": "NUTS 3 Regions, generalised 20 m (Tailte Éireann)",
+      "date": "2016",
       "slug": "tailte-nuts3-boundaries-generalised-20m",
       "category": "regional-divides",
       "provider": [

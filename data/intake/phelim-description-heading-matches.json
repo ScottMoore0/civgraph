@@ -82,6 +82,11 @@
    "row": "Rural and Urban Districts (Northern Ireland)",
    "id": "local-government-administrative-areas",
    "how": "the row \"Rural and Urban Districts\" of Northern Ireland, whose place their heading puts after its name (23 Dec 2026)"
+  },
+  {
+   "row": "Settlements (Republic of Ireland)",
+   "id": "settlements-settlements",
+   "how": "the Republic's Settlements row, which his document tells apart from Northern Ireland's by its place; Northern Ireland's is headed Settlement Development Limits"
   }
  ],
  "matches": [
@@ -2149,7 +2154,7 @@
   },
   {
    "in": "townlands-townlands",
-   "label": "1:50000",
+   "label": "1:50,000",
    "map": "osni-open-data-50k-boundaries-townlands",
    "how": "the version of that name"
   },
@@ -2215,7 +2220,7 @@
   },
   {
    "in": "ni-1921",
-   "label": "1:50000",
+   "label": "1:50,000",
    "map": "osni-ni-outline",
    "how": "the version of that name"
   },
@@ -2227,7 +2232,7 @@
   },
   {
    "in": "lgd-1993",
-   "label": "1:50000",
+   "label": "1:50,000",
    "map": "osni-open-data-50k-boundaries-local-government-districts-1993",
    "how": "the version of that name"
   },
@@ -2269,9 +2274,9 @@
   },
   {
    "in": "eds-2019",
-   "label": "County Dublin",
+   "label": "Dublin City & County",
    "map": "electoral-divisions-fcc2",
-   "how": "the version of that name"
+   "how": "its source is Fingal County Council's Electoral Divisions, the list's one source (27 Dec 2026 export)"
   },
   {
    "in": "eds-2019",
@@ -2380,6 +2385,72 @@
    "label": "Northern Ireland",
    "map": "civil-parishes-ni",
    "how": "the map of that name"
+  },
+  {
+   "in": "pc-2008",
+   "label": "1:50,000",
+   "map": "osni-open-data-50k-boundaries-parliamentary-constituencies",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "deas-1993",
+   "label": "1:50,000",
+   "map": "osni-open-data-50k-boundaries-district-electoral-areas-1993",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "deas-1993",
+   "label": "Largescale",
+   "map": "deas-1993",
+   "how": "the map under the heading (27 Dec 2026 export); its other version is the 1:50,000 one"
+  },
+  {
+   "in": "deas-2012",
+   "label": "Mid Ulster",
+   "map": "mid-ulster-council-district-electoral-areas2",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "wards-2012",
+   "label": "Mid Ulster",
+   "map": "mid-ulster-council-wards2",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "wards-1993",
+   "label": "1:50,000",
+   "map": "osni-open-data-50k-boundaries-wards-1993",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "nuts-2-2016-2021",
+   "label": "All-island",
+   "map": "nuts-2-2016-2021",
+   "how": "the map under the heading (27 Dec 2026 export)"
+  },
+  {
+   "in": "nuts-2-2016-2021",
+   "label": "Republic of Ireland",
+   "map": "tailte-nuts2-boundaries-ungeneralised",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "nuts-3-2016-2021",
+   "label": "All-island",
+   "map": "nuts-3-2016-2021",
+   "how": "the map under the heading (27 Dec 2026 export)"
+  },
+  {
+   "in": "nuts-3-2016-2021",
+   "label": "Republic of Ireland Generalised 20m",
+   "map": "tailte-nuts3-boundaries-generalised-20m",
+   "how": "the version of that name (27 Dec 2026 export)"
+  },
+  {
+   "in": "settlements-settlements",
+   "label": "",
+   "map": "roi-settlements-2011",
+   "how": "its source is the Census 2011 boundary files; the text, date and property are that map's (27 Dec 2026 export)"
   }
  ],
  "bodies": [

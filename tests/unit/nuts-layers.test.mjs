@@ -53,14 +53,14 @@ test('their live layers carry Eurostat\'s codes: UKN0A-0G for 2021 and UKN10-16 
 
 test('the catalogue row lists the NUTS maps in the order of Phelim Birch\'s document, each year once, and the four are signed off', () => {
   // By NUTS iteration, not by Republic and Northern Ireland (Phelim Birch review #8); his document's order
-  // and headings since his answers of 21 Dec 2026, when 1999 and 2024-27 got their own maps at every level.
+  // and headings since his answers of 21 Dec 2026, when 1999 and 2024-27 got their own maps at every level; level by level, and so named, since his document of 27 Dec 2026.
   assert.deepEqual(series.members.filter((id) => !series.variantOf[id]).map((id) => series.labels[id]), [
-    'NUTS 2024-27 Level 1 (current)', 'NUTS 2024-27 Level 2 (current)', 'NUTS 2024-27 Level 3 (current)', 'NUTS 2016-21 Level 2', 'NUTS 2016-21 Level 3',
-    'NUTS 2003-21 Level 1', 'NUTS 2003-13 Level 2', 'NUTS 2003-13 Level 3', 'NUTS 1999 Level 1', 'NUTS 1999 Level 2', 'NUTS 1999 Level 3',
-    'NUTS 1995 Level 1', 'NUTS 1995 Level 2', 'NUTS 1995 Level 3', 'NUTS 1981-92 Level 1', 'NUTS 1981-92 Level 2', 'NUTS 1981-92 Level 3',
+    'NUTS 1, 2024-27 (current)', 'NUTS 1, 2003-21', 'NUTS 1, 1999', 'NUTS 1, 1995', 'NUTS 1, 1981-92',
+    'NUTS 2, 2024-27 (current)', 'NUTS 2, 2016-21', 'NUTS 2, 2003-13', 'NUTS 2, 1999', 'NUTS 2, 1995', 'NUTS 2, 1981-92',
+    'NUTS 3, 2024-27 (current)', 'NUTS 3, 2016-21', 'NUTS 3, 2003-13', 'NUTS 3, 1999', 'NUTS 3, 1995', 'NUTS 3, 1981-92',
   ]);
-  assert.equal(series.labels['nuts-3-2016-2021'], 'NUTS 2016-21 Level 3');
-  assert.equal(series.labels['nuts-2-2003-2013'], 'NUTS 2003-13 Level 2');
+  // He describes the CSO and OSNI map as the one of 2003-13 (27 Dec 2026); the one built from council maps is its version.
+  assert.equal(series.labels['nuts-2-all-ireland'], 'NUTS 2, 2003-13');
   const signed = new Set(read('data/catalogue/catalogue.source.json').signedOff.map((s) => s.id));
   for (const id of Object.keys(EXPECTED)) assert.ok(signed.has(id), id);
 });
@@ -76,11 +76,11 @@ test('the Tailte NUTS maps label each area by its own name, not "Ireland"', () =
   }
 });
 
-test('the Republic-only Tailte Eireann maps and the 2011 map are versions of their iteration, not rows or members of their own (Phelim Birch review #8, #9)', () => {
+test('the Republic-only Tailte Eireann maps and the 2003-13 map built from council maps are versions of their iteration, not rows or members of their own (Phelim Birch review #8, #9)', () => {
   assert.deepEqual(series.variantOf, {
     'tailte-nuts2-boundaries-ungeneralised': 'nuts-2-2016-2021',
     'tailte-nuts3-boundaries-generalised-20m': 'nuts-3-2016-2021',
-    'nuts-2-all-ireland': 'nuts-2-2003-2013',
+    'nuts-2-2003-2013': 'nuts-2-all-ireland',
   });
   const all = read('data/catalogue/catalogue.source.json').series;
   for (const id of Object.keys(series.variantOf)) assert.equal(all.filter((s) => s.members.includes(id)).length, 1, `${id} is in one row`);
@@ -115,7 +115,7 @@ test("Phelim Birch's NUTS maps carry his names, his credit, CC BY 4.0, no descri
     assert.equal(m.description, undefined, id);
     assert.match(m.files.fgb, /^https:\/\/data\.civgraph\.net\/data\/maps\/census-areas\/NUTS[123]_Ireland_[0-9-]+\.fgb$/, id);
     // The document's heading says which maps are in force.
-    assert.equal(series.labels[id].replace(/ \(current\)$/, ''), m.name, id);
+    assert.equal(series.labels[id].replace(/ \(current\)$/, ''), m.name.replace(/^NUTS (\S+) Level (\d)$/, 'NUTS $2, $1'), id);
     assert.ok(series.members.includes(id), id);
     const layer = layers.get(`${id}-vector`);
     assert.ok(layer, id);

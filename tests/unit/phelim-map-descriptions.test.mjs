@@ -47,6 +47,12 @@ ${p(r('After the end'), 'Heading3')}
 const paragraphs = docxParagraphs(doc, rels);
 const rows = catalogueRows(paragraphs, { first: 'Townlands', stop: (x) => plain(x.runs).trim() === 'Handy references' });
 
+test('a section heading of the document ends the row above it: what stands under it is no row\'s text (27 Dec 2026)', () => {
+  const parts = docxParagraphs(`<w:document><w:body>${p(r('Townlands'), 'Heading3')}${p(r('Row text.'))}${p(r('Statistics'), 'Heading1')}${p(r('A note to us.'))}${p(r('Counties'), 'Heading3')}${p(r('Counties text.'))}</w:body></w:document>`, rels);
+  const read = catalogueRows(parts, { first: 'Townlands', stop: () => false });
+  assert.deepEqual(read.map((x) => [x.heading, x.paragraphs.map(plain)]), [['Townlands', ['Row text.']], ['Counties', ['Counties text.']]]);
+});
+
 test('red is any strong red shade, not black, grey or the link blue', () => {
   for (const red of ['ff0000', 'FF0000', 'cc0000', 'e06666', '980000']) assert.ok(isRed(red), red);
   for (const not of ['000000', '1155cc', '434343', '666666', '', 'auto', 'ff9900']) assert.ok(!isRed(not), not);
@@ -304,7 +310,7 @@ test('every "(Transcript)" of a Local Government Board Order links to the order,
   /** @type {{ text: string | { text: string, url?: string }[], map?: string }[]} */
   const items = Object.values(maps).flatMap((m) => /** @type {{ sources?: { items: [] }[] }} */ (m).sources || []).flatMap((g) => g.items);
   const orders = items.filter((i) => /Local Government Board Order/.test(typeof i.text === 'string' ? i.text : i.text.map((s) => s.text).join('')));
-  assert.equal(orders.length, 6);
+  assert.equal(orders.length, 9);
   for (const o of orders) assert.ok(Array.isArray(o.text) && o.text.some((s) => s.text === '(Transcript)' && /local-government-board-order-[\d-]+\.pdf$/.test(s.url || '')), JSON.stringify(o));
   for (const i of items) if (i.text === 'Townlands') assert.equal(i.map, 'all-ireland-townlands');
 });
