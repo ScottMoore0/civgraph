@@ -5,7 +5,7 @@
  * database, the pages and the API made from it, and the records download hold none of it, and
  * check:internal-notes refuses a database that does. Two kinds:
  *
- *   1. fields that are notes for the owner only (INTERNAL_FIELDS), or only a path on a computer: the field goes;
+ *   1. fields that are notes for the owner only (INTERNAL_FIELDS), or only a path on a computer or a job's name: the field goes;
  *   2. words inside a public note: the name of a job ("w41-council-parties"), who agreed to a change
  *      ("owner decision of 5 Dec 2026"), a path on a computer, "Civgraph-internal evidence". Only
  *      those words go; the facts, dates and sources of the note stay as written.
@@ -35,6 +35,11 @@ export const isLocalPath = (value) => typeof value === 'string' && LOCAL_PATH.te
 
 /** Anything that is a working note: what publicNote takes out, and what must not be in public data. */
 export const INTERNAL_NOTE = new RegExp(`${JOB}|${OWNER}|${PATH}|\\bapply\\.py\\b|Civgraph-internal`);
+
+/** A value that is only a job's name ("batch": "w64-papers"): its field goes. */
+const JOB_NAME = /^w\d{2}-[a-z][\w-]*$/;
+/** @param {unknown} value */
+const onlyInternal = (value) => isLocalPath(value) || (typeof value === 'string' && JOB_NAME.test(value));
 
 const ITEM = new RegExp(`${JOB}|\\bowner\\b(?!['’]s (?:PRONI )?photograph)|${PATH}`, 'i');
 
@@ -72,6 +77,7 @@ export function publicNote(text) {
     .replace(/; owner ruling that /g, '; ')
     .replace(/; [^;()]* supplied by repository owner$/, '')
     .replace(new RegExp(`, (?:owner approved|by the owner['’]s decision of) ${DATE}`, 'g'), '')
+    .replace(new RegExp(`(?:: owner approval|; [^;|]* approved by the owner), ${DATE}`, 'g'), '')
     .replace(/; [^;|]* party added by apply\.py/g, '')
     .replace(new RegExp(` by ${JOB}(?: \\([^()]*\\))?`, 'g'), '')
     .replace(new RegExp(`(?:,|;)? ?(?:(?:filed|added) )?on the owner['’]s (?:decision|approval) of ${DATE}(?: \\("[^()]*"\\))?`, 'g'), '');
@@ -100,7 +106,7 @@ export function publicNote(text) {
 export function publicValue(value) {
   if (typeof value === 'string') return /** @type {T} */ (publicNote(value));
   if (Array.isArray(value)) {
-    const out = value.filter((v) => !isLocalPath(v)).map(publicValue);
+    const out = value.filter((v) => !onlyInternal(v)).map(publicValue);
     return out.length !== value.length || out.some((v, i) => v !== value[i]) ? /** @type {T} */ (out) : value;
   }
   if (!value || typeof value !== 'object') return value;
@@ -108,7 +114,7 @@ export function publicValue(value) {
   /** @type {Record<string, unknown>} */
   const out = {};
   for (const [key, inner] of Object.entries(value)) {
-    if (INTERNAL_FIELDS.includes(key) || isLocalPath(inner)) { changed = true; continue; }
+    if (INTERNAL_FIELDS.includes(key) || onlyInternal(inner)) { changed = true; continue; }
     out[key] = publicValue(inner);
     if (out[key] !== inner) changed = true;
   }
@@ -125,5 +131,6 @@ export const MAY_HOLD_NOTE = new RegExp(`${INTERNAL_NOTE.source}|"(?:${INTERNAL_
 export function publicText(text) {
   if (!MAY_HOLD_NOTE.test(text)) return text;
   if (!/^[[{]/.test(text)) return publicNote(text);
-  try { return JSON.stringify(publicValue(JSON.parse(text))); } catch { return text; }
+  // A file's last line break stays, so that a stored document is its file less the notes.
+  try { return JSON.stringify(publicValue(JSON.parse(text))) + (text.endsWith('\n') ? '\n' : ''); } catch { return text; }
 }

@@ -52,6 +52,19 @@ test("a path on a computer goes, whatever the drive and whoever's it is; a web a
     { a: ['b'], e: 'https://civgraph.net/home/x', f: 'data/maps/x.fgb', g: '/browse/maps/x' });
 });
 
+test("three wordings of the last week of 2026 go too: an approval after a colon, a clause that only records one, and a job's name as a value", () => {
+  assert.equal(publicNote('A label on the ballot (Court 1989). A page of its own, separate from that party: owner approval, 26 Dec 2026'),
+    'A label on the ballot (Court 1989). A page of its own, separate from that party');
+  assert.equal(publicNote("UK Parliamentary election, 1987: results (PDF p. 20); George Seawright's label of 1987 approved by the owner, 26 Dec 2026"),
+    'UK Parliamentary election, 1987: results (PDF p. 20)');
+  assert.equal(publicText('{"born":"1951-06-27","batch":"w64-papers"}'), '{"born":"1951-06-27"}');
+  assert.deepEqual(publicValue({ jobs: ['w64-papers', 'W64 bus', 'w6-east'] }), { jobs: ['W64 bus', 'w6-east'] });
+});
+
+test("a cleaned document keeps its file's last line break", () => {
+  assert.equal(publicText('{"hiddenReason":"x","id":"a"}\n'), '{"id":"a"}\n');
+});
+
 test('no public layer or map record names a folder on a computer', () => {
   const read = (/** @type {string} */ file) => JSON.parse(readFileSync(file, 'utf8'));
   const { layers, ...renderRest } = read('render/metadata/maps-test.json');
