@@ -13,12 +13,14 @@ const names = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displ
 /** The people of one office a date falls in. @param {string} officeId @param {string} date */
 const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeId && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date);
 
-test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls', () => {
+test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Drogheda before 1899 and Limerick before 1913 report their polls', () => {
+  // Limerick's wards voted on every empty seat up to August 1912; the council filled the next, in September 1915, itself (L/MIN/11, images 43L and 612L)
+  const polls = /** @type {Record<string, string>} */ ({ 'councillor-limerick-corporation': '1913', 'councillor-drogheda-corporation': '1899' });
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
-    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' ? 'elected' : 'co-opted', t.id);
+    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.start < (polls[t.officeId] || '') ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
@@ -207,6 +209,15 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
   for (const date of ['1899-01-23', '1920-01-30', '1925-06-30']) assert.equal(new Set(council(date).map((t) => t.personId)).size, 40, date);
   assert.equal(council('1899-01-23').filter((t) => t.officeId.startsWith('alderman-')).length, 8);
   assert.equal(council('1925-06-30').filter((t) => names.get(t.personId) === 'John Cronin').length, 2);
+});
+
+test('Limerick Corporation, 1901 to 1956: every day the minutes name the whole council, the seats they name are filled', () => {
+  /** @param {string} date */
+  const seats = (date) => ['alderman-limerick-corporation', 'councillor-limerick-corporation'].map((office) => sitting(office, date).filter((t) => t.end !== date).length);
+  // [aldermen, councillors]; 1922: Gough's and three more absent, two seats empty (L/MIN/12, image 448L); 1928 to 1932: less those the books name by surname alone or a namesake may be
+  for (const [date, a, c] of /** @type {[string, number, number][]} */ ([['1901-01-23', 8, 32], ['1904-01-23', 8, 32], ['1907-01-23', 8, 32], ['1910-01-24', 8, 32], ['1913-01-23', 8, 32], ['1916-01-24', 8, 32],
+    ['1919-01-23', 8, 32], ['1922-01-30', 8, 30], ['1928-07-07', 8, 31], ['1931-07-04', 8, 28], ['1932-08-27', 8, 28], ['1934-11-22', 4, 11], ['1942-08-29', 4, 11], ['1945-06-25', 4, 11], ['1950-09-30', 4, 13],
+    ['1952-06-28', 3, 14], ['1955-07-04', 4, 13], ['1956-06-30', 4, 13]])) assert.deepEqual(seats(date), [a, c], date);
 });
 
 test('Limerick: a mayor and the member the directories print are one number, and every join states its two facts', () => {

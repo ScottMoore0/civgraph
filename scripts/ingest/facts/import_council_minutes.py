@@ -217,7 +217,10 @@ def main():
         for field, value in (('startBy', r['startBy']), ('stillInPostOn', r['still']), ('note', r['note'])):
             if value:
                 t[field] = value
-        t['matchedBy'] = matched_by({**p, 'how': r.get('how') or p['how']})
+        if p.get('same'):   # this step registered him under an earlier key: one man in lists apart, as the directories' importer says it
+            t['matchedBy'] = matched_by({**p, 'id': None}) + f'; one man in lists apart: {p["same"]}'
+        else:
+            t['matchedBy'] = matched_by({**p, 'how': r.get('how') or p['how']})
         t['citations'] = [citation(c.get('council') or r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
         tenures.append(t)
     shown = len(tenures)

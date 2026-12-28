@@ -50,7 +50,7 @@ DESCRIPTION = (
 TITLES = {'Henderson': "Henderson's Belfast Directory", 'Belfast And Ulster': 'Belfast and Province of Ulster Directory', 'Belfast': 'Belfast Directory'}
 
 BELFAST = {'id': 'belfast-corporation', 'name': 'Belfast Corporation (before 1921)', 'kind': 'council', 'jurisdiction': 'ireland'}
-COUNTIES = {'id': 'irish-county-offices', 'name': 'County offices in Ireland (before 1922)', 'kind': 'public-body', 'jurisdiction': 'ireland'}
+COUNTIES = {'id': 'irish-county-offices', 'name': 'County offices in Ireland', 'kind': 'public-body', 'jurisdiction': 'ireland'}
 BELFAST_OFFICES = {
     'alderman-belfast-corporation': ('Alderman of Belfast (before 1921)', 'councillor'),
     'councillor-belfast-corporation': ('Councillor of Belfast (before 1921)', 'councillor'),
