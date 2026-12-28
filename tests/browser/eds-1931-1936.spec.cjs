@@ -64,7 +64,7 @@ test('both years are reachable: listed in the card and resolvable as layers', as
   const row = page.locator('[data-cn-series="electoral-divisions-electoral-divisions"]');
   await row.locator('[data-cn-expand]').click();
   await row.locator('[data-cn-more]').click();
-  for (const [id, name] of [['eds-roi-1931', 'Electoral Divisions, 01 Apr 1931'], ['eds-roi-1936', 'Electoral Divisions, 02 Nov 1936']]) {
+  for (const [id, name] of [['eds-roi-1931', 'Electoral Divisions, 1931'], ['eds-roi-1936', 'Electoral Divisions, 1936']]) {
     const chip = row.locator(`[data-cn-toggle="${id}"]`);
     await expect(chip).toBeVisible();
     await expect(chip).toHaveAccessibleName(name);

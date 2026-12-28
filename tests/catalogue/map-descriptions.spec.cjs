@@ -82,7 +82,7 @@ test('M03 the first load does not ask for the descriptions; the first Details pa
   await expect.poll(() => page.evaluate(() => Boolean(window.uiController?._catalogueNext?.data)), { timeout: 45000 }).toBe(true);
   await page.waitForLoadState('networkidle');
   expect(asked).toEqual([]);
-  await page.evaluate(() => window.uiController.showCatalogueDetailView('fingal-polling-station-data'));
+  await page.evaluate(() => window.uiController.showCatalogueDetailView('nuts-1-1995'));
   const view = page.locator('#catalogueDetailView');
   await expect(view.locator('[data-map-about-loading]')).toHaveText('Loading...');
   await expect(view.locator('[data-map-about]')).toHaveCount(0);
