@@ -273,6 +273,12 @@ export default definePlugin({
       title: 'Load the mayors of Drogheda named in three journal articles, 1354 to 1585 (data/offices/tenures/journal-drogheda-mayors.json, persons from 953001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-articles', '--rows', 'data/facts/drogheda-articles-offices.json', '--write'],
     },
+    // Bishops of the Church of Ireland in Haydn and Ockerby (1890) and the almanacks (w80-bishops). After dib-bishops and the Irish Parliament steps,
+    // whose people it uses. Its rows are in the repository.
+    'haydn-bishops': {
+      title: 'Load the bishops of the Church of Ireland in The Book of Dignities, 1890 (data/offices/tenures/haydn-bishops.json, persons from 954001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'haydn-bishops', '--rows', 'data/facts/haydn-bishops-offices.json', '--write'],
+    },
     // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
     // whose people and offices it shares.
     'dib-bishops': {

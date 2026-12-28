@@ -35,20 +35,25 @@ writes those terms, and after import_journal_person_facts.py.
 Journal of the County Louth Archaeological and Historical Society. Its rows are in the repository, data/facts/drogheda-articles-offices.json. The
 same rule of names. Run it after county-histories, whose mayor of 1506 is the mayor of 1515 ("2d time Mayor").
 
+--set haydn-bishops (w80-bishops): bishops of the Church of Ireland in the lists of Haydn and Ockerby, The Book of Dignities (1890), where an almanack
+or Thom's directory gives the same year of appointment. Its rows are in the repository, data/facts/haydn-bishops-offices.json. An end is a year or day a
+source prints for that bishop at that see, never the start of the next man; without one, stillInPostOn is the year before the last almanack that names him.
+One person holds two sees only where a source says he moved from one to the other. Run it after dib-bishops and irish-parliament, whose people it uses.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
 Inputs (outside the repository):
   --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures;
              for belfast-gazette data/facts/belfast-gazette-offices.json, with its notices and the terms it dates;
-             for drogheda-articles data/facts/drogheda-articles-offices.json
+             for drogheda-articles data/facts/drogheda-articles-offices.json, for haydn-bishops data/facts/haydn-bishops-offices.json
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -175,6 +180,18 @@ SETS = {
             'startBy is the year the article prints, or the day it shows the mayor in office. A year in which two sources name different men, or whose '
             'mayor has no certain year or first name, is left out. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-articles from '
             'data/facts/drogheda-articles-offices.json (w79-gaps-votes).'),
+    },
+    'haydn-bishops': {
+        'out': os.path.join(TENURES_DIR, 'haydn-bishops.json'),
+        'register': os.path.join(FACTS_DIR, 'haydn-bishops-register.json'),
+        'ids': (954001, 954999),
+        'tag': '@w80-haydn-bishops',
+        'description': (
+            'Bishops of the Church of Ireland from the lists in Haydn and Ockerby, The Book of Dignities (1890), where an Irish almanack of 1769 to '
+            '1832 or Thom\'s directory of 1857 or 1884 gives the same year of appointment. An end is one a source prints for that bishop at that see, '
+            'never the start of the next bishop; otherwise stillInPostOn is the year before the last almanack that names him. A term on which the '
+            'sources differ is left out. Written by scripts/ingest/facts/import_books_offices.py --set haydn-bishops from '
+            'data/facts/haydn-bishops-offices.json (w80-bishops).'),
     },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
