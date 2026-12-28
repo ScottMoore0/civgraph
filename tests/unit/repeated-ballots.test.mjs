@@ -51,7 +51,7 @@ test('5 March 1925: a name not on a ballot is absent, never 0, and the last ball
     ['John O’Neill', 26, null, true], ['Patrick McCartan', 25, null, false], ['Sir Robert Woods', 19, null, false],
     ['Robert Donovan', 18, null, false], ['George O’Callaghan Westropp', 10, null, false],
   ]);
-  assert.deepEqual(factsOf(r), { [BALLOT_TEXT.votesEach]: [3, 2, 1], [BALLOT_TEXT.papers]: [50, null, null], [BALLOT_TEXT.votes]: [105, 78, 51] });
+  assert.deepEqual(factsOf(r), { [BALLOT_TEXT.votesEach]: [3, 2, 1], [BALLOT_TEXT.papers]: [50, 51, null], [BALLOT_TEXT.votes]: [105, 78, 51] });
 });
 
 test('no transfer, quota, first preference, valid poll, majority, leader or order of election', () => {
