@@ -230,6 +230,8 @@ const SUMMARY_ROW = obj({
   stagesRecorded: { type: 'string', enum: ['recorded', 'first-count', 'missing'] },
   // Added 13 Dec 2026 (w53-display-fixes, owner): the parties level on most seats, null when none.
   tiedParties,
+  // Added 28 Dec 2026 (w79-repeated-ballot): how many ballots decided it, where the voters voted afresh each time.
+  ballots: num,
 }, ['constituency', 'candidateCount']);
 /** One original source of a contest's results (QA H5): what it is, and what it was checked for. */
 /** One place of the area index: a contest slug within a body (elections only). */

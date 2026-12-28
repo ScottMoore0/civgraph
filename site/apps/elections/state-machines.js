@@ -221,12 +221,13 @@ export const TOOLS_MENU = defineToggle('elections tools menu', ['closed', 'open'
  * EL-12 (light). What a contest's count sheet can show (lib/count.js countSheet):
  *   stages     real stage-by-stage totals: the full sheet, transfers and the flow diagram;
  *   order      the count at which each candidate was elected or excluded, totals not given;
+ *   ballots    repeated ballots: each a fresh vote on fewer names (packages/core/src/repeated-ballots.mjs);
  *   single     one round of votes (first past the post, or a one-count STV result);
  *   unopposed  no poll: every member returned unopposed (packages/core/src/unopposed.mjs);
  *   none       no votes recorded and not known to be unopposed ("votes not recorded").
- * @typedef {'stages' | 'order' | 'single' | 'unopposed' | 'none'} SheetKind
+ * @typedef {'stages' | 'order' | 'ballots' | 'single' | 'unopposed' | 'none'} SheetKind
  */
-export const SHEET_KINDS = /** @type {readonly SheetKind[]} */ (Object.freeze(['stages', 'order', 'single', 'unopposed', 'none']));
+export const SHEET_KINDS = /** @type {readonly SheetKind[]} */ (Object.freeze(['stages', 'order', 'ballots', 'single', 'unopposed', 'none']));
 
 /**
  * EL-13 (light). What a transfer stage distributes (lib/count.js transferStages).

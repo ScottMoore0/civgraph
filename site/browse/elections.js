@@ -3,6 +3,7 @@
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { personRecordKey, slugify } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, missingFirstPrefs, partyHadNoPoll, partyVotesNotRecorded } from '../pkg/core/src/unopposed.mjs';
+import { BALLOT_TEXT, ballotsOf, ballotTable } from '../pkg/core/src/repeated-ballots.mjs';
 import {
   countFigures, electedOrders, NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes,
 } from './record-model.js';
@@ -252,6 +253,8 @@ export async function renderContestResultPanel(item) {
   const stv = contestIsStv(constituency, item);
   const votesLabel = stv ? '1st pref' : 'Votes';
   const firstPrefs = (/** @type {BrowseItem} */ candidate) => Number(candidate['firstPrefs'] ?? candidate['votes'] ?? 0) || 0;
+  const ballots = ballotsOf(constituency);
+  if (ballots) return ballotsPanel(item, constituency, candidates, ballots);
   const sorted = [...candidates].sort((a, b) => firstPrefs(b) - firstPrefs(a));
   // No poll: the candidates were returned unopposed, and 0 votes, 0.0% and a valid poll of 0
   // would read as nobody voting for them (QA H4, Falls 1946).
@@ -334,6 +337,36 @@ export async function renderContestResultPanel(item) {
         </table>
       </div>
       ${orderDerived ? `<p class="browse-note" data-order-note>${escapeHtml(ORDER_OUTCOME_TEXT.derived)}</p>` : ''}
+    </section>
+  `;
+}
+
+/**
+ * The result of a contest decided by repeated ballots: one column a ballot, a name not on a ballot
+ * a dash, and what the source gives of each ballot under the candidates.
+ * @param {BrowseItem} item @param {Json} constituency @param {BrowseItem[]} candidates
+ * @param {import('../pkg/core/src/repeated-ballots.mjs').Ballot[]} ballots
+ */
+function ballotsPanel(item, constituency, candidates, ballots) {
+  const table = ballotTable(candidates, ballots, (c) => ({ elected: Boolean(c['elected']), counts: normalizeArray(c['counts']) }));
+  const cell = (/** @type {number | string | null} */ v) => `<td class="browse-num">${v === null ? `<span role="img" aria-label="${escapeAttr(BALLOT_TEXT.absent)}">&ndash;</span>` : typeof v === 'number' ? formatNumber(v) : escapeHtml(v)}</td>`;
+  const fact = (/** @type {string | number | null} */ v) => `<td class="browse-num browse-muted">${v === null ? escapeHtml(BALLOT_TEXT.notRecorded) : typeof v === 'number' ? formatNumber(v) : escapeHtml(v)}</td>`;
+  return `
+    <section class="browse-detail__panel browse-contest">
+      <h2>${escapeHtml(BALLOT_TEXT.heading)}</h2>
+      ${renderDefinitionRows([
+    ['Seats', Number(constituency.seatsTotal) || ''],
+    ['Electorate', constituency.electorate ? formatNumber(constituency.electorate) : ''],
+    [BALLOT_TEXT.heading, ballots.length],
+  ], 'browse-reader-facts')}
+      <div class="browse-table-wrap" tabindex="0" role="region" aria-label="${escapeAttr(BALLOT_TEXT.heading)}">
+        <table class="browse-table">
+          <thead><tr><th scope="col">Candidate</th>${table.columns.map((h) => `<th scope="col" class="browse-num">${escapeHtml(h)}</th>`).join('')}<th scope="col">Result</th></tr></thead>
+          <tbody>${table.rows.map(({ row, votes }) => `<tr${row['elected'] ? ' class="browse-contest__elected"' : ''}><td>${contestPersonLink(row)}</td>${votes.map(cell).join('')}<td>${row['elected'] ? 'Elected' : 'Not elected'}</td></tr>`).join('')}
+          ${table.facts.map((f) => `<tr><td class="browse-muted">${escapeHtml(f.label)}</td>${f.cells.map(fact).join('')}<td></td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <p class="browse-note">&ndash; ${escapeHtml(BALLOT_TEXT.absent)}</p>
     </section>
   `;
 }

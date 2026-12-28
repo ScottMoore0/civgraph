@@ -254,7 +254,7 @@ test('Elections light machines (EL-04, 09, 10, 11, 14) and result sets (EL-12, 1
   elections.SHEET_TABLE.assertPath(['open', 'closed', 'open']);
   elections.EMBED.assertPath(['failed']);
   assert.equal(elections.EMBED.can('shown', 'loading'), false);
-  assert.deepEqual([...elections.SHEET_KINDS].sort(), ['none', 'order', 'single', 'stages', 'unopposed']);
+  assert.deepEqual([...elections.SHEET_KINDS].sort(), ['ballots', 'none', 'order', 'single', 'stages', 'unopposed']);
   assert.deepEqual([...elections.STAGE_KINDS].sort(), ['exclusion', 'surplus']);
   const run = elections.NOTIONAL_METHOD.start();
   assert.equal(elections.settle(run, 'population'), 'population');
