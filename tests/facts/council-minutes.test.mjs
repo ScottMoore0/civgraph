@@ -688,3 +688,11 @@ test('Wicklow County Council: the vice-chairmen of 1899 to 1928 follow one anoth
   terms.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (terms[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
   assert.deepEqual([terms[1]?.end, terms[2]?.start], ['1914-11-16', '1915-02-22']);
 });
+
+test('Limerick, 1853 to 1932: members who died in office are not in post after the last list that names them, and a death is dated by the first meeting that reports it', () => {
+  const all = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+  const at = (/** @type {string} */ id) => { const t = all.find((/** @type {any} */ x) => x.id === id); return [t?.stillInPostOn ?? t?.end, (t?.note || '').match(/(?:Reported dead|Seat vacant): (.+)$/)?.[1]]; };
+  assert.deepEqual(['councillor-limerick-corporation:915013:by-1857', 'alderman-limerick-corporation:944452:1876-04-13', 'councillor-limerick-corporation:944383:1872-06-05'].map(at), [['1865-02-09', '2 March 1865'], ['1882-12-07', '1 March 1883'], ['1873-06-30', undefined]]);
+  assert.deepEqual(['940069', '940007', '940017'].map((id) => at(`councillor-limerick-county:${id}:by-1925-07-06`)), [['1929-09-14', '5 October 1929'], ['1931-01-24', '4 July 1931'], ['1931-08-29', '8 October 1932']]);
+  assert.deepEqual([at('councillor-limerick-county:940216:by-1928-07-10'), at('councillor-limerick-county:940219:by-1926-08-28')], [['1929-11-30', '26 April 1930'], ['1932-11-05', '19 November 1932']]);
+});
