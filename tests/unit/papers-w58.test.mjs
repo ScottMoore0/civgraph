@@ -48,15 +48,16 @@ test('W58P-03 a proved number of voters moves from the electorate to the total p
   const moved = records.filter((r) => set(r, POLL) !== undefined && !(r.alsoBatches || []).includes('w59-papers-owner-2026-12-18'));
   assert.equal(moved.length, 19);
   // Three of 1830 have the number their clerks returned as entitled to vote since the owner's yes of 26 Dec 2026
-  // (parliamentary-returns.test.mjs); the number who voted is still the poll.
-  const RETURNED = { 'londonderry-city': '650', youghal: '242', 'dublin-university': '96' };
-  for (const r of moved) assert.equal(set(r, ELECTORATE), /** @type {Record<string, string>} */ (RETURNED)[r.sourceFile.split('1830-07-29/')[1]?.slice(0, -5) ?? ''] ?? '', r.sourceFile);
+  // (parliamentary-returns.test.mjs); the number who voted is still the poll. Athlone in 1831 has the boundary
+  // commissioners' 71 electors, H.C. 1831-2 (519), p. ix.
+  const RETURNED = { '1830-07-29/londonderry-city': '650', '1830-07-29/youghal': '242', '1830-07-29/dublin-university': '96', '1831-04-28/athlone': '71' };
+  for (const r of moved) assert.equal(set(r, ELECTORATE), /** @type {Record<string, string>} */ (RETURNED)[r.sourceFile.slice(DIR.length, -'.json'.length)] ?? '', r.sourceFile);
   assert.equal(set(fix('1826-06-07/cavan'), POLL), '4706');
   assert.equal(set(fix('1831-04-28/newry'), POLL), '554');
   // Cleared: no electorate and no poll. Dublin University 1830 has its 79 voters as the poll since the owner's yes of
   // 18 Dec 2026 to North's 16 votes (w59-papers round 2; papers-w59.test.mjs W59P-05); its electorate is the return's of 1830.
   for (const c of ['1826-06-07/county-galway', '1830-07-29/dublin-university', '1830-12-04/youghal']) {
-    assert.equal(set(fix(c), ELECTORATE), c === '1830-07-29/dublin-university' ? RETURNED['dublin-university'] : '');
+    assert.equal(set(fix(c), ELECTORATE), c === '1830-07-29/dublin-university' ? RETURNED['1830-07-29/dublin-university'] : '');
     assert.equal(set(fix(c), POLL), c === '1830-07-29/dublin-university' ? '79' : undefined);
   }
   assert.equal(set(fix('1831-04-28/kilkenny-city'), 'electorateSource'), 'Estimated number qualified to vote, 1831 (History of Parliament)');
