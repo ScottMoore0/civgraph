@@ -93,3 +93,24 @@ test('every Browse page of the old barony map leads to a barony of the new one',
     assert.equal(resolveEntitySlugAlias('places', slug), slug, 'one step, no chain');
   }
 });
+
+test('Rathcooney is two areas in 1955 and 1957, and the 1957 map keeps its row numbers (Phelim Birch, 28 Dec 2026)', () => {
+  /** @type {Array<{ id: number, name: string, areaM2: number }>} */
+  const items = readJson('render/metadata/feature-indexes/eds-munster-1957-vector.json').items;
+  // The larger part keeps the one area's row; the smaller is the last row, so no other area's number moves.
+  assert.deepEqual(items.filter((i) => i.name === 'RATHCOONEY').map((i) => [i.id, Math.round(i.areaM2 / 1e4)]), [[90, 3135], [1081, 180]]);
+  assert.deepEqual(items.map((i) => i.id), items.map((_, i) => i));
+  const { archives } = readJson('data/database/tile-extents.json');
+  const count = (/** @type {string} */ id) => archives[String(layers.find((l) => l.id === id)?.tileUrl.split('/').pop())]?.count;
+  assert.equal(count('eds-munster-1957-vector'), 1082);
+  assert.equal(count('eds-munster-1955-vector'), 1082);
+});
+
+test('the maps of 1954 and 1955 draw the file with Pembróc, and no map is left on the one before', () => {
+  for (const id of ['eds-leinster-1954-vector', 'eds-roi-1954-leinster-alias', 'eds-roi-1955-leinster-alias']) {
+    const layer = /** @type {Layer} */ (layers.find((l) => l.id === id));
+    assert.ok(layer.tileUrl.endsWith('/eds-leinster-1954-vector-2026-12-28.pmtiles'), layer.tileUrl);
+    assert.ok(layer.labelPointsUrl?.endsWith('/eds-leinster-1954-vector-2026-12-28.labels.geojson'), layer.labelPointsUrl);
+  }
+  assert.doesNotMatch(readFileSync(repoPath('data/database/maps.json'), 'utf8'), /Wards_DEDs_Leinster_1954_2026-11-23|Wards_DEDs_Munster_1957\.fgb/);
+});

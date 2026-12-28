@@ -87024,7 +87024,7 @@
       "renderer": "maplibre",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
       "sourceLayer": "eds_leinster_1954",
       "minzoom": 0,
       "maxzoom": 12,
@@ -87048,7 +87048,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb"
+          "file": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb"
         }
       ],
       "sourceCredits": [
@@ -87084,7 +87084,7 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1954",
       "popupProperties": [
         "ENGLISH",
@@ -87209,31 +87209,30 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-pmtiles",
-        "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
+        "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb",
         "bytes": 29525256
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "bytes": 5322842,
+        "localPath": "render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "bytes": 5322817,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-23T13:56:55.646Z",
+        "generatedAt": "2026-12-28T09:34:59.056Z",
         "fallback": null,
-        "sourceSha256": "fe4ec011eafec26900435aa527aa84dd21e3ee9b3dc5cf94090dde3d029c755c",
+        "sourceSha256": "0d7fbd5707342cf94226dd7c0941104a0a7559ab39988c15df60877ecb8fd771",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-23T14:03:10.834Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles"
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "tilesFallback": null,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1954-vector-2026-12-12.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1954-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "eds-leinster-1957-vector",
@@ -91841,7 +91840,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/eds-munster-1957/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-munster-1957/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/eds-munster-1957/metadata.json",
       "sourceLayer": "eds_munster_1957",
@@ -91867,7 +91866,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/eds-munster-1957.fgb"
+          "file": "render/source-cache/vector-intake/eds-munster-1957-2026-12-28.fgb"
         }
       ],
       "sourceCredits": [
@@ -91906,7 +91905,7 @@
         "lineHeight": 1.25
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-munster-1957-vector.json",
-      "sourceFile": "render/source-cache/vector-intake/eds-munster-1957.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1957-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Munster_1957",
       "popupProperties": [
         "ENGLISH",
@@ -92019,10 +92018,10 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/eds-munster-1957.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/eds-munster-1957-2026-12-28.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/eds-munster-1957.fgb",
+        "sourceFile": "render/source-cache/vector-intake/eds-munster-1957-2026-12-28.fgb",
         "bytes": 10689678,
         "files": 1187,
         "pbfFiles": 1186,
@@ -92030,21 +92029,21 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "bytes": 7172758,
+        "localPath": "render/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "bytes": 7174391,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-07-31T17:14:04.092Z",
+        "generatedAt": "2026-12-28T09:34:59.056Z",
         "fallback": "/render/tiles/generated/eds-munster-1957/{z}/{x}/{y}.pbf",
+        "sourceSha256": "69a4eeb91dd1d19ad28f78f6b0a189c5da5889bbe0ec1a9040aa7006eaada7b8",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles"
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1957-vector-2026-12-16.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1957-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "eds-munster-1965-vector",
@@ -105917,7 +105916,7 @@
       "renderer": "maplibre",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
       "sourceLayer": "eds_leinster_1954",
       "minzoom": 0,
       "maxzoom": 12,
@@ -105950,7 +105949,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb"
+          "file": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb"
         }
       ],
       "sourceCredits": [
@@ -105991,7 +105990,7 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1954",
       "popupProperties": [
         "ENGLISH",
@@ -106116,26 +106115,25 @@
         ]
       },
       "status": "converted-alias",
-      "notes": "Generated from render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-pmtiles",
-        "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
+        "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb",
         "bytes": 29525256
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "bytes": 5322842,
+        "localPath": "render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "bytes": 5322817,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-23T13:56:55.646Z",
+        "generatedAt": "2026-12-28T09:34:59.056Z",
         "fallback": null,
-        "sourceSha256": "fe4ec011eafec26900435aa527aa84dd21e3ee9b3dc5cf94090dde3d029c755c",
+        "sourceSha256": "0d7fbd5707342cf94226dd7c0941104a0a7559ab39988c15df60877ecb8fd771",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-23T14:03:10.834Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles"
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
@@ -106145,7 +106143,7 @@
       "aliasOf": "eds-leinster-1954",
       "cloneOf": "eds-leinster-1954",
       "aliasTargetLayerId": "eds-leinster-1954-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1954-vector-2026-12-12.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1954-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "eds-roi-1954-munster-alias",
@@ -106885,7 +106883,7 @@
       "renderer": "maplibre",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
       "sourceLayer": "eds_leinster_1954",
       "minzoom": 0,
       "maxzoom": 12,
@@ -106918,7 +106916,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb"
+          "file": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb"
         }
       ],
       "sourceCredits": [
@@ -106960,7 +106958,7 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1954",
       "popupProperties": [
         "ENGLISH",
@@ -107085,26 +107083,25 @@
         ]
       },
       "status": "converted-alias",
-      "notes": "Generated from render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-pmtiles",
-        "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
+        "sourceFile": "render/source-cache/vector-intake/eds-leinster-1954-2026-12-28.fgb",
         "bytes": 29525256
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "bytes": 5322842,
+        "localPath": "render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "bytes": 5322817,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-23T13:56:55.646Z",
+        "generatedAt": "2026-12-28T09:34:59.056Z",
         "fallback": null,
-        "sourceSha256": "fe4ec011eafec26900435aa527aa84dd21e3ee9b3dc5cf94090dde3d029c755c",
+        "sourceSha256": "0d7fbd5707342cf94226dd7c0941104a0a7559ab39988c15df60877ecb8fd771",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-23T14:03:10.834Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles"
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
@@ -107114,7 +107111,7 @@
       "aliasOf": "eds-leinster-1954",
       "cloneOf": "eds-leinster-1954",
       "aliasTargetLayerId": "eds-leinster-1954-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1954-vector-2026-12-12.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1954-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "eds-roi-1955-munster-alias",
@@ -108152,7 +108149,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/eds-munster-1957/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-munster-1957/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/eds-munster-1957/metadata.json",
       "sourceLayer": "eds_munster_1957",
@@ -108199,7 +108196,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/eds-munster-1957.fgb"
+          "file": "render/source-cache/vector-intake/eds-munster-1957-2026-12-28.fgb"
         }
       ],
       "sourceCredits": [
@@ -108249,7 +108246,7 @@
         "lineHeight": 1.25
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-munster-1957-vector.json",
-      "sourceFile": "render/source-cache/vector-intake/eds-munster-1957.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1957-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Munster_1957",
       "popupProperties": [
         "ENGLISH",
@@ -108372,17 +108369,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "bytes": 7172758,
+        "localPath": "render/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "bytes": 7174391,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-07-31T17:14:04.092Z",
+        "generatedAt": "2026-12-28T09:34:59.056Z",
         "fallback": "/render/tiles/generated/eds-munster-1957/{z}/{x}/{y}.pbf",
+        "sourceSha256": "69a4eeb91dd1d19ad28f78f6b0a189c5da5889bbe0ec1a9040aa7006eaada7b8",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles"
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
@@ -108391,7 +108388,7 @@
       "aliasOf": "eds-munster-1957",
       "cloneOf": "eds-munster-1957",
       "aliasTargetLayerId": "eds-munster-1957-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1957-vector-2026-12-16.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1957-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "eds-roi-1957-ulster-alias",
