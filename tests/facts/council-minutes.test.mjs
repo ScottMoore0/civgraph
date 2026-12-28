@@ -30,7 +30,7 @@ test('a list of members gives no start; a co-option, a chairman and a resignatio
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
-    assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
+    assert.equal(t.start ? /^(co-opted|elected|appointed|acting)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
     if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.start < (until[t.officeId] || '') || polls[t.officeId]?.includes(t.start) ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} ([A-Z][a-z]+ \d{4}|(January|February|March) 1[67]\d\d\/\d{1,2}) \(.+, .+, image \d+[LR]?\)$/, t.id);   // Old Style, to 1752: 16 January 1674/5
@@ -354,8 +354,10 @@ test('Ardee Corporation: the men who followed a portreeve dead or resigned, and 
   assert.ok(persons.filter((p) => +p.personId >= 942901 && +p.personId <= 942999).every((p) => p.basis.every((/** @type {string} */ o) => o.endsWith('-ardee-corporation'))));
 });
 
-/** Who chairs, in order, from a day on. @param {string} office @param {string} from */
-const chairs = (office, from) => tenures.filter((t) => t.officeId === office && (t.start || t.startBy || '') >= from).sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
+/** The terms of the directory of 1981 and the Who's Who of 1973 that the minutes also show. @type {typeof tenures} */
+const shared = json('data/offices/tenures/directory-1981-whos-who-1973.json').tenures.filter((/** @type {any} */ t) => t.citations.some((/** @type {any} */ c) => c.fact.endsWith('@w68-minute-books')));
+/** Who holds an office, in order, from a day on. @param {string} office @param {string} from */
+const chairs = (office, from) => [...tenures, ...shared].filter((t) => t.officeId === office && (t.start || t.startBy || '') >= from).sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
 
 test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at once, and no end before a beginning', () => {
   for (const [office, from, least] of /** @type {[string, string, number]} */ ([['chair-galway-county', '1934-07-01', 41], ['chair-wicklow', '1940-06-01', 18]])) {
@@ -614,4 +616,19 @@ test('the Finance Committee of Galway County Council: one chairman at a time fro
     if (i) assert.ok(last(/** @type {typeof t} */ (terms[i - 1])) <= from, t.id);
     assert.ok(tenures.some((x) => x.personId === t.personId && x.officeId === 'councillor-galway-county' && (x.startBy || x.start || '') <= last(t) && last(x) >= from), t.id);
   });
+});
+
+test('Wicklow County Council: its secretaries to 1980, its county managers from 1942 and the chairmen of its Finance Committee, one at a time', () => {
+  const all = json('data/elections/persons/non-candidate-persons.json').persons;
+  const nameOf = new Map(all.map((/** @type {any} */ p) => [p.personId, p.displayName]));
+  const day = (/** @type {string | null | undefined} */ d) => (d || '').padEnd(10, '-01');
+  /** @param {string} office @param {string[]} want */
+  const run = (office, want) => {
+    const terms = chairs(office, '1');
+    assert.deepEqual(terms.map((t) => `${nameOf.get(t.personId) ?? t.personId}${t.began === 'acting' ? ' (acting)' : ''}`), want);
+    terms.forEach((t, i) => { if (i) { const p = /** @type {typeof t} */ (terms[i - 1]); assert.ok(day(p.end || p.stillInPostOn) <= day(t.start || t.startBy), t.id); } });
+  };
+  run('secretary-wicklow', ['E. N. Wynne', 'S. J. Doyle', 'P. T. Healy', 'Kevin J. Brangan', 'P. Hand (acting)', 'John J. Higgins', 'B. A. Fidgeon (acting)', 'John J. Higgins', 'B. A. Fidgeon (acting)', 'Brian Johnston']);
+  run('chief-executive-council-wicklow', ['P. T. Healy', 'John Garvin', 'M. Flannery', "F. J. O'Brien", 'John J. Higgins (acting)', 'S. Hayes']);
+  run('finance-committee-chair-wicklow', ['109025', '100021', 'David H. Haskins']);   // Denis J. Cogan and James Everett, the members
 });

@@ -21,19 +21,22 @@ const BOOK = "Who's Who, What's What and Where in Ireland";
 /** The Dictionary of Irish Biography gives some of these bishops an exact start or an end (w68-offices; owner, 26 Dec 2026). */
 const byDictionary = (t) => t.citations.some((c) => c.fact.startsWith('dib2009-'));
 
-test('a list shows who was in post; a term has a start only where a life gives its year', () => {
+/** The term is also in a council's minutes, which date it (import_council_minutes.py). @param {typeof tenures[number]} t */
+const byMinutes = (t) => t.citations.some((c) => c.fact.endsWith('@w68-minute-books'));
+
+test('a list shows who was in post; a term has a start only where a life gives its year or the council\'s minutes the day', () => {
   for (const t of tenures) {
     assert.notEqual(!!t.start, !!t.startBy, `${t.id}: a start or an in-post date, one of them`);
     if (t.startBy && !byDictionary(t)) assert.ok(!t.end, `${t.id}: an end with no start`);
     if (t.start && t.end) assert.ok(t.end >= t.start, t.id);
     if (t.stillInPostOn) assert.ok(!t.end && t.stillInPostOn >= (t.start || t.startBy), t.id);
-    if (t.start) assert.ok(byDictionary(t) || t.citations.some((c) => c.title.startsWith(BOOK)), `${t.id}: a start from the lives of 1973`);
+    if (t.start) assert.ok(byDictionary(t) || byMinutes(t) || t.citations.some((c) => c.title.startsWith(BOOK)), `${t.id}: a start from the lives of 1973`);
   }
 });
 
 test('a reader\'s note stands only on an undated list, and is one of the registered texts', () => {
   for (const t of tenures) for (const c of t.citations) {
-    if (c.readerNote) assert.ok((t.startBy || byGazette(t)) && ([texts.source_iad1981, texts.source_iww1973].includes(c.readerNote) || c.readerNote.startsWith(texts.source_dib2009.replace('{date}', ''))), `${t.id}: ${c.readerNote}`);
+    if (c.readerNote) assert.ok((t.startBy || byGazette(t) || byMinutes(t)) && ([texts.source_iad1981, texts.source_iww1973].includes(c.readerNote) || c.readerNote.startsWith(texts.source_dib2009.replace('{date}', ''))), `${t.id}: ${c.readerNote}`);
     if (t.startBy === '1980-11-07') assert.equal(c.readerNote, undefined, `${t.id}: the book dates that list`);
   }
 });

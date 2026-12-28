@@ -21,7 +21,9 @@ stream's report, not joined here.
 
 A person of the yearly directories (import_council_directories.py, data/offices/tenures/council-directories.json) may be shown here in the same
 post at the same time. That is one term, not two: the minutes' dates, note and citations are added to the directories' term, in that step's
-file. The directories step writes its file anew, so this step is run again after it.
+file. The directories step writes its file anew, so this step is run again after it. The chairmen and the county and city managers of the
+directory of 1981 and the Who's Who of 1973 (data/offices/tenures/directory-1981-whos-who-1973.json) are treated in the same way; the managers'
+offices, chief-executive-council-*, are the ones the site has, and none is made here.
 
 Input (outside the repository):
   --rows   the people and tenures the w68-minute-books stream prepared (import.json)
@@ -47,6 +49,8 @@ from council_facts import DIRECTORIES_FILE, candidacies, current_ids, held_elsew
 from import_irish_parliament import precision   # noqa: E402
 
 OUT_FILE = os.path.join(TENURES_DIR, 'council-minute-books.json')
+DIRECTORY_1981_FILE = os.path.join(TENURES_DIR, 'directory-1981-whos-who-1973.json')
+MANAGER = 'chief-executive-council-'   # the start of the ids of the county and city managers' offices
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
@@ -177,9 +181,9 @@ def nearer(h, t, tenures):
     return not runs(t) and any(runs(x) for x in tenures if (x['personId'], x['officeId']) == (t['personId'], t['officeId']))
 
 
-def add_to_directories(tenures):
-    """The terms the directories do not have. The others are added to the directories' own, whose document is returned with them."""
-    doc = json.load(open(DIRECTORIES_FILE, encoding='utf-8'))
+def add_to_directories(tenures, file):
+    """The terms the directories of a file do not have. The others are added to the directories' own, whose document is returned with them."""
+    doc = json.load(open(file, encoding='utf-8'))
     pairs = []
     for t in tenures:
         same = [h for h in doc['tenures'] if one_term(h, years(h), t) and not nearer(h, t, tenures)]
@@ -235,7 +239,8 @@ def main():
         t['citations'] = [citation(c.get('council') or r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
         tenures.append(t)
     shown = len(tenures)
-    tenures, directories = add_to_directories(tenures)
+    tenures, directories = add_to_directories(tenures, DIRECTORIES_FILE)
+    tenures, directory_1981 = add_to_directories(tenures, DIRECTORY_1981_FILE)
     for t in tenures:
         t['id'] = tenure_id(t, taken)
     since = lambda t: t.get('startBy') or t['start']
@@ -247,6 +252,8 @@ def main():
     have = {o['id']: o for o in off['offices']}
     offices, keep = {}, {t['officeId'] for t in tenures}
     for oid in sorted(keep):
+        if oid.startswith(MANAGER) and oid in have:   # another step's office
+            continue
         name, inst, kind = office_of(oid, districts)
         if oid in have:   # an office the site has: used as it is, never written over
             if (have[oid]['institution'], have[oid]['kind']) != (inst, kind):
@@ -270,6 +277,7 @@ def main():
     if not a.write:
         return
     dump(DIRECTORIES_FILE, directories)
+    dump(DIRECTORY_1981_FILE, directory_1981)
     write_step(OUT_FILE, DESCRIPTION, tenures, off, persons, lambda i: REGISTER_FROM <= int(i) <= REGISTER_TO)
 
 
