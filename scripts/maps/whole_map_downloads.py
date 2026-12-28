@@ -81,12 +81,35 @@ def spellings(parts):
     return first
 
 
+def types(parts):
+    """the type of each field. A field that is text in one file and a number in another takes the
+    number's type only where the text field is empty throughout; otherwise a join would rewrite the
+    numbers (89.1 becomes "89.09999999999999"), so it stops."""
+    met = {}
+    for _, p in parts:
+        info = pyogrio.read_info(p)
+        for f, t in zip(info['fields'], info['ogr_types']):
+            met.setdefault(f.lower(), []).append((t.removeprefix('OFT'), str(f), p))
+    chosen = {}
+    for f, held in met.items():
+        kinds = {t for t, _, _ in held}
+        if 'String' in kinds and len(kinds) > 1:
+            for t, name, p in held:
+                if t == 'String' and pyogrio.read_dataframe(p, columns=[name], read_geometry=False)[name].notna().any():
+                    raise SystemExit(f'{p}: {name} is text here and a number in another part')
+            kinds.discard('String')
+        if len(kinds) > 1 and not kinds <= {'Integer', 'Integer64', 'Real'}:
+            raise SystemExit(f'{f}: {sorted(kinds)} cannot be one field')
+        chosen[f] = next(k for k in ('Real', 'Integer64', *sorted(kinds)) if k in kinds)
+    return chosen
+
+
 def join(parts, out):
-    vrt, first = out.with_suffix('.vrt'), spellings(parts)
+    vrt, first, kind = out.with_suffix('.vrt'), spellings(parts), types(parts)
 
     def layer(i, p):
         info = pyogrio.read_info(p)
-        fields = ''.join(f'<Field name="{escape(first[f.lower()])}" src="{escape(str(f))}" type="{t.removeprefix('OFT')}"/>' for f, t in zip(info['fields'], info['ogr_types']))
+        fields = ''.join(f'<Field name="{escape(first[f.lower()])}" src="{escape(str(f))}" type="{kind[f.lower()]}"/>' for f in info['fields'])
         one = f'<OGRVRTLayer name="p{i}"><SrcDataSource>{escape(str(p))}</SrcDataSource><SrcLayer>{escape(pyogrio.list_layers(p)[0][0])}</SrcLayer>{fields}</OGRVRTLayer>'
         return one if str(info['crs']) == 'EPSG:4326' else f'<OGRVRTWarpedLayer>{one}<TargetSRS>EPSG:4326</TargetSRS></OGRVRTWarpedLayer>'
 
