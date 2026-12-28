@@ -81,6 +81,28 @@ test('the 1981 figures are those the book of 1986 prints beside its own', () => 
     [['Custom House A', '419', '184', '235', '325'], ['Custom House B', '351', '168', '183', '327']]);
 });
 
+test('the acres of 1936 add up to every district the census prints, Dundalk apart', () => {
+  const { districts, over21 } = JSON.parse(read('tests/fixtures/census-1936-printed-totals.json'));
+  const rows = rowsOf(1936);
+  const acres = new Map();
+  for (const r of rows) acres.set(`${r.County}|${r.District}`, (acres.get(`${r.County}|${r.District}`) || 0) + Number(r.Acres));
+  assert.equal(acres.size, districts.length);
+  // Dundalk's four divisions are printed 207, 295, 313 and 589, and the district 1,434.
+  assert.deepEqual(districts.filter(([county, district, printed]) => acres.get(`${county}|${district}`) !== printed), [['Louth', 'Dundalk Urban District', 1434]]);
+  for (const r of rows) assert.ok(Math.abs(Number(r.Population_1936) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
+  // Table 11 misprints the 1926 people of two Dublin wards; Table 6 has them right.
+  const wards = parseCsv(read('data/census/derived/roi-1936-borough-ward.csv')).rows;
+  for (const [name, printed, change] of [['Ballybough', '11451', '0.1'], ['Mountjoy', '15930', '-4.3']]) {
+    const row = rows.find((r) => r.Geography === name);
+    const people = wards.find((r) => r.Ward === `${name} Ward`).Persons_1926;
+    assert.deepEqual([row.Population_1926, row.Change_1926_1936_pct], [printed, change]);
+    assert.ok(row.Note.includes(Number(people).toLocaleString('en-GB')), row.Note);
+    assert.equal(((Number(row.Population_1936) / Number(people) - 1) * 100).toFixed(1), change);
+  }
+  // Clare's last digit is faint: the 34 constituencies add up to the State's people of 21 and over only with 63,773.
+  assert.equal(sum(parseCsv(read('data/census/derived/roi-1936-dail-constituency-2026-12-28.csv')).rows, 'Over_21_1936'), over21);
+});
+
 test('the note names every town whose divisions are measured from the map', () => {
   for (const year of [1986, 1991]) {
     const note = entries.find((e) => e.id === `roi-${year}-population-density-ded`).legendNote;
