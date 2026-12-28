@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
+    "ni-census-electors-2026-12-28": "The number of electors at 11 uncontested elections in Northern Ireland that held none: three Stormont by-elections of 1937, five of 1949 to 1951, and three Westminster returns of 1951, from the censuses of Northern Ireland of 1937 and 1951, which print the electors of each constituency on the register then in force. Each figure was read on the printed page; men and women add to it, or the column to its total (28 Dec 2026).",
     "boundary-commissioners-1831-2026-12-28": "The electors of 14 Irish cities and boroughs at the general election of 1831 that held none, from the count the boundary commissioners made for the reform bill (present constituency: freemen, freeholders and householders). Every figure was read twice on the printed page and every column adds up to its total. The History of Parliament gives the same number for each, or the same number rounded. Eight more where it gives another number are left empty. Facts and citation only; the scans are not republished.",
     "seanad-press-2026-12-28": "Two Seanad by-elections of 2009 that were held with the winner only: the votes of 14 December from The Irish Times, and the return without a poll in November.",
     "parliamentary-returns-2026-12-25": "The number of electors at 25 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 24 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
@@ -281941,8 +281942,32 @@
             "Surname": "Thompson",
             "candidateName": "Frederick Thompson"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13355"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of December 1936 (Census of Northern Ireland 1937, Preliminary Report, Table 12, p. 19)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "ni-census-electors-2026-12-28"
+      ],
+      "additionalSources": [
+        {
+          "title": "Census of Population of Northern Ireland, 1937: Preliminary Report, Table 12, p. 19",
+          "publisher": "Government of Northern Ireland",
+          "kind": "official",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "electorate": 2
+      }
     },
     {
       "batch": "stormont-names-2026-11-01",
@@ -486653,6 +486678,236 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Electors on the register of 1852-53 (House of Commons return, H.C. 1852-3 (957), lxxxiii, 413, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-07/foyle.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1937: Preliminary Report, Table 12, p. 20",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "15325"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of December 1936 (Census of Northern Ireland 1937, Preliminary Report, Table 12, p. 20)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-15/belfast-windsor.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1937: Preliminary Report, Table 12, p. 19",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "19015"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of December 1936 (Census of Northern Ireland 1937, Preliminary Report, Table 12, p. 19)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-10-24/enniskillen.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "12378"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1950-01-20/carrick.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "22356"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-02-02/antrim-borough.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "21189"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-06-18/city-of-londonderry.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "17802"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-12-10/south-antrim.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "23858"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-05-19/londonderry.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 5, p. 12",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "72267"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/armagh.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 5, p. 12",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "71973"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/londonderry.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 5, p. 12",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "72267"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
         }
       ]
     }
