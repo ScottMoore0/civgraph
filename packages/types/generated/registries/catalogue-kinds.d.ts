@@ -27,6 +27,8 @@ export interface CatalogueKindsRegistry {
       [key: string]: {
         name: string;
         shelves: string[];
+        /** The shelf it stands before, where that is not the place of its first part. */
+        before?: string;
       };
     };
   }[];

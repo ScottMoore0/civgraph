@@ -77,6 +77,12 @@ export interface CatalogueMapDetails {
   further?: string[];
 }
 
+/**
+ * One change made to another's map: areas joined, or an area moved, and where it went; or two ward
+ * names exchanged; or the areas whose lines were drawn again.
+ */
+export type CatalogueMapChange = { area?: string; from: string[]; to: string } | { wardNames: [string, string] } | { redrawn: string[] };
+
 /** A map's own part of map-about.json: its description, its one list of sources, its details. */
 export interface CatalogueMapAbout extends CatalogueAbout {
   /** ours that add something to Phelim Birch's sources (scripts/lib/map-sources.mjs) */
@@ -86,6 +92,10 @@ export interface CatalogueMapAbout extends CatalogueAbout {
   /** on a map with none of Phelim Birch's sources whose files are in the Download menu: the rest of ours, its sources */
   ours?: CatalogueReference[];
   details?: CatalogueMapDetails;
+  /** how many of its features have no location, so are in its file and not on the map, of how many (maps.json `unlocated`) */
+  unlocated?: { n: number; of: number; unit: string };
+  /** what was changed in another's map, as CC BY asks (maps.json `changesMade`) */
+  changesMade?: CatalogueMapChange[];
 }
 
 export interface CatalogueSourceGroup {
@@ -123,9 +133,15 @@ export interface CatalogueAbout {
 
 /** A map of the catalogue as its row draws it (the document's `maps`, by id). */
 export interface CatalogueMapRec extends CatalogueMapRecord {
+  /** Its ID in Phelim Birch's document: its short address, /maps/<shortId>, and its files' name. */
+  shortId?: string;
   /** "statistic" for a statistic drawn on a boundary map. */
   kind?: string;
   provider?: string[];
+  /** Its creator as Phelim Birch's document names it, where that differs from `provider` (credits.mjs mapCredit). */
+  creator?: string;
+  /** It has a description of its own (?view=map-about), shown in its opened row in place of its date. */
+  described?: boolean;
   /** "Derived from ...": the maps a layer built for Civgraph was made from (packages/core/src/credits.mjs). */
   derivedFrom?: string[];
   features?: number;
@@ -154,6 +170,8 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
 export interface CatalogueRowMember extends CatalogueMember {
   /** The name the map goes by in place of its row's ("District Electoral Divisions/Wards"). */
   rowName?: string;
+  /** The map's whole name, where Phelim Birch's document gives it one its row and label do not make. */
+  title?: string;
   version?: string;
   /** A statistic's place, year and area among its topic's choices. */
   at?: import('../views/statistic-choices.mjs').StatisticAt;
@@ -163,6 +181,8 @@ export interface CatalogueRowMember extends CatalogueMember {
 
 /** A row of the catalogue: a series of maps, its editions as chips. */
 export interface CatalogueRow extends CatalogueSeries {
+  /** Its ID in Phelim Birch's document: its short address, /maps/<shortId>. */
+  shortId?: string;
   kind: string;
   /** Its span runs to the present: it has a map still in force. */
   present?: boolean;
@@ -188,8 +208,6 @@ export interface CatalogueRow extends CatalogueSeries {
   local?: CatalogueRowMember[];
   todo?: CatalogueRowMember[];
   about?: CatalogueAbout;
-  /** its one source list covers several of its maps: the opened row shows it whole */
-  wholeSources?: boolean;
   arrangement?: string;
   color?: string;
   thumb?: string;

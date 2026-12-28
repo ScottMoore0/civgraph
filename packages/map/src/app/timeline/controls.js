@@ -581,6 +581,7 @@ export class TimelineControlMethods {
     const activeIds = this.getLoadedLayerIds()
       .filter((id) => dataService.getMapById(id))
       .filter((id) => this.isMapVisible(id));
+    dataService.noteTimelineColumns?.(activeIds);
     /** @type {import('../../data-service.js').CatalogueSeries[]} */
     const chains = [];
     /** @type {Set<string>} */

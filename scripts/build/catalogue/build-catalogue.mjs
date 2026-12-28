@@ -43,7 +43,8 @@ import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
 import { currentLabel, editionYears, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
-import { settleCategory, settleDetails } from './map-details.mjs';
+import { settleCategory, settleDetails, shortIds, wordsOf } from './map-details.mjs';
+import { shortLinks, withShortLinks } from './short-links.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
 import { MONTH_NAMES } from '@civgraph/core/format.js';
 import { approvedRowFacts } from '@civgraph/core/row-facts.mjs';
@@ -60,6 +61,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   incomplete?: unknown, provider?: unknown, sourceCredits?: unknown, licence?: string, license?: string, featureUnit?: string, featureCount?: number,
  *   description?: unknown, changeNote?: unknown, dataNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
  *   boundaryOrdersSource?: unknown, files?: { fgb?: unknown }, sourceDownloads?: unknown[], keywords?: string[],
+ *   unlocated?: { n: number, of: number }, changesMade?: import('@civgraph/map/catalogue/catalogue-types.d.ts').CatalogueMapChange[],
  *   style?: { color?: string, fillColor?: string }, alternateDates?: { date: string, note?: string }[]
  * }} MapRecord
  */
@@ -89,7 +91,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * @typedef {{
  *   shelves: SourceShelf[], subjects: SourceSubject[], series: SourceSeries[],
- *   hidden?: { id: string, why?: string, to?: string, route?: string }[], electionsHidden?: string[],
+ *   hidden?: { id: string, why?: string, to?: string, route?: string }[], electionsHidden?: string[], doubledIds?: Record<string, string>, titlesHeld?: Record<string, string>,
  *   seriesRedirects?: Record<string, string>
  * }} CatalogueSource
  */
@@ -97,7 +99,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * A map as catalogue.json carries it.
  * @typedef {{
- *   name?: string | undefined, date: string, status: string, dateAsAt?: boolean, dateNote?: string, provider?: string[], derivedFrom?: string[], thumb?: string,
+ *   name?: string | undefined, shortId?: string, creator?: string, described?: boolean, date: string, status: string, dateAsAt?: boolean, dateNote?: string, provider?: string[], derivedFrom?: string[], thumb?: string,
  *   bounds?: number[], features?: number, geometry?: string, description?: string, note?: string,
  *   orders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[], ordersSource?: unknown, licence?: string,
  *   download?: boolean, kind?: string, keywords?: string[], color?: string, parts?: Labelled[], years?: number[],
@@ -105,15 +107,15 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   alternateDates?: { date: string, note?: string }[]
  * }} MapOut
  */
-/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number, rowName?: string }} Member */
+/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number, rowName?: string, title?: string }} Member */
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
- *   id: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, scopes?: string[], arrangement: string,
+ *   id: string, shortId?: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, scopes?: string[], arrangement: string,
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[], present?: boolean, fullName?: string, ownNames?: boolean,
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown, wholeSources?: boolean, measures?: string[], formerly?: Record<string, number>, credit?: string,
+ *   description?: string, about?: unknown, measures?: string[], formerly?: Record<string, number>, credit?: string,
  *   topics?: (Omit<import('./statistics.mjs').Topic, 'scope'> & { alt?: string[], about?: unknown, fullName?: string })[]
  * }} SeriesOut
  */
@@ -1035,13 +1037,25 @@ const labelFieldsOf = (id) => {
   const irish = (layer?.id && irishFields[layer.id]) || '';
   return { english, irish: irish === english ? '' : irish };
 };
+/** Each short id given out, and to what. @type {Map<string, string>} */
+const shortTaken = new Map();
+/** How often each ID held back as doubled (source.doubledIds) is really in his document. @type {Map<string, number>} */
+const doubledSeen = new Map();
 for (const s of seriesOut) {
   if (s.topics) continue;
   const row = texts.rows[s.id];
   // A local map is a Member without the fields a row's own maps carry (a row name among them).
   const members = /** @type {Member[]} */ ([...s.members, ...(s.local || [])]);
-  // A row whose one list covers several maps keeps it whole, for the row itself.
-  if (row?.sources && members.length > 1) { aboutDoc.rows[s.id] = row.sources; s.wholeSources = true; }
+  // Their IDs, for short links and the names of files (shortIds).
+  const short = shortIds({ row, members, headings: texts.maps });
+  for (const [id, of] of /** @type {[string, string][]} */ ([...(short.row ? [[short.row, `row ${s.id}`]] : []), ...[...short.maps].map(([map, id]) => [id, map])])) {
+    // One the document gives to two maps is no address of either until he says whose it is.
+    if (source.doubledIds?.[id]) { doubledSeen.set(id, (doubledSeen.get(id) || 0) + 1); continue; }
+    if (shortTaken.has(id)) throw new Error(`the ID ${id} of Phelim Birch's document names both ${shortTaken.get(id)} and ${of}`);
+    shortTaken.set(id, of);
+  }
+  if (short.row && shortTaken.has(short.row)) s.shortId = short.row;
+  for (const [map, id] of short.maps) if (shortTaken.has(id)) /** @type {MapOut} */ (out.maps[map]).shortId = id;
   const trail = [sectionLabelOfKind(s.kind), source.shelves.find((x) => x.id === s.shelf)?.name || '', s.fullName || s.name].join(' › ');
   for (const list of row?.details || []) {
     if (list.fields['dates']) detailDifferences.push(...settleCategory(list, { id: s.id, slug: s.slug, years: s.years, present: Boolean(s.present), scope: s.scope, by: /** @type {Described} */ (describedBy(row)).by || '', links: (row?.links || []).map((l) => l.url) }));
@@ -1056,18 +1070,23 @@ for (const s of seriesOut) {
     /** @type {import('./map-details.mjs').DetailsOut | undefined} */
     let details;
     if (lists[0]) {
+      // The name his list gives the map, on its Details page, in the layers panel and the legend (mapTitle).
+      const ownTitle = members.length === 1 ? m.rowName || s.fullName || s.name : s.ownNames ? m.label : `${m.rowName || s.fullName || s.name}, ${m.label}`;
+      const title = formatDatesInText(wordsOf(lists[0].fields['name']));
+      if (title && !/\?/.test(title) && !source.titlesHeld?.[m.id] && title !== ownTitle) m.title = title;
       const rec = /** @type {MapOut} */ (out.maps[m.id]);
       const record = /** @type {MapRecord} */ (mapById.get(m.id));
       const rights = mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (record), resolveLicence);
       const settled = settleDetails(lists[0], {
         id: m.id,
-        name: m.label === s.name ? m.rowName || s.fullName || s.name : `${m.rowName || s.fullName || s.name}, ${m.label}`,
+        name: m.title || ownTitle,
         date: rec.date,
         provider: rec.provider || [],
         section: trail,
         extent: s.scope,
         labels: labelFieldsOf(m.id),
-        features: rec.noCount ? null : rec.features || null,
+        // His list asks for a count or not, whatever the row shows (its "noCount" is the row's).
+        features: rec.features || null,
         unit: rec.unit || s.name,
         licences: rights.licence ? [{ name: rights.licence.name, ...(rights.licence.url ? { url: rights.licence.url } : {}) }] : rights.licences.map((l) => ({ name: l.name, ...(l.url ? { url: l.url } : {}), credit: l.credit })),
         links: (row?.links || []).map((l) => l.url),
@@ -1075,13 +1094,25 @@ for (const s of seriesOut) {
       details = settled.details;
       detailDifferences.push(...settled.differences);
     }
-    if (!own && !sources.length && !downloads.length && !details) return;
+    // What the first load needs of it: its creator where that is not its providers' names as they stand
+    // (credits.mjs mapCredit), and that its description takes its date's and its note's place in the row.
+    const drawn = /** @type {MapOut} */ (out.maps[m.id]);
+    if (details?.creator && (drawn.derivedFrom || details.creator !== (drawn.provider || []).join(', '))) drawn.creator = details.creator;
+    if (own?.text?.length) { drawn.described = true; delete drawn.note; }
+    // Facts of the record that its Details page keeps whatever its description says (owner, 26 Dec 2026).
+    const held = /** @type {MapRecord | undefined} */ (mapById.get(m.id));
+    const facts = {
+      ...(held?.unlocated ? { unlocated: { ...held.unlocated, unit: details?.count?.unit || out.maps[m.id]?.unit || s.name } } : {}),
+      ...(held?.changesMade ? { changesMade: held.changesMade } : {}),
+    };
+    if (!own && !sources.length && !downloads.length && !details && !Object.keys(facts).length) return;
     aboutDoc.maps[m.id] = {
       ...(own ? /** @type {object} */ (describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}) })) : { text: [] }),
-      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(ours ? { ours } : {}), ...(details ? { details } : {}),
+      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(ours ? { ours } : {}), ...(details ? { details } : {}), ...facts,
     };
   });
 }
+for (const id of Object.keys(source.doubledIds || {})) if ((doubledSeen.get(id) || 0) < 2) throw new Error(`the ID ${id} is no longer doubled in Phelim Birch's document: take it out of doubledIds`);
 // A map whose row the pane does not list, or a topic's, keeps its own description.
 for (const [id, own] of Object.entries(descriptions.maps || {})) {
   if (out.maps[id] && !aboutDoc.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}), ...(own.sources ? { sources: own.sources } : {}) });
@@ -1091,9 +1122,11 @@ if (detailsReport > 0) writeFileSync(String(process.argv[detailsReport + 1]), `$
 /** @type {[string, unknown][]} */
 const files = [['data/catalogue/catalogue.json', catalogue], ['data/catalogue/places.json', placesDoc], ['data/catalogue/map-about.json', aboutDoc]];
 if (peopleDoc) files.push(['data/catalogue/people.json', peopleDoc]);
+files.push(['site/_redirects', withShortLinks(readFileSync(rel('site/_redirects'), 'utf8'), shortLinks(seriesOut, out.maps))]);
 let stale = false;
 for (const [p, doc] of files) {
-  const text = JSON.stringify(doc) + '\n';
+  // The redirects are text already.
+  const text = typeof doc === 'string' ? doc : JSON.stringify(doc) + '\n';
   if (CHECK) {
     if (!existsSync(rel(p)) || readFileSync(rel(p), 'utf8') !== text) { console.error(`stale: ${p}`); stale = true; }
   } else writeFileSync(rel(p), text);

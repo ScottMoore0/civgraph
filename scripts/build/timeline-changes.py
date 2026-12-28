@@ -261,8 +261,8 @@ class Catalogue:
         return any(self.resolve_layer(cid) for cid in child_ids(entry))
 
     def drawn_as_lines(self, map_id):
-        """A map of lines (Coastline from OSNI Orthophotos) has no areas to compare."""
-        return (self.resolve_layer(map_id) or {}).get('geometryType') in ('line', 'multiline', 'linestring')
+        """A map of lines (Coastline from OSNI Orthophotos) or points (bus stops) has no areas to compare."""
+        return (self.resolve_layer(map_id) or {}).get('geometryType') in ('line', 'multiline', 'linestring', 'point', 'multipoint')
 
     def chain_class_ids(self, chain):
         ids = []

@@ -4253,8 +4253,9 @@ body.test2-election-collapsed .election-pane__peek {
   align-items: baseline;
 }
 
+/* A long label gives way only once its value is down to its longest word (a field name on a phone). */
 #catalogueDetailView .catalogue-detail__meta-label {
-  flex: none;
+  flex: 0 1 auto;
 }
 
 #catalogueDetailView .catalogue-detail__note {
@@ -4272,7 +4273,8 @@ body.test2-election-collapsed .election-pane__peek {
 .catalogue-detail__overall { margin: var(--space-2) 0; }
 
 #catalogueDetailView .catalogue-detail__meta-value {
-  min-width: 0;
+  flex: 0 1000 auto;
+  min-width: min-content;
   text-align: right;
 }
 

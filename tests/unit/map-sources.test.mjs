@@ -71,14 +71,13 @@ test('a map with none of theirs: a file of ours goes to the Download menu, and t
   assert.match(run({ references: (/** @type {string} */ id) => (/** @type {any} */ (ours))[id] || refs[id] || [], verdicts: [...VERDICTS, { map: 'c2', url: 'https://x/p', label: 'A page', verdict: 'keep', reason: 'x' }] }).problems.join('\n'), /c2: a verdict on "A page"/);
 });
 
-test('the committed data: the 23 file links of the 13 maps with none of theirs are in their Download menus, not their sources', () => {
+test('the committed data: the 23 file links of 13 maps are in their Download menus, not their sources, whether or not they have sources of theirs', () => {
   const about = JSON.parse(readFileSync('data/catalogue/map-about.json', 'utf8')).maps;
   const ids = ['deas-1993', 'nuts-2-all-ireland', 'pc-2008', 'pc-2023', 'peacelines', 'tailte-airports', 'tailte-hvd-water-points', 'tailte-mountains', 'tailte-nuts2-boundaries-ungeneralised', 'tailte-nuts3-boundaries-generalised-20m', 'tailte-rail-network', 'tailte-road-rail-intersections', 'tailte-settlements-generalised-20m'];
   assert.equal(ids.reduce((n, id) => n + (about[id]?.downloads?.length || 0), 0), 23);
   for (const id of ids) {
-    assert.ok(!about[id].sources?.length, `${id} has none of theirs`);
     const files = new Set(about[id].downloads.map((/** @type {any} */ d) => d.url));
-    assert.ok(!(about[id].ours || []).some((/** @type {any} */ r) => files.has(r.url)), `${id}: no file is left under its sources`);
+    assert.ok(![...(about[id].ours || []), ...(about[id].further || [])].some((/** @type {any} */ r) => files.has(r.url)), `${id}: no file is left under its sources`);
   }
 });
 
@@ -92,11 +91,11 @@ test('the committed verdicts: every reference of ours is shown, in the Download 
   assert.equal(count('keep') + count('download') + count('repeat'), verdicts.length);
 });
 
-test('a flat record has the same list: theirs in their words with their first link, then ours marked further', () => {
+test('a flat record has the same list: theirs in their words with their first link, then ours', () => {
   const about = { sources: [{ items: [item('1', [{ text: 'X', url: 'https://x' }, { text: ': used for Y.' }]), item('2', 'Counties, 1957'), item('3', [{ text: 'X again', url: 'https://x' }])] }], further: [{ label: 'An act', note: 'n' }] };
   about.sources[0].items[1].map = 'c2';
   assert.deepEqual(combinedReferences(/** @type {any} */ (about), [{ label: 'not used' }], (id) => `/maps/#layers=${id}`), [
-    { label: 'X: used for Y.', url: 'https://x' }, { label: 'Counties, 1957', url: '/maps/#layers=c2' }, { label: 'X again' }, { label: 'An act', note: 'n', further: true },
+    { label: 'X: used for Y.', url: 'https://x' }, { label: 'Counties, 1957', url: '/maps/#layers=c2' }, { label: 'X again' }, { label: 'An act', note: 'n' },
   ]);
   const own = [{ label: 'ours' }];
   assert.equal(combinedReferences(undefined, own, () => null), own);

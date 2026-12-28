@@ -344,17 +344,6 @@
             "roi-dail"
           ],
           "column": "Dáil Éireann"
-        },
-        {
-          "classIds": [
-            "ni-assembly",
-            "ni-forum",
-            "ni-assembly-1982",
-            "ni-constitutional-convention",
-            "ni-assembly-1973",
-            "ni-parliament"
-          ],
-          "column": "Devolved NI"
         }
       ],
       "predecessor": {
@@ -363,6 +352,22 @@
         ],
         "to": "1920-12-31"
       }
+    },
+    {
+      "id": "ni-constituencies",
+      "name": "Northern Ireland Constituencies",
+      "segments": [
+        {
+          "classIds": [
+            "ni-assembly",
+            "ni-forum",
+            "ni-assembly-1982",
+            "ni-constitutional-convention",
+            "ni-assembly-1973",
+            "ni-parliament"
+          ]
+        }
+      ]
     },
     {
       "id": "small-census",
@@ -399,12 +404,22 @@
     },
     {
       "id": "settlements",
-      "name": "Settlements",
+      "name": "Settlements (Republic of Ireland)",
       "segments": [
         {
           "classIds": [
-            "ni-settlements",
             "roi-settlements"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ni-settlements",
+      "name": "Settlements (Northern Ireland)",
+      "segments": [
+        {
+          "classIds": [
+            "ni-settlements"
           ]
         }
       ]
@@ -449,6 +464,39 @@
         {
           "classIds": [
             "roi-local-authorities"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-partition-counties",
+      "name": "Administrative Counties (pre-partition)",
+      "segments": [
+        {
+          "classIds": [
+            "ireland-local-authorities-pre-partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roi-local-electoral-areas",
+      "name": "Local Electoral Areas",
+      "segments": [
+        {
+          "classIds": [
+            "roi-lea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ni-bus-stops",
+      "name": "Bus Stops (Northern Ireland)",
+      "segments": [
+        {
+          "classIds": [
+            "ni-bus-stops"
           ]
         }
       ]
@@ -552,6 +600,17 @@
         "osni-ortho-coverage-2005",
         "osni-ortho-coverage-2004",
         "osni-ortho-coverage-2003"
+      ]
+    },
+    {
+      "id": "ni-bus-stops",
+      "name": "Bus Stops",
+      "scope": "Northern Ireland",
+      "category": "transport",
+      "maps": [
+        "translink-bus-stops-2026-11",
+        "translink-bus-stops-2026",
+        "translink-bus-stops-2024"
       ]
     },
     {
@@ -2518,7 +2577,7 @@
       "name": "Local Electoral Areas 2008",
       "slug": "roi-lea-2008",
       "category": "local-government",
-      "date": "2009-02-05",
+      "date": "2009-02-13",
       "provider": [
         "CSO"
       ],
@@ -3590,7 +3649,7 @@
       "slug": "highlands-without-settlements",
       "category": "physical-geography",
       "description": "Areas of Northern Ireland at 243m (797ft) or higher elevation - above the highest point within any settlement (Hannahstown at 242.9m). Generated from OSNI 50m DTM.",
-      "date": "2026",
+      "date": "2014-11",
       "provider": [
         "Scott Moore",
         "Land & Property Services (OSNI)"
@@ -3613,6 +3672,10 @@
       "featured": true,
       "descriptionBy": "Scott Moore",
       "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Settlement Development Limits 2015",
+          "url": "https://admin.opendatani.gov.uk/dataset/settlement-development-limits-2015"
+        },
         {
           "label": "OSNI Open Data — 50m DTM",
           "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50m-dtm",
@@ -3900,7 +3963,6 @@
         "Cargan",
         "199m"
       ],
-      "date": 2026,
       "featured": true,
       "descriptionBy": "Scott Moore",
       "references": [
@@ -4716,7 +4778,7 @@
         "1993",
         "electoral"
       ],
-      "date": "1993-05-19",
+      "date": "1992-08-01",
       "variants": [
         {
           "id": "wards-1993-largescale",
@@ -6916,7 +6978,7 @@
         "electoral",
         "district"
       ],
-      "date": "2014-05-22",
+      "date": "2014-02-12",
       "references": [
         {
           "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (2012) - Open Data NI",
@@ -9373,7 +9435,7 @@
       "name": "Provinces of Ireland 1899",
       "slug": "provinces-1899",
       "category": "counties",
-      "date": "1899",
+      "date": "1899-04-01",
       "provider": [
         "Phelim Birch"
       ],
@@ -10445,7 +10507,7 @@
       "slug": "nuts-2-all-ireland",
       "category": "census",
       "featured": true,
-      "date": "2011",
+      "date": "2003",
       "provider": [
         "CSO",
         "Land & Property Services (OSNI)"
@@ -12282,6 +12344,36 @@
         }
       ],
       "changeNote": "Ulster corrected 1 Nov 2026 against the 1911 census (Table VI of each Ulster county volume). Paddy Matthews's Ulster 1911 file (957 features) showed later ward subdivisions of Bangor (5), Larne (5), Newtownards (5), Dungannon (3) and Omagh (3), split Ballymoney into urban and rural, had a Lambeg DED cut from Derryaghy, lacked Aghory, and named the Belfast and Londonderry county-borough wards bare (FALLS, EAST); the 1911 census has one DED for each of those towns, Aghory as a DED, Belfast's 15 wards and Londonderry No. 1-5 Urban. The Ulster layer is now Phelim Birch's 1912 Ulster map, which matches the census one for one, with Cuilcagh and Gortahurk (Fermanagh) and Killinagh and Esky (Cavan) taken from Paddy Matthews's file, because the Local Government Board order of 29 Apr 1912 altered them after the census (their printed 1911 areas match his shapes). 939 features: Antrim 119, Belfast 15, Armagh 69, Cavan 93, Donegal 147, Down 120, Fermanagh 89, Londonderry 77, Londonderry county borough 5, Monaghan 70, Tyrone 135. Each carries its 1911 name as printed, Table VII number, county district, union, and census acreage and population. Paddy Matthews's original file stays downloadable. Bangor Urban and Bangor Rural redrawn on 7 Nov 2026 with Phelim Birch's corrected line: Bangor Urban now has the boundary it had from 1904 to 1924 (932 acres, against 912.67 acres in the 1911 census; the pre-1904 line drawn before gave 851 acres), and the 81 acres added came from Bangor Rural (16,160 acres, against 16,190.68 in the census). At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census. Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921).",
+      "changesMade": [
+        {
+          "area": "Ulster",
+          "from": [
+            "Paddy Matthews"
+          ],
+          "to": "Phelim Birch"
+        },
+        {
+          "area": "Cuilcagh, Gortahurk, Killinagh, Esky",
+          "from": [
+            "Phelim Birch"
+          ],
+          "to": "Paddy Matthews"
+        },
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ],
       "references": [
         {
           "label": "Census of Ireland 1911, Area, houses and population, Ulster county volumes, Table VI",
@@ -12519,7 +12611,23 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1914",
@@ -12715,7 +12823,23 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1915",
@@ -12904,7 +13028,23 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1915-04-01",
@@ -13078,7 +13218,23 @@
           -5.426788
         ]
       ],
-      "changeNote": "Portrush UD extended (1 Apr 1915): part of County Londonderry (Coleraine RD; population 269 in 1911) transferred to County Antrim, and part of Ballymoney RD to Portrush UD (LGB (Ireland) Provisional Order Confirmation (No. 3) Act 1914; Census 1926). Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Portrush UD extended (1 Apr 1915): part of County Londonderry (Coleraine RD; population 269 in 1911) transferred to County Antrim, and part of Ballymoney RD to Portrush UD (LGB (Ireland) Provisional Order Confirmation (No. 3) Act 1914; Census 1926). Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1916-01-26",
@@ -13269,7 +13425,23 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Portstewart DED divided into Portstewart Urban and Portstewart Rural when Portstewart Urban District was formed out of Coleraine RD on 1 Apr 1916 (1926 Census, General Report, p. 42), by the Local Government Board order made on 26 Jan 1916. Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The source notes were updated by Phelim Birch on 4 Nov 2026 to add the 1911 census report for County Mayo as a source. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Portstewart DED divided into Portstewart Urban and Portstewart Rural when Portstewart Urban District was formed out of Coleraine RD on 1 Apr 1916 (1926 Census, General Report, p. 42), by the Local Government Board order made on 26 Jan 1916. Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The source notes were updated by Phelim Birch on 4 Nov 2026 to add the 1911 census report for County Mayo as a source. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1919-01-01",
@@ -13450,7 +13622,23 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Kingstown No. 2 and No. 3, which had been on each other's wards, were exchanged. The map keeps the names of its period, Kingstown No. 1-4 and King's County and Queen's County: the four wards were renamed Dún Laoghaire No. 1-4 on 5 Aug 1920, and the counties Offaly and Laois in 1922 (Phelim Birch, ROI boundary changes, under the Local Government Board Order of 21 Mar 1921). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Kingstown No. 2",
+            "Kingstown No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1919-04-01",
@@ -13636,7 +13824,23 @@
           -5.426788
         ]
       ],
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-1921-03-21",
@@ -13820,7 +14024,23 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Ballycastle DED divided into Ballycastle Urban and Ballycastle Rural when Ballycastle Urban District was formed out of Ballycastle RD on 1 Apr 1921 (1926 Census, General Report, p. 42), by the Local Government Board order made on 21 Mar 1921. Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
+      "changeNote": "Ballycastle DED divided into Ballycastle Urban and Ballycastle Rural when Ballycastle Urban District was formed out of Ballycastle RD on 1 Apr 1921 (1926 Census, General Report, p. 42), by the Local Government Board order made on 21 Mar 1921. Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        },
+        {
+          "redrawn": [
+            "Duncairn",
+            "Kilwaughter",
+            "Larne",
+            "Victoria"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1921-05-03",
@@ -13901,6 +14121,14 @@
       ],
       "description": "Modified version of the 1931 map. In 1931, the DEDs of Castleknock, Drumcondra Rural, Finglas, Howth Rural, Palmerston, Rathfarnham and Terenure were split by the expansion of Dublin county borough. Additionally, on October 1st 1921, following the formation of Passage West Urban District, the DED of Monkstown was split into Monkstown Rural and Monkstown Urban. This latter change is not recorded on a separate map as Paddy has already created one.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -14118,6 +14346,14 @@
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1941. In 1941, Dublin county borough’s boundary was expanded into the DED of Terenure.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -14252,6 +14488,14 @@
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1946. In 1946, Dublin county borough’s existing 34 wards were replaced with 33 new wards.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "downloads": [
         {
           "label": "Connacht DEDs/Wards 1919",
@@ -14418,7 +14662,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1953. In 1953, Dublin county borough's boundary was expanded into the DEDs of Castleknock, Clondalkin, Coolock, Drumcondra Rural, Finglas, Howth Rural, Palmerstown, Rathfarnham and Terenure.",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1954",
@@ -14545,7 +14797,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1955. In 1955, Cork county borough's boundary expanded into the DEDs of Bishopstown, St. Mary's and Blackrock and Waterford county borough’s boundary was expanded further into the DEDs of Ballynakill and Waterford Rural as well as the DED of Kilculliheen in County Kilkenny.",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1957",
@@ -14684,7 +14944,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1965. In 1965, Cork county borough's boundary expanded further into the DEDs of Bishopstown, St. Mary's and Blackrock (the last of which it fully absorbed). Also relevant is the renaming of the following DEDs between 1951 Census Reports Volume 1 (published 1952) and 1956 Census Reports Volume 1 (published 1957): Bagenalstown Rural to Muinebeag Rural (Carlow), Bagenalstown Urban to Muinebeag Urban (Carlow), Newbridge Rural to Droichead Nua Rural (Kildare), Newbridge Urban to Droichead Nua Urban (Kildare), Maryborough Rural to Portlaoighise Rural (Laois), Maryborough Urban to Portlaoighise Urban (Laois), Navan Rural to An Uaimh Rural (Meath), Navan Urban to An Uaimh Urban (Meath), WKells Rural to Ceanannas Mór Rural (Meath), Kells Urban to Ceanannas Mór Urban (Meath), Drumconrath to Drumcondra (Meath), Rosbercon to Rosbercon Urban (Wexford), Shanballymore Town to Shanballymore (Cork), Binghamstown North to An Geata Mór Thuaidh (Mayo), Binghamstown South to An Geata Mór Theas (Mayo)",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1965",
@@ -14817,7 +15085,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1966. In 1966, Waterford county borough's boundary expanded further into the DED of Waterford Rural. Also relevant is the renaming of the following DEDs between 1956 Census Reports Volume 1 (published 1957) and 1961 Census Reports Volume 1 (published 1963): Frankford to Kilcormac (Offaly), Mountcharles to Tantallon (Donegal)",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1966",
@@ -14944,7 +15220,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1970. In 1970, Waterford's 5 wards were replaced with 24 new wards to make the job of splitting up the county borough into electoral areas easier.",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1970",
@@ -15089,7 +15373,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1971. On April 15th 1971, the following changes came into effect:\n1) Dublin's 42 wards were replaced with 141 new wards\n2) Dublin's 49 DEDs were replaced with 80 new DEDs\n3) Cork's 7 wards (as well as the DED of Blackrock and parts of the DEDs of Bishopstown, Rathcooney and St. Mary's) were replaced with 72 new wards\n4) Limerick's 8 wards (as well as the DED of Limerick Rural) were replaced with 37 new wards\nThese changes followed Waterford's ward reform the year prior, and were done to make the job of splitting up the county boroughs (and the increasingly urban County Dublin) into electoral areas easier.",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1971-04-15",
@@ -15205,7 +15497,38 @@
           "type": "FlatGeobuf"
         }
       ],
-      "changeNote": "Leinster corrected 12 Dec 2026 from Phelim Birch's note of 24 Oct 2026: Wicklow Urban is one DED (783.81 acres), where Paddy Matthews's file had its three wards (Castle, Kilmantin, Abbey) as separate areas with one OBJECTID and CSO_ID; the townland of Clonskeagh (barony of Uppercross) moved from Rathmines and Rathgar East to Donnybrook, Conyngham Road from Arran Quay to New Kilmainham, and Roebuck (barony of Dublin) from Dundrum to Pembroke East, along Tailte Éireann's townland lines, as in Phelim Birch's 29 Apr 1910 and 1 Oct 1921 maps. Paddy Matthews's original Leinster file stays downloadable."
+      "changeNote": "Leinster corrected 12 Dec 2026 from Phelim Birch's note of 24 Oct 2026: Wicklow Urban is one DED (783.81 acres), where Paddy Matthews's file had its three wards (Castle, Kilmantin, Abbey) as separate areas with one OBJECTID and CSO_ID; the townland of Clonskeagh (barony of Uppercross) moved from Rathmines and Rathgar East to Donnybrook, Conyngham Road from Arran Quay to New Kilmainham, and Roebuck (barony of Dublin) from Dundrum to Pembroke East, along Tailte Éireann's townland lines, as in Phelim Birch's 29 Apr 1910 and 1 Oct 1921 maps. Paddy Matthews's original Leinster file stays downloadable.",
+      "changesMade": [
+        {
+          "from": [
+            "Castle",
+            "Kilmantin",
+            "Abbey"
+          ],
+          "to": "Wicklow Urban"
+        },
+        {
+          "area": "Clonskeagh",
+          "from": [
+            "Rathmines and Rathgar East"
+          ],
+          "to": "Donnybrook"
+        },
+        {
+          "area": "Conyngham Road",
+          "from": [
+            "Arran Quay"
+          ],
+          "to": "New Kilmainham"
+        },
+        {
+          "area": "Roebuck",
+          "from": [
+            "Dundrum"
+          ],
+          "to": "Pembroke East"
+        }
+      ]
     },
     {
       "id": "civil-parishes-by-province",
@@ -16401,7 +16724,16 @@
       ],
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "attribution": "Administrative map of Northern Ireland 1967 by XrysD, CC BY-SA 4.0, from Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png"
+      "attribution": "Administrative map of Northern Ireland 1967 by XrysD, CC BY-SA 4.0, from Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NorthernIreland1967AdminMap.png",
+      "changesMade": [
+        {
+          "redrawn": [
+            "Ballyclare Urban District",
+            "Dungannon Rural District",
+            "Dungannon Urban District"
+          ]
+        }
+      ]
     },
     {
       "id": "wards-2001",
@@ -43823,6 +44155,10 @@
         ]
       ],
       "dataNote": "994 of the 159,531 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 994,
+        "of": 159531
+      },
       "dateEnd": 2009
     },
     {
@@ -43874,6 +44210,10 @@
         ]
       ],
       "dataNote": "901 of the 196,222 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 901,
+        "of": 196222
+      },
       "dateEnd": 2012
     },
     {
@@ -43925,6 +44265,10 @@
         ]
       ],
       "dataNote": "434 of the 179,293 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 434,
+        "of": 179293
+      },
       "dateEnd": 2013
     },
     {
@@ -43976,6 +44320,10 @@
         ]
       ],
       "dataNote": "264 of the 167,545 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 264,
+        "of": 167545
+      },
       "dateEnd": 2014
     },
     {
@@ -44027,6 +44375,10 @@
         ]
       ],
       "dataNote": "53 of the 137,301 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 53,
+        "of": 137301
+      },
       "dateEnd": 2015
     },
     {
@@ -44078,6 +44430,10 @@
         ]
       ],
       "dataNote": "19 of the 125,265 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 19,
+        "of": 125265
+      },
       "dateEnd": 2016
     },
     {
@@ -44129,6 +44485,10 @@
         ]
       ],
       "dataNote": "10 of the 122,825 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 10,
+        "of": 122825
+      },
       "dateEnd": 2017
     },
     {
@@ -44180,6 +44540,10 @@
         ]
       ],
       "dataNote": "5 of the 93,754 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 5,
+        "of": 93754
+      },
       "dateEnd": 2018
     },
     {
@@ -44431,6 +44795,10 @@
         ]
       ],
       "dataNote": "1,091 of the 216,469 defects in DfI's file have no location and are not shown on the map; the download includes them.",
+      "unlocated": {
+        "n": 1091,
+        "of": 216469
+      },
       "dateEnd": 2011
     },
     {
@@ -50576,7 +50944,7 @@
         "weight": 2
       },
       "labelProperty": "PC_Name",
-      "date": 2018,
+      "date": "2018-09-05",
       "description": "Boundary Commission for Northern Ireland — Final Recommendations for the abandoned 2018 Westminster redistribution.",
       "keywords": [
         "constituency",
@@ -50610,7 +50978,7 @@
         "weight": 2
       },
       "labelProperty": "DIST_NAME",
-      "date": 2018,
+      "date": "2018-01-30",
       "description": "Boundary Commission for Northern Ireland — Revised Proposals (January 2018) for the abandoned 2018 Westminster redistribution.",
       "keywords": [
         "constituency",
@@ -50670,11 +51038,12 @@
           "note": "OGL v3.0"
         }
       ],
-      "date": 2012
+      "date": "2014-02-12"
     },
     {
       "id": "osni-open-data-50k-boundaries-district-electoral-areas-1993",
       "name": "District Electoral Areas (1993) — OSNI 1:50,000",
+      "date": "1993-05-19",
       "slug": "osni-open-data-50k-boundaries-district-electoral-areas-1993",
       "category": "deas",
       "provider": [
@@ -50847,7 +51216,7 @@
     {
       "id": "osni-open-data-50k-boundaries-wards-1993",
       "name": "Wards (1993) — OSNI 1:50,000",
-      "date": "1993-05-19",
+      "date": "1992-08-01",
       "slug": "osni-open-data-50k-boundaries-wards-1993",
       "category": "wards",
       "provider": [
@@ -52726,7 +53095,7 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2014,
+      "date": "2014-03",
       "labelProperty": "Polling_District"
     },
     {
@@ -55579,7 +55948,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1950. In 1950, the new DED of Limerick Rural was formed out of parts of Limerick North Rural and Limerick South Rural due to the forthcoming expansion of Limerick county borough. Also relevant is the renaming of the following DEDs between 1936 Census Reports Volume 1 (published 1938) and 1946 Census Reports Volume 1 (published 1949): Edgeworthstown to Meathas Truim (Longford), Drumcondra to Drumconrath (Meath), Philipstown to Daingean (Offaly), Charleville to Rathluirc (Cork), Shanballymore to Shanballymore Town (Cork)",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1953",
@@ -55715,7 +56092,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1954. In 1954, following the expansion of Dublin county borough in 1953, 9 new wards replaced the portions of 9 DEDs (Castleknock, Clondalkin, Coolock, Drumcondra Rural, Finglas, Howth Rural, Palmerstown, Rathfarnham and Terenure) that had become part of the county borough. Minor boundary changes were made to some of the 33 existing wards (making a total of 42).",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "eds-roi-1955",
@@ -55842,7 +56227,15 @@
         ]
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1957. In 1957, due to the forthcoming expansion of Bray, part of the DED of Rathmichael was transferred from County Dublin to County Wicklow and became its own DED called Rathmichael (Bray).",
-      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
+      "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ]
     },
     {
       "id": "tailte-airfield-area",
@@ -56224,7 +56617,7 @@
         }
       ],
       "labelProperty": "COUNTY",
-      "date": 1982,
+      "date": "1982-12-02",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
@@ -56268,7 +56661,7 @@
         }
       ],
       "labelProperty": "COUNTY",
-      "date": 1982
+      "date": "1982-12-02"
     },
     {
       "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
@@ -56709,6 +57102,7 @@
     {
       "id": "tailte-nuts2-boundaries-ungeneralised",
       "name": "NUTS2 Boundaries Ungeneralised (Tailte Éireann)",
+      "date": "2016",
       "slug": "tailte-nuts2-boundaries-ungeneralised",
       "category": "regional-divides",
       "provider": [
@@ -56753,6 +57147,7 @@
     {
       "id": "tailte-nuts3-boundaries-generalised-20m",
       "name": "NUTS 3 Regions, generalised 20 m (Tailte Éireann)",
+      "date": "2016",
       "slug": "tailte-nuts3-boundaries-generalised-20m",
       "category": "regional-divides",
       "provider": [
@@ -58320,6 +58715,14 @@
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1936. In 1936, Dublin county borough’s wards were modified. 14 of the existing 20 wards remained the same, 2 of them were split in 2 and the other 4 were expanded. The DEDs of Pembroke East, Pembroke West (previously wards of Pembroke Township) and Rathmines and Rathgar West (previously a ward of Rathmines & Rathgar Township) were converted into wards. The DED of Rathmines and Rathgar East (previously a ward of Rathmines and Rathgar Township) was converted into a ward and expanded. With 7 brand new wards being formed, the total number of wards was increased to 33. The 2 DEDs of Glasnevin Rural and Donnybrook were fully absorbed while the 7 DEDs of Castleknock, Drumcondra Rural, Finglas, Howth Rural, Palmerston, Rathfarnham and Terenure were reduced in size.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -58447,6 +58850,14 @@
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1942. In 1942, following the expansion of Dublin county borough, its new territory was transferred from Terenure DED to Crumlin ward.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -58606,6 +59017,14 @@
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1943. In 1943, following the addition of Howth Urban District to Dublin county borough, its territory was designated as a new 34th ward called Beann Eadair.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -58765,6 +59184,14 @@
       ],
       "description": "Modified version of District Electoral Divisions/Wards 1944. In 1944, Waterford county borough’s boundary was expanded into the DEDs of Ballynakill, Kilbarry and Waterford Rural.",
       "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged.",
+      "changesMade": [
+        {
+          "wardNames": [
+            "Dún Laoghaire No. 2",
+            "Dún Laoghaire No. 3"
+          ]
+        }
+      ],
       "keywords": [
         "electoral division",
         "district electoral division",

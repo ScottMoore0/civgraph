@@ -118,7 +118,8 @@ test.describe('Download SVG: a Wikipedia-style locator map of the view', () => {
     await expect(button).toHaveAccessibleName('Download locator map (SVG)');
 
     const [download] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), button.click()]);
-    expect(download.suggestedFilename()).toMatch(/^pc-2023-fermanagh-and-south-tyrone\.svg$/);
+    // Named by the map's ID in Phelim Birch's document, as the other downloads are.
+    expect(download.suggestedFilename()).toMatch(/^westminster-constituencies-current-fermanagh-and-south-tyrone\.svg$/);
     const svg = await readDownload(download);
     expect(svg.startsWith('<?xml')).toBe(true);
     const info = await inspectSvg(page, svg);

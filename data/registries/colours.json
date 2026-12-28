@@ -241,6 +241,17 @@
      ],
      "note": "The election pane's and map's five-step amber ramp for numeric modes (turnout, share, majority, seats, quota): packages/map/src/views/election-renderer.mjs and packages/map/src/election/palette.mjs numericColour."
     },
+    "noiseBands": {
+     "values": [
+      "#FCC8D0",
+      "#F698AA",
+      "#E86082",
+      "#CD285E",
+      "#9E0142",
+      "#630026"
+     ],
+     "note": "The environmental noise maps' decibel bands, quietest to loudest: shades of the hue of the maps' own colour, #9E0142 (owner, 26 Dec 2026), stepped evenly in OKLCH lightness: scripts/build/noise-band-colours.mjs."
+    },
     "census": {
      "ramps": {
       "viridis": [

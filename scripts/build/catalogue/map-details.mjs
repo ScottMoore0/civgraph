@@ -40,6 +40,9 @@ const dayText = (iso, months) => {
   return m ? (m[2] ? `${m[3]} ${String(months[Number(m[2]) - 1]).slice(0, 3)} ${m[1]}` : m[1]) : iso;
 };
 
+/** Dates without a day's leading nought: he writes "1 Jun 2014" and "01 Jun 2014". @param {string} s */
+const plainDays = (s) => s.replace(/\b0(\d [A-Z])/g, '$1');
+
 /**
  * @param {DetailList} list
  * @param {OwnFacts} own
@@ -113,10 +116,10 @@ export function settleDetails(list, own, { providerKey, months }) {
   if (further.length) details.further = further;
 
   const name = f('name');
-  if (name && name !== own.name) differ('Layer list/details page/tab name', name, own.name, 'ours', 'the site\'s name');
+  if (name && plainDays(name) !== plainDays(own.name)) differ('Layer list/details page/tab name', name, own.name, 'ours', 'the site\'s name');
   const date = f('date');
   const day = dayText(own.date, months);
-  if (date && date !== NONE && date !== day) differ('Date/month/year', date, day || 'none', 'ours', 'our record');
+  if (date && date !== NONE && plainDays(date) !== plainDays(day || '')) differ('Date/month/year', date, day || 'none', 'ours', 'our record');
   const section = f('section').replace(/\s*->\s*/g, ' › ');
   if (section && own.section && !own.section.startsWith(section) && !section.startsWith(own.section)) differ('Section', section, own.section, 'ours', 'where the map is on the site');
   const id = f('id');
@@ -144,4 +147,28 @@ export function settleCategory(list, own) {
   compare('Description', f('description'), own.by);
   for (const url of f('further').match(/https?:\/\/[^\s,]+(?:\([^)]*\))?[^\s,]*/g) || []) if (!own.links.some((l) => sameAddress(l, url))) differences.push({ map: `row ${own.id}`, field: 'Further information', theirs: url, ours: own.links.join(' '), shown: 'ours', why: 'the row does not give this link' });
   return differences;
+}
+
+/**
+ * The short addresses of a row and its maps: the "ID" of each details list in Phelim Birch's document
+ * (/maps/provinces-current; owner, 26 Dec 2026). A map keeps its own id everywhere else. Only what the
+ * document gives is used: a map it gives none has none.
+ * @param {{ row?: { details?: DetailList[] } | undefined, members: { id: string }[], headings: Record<string, { details?: DetailList[] } | undefined> }} from
+ * @returns {{ row?: string, maps: Map<string, string> }}
+ */
+export function shortIds({ row, members, headings }) {
+  /** @type {{ row?: string, maps: Map<string, string> }} */
+  const out = { maps: new Map() };
+  const held = new Set(members.map((m) => m.id));
+  const give = (/** @type {string | undefined} */ map, /** @type {DetailList} */ list) => {
+    const id = wordsOf(list.fields['id']);
+    if (!map || !held.has(map) || unknown(id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return;
+    out.maps.set(map, id);
+  };
+  for (const list of row?.details || []) {
+    // A category's own list has the years it covers; any other is its one map's, or its version's.
+    if (list.fields['dates'] && !list.map) { const id = wordsOf(list.fields['id']); if (!unknown(id)) out.row = id; } else give(list.map || members[0]?.id, list);
+  }
+  for (const m of members) for (const list of headings[m.id]?.details || []) give(list.map || m.id, list);
+  return out;
 }
