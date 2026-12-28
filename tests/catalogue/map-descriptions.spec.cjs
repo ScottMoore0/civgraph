@@ -61,7 +61,7 @@ test('M02 the NUTS maps published on 9 Dec and the electoral divisions carry the
     await page.goto('about:blank');
   }
   // A map his document gives no text of its own: its row's description, and nothing else.
-  const none = 'oda-map-00571-fossit-3-town';
+  const none = 'catholic-dioceses';
   expect(descriptions.maps[none]).toBeUndefined();
   await openDetails(page, none);
   await expect(page.locator('#catalogueDetailView [data-map-about-loading]')).toHaveCount(0);

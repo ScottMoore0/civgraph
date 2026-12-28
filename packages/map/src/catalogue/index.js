@@ -33,7 +33,7 @@ import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { plural, esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
-import { compactRowCreditLine, creditLine, derivedFromLines, mapCredit, rowCreditLine } from '../../../core/src/credits.mjs';
+import { creditLine, derivedFromLines, derivedFromSources, mapCredit, mapCreditNames, rowCreditLine } from '../../../core/src/credits.mjs';
 import { cdnUrl, namedDownload } from '../cdn-url.js';
 import { openMenu, closeMenu } from './menu.js';
 import { loadAuth, loginHref, openEditDialog, suggestEditOffered } from './edit.js';
@@ -50,7 +50,7 @@ import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLangua
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
 import { aboutFor, catalogueTrail, comparable, detailHolders, hasNoMaps, listsRow, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
-import { PEOPLE, PROVIDER_NAMES, PROVIDERS } from './util.js';
+import { CREDIT_MAKERS, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
@@ -853,18 +853,13 @@ export class CatalogueNext {
     return !this.yearRange('maps').narrowed || Boolean(this.filters.undated);
   }
 
-  /** What a map is, in one form everywhere (hover, rows): "date · provider · count", the date
-   * left out when there is none. `compact`: the credit as a collapsed row shows it, keeping the
-   * people it was derived from but not the derived-from sentences (credits.mjs compactRowCreditLine). */
-  /** @param {string} id @param {{ date?: boolean, short?: boolean, compact?: boolean }} [options] */
-  mapSummary(id, { date = true, short = false, compact = false } = {}) {
+  /** What a map is, in one form everywhere (hover, rows): "date · credit · count", the date
+   * left out when there is none. `short`: the makers by their short names, as a row shows them. */
+  /** @param {string} id @param {{ date?: boolean, short?: boolean }} [options] */
+  mapSummary(id, { date = true, short = false } = {}) {
     const r = this.rec(id);
     const m = this.full(id);
-    const raw = (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean);
-    const shown = (/** @type {string} */ p) => (short ? shortProvider(p) : p);
-    // A layer built from other people's maps says so after its provider (packages/core/src/credits.mjs).
-    const derived = r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits);
-    const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : short ? creditLine(raw.map(shown), derived) : this.creditOf(id);
+    const providers = short ? creditLine(mapCreditNames(this.madeBy(id), CREDIT_MAKERS).map(shortProvider), []) : this.creditOf(id);
     let count = '';
     const n = shownCount(r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null), r);
     if (n) count = `${siteNumber(n)} ${unitWord(r.unit || (m && this.ui.getMapFeatureUnitLabel ? this.ui.getMapFeatureUnitLabel(m, n) : 'features'), n)}`;
@@ -872,16 +867,20 @@ export class CatalogueNext {
     return [date && r.date && !constituencies ? mapDate(r) : '', providers, count].filter(Boolean).join(' · ');
   }
 
-  /** A map's full credit, the one its hover text, its Details page and its citation all show
-   * (credits.mjs mapCredit). @param {string} id */
-  creditOf(id) {
-    const r = this.rec(id);
+  /** Who made a map, and the lines saying what it was derived from. @param {string} id */
+  madeBy(id) {
     const m = this.full(id);
-    return mapCredit({
-      creator: r.creator,
+    const r = this.rec(id);
+    return {
       provider: (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean),
       derivedFrom: r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits),
-    }, PROVIDER_NAMES);
+    };
+  }
+
+  /** A map's credit, the one its hover text, its Details page and its citation all show: names
+   * alone, as its derived-from lines are in its sources (credits.mjs mapCredit). @param {string} id */
+  creditOf(id) {
+    return mapCredit({ ...this.madeBy(id), creator: this.rec(id).creator }, CREDIT_MAKERS);
   }
 
   /** Contributors suggest edits to a map; anyone else is sent to sign in first (packages/map/src/catalogue/edit.js). */
@@ -919,7 +918,7 @@ export class CatalogueNext {
   }
 
   /** A map's one list of sources for its Details page. @param {string} mapId @param {import('./catalogue-types.d.ts').CatalogueReference[]} references its own references */
-  mapSourcesHtml(mapId, references) { return MapsView.mapSourcesHtml(this.mapAbout?.maps[mapId], references); }
+  mapSourcesHtml(mapId, references) { return MapsView.mapSourcesHtml(this.mapAbout?.maps[mapId], references, derivedFromSources(this.madeBy(mapId).derivedFrom)); }
 
   /** The facts a map's details list adds to its Details page. @param {string} mapId */
   detailRowsHtml(mapId) {

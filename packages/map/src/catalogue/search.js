@@ -7,7 +7,8 @@
  *   - typo tolerance: a word of five letters or more matches with one letter wrong
  *     ("townlnds" finds Townlands);
  *   - periods: a year ("1911") or decade ("1900s") in the query is a date filter, not a word,
- *     so "census 1911" finds census maps whose editions include 1911;
+ *     so "census 1911" finds census maps whose editions include 1911; one year also finds a map
+ *     known by that year ("wards 1993": the wards of the 1992 Order, in the file "Wards 1993");
  *   - series, not rows: a match on one edition returns its series, with the matching editions;
  *   - constituencies: "Dungannon" finds the elections Dungannon was contested in;
  *   - places: a named ward, district or parish returns the maps that draw it.
@@ -256,7 +257,19 @@ function scopeAlias(scope) {
   return '';
 }
 
-/** @typedef {{ id: string, tokens: string[], year: number | null }} SeriesMember */
+/**
+ * The year a map is known by where that is not its date's: the one year in its record's name
+ * ("Wards 1993", dated 1 August 1992). A name with no year, or with several, gives none.
+ * @param {{ name?: string }} rec @param {number | null} dated
+ * @returns {{ known?: number }}
+ */
+export function knownYear(rec, dated) {
+  const years = [...new Set((rec.name || '').match(/(?<!\d)\d{4}(?!\d)/g) || [])].map(Number);
+  const [year] = years;
+  return dated && years.length === 1 && year && year >= 1500 && year < 2100 && year !== dated ? { known: year } : {};
+}
+
+/** @typedef {{ id: string, tokens: string[], year: number | null, known?: number }} SeriesMember */
 /** @typedef {Array<[string[], number]>} SearchFields */
 /**
  * One searchable thing: a series of maps, a topic of a series of statistics, an election or a book.
@@ -295,7 +308,7 @@ export class CatalogueSearch {
         const members = own.map((m) => {
           const rec = catalogue.maps[m.id] || {};
           const year = /(\d{4})/.exec(rec.date || '');
-          return { id: m.id, tokens: tokenise(`${part ? s.measures?.[m.measure ?? 0] || '' : ''} ${m.label} ${rec.name || ''}`), year: year ? Number(year[1]) : null };
+          return { id: m.id, tokens: tokenise(`${part ? s.measures?.[m.measure ?? 0] || '' : ''} ${m.label} ${rec.name || ''}`), year: year ? Number(year[1]) : null, ...(part ? {} : knownYear(rec, year ? Number(year[1]) : null)) };
         });
         const years = members.flatMap((m) => m.year ?? []);
         const named = part ? part.t : s;
@@ -399,7 +412,10 @@ export class CatalogueSearch {
         if (filters.kind && doc.kind !== filters.kind) continue;
         if (!filters.includeToAdd && doc.status && !doc.status.ready && !doc.status.incomplete) continue;
       }
-      if (!overlaps(doc.span, period)) continue;
+      // One year typed also finds the maps known by it (knownYear); the date filter stays on their dates.
+      const known = doc.type === 'series' && qPeriod && qPeriod.from === qPeriod.to
+        ? doc.members.filter((m) => m.known === qPeriod.from && (!fPeriod || (m.year && m.year >= fPeriod.from && m.year <= fPeriod.to))) : [];
+      if (!overlaps(doc.span, period) && !known.length) continue;
       let score = 0;
       let all = true;
       for (const w of words) {
@@ -421,7 +437,7 @@ export class CatalogueSearch {
       const hit = { id: doc.id, score };
       if (doc.type === 'series') {
         // The editions that match: by words where they name one, by period where one is given.
-        hit.members = doc.members.filter((m) => (!period || (m.year && m.year >= period.from && m.year <= period.to))
+        hit.members = doc.members.filter((m) => (!period || (m.year && m.year >= period.from && m.year <= period.to) || known.includes(m))
           && (!words.length || words.every((w) => bestIn(w, m.tokens) > 0) || !words.some((w) => doc.members.some((x) => bestIn(w, x.tokens) > 0)))).map((m) => m.id);
         if (period && !hit.members.length && doc.members.some((m) => m.year)) continue;
         if (doc.status && !doc.status.ready) hit.score -= 1;
