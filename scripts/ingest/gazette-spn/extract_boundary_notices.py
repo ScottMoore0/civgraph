@@ -1009,7 +1009,7 @@ def load_maps(path):
 
 
 def map_text(m):
-    parts = [m.get('changeNote') or '', m.get('name') or '']
+    parts = [m.get('noteInFull') or m.get('changeNote') or '', m.get('name') or '']
     for r in m.get('references') or []:
         parts += [r.get('label') or '', r.get('note') or '']
     return ' '.join(parts)
@@ -1203,7 +1203,7 @@ def build_proposals(recs, maps, cited, cited_pages, all_cites, processed_issues,
     for mid, prop in proposals.items():
         m = next(x for x in maps if x['id'] == mid)
         good = [x for x in prop['references_add'] if x['confidence'] >= 0.6]
-        if not (m.get('changeNote') or '').strip() and good:
+        if not (m.get('noteInFull') or m.get('changeNote') or '').strip() and good:
             prop['changeNote_suggestions'].append({'proposed': change_note([next(rr for rr in recs if rr['id'] == x['notice_id']) for x in good]),
                                                    'reason': 'edition has no changeNote',
                                                    'citations': [x['citation'] for x in good], 'confidence': round(min(x['confidence'] for x in good), 2)})

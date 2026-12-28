@@ -15,7 +15,7 @@
  */
 
 /** Fields that are notes for the owner only, never published (owner, 29 Nov 2026). */
-export const INTERNAL_FIELDS = Object.freeze(['licenceReview', 'hiddenReason']);
+export const INTERNAL_FIELDS = Object.freeze(['licenceReview', 'hiddenReason', 'noteInFull']);
 
 const DATE = String.raw`(?:\d{1,2} [A-Z][a-z]+ \d{4}|\d{4}-\d{2}-\d{2})`;
 const JOB = String.raw`\b(?:w\d{2}-[a-z][\w-]*|research-[A-Za-z]+\d?(?:-[a-z])?(?: [A-Z]{2}-[A-Z0-9]+)?(?=,))`;

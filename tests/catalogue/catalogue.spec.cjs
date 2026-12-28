@@ -798,7 +798,7 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   await pane(page).locator('[data-cn-tab="places"]').click();
   for (const id of SURFACES_AND_SCANS) await expect(row(page, id)).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="historic"]').click();
-  // Coastline from OSNI Orthophotos, line maps and not scans, is under Places (Phelim Birch, Dec 2026); Road Traffic
+  // Orthophotography Coverage, line maps and not scans, is under Places (Phelim Birch, Dec 2026); Road Traffic
   // Collisions are under Statistics (15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="statistics"]').click();

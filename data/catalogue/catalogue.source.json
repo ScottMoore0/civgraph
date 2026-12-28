@@ -48,7 +48,24 @@
     "settlements",
     "place-and-street-names"
    ],
-   "flat": true
+   "flat": true,
+   "first": [
+    "census-census-electoral-divisions",
+    "census-small-areas",
+    "census-small-areas--ni",
+    "settlements-cso-urban-areas",
+    "settlements-settlements",
+    "settlements-settlements--ni",
+    "census-nuts-2-regions",
+    "census-itl-regions",
+    "census-travel-to-work-areas",
+    "settlements-highlands-without-settlements",
+    "settlements-built-up-areas--points",
+    "settlements-centres-of-population",
+    "settlements-geographical-names",
+    "place-and-street-names-place-names-gazetteer",
+    "place-and-street-names-street-names-gazetteer"
+   ]
   },
   {
    "id": "planning-and-property",
@@ -67,9 +84,9 @@
     "property-land-and-buildings-ni-government-land-and-property-register",
     "planning-applications-and-registers-derelict-sites",
     "development-plans-and-zoning-roscommon-county-development-plan",
+    "development-plans-and-zoning-roscommon-local-area-plans",
     "development-plans-and-zoning-dun-laoghaire-rathdown",
     "development-plans-and-zoning-other-councils",
-    "development-plans-and-zoning-roscommon-local-area-plans",
     "housing-and-regeneration-residential-land-availability",
     "housing-and-regeneration-unfinished-housing",
     "housing-and-regeneration-neighbourhood-renewal-areas",
@@ -202,11 +219,11 @@
     "land-cover-and-land-use-land-cover",
     "energy-and-climate-energy-infrastructure--boundaries",
     "noise-and-air-quality-environmental-noise",
+    "nature-habitats-and-designated-sites-wetlands-survey",
     "trees-hedgerows-and-woodland-trees-woodlands-and-tpos",
     "land-cover-and-land-use-land-use",
     "agriculture-and-land-management-livestock-holdings",
-    "energy-and-climate-energy-infrastructure",
-    "nature-habitats-and-designated-sites-wetlands-survey"
+    "energy-and-climate-energy-infrastructure"
    ]
   },
   {
@@ -3179,30 +3196,30 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
-    "habitat-acid-grassland",
-    "habitat-ancient-semi-natural-woodland",
-    "habitat-bog",
-    "habitat-calcareous-grassland",
     "habitat-coastal-grouped",
-    "habitat-coastal-saltmarsh",
-    "habitat-coastal-sand-dune",
-    "habitat-coastal-vegetated-shingle",
-    "habitat-deciduous-woodland",
-    "habitat-fen",
-    "habitat-grassland-grouped",
     "habitat-heath",
-    "habitat-lake",
-    "habitat-limestone-pavement",
-    "habitat-lowland-meadow",
-    "habitat-maritime-cliff-slope",
-    "habitat-pond",
-    "habitat-purple-moor-grass",
-    "habitat-reedbed",
-    "habitat-river",
-    "habitat-traditional-orchard",
+    "habitat-woodland-grouped",
     "habitat-wetland-grouped",
+    "habitat-bog",
+    "habitat-deciduous-woodland",
+    "habitat-lake",
+    "habitat-river",
+    "habitat-grassland-grouped",
+    "habitat-fen",
+    "habitat-lowland-meadow",
+    "habitat-coastal-saltmarsh",
+    "habitat-purple-moor-grass",
+    "habitat-pond",
+    "habitat-calcareous-grassland",
+    "habitat-ancient-semi-natural-woodland",
+    "habitat-reedbed",
     "habitat-wood-pasture-parkland",
-    "habitat-woodland-grouped"
+    "habitat-coastal-sand-dune",
+    "habitat-acid-grassland",
+    "habitat-maritime-cliff-slope",
+    "habitat-limestone-pavement",
+    "habitat-coastal-vegetated-shingle",
+    "habitat-traditional-orchard"
    ],
    "labels": {
     "habitat-coastal-grouped": "Coastal",
@@ -3406,7 +3423,7 @@
   },
   {
    "id": "aerial-imagery-and-elevation-osni-orthophoto-coverage",
-   "name": "Coastline from OSNI Orthophotos",
+   "name": "Orthophotography Coverage",
    "subject": "aerial-imagery-and-elevation",
    "scope": "Northern Ireland",
    "arrangement": "editions",
@@ -3428,7 +3445,7 @@
    "kind": "Places",
    "aliases": [
     "OSNI Orthophoto Coverage",
-    "Orthophotography Coverage"
+    "Coastline from OSNI Orthophotos"
    ],
    "unit": "Coastlines"
   },
@@ -3743,19 +3760,19 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
-    "oda-map-00589-hedgerows",
-    "landscape-character-types",
-    "npws-designated-areas",
-    "oda-map-00093-boundaries",
-    "oda-map-00859-wildlife-corridors",
-    "designated-aonb",
-    "designated-assi",
-    "designated-lca",
-    "designated-nnr",
-    "designated-ramsar",
-    "designated-sac",
     "west-fermanagh-scarplands-sac-habitat",
-    "designated-spa"
+    "designated-sac",
+    "npws-designated-areas",
+    "designated-assi",
+    "designated-spa",
+    "designated-ramsar",
+    "designated-nnr",
+    "designated-aonb",
+    "oda-map-00589-hedgerows",
+    "oda-map-00859-wildlife-corridors",
+    "designated-lca",
+    "landscape-character-types",
+    "oda-map-00093-boundaries"
    ],
    "labels": {
     "npws-designated-areas": "NPWS Designated Areas",
@@ -4130,10 +4147,10 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
-    "oda-map-00156-polling-districts-roscommon",
-    "oda-map-00150-co-wicklow-polling-districts",
-    "oda-map-00157-polling-districts-2019-sdcc",
     "oda-map-00358-galway-city-polling-districts-opendata",
+    "oda-map-00156-polling-districts-roscommon",
+    "oda-map-00157-polling-districts-2019-sdcc",
+    "oda-map-00150-co-wicklow-polling-districts",
     "fingal-polling-station-data"
    ],
    "labels": {
@@ -4498,17 +4515,17 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
+    "greater-dublin-area-cycle-infrastructure-nta",
+    "dcc-dublin-metropolitan-area-existing-protected-cycle-infrastructure-2025",
+    "oda-map-00415-bicycle-warning-signs-fcc",
     "dlr-bicycle-parking-stands",
     "sdcc-bicycle-parking-stands",
     "dcc-bike-parking-stands",
+    "dcc-dublinbikes-api",
     "dcc-dublin-public-cycle-parking-facilities",
     "dcc-dcc-public-cycle-parking-stands",
     "dlr-bicycle-maintenance-stands",
-    "dcc-dublinbikes-api",
-    "dcc-pedestrian-and-cycle-counter-api-for-dublin-region",
-    "greater-dublin-area-cycle-infrastructure-nta",
-    "dcc-dublin-metropolitan-area-existing-protected-cycle-infrastructure-2025",
-    "oda-map-00415-bicycle-warning-signs-fcc"
+    "dcc-pedestrian-and-cycle-counter-api-for-dublin-region"
    ],
    "labels": {
     "dcc-dublin-public-cycle-parking-facilities": "Parking Facilities (Dublin City)",
@@ -4619,10 +4636,10 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
-    "tailte-rail-network",
-    "railways-network",
     "tailte-hvd-rail-network-segment",
-    "tailte-hvd-rail-points"
+    "tailte-hvd-rail-points",
+    "tailte-rail-network",
+    "railways-network"
    ],
    "labels": {
     "railways-network": "Rail Network (Northern Ireland)",
@@ -5035,13 +5052,13 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
+    "translink-rail-signal-posts",
     "tailte-railway-stations",
     "translink-rail-stations",
     "translink-rail-platforms",
     "translink-rail-halts",
     "translink-rail-bridges",
-    "translink-rail-culverts",
-    "translink-rail-signal-posts"
+    "translink-rail-culverts"
    ],
    "labels": {
     "tailte-railway-stations": "Railway Stations (Republic of Ireland)",
@@ -5064,7 +5081,10 @@
    "members": [
     "ni-scheduled-monument-areas"
    ],
-   "kind": "Boundary"
+   "kind": "Boundary",
+   "labels": {
+    "ni-scheduled-monument-areas": "Scheduled Historic Monument Areas"
+   }
   },
   {
    "id": "water-quality-drinking-water-protected-areas",
@@ -5301,12 +5321,12 @@
    "arrangement": "set",
    "members": [
     "tailte-roads",
-    "osni-open-data-50k-transport-text-labelling",
-    "transport-lines-road-rail",
     "tii-national-road-network",
     "dlr-bridges",
     "tailte-road-intersections",
     "tailte-road-interchanges",
+    "osni-open-data-50k-transport-text-labelling",
+    "transport-lines-road-rail",
     "oda-map-00862-winter-service-plan-routes-roscommon"
    ],
    "labels": {
@@ -5390,11 +5410,11 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
+    "niea-waste-sites-2021",
     "ni-licensed-waste-facilities",
     "oda-map-00454-civic-amenity-sites-roscommon",
     "oda-map-00698-recycle-bring-banks-roscommon",
-    "dcc-dcc-public-bin-locations",
-    "niea-waste-sites-2021"
+    "dcc-dcc-public-bin-locations"
    ],
    "labels": {
     "ni-licensed-waste-facilities": "Licensed Waste Facilities",
@@ -5581,15 +5601,15 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
+    "dcc-skateboard-parks",
+    "dlr-skateboard-parks",
     "oda-map-00370-angling-stands-roscommon",
     "oda-map-00755-sports-facilities-roscommon",
     "dcc-sport-pitches-and-facilities",
     "dcc-swimming-pools",
     "dlr-leisure-centres",
     "dlr-muga",
-    "dlr-tennis-clubs",
-    "dcc-skateboard-parks",
-    "dlr-skateboard-parks"
+    "dlr-tennis-clubs"
    ],
    "labels": {
     "oda-map-00370-angling-stands-roscommon": "Angling Stands (Roscommon)",
@@ -5646,12 +5666,12 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
+    "ni-priority-habitats-peatland",
+    "tailte-vegetation-areas",
     "bedrock-geology-11000000-ireland-roini-itm",
     "gsni-superficial-geology-polygons-250k",
     "irish-peat-soils-map",
     "oda-map-00583-geological-sites-audit-2012-roscommon",
-    "ni-priority-habitats-peatland",
-    "tailte-vegetation-areas",
     "gsni-mineral-resources",
     "ni-mineral-prospecting-licences",
     "ni-mining-leases",
@@ -5868,13 +5888,13 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
+    "oda-map-00661-playgrounds-roscommon",
+    "dlr-playgrounds",
     "cork-city-parks",
     "oda-map-00705-roscommon-community-parks",
     "oda-map-00709-roscommon-public-parks",
     "dcc-parks-gardens-and-public-spaces",
     "dlr-access-points-to-main-parks",
-    "oda-map-00661-playgrounds-roscommon",
-    "dlr-playgrounds",
     "dcc-allotments-and-community-gardens"
    ],
    "labels": {
@@ -6098,7 +6118,10 @@
    "arrangement": "set",
    "members": [
     "place-names-gazetteer"
-   ]
+   ],
+   "labels": {
+    "place-names-gazetteer": "Urban Place Names"
+   }
   },
   {
    "id": "place-and-street-names-street-names-gazetteer",
@@ -6108,7 +6131,10 @@
    "arrangement": "set",
    "members": [
     "streetnames-gazetteer"
-   ]
+   ],
+   "labels": {
+    "streetnames-gazetteer": "Street Names"
+   }
   },
   {
    "id": "place-and-street-names-locales",
@@ -6172,12 +6198,12 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
-    "river-basin-districts",
-    "river-basins",
-    "major-river-basins",
-    "opw-fsu-catchments-gauged",
     "niea-catchment-stakeholder-groups",
-    "niea-local-management-areas"
+    "niea-local-management-areas",
+    "opw-fsu-catchments-gauged",
+    "river-basins",
+    "river-basin-districts",
+    "major-river-basins"
    ],
    "labels": {
     "river-basin-districts": "River Basin Districts",
@@ -6592,22 +6618,22 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
+    "oda-map-00398-ballaghaderreen-lap-2012-2018-expired-roscommon",
     "oda-map-00399-ballaghaderreen-lap-2017-2023-expired-roscommon",
-    "oda-map-00440-castlerea-lap-2016-2022-expired-roscommon",
-    "oda-map-00635-monksland-bellanamullia-lap-2016-2022-roscommon",
+    "oda-map-00421-boyle-lap-2012-2018-expired-roscommon",
     "oda-map-00422-boyle-lap-2015-2021-roscommon",
-    "oda-map-00627-lough-key-lap-2015-2021-expired-roscommon",
+    "oda-map-00439-castlerea-lap-2012-2018-expired-roscommon",
+    "oda-map-00440-castlerea-lap-2016-2022-expired-roscommon",
+    "oda-map-00469-cootehall-lap-2009-2015-expired-roscommon",
     "oda-map-00472-cortober-lap-2014-2020-expired-roscommon",
     "oda-map-00553-elphin-lap-2014-2020-expired-roscommon",
     "oda-map-00591-hodson-bay-lap-2014-2020-expired-roscommon",
-    "oda-map-00708-roscommon-lap-2014-2020-expired-roscommon",
-    "oda-map-00398-ballaghaderreen-lap-2012-2018-expired-roscommon",
-    "oda-map-00421-boyle-lap-2012-2018-expired-roscommon",
-    "oda-map-00439-castlerea-lap-2012-2018-expired-roscommon",
+    "oda-map-00627-lough-key-lap-2015-2021-expired-roscommon",
     "oda-map-00634-monksland-bellanamullia-lap-2010-2016-expired-roscommon",
-    "oda-map-00469-cootehall-lap-2009-2015-expired-roscommon",
+    "oda-map-00635-monksland-bellanamullia-lap-2016-2022-roscommon",
     "oda-map-00704-roosky-lap-2009-2015-expired-roscommon",
-    "oda-map-00707-roscommon-lap-2008-2014-expired-roscommon"
+    "oda-map-00707-roscommon-lap-2008-2014-expired-roscommon",
+    "oda-map-00708-roscommon-lap-2014-2020-expired-roscommon"
    ],
    "labels": {
     "oda-map-00398-ballaghaderreen-lap-2012-2018-expired-roscommon": "Ballaghaderreen 2012–2018",
@@ -6642,14 +6668,14 @@
     "oda-map-00471-core-retail-areas-roscommon-cdp-2022-2028",
     "oda-map-00792-town-core-residential-opportunity-sites-roscommon-cdp-2022-2028",
     "oda-map-00377-architectural-conservation-areas-roscommon-cdp-2022-2028",
+    "oda-map-00376-architectural-conservation-areas-roscommon-cdp-2014-2020-expired",
+    "oda-map-00613-landscape-character-areas-roscommon-cdp-2022-2028",
+    "oda-map-00615-landscape-character-types-roscommon-cdp-2014-2020-expired",
+    "oda-map-00741-settlement-flood-zones-roscommon-cdp-2022-2028",
     "oda-map-00736-scenic-views-extents-roscommon-cdp-2022-2028",
     "oda-map-00383-areas-suitable-for-windfarm-development-roscommon-cdp-2022-2028",
-    "oda-map-00741-settlement-flood-zones-roscommon-cdp-2022-2028",
-    "oda-map-00613-landscape-character-areas-roscommon-cdp-2022-2028",
-    "oda-map-00376-architectural-conservation-areas-roscommon-cdp-2014-2020-expired",
     "oda-map-00394-average-wind-speeds-roscommon-cdp-2014-2020-expired",
-    "oda-map-00860-wind-energy-development-potential-roscommon-cdp-2014-2020-expire",
-    "oda-map-00615-landscape-character-types-roscommon-cdp-2014-2020-expired"
+    "oda-map-00860-wind-energy-development-potential-roscommon-cdp-2014-2020-expire"
    ],
    "labels": {
     "oda-map-00610-land-use-zoning-roscommon-cdp-2022-2028": "Land-use Zoning (2022–2028)",
@@ -6681,14 +6707,14 @@
    "arrangement": "set",
    "members": [
     "dlr-land-use-zoning",
+    "dlr-dlr-development-plan-2016-2022-zoning-objectives",
     "dlr-specific-local-objectives-polygon",
     "dlr-boundary-plan-areas",
     "dlr-strategic-land-reserve",
     "dlr-existing-conservation-areas",
+    "dlr-development-plans",
     "dlr-protected-structures",
-    "dlr-record-of-monuments-and-place",
-    "dlr-dlr-development-plan-2016-2022-zoning-objectives",
-    "dlr-development-plans"
+    "dlr-record-of-monuments-and-place"
    ],
    "labels": {
     "dlr-land-use-zoning": "Land-use Zoning (2022–2028)",
@@ -6850,12 +6876,12 @@
     "dlr-proposed-education-sites",
     "dlr-right-of-way",
     "dlr-views-prospects",
-    "dlr-trees-and-woodlands",
-    "dlr-tree-preservation-orders",
-    "dlr-industrial-heritage-survey-sites",
     "dlr-transport",
     "dlr-core-bus-corridors",
     "dlr-the-metals",
+    "dlr-industrial-heritage-survey-sites",
+    "dlr-trees-and-woodlands",
+    "dlr-tree-preservation-orders",
     "dlr-specific-local-objectives-point",
     "dlr-institutional-lands",
     "dlr-mews-development"

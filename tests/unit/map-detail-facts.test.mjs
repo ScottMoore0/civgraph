@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { detailRowsHtml } from '@civgraph/map/catalogue/view-maps.js';
 
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(path, 'utf8'));
-/** @type {Array<{ id: string, dataNote?: string, unlocated?: { n: number, of: number }, changesMade?: import('@civgraph/map/catalogue/catalogue-types.d.ts').CatalogueMapChange[], changeNote?: string }>} */
+/** @type {Array<{ id: string, dataNote?: string, unlocated?: { n: number, of: number }, changesMade?: import('@civgraph/map/catalogue/catalogue-types.d.ts').CatalogueMapChange[], changeNote?: string, noteInFull?: string }>} */
 const maps = read('data/database/maps.json').maps;
 const about = read('data/catalogue/map-about.json').maps;
 const catalogue = read('data/catalogue/catalogue.json').maps;
@@ -23,21 +23,21 @@ test('Surface Defects: how many have no location, as the record and the map\'s o
 });
 
 test('Electoral Divisions 1926: what was changed in Paddy Matthews\'s map, after its licence', () => {
-  const { changesMade, changeNote } = /** @type {{ changesMade: { area?: string, from: string[], to: string }[], changeNote: string }} */ (maps.find((m) => m.id === 'eds-1926'));
-  for (const c of changesMade) for (const name of [...(c.area ? [c.area] : []), ...c.from, c.to]) assert.ok(changeNote.includes(name), name);
+  const { changesMade, noteInFull } = /** @type {{ changesMade: { area?: string, from: string[], to: string }[], noteInFull: string }} */ (maps.find((m) => m.id === 'eds-1926'));
+  for (const c of changesMade) for (const name of [...(c.area ? [c.area] : []), ...c.from, c.to]) assert.ok(noteInFull.includes(name), name);
   assert.equal(text(detailRowsHtml({ licence: [{ name: 'CC BY 4.0' }] }, '', about['eds-1926'])),
     'Licence CC BY 4.0 Changes made Castle, Kilmantin, Abbey → Wicklow Urban; Clonskeagh: Rathmines and Rathgar East → Donnybrook; Conyngham Road: Arran Quay → New Kilmainham; Roebuck: Dundrum → Pembroke East');
 });
 
-test('the other electoral division maps: what was changed is in their own notes, and is said', () => {
-  const notes = maps.filter((m) => about[m.id] && /which had been on each other's wards, were exchanged/.test(String(m.changeNote)));
+test('the other electoral division maps: what was changed is in our own notes on them, and is said', () => {
+  const notes = maps.filter((m) => about[m.id] && /which had been on each other's wards, were exchanged/.test(String(m.noteInFull)));
   assert.equal(notes.length, 25);
   for (const m of notes) {
     const changes = /** @type {import('@civgraph/map/catalogue/catalogue-types.d.ts').CatalogueMapChange[]} */ (m.changesMade);
     assert.deepEqual(about[m.id].changesMade, changes, m.id);
     const names = changes.flatMap((c) => ('wardNames' in c ? [c.wardNames[0], c.wardNames[1].slice(-5)] : 'redrawn' in c ? c.redrawn : [...(c.area || '').split(', '), ...c.from, c.to]));
     // The 1911 map's Ulster is the 1912 map's, so its Belfast wards were drawn again there.
-    const note = m.id === 'eds-1911' ? `${m.changeNote} ${notes.find((n) => n.id === 'eds-1912')?.changeNote}` : String(m.changeNote);
+    const note = m.id === 'eds-1911' ? `${m.noteInFull} ${notes.find((n) => n.id === 'eds-1912')?.noteInFull}` : String(m.noteInFull);
     for (const name of names) assert.ok(note.includes(name), `${m.id}: ${name}`);
   }
   const row = (/** @type {string} */ id) => text(detailRowsHtml({}, '', about[id]));

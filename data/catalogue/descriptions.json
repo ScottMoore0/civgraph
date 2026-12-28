@@ -2207,7 +2207,7 @@
   },
   "planning-applications-and-registers-planning-application-boundaries": {
    "text": [
-    "Boundaries of planning applications across Ireland’s administrative counties. See Places -> Planning & Property -> Planning Applications for a map of planning applications without their boundaries."
+    "Boundaries of planning applications in the Republic of Ireland. See Places -> Planning & Property -> Planning Applications for a map of planning applications without their boundaries."
    ],
    "refs": [
     {
@@ -3730,13 +3730,24 @@
    "text": [
     "The territory that encompasses the Republic of Ireland, consisting of 26 of 32 of Ireland’s traditional counties. The Republic came into existence on April 18th 1949 as a result of the passing of The Republic of Ireland Act 1948. Beforehand, it was a British dominion, initially known as the Irish Free State (established December 6th 1922) but renamed to just “Éire” (in Irish) or “Ireland” (in English) on December 29th 1937 following the adoption of a new constitution. Between the partition of the island on May 3rd 1921 and the establishment of the Irish Free State, this part of the island was a subdivision of the United Kingdom known as Southern Ireland. Between the adoption of the 1937 constitution and the passing of its nineteenth amendment on December 2nd 1999 (as part of the Good Friday Agreement), the state claimed in Article 2 of its constitution that “the national territory consists of the whole island of Ireland, its islands and the territorial seas”."
    ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": "Counties, 1977 (current)",
+       "map": "counties-ireland"
+      }
+     ]
+    }
+   ],
    "details": [
     {
      "fields": {
       "name": "Republic of Ireland",
       "date": "03 May 1921",
       "description": "Phelim Birch",
-      "creator": "?",
+      "creator": "Tailte Éireann",
       "section": "Boundaries -> Government & Administration -> Polities",
       "extent": "Republic of Ireland",
       "labelEnglish": "Name",
@@ -3750,7 +3761,7 @@
         "url": "https://en.wikipedia.org/wiki/Republic_of_Ireland"
        }
       ],
-      "licence": "?"
+      "licence": "CC BY 4.0"
      }
     }
    ]
@@ -3916,7 +3927,7 @@
       "further": [
        {
         "text": "https://en.wikipedia.org/wiki/History_of_Ireland_(1801%E2%80%931923)",
-        "url": "https://en.wikipedia.org/wiki/History_of_Ireland_\\(1801%E2%80%931923\\)"
+        "url": "https://en.wikipedia.org/wiki/History_of_Ireland_(1801%E2%80%931923)"
        }
       ],
       "licence": "Open Government Licence v.3.0 (NI), ? (ROI)"
@@ -6581,6 +6592,11 @@
       {
        "n": "3",
        "text": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)"
+      },
+      {
+       "n": "5",
+       "text": "Rural and Urban Districts (Northern Ireland), 1966",
+       "map": "admin-areas-1966-07-04"
       }
      ]
     }
@@ -6700,6 +6716,11 @@
       {
        "n": "4",
        "text": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)"
+      },
+      {
+       "n": "5",
+       "text": "Rural and Urban Districts (Northern Ireland), 1966",
+       "map": "admin-areas-1966-07-04"
       }
      ]
     }
@@ -6769,6 +6790,11 @@
       {
        "n": "4",
        "text": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)"
+      },
+      {
+       "n": "5",
+       "text": "Rural and Urban Districts (Northern Ireland), 1966",
+       "map": "admin-areas-1966-07-04"
       }
      ]
     }
@@ -6855,6 +6881,11 @@
          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
        ]
+      },
+      {
+       "n": "6",
+       "text": "Rural and Urban Districts (Northern Ireland), 1966",
+       "map": "admin-areas-1966-07-04"
       }
      ]
     }
@@ -6910,6 +6941,11 @@
          "url": "https://www.thegazette.co.uk/Belfast/issue/803/page/415"
         }
        ]
+      },
+      {
+       "n": "3",
+       "text": "Rural and Urban Districts (Northern Ireland), 1966",
+       "map": "admin-areas-1966-07-04"
       }
      ]
     }
@@ -13888,7 +13924,8 @@
    "row": "District Electoral Divisions (Northern Ireland)",
    "heading": "22 Aug 1929",
    "text": [
-    "On August 22nd 1929, part of Newry North Urban was transferred to Newry South Urban."
+    "On August 22nd 1929, part of Newry North Urban was transferred to Newry South Urban.",
+    "Currently not covered on this map: Newry North Urban, Newry South Urban)"
    ],
    "sources": [
     {
@@ -19291,6 +19328,40 @@
     }
    ]
   },
+  "oda-map-00093-boundaries": {
+   "row": "Wetland Sites (Roscommon)",
+   "heading": "",
+   "text": [
+    "Boundary data from a 2017 survey of the wetlands of Roscommon and Longford. For location data, see Places -> Environment & Land Use -> Wetlands (Roscommon).",
+    [
+     {
+      "text": "data.gov.ie page: "
+     },
+     {
+      "text": "https://data.gov.ie/dataset/boundaries",
+      "url": "https://data.gov.ie/dataset/boundaries"
+     }
+    ]
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Roscommon County Council - data.gov.ie - Boundaries - Dataset",
+         "url": "https://data.gov.ie/dataset/boundaries"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "oda-map-00589-hedgerows": {
    "row": "Hedgerows & Wildlife Corridors (Roscommon)",
    "heading": "Hedgerows",
@@ -20818,6 +20889,37 @@
         },
         {
          "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "eoni-polling-stations": {
+   "row": "Polling Stations (Northern Ireland)",
+   "heading": "",
+   "text": [
+    "Polling stations in Northern Ireland used in the 2024 UK general election.",
+    [
+     {
+      "text": "Spatial NI Hub page: "
+     },
+     {
+      "text": "https://osni-spatialni.hub.arcgis.com/apps/d37660935b1645a696f50ac086bc0eff/explore",
+      "url": "https://osni-spatialni.hub.arcgis.com/apps/d37660935b1645a696f50ac086bc0eff/explore"
+     }
+    ]
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Spatial NI Hub - EONI - Polling Stations",
+         "url": "https://osni-spatialni.hub.arcgis.com/apps/d37660935b1645a696f50ac086bc0eff/explore"
         }
        ]
       }
@@ -25042,6 +25144,40 @@
     }
    ]
   },
+  "oda-map-00205-4dublin-pipeline-all": {
+   "row": "4Dublin Housing Supply Pipeline",
+   "heading": "",
+   "text": [
+    "A map of planning permissions under the 4Dublin Housing Supply Pipeline.",
+    [
+     {
+      "text": "data.gov.ie page: "
+     },
+     {
+      "text": "https://data.gov.ie/dataset/4dublin_pipeline_all",
+      "url": "https://data.gov.ie/dataset/4dublin_pipeline_all"
+     }
+    ]
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Department of Housing, Local Government and Heritage - data.gov.ie - 4Dublin_Pipeline_All - Dataset",
+         "url": "https://data.gov.ie/dataset/4dublin_pipeline_all"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "ni-licensed-waste-facilities": {
    "row": "Waste & Recycling",
    "heading": "Licensed Waste Facilities",
@@ -27107,6 +27243,40 @@
     }
    ]
   },
+  "tailte-hvd-water-points": {
+   "row": "Water Points",
+   "heading": "",
+   "text": [
+    "Tailte Éireann defines a Water Point as “a point that marks either a source point or an end point (either at a sink point or where the Water object enters the sea) of a Water Network Segment, a point along the Water Network Segment at which there is a transition, or a point along the Water Network Segment at which there is a junction with another Water Network Segment”.",
+    [
+     {
+      "text": "Surveying Open Data Portal page: "
+     },
+     {
+      "text": "https://data-osi.opendata.arcgis.com/datasets/6f863f6e4bdc4b65850c3976688fd0eb/about",
+      "url": "https://data-osi.opendata.arcgis.com/datasets/6f863f6e4bdc4b65850c3976688fd0eb/about"
+     }
+    ]
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Tailte Éireann - data.gov.ie - High Value Dataset - Water Points - Dataset",
+         "url": "https://data.gov.ie/dataset/high-value-dataset-water-points1"
+        },
+        {
+         "text": ": no licence specified."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "rivers-2016": {
    "row": "Rivers, Lakes & Waterfalls",
    "heading": "Rivers (Northern Ireland)",
@@ -27453,6 +27623,40 @@
         {
          "text": "Wicklow County Council - data.gov.ie - Wicklow County Council - Tree Preservation Orders Bray - Dataset",
          "url": "https://data.gov.ie/dataset/wicklow-county-council-tree-preservation-orders-bray"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "oda-map-00808-treelines": {
+   "row": "Treelines (Roscommon)",
+   "heading": "",
+   "text": [
+    "A map of treelines in Roscommon.",
+    [
+     {
+      "text": "data.gov.ie page: "
+     },
+     {
+      "text": "https://data.gov.ie/dataset/treelines1",
+      "url": "https://data.gov.ie/dataset/treelines1"
+     }
+    ]
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Roscommon County Council - data.gov.ie - Treelines - Dataset",
+         "url": "https://data.gov.ie/dataset/treelines1"
         },
         {
          "text": ": Licensed under Creative Commons Attribution 4.0 International."

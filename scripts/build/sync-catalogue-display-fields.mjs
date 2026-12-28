@@ -39,18 +39,25 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { labelFieldsFromCatalogue } from '../lib/catalogue-label-fields.mjs';
+import { documentDescription, soleMapRows } from '../lib/document-descriptions.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const RENDER = 'render/metadata/maps-test.json';
+const DESCRIPTIONS = 'data/catalogue/descriptions.json';
 /** The fill the render records of plain boundary maps carry; the app draws none unless the catalogue asks for one. */
 const OUTLINE_FILL = 0.18;
 const CHECK = process.argv.includes('--check');
 
 const catalogue = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
 const render = JSON.parse(readFileSync(RENDER, 'utf8'));
+const descriptions = JSON.parse(readFileSync(DESCRIPTIONS, 'utf8'));
+const soleRows = soleMapRows(JSON.parse(readFileSync('data/catalogue/catalogue.source.json', 'utf8')).series);
 
 /** @typedef {{ id: string, keywords?: unknown[], provider?: unknown, approximateSegments?: unknown, style?: Record<string, unknown>, [field: string]: unknown }} CatalogueMap */
 const catalogueById = new Map((catalogue.maps || []).map((/** @type {CatalogueMap} */ m) => [m.id, m]));
+
+/** The map each version or part is of ("eds-1971-connacht" is a part of eds-1971). @type {Map<string, CatalogueMap>} */
+const wholeOf = new Map((catalogue.maps || []).flatMap((/** @type {CatalogueMap & { variants?: { id?: string }[] }} */ m) => (m.variants || []).flatMap((v) => (v.id ? [[v.id, m]] : []))));
 
 let keywordLayers = 0;
 let keywordsAdded = 0;
@@ -62,10 +69,31 @@ let textLayers = 0;
 let textFieldsAdded = 0;
 let labelLayers = 0;
 let dateLayers = 0;
+let documentTexts = 0;
+
+// THE DOCUMENT'S TEXT, WHERE A MAP HAS ONE, REPLACES THE RECORD'S OLDER DESCRIPTION
+// (Phelim Birch, 28 Dec 2026; scripts/lib/document-descriptions.mjs). A record with none is left without:
+// the catalogue and Details show the document's text itself.
+for (const map of catalogue.maps || []) {
+  if (!map.description) continue;
+  const wanted = documentDescription(map, descriptions, soleRows);
+  if (!wanted || (map.description === wanted.description && map.descriptionBy === wanted.descriptionBy)) continue;
+  documentTexts += 1;
+  if (!CHECK) Object.assign(map, wanted);
+}
 
 for (const layer of render.layers || []) {
   const mapId = layer.sourceMapId || String(layer.id || '').replace(/-vector$/, '');
   const map = catalogueById.get(mapId);
+  // A layer with no record of its own, drawn from another map's part (`aliasOf`): the text of the map it is
+  // part of. A version's own words ("OSNI largescale boundary resolution") say what tells it apart, and stay.
+  const whole = map ? undefined : wholeOf.get(mapId);
+  const partText = whole && layer.aliasOf && layer.description ? documentDescription(whole, descriptions) : null;
+  if (partText && layer.description !== partText.description) {
+    textLayers += 1;
+    textFieldsAdded += 1;
+    if (!CHECK) layer.description = partText.description;
+  }
   if (!map) continue;
 
   const wanted = (map.keywords || []).filter(Boolean);
@@ -119,6 +147,16 @@ for (const layer of render.layers || []) {
       textLayers += 1;
       textFieldsAdded += 1;
       if (!CHECK) layer[field] = map[field];
+    }
+  }
+
+  // A layer whose map's record has no description, only the document's text: its own older one is replaced.
+  if (!map['description'] && layer.description) {
+    const wanted = documentDescription(map, descriptions, soleRows);
+    if (wanted && layer.description !== wanted.description) {
+      textLayers += 1;
+      textFieldsAdded += 1;
+      if (!CHECK) layer.description = wanted.description;
     }
   }
 
@@ -182,12 +220,13 @@ for (const layer of render.layers || []) {
 }
 
 if (CHECK) {
-  if (keywordLayers || styleLayers || providerLayers || textLayers || labelLayers || dateLayers) {
+  if (keywordLayers || styleLayers || providerLayers || textLayers || labelLayers || dateLayers || documentTexts) {
     console.error('FAIL: the render record is missing catalogue display fields.');
     console.error(`  - ${keywordLayers} layer(s) missing ${keywordsAdded} keyword(s)`);
     console.error(`  - ${styleLayers} layer(s) missing ${stylePropsAdded} style propert(ies)`);
     console.error(`  - ${providerLayers} layer(s) missing ${providersAdded} provider credit(s)`);
     console.error(`  - ${textLayers} layer(s) with a stale name or description`);
+    console.error(`  - ${documentTexts} map record(s) whose description is not the text in the descriptions document`);
     console.error(`  - ${dateLayers} date field(s) the catalogue has changed`);
     console.error(`  - ${labelLayers} layer(s) whose labels do not use the catalogue's label property`);
     console.error('');
@@ -200,9 +239,10 @@ if (CHECK) {
   process.exit(0);
 }
 
+if (documentTexts) writeFileSync(CATALOGUE, `${JSON.stringify(catalogue, null, 2)}\n`);
 writeFileSync(RENDER, `${JSON.stringify(render, null, 2)}\n`);
 console.log(`Synced ${keywordsAdded} keyword(s) into ${keywordLayers} layer(s), `
   + `${stylePropsAdded} style propert(ies) into ${styleLayers} layer(s), `
   + `${providersAdded} provider credit(s) into ${providerLayers} layer(s), `
   + `${textFieldsAdded} name/description field(s) into ${textLayers} layer(s), `
-  + `${dateLayers} date field(s), and the label property of ${labelLayers} layer(s).`);
+  + `${documentTexts} description(s) from the descriptions document, ${dateLayers} date field(s), and the label property of ${labelLayers} layer(s).`);
