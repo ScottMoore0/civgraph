@@ -2,7 +2,7 @@
 // the same order as the shell script it replaced, and the states it could not express.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MAX_PASSES, rebuild, REBUILD } from '../../scripts/ingest/persons/rebuild-person-ids.mjs';
+import { MAX_PASSES, rebuild, REBUILD, refusal } from '../../scripts/ingest/persons/rebuild-person-ids.mjs';
 
 const ORDER_HEAD = [
   'node scripts/build/build-test2-election-manifest.mjs --x',
@@ -87,4 +87,20 @@ test('a lock error retries that command; a plain failure stops the run; the earl
   assert.equal(rebuild({ manifestArgs: ['--x'] }, h.io), 1);
   assert.equal(h.calls.filter((c) => c === ORDER_HEAD[1]).length, 4);
   assert.deepEqual(h.said, [`FAILED after retries: ${ORDER_HEAD[1]}`]);
+});
+
+// On 28 December 2026 `--help` started a real rebuild: the arguments were never read.
+test('it takes no arguments: --help prints the usage, anything else is refused, and neither starts the rebuild', () => {
+  assert.equal(refusal([]), null);
+  for (const [args, code, first] of /** @type {[string[], number, RegExp][]} */ ([
+    [['--help'], 0, /^Usage: /],
+    [['-h'], 0, /^Usage: /],
+    [['--withhold-unmappable'], 2, /^FAIL: unknown argument --withhold-unmappable\n/],
+    [['--help', 'x'], 2, /^FAIL: unknown argument x\n/],
+  ])) {
+    const r = refusal(args);
+    assert.equal(r?.code, code, args.join(' '));
+    assert.match(r?.text ?? '', first);
+    assert.match(r?.text ?? '', /MANIFEST_ARGS/);
+  }
 });

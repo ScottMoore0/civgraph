@@ -26,6 +26,8 @@
  * Exit 2 with "NEEDS RELATIVES HARVEST": run
  *   python scripts/ingest/electionsireland/harvest_ei_candidate_ids.py --relatives <ids>
  * with the ids it lists, then run this again.
+ *
+ * It takes no arguments: --help prints how to use it, and anything else is refused before a command runs.
  */
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -140,7 +142,30 @@ export function rebuild({ manifestArgs = [] }, io) {
   return 0;
 }
 
+const USAGE = `Usage: bash scripts/ingest/persons/rebuild-person-ids.sh
+
+Rebuilds the elections metadata and re-stamps every person id. It writes to the tree and takes several minutes.
+It takes no arguments. Its settings are environment variables:
+  LOG            the log file (tmp/rebuild-person-ids.log)
+  MANIFEST_ARGS  arguments for build-test2-election-manifest.mjs, such as --withhold-unmappable`;
+
+/**
+ * What a command line asks for: null runs the rebuild; otherwise the text to print and the exit code.
+ * @param {string[]} args
+ * @returns {{ text: string, code: number } | null}
+ */
+export function refusal(args) {
+  if (!args.length) return null;
+  const unknown = args.filter((a) => a !== '--help' && a !== '-h');
+  return unknown.length ? { text: `FAIL: unknown argument ${unknown.join(' ')}\n\n${USAGE}`, code: 2 } : { text: USAGE, code: 0 };
+}
+
 function main() {
+  const refused = refusal(process.argv.slice(2));
+  if (refused) {
+    console[refused.code ? 'error' : 'log'](refused.text);
+    return refused.code;
+  }
   const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
   process.chdir(repo);
   mkdirSync('tmp', { recursive: true });
