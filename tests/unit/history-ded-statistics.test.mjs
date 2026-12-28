@@ -92,11 +92,10 @@ test('the acres of 1936 add up to every district the census prints, Dundalk apar
   for (const r of rows) assert.ok(Math.abs(Number(r.Population_1936) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
   // Table 11 misprints the 1926 people of two Dublin wards; Table 6 has them right.
   const wards = parseCsv(read('data/census/derived/roi-1936-borough-ward.csv')).rows;
-  for (const [name, printed, change] of [['Ballybough', '11451', '0.1'], ['Mountjoy', '15930', '-4.3']]) {
+  for (const [name, printed, change] of [['Ballybough', '11,451', '0.1'], ['Mountjoy', '15,930', '-4.3']]) {
     const row = rows.find((r) => r.Geography === name);
     const people = wards.find((r) => r.Ward === `${name} Ward`).Persons_1926;
-    assert.deepEqual([row.Population_1926, row.Change_1926_1936_pct], [printed, change]);
-    assert.ok(row.Note.includes(Number(people).toLocaleString('en-GB')), row.Note);
+    assert.deepEqual([row.Population_1926, row.Change_1926_1936_pct, row.Note], [people, change, `Printed in Table 11: ${printed}`]);
     assert.equal(((Number(row.Population_1936) / Number(people) - 1) * 100).toFixed(1), change);
   }
   // Clare's last digit is faint: the 34 constituencies add up to the State's people of 21 and over only with 63,773.

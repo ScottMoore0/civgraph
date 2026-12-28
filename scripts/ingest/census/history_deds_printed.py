@@ -35,8 +35,9 @@ CENSUSES = {
     1991: ('eds-1986', (1986, 1986, 1983, 1963), (1986,), 'census1991results/volume1/C1991_V1_T13.pdf'),
 }
 # A table corrected since it was published has a new name: Custom House A and B of Waterford City had each other's figures (1981);
-# the map of 1957 has Rathcooney in two parts, and the one figure is on a row for each (1956, 1961).
-CORRECTED = {1956: '-2026-12-28', 1961: '-2026-12-28', 1981: '-2026-12-26'}
+# the map of 1957 has Rathcooney in two parts, and the one figure is on a row for each (1956, 1961); 151 divisions had a later census's
+# acres, and Table 11 misprints the 1926 people of two Dublin wards, which Table 6 has right (1936). Note keeps a figure printed otherwise.
+CORRECTED = {1936: '-2026-12-28', 1956: '-2026-12-28', 1961: '-2026-12-28', 1981: '-2026-12-26'}
 # The number of the table in Volume 1, where it is not 11.
 TABLES = {1981: 12, 1986: 12, 1991: 13}
 # A census drawn on an earlier one's map has its areas (a map has one kind of area).
