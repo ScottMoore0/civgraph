@@ -94,6 +94,7 @@ export const BUILD_VARS = Object.freeze({
   CIVGRAPH_SITE_URL: { default: SITE.origin, purpose: 'the deployment verify-live checks' },
   CIVGRAPH_LOCAL_BUCKET: { default: '', purpose: 'a folder standing in for the public bucket (MAPS_BUCKET) on the local servers: the open data release and the place lookup files' },
   CIVGRAPH_HOLDINGS_DIR: { default: '', purpose: 'a folder with a made-up holdings list, for a trial of the holdings tools; else the main checkout\'s private one' },
+  CIVGRAPH_PRIVATE_WORDS: { default: '', purpose: 'the list of words that may not appear in the public repository (scripts/lib/private-words.mjs), kept out of it; else beside the main checkout\'s private central index' },
   CIVGRAPH_PORTRAITS_DIR: { default: 'tmp/portraits', purpose: 'where the person-portrait fetch writes its thumbnails for the R2 upload (gitignored)' },
   WALKER_DIR: { default: '', purpose: 'the Walker results working folder' },
   HOP_ARCHIVE: { default: '', purpose: 'the local History of Parliament archive (archive.sqlite)' },

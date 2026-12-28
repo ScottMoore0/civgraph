@@ -121,6 +121,20 @@ async function pool(list, width) {
   return results;
 }
 
+/**
+ * What the steps say did not run ("NOT RUN: ..." on a line of a check, or a test's reason to be
+ * skipped): repeated in the verdict, and as a warning on GitHub, so that a pass never hides it.
+ * @param {StepResult[]} results
+ */
+function partsNotRun(results) {
+  /** @type {Map<string, string[]>} */
+  const parts = new Map();
+  for (const { step, output } of results) {
+    for (const [what] of output.matchAll(/NOT RUN: [^\r\n]*/g)) parts.set(what, [...new Set([...(parts.get(what) ?? []), step])]);
+  }
+  return [...parts].map(([what, steps]) => `${what} (${steps.join(', ')})`);
+}
+
 const started = Date.now();
 const parallelSteps = serial ? steps : steps.filter((step) => !SERIAL_ONLY.has(step));
 const serialSteps = serial ? [] : steps.filter((step) => SERIAL_ONLY.has(step));
@@ -143,10 +157,12 @@ for (const result of failed) {
   if (failing.length > 1) console.log(`${failing.length} failing:\n${failing.slice(0, 40).join('\n')}\n...`);
   console.log(lines.slice(-25).join('\n'));
 }
+const notRun = partsNotRun(results);
+for (const part of notRun) console.log(`${process.env['GITHUB_ACTIONS'] ? '::warning::' : ''}${part}`);
 const seconds = ((Date.now() - started) / 1000).toFixed(0);
 if (failed.length) {
   console.log(`\nCHECKS FAILED: ${failed.length} of ${results.length} (${seconds}s, ${jobs} at a time${skipped.length ? `; ${skipped.length} skipped in this worktree` : ''})`);
   process.exit(1);
 }
 const skipNote = skipped.length ? `; ${skipped.length} skipped in this worktree for want of main's generated artefacts (npm run worktree:new provides them)` : '';
-console.log(`\nCHECKS OK: ${results.length} steps in ${seconds}s (${jobs} at a time; ${serialSeconds}s one after another${skipNote})`);
+console.log(`\nCHECKS OK${notRun.length ? `, BUT ${notRun.length} PART${notRun.length > 1 ? 'S' : ''} DID NOT RUN (above)` : ''}: ${results.length} steps in ${seconds}s (${jobs} at a time; ${serialSeconds}s one after another${skipNote})`);

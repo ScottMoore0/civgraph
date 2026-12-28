@@ -32,6 +32,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeShadow, removeShadow } from '../lib/node-modules-links.mjs';
+import { privateWordsFile } from '../lib/private-words.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -177,6 +178,10 @@ function main() {
     exportTree(ROOT, dest, files);
     initExportRepo(dest);
     link = linkNodeModules(modules, dest);
+    // The export has no private central index beside it: name this computer's private words to it, so
+    // that their checks run there too (scripts/lib/private-words.mjs).
+    const words = privateWordsFile();
+    if (words) process.env['CIVGRAPH_PRIVATE_WORDS'] = words;
     ok = buildAndCheck(dest, opts);
   } finally {
     if (link) unlinkNodeModules(link);
