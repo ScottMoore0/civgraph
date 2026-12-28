@@ -139,8 +139,10 @@ test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one v
       assert.ok(on(seat, from).has(t.personId), `${t.id}: on the council at the election`);
       if (i) assert.ok(until(terms[i - 1]) <= from, `${terms[i - 1].id} is over when ${t.id} begins`);
     });
-    assert.equal(terms.length, office === 'chair-' ? 45 : 48, office);
+    assert.equal(terms.length, office === 'chair-' ? 59 : 61, office);
   }
+  // the whole nine, with the members entered on 28 December 2026
+  for (const y of [1946, 1949, 1951, 1961, 1962, 1964, 1972, 1975, 1978, 1981, 1984, 1987, 1992, 1995, 1998, 2001, 2004, 2008, 2012, 2014]) assert.equal(on(seat, `${y}-02-01`).size, 9, String(y));
   assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
 });
 
@@ -151,9 +153,8 @@ test('Loughrea, 1935 to 2014: twelve members to 1942 and nine after, one chairma
   const last = (/** @type {typeof all[number]} */ t) => t.end || t.stillInPostOn || t.startBy || t.start || '';
   const on = (/** @type {string} */ date) => new Set(seat.filter((t) => (t.start || t.startBy || '9') <= date && last(t) >= date).map((t) => t.personId));
   for (let y = 1935; y < 2014; y++) for (const d of ['02-01', '08-04', '12-31']) assert.ok(on(`${y}-${d}`).size <= (`${y}-${d}` <= '1942-08-04' ? 12 : 9), `${y}-${d}`);
-  // the councils whose nine members are all in the records: the others lack Gabriel Burke and James Regan, held back as possibly living
-  for (const d of ['1943-02-01', '1949-02-01', '1953-02-01', '1957-02-01', '1965-02-01', '1970-02-01', '1976-02-01', '1981-02-01']) assert.equal(on(d).size, 9, d);
-  for (const [office, n] of [['chair-', 42], ['vice-chair-', 47]]) {
+  for (const d of ['1943-02-01', '1949-02-01', '1953-02-01', '1957-02-01', '1965-02-01', '1970-02-01', '1976-02-01', '1981-02-01', '1986-02-01', '1990-02-01', '1996-02-01', '2000-02-01', '2005-02-01', '2010-02-01', '2014-02-01']) assert.equal(on(d).size, 9, d);
+  for (const [office, n] of [['chair-', 47], ['vice-chair-', 52]]) {
     const terms = all.filter((t) => t.officeId.startsWith(String(office)) && (t.start || '') >= '1935').sort((x, y) => ((x.start || '') < (y.start || '') ? -1 : 1));
     terms.forEach((t, i) => {
       assert.ok(on(t.start || '').has(t.personId), `${t.id}: on the council at the election`);
@@ -461,12 +462,12 @@ test('two George Russells of Limerick No 1 stay two: the T.D. and mayor on the c
   assert.deepEqual(['ei:2309', 'ie:3645', 'ei:3054', 'ie:11638', 'ie:22404'].map(holding), [[100686], [100686], [100686], [100686], [132444]]);
 });
 
-test('councillors joined by name on 28 December 2026 have their terms, and the four left out have none', () => {
+test('councillors joined by name on 28 December 2026 have their terms, and the three left out have none', () => {
   const of = (/** @type {string} */ id) => tenures.filter((/** @type {any} */ t) => t.personId === id);
   const joined = ['131292', '131302', '120884', '118788', '120841', '118791', '119471', '119249', '132176', '132181', '132168', '173761', '103123',
     '179233', '110118', '118827', '157005', '155756', '158781', '155173', '131537', '121358', '156631', '118009', '102051', '130637'];
   assert.deepEqual(joined.filter((id) => !of(id).length), []);
-  assert.deepEqual(['118136', '138373', '180508', '71618'].filter((id) => of(id).length), []);
+  assert.deepEqual(['138373', '180508', '71618'].filter((id) => of(id).length), []);
   // the Patrick Kennedy of 1908 is another man than the alderman of 1967
   assert.deepEqual([of('102051').length, of('944330').length > 0], [1, true]);
 });
@@ -524,4 +525,36 @@ test('Wicklow County Council 1899 to 1925, read twice: seats, ends and last meet
   for (const n of ['Edmond C. Walsh', 'Joseph Dunne', 'Michael Kelly', 'John J. Reilly']) only(n);
   // came back after five years and two: two entries each
   for (const n of ['Michael Fleming', 'Morgan Travers']) assert.equal(by(n).length, 2, n);
+});
+
+test('Tuam and Loughrea: four members are persons held, and ten of names the records also have elsewhere are persons of their own (Scott, 28 December 2026)', () => {
+  const at = (/** @type {string} */ council, /** @type {string} */ name) => [...new Set(tenures.filter((t) => t.officeId.endsWith(`-${council}-town-commissioners`) && names.get(t.personId) === name && (t.startBy || t.start || '') >= '1945').map((t) => +t.personId))];
+  const terms = (/** @type {string} */ id, /** @type {string} */ council) => tenures.filter((t) => t.personId === id && t.officeId.endsWith(council)).map((t) => t.officeId.split('-')[0]).sort().join(' ');
+  assert.deepEqual(['127602', '112301', '118136', '109525'].map((id) => terms(id, '-town-commissioners')), ['chair councillor vice', 'chair councillor vice', 'councillor', 'chair chair chair councillor vice vice vice']);
+  const own = ["Jarlath O'Connell", "Luke O'Brien", 'Stephen McDonagh', 'Harold Campbell', "James O'Mara", 'Jarlath Keane', 'Martin Ward', 'Eamonn Kitt', 'Larry Bane'].map((n) => at('tuam', n));
+  assert.deepEqual(own, [[942708], [942709], [942710], [942711], [942712], [942713], [942714], [942715], [942716]]);
+  assert.deepEqual(at('loughrea', 'Gabriel Burke'), [942492]);
+  // Owen Ward stood down after the meeting of 7 January 2013, and Martin Ward took the seat again on 4 February
+  assert.deepEqual(tenures.filter((t) => t.officeId === 'councillor-tuam-town-commissioners' && ['942702', '942714'].includes(t.personId)).map((t) => [t.personId, t.startBy || t.start, t.end || t.stillInPostOn]), [['942714', '1999-06-12', '2010-04-12'], ['942702', '2010-05-10', '2013-01-07'], ['942714', '2013-02-04', '2014-05-12']]);
+});
+
+test('Anthony Dervan of 1934 and 1942 is apart from the candidate of 1960 and 1967, and the two pages of Vincent Shields are one', () => {
+  const lines = (/** @type {string} */ f) => readFileSync(`data/elections/persons/${f}`, 'utf8').split(/\r?\n/);
+  const key = 'Anthony Dervan||Loughrea 1934-1942';
+  const stood = (/** @type {string} */ day) => json(`data/elections-source/data/elections/ireland-local/${day}/loughrea.json`).candidates.filter((/** @type {any} */ c) => c.sourcePersonId === 'ie:9694').map((/** @type {any} */ c) => c.party);
+  assert.deepEqual(['1934-06-26', '1942-08-19', '1960-06-29', '1967-06-28'].map(stood), [['Independent'], ['Clann na Talmhan'], ['Fine Gael'], ['Fine Gael']]);
+  assert.deepEqual(lines('label-blanked-identity-keys.csv').filter((l) => l.includes('Anthony Dervan')).map((l) => l.split(',').slice(0, 4)), ['1934-06-26', '1942-08-19'].map((d) => [`ireland-local__${d}`, 'Loughrea', 'Anthony Dervan', key]));
+  assert.ok(lines('person_id_kept_apart.csv').some((l) => l.startsWith(`${key},ie:9694,`)));
+  assert.ok(lines('person_id_confirmed_merges.csv').some((l) => l.startsWith('102149,157039,')));
+});
+
+test('the Finance Committee of Galway County Council: one chairman at a time from 1899 to 1929, each a member of the council', () => {
+  const terms = tenures.filter((t) => t.officeId === 'finance-committee-chair-galway-county').sort((a, b) => ((a.startBy || a.start || '') < (b.startBy || b.start || '') ? -1 : 1));
+  const last = (/** @type {typeof terms[number]} */ t) => t.end || t.stillInPostOn || '';
+  assert.deepEqual(terms.map((t) => names.get(t.personId)), ['John C. MacDonnell', 'Joseph A. Glynn', 'Michael McNeill', 'P. S. McDonnell', 'T. C. McDonagh', 'T. Walsh', 'Michael McNeill', 'Gilbert Lynch']);
+  terms.forEach((t, i) => {
+    const from = t.startBy || t.start || '';
+    if (i) assert.ok(last(/** @type {typeof t} */ (terms[i - 1])) <= from, t.id);
+    assert.ok(tenures.some((x) => x.personId === t.personId && x.officeId === 'councillor-galway-county' && (x.startBy || x.start || '') <= last(t) && last(x) >= from), t.id);
+  });
 });

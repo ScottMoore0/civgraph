@@ -79,11 +79,14 @@ COUNCILS = {
     'drogheda-rural-district-council': ('Drogheda Rural District Council', 'drogheda-rural-district-council', 'Louth County Archives', 944960),
 }
 BOOKS = {'ardee-rural-district-council': 'Ardee No. 1 Rural District Council'}   # the name on the books, where the site's is shorter
+COMMITTEE_BOOKS = {'GC/3/': 'the Finance Committee of Galway County Council'}   # the volumes of a committee's own minutes, by the start of their numbers
 SECOND_RUN = {'drogheda-corporation': 944601, 'ardee-corporation': 942901}   # a council whose people outgrow the run above goes on from here
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
          'mayor': ('Mayor of', 'mayor'), 'alderman': ('Alderman of', 'councillor'),
          'portreeve': ('Portreeve of', 'mayor'), 'recorder': ('Recorder of', 'judge'), 'commissioner': ('Commissioner in place of', 'commissioner')}
+# the offices of a council's committee, by the start of their ids: the names Scott approved on 28 Dec 2026
+COMMITTEES = {'finance-committee-chair': ('Chairman of the Finance Committee', 'chair'), 'finance-committee-member': ('Member of the Finance Committee', 'member')}
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 
 
@@ -93,7 +96,8 @@ def citation(council, c):
     year, month, day = c['date'].split('-')
     where = f'{c["vol"]}, {"p. " + c["page"] + ", " if c["page"] else ""}image {c["image"]}'
     when = c.get('when') or f'{int(day)} {MONTHS[int(month) - 1]} {year}'   # `when`: a meeting whose own date is not in the book
-    title = f'Minutes of {BOOKS.get(council, name)}, {when}'
+    book = next((v for k, v in COMMITTEE_BOOKS.items() if c['vol'].startswith(k)), BOOKS.get(council, name))
+    title = f'Minutes of {book}, {when}'
     slug = re.sub(r'[^A-Za-z0-9]+', '-', f'{c["vol"]}-{c["image"]}')
     return {'kind': 'official', 'title': f'{title} ({holder}, {where})', 'publisher': holder, 'url': c['url'], **({'page': c['page']} if c['page'] else {}),
             'citation': f'{title}, {where}', 'fact': f'{slug}{TAG}'}
@@ -101,6 +105,10 @@ def citation(council, c):
 
 def office_of(oid, districts):
     """(name, institution, kind) of an office id"""
+    for stem, (label, kind) in COMMITTEES.items():
+        cid = oid[len(stem) + 1:]
+        if oid.startswith(stem + '-') and cid in COUNCILS:
+            return f'{label} ({COUNCILS[cid][0]})', COUNCILS[cid][1], kind
     for stem, (label, kind) in SEATS.items():
         cid = oid[len(stem) + 1:]
         if oid.startswith(stem + '-') and cid in COUNCILS:

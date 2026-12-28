@@ -50,8 +50,11 @@ const rowFacts = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/row-fac
 /** Every kind of source's label by id. */
 const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [kind.id, kind.label]));
 
-/** @type {Map<string, string>} the note of every term from the council minute books, by the term's id */
-const tenureNotes = new Map(/** @type {{ tenures: { id: string, note?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/tenures/council-minute-books.json'), 'utf8'))).tenures.map((t) => [t.id, t.note || '']));
+/** @type {Map<string, string>} the note of every term from the council minute books and the books on Drogheda, by the term's id */
+const tenureNotes = new Map(['council-minute-books', 'books-county-histories', 'drogheda-corporation-1649-1842'].flatMap((file) =>
+  /** @type {{ tenures: { id: string, note?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, `data/offices/tenures/${file}.json`), 'utf8'))).tenures.map((t) => /** @type {[string, string]} */ ([t.id, t.note || '']))));
+/** @type {Map<string, string>} every office's name by id */
+const officeNames = new Map(/** @type {{ offices: { id: string, name: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/offices.json'), 'utf8'))).offices.map((o) => [o.id, o.name]));
 /** @type {Record<string, { label: string }>} the classes of source in the election downloads' terms */
 const electionTerms = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/open-data-terms.json'), 'utf8')).classes;
 
@@ -101,6 +104,7 @@ function textAt(place) {
     return typeof check === 'string' ? check : null;
   }
   if (kind === 'tenure-note') return notePart(tenureNotes.get(rest.slice(0, -1).join(':')), String(rest.at(-1))); // a term's id has colons of its own
+  if (kind === 'office-name') return officeNames.get(rest.join(':')) ?? null;
   if (kind === 'code-label') {
     // code-label:<a page's code, under site or packages>:<the words>.
     const at = path.join(ROOT, String(rest[0]));

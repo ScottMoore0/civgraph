@@ -28,8 +28,10 @@
  *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
  *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
- *   tenure-note:<term>:<start>       a part of the note of a term from the council minute books, named by its first
- *                                    words (data/offices/tenures/council-minute-books.json, notePart below)
+ *   tenure-note:<term>:<start>       a part of the note of a term from the council minute books or the books on Drogheda,
+ *                                    named by its first words, or by "(" and them for words in brackets at its end
+ *                                    (data/offices/tenures; notePart below)
+ *   office-name:<office>             an office's name (data/offices/offices.json)
  *   code-label:<file>:<words>        a label written in a page's own code (codeLabel below)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
@@ -58,13 +60,15 @@ export function ordersText(map) {
 }
 
 /**
- * The part of a term's note that begins with these words; its parts are joined by "; ". Null when there is none.
+ * The part of a term's note that begins with these words; its parts are joined by "; " or " · ". A start that opens
+ * a bracket names the words in brackets that end a part. Null when there is none.
  * @param {string | null | undefined} note
  * @param {string} start
  * @returns {string | null}
  */
 export function notePart(note, start) {
-  return (note || '').split('; ').find((part) => part.startsWith(start)) ?? null;
+  const parts = (note || '').split(/; | · /);
+  return (start.startsWith('(') ? parts.map((part) => /\([^()]*\)$/.exec(part)?.[0] || '') : parts).find((part) => part.startsWith(start)) ?? null;
 }
 
 /**
