@@ -70,9 +70,24 @@ test('the coastline from the OSNI orthophotos is a timeline of 13 years, on the 
   assert.deepEqual(Object.keys(read('data/timeline-changes/index.json').pairs).filter((id) => id.includes('ortho-coverage')), []);
 });
 
-test('the timelines are those of Phelim Birch\'s list of 24 Dec 2026', () => {
-  // Northern Ireland's constituencies are no longer joined to Westminster's, nor its settlements to the Republic's.
-  assert.deepEqual(chains.get('settlements'), ['roi-settlements-ungeneralised', 'roi-settlements-2011']);
+test('the timelines are those of Phelim Birch\'s list, as he amended it on 28 Dec 2026', () => {
+  // Northern Ireland's constituencies are no longer joined to Westminster's. The Republic's settlements are the
+  // 2011 map alone, so have no timeline; Northern Ireland's are named as their row is.
+  assert.equal(chains.has('settlements'), false);
+  const named = new Map(maps.timeSeriesChains.map((/** @type {{ id: string, name: string }} */ c) => [c.id, c.name]));
+  assert.equal(named.get('ni-settlements'), 'Settlement Development Limits');
+  // One row, three timelines: a level each, of that level's six editions (five for level 1), without copies of a file.
+  const row = read('data/catalogue/catalogue.source.json').series.find((/** @type {{ id: string }} */ s) => s.id === 'census-nuts-2-regions');
+  for (const level of [1, 2, 3]) {
+    assert.equal(named.get(`nuts-${level}`), `NUTS Regions (NUTS ${level})`);
+    const editions = row.members.filter((/** @type {string} */ id) => row.units[id] === `NUTS ${level} Regions` && !row.variantOf[id]);
+    assert.deepEqual([...(chains.get(`nuts-${level}`) || [])].sort(), editions.sort());
+    assert.equal(editions.length, level === 1 ? 5 : 6);
+  }
+  // Each step has its changes, months being dates too (settlements of 2014-11).
+  const pairs = read('data/timeline-changes/index.json').pairs;
+  assert.ok(pairs['settlements-2005__settlements-2015']);
+  assert.equal(Object.keys(pairs).filter((id) => id.startsWith('nuts-')).length, 14);
   assert.deepEqual(chains.get('ni-settlements'), ['settlements-2015', 'settlements-2005']);
   const parliamentary = maps.timeSeriesChains.find((/** @type {{ id: string }} */ c) => c.id === 'parliamentary');
   assert.deepEqual(parliamentary.segments.map((/** @type {{ column: string }} */ s) => s.column), ['UK Parliament', 'Dáil Éireann']);

@@ -123,3 +123,10 @@ test('each rebuilt map\'s render layer finds a feature by the index\'s id (promo
     assert.ok(layer.promoteId === idField || layer.spatialIdProperty === idField, `${layer.id}: promoteId ${layer.promoteId}, spatialIdProperty ${layer.spatialIdProperty}, index id ${idField}`);
   }
 });
+
+test('Settlements 2011: all 824 are found by name, and named on the "here" list', () => {
+  assert.equal(names.filter((e) => e.mapId === 'roi-settlements-2011').length, 824);
+  const places = JSON.parse(readFileSync(new URL('../../data/catalogue/places.json', import.meta.url), 'utf8'));
+  const at = places.maps.indexOf('roi-settlements-2011');
+  assert.equal(places.places.filter((p) => p[1] === at).length, 824);
+});

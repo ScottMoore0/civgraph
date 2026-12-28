@@ -190,6 +190,8 @@ export interface CatalogueRow extends CatalogueSeries {
   fullName?: string;
   /** Its maps go by their own names, without the row's. */
   ownNames?: boolean;
+  /** The hidden map Browse's place pages of the row are made from. */
+  placesFrom?: string;
   /** The countries of a statistic counted in more than one, for the Country filter. */
   scopes?: string[];
   /** The curator's short credit, shown on the collapsed row (credits.mjs shortRowCredit). */

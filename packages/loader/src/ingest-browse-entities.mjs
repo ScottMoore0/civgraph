@@ -25,6 +25,8 @@
  *   places          the features of one map of each of the catalogue's place series (the series
  *                   of PLACE_SUBJECTS), from its layer's feature index: the primary map (the
  *                   first member), else the first other member, then local map, with an index.
+ *                   A series that names a map in `placesFrom` takes them from that map: its own
+ *                   was hidden from the catalogue, and the places keep their addresses.
  *                   A series none of whose maps has an index gives none, and the counts say so.
  *
  * Nothing here is written for a reader: every field is a fact of the records (names, dates,
@@ -65,7 +67,7 @@ import { REPO_ROOT } from './paths.mjs';
  * @typedef {{ id?: unknown, name?: unknown, aliases?: unknown, nameFields?: number[], center?: unknown }} FeatureIndexItem
  * @typedef {{ items?: FeatureIndexItem[], truncated?: boolean, nameFields?: string[] }} FeatureIndex
  * @typedef {{ shelves?: unknown[], subjects?: { id: string, name: string, series?: string[] }[],
- *   series?: { id: string, subject?: string, members?: { id: string }[], local?: { id: string }[] }[] }} Catalogue
+ *   series?: { id: string, subject?: string, members?: { id: string }[], local?: { id: string }[], placesFrom?: string }[] }} Catalogue
  */
 
 /**
@@ -551,7 +553,7 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
       if (!primary) continue;
       /** @type {{ mapId: string, layer: { layer_id: string }, file: string } | undefined} */
       let found;
-      for (const mapId of candidates) {
+      for (const mapId of series.placesFrom ? [series.placesFrom, ...candidates] : candidates) {
         found = (layersOf.get(mapId) || []).map((l) => ({
           mapId,
           layer: l,

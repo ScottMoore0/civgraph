@@ -77,6 +77,54 @@ test.describe('boundary changes on the timeline', () => {
     await expect(page.locator('#timelineChangesGroup')).toBeHidden();
   });
 
+  test('each NUTS level steps through its own editions, the Settlement Development Limits say a month, and the Republic\'s settlements have no slider', async ({ page }) => {
+    await bootApp(page);
+    const app = (method, id) => page.evaluate(([m, x]) => window.__civgraphTest2.app[m](x), [method, id]);
+    const ids = () => page.evaluate(() => window.__civgraphTest2.timeline.getItems().map((item) => item.mapId));
+    const label = page.locator('#timelineLabel');
+    for (const [level, years] of [[1, ['1981-1992', '1995', '1999', '2003-2021', '2024-2027']], [3, ['1981-1992', '1995', '1999', '2003-2013', '2016-2021', '2024-2027']]]) {
+      await openSeries(page, `nuts-${level}-1999`);
+      expect(await ids()).toEqual(years.map((year) => `nuts-${level}-${year}`));
+      await expect(page.locator('#timelineSublabel')).toHaveText(`NUTS ${level}`);
+      await app('unloadMap', `nuts-${level}-1999`);
+      await expect(page.locator('#timelineSlider')).toBeHidden();
+    }
+    await openSeries(page, 'nuts-2-1999');
+    expect(await ids()).toEqual(['nuts-2-1981-1992', 'nuts-2-1995', 'nuts-2-1999', 'nuts-2-all-ireland', 'nuts-2-2016-2021', 'nuts-2-2024-2027']);
+    await stepTo(page, 4);
+    await expect(label).toHaveText('2016');
+    await expect(page.locator('#timelineSublabel')).toHaveText('NUTS 2');
+    await expect(page.locator('#timelineRange')).toHaveAttribute('aria-valuetext', '2016, NUTS 2');
+    await expect(page.locator('#timelineChanges')).toContainText('3 changes');
+    await app('unloadMap', 'nuts-2-2016-2021');
+
+    await openSeries(page, 'settlements-2015');
+    await expect(label).toHaveText('Nov 2014');
+    await expect(page.locator('#timelineSublabel')).toHaveText('Settlement Development Limits');
+    await app('unloadMap', 'settlements-2015');
+    await app('loadMap', 'roi-settlements-2011');
+    await expect(page.locator('#timelineSlider')).toBeHidden();
+  });
+
+  test('at a phone\'s width the slider still says which NUTS level it steps through', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 740 });
+    await bootApp(page);
+    for (const level of [1, 2, 3]) {
+      await openSeries(page, `nuts-${level}-1999`);
+      const name = page.locator('#timelineSublabel');
+      await expect(name).toBeVisible();
+      await expect(name).toHaveText(`NUTS ${level}`);
+      const box = await name.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { cut: el.scrollWidth > el.clientWidth, inside: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, seen: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.id };
+      });
+      expect(box).toEqual({ cut: false, inside: true, seen: 'timelineSublabel' });
+      await page.screenshot({ path: test.info().outputPath(`nuts-${level}-phone.png`) });
+      await page.evaluate((id) => window.__civgraphTest2.app.unloadMap(id), `nuts-${level}-1999`);
+      await expect(page.locator('#timelineSlider')).toBeHidden();
+    }
+  });
+
   test('stepping the slider highlights the changes, forwards and backwards', async ({ page }) => {
     await bootApp(page);
     await page.evaluate(() => { try { localStorage.removeItem('civgraph:timelineHighlightChanges'); } catch {} });

@@ -78,7 +78,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   at?: Record<string, import('./statistics.mjs').StatisticAt>, measure?: Record<string, number>, measures?: string[],
  *   formerly?: Record<string, number>, topics?: import('./statistics.mjs').Topic[],
  *   current?: string[], range?: import('./row-years.mjs').CuratedRange, noCount?: boolean, ownNames?: boolean, rowNames?: Record<string, string>,
- *   noOrders?: string[], credit?: string
+ *   noOrders?: string[], credit?: string, placesFrom?: string
  * }} SourceSeries
  *   current: the maps still in force ("2019 (current)", and a span ending "present"); range: the
  *   span the curator gives; noCount: no feature counts; ownNames: its maps go by their own names
@@ -87,6 +87,8 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   row has a date, or the maps that have none; noOrders: the maps whose boundary orders are not listed
  *   credit: the curator's short credit, which a collapsed row shows in place of the one built from
  *   its maps' providers (packages/core/src/credits.mjs shortRowCredit)
+ *   placesFrom: the map outside the row that Browse's place pages of the row are made from, when a hidden
+ *   map keeps the addresses they have (ingest-browse-entities.mjs)
  */
 /**
  * @typedef {{
@@ -115,7 +117,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[], present?: boolean, fullName?: string, ownNames?: boolean,
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown, measures?: string[], formerly?: Record<string, number>, credit?: string,
+ *   description?: string, about?: unknown, measures?: string[], formerly?: Record<string, number>, credit?: string, placesFrom?: string,
  *   topics?: (Omit<import('./statistics.mjs').Topic, 'scope'> & { alt?: string[], about?: unknown, fullName?: string })[]
  * }} SeriesOut
  */
@@ -659,6 +661,7 @@ for (const s of source.series) {
   // The row's span, and whether it runs to the present (row-years.mjs).
   Object.assign(entry, rowYears({ maps: s.undated === true ? [] : mapYears, more: moreYears, todo: todoRecs.map((r) => yearOfDate(r.date)), range: s.range, current: Boolean(s.current?.length) }));
   if (s.ownNames) entry.ownNames = true;
+  if (s.placesFrom) entry.placesFrom = s.placesFrom;
   // No count where the row's features are not things to count (Phelim Birch, 30 Nov and 2 Dec 2026).
   if (s.noCount) for (const m of [...members, ...(entry.local || [])]) /** @type {MapOut} */ (out.maps[m.id]).noCount = true;
   const t = recs.find((r) => r.thumb)?.thumb || todoRecs.find((r) => r.thumb)?.thumb;

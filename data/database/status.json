@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T05:30:25.878Z",
+  "generatedAt": "2026-12-28T10:34:40.627Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2793,11 +2793,11 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 2019,
-          "complete": 2019,
+          "known": 2018,
+          "complete": 2018,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 3
+          "versions": 2
         },
         "series": [
           {
@@ -3188,21 +3188,6 @@
             "versions": 0
           },
           {
-            "id": "settlements-settlements",
-            "name": "Settlements",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2015
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
             "id": "census-small-areas",
             "name": "Small Areas",
             "scope": "Republic of Ireland",
@@ -3355,6 +3340,21 @@
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "settlements-settlements",
+            "name": "Settlements",
+            "scope": "Republic of Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2011,
+              2011
+            ],
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -4702,7 +4702,7 @@
         "series": [
           {
             "id": "aerial-imagery-and-elevation-osni-orthophoto-coverage",
-            "name": "Coastline from OSNI Orthophotos",
+            "name": "Orthophotography Coverage",
             "scope": "Northern Ireland",
             "shelf": "earth-and-terrain",
             "years": [

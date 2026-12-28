@@ -55,7 +55,8 @@ const townOf = (district) => district.replace(/ Urban District$/, '');
  * map cannot show: the census year (the latest Population_ column); the towns whose areas are
  * measured from the map (Area_from other than Census); the towns two or more of whose divisions
  * share one row (a row named for one numbered division and the areas added to it is not counted:
- * the note's "areas added" sentence covers it); the towns whose added areas share one row ("Parts
+ * the note's "areas added" sentence covers it; nor is one division the map draws in two parts, whose
+ * rows keep its printed name: our label for several divisions says "together"); the towns whose added areas share one row ("Parts
  * of ..."); and the towns with a row no map draws (no fid_ column). Lists are sorted; tableOnly
  * keeps one name a row, so its length is the number of such rows.
  * @param {readonly CensusRow[]} rows
@@ -77,6 +78,7 @@ export function censusTableFacts(rows) {
   for (const [key, { district, n }] of byRow) {
     if (n < 2) continue;
     const geography = key.split('\u0000')[0] || '';
+    if (!/\btogether$/.test(geography)) continue;
     if (/^Parts of /.test(geography)) sharedAdded.add(townOf(district));
     else if (!/\bNo \d+\b/.test(geography) || /\bNos\b|all divisions/.test(geography)) shared.add(townOf(district));
   }

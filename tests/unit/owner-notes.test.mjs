@@ -34,6 +34,7 @@ test("a census table's facts: shared rows, rows no map draws, areas from the map
     row('Bray Nos 1 to 3 together', 'Bray Urban District'), row('Bray Nos 1 to 3 together', 'Bray Urban District'),
     row('Waterford No 3 Urban and added areas', 'Waterford City'), row('Waterford No 3 Urban and added areas', 'Waterford City'),
     row('Parts of Faithlegg together', 'Waterford City'), row('Parts of Faithlegg together', 'Waterford City'),
+    row('Rathcooney', 'Cork Rural District'), row('Rathcooney', 'Cork Rural District'), // one division, drawn in two parts
     row('Area added from Wexford Rural', 'Wexford Urban District', { fid_leinster: '' }),
     row('Arran Quay A', 'Dublin City', { Area_from: 'Map' }),
   ]);

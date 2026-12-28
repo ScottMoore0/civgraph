@@ -118,7 +118,9 @@ test('the 1922 DED editions are the 3 May 1921 map unchanged, credited as it is'
     assert.equal(m.cloneOf, 'ded-1921-05-03', m.id);
     assert.deepEqual(m.provider, byId.get('ded-1921-05-03').provider, `${m.id} provider`);
     assert.equal(m.incomplete, undefined, `${m.id} incomplete`);
-    assert.match(m.changeNote, /No DED changed/, m.id);
+    // The note is on our own record only: Phelim Birch asked on 28 Dec 2026 that such notes be hidden.
+    assert.match(m.noteInFull, /No DED changed/, m.id);
+    assert.doesNotMatch(m.changeNote || '', /No DED changed/, m.id);
   }
 });
 

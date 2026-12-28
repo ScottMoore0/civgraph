@@ -281,7 +281,7 @@ test('C06b a map made of one layer per province offers each province\'s FlatGeob
     try { for (const d of n.downloadsFor('eds-roi-1954', { images: false })) await d.onSelect?.(); } finally { HTMLAnchorElement.prototype.click = orig; }
     return got;
   });
-  expect(urls.map((u) => u.split('/').pop())).toEqual(['DEDs_Connacht_1919.fgb', 'Wards_DEDs_Leinster_1954_2026-11-23.fgb', 'Wards_DEDs_Munster_1950.fgb', 'DEDs_Ulster_1921.fgb']);
+  expect(urls.map((u) => u.split('/').pop())).toEqual(['DEDs_Connacht_1919.fgb', 'Wards_DEDs_Leinster_1954_2026-12-28.fgb', 'Wards_DEDs_Munster_1950.fgb', 'DEDs_Ulster_1921.fgb']);
 });
 
 test('C07 other versions of an edition and a map\'s parts are reachable', async ({ page }) => {
@@ -798,7 +798,7 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   await pane(page).locator('[data-cn-tab="places"]').click();
   for (const id of SURFACES_AND_SCANS) await expect(row(page, id)).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="historic"]').click();
-  // Coastline from OSNI Orthophotos, line maps and not scans, is under Places (Phelim Birch, Dec 2026); Road Traffic
+  // Orthophotography Coverage, line maps and not scans, is under Places (Phelim Birch, Dec 2026); Road Traffic
   // Collisions are under Statistics (15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="statistics"]').click();

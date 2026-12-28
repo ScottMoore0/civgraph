@@ -95,6 +95,7 @@ function fixture(options = {}) {
   insert('layers', { layer_id: 'townlands-map-vector', map_id: 'townlands-map', kind: 'vector', record: '{}' });
   insert('layers', { layer_id: 'local-townlands-map-vector', map_id: 'local-townlands-map', kind: 'vector', record: JSON.stringify({ featureIndexUrl: '/feature-indexes/local-townlands-map-vector.json' }) });
   insert('layers', { layer_id: 'provinces-1899-vector', map_id: 'provinces-1899', kind: 'vector', record: '{}' });
+  insert('layers', { layer_id: 'hidden-map-vector', map_id: 'hidden-map', kind: 'vector', record: '{}' });
   insert('layers', { layer_id: 'no-index-map-vector', map_id: 'no-index-map', kind: 'vector', record: '{}' });
   insert('map_cards', { slug: 'townlands-local', id: 'local-townlands-map', title: 'Townlands (a council)', card: JSON.stringify({ id: 'local-townlands-map', title: 'Townlands (a council)' }) });
   const dir = mkdtempSync(path.join(tmpdir(), 'civgraph-browse-entities-'));
@@ -103,11 +104,12 @@ function fixture(options = {}) {
     items: [{ id: 1, name: 'Antrim', aliases: ['Antrim', 'Aontroim'], center: [-6.2, 54.8] }, { id: 2, name: 'Down', aliases: ['Down'] }, { id: 3, name: 'Antrim', aliases: [] }],
   }));
   writeFileSync(path.join(dir, 'local-townlands-map-vector.json'), JSON.stringify({ items: [{ id: 'T9', name: 'Ballymore', aliases: ['Ballymore'] }] }));
+  writeFileSync(path.join(dir, 'hidden-map-vector.json'), JSON.stringify({ items: [{ id: 'S1', name: 'Kilrane', aliases: ['Kilrane'] }] }));
   writeFileSync(path.join(dir, 'provinces-1899-vector.json'), JSON.stringify({ items: [{ id: 'provinces-1899-vector-test-4', name: 'Ulster', aliases: ['Ulster', 'Cúige Uladh'] }] }));
   const catalogue = {
     subjects: [
       { id: 'counties', name: 'Counties & Provinces', series: ['counties-counties', 'counties-provinces'] },
-      { id: 'settlements', name: 'Settlements & Urban Areas', series: ['settlements-none', 'settlements-unindexed'] },
+      { id: 'settlements', name: 'Settlements & Urban Areas', series: ['settlements-none', 'settlements-unindexed', 'settlements-hidden'] },
       { id: 'townlands', name: 'Townlands', series: ['townlands-townlands'] },
     ],
     series: [
@@ -116,6 +118,8 @@ function fixture(options = {}) {
       { id: 'counties-provinces', subject: 'counties', members: [{ id: 'provinces-map' }, { id: 'provinces-1899' }], local: [{ id: 'local-townlands-map' }] },
       { id: 'settlements-none', subject: 'settlements', members: [{ id: 'no-layer-map' }] },
       { id: 'settlements-unindexed', subject: 'settlements', members: [{ id: 'no-index-map' }, { id: 'no-layer-map' }] },
+      // The map it names, in no row, comes before its members.
+      { id: 'settlements-hidden', subject: 'settlements', members: [{ id: 'no-index-map' }], placesFrom: 'hidden-map' },
       // No member has an index: the first local map with one is taken.
       { id: 'townlands-townlands', subject: 'townlands', members: [{ id: 'townlands-map' }, { id: 'no-layer-map' }], local: [{ id: 'local-townlands-map' }] },
     ],
@@ -238,6 +242,7 @@ test("places: one map's features for each of the catalogue's place series, the p
     { subject: 'Counties & Provinces', series: 'counties-provinces', primary: 'provinces-map', mapId: 'provinces-1899', layerId: 'provinces-1899-vector', places: 1, fallback: true },
     { subject: 'Settlements & Urban Areas', series: 'settlements-none', primary: 'no-layer-map', mapId: 'no-layer-map', layerId: null, places: 0, missing: 'no layer' },
     { subject: 'Settlements & Urban Areas', series: 'settlements-unindexed', primary: 'no-index-map', mapId: 'no-index-map', layerId: 'no-index-map-vector', places: 0, missing: 'no feature index' },
+    { subject: 'Settlements & Urban Areas', series: 'settlements-hidden', primary: 'no-index-map', mapId: 'hidden-map', layerId: 'hidden-map-vector', places: 1, fallback: true },
     { subject: 'Townlands', series: 'townlands-townlands', primary: 'townlands-map', mapId: 'local-townlands-map', layerId: 'local-townlands-map-vector', places: 1, fallback: true },
   ]);
   // A place from a fallback map names the map and layer it came from.

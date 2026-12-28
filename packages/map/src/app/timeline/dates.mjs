@@ -3,6 +3,7 @@
  * and the wording of boundary changes. No DOM, no app state; the methods of the same names on the
  * map app delegate here.
  */
+import { formatDisplayDate } from '../../../../core/src/date-format.mjs';
 import { siteNumber } from '../../../../core/src/format.js';
 
 /** A Date (UTC) from a timestamp, a year, an ISO date ("1950", "1950-06", "1950-06-02") or a
@@ -35,12 +36,14 @@ export function parseTimelineDate(value) {
 /**
  * A map's year when its date is known only to the year: a bare year (2023), or 1 January of
  * it with nothing saying the day is meant (the 1977 DEDs are "1977-01-01"). A map named
- * "1 Jan 1919", or in force from that day, keeps its day. Null otherwise.
+ * "1 Jan 1919", or in force from that day, keeps its day. A date known to the month reads
+ * "Nov 2014", not its first day. Null otherwise.
  * @param {{ id?: string, name?: string, date?: string | number | null, dateEffective?: string | null }} map
  */
 export function yearOnlyMapDate(map) {
   const raw = String(map?.date ?? '').trim();
   if (/^\d{4}$/.test(raw)) return raw;
+  if (/^\d{4}-\d{2}$/.test(raw)) return formatDisplayDate(raw);
   if (!/^\d{4}-01-01$/.test(raw)) return null;
   if (/\b1 Jan(uary)?\b|-01-01\b/i.test(`${map.id || ''} ${map.name || ''}`) || map.dateEffective === raw) return null;
   return raw.slice(0, 4);
@@ -70,6 +73,20 @@ export function formatHectares(value) {
   if (ha >= 100) return `${siteNumber(Math.round(ha))} ha`;
   if (ha >= 10) return `${Math.round(ha)} ha`;
   return `${ha.toFixed(1)} ha`;
+}
+
+/**
+ * The part in brackets that sets a timeline apart from others of the same name in Phelim Birch's list
+ * of timelines: "NUTS 2" for "NUTS Regions (NUTS 2)" beside "(NUTS 1)" and "(NUTS 3)". '' for a
+ * timeline alone in its name ("Electoral Divisions (Republic of Ireland)").
+ * @param {string | undefined} name  the timeline's name
+ * @param {Array<string | undefined>} all  every timeline's name
+ * @returns {string}
+ */
+export function timelineLevelName(name, all) {
+  const [, family = '', level = ''] = /^(.+?) \((.+)\)$/.exec(String(name || '')) || [];
+  if (!family || new Set(all.filter((other) => other?.startsWith(`${family} (`))).size < 2) return '';
+  return level.trim();
 }
 
 /**

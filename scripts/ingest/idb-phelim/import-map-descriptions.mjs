@@ -175,7 +175,7 @@ const taken = new Map();
 const rowSources = {};
 /** @type {Record<string, import('./map-description-match.mjs').KeptDetails[]>} */
 const rowDetails = {};
-/** The sources under a row of one map that has no description on the site: that map's. @type {{ row: DocRow, id: string, rowId: string }[]} */
+/** The sources under a row of one map that has no description on the site: that map's; with its text, where the site has no such row to show it. @type {{ row: DocRow, id: string, rowId: string, text?: boolean }[]} */
 const soleMapSources = [];
 const account = {
   document: { file: path.basename(DOCX), sha256, rows: rows.length, maps: rows.reduce((n, r) => n + r.maps.length, 0) },
@@ -244,7 +244,7 @@ for (const row of rows) {
   // The row's own source lists (its text is on the site already, rows).
   if (row.sources.some((g) => g.items.length)) {
     const sole = !rm.id && !row.maps.length && handApplied ? matchByHand(row.heading, '', hand.matches, catalogue) : null;
-    if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '' });
+    if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '', text: !row.red.length && !heldText.has(row.heading) });
     else if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
     else if (row.red.length) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `red (${row.red.join(', ')})` });
     else if (heldMaps(rm.id) && writerOf(row) !== descriptions.rows[rm.id]?.by) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
@@ -300,13 +300,14 @@ for (const row of rows) {
   }
 }
 
-for (const { row, id, rowId } of soleMapSources) {
+for (const { row, id, rowId, text } of soleMapSources) {
   if (claims.has(id)) { account.rowSourcesLeft.push({ row: row.heading, rowId, why: `its one map ${id} has a text under another heading` }); continue; }
+  const words = text ? row.paragraphs.filter((p) => !isRedundantNote(plain(p).trim())) : [];
   /** @type {DocMap} */
-  const dm = { heading: '', order: row.order, paragraphs: [], sources: row.sources, details: [], trailing: [], red: [] };
+  const dm = { heading: '', order: row.order, paragraphs: words.every(isLinkLine) ? [] : words, sources: row.sources, details: [], trailing: [], red: [] };
   claims.set(id, [dm]);
   taken.set(dm, { row, id });
-  account.imported.push({ row: row.heading, heading: '', id, rowId, how: 'the sources under a row of one map' });
+  account.imported.push({ row: row.heading, heading: '', id, rowId, how: text ? 'the text and sources under a row of one map' : 'the sources under a row of one map' });
 }
 
 // A map two headings name: neither is imported, unless what they say is the same word for word

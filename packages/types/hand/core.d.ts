@@ -235,6 +235,8 @@ export interface MapEntry {
   licenseUrl?: string;
   attribution?: string;
   changeNote?: string;
+  /** The whole of a note whose correction and change sentences are not shown: ours only (internal-notes.mjs). */
+  noteInFull?: string;
   note?: string;
   [key: string]: unknown;
 }

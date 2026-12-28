@@ -7766,13 +7766,6 @@
    "reason": "a file of the data, not a source"
   },
   {
-   "map": "tailte-settlements-generalised-20m",
-   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/7936f206e10a4260ab6fe7891a7021c1/geojson?layers=0",
-   "label": "Settlements Generalised 20m — GeoJSON download",
-   "verdict": "download",
-   "reason": "a file of the data, not a source"
-  },
-  {
    "map": "provinces-1955",
    "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
    "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
@@ -9293,6 +9286,53 @@
    "label": "Parliamentary Voting System and Constituencies Act 2011, section 1(2)",
    "verdict": "keep",
    "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "oda-map-00093-boundaries",
+   "url": "https://data.gov.ie/dataset/boundaries",
+   "label": "data.gov.ie — Boundaries",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "eoni-polling-stations",
+   "url": "https://osni-spatialni.hub.arcgis.com/apps/d37660935b1645a696f50ac086bc0eff/explore",
+   "label": "EONI Polling Stations app (interactive)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "oda-map-00205-4dublin-pipeline-all",
+   "url": "https://data.gov.ie/dataset/4dublin_pipeline_all",
+   "label": "data.gov.ie — 4Dublin Pipeline All",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "roi-1938",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+   "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "oda-map-00808-treelines",
+   "url": "https://data.gov.ie/dataset/treelines1",
+   "label": "data.gov.ie — Treelines",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-hvd-water-points",
+   "url": "https://data.gov.ie/dataset/high-value-dataset-water-points1",
+   "label": "data.gov.ie — water points — Tailte Éireann HVD",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   }
  ]
 }
