@@ -26,6 +26,9 @@
  *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
  *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
+ *   tenure-note:<term>:<start>       a part of the note of a term from the council minute books, named by its first
+ *                                    words (data/offices/tenures/council-minute-books.json, notePart below)
+ *   code-label:<file>:<words>        a label written in a page's own code (codeLabel below)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  *
@@ -50,6 +53,27 @@ export function ordersText(map) {
   if (!map?.boundaryOrders?.length) return null;
   const lines = map.boundaryOrders.map((o) => `${o.divisions}, made ${o.made}: ${(o.purposes || []).map((p) => p.join(' ')).join('; ')}`);
   return [...lines, map.boundaryOrdersSource].filter(Boolean).join('\n');
+}
+
+/**
+ * The part of a term's note that begins with these words; its parts are joined by "; ". Null when there is none.
+ * @param {string | null | undefined} note
+ * @param {string} start
+ * @returns {string | null}
+ */
+export function notePart(note, start) {
+  return (note || '').split('; ').find((part) => part.startsWith(start)) ?? null;
+}
+
+/**
+ * The words when a page's code still holds them as a whole label: in quotes, or as markup text. Null when it does not.
+ * @param {string} code
+ * @param {string} words
+ * @returns {string | null}
+ */
+export function codeLabel(code, words) {
+  const at = words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return words && new RegExp(`['"\`>]${at}['"\`<:]`).test(code) ? words : null;
 }
 
 /**

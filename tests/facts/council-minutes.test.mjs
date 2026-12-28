@@ -159,7 +159,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|Incomplete|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4})$/;
+  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|Incomplete|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4}|Disqualified(: | under ).+)$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 
@@ -294,10 +294,51 @@ test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at o
   for (const t of read) assert.ok(!t.end || t.end >= (t.start || t.startBy || ''), t.id);
 });
 
-test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 and 1946 end on the day, and no note says so', () => {
-  // the note waits for the owner (28 December 2026): the minutes' reasons are before him
-  assert.deepEqual(tenures.filter((t) => /disqualif/i.test(t.note || '') || t.ended === 'disqualified').map((t) => t.id), []);
-  const ended = (/** @type {string} */ office, /** @type {string[]} */ days) => tenures.filter((t) => t.officeId === office && days.includes(t.end || '')).length;
+test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 and 1946 have the notes the owner approved, and no other term says so', () => {
+  // the wording was approved on 28 December 2026 (data/owner-wording.json), for these seats only
+  /** @type {Record<string, string[]>} */
+  const approved = {
+    'Disqualified: rates not paid by 31 March 1942': [
+      'councillor-galway-county:155751:by-1920-06-18',
+      'councillor-galway-county:157174:by-1934-07-10',
+      'councillor-galway-county:179857:1933-11-25',
+      'councillor-galway-county:179863:by-1934-07-10',
+      'councillor-galway-county:180679:by-1934-07-10',
+      'councillor-wicklow:109447:by-1925-07-06',
+      'councillor-wicklow:109491:by-1928-07-11',
+      'councillor-wicklow:940515:by-1925-07-06',
+      'councillor-wicklow:940529:by-1925-07-06',
+      'councillor-wicklow:940543:by-1928-07-11',
+      'councillor-wicklow:940547:1940-10-21',
+      'councillor-wicklow:940556:1931-11-16',
+      'councillor-wicklow:940567:by-1934-07-10',
+      'councillor-wicklow:940576:by-1934-07-10',
+      'councillor-wicklow:940583:by-1934-07-10',
+      'councillor-wicklow:940589:1937-05-10',
+      'councillor-wicklow:940591:by-1925-07-06',
+      'councillor-wicklow:940618:by-1934-07-10',
+      'councillor-wicklow:940640:by-1928-07-11',
+    ],
+    'Disqualified: reason not given': [
+      'councillor-galway-county:942012:by-1934-07-10',
+    ],
+    'Disqualified under section 57, Local Government Act 1941': [
+      'councillor-galway-county:942217:1936-06-27',
+    ],
+    'Disqualified: non-attendance at meetings': [
+      'councillor-wicklow:940511:by-1934-07-10',
+    ],
+    'Disqualified: rates not paid by 31 March 1946': [
+      'councillor-wicklow:940655:by-1945-06-28',
+    ],
+  };
+  const parts = (/** @type {any} */ t) => (t.note || '').split('; ').filter((/** @type {string} */ n) => /disqualif/i.test(n));
+  const said = tenures.filter((t) => parts(t).length || t.ended === 'disqualified');
+  assert.equal(said.length, 23);
+  for (const [note, ids] of Object.entries(approved)) {
+    assert.deepEqual(said.filter((t) => parts(t).length === 1 && parts(t)[0] === note).map((t) => t.id).sort(), [...ids].sort(), note);
+  }
+  const ended = (/** @type {string} */ office, /** @type {string[]} */ days) => said.filter((t) => t.officeId === office && days.includes(t.end || '')).length;
   assert.deepEqual([ended('councillor-galway-county', ['1938-04-16', '1942-05-09', '1942-05-30']), ended('councillor-wicklow', ['1942-05-18', '1946-04-08'])], [7, 16]);
 });
 
