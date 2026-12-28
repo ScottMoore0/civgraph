@@ -126,7 +126,7 @@ test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one v
       assert.ok(on(seat, from).has(t.personId), `${t.id}: on the council at the election`);
       if (i) assert.ok(until(terms[i - 1]) <= from, `${terms[i - 1].id} is over when ${t.id} begins`);
     });
-    assert.equal(terms.length, office === 'chair-' ? 40 : 44, office);
+    assert.equal(terms.length, office === 'chair-' ? 45 : 47, office);
   }
   assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
 });
@@ -138,9 +138,9 @@ test('Loughrea, 1935 to 2014: twelve members to 1942 and nine after, one chairma
   const last = (/** @type {typeof all[number]} */ t) => t.end || t.stillInPostOn || t.startBy || t.start || '';
   const on = (/** @type {string} */ date) => new Set(seat.filter((t) => (t.start || t.startBy || '9') <= date && last(t) >= date).map((t) => t.personId));
   for (let y = 1935; y < 2014; y++) for (const d of ['02-01', '08-04', '12-31']) assert.ok(on(`${y}-${d}`).size <= (`${y}-${d}` <= '1942-08-04' ? 12 : 9), `${y}-${d}`);
-  // the councils whose nine members are all in the records: later ones lack those held back as possibly living
-  for (const d of ['1943-02-01', '1949-02-01', '1953-02-01', '1957-02-01', '1965-02-01']) assert.equal(on(d).size, 9, d);
-  for (const [office, n] of [['chair-', 31], ['vice-chair-', 38]]) {
+  // the councils whose nine members are all in the records: the others lack Gabriel Burke and James Regan, held back as possibly living
+  for (const d of ['1943-02-01', '1949-02-01', '1953-02-01', '1957-02-01', '1965-02-01', '1970-02-01', '1976-02-01', '1981-02-01']) assert.equal(on(d).size, 9, d);
+  for (const [office, n] of [['chair-', 42], ['vice-chair-', 47]]) {
     const terms = all.filter((t) => t.officeId.startsWith(String(office)) && (t.start || '') >= '1935').sort((x, y) => ((x.start || '') < (y.start || '') ? -1 : 1));
     terms.forEach((t, i) => {
       assert.ok(on(t.start || '').has(t.personId), `${t.id}: on the council at the election`);
@@ -148,7 +148,7 @@ test('Loughrea, 1935 to 2014: twelve members to 1942 and nine after, one chairma
     });
     assert.equal(terms.length, n, String(office));
   }
-  assert.equal(seat.filter((t) => /Disqualified/.test(t.note || '')).length, 0, 'the three seats lost on 1 June 1942 have an end and no note: no wording is approved for them');
+  assert.deepEqual(seat.filter((t) => /Disqualified: rates not paid by 31 March 1942$/.test(t.note || '')).map((t) => t.end), ['1942-06-01', '1942-06-01', '1942-06-01'], 'the three seats lost on 1 June 1942');
 });
 
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {
@@ -315,11 +315,15 @@ test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at o
   for (const t of read) assert.ok(!t.end || t.end >= (t.start || t.startBy || ''), t.id);
 });
 
-test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 and 1946 have the notes the owner approved, and no other term says so', () => {
-  // the wording was approved on 28 December 2026 (data/owner-wording.json), for these seats only
+test('the 26 seats of Galway, Wicklow and Loughrea lost by disqualification between 1938 and 1946 have their notes, and no other term says so', () => {
+  // the owner approved the wording on 28 December 2026 for the 23 of Galway and Wicklow; the three of Loughrea have the
+  // same words by his rule J of 26 December 2026 (data/owner-wording.json)
   /** @type {Record<string, string[]>} */
   const approved = {
     'Disqualified: rates not paid by 31 March 1942': [
+      'councillor-loughrea-town-commissioners:942422:1937-02-01',
+      'councillor-loughrea-town-commissioners:942439:by-1934-07-06',
+      'councillor-loughrea-town-commissioners:942440:by-1934-07-06',
       'councillor-galway-county:155751:by-1920-06-18',
       'councillor-galway-county:157174:by-1934-07-10',
       'councillor-galway-county:179857:1933-11-25',
@@ -355,7 +359,7 @@ test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 a
   };
   const parts = (/** @type {any} */ t) => (t.note || '').split('; ').filter((/** @type {string} */ n) => /disqualif/i.test(n));
   const said = tenures.filter((t) => parts(t).length || t.ended === 'disqualified');
-  assert.equal(said.length, 23);
+  assert.equal(said.length, 26);
   for (const [note, ids] of Object.entries(approved)) {
     assert.deepEqual(said.filter((t) => parts(t).length === 1 && parts(t)[0] === note).map((t) => t.id).sort(), [...ids].sort(), note);
   }
