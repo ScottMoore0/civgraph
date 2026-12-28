@@ -128,12 +128,14 @@ NAME_FIELD_HINTS = (
 # ----------------------------------------------------------------------------------------------
 
 def parse_map_date(value):
-    """The same reading as dataService.parseMapDate: a year is 1 January of it."""
+    """The same reading as dataService.parseMapDate: a year is 1 January of it, a month its first day."""
     if value is None or value == '':
         return None
     text = str(value).strip()
     if re.fullmatch(r'\d{4}', text):
         return f'{text}-01-01'
+    if re.fullmatch(r'\d{4}-\d{2}', text):
+        return f'{text}-01'
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', text):
         return text
     return None

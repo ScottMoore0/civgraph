@@ -403,23 +403,45 @@
       ]
     },
     {
-      "id": "settlements",
-      "name": "Settlements (Republic of Ireland)",
+      "id": "ni-settlements",
+      "name": "Settlement Development Limits",
       "segments": [
         {
           "classIds": [
-            "roi-settlements"
+            "ni-settlements"
           ]
         }
       ]
     },
     {
-      "id": "ni-settlements",
-      "name": "Settlements (Northern Ireland)",
+      "id": "nuts-1",
+      "name": "NUTS Regions (NUTS 1)",
       "segments": [
         {
           "classIds": [
-            "ni-settlements"
+            "nuts-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuts-2",
+      "name": "NUTS Regions (NUTS 2)",
+      "segments": [
+        {
+          "classIds": [
+            "nuts-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuts-3",
+      "name": "NUTS Regions (NUTS 3)",
+      "segments": [
+        {
+          "classIds": [
+            "nuts-3"
           ]
         }
       ]
@@ -1056,6 +1078,47 @@
       ],
       "showNotes": true,
       "useFullNames": true
+    },
+    {
+      "id": "nuts-1",
+      "name": "NUTS 1",
+      "scope": "Ireland",
+      "category": "census",
+      "maps": [
+        "nuts-1-2024-2027",
+        "nuts-1-2003-2021",
+        "nuts-1-1999",
+        "nuts-1-1995",
+        "nuts-1-1981-1992"
+      ]
+    },
+    {
+      "id": "nuts-2",
+      "name": "NUTS 2",
+      "scope": "Ireland",
+      "category": "census",
+      "maps": [
+        "nuts-2-2024-2027",
+        "nuts-2-2016-2021",
+        "nuts-2-all-ireland",
+        "nuts-2-1999",
+        "nuts-2-1995",
+        "nuts-2-1981-1992"
+      ]
+    },
+    {
+      "id": "nuts-3",
+      "name": "NUTS 3",
+      "scope": "Ireland",
+      "category": "census",
+      "maps": [
+        "nuts-3-2024-2027",
+        "nuts-3-2016-2021",
+        "nuts-3-2003-2013",
+        "nuts-3-1999",
+        "nuts-3-1995",
+        "nuts-3-1981-1992"
+      ]
     },
     {
       "id": "ni-small-census",
@@ -12474,7 +12537,7 @@
           "useLOD": false
         }
       ],
-      "description": "Modified version of the 1913 map. In 1913, following the formation of Buncrana Urban District, the DED of Buncrana was split into Buncrana Rural and Buncrana Urban.",
+      "description": "Modified version of the 1913 map. On March 18th 1913, the DED of Buncrana (in Donegal) was split into Buncrana Rural and Buncrana Urban in anticipation of the formation of Buncrana Urban District.",
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -12707,7 +12770,7 @@
           "useLOD": false
         }
       ],
-      "description": "Modified version of the 1914 map. In 1914, following the formation of Bundoran Urban District, the DED of Bundoran was split into Bundoran Rural and Bundoran Urban.",
+      "description": "Modified version of the 1914 map. On September 8th 1914, the DED of Bundoran (in Donegal) was split into Bundoran Rural and Bundoran Urban in anticipation of the formation of Bundoran Urban District.",
       "keywords": [
         "electoral division",
         "district electoral division",
@@ -13521,7 +13584,7 @@
           "useLOD": false
         }
       ],
-      "description": "Modified version of the ~20 Jan 1919 map. Soon before January 22nd 1921, following the formation of Howth Urban District, the DED of Howth was split into Howth Rural and Howth Urban.",
+      "description": "Modified version of the ~20 Jan 1919 map. Circa January 20th 1919, the DED of Howth (in Dublin) was split into Howth Rural and Howth Urban in anticipation of the formation of Howth Urban District.",
       "keywords": [
         "electoral division",
         "district electoral division",

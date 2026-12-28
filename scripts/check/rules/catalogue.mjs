@@ -49,7 +49,7 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  *   toBeAdded?: string[], local?: string[], variantOf?: Record<string, string>, moreYears?: Record<string, unknown>,
  *   localOf?: Record<string, string>, countiesFrom?: Record<string, string>, labels?: Record<string, string>,
  *   versionLabels?: Record<string, string>, notes?: Record<string, string>,
- *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown, topics?: { id: string, name: string }[]
+ *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown, placesFrom?: string, topics?: { id: string, name: string }[]
  * }} SourceSeries
  */
 /** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], categories?: { id: string, series: string[] }[] }} SourceSubject */
@@ -170,6 +170,7 @@ for (const s of source.series) {
   for (const m of s.members || []) place(m, `series ${s.id}`);
   for (const m of s.toBeAdded || []) place(m, `series ${s.id} (to be added)`);
   for (const m of s.local || []) place(m, `series ${s.id} (local)`);
+  if (s.placesFrom && !(source.hidden || []).some((h) => h.id === s.placesFrom && h.to === s.id)) fail(`series ${s.id} takes its places from ${s.placesFrom}, which must be a hidden map whose link opens this row`);
   for (const [m, more] of Object.entries(s.moreYears || {})) {
     if (!s.members.includes(m)) fail(`series ${s.id} gives more years to ${m}, which is not one of its maps`);
     if (!Array.isArray(more) || !more.every(Number.isInteger)) fail(`series ${s.id}: moreYears for ${m} must be a list of years`);

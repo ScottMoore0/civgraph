@@ -77,6 +77,33 @@ test.describe('boundary changes on the timeline', () => {
     await expect(page.locator('#timelineChangesGroup')).toBeHidden();
   });
 
+  test('each NUTS level steps through its own editions, the Settlement Development Limits say a month, and the Republic\'s settlements have no slider', async ({ page }) => {
+    await bootApp(page);
+    const app = (method, id) => page.evaluate(([m, x]) => window.__civgraphTest2.app[m](x), [method, id]);
+    const ids = () => page.evaluate(() => window.__civgraphTest2.timeline.getItems().map((item) => item.mapId));
+    const label = page.locator('#timelineLabel');
+    for (const [level, years] of [[1, ['1981-1992', '1995', '1999', '2003-2021', '2024-2027']], [3, ['1981-1992', '1995', '1999', '2003-2013', '2016-2021', '2024-2027']]]) {
+      await openSeries(page, `nuts-${level}-1999`);
+      expect(await ids()).toEqual(years.map((year) => `nuts-${level}-${year}`));
+      await app('unloadMap', `nuts-${level}-1999`);
+      await expect(page.locator('#timelineSlider')).toBeHidden();
+    }
+    await openSeries(page, 'nuts-2-1999');
+    expect(await ids()).toEqual(['nuts-2-1981-1992', 'nuts-2-1995', 'nuts-2-1999', 'nuts-2-all-ireland', 'nuts-2-2016-2021', 'nuts-2-2024-2027']);
+    await stepTo(page, 4);
+    await expect(label).toHaveText('2016');
+    await expect(page.locator('#timelineSublabel')).toHaveText('NUTS Regions');
+    await expect(page.locator('#timelineChanges')).toContainText('3 changes');
+    await app('unloadMap', 'nuts-2-2016-2021');
+
+    await openSeries(page, 'settlements-2015');
+    await expect(label).toHaveText('Nov 2014');
+    await expect(page.locator('#timelineSublabel')).toHaveText('Settlement Development Limits');
+    await app('unloadMap', 'settlements-2015');
+    await app('loadMap', 'roi-settlements-2011');
+    await expect(page.locator('#timelineSlider')).toBeHidden();
+  });
+
   test('stepping the slider highlights the changes, forwards and backwards', async ({ page }) => {
     await bootApp(page);
     await page.evaluate(() => { try { localStorage.removeItem('civgraph:timelineHighlightChanges'); } catch {} });

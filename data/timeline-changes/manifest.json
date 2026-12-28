@@ -10,10 +10,10 @@
   "minLineM": 150,
   "redrawnShiftM": 15
  },
- "pairCount": 292,
+ "pairCount": 306,
  "kinds": {
-  "none": 127,
-  "changes": 163,
+  "none": 136,
+  "changes": 168,
   "unavailable": 2
  },
  "pairs": [
@@ -5392,31 +5392,356 @@
    "renamed": 2
   },
   {
-   "id": "roi-settlements-2011__roi-settlements-ungeneralised",
-   "chainId": "settlements",
+   "id": "settlements-2005__settlements-2015",
+   "chainId": "ni-settlements",
    "column": null,
-   "fromMapId": "roi-settlements-2011",
-   "toMapId": "roi-settlements-ungeneralised",
-   "fromDate": "2011-04-10",
-   "toDate": "2015-01-01",
+   "fromMapId": "settlements-2005",
+   "toMapId": "settlements-2015",
+   "fromDate": "2005-01-01",
+   "toDate": "2014-11-01",
    "kind": "changes",
-   "count": 75,
-   "text": "75 changes (73 renames), 77 ha in all. 67 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "count": 14,
+   "text": "14 changes (9 renames), 1,021 ha in all. 405 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
-   "meanShiftM": 0,
-   "path": "data/timeline-changes/roi-settlements-2011__roi-settlements-ungeneralised.json",
-   "bytes": 154920,
-   "signature": "9402411735dcd208",
+   "meanShiftM": 0.2,
+   "path": "data/timeline-changes/settlements-2005__settlements-2015.json",
+   "bytes": 52740,
+   "signature": "22e38afb56c777f9",
    "fromSources": [
-    "data/maps/physical/ROI_Settlements_2011.geojson"
+    "render/source-cache/vector-intake/settlements-2005.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/roi-settlements-ungeneralised.fgb"
+    "render/source-cache/vector-intake/settlements-2015.fgb"
    ],
-   "renamed": 73,
+   "renamed": 9,
    "labelVariants": {
+    "numbered part": 3,
     "parenthetical": 1
    }
+  },
+  {
+   "id": "nuts-1-1981-1992__nuts-1-1995",
+   "chainId": "nuts-1",
+   "column": null,
+   "fromMapId": "nuts-1-1981-1992",
+   "toMapId": "nuts-1-1995",
+   "fromDate": "1981-01-01",
+   "toDate": "1995-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-1-1981-1992__nuts-1-1995.json",
+   "bytes": 298,
+   "signature": "7b41f64a29ca9b5a",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-1-1981-1992.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-1-1995.fgb"
+   ]
+  },
+  {
+   "id": "nuts-1-1995__nuts-1-1999",
+   "chainId": "nuts-1",
+   "column": null,
+   "fromMapId": "nuts-1-1995",
+   "toMapId": "nuts-1-1999",
+   "fromDate": "1995-01-01",
+   "toDate": "1999-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-1-1995__nuts-1-1999.json",
+   "bytes": 288,
+   "signature": "0e521d16a00c5eb0",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-1-1995.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-1-1999.fgb"
+   ]
+  },
+  {
+   "id": "nuts-1-1999__nuts-1-2003-2021",
+   "chainId": "nuts-1",
+   "column": null,
+   "fromMapId": "nuts-1-1999",
+   "toMapId": "nuts-1-2003-2021",
+   "fromDate": "1999-01-01",
+   "toDate": "2003-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-1-1999__nuts-1-2003-2021.json",
+   "bytes": 298,
+   "signature": "459b42d414b71713",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-1-1999.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-1-2003-2021.fgb"
+   ]
+  },
+  {
+   "id": "nuts-1-2003-2021__nuts-1-2024-2027",
+   "chainId": "nuts-1",
+   "column": null,
+   "fromMapId": "nuts-1-2003-2021",
+   "toMapId": "nuts-1-2024-2027",
+   "fromDate": "2003-01-01",
+   "toDate": "2024-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes. Drawn in one edition only, so not compared: Northern Ireland.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-1-2003-2021__nuts-1-2024-2027.json",
+   "bytes": 370,
+   "signature": "9c04e286e2633410",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-1-2003-2021.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-1-2024-2027.fgb"
+   ]
+  },
+  {
+   "id": "nuts-2-1981-1992__nuts-2-1995",
+   "chainId": "nuts-2",
+   "column": null,
+   "fromMapId": "nuts-2-1981-1992",
+   "toMapId": "nuts-2-1995",
+   "fromDate": "1981-01-01",
+   "toDate": "1995-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-2-1981-1992__nuts-2-1995.json",
+   "bytes": 298,
+   "signature": "1605087e2ed45323",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-2-1981-1992.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-2-1995.fgb"
+   ]
+  },
+  {
+   "id": "nuts-2-1995__nuts-2-1999",
+   "chainId": "nuts-2",
+   "column": null,
+   "fromMapId": "nuts-2-1995",
+   "toMapId": "nuts-2-1999",
+   "fromDate": "1995-01-01",
+   "toDate": "1999-01-01",
+   "kind": "changes",
+   "count": 1,
+   "text": "1 change, 3,326,150 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 1.2,
+   "path": "data/timeline-changes/nuts-2-1995__nuts-2-1999.json",
+   "bytes": 901818,
+   "signature": "1ede629d61df3a5b",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-2-1995.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-2-1999.fgb"
+   ]
+  },
+  {
+   "id": "nuts-2-1999__nuts-2-all-ireland",
+   "chainId": "nuts-2",
+   "column": null,
+   "fromMapId": "nuts-2-1999",
+   "toMapId": "nuts-2-all-ireland",
+   "fromDate": "1999-01-01",
+   "toDate": "2003-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.3,
+   "path": "data/timeline-changes/nuts-2-1999__nuts-2-all-ireland.json",
+   "bytes": 302,
+   "signature": "090b04dc1b7372d3",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-2-1999.fgb"
+   ],
+   "toSources": [
+    "data/maps/census-areas/NUTS2_All_Ireland.geojson"
+   ]
+  },
+  {
+   "id": "nuts-2-all-ireland__nuts-2-2016-2021",
+   "chainId": "nuts-2",
+   "column": null,
+   "fromMapId": "nuts-2-all-ireland",
+   "toMapId": "nuts-2-2016-2021",
+   "fromDate": "2003-01-01",
+   "toDate": "2016-01-01",
+   "kind": "changes",
+   "count": 3,
+   "text": "3 changes (1 rename), 1,445,973 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 0.5,
+   "path": "data/timeline-changes/nuts-2-all-ireland__nuts-2-2016-2021.json",
+   "bytes": 1316033,
+   "signature": "66732bf8073f8bb1",
+   "fromSources": [
+    "data/maps/census-areas/NUTS2_All_Ireland.geojson"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-2-2016-2021.fgb"
+   ],
+   "renamed": 1
+  },
+  {
+   "id": "nuts-2-2016-2021__nuts-2-2024-2027",
+   "chainId": "nuts-2",
+   "column": null,
+   "fromMapId": "nuts-2-2016-2021",
+   "toMapId": "nuts-2-2024-2027",
+   "fromDate": "2016-01-01",
+   "toDate": "2024-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes. Drawn in one edition only, so not compared: Northern Ireland.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-2-2016-2021__nuts-2-2024-2027.json",
+   "bytes": 370,
+   "signature": "adc19c09af74e183",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-2-2016-2021.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-2-2024-2027.fgb"
+   ]
+  },
+  {
+   "id": "nuts-3-1981-1992__nuts-3-1995",
+   "chainId": "nuts-3",
+   "column": null,
+   "fromMapId": "nuts-3-1981-1992",
+   "toMapId": "nuts-3-1995",
+   "fromDate": "1981-01-01",
+   "toDate": "1995-01-01",
+   "kind": "changes",
+   "count": 3,
+   "text": "3 changes, 1,094,863 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 0.2,
+   "path": "data/timeline-changes/nuts-3-1981-1992__nuts-3-1995.json",
+   "bytes": 293627,
+   "signature": "915d091827adf16b",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-3-1981-1992.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-3-1995.fgb"
+   ]
+  },
+  {
+   "id": "nuts-3-1995__nuts-3-1999",
+   "chainId": "nuts-3",
+   "column": null,
+   "fromMapId": "nuts-3-1995",
+   "toMapId": "nuts-3-1999",
+   "fromDate": "1995-01-01",
+   "toDate": "1999-01-01",
+   "kind": "changes",
+   "count": 1,
+   "text": "1 change, 775,277 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-3-1995__nuts-3-1999.json",
+   "bytes": 222749,
+   "signature": "3a894c4b8cc9cfe1",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-3-1995.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-3-1999.fgb"
+   ]
+  },
+  {
+   "id": "nuts-3-1999__nuts-3-2003-2013",
+   "chainId": "nuts-3",
+   "column": null,
+   "fromMapId": "nuts-3-1999",
+   "toMapId": "nuts-3-2003-2013",
+   "fromDate": "1999-01-01",
+   "toDate": "2003-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-3-1999__nuts-3-2003-2013.json",
+   "bytes": 300,
+   "signature": "3fd34d8887eff48e",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-3-1999.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-3-2003-2013.fgb"
+   ]
+  },
+  {
+   "id": "nuts-3-2003-2013__nuts-3-2016-2021",
+   "chainId": "nuts-3",
+   "column": null,
+   "fromMapId": "nuts-3-2003-2013",
+   "toMapId": "nuts-3-2016-2021",
+   "fromDate": "2003-01-01",
+   "toDate": "2016-01-01",
+   "kind": "changes",
+   "count": 13,
+   "text": "13 changes (1 rename), 1,079,941 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 0.8,
+   "path": "data/timeline-changes/nuts-3-2003-2013__nuts-3-2016-2021.json",
+   "bytes": 451820,
+   "signature": "7212aa4c51c41fbe",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-3-2003-2013.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-3-2016-2021.fgb"
+   ],
+   "renamed": 1
+  },
+  {
+   "id": "nuts-3-2016-2021__nuts-3-2024-2027",
+   "chainId": "nuts-3",
+   "column": null,
+   "fromMapId": "nuts-3-2016-2021",
+   "toMapId": "nuts-3-2024-2027",
+   "fromDate": "2016-01-01",
+   "toDate": "2024-01-01",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes. 11 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/nuts-3-2016-2021__nuts-3-2024-2027.json",
+   "bytes": 392,
+   "signature": "beb498e1418ad404",
+   "fromSources": [
+    "render/source-cache/vector-intake/nuts-3-2016-2021.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/nuts-3-2024-2027.fgb"
+   ]
   },
   {
    "id": "mep-1979__mep-2004",

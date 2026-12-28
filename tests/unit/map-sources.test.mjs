@@ -71,10 +71,10 @@ test('a map with none of theirs: a file of ours goes to the Download menu, and t
   assert.match(run({ references: (/** @type {string} */ id) => (/** @type {any} */ (ours))[id] || refs[id] || [], verdicts: [...VERDICTS, { map: 'c2', url: 'https://x/p', label: 'A page', verdict: 'keep', reason: 'x' }] }).problems.join('\n'), /c2: a verdict on "A page"/);
 });
 
-test('the committed data: the 21 file links of 11 maps are in their Download menus, not their sources, whether or not they have sources of theirs', () => {
+test('the committed data: the 20 file links of 10 maps are in their Download menus, not their sources, whether or not they have sources of theirs', () => {
   const about = JSON.parse(readFileSync('data/catalogue/map-about.json', 'utf8')).maps;
-  const ids = ['deas-1993', 'nuts-2-all-ireland', 'pc-2008', 'pc-2023', 'peacelines', 'tailte-hvd-water-points', 'tailte-mountains', 'tailte-nuts2-boundaries-ungeneralised', 'tailte-nuts3-boundaries-generalised-20m', 'tailte-rail-network', 'tailte-settlements-generalised-20m'];
-  assert.equal(ids.reduce((n, id) => n + (about[id]?.downloads?.length || 0), 0), 21);
+  const ids = ['deas-1993', 'nuts-2-all-ireland', 'pc-2008', 'pc-2023', 'peacelines', 'tailte-hvd-water-points', 'tailte-mountains', 'tailte-nuts2-boundaries-ungeneralised', 'tailte-nuts3-boundaries-generalised-20m', 'tailte-rail-network'];
+  assert.equal(ids.reduce((n, id) => n + (about[id]?.downloads?.length || 0), 0), 20);
   for (const id of ids) {
     const files = new Set(about[id].downloads.map((/** @type {any} */ d) => d.url));
     assert.ok(![...(about[id].ours || []), ...(about[id].further || [])].some((/** @type {any} */ r) => files.has(r.url)), `${id}: no file is left under its sources`);

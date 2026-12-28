@@ -114,3 +114,14 @@ test('the maps of 1954 and 1955 draw the file with Pembróc, and no map is left 
   }
   assert.doesNotMatch(readFileSync(repoPath('data/database/maps.json'), 'utf8'), /Wards_DEDs_Leinster_1954_2026-11-23|Wards_DEDs_Munster_1957\.fgb/);
 });
+
+test('Buncrana, Bundoran and Howth were divided in anticipation of their urban districts, in his new words, also in the older descriptions (28 Dec 2026)', () => {
+  const about = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8')).maps;
+  const records = new Map(JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps.map((/** @type {{ id: string }} */ m) => [m.id, m]));
+  for (const [id, before, name] of [['eds-1914', 'eds-1912', 'Buncrana'], ['eds-1915', 'eds-1914', 'Bundoran'], ['eds-1919-04-01', 'eds-1919-01-01', 'Howth']]) {
+    const [text] = about[id].text;
+    assert.ok(text.endsWith(`was split into ${name} Rural and ${name} Urban in anticipation of the formation of ${name} Urban District.`), id);
+    // The older description, on Browse and in the download, tells of the change after its map.
+    assert.ok(/** @type {{ description: string }} */ (records.get(before)).description.endsWith(`map. ${text}`), before);
+  }
+});

@@ -8,7 +8,7 @@ const read = (/** @type {string} */ p) => JSON.parse(readFileSync(p, 'utf8'));
 const catalogue = read('data/catalogue/catalogue.json');
 const maps = new Map(read('data/database/maps.json').maps.map((/** @type {{ id: string }} */ m) => [m.id, m]));
 
-test('the nine maps Phelim Birch asked to remove are in no row, keep their files, and their links open a row', () => {
+test('the eleven maps Phelim Birch asked to remove are in no row, keep their files, and their links open a row', () => {
   /** @type {Record<string, { series: string, map?: string }>} */
   const opens = {
     'roi-gaeltacht-areas': { series: 'language-and-gaeltacht-gaeltacht-areas', map: 'tailte-gaeltacht-boundaries-ungeneralised' },
@@ -20,6 +20,8 @@ test('the nine maps Phelim Birch asked to remove are in no row, keep their files
     'dlr-dlr-roads-schedule': { series: 'roads-and-traffic-road-network' },
     'tailte-road-rail-intersections': { series: 'roads-and-traffic-traffic-management-and-signs' },
     'dlr-council-allotments': { series: 'parks-and-open-space-parks' },
+    'roi-settlements-ungeneralised': { series: 'settlements-settlements' },
+    'tailte-settlements-generalised-20m': { series: 'settlements-settlements' },
   };
   const shown = new Set(catalogue.series.flatMap((/** @type {{ members: { id: string }[], local?: { id: string }[] }} */ s) => [...s.members, ...(s.local || [])].map((m) => m.id)));
   for (const [id, link] of Object.entries(opens)) {
@@ -32,5 +34,13 @@ test('the nine maps Phelim Birch asked to remove are in no row, keep their files
 
 test('the maps the owner keeps, and those Phelim Birch only asks about, stay in their rows', () => {
   const shown = new Set(catalogue.series.flatMap((/** @type {{ members: { id: string }[] }} */ s) => s.members.map((m) => m.id)));
-  for (const id of ['dcc-dublinbikes-api', 'dlr-trim-trails', 'roi-settlements-ungeneralised', 'roi-settlements-2011']) assert.ok(shown.has(id), id);
+  for (const id of ['dcc-dublinbikes-api', 'dlr-trim-trails', 'roi-settlements-2011']) assert.ok(shown.has(id), id);
+});
+
+test('Settlements in the Republic is the 2011 map alone, with no timeline (Phelim Birch, 28 Dec 2026)', () => {
+  const row = catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === 'settlements-settlements');
+  assert.deepEqual(row.members.map((/** @type {{ id: string }} */ m) => m.id), ['roi-settlements-2011']);
+  // The 873 place pages of Browse keep their addresses, which are the hidden map's.
+  assert.equal(row.placesFrom, 'tailte-settlements-generalised-20m');
+  assert.deepEqual(Object.keys(read('data/timeline-changes/index.json').pairs).filter((id) => id.includes('roi-settlements')), []);
 });

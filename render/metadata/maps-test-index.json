@@ -1801,26 +1801,8 @@
       ]
     },
     {
-      "id": "settlements",
-      "name": "Settlements (Republic of Ireland)",
-      "maps": [
-        {
-          "id": "roi-settlements-2011-vector",
-          "mapId": "roi-settlements-2011",
-          "date": "2011-04-10",
-          "name": "Settlements 2011"
-        },
-        {
-          "id": "roi-settlements-ungeneralised-vector",
-          "mapId": "roi-settlements-ungeneralised",
-          "date": "2015",
-          "name": "Settlements 2015"
-        }
-      ]
-    },
-    {
       "id": "ni-settlements",
-      "name": "Settlements (Northern Ireland)",
+      "name": "Settlement Development Limits",
       "maps": [
         {
           "id": "settlements-2005-vector",
@@ -1833,6 +1815,126 @@
           "mapId": "settlements-2015",
           "date": "2014-11",
           "name": "Settlements 2015"
+        }
+      ]
+    },
+    {
+      "id": "nuts-1",
+      "name": "NUTS Regions (NUTS 1)",
+      "maps": [
+        {
+          "id": "nuts-1-1981-1992-vector",
+          "mapId": "nuts-1-1981-1992",
+          "date": "1981",
+          "name": "NUTS 1981-92 Level 1"
+        },
+        {
+          "id": "nuts-1-1995-vector",
+          "mapId": "nuts-1-1995",
+          "date": "1995",
+          "name": "NUTS 1995 Level 1"
+        },
+        {
+          "id": "nuts-1-1999-vector",
+          "mapId": "nuts-1-1999",
+          "date": "1999",
+          "name": "NUTS 1999 Level 1"
+        },
+        {
+          "id": "nuts-1-2003-2021-vector",
+          "mapId": "nuts-1-2003-2021",
+          "date": "2003",
+          "name": "NUTS 2003-21 Level 1"
+        },
+        {
+          "id": "nuts-1-2024-2027-vector",
+          "mapId": "nuts-1-2024-2027",
+          "date": "2024",
+          "name": "NUTS 2024-27 Level 1"
+        }
+      ]
+    },
+    {
+      "id": "nuts-2",
+      "name": "NUTS Regions (NUTS 2)",
+      "maps": [
+        {
+          "id": "nuts-2-1981-1992-vector",
+          "mapId": "nuts-2-1981-1992",
+          "date": "1981",
+          "name": "NUTS 1981-92 Level 2"
+        },
+        {
+          "id": "nuts-2-1995-vector",
+          "mapId": "nuts-2-1995",
+          "date": "1995",
+          "name": "NUTS 1995 Level 2"
+        },
+        {
+          "id": "nuts-2-1999-vector",
+          "mapId": "nuts-2-1999",
+          "date": "1999",
+          "name": "NUTS 1999 Level 2"
+        },
+        {
+          "id": "nuts-2-all-ireland-vector",
+          "mapId": "nuts-2-all-ireland",
+          "date": "2003",
+          "name": "NUTS 2 Regions (All Ireland)"
+        },
+        {
+          "id": "nuts-2-2016-2021-vector",
+          "mapId": "nuts-2-2016-2021",
+          "date": "2016",
+          "name": "NUTS 2 Regions 2016–2021"
+        },
+        {
+          "id": "nuts-2-2024-2027-vector",
+          "mapId": "nuts-2-2024-2027",
+          "date": "2024",
+          "name": "NUTS 2024-27 Level 2"
+        }
+      ]
+    },
+    {
+      "id": "nuts-3",
+      "name": "NUTS Regions (NUTS 3)",
+      "maps": [
+        {
+          "id": "nuts-3-1981-1992-vector",
+          "mapId": "nuts-3-1981-1992",
+          "date": "1981",
+          "name": "NUTS 1981-92 Level 3"
+        },
+        {
+          "id": "nuts-3-1995-vector",
+          "mapId": "nuts-3-1995",
+          "date": "1995",
+          "name": "NUTS 1995 Level 3"
+        },
+        {
+          "id": "nuts-3-1999-vector",
+          "mapId": "nuts-3-1999",
+          "date": "1999",
+          "name": "NUTS 1999 Level 3"
+        },
+        {
+          "id": "nuts-3-2003-2013-vector",
+          "mapId": "nuts-3-2003-2013",
+          "date": "2003",
+          "name": "NUTS 3 Regions 2003–2013"
+        },
+        {
+          "id": "nuts-3-2016-2021-vector",
+          "mapId": "nuts-3-2016-2021",
+          "date": "2016",
+          "name": "NUTS 3 Regions 2016–2021"
+        },
+        {
+          "id": "nuts-3-2024-2027-vector",
+          "mapId": "nuts-3-2024-2027",
+          "date": "2024",
+          "name": "NUTS 2024-27 Level 3"
         }
       ]
     },
@@ -123808,7 +123910,7 @@
       "date": "1912-04-29",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1913 map. In 1913, following the formation of Buncrana Urban District, the DED of Buncrana was split into Buncrana Rural and Buncrana Urban.",
+      "description": "Modified version of the 1913 map. On March 18th 1913, the DED of Buncrana (in Donegal) was split into Buncrana Rural and Buncrana Urban in anticipation of the formation of Buncrana Urban District.",
       "notes": "District Electoral Divisions/Wards 1912 reuses the converted geometry from Connacht District Electoral Divisions 1907.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124071,7 +124173,7 @@
       "date": "1912-04-29",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1913 map. In 1913, following the formation of Buncrana Urban District, the DED of Buncrana was split into Buncrana Rural and Buncrana Urban.",
+      "description": "Modified version of the 1913 map. On March 18th 1913, the DED of Buncrana (in Donegal) was split into Buncrana Rural and Buncrana Urban in anticipation of the formation of Buncrana Urban District.",
       "notes": "District Electoral Divisions/Wards 1912 reuses the converted geometry from Leinster District Electoral Divisions/Wards 29 Apr 1910.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124203,7 +124305,7 @@
       "date": "1912-04-29",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1913 map. In 1913, following the formation of Buncrana Urban District, the DED of Buncrana was split into Buncrana Rural and Buncrana Urban.",
+      "description": "Modified version of the 1913 map. On March 18th 1913, the DED of Buncrana (in Donegal) was split into Buncrana Rural and Buncrana Urban in anticipation of the formation of Buncrana Urban District.",
       "notes": "District Electoral Divisions/Wards 1912 reuses the converted geometry from Munster District Electoral Divisions/Wards Apr 1907.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124335,7 +124437,7 @@
       "date": "1912-04-29",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1913 map. In 1913, following the formation of Buncrana Urban District, the DED of Buncrana was split into Buncrana Rural and Buncrana Urban.",
+      "description": "Modified version of the 1913 map. On March 18th 1913, the DED of Buncrana (in Donegal) was split into Buncrana Rural and Buncrana Urban in anticipation of the formation of Buncrana Urban District.",
       "notes": "District Electoral Divisions/Wards 1912 reuses the converted geometry from Ulster District Electoral Divisions/Wards 1912.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124466,7 +124568,7 @@
       "date": "1913-03-18",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1914 map. In 1914, following the formation of Bundoran Urban District, the DED of Bundoran was split into Bundoran Rural and Bundoran Urban.",
+      "description": "Modified version of the 1914 map. On September 8th 1914, the DED of Bundoran (in Donegal) was split into Bundoran Rural and Bundoran Urban in anticipation of the formation of Bundoran Urban District.",
       "notes": "District Electoral Divisions/Wards 1913 reuses the converted geometry from Connacht District Electoral Divisions 1907.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124599,7 +124701,7 @@
       "date": "1913-03-18",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1914 map. In 1914, following the formation of Bundoran Urban District, the DED of Bundoran was split into Bundoran Rural and Bundoran Urban.",
+      "description": "Modified version of the 1914 map. On September 8th 1914, the DED of Bundoran (in Donegal) was split into Bundoran Rural and Bundoran Urban in anticipation of the formation of Bundoran Urban District.",
       "notes": "District Electoral Divisions/Wards 1913 reuses the converted geometry from Leinster District Electoral Divisions/Wards 29 Apr 1910.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124732,7 +124834,7 @@
       "date": "1913-03-18",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1914 map. In 1914, following the formation of Bundoran Urban District, the DED of Bundoran was split into Bundoran Rural and Bundoran Urban.",
+      "description": "Modified version of the 1914 map. On September 8th 1914, the DED of Bundoran (in Donegal) was split into Bundoran Rural and Bundoran Urban in anticipation of the formation of Bundoran Urban District.",
       "notes": "District Electoral Divisions/Wards 1913 reuses the converted geometry from Munster District Electoral Divisions/Wards Apr 1907.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -124865,7 +124967,7 @@
       "date": "1913-03-18",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the 1914 map. In 1914, following the formation of Bundoran Urban District, the DED of Bundoran was split into Bundoran Rural and Bundoran Urban.",
+      "description": "Modified version of the 1914 map. On September 8th 1914, the DED of Bundoran (in Donegal) was split into Bundoran Rural and Bundoran Urban in anticipation of the formation of Bundoran Urban District.",
       "notes": "District Electoral Divisions/Wards 1913 reuses the converted geometry from Ulster District Electoral Divisions/Wards 1913.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -126582,7 +126684,7 @@
       "date": "1919-01-01",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the ~20 Jan 1919 map. Soon before January 22nd 1921, following the formation of Howth Urban District, the DED of Howth was split into Howth Rural and Howth Urban.",
+      "description": "Modified version of the ~20 Jan 1919 map. Circa January 20th 1919, the DED of Howth (in Dublin) was split into Howth Rural and Howth Urban in anticipation of the formation of Howth Urban District.",
       "notes": "District Electoral Divisions/Wards 1 Jan 1919 reuses the converted geometry from Connacht District Electoral Divisions 1919.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -126708,7 +126810,7 @@
       "date": "1919-01-01",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the ~20 Jan 1919 map. Soon before January 22nd 1921, following the formation of Howth Urban District, the DED of Howth was split into Howth Rural and Howth Urban.",
+      "description": "Modified version of the ~20 Jan 1919 map. Circa January 20th 1919, the DED of Howth (in Dublin) was split into Howth Rural and Howth Urban in anticipation of the formation of Howth Urban District.",
       "notes": "District Electoral Divisions/Wards 1 Jan 1919 reuses the converted geometry from Leinster District Electoral Divisions/Wards 29 Apr 1910.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -126840,7 +126942,7 @@
       "date": "1919-01-01",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the ~20 Jan 1919 map. Soon before January 22nd 1921, following the formation of Howth Urban District, the DED of Howth was split into Howth Rural and Howth Urban.",
+      "description": "Modified version of the ~20 Jan 1919 map. Circa January 20th 1919, the DED of Howth (in Dublin) was split into Howth Rural and Howth Urban in anticipation of the formation of Howth Urban District.",
       "notes": "District Electoral Divisions/Wards 1 Jan 1919 reuses the converted geometry from Munster District Electoral Divisions/Wards Apr 1907.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
@@ -126972,7 +127074,7 @@
       "date": "1919-01-01",
       "dateAdded": null,
       "dateEffective": null,
-      "description": "Modified version of the ~20 Jan 1919 map. Soon before January 22nd 1921, following the formation of Howth Urban District, the DED of Howth was split into Howth Rural and Howth Urban.",
+      "description": "Modified version of the ~20 Jan 1919 map. Circa January 20th 1919, the DED of Howth (in Dublin) was split into Howth Rural and Howth Urban in anticipation of the formation of Howth Urban District.",
       "notes": "District Electoral Divisions/Wards 1 Jan 1919 reuses the converted geometry from Ulster District Electoral Divisions/Wards 1916.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",

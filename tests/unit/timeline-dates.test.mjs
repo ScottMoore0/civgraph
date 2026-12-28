@@ -28,6 +28,8 @@ test('yearOnlyMapDate keeps the day only when it is meant', () => {
   assert.equal(yearOnlyMapDate({ id: 'x', name: 'Counties 1 Jan 1919', date: '1919-01-01' }), null);
   assert.equal(yearOnlyMapDate({ id: 'x', date: '1919-01-01', dateEffective: '1919-01-01' }), null);
   assert.equal(yearOnlyMapDate({ date: '1950-06-02' }), null);
+  // Settlement Development Limits, November 2014: the slider said "01 Nov 2014".
+  assert.equal(yearOnlyMapDate({ id: 'settlements-2015', date: '2014-11' }), 'Nov 2014');
   assert.equal(yearOnlyMapDate(null), null);
 });
 

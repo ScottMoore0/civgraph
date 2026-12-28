@@ -3934,23 +3934,11 @@
    "name": "Settlements",
    "subject": "settlements",
    "scope": "Republic of Ireland",
-   "arrangement": "editions",
+   "arrangement": "set",
    "members": [
-    "roi-settlements-ungeneralised",
-    "tailte-settlements-generalised-20m",
     "roi-settlements-2011"
    ],
-   "variantOf": {
-    "tailte-settlements-generalised-20m": "roi-settlements-ungeneralised"
-   },
-   "labels": {
-    "tailte-settlements-generalised-20m": "Generalised 20m",
-    "roi-settlements-ungeneralised": "Census 2016",
-    "roi-settlements-2011": "Census 2011"
-   },
-   "versionLabels": {
-    "roi-settlements-ungeneralised": "Ungeneralised"
-   }
+   "placesFrom": "tailte-settlements-generalised-20m"
   },
   {
    "id": "settlements-settlements--ni",
@@ -7587,6 +7575,16 @@
    "id": "dlr-council-allotments",
    "why": "Phelim Birch's comment (5 Dec 2026): \"This map is broken, even at the original source ... Remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
    "to": "parks-and-open-space-parks"
+  },
+  {
+   "id": "roi-settlements-ungeneralised",
+   "why": "Phelim Birch's answer (28 Dec 2026), \"a\", to \"a) Keep only the 2011 map, with no timeline\"; his comment of 30 Nov 2026: \"Remove all maps except for the 2011 one. The two \"Census 2016\" maps are unrelated settlement maps that replaced the original files at some point, ...\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "settlements-settlements"
+  },
+  {
+   "id": "tailte-settlements-generalised-20m",
+   "why": "Phelim Birch's answer (28 Dec 2026), \"a\", to \"a) Keep only the 2011 map, with no timeline\"; his comment of 30 Nov 2026: \"Remove all maps except for the 2011 one. The two \"Census 2016\" maps are unrelated settlement maps that replaced the original files at some point, ...\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "settlements-settlements"
   }
  ],
  "signedOff": [

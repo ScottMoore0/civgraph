@@ -3,6 +3,7 @@
  * and the wording of boundary changes. No DOM, no app state; the methods of the same names on the
  * map app delegate here.
  */
+import { formatDisplayDate } from '../../../../core/src/date-format.mjs';
 import { siteNumber } from '../../../../core/src/format.js';
 
 /** A Date (UTC) from a timestamp, a year, an ISO date ("1950", "1950-06", "1950-06-02") or a
@@ -35,12 +36,14 @@ export function parseTimelineDate(value) {
 /**
  * A map's year when its date is known only to the year: a bare year (2023), or 1 January of
  * it with nothing saying the day is meant (the 1977 DEDs are "1977-01-01"). A map named
- * "1 Jan 1919", or in force from that day, keeps its day. Null otherwise.
+ * "1 Jan 1919", or in force from that day, keeps its day. A date known to the month reads
+ * "Nov 2014", not its first day. Null otherwise.
  * @param {{ id?: string, name?: string, date?: string | number | null, dateEffective?: string | null }} map
  */
 export function yearOnlyMapDate(map) {
   const raw = String(map?.date ?? '').trim();
   if (/^\d{4}$/.test(raw)) return raw;
+  if (/^\d{4}-\d{2}$/.test(raw)) return formatDisplayDate(raw);
   if (!/^\d{4}-01-01$/.test(raw)) return null;
   if (/\b1 Jan(uary)?\b|-01-01\b/i.test(`${map.id || ''} ${map.name || ''}`) || map.dateEffective === raw) return null;
   return raw.slice(0, 4);
