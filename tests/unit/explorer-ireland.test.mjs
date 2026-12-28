@@ -99,7 +99,7 @@ test('the density tables: each area once, its people those of the printed rows, 
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-26-6.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-28.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
 });
 
@@ -150,6 +150,8 @@ test('1821 and 1831: a printed row is with the parish whose ground it is, not th
     ['1821', 'Clones', 20167], ['1821', 'Inishbofin;Kilgeever', 10243], ['1821', 'Ardoyne;Fennagh;Myshall', 6911],
     // The Commissioners of 1834 divide the same total in another way: 5,218 and 1,491.
     ['1831', 'Killea;Templemore', 5218 + 1491], ['1831', 'Killowen', 928 + 1978],
+    // Aghiart is Ballynakill by another name (note in the 1821 census), and Moony is Mowney alone; Tullow in Rathdown is Tully.
+    ['1821', 'Ballynakill', 1239], ['1831', 'Ballynakill', 1630], ['1831', 'Mowney', 390], ['1831', 'Tully', 1385], ['1821', 'Dunsany', 233], ['1831', 'Dunsany', 291],
   ]) assert.ok(people(census, names).includes(figure), `${census} ${names}`);
   // Parishes joined in one year for a boundary that moved are joined in the other.
   for (const names of ['Ardstraw;Urney', 'Currin;Drummully;Galloon', 'Clogher;Errigal Trough']) for (const census of ['1821', '1831']) assert.deepEqual(at(census, names).map((a) => a.shown), ['yes']);

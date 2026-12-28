@@ -33,7 +33,7 @@ import { MEASURES, baronyName, csvOf, figure, placeName } from './explorer-irela
 /** @typedef {{ census: string, rows: string, area_id: string, map_names: string, land_km2: string, shown: string, matched_by: string }} ParishArea */
 
 const YEARS = [1821, 1831];
-const EDITION = { barony: '2026-12-26-3', parish: '2026-12-26-6' };
+const EDITION = { barony: '2026-12-26-3', parish: '2026-12-28' };
 const SHOWN = ['persons', 'males', 'females', 'families', 'houses_inhabited', 'houses_uninhabited', 'houses_building'];
 const ABSTRACTS = /** @type {Record<number, { title: string, url: string }>} */ ({
   1821: { title: 'Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
@@ -137,7 +137,7 @@ function combined(areas, key, year, places) {
 
 /** The areas the map draws: 339 baronies, 2,422 civil parishes (an id drawn twice is one parish). */
 const DRAWN = { barony: 339, parish: 2422 };
-/** The areas with no figure, as "181 of 2,422 parishes". @param {'barony' | 'parish'} level @param {number} shown @param {string} places */
+/** The areas with no figure, as "179 of 2,422 parishes". @param {'barony' | 'parish'} level @param {number} shown @param {string} places */
 export const blankOf = (level, shown, places) => `${(DRAWN[level] - shown).toLocaleString('en-GB')} of ${DRAWN[level].toLocaleString('en-GB')} ${places}`;
 
 /** @param {number} year @param {'barony' | 'parish'} level @param {string} csv @param {[string, string][]} noteFields */
