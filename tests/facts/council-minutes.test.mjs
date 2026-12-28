@@ -342,6 +342,12 @@ test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 a
   assert.deepEqual([ended('councillor-galway-county', ['1938-04-16', '1942-05-09', '1942-05-30']), ended('councillor-wicklow', ['1942-05-18', '1946-04-08'])], [7, 16]);
 });
 
+test('two George Russells of Limerick No 1 stay two: the T.D. and mayor on the council until 1979, and the member elected that June', () => {
+  const people = json('data/elections/persons/person_registry.json').entities;
+  const holding = (/** @type {string} */ id) => people.filter((/** @type {any} */ p) => p.sourcePersonIds?.includes(id)).map((/** @type {any} */ p) => p.personId);
+  assert.deepEqual(['ei:2309', 'ie:3645', 'ei:3054', 'ie:11638', 'ie:22404'].map(holding), [[100686], [100686], [100686], [100686], [132444]]);
+});
+
 test('councillors joined by name on 28 December 2026 have their terms, and the four left out have none', () => {
   const of = (/** @type {string} */ id) => tenures.filter((/** @type {any} */ t) => t.personId === id);
   const joined = ['131292', '131302', '120884', '118788', '120841', '118791', '119471', '119249', '132176', '132181', '132168', '173761', '103123',
