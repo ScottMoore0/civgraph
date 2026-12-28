@@ -241,12 +241,13 @@ Added 26 December 2026 (owner instruction, stream w68-minute-books). `scripts/in
 - **27 December 2026.** Inishowen Rural District Council, 1915 to 1918; the portreeves, recorders and town clerks of Ardee Corporation from 1769 to 1841 (a portreeve is elected on 23 April and sworn on 29 September: his term runs from one swearing to the next); from 1661 since 28 December 2026 (two portreeves a year until Michaelmas 1713; persons past 943999 go on from 942901); and the commissioner who replaced Leitrim County Council in 1923.
 - **28 December 2026.** Galway County Council from July 1934 to June 2014, and Wicklow County Council from June 1940 to July 1980. After 1950 a record is a name, an office and its dates: no reason is given for a seat lost by disqualification. A member who may be living and is otherwise only a candidate in the results is joined to him only on the owner's answer for that man: 26 so joined on 28 December 2026 (13 of Limerick Corporation, 8 of Galway, 5 of Wicklow), and four left out.
 
-## Drogheda Corporation, 1649 to 1842 (28 December 2026)
+## Drogheda Corporation, 1649 to 1842, and its High Sheriffs, 1877 to 1899 (28 December 2026)
 
 `import_books_offices.py --set drogheda-minutes` (the `drogheda-minutes` step, stream w75-drogheda) loads the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda from the corporation's minutes. Its people are registered from 945001; a person D'Alton's list names keeps his number.
 
 - **One term, one step.** A mayor's or sheriff's term both the minutes and D'Alton have is in this set, with both citations, and not in `county-histories`. D'Alton's terms the minutes contradict stay there with a note: `(not in the minutes)`, `(refused)`, `(excused)`.
 - **Dates.** `startBy` is the year of the election, whose day is in the note. `start` is the day he was sworn, or of an election to a vacancy. An alderman's `start` is his election. Years are counted from 1 January; the citations give both years for January to March before 1752.
+- **High Sheriffs.** From 1877 the council named three men and the Lord Lieutenant appointed one of them; his letter is in the minutes. `startBy` is the day the minutes show him in office, or his year. The High Sheriff of 1883 is also in Thom's directory: his term is in `council-directories.json` and this step dates it. The minutes name none from 1842 to 1876; Thom's directories have those of 1856 and 1858.
 - **Not entered**: those elected who refused, were excused, were not approved or did not serve.
 - **One man or two.** The same name is one person where the gap between two offices is at most six years or the minutes say so; `person_id_confirmed_merges.csv` has the proof.
 

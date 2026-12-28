@@ -1,4 +1,4 @@
-// The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda, 1649 to 1842, from the minutes of its corporation
+// The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda, 1649 to 1842, and its High Sheriffs, 1877 to 1899, from the minutes of its corporation
 // (scripts/ingest/facts/import_books_offices.py --set drogheda-minutes; stream w75-drogheda).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,12 +16,13 @@ const held = (/** @type {string} */ office, /** @type {string} */ year) => tenur
 const who = (/** @type {typeof tenures} */ list) => list.map((t) => names.get(t.personId)).sort();
 
 test('every term has one start, a page of the minutes and a person the register holds', () => {
-  assert.equal(tenures.length, 847);
+  assert.equal(tenures.length, 870);
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.ok(names.has(t.personId), t.id);
-    assert.ok(t.citations.some((c) => /^Minutes of Drogheda Corporation, (\d{1,2} )?([A-Z][a-z]+ )?\d{4}(\/\d{1,4})? \(Louth County Archives, DC_MB_[\d_]+(Part_0[12])?(, p\. 214)?, image \d+[LR]\)$/.test(c.title)), t.id);
+    if (t.id.endsWith(':by-1858')) { assert.match(t.citations[0]?.title || '', /^Thom's Official Directory .*, p\. 1137$/); continue; }   // the minutes name no High Sheriff before 1877
+    assert.ok(t.citations.some((c) => /^Minutes of Drogheda Corporation, (\d{1,2} )?([A-Z][a-z]+ )?\d{4}(\/\d{1,4})? \(Louth County Archives, DC_MB_[\d_]+(Part_0[12])?(, p\. \d+)?, image \d+[LR]?\)$/.test(c.title)), t.id);
     for (const last of [t.end, t.stillInPostOn]) if (last) assert.ok(last >= from(t), t.id);
   }
 });
@@ -83,4 +84,15 @@ test('eleven members of Parliament whom a source names in both posts keep one pa
     assert.deepEqual(offices(member), [], member);
     assert.ok(offices(other).length, other);
   }
+});
+
+test('the High Sheriffs of the town: one for each year from 1877 to 1899, and two in 1884', () => {
+  const thom = json('data/offices/tenures/council-directories.json').tenures.filter((/** @type {any} */ t) => t.officeId === 'high-sheriff-drogheda-town' && from(t) >= '1877');
+  const list = [...tenures.filter((t) => t.officeId === 'high-sheriff-drogheda-town' && from(t) >= '1877'), ...thom].sort((a, b) => from(a).localeCompare(from(b)));
+  assert.deepEqual(list.map((t) => from(t).slice(0, 4)), [...Array.from({ length: 8 }, (_, i) => String(1877 + i)), ...Array.from({ length: 16 }, (_, i) => String(1884 + i))]);
+  // 1883 is in Thom's directory too: one term, with the day the minutes give and both sources
+  assert.deepEqual(thom.map((/** @type {any} */ t) => [t.personId, t.startBy, t.citations.length]), [['918671', '1883-01-01', 3]]);
+  // the sheriff of 1884 was superseded in July; the man appointed for the rest of the year served again in 1891
+  assert.deepEqual(list.filter((t) => t.end || /In place of/.test(t.note || '')).map((t) => [names.get(t.personId), t.end, t.note]),
+    [['John Mangan', '1884-07', 'High Sheriff for 1884'], ['Laurence Branigan', null, 'High Sheriff for 1884 · In place of: John Mangan']]);
 });

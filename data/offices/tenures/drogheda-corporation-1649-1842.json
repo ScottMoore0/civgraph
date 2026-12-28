@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda from April 1649 to October 1842, from the minutes of its corporation (Louth County Archives, DC_MB_1_1 to DC_MB_1_4), read twice, and the High Sheriff of 1899 (DC_MB_001_011). A mayor or sheriff was elected in spring and sworn on 29 September: startBy is the year and the note gives the day of the election; start is the day he was sworn where the minutes have it, or of an election to a vacancy. An alderman sat for life: start is his election, stillInPostOn the last day the books name him, and a death has the day it was reported. The books of 1650 to 1655 are lost but for a few leaves. Those elected who refused, were excused or did not serve are left out. Years are counted from 1 January. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-minutes (w75-drogheda; owner, 28 Dec 2026).",
+ "description": "The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda from April 1649 to October 1842, from the minutes of its corporation (Louth County Archives, DC_MB_1_1 to DC_MB_1_4), and the High Sheriffs of 1877 to 1899 (DC_MB_1_8 to DC_MB_001_011), read twice; the High Sheriff of 1858 is from Thom's directory of 1884. A mayor or sheriff was elected in spring and sworn on 29 September: startBy is the year and the note gives the day of the election; start is the day he was sworn where the minutes have it, or of an election to a vacancy. An alderman sat for life: start is his election, stillInPostOn the last day the books name him, and a death has the day it was reported. The books of 1650 to 1655 are lost but for a few leaves. Those elected who refused, were excused or did not serve are left out. Years are counted from 1 January. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-minutes (w75-drogheda; owner, 28 Dec 2026).",
  "tenures": [
   {
    "id": "alderman-drogheda-corporation:901501:1649-10-05",
@@ -7212,6 +7212,662 @@
      "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_4.pdf",
      "citation": "Minutes of Drogheda Corporation, 14 October 1842, DC_MB_1_4, image 208L",
      "fact": "DC-MB-1-4-208L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945087:by-1858",
+   "personId": "945087",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1858",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1858",
+   "matchedBy": "registered by this step: a name in the directory, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 1137",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "1137",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 1137",
+     "fact": "thom1884-1189@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945081:by-1877-02-01",
+   "personId": "945081",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1877-02-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1877",
+   "matchedBy": "registered by this step: a name in the minutes, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 12 January 1877 (Louth County Archives, DC_MB_1_8_Part_01, p. 70, image 76)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_01.pdf",
+     "page": "70",
+     "citation": "Minutes of Drogheda Corporation, 12 January 1877, DC_MB_1_8_Part_01, p. 70, image 76",
+     "fact": "DC-MB-1-8-Part-01-76@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 February 1877 (Louth County Archives, DC_MB_1_8_Part_01, p. 77, image 83)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_01.pdf",
+     "page": "77",
+     "citation": "Minutes of Drogheda Corporation, 1 February 1877, DC_MB_1_8_Part_01, p. 77, image 83",
+     "fact": "DC-MB-1-8-Part-01-83@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944141:by-1878-01-18",
+   "personId": "944141",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1878-01-18",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1878",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 18 January 1878 (Louth County Archives, DC_MB_1_8_Part_01, p. 172, image 178)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_01.pdf",
+     "page": "172",
+     "citation": "Minutes of Drogheda Corporation, 18 January 1878, DC_MB_1_8_Part_01, p. 172, image 178",
+     "fact": "DC-MB-1-8-Part-01-178@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945082:by-1879-01-01",
+   "personId": "945082",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1879-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1879",
+   "matchedBy": "registered by this step: a name in the minutes, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1879 (Louth County Archives, DC_MB_1_8_Part_01, p. 263, image 271)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_01.pdf",
+     "page": "263",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1879, DC_MB_1_8_Part_01, p. 263, image 271",
+     "fact": "DC-MB-1-8-Part-01-271@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918686:by-1880",
+   "personId": "918686",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1880",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1880",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 12 December 1879 (Louth County Archives, DC_MB_1_8_Part_02, p. 439, image 14)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_02.pdf",
+     "page": "439",
+     "citation": "Minutes of Drogheda Corporation, 12 December 1879, DC_MB_1_8_Part_02, p. 439, image 14",
+     "fact": "DC-MB-1-8-Part-02-14@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1881 (Louth County Archives, DC_MB_1_8_Part_02, p. 603, image 180)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_02.pdf",
+     "page": "603",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1881, DC_MB_1_8_Part_02, p. 603, image 180",
+     "fact": "DC-MB-1-8-Part-02-180@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945083:by-1881-01-01",
+   "personId": "945083",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1881-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1881",
+   "matchedBy": "registered by this step: a name in the minutes, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1881 (Louth County Archives, DC_MB_1_8_Part_02, p. 603, image 180)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_02.pdf",
+     "page": "603",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1881, DC_MB_1_8_Part_02, p. 603, image 180",
+     "fact": "DC-MB-1-8-Part-02-180@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918673:by-1882",
+   "personId": "918673",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1882",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1882",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 20 December 1881 (Louth County Archives, DC_MB_1_8_Part_02, p. 763, image 340)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_02.pdf",
+     "page": "763",
+     "citation": "Minutes of Drogheda Corporation, 20 December 1881, DC_MB_1_8_Part_02, p. 763, image 340",
+     "fact": "DC-MB-1-8-Part-02-340@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1883 (Louth County Archives, DC_MB_1_8_Part_03, p. 917, image 72)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_8_Part_03.pdf",
+     "page": "917",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1883, DC_MB_1_8_Part_03, p. 917, image 72",
+     "fact": "DC-MB-1-8-Part-03-72@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918676:by-1884-01-01",
+   "personId": "918676",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1884-01-01",
+   "end": "1884-07",
+   "endPrecision": "month",
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1884",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 14 December 1883 (Louth County Archives, DC_MB_1_9_Part_01, p. 24, image 39R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "24",
+     "citation": "Minutes of Drogheda Corporation, 14 December 1883, DC_MB_1_9_Part_01, p. 24, image 39R",
+     "fact": "DC-MB-1-9-Part-01-39R@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1884 (Louth County Archives, DC_MB_1_9_Part_01, p. 27, image 41L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "27",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1884, DC_MB_1_9_Part_01, p. 27, image 41L",
+     "fact": "DC-MB-1-9-Part-01-41L@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 18 July 1884 (Louth County Archives, DC_MB_1_9_Part_01, p. 83, image 69L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "83",
+     "citation": "Minutes of Drogheda Corporation, 18 July 1884, DC_MB_1_9_Part_01, p. 83, image 69L",
+     "fact": "DC-MB-1-9-Part-01-69L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918682:by-1884-09-12",
+   "personId": "918682",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1884-09-12",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1884 · In place of: John Mangan",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 12 September 1884 (Louth County Archives, DC_MB_1_9_Part_01, p. 97, image 76L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "97",
+     "citation": "Minutes of Drogheda Corporation, 12 September 1884, DC_MB_1_9_Part_01, p. 97, image 76L",
+     "fact": "DC-MB-1-9-Part-01-76L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944129:by-1885",
+   "personId": "944129",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1885",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1885",
+   "matchedBy": "the person Civgraph holds: the same full name and address in the minutes of the same corporation, July 1884 and November 1886",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 12 December 1884 (Louth County Archives, DC_MB_1_9_Part_01, p. 129, image 92L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "129",
+     "citation": "Minutes of Drogheda Corporation, 12 December 1884, DC_MB_1_9_Part_01, p. 129, image 92L",
+     "fact": "DC-MB-1-9-Part-01-92L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945084:by-1886",
+   "personId": "945084",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1886",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1886",
+   "matchedBy": "registered by this step: a name in the minutes, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 11 December 1885 (Louth County Archives, DC_MB_1_9_Part_01, p. 244, image 151R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "244",
+     "citation": "Minutes of Drogheda Corporation, 11 December 1885, DC_MB_1_9_Part_01, p. 244, image 151R",
+     "fact": "DC-MB-1-9-Part-01-151R@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944086:by-1887",
+   "personId": "944086",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1887",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1887",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 15 December 1886 (Louth County Archives, DC_MB_1_9_Part_01, p. 373, image 216L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_01.pdf",
+     "page": "373",
+     "citation": "Minutes of Drogheda Corporation, 15 December 1886, DC_MB_1_9_Part_01, p. 373, image 216L",
+     "fact": "DC-MB-1-9-Part-01-216L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918683:by-1888",
+   "personId": "918683",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1888",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1888",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 12 December 1887 (Louth County Archives, DC_MB_1_9_Part_02, p. 516, image 21R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_02.pdf",
+     "page": "516",
+     "citation": "Minutes of Drogheda Corporation, 12 December 1887, DC_MB_1_9_Part_02, p. 516, image 21R",
+     "fact": "DC-MB-1-9-Part-02-21R@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1889 (Louth County Archives, DC_MB_1_9_Part_02, p. 658, image 92R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_02.pdf",
+     "page": "658",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1889, DC_MB_1_9_Part_02, p. 658, image 92R",
+     "fact": "DC-MB-1-9-Part-02-92R@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944105:by-1889-01-01",
+   "personId": "944105",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1889-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1889",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1889 (Louth County Archives, DC_MB_1_9_Part_02, p. 658, image 92R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_02.pdf",
+     "page": "658",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1889, DC_MB_1_9_Part_02, p. 658, image 92R",
+     "fact": "DC-MB-1-9-Part-02-92R@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918693:by-1890-01-01",
+   "personId": "918693",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1890-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1890",
+   "matchedBy": "the person Civgraph holds: the same name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 18 December 1889 (Louth County Archives, DC_MB_1_9_Part_02, p. 811, image 169L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_02.pdf",
+     "page": "811",
+     "citation": "Minutes of Drogheda Corporation, 18 December 1889, DC_MB_1_9_Part_02, p. 811, image 169L",
+     "fact": "DC-MB-1-9-Part-02-169L@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1890 (Louth County Archives, DC_MB_1_9_Part_02, p. 815, image 171L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_9_Part_02.pdf",
+     "page": "815",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1890, DC_MB_1_9_Part_02, p. 815, image 171L",
+     "fact": "DC-MB-1-9-Part-02-171L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918682:by-1891-01-01",
+   "personId": "918682",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1891-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1891",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1891 (Louth County Archives, DC_MB_1_10_Part_01, p. 27, image 17L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "27",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1891, DC_MB_1_10_Part_01, p. 27, image 17L",
+     "fact": "DC-MB-1-10-Part-01-17L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944619:by-1892-01-01",
+   "personId": "944619",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1892-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1892",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 16 December 1891 (Louth County Archives, DC_MB_1_10_Part_01, p. 178, image 92R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "178",
+     "citation": "Minutes of Drogheda Corporation, 16 December 1891, DC_MB_1_10_Part_01, p. 178, image 92R",
+     "fact": "DC-MB-1-10-Part-01-92R@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1892 (Louth County Archives, DC_MB_1_10_Part_01, p. 181, image 94L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "181",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1892, DC_MB_1_10_Part_01, p. 181, image 94L",
+     "fact": "DC-MB-1-10-Part-01-94L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944620:by-1893-01-02",
+   "personId": "944620",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1893-01-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1893",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 2 January 1893 (Louth County Archives, DC_MB_1_10_Part_01, p. 305, image 156L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "305",
+     "citation": "Minutes of Drogheda Corporation, 2 January 1893, DC_MB_1_10_Part_01, p. 305, image 156L",
+     "fact": "DC-MB-1-10-Part-01-156L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:918684:by-1894",
+   "personId": "918684",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1894",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1894",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 20 December 1893 (Louth County Archives, DC_MB_1_10_Part_01, p. 456, image 231R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "456",
+     "citation": "Minutes of Drogheda Corporation, 20 December 1893, DC_MB_1_10_Part_01, p. 456, image 231R",
+     "fact": "DC-MB-1-10-Part-01-231R@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945085:by-1895-01-01",
+   "personId": "945085",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1895-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1895",
+   "matchedBy": "registered by this step: a name in the minutes, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 19 December 1894 (Louth County Archives, DC_MB_1_10_Part_01, p. 596, image 301R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "596",
+     "citation": "Minutes of Drogheda Corporation, 19 December 1894, DC_MB_1_10_Part_01, p. 596, image 301R",
+     "fact": "DC-MB-1-10-Part-01-301R@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1895 (Louth County Archives, DC_MB_1_10_Part_01, p. 600, image 303R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_01.pdf",
+     "page": "600",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1895, DC_MB_1_10_Part_01, p. 600, image 303R",
+     "fact": "DC-MB-1-10-Part-01-303R@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944020:by-1896-01-01",
+   "personId": "944020",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1896-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1896",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1896 (Louth County Archives, DC_MB_1_10_Part_02, p. 746, image 21R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_02.pdf",
+     "page": "746",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1896, DC_MB_1_10_Part_02, p. 746, image 21R",
+     "fact": "DC-MB-1-10-Part-02-21R@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:944134:by-1897-01-01",
+   "personId": "944134",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1897-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1897",
+   "matchedBy": "the person Civgraph holds: the same full name, a member of the same corporation in that year",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1897 (Louth County Archives, DC_MB_1_10_Part_02, p. 877, image 86L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_02.pdf",
+     "page": "877",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1897, DC_MB_1_10_Part_02, p. 877, image 86L",
+     "fact": "DC-MB-1-10-Part-02-86L@w75-drogheda"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-drogheda-town:945086:by-1898-01-01",
+   "personId": "945086",
+   "officeId": "high-sheriff-drogheda-town",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1898-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1898",
+   "matchedBy": "registered by this step: a name in the minutes, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 1 January 1898 (Louth County Archives, DC_MB_1_10_Part_02, p. 1010, image 152R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_10_Part_02.pdf",
+     "page": "1010",
+     "citation": "Minutes of Drogheda Corporation, 1 January 1898, DC_MB_1_10_Part_02, p. 1010, image 152R",
+     "fact": "DC-MB-1-10-Part-02-152R@w75-drogheda"
     }
    ]
   },

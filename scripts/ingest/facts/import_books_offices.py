@@ -24,9 +24,10 @@ the Calendar of Ancient Records of Dublin, Caulfield's council books of Cork (18
 Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of Clare, Limerick, Sligo, Waterford and Westmeath, from the lists printed
 in nine county and town histories. The same rule of names. Run it after old-mayors and council-directories.
 
---set drogheda-minutes (w75-drogheda): the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda, April 1649 to October 1842, from the
-minutes of its corporation, each term with D'Alton's entry of the same year where he has one. A mayor's or sheriff's term D'Alton and the minutes
-both have is in this set and not in county-histories, and a person D'Alton names keeps his number (registerKey). Run it after county-histories.
+--set drogheda-minutes (w75-drogheda): the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda, April 1649 to October 1842, and its High
+Sheriffs of 1877 to 1899, from the minutes of its corporation (one of 1858 from Thom's directory), each term with D'Alton's entry of the same year where he has one. A mayor's or sheriff's term D'Alton and the minutes
+both have is in this set and not in county-histories, and a person D'Alton names keeps his number (registerKey). The High Sheriff of 1883 is in the directories' file: his
+term gets the day and the pages of the minutes there. Run it after county-histories and after the steps that write council-directories.json.
 
 --set belfast-gazette (w68-gazette): the appointments printed in the Belfast Gazette, 1922 to 2026: ministers and parliamentary secretaries,
 lord and vice lieutenants, high sheriffs, senators and judges of Northern Ireland. Its rows are in the repository,
@@ -145,7 +146,7 @@ SETS = {
         'tag': '@w75-drogheda',
         'description': (
             'The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda from April 1649 to October 1842, from the minutes of its corporation '
-            '(Louth County Archives, DC_MB_1_1 to DC_MB_1_4), read twice, and the High Sheriff of 1899 (DC_MB_001_011). A mayor or sheriff was elected in '
+            '(Louth County Archives, DC_MB_1_1 to DC_MB_1_4), and the High Sheriffs of 1877 to 1899 (DC_MB_1_8 to DC_MB_001_011), read twice; the High Sheriff of 1858 is from Thom\'s directory of 1884. A mayor or sheriff was elected in '
             'spring and sworn on 29 September: startBy is the year and the note gives the day of the election; start is the day he was sworn where the '
             'minutes have it, or of an election to a vacancy. An alderman sat for life: start is his election, stillInPostOn the last day the books name '
             'him, and a death has the day it was reported. The books of 1650 to 1655 are lost but for a few leaves. Those elected who refused, were excused '
