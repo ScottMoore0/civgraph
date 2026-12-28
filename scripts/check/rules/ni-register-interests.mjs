@@ -318,7 +318,7 @@ function loadBrowseRegisterInterestItems(browse) {
 
 /** @param {unknown} value */
 function sortableRegisterDate(value) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) ? String(value) : '';
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(String(value || '')) ? String(value) : ''; // An edition may print its month only.
 }
 
 /**
