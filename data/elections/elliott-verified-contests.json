@@ -1,14 +1,15 @@
 {
  "schemaVersion": 1,
- "description": "Parliament of Northern Ireland contests whose first-preference figures have been read from Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and agreed with Civgraph. Used by scripts/build-election-provenance.mjs to mark the Elliott citation checked. A contest appears only if every compared figure matched; the Queen's University contests of 1949, 1953 and 1958 are corrected in data/elections/corrections/source-checked-fixes.json (batch elliott-qub-2026-10-31) and are not listed here.",
+ "description": "Parliament of Northern Ireland contests whose results have been read from Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and agreed with Civgraph. Used by scripts/build/build-election-provenance.mjs to mark the Elliott citation checked, with the printed page. A contest appears only if every compared figure matched. Not listed: contests corrected from the volume in data/elections/corrections/source-checked-fixes.json (the Queen's University contests of 1949, 1953 and 1958, and batch elliott-1921-72-2026-12-28), and three where the volume and Civgraph differ (Queen's University 1945, Central Armagh 1962, and the date of the South Londonderry by-election of 1933).",
  "provenance": {
-  "method": "First preferences in Civgraph's source files compared with the volume's results pages (multi-member seats 1921 and 1925, Queen's University 1921-62); each contest's figures also add up to the volume's printed total.",
-  "checked": "2026-10-31",
-  "note": "The volume is in copyright and is not in this repository. Only the fact of agreement is recorded here, never a figure from it. Down 1921 and Fermanagh and Tyrone 1921 and 1925 agree on the valid poll only and are not listed; the single-member seats 1929-69 have not been compared."
+  "method": "Every candidate, first preference, electorate, member returned, unopposed return and by-election date in Civgraph compared with the volume's results pages (pp. 2-86), read from page images; for the multi-member seats every count too. Each printed majority, and each count's total, was worked out again from the figures read.",
+  "checked": "2026-12-28",
+  "note": "The volume is in copyright and is not in this repository. Only the fact of agreement and the page are recorded here, never a figure from it. figuresAgreed counts first preferences; an unopposed return has none. Party labels are not compared here."
  },
  "counts": {
-  "contests": 20,
-  "figuresAgreed": 127
+  "contests": 570,
+  "figuresAgreed": 811,
+  "unopposed": 252
  },
  "records": [
   {
@@ -16,6 +17,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Antrim",
+   "page": 10,
    "figuresAgreed": 9
   },
   {
@@ -23,6 +25,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Armagh",
+   "page": 12,
    "figuresAgreed": 5
   },
   {
@@ -30,6 +33,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Belfast East",
+   "page": 2,
    "figuresAgreed": 7
   },
   {
@@ -37,6 +41,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Belfast North",
+   "page": 4,
    "figuresAgreed": 7
   },
   {
@@ -44,6 +49,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Belfast South",
+   "page": 6,
    "figuresAgreed": 7
   },
   {
@@ -51,13 +57,31 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Belfast West",
+   "page": 8,
    "figuresAgreed": 8
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1921-05-24/down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1921-05-24",
+   "constituency": "Down",
+   "page": 14,
+   "figuresAgreed": 11
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1921-05-24/fermanagh-and-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1921-05-24",
+   "constituency": "Fermanagh and Tyrone",
+   "page": 16,
+   "figuresAgreed": 11
   },
   {
    "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1921-05-24/londonderry.json",
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Londonderry",
+   "page": 18,
    "figuresAgreed": 7
   },
   {
@@ -65,6 +89,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1921-05-24",
    "constituency": "Queen's University of Belfast",
+   "page": 20,
    "figuresAgreed": 5
   },
   {
@@ -72,6 +97,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Antrim",
+   "page": 11,
    "figuresAgreed": 8
   },
   {
@@ -79,6 +105,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Armagh",
+   "page": 13,
    "figuresAgreed": 5
   },
   {
@@ -86,6 +113,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Belfast East",
+   "page": 3,
    "figuresAgreed": 6
   },
   {
@@ -93,6 +121,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Belfast North",
+   "page": 5,
    "figuresAgreed": 6
   },
   {
@@ -100,6 +129,7 @@
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Belfast South",
+   "page": 7,
    "figuresAgreed": 6
   },
   {
@@ -107,49 +137,4692 @@
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Belfast West",
+   "page": 9,
    "figuresAgreed": 7
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1925-04-03/down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1925-04-03",
+   "constituency": "Down",
+   "page": 15,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1925-04-03/fermanagh-and-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1925-04-03",
+   "constituency": "Fermanagh and Tyrone",
+   "page": 17,
+   "figuresAgreed": 10
   },
   {
    "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1925-04-03/londonderry.json",
    "body": "parliament-of-northern-ireland",
    "date": "1925-04-03",
    "constituency": "Londonderry",
+   "page": 19,
    "figuresAgreed": 6
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1925-04-03/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1925-04-03",
+   "constituency": "Queen's University of Belfast",
+   "page": 21,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1925-11-06/belfast-south.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1925-11-06",
+   "constituency": "Belfast South",
+   "page": 31,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1925-11-25/armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1925-11-25",
+   "constituency": "Armagh",
+   "page": 31,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
   },
   {
    "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/queens-university-of-belfast.json",
    "body": "parliament-of-northern-ireland",
    "date": "1929-05-22",
    "constituency": "Queen's University of Belfast",
+   "page": 22,
    "figuresAgreed": 5
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1929-05-22",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1930-11-10/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1930-11-10",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
   },
   {
    "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/queens-university-of-belfast.json",
    "body": "parliament-of-northern-ireland",
    "date": "1933-11-30",
    "constituency": "Queen's University of Belfast",
+   "page": 23,
    "figuresAgreed": 5
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1933-11-30",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1934-06-04/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1934-06-04",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1935-03-22/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1935-03-22",
+   "constituency": "Queen's University of Belfast",
+   "page": 31,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-04-02/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1937-04-02",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-07/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1937-05-07",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-15/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1937-05-15",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-27/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1937-05-27",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 2
   },
   {
    "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/queens-university-of-belfast.json",
    "body": "parliament-of-northern-ireland",
    "date": "1938-02-09",
    "constituency": "Queen's University of Belfast",
+   "page": 24,
    "figuresAgreed": 6
   },
   {
-   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/queens-university-of-belfast.json",
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-02-09",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-09-29/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-09-29",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-12-05/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1938-12-05",
+   "constituency": "Queen's University of Belfast",
+   "page": 31,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1939-04-27/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1939-04-27",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1939-11-10/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1939-11-10",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1941-03-15/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1941-03-15",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1941-03-27/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1941-03-27",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1941-07-02/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1941-07-02",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1941-12-03/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1941-12-03",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1942-10-19/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1942-10-19",
+   "constituency": "Queen's University of Belfast",
+   "page": 31,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1942-11-06/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1942-11-06",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1943-07-02/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1943-07-02",
+   "constituency": "Queen's University of Belfast",
+   "page": 31,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1943-08-11/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1943-08-11",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1943-08-26/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1943-08-26",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1944-12-13/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1944-12-13",
+   "constituency": "Queen's University of Belfast",
+   "page": 31,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-04-12/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-04-12",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-04-19/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-04-19",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-04-19/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-04-19",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/antrim-borough.json",
    "body": "parliament-of-northern-ireland",
    "date": "1945-06-14",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-06-14",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-10-15/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1945-10-15",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1946-08-22/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1946-08-22",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1946-11-07/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1946-11-07",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1947-06-27/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1947-06-27",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1948-04-20/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1948-04-20",
    "constituency": "Queen's University of Belfast",
-   "figuresAgreed": 7
+   "page": 31,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1948-08-16/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1948-08-16",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-02-10",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-10-24/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-10-24",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-11-15/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-11-15",
+   "constituency": "Queen's University of Belfast",
+   "page": 32,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-11-29/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1949-11-29",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1950-01-20/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1950-01-20",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1950-04-04/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1950-04-04",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1950-10-31/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1950-10-31",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1950-12-06/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1950-12-06",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-02-02/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1951-02-02",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-06-18/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1951-06-18",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-12-10/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1951-12-10",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1953-10-22",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1954-05-08/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1954-05-08",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1955-10-15/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1955-10-15",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1955-11-15/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1955-11-15",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1956-11-23/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1956-11-23",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1956-12-04/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1956-12-04",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1958-03-20",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1959-03-05/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1959-03-05",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1959-05-28/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1959-05-28",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1960-02-05/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1960-02-05",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1960-02-16/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1960-02-16",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1960-07-09/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1960-07-09",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1960-11-29/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1960-11-29",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1961-04-20/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1961-04-20",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1961-11-22/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1961-11-22",
+   "constituency": "Queen's University of Belfast",
+   "page": 32,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 0,
+   "unopposed": true
   },
   {
    "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/queens-university-of-belfast.json",
    "body": "parliament-of-northern-ireland",
    "date": "1962-05-31",
    "constituency": "Queen's University of Belfast",
+   "page": 29,
    "figuresAgreed": 5
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-05-31",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-12-06/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1962-12-06",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1964-05-09/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1964-05-09",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1964-06-30/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1964-06-30",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1964-12-03/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1964-12-03",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-06-19/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-06-19",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "Queen's University of Belfast",
+   "page": 30,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1965-11-25",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1966-11-23/queens-university-of-belfast.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1966-11-23",
+   "constituency": "Queen's University of Belfast",
+   "page": 32,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1967-05-25/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1967-05-25",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1968-03-22/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1968-03-22",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1968-05-16/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1968-05-16",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1968-11-06/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1968-11-06",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/antrim-borough.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Antrim Borough",
+   "page": 51,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/ards.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Ards",
+   "page": 64,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/bangor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Bangor",
+   "page": 65,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-ballynafeigh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Ballynafeigh",
+   "page": 35,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-bloomfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Bloomfield",
+   "page": 36,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-central.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Central",
+   "page": 37,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-clifton.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Clifton",
+   "page": 38,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-cromac.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Cromac",
+   "page": 39,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-dock.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Dock",
+   "page": 40,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-duncairn.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Duncairn",
+   "page": 41,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-falls.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Falls",
+   "page": 42,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-oldpark.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Oldpark",
+   "page": 43,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-pottinger.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Pottinger",
+   "page": 44,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-shankill.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Shankill",
+   "page": 46,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-victoria.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Victoria",
+   "page": 47,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-willowfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Willowfield",
+   "page": 48,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-windsor.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Windsor",
+   "page": 49,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-woodvale.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Belfast Woodvale",
+   "page": 50,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/carrick.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Carrick",
+   "page": 53,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/central-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Central Armagh",
+   "page": 60,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/city-of-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "City of Londonderry",
+   "page": 77,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/east-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "East Down",
+   "page": 66,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/east-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "East Tyrone",
+   "page": 82,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/enniskillen.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Enniskillen",
+   "page": 74,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/foyle.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Foyle",
+   "page": 78,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/iveagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Iveagh",
+   "page": 67,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/lagan-valley.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Lagan Valley",
+   "page": 68,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/larkfield.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Larkfield",
+   "page": 54,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/larne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Larne",
+   "page": 55,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/lisnaskea.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Lisnaskea",
+   "page": 75,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Mid Antrim",
+   "page": 56,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Mid Armagh",
+   "page": 61,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Mid Down",
+   "page": 69,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Mid Londonderry",
+   "page": 79,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Mid Tyrone",
+   "page": 83,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mourne.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Mourne",
+   "page": 70,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/newtownabbey.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "Newtownabbey",
+   "page": 57,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "North Antrim",
+   "page": 58,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "North Armagh",
+   "page": 62,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "North Down",
+   "page": 71,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "North Londonderry",
+   "page": 80,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "North Tyrone",
+   "page": 84,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-armagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "South Armagh",
+   "page": 63,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "South Down",
+   "page": 72,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-fermanagh.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "South Fermanagh",
+   "page": 76,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-londonderry.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "South Londonderry",
+   "page": 81,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "South Tyrone",
+   "page": 85,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/west-down.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "West Down",
+   "page": 73,
+   "figuresAgreed": 2
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/west-tyrone.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1969-02-24",
+   "constituency": "West Tyrone",
+   "page": 86,
+   "figuresAgreed": 0,
+   "unopposed": true
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1970-04-16/bannside.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1970-04-16",
+   "constituency": "Bannside",
+   "page": 52,
+   "figuresAgreed": 3
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1970-04-16/south-antrim.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1970-04-16",
+   "constituency": "South Antrim",
+   "page": 59,
+   "figuresAgreed": 4
+  },
+  {
+   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1970-11-12/belfast-st-annes.json",
+   "body": "parliament-of-northern-ireland",
+   "date": "1970-11-12",
+   "constituency": "Belfast St Anne's",
+   "page": 45,
+   "figuresAgreed": 3
   }
  ]
 }

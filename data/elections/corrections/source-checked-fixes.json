@@ -125,7 +125,8 @@
     "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
     "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
     "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026).",
-    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own."
+    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own.",
+    "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and one electorate (Enniskillen, 1969), put right where Elliott's volume and Walker's print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026."
   },
   "records": [
     {
@@ -486908,6 +486909,308 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1923-05-02/belfast-west.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 31",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 47",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Philip James Woods": 1
+      },
+      "reason": "Philip James Woods's votes were shown as 25,761. Elliott (p. 31) and Walker (p. 47) both print 27,219.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Philip James Woods",
+          "set": {
+            "Candidate_First_Pref_Votes": "27219.00",
+            "Total_Votes": "27219.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-dock.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 40",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 56",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Harry Midgley": 1
+      },
+      "reason": "Harry Midgley's votes were shown as 1,943. Elliott (p. 40) and Walker (p. 56) both print 1,923.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Harry Midgley",
+          "set": {
+            "Candidate_First_Pref_Votes": "1923.00",
+            "Total_Votes": "1923.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-willowfield.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 48",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 56",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Arthur Black": 1
+      },
+      "reason": "Arthur Black's votes were shown as 7,615. Elliott (p. 48) and Walker (p. 56) both print 7,616.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Arthur Black",
+          "set": {
+            "Candidate_First_Pref_Votes": "7616.00",
+            "Total_Votes": "7616.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-woodvale.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 50",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 50",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@John William Nixon": 1
+      },
+      "reason": "John William Nixon's votes were shown as 9,904. Elliott (p. 50) and Walker (p. 50) both print 9,094.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John William Nixon",
+          "set": {
+            "Candidate_First_Pref_Votes": "9094.00",
+            "Total_Votes": "9094.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/city-of-londonderry.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 77",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 53",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@C. G. Millar": 1
+      },
+      "reason": "C. G. Millar's votes were shown as 2,214. Elliott (p. 77) and Walker (p. 53) both print 2,124.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "C. G. Millar",
+          "set": {
+            "Candidate_First_Pref_Votes": "2124.00",
+            "Total_Votes": "2124.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/north-tyrone.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 84",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 65",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Thomas Lyons": 1
+      },
+      "reason": "Thomas Lyons's votes were shown as 8,107. Elliott (p. 84) and Walker (p. 65) both print 8,017.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas Lyons",
+          "set": {
+            "Candidate_First_Pref_Votes": "8017.00",
+            "Total_Votes": "8017.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mid-tyrone.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 83",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 65",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "candidates@Robert Alexander Campbell": 2
+      },
+      "reason": "The Unionist candidate was Robert Alexander Campbell, not F. G. Patterson, who stood in South Fermanagh at the same election. Elliott (p. 83) prints R. A. Campbell and Walker (p. 65) Robert Alexander Campbell. The row gets an id of its own.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "1518911",
+          "set": {
+            "Firstname": "Robert Alexander",
+            "Surname": "Campbell",
+            "candidateName": "Robert Alexander Campbell",
+            "Candidate_Id": "19490013"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-tyrone.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 84",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 57",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "candidates@T. Elliott": 1
+      },
+      "reason": "The Independent Unionist candidate's surname was spelled Elliot. Elliott (p. 84) and Walker (p. 57) both print Elliott.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "11205474",
+          "set": {
+            "Firstname": "T.",
+            "Surname": "Elliott",
+            "candidateName": "T. Elliott"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/enniskillen.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 74",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 80",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "The electorate was not shown. Elliott (p. 74) and Walker (p. 80) both print 11,695.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "11695"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), p. 74; the same figure in B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (1992), p. 80"
         }
       ]
     }

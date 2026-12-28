@@ -153,7 +153,7 @@ const CHECK = process.argv.includes('--check');
  * @typedef {{ id?: string, title: string, publisher?: string, url?: string, archiveUrl?: string, kind?: string, editor?: string,
  *   year?: number | string, rules?: VolumeRule[] }} Volume
  */
-/** A contest read against a volume. @typedef {{ file?: string, status?: string, figuresAgreed?: number }} VerifiedRecord */
+/** A contest read against a volume. @typedef {{ file?: string, status?: string, figuresAgreed?: number, page?: number, unopposed?: boolean }} VerifiedRecord */
 /**
  * A record of the corrections overlays (data/elections/corrections/*.json): each file's records carry the fields its
  * overlay reads.
@@ -482,8 +482,8 @@ function bibliographyLayer() {
       "Richard Holohan's result and Denis Gorey's final count restored from this volume (p. 126); the Wikipedia table lost them");
   }
 
-  // Elliott, Northern Ireland Parliamentary Election Results 1921-1972: contests whose first
-  // preferences were read from the volume and agreed (data/elections/elliott-verified-contests.json).
+  // Elliott, Northern Ireland Parliamentary Election Results 1921-1972: contests whose results
+  // were read from the volume and agreed (data/elections/elliott-verified-contests.json).
   /** @type {Map<string, string>} */
   const elliottChecked = new Map();
   const elliottVolume = (doc.volumes ?? []).find((v) => v.id === 'elliott-1921-72');
@@ -494,9 +494,9 @@ function bibliographyLayer() {
   if (existsSync(ELLIOTT_VERIFIED)) {
     for (const r of /** @type {{ records?: VerifiedRecord[] }} */ (readJson(ELLIOTT_VERIFIED)).records ?? []) {
       // a missing count compares as none
-      if (r.file && /** @type {number} */ (r.figuresAgreed) > 0) {
+      if (r.file && (r.unopposed || /** @type {number} */ (r.figuresAgreed) > 0)) {
         elliottChecked.set(String(r.file).replace('data/elections-source/data/elections/', ''),
-          `${r.figuresAgreed} figure(s) read from the volume and agreed with ours`);
+          `${r.unopposed ? 'unopposed return' : `${r.figuresAgreed} figure(s)`} read from the volume (p. ${r.page}) and agreed with ours`);
       }
     }
   }
