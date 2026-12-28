@@ -36,6 +36,10 @@ export const RENAMED_ELECTION_DATES = [
   // period; it closed on 19 September 2018 (the Petition Officer's notice of its outcome, 20
   // September 2018; owner, 23 Dec 2026).
   ['house-of-commons-of-the-united-kingdom', '2018-08-29', '2018-09-19'],
+  // The Seanad by-election of 2001 was filed under the start of the winner's membership in the
+  // Oireachtas member list; the poll was on 18 December (the official result volume, p. 73; The
+  // Irish Times, 19 December 2001).
+  ['seanad-eireann', '2001-12-20', '2001-12-18'],
 ];
 
 // Elections filed under another body, which changed their keys: old links keep working.

@@ -151,3 +151,20 @@ test('the 2018 North Antrim recall petition is filed under 19 September, and eve
   assert.ok(slugs.length >= 3, `${slugs.length} published slugs`);
   for (const old of slugs) assert.ok(['', '-north-antrim', '-overall-results'].includes(resolveElectionSlugAlias(old).slice(slug.length)) && resolveElectionSlugAlias(old).startsWith(slug), old);
 });
+
+test('the Seanad by-election of 2001 is filed under its poll, 18 December, and every old address of it answers', () => {
+  const [oldKey, key] = ['seanad-eireann__2001-12-20', 'seanad-eireann__2001-12-18'];
+  const [oldSlug, slug] = [oldKey.replace('__', '-'), key.replace('__', '-')];
+  assert.deepEqual(readdirSync(path.join(SOURCE, 'seanad-eireann')).filter((d) => d.startsWith('2001-12')), ['2001-12-18']);
+  for (const query of ['', '&contest=agricultural-panel']) {
+    assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${oldKey}${query}`))?.headers.get('Location'), `https://civgraph.net/_api/elections?key=${key}${query}`);
+  }
+  for (const dir of ['elections-test2', 'election-provenance', 'elections-test2-summaries']) assert.equal(renamedElectionUrl([dir, `${oldKey}.json`]), `/render/metadata/${dir}/${key}.json`);
+  const contest = parseElectionsRoute(`/elections/${oldSlug}/agricultural-panel/`);
+  assert.deepEqual([contest.view, contest.election, contest.contest], ['contest', slug, 'agricultural-panel']);
+  assert.equal(resolveElectionSourceSlugAlias(`election-source-${oldSlug}`), `election-source-${slug}`);
+  const ledger = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections', 'published-graph-ids.json'), 'utf8')).ids;
+  const slugs = Object.entries({ ...ledger.contest, ...ledger.election }).map(([id, s]) => String(s === '=' ? id : s)).filter((s) => s.startsWith(oldSlug));
+  assert.ok(slugs.length >= 3, `${slugs.length} published slugs`);
+  for (const old of slugs) assert.ok(['', '-agricultural-panel', '-overall-results'].includes(resolveElectionSlugAlias(old).slice(slug.length)) && resolveElectionSlugAlias(old).startsWith(slug), old);
+});

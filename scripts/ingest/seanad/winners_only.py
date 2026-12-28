@@ -16,6 +16,9 @@ accept, the IrelandElection.com winner is that member (accept-without-ie-id: and
 IrelandElection.com gives him is another man's, so it is not carried); unjoined, written from IrelandElection.com
 with no member code; not-seated, an Oireachtas record that is not a winner of that contest, a
 second or misnamed record of another member); anything left unsettled FAILs the build.
+
+Put right by hand since, and undone by a new run: the by-election of 2001 is filed under its poll,
+18 December, not the start of the membership (20 December).
 """
 from __future__ import annotations
 
