@@ -520,6 +520,8 @@ test('Wicklow County Council 1899 to 1925, read twice: seats, ends and last meet
   assert.deepEqual(terms(only('E. N. Wynne'), 'secretary'), [['1899-05-18', '1913-11-17', 'resigned', '68']]);
   // members the first reading missed
   for (const [n, from] of [["Pierce O'Mahony", '1902-01-13'], ['Myles Healy', '1909-08-23'], ['William Halligan', '1917-06-08'], ['Andrew Kinsella', '1920-08-16'], ["Felix O'Rafferty", '1920-08-16']]) assert.equal(terms(only(n), 'councillor')[0][0], from, n);
-  // one entry each: these sat through the elections, or came back from the same home
-  for (const n of ['Edmond C. Walsh', 'Joseph Dunne', 'Michael Kelly', 'John J. Reilly', 'Michael Fleming', 'Morgan Travers']) only(n);
+  // one entry each: these sat through the elections without a break
+  for (const n of ['Edmond C. Walsh', 'Joseph Dunne', 'Michael Kelly', 'John J. Reilly']) only(n);
+  // came back after five years and two: two entries each
+  for (const n of ['Michael Fleming', 'Morgan Travers']) assert.equal(by(n).length, 2, n);
 });
