@@ -281,3 +281,13 @@ test('Wicklow: sixteen seats were lost by disqualification in 1942 and 1946, and
   assert.equal(out.filter((t) => t.officeId === 'councillor-wicklow').length, 16);
   assert.ok(out.every((t) => (t.end || '9') < '1950' && t.endedBy == null));
 });
+
+test('councillors joined by name on 28 December 2026 have their terms, and the four left out have none', () => {
+  const of = (/** @type {string} */ id) => tenures.filter((/** @type {any} */ t) => t.personId === id);
+  const joined = ['131292', '131302', '120884', '118788', '120841', '118791', '119471', '119249', '132176', '132181', '132168', '173761', '103123',
+    '179233', '110118', '118827', '157005', '155756', '158781', '155173', '131537', '121358', '156631', '118009', '102051', '130637'];
+  assert.deepEqual(joined.filter((id) => !of(id).length), []);
+  assert.deepEqual(['118136', '138373', '180508', '71618'].filter((id) => of(id).length), []);
+  // the Patrick Kennedy of 1908 is another man than the alderman of 1967
+  assert.deepEqual([of('102051').length, of('944330').length > 0], [1, true]);
+});
