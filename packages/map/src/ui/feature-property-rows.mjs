@@ -7,7 +7,10 @@
  * because the feature's name already heads the panel, so on about one map in nine the label's
  * own field was missing. The English label field leads, then the Irish one and the Ulster-Scots
  * one where the map has them; then the feature's other fields, less row ids and GIS bookkeeping.
+ * A value that is only a folder or file on somebody's computer is never listed: two publishers'
+ * files carry their staff's own paths (28 Dec 2026).
  */
+import { isLocalPath } from '../../../core/src/internal-notes.mjs';
 
 /** Fields the list leaves out unless a map's labels come from them. */
 export const PANEL_EXCLUDED_KEYS = Object.freeze(['Name', 'name', 'NAME', 'Area', 'area', 'AREA',
@@ -57,7 +60,7 @@ export function ulsterScotsField(layer, props = {}) {
  */
 export function panelPropertyRows(props, labelFields) {
   // Unlike present() in the UI templates' parts, false is listed (a field can say no) and objects are not.
-  const listable = (/** @type {unknown} */ value) => value !== null && value !== undefined && value !== '' && typeof value !== 'object';
+  const listable = (/** @type {unknown} */ value) => value !== null && value !== undefined && value !== '' && typeof value !== 'object' && !isLocalPath(value);
   /** @type {PropertyRow[]} */
   const rows = [];
   const listed = new Set();

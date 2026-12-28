@@ -58,3 +58,12 @@ test('Ulster-Scots fields: OpenStreetMap name:sco', () => {
   const rows = panelPropertyRows({ name: 'Belfast', 'name:ga': 'Béal Feirste', 'name:sco': 'Bilfawst', x: 1 }, { english: 'name', irish: 'name:ga', ulsterScots: 'name:sco' });
   assert.deepEqual(rows.map((row) => [row.key, row.label]), [['name', 'en'], ['name:ga', 'ga'], ['name:sco', 'sco'], ['x', undefined]]);
 });
+
+test("a value that is only a path on somebody's computer is not listed, whatever its field; a web address is", () => {
+  // The two layers whose tiles carry their publisher's own paths.
+  const lca = panelPropertyRows({ LCA_NAME: 'Scrabo', DESCRIPTIO: 'I:\\lcatext\\lca\\1.doc', Hyperlink: 'https://www.daera-ni.gov.uk/x' }, { english: 'LCA_NAME' });
+  assert.deepEqual(lca.map((row) => row.key), ['LCA_NAME', 'Hyperlink']);
+  const fsu = panelPropertyRows({ WATERBODY: 'ALLOW', layer: '01041', path: 'Z:/Staff/134 outlines/01041.shp' }, { english: ['path', 'WATERBODY'] });
+  assert.deepEqual(fsu.map((row) => row.key), ['WATERBODY', 'layer']);
+  assert.deepEqual(panelPropertyRows({ path: 'Bridle path', note: 'Class A: drives' }, {}).map((row) => row.key), ['path', 'note']);
+});

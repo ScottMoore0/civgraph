@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { recordPaths, REPO_ROOT } from '@civgraph/loader/paths.mjs';
+import { publicText } from '@civgraph/core/internal-notes.mjs';
 import { buildHasVotes, context, d1, installCaches } from './d1-shim.mjs';
 import { resetDatasetMemo } from '@civgraph/api/handlers/_records.js';
 import * as elections from '@civgraph/api/handlers/elections/index.js';
@@ -50,7 +51,9 @@ const pathParams = (url, prefix) => ({ path: url.slice(prefix.length).split('/')
 const browseUrl = (rel) => getJson(dataBrowse, `/data/browse/${rel}`, pathParams(`/data/browse/${rel}`, '/data/browse/'));
 const metaUrl = (rel) => get(renderMetadata, `/render/metadata/${rel}`, pathParams(`/render/metadata/${rel}`, '/render/metadata/'));
 
-const readFile = (file) => readFileSync(file, 'utf8');
+// A file as the loader stores it: the working notes in its texts taken out by the one rule
+// (packages/core/src/internal-notes.mjs, 28 Dec 2026), every other byte as the build wrote it.
+const readFile = (file) => publicText(readFileSync(file, 'utf8'));
 const readJsonFile = (file) => JSON.parse(readFile(file));
 const dropGeneratedAt = (doc) => {
   if (doc && typeof doc === 'object' && !Array.isArray(doc)) {

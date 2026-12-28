@@ -52,6 +52,8 @@ const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [ki
 
 /** @type {Map<string, string>} the note of every term from the council minute books, by the term's id */
 const tenureNotes = new Map(/** @type {{ tenures: { id: string, note?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/tenures/council-minute-books.json'), 'utf8'))).tenures.map((t) => [t.id, t.note || '']));
+/** @type {Record<string, { label: string }>} the classes of source in the election downloads' terms */
+const electionTerms = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/open-data-terms.json'), 'utf8')).classes;
 
 /** @param {string} place */
 function textAt(place) {
@@ -86,6 +88,7 @@ function textAt(place) {
   }
   if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
   if (kind === 'map-orders') return ordersText(maps.get(rest.join(':')));
+  if (kind === 'election-terms') return electionTerms[rest.join(':')]?.label ?? null;
   if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
   // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
   if (kind === 'listed-source-note') return NO_MAP_SENTENCE;

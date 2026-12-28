@@ -18,6 +18,8 @@
  *   map-data-note:<map>              a map's data note (data/database/maps.json, dataNote)
  *   map-orders:<map>                 the orders a map follows and where they are printed (maps.json,
  *                                    boundaryOrders and boundaryOrdersSource; ordersText below)
+ *   election-terms:<class>           the label of a class of source in the election downloads' terms
+ *                                    (data/elections/open-data-terms.json, classes)
  *   source-kind:<kind>               a kind of source's label (data/registries/source-kinds.json)
  *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
  *                                    (data/texts/<file>.md), named by its first words

@@ -214,6 +214,15 @@ These run only when someone names them. They are not part of any gate.
   `check:test2`), `catalogue:check`, `records:verify` (local),
   `monitor:test2:cdn` (network), `lint:strict`, `test:browser` (the whole Playwright
   directory) and `check:intake` (an alias of four tier 1 steps).
+- **Private words (28 Dec 2026).** The list of words that may not appear in the repository is kept out of it, on the
+  owner's computer (`scripts/lib/private-words.mjs`). `check:source-ledger` and four tests read it. Where there is no
+  list, as on GitHub, those parts print `NOT RUN: ...`, `npm run check` repeats that in its verdict (a warning on
+  GitHub) and the tests are skipped with it. On the owner's computer a missing list is a failure, and
+  `npm run check:clean` hands the list to its export.
+- **Working notes (27 Dec 2026).** `check:internal-notes` (`packages/loader/src/internal-notes-scan.mjs`) refuses a
+  records database that holds a note for the owner, a job's name or a path on a computer
+  (`packages/core/src/internal-notes.mjs`, which the loader applies to every text). `records:downloads` runs the same
+  scan and writes nothing while one is found; `internal-notes.test.mjs` holds the rule.
 - **Launch readiness (29 Nov 2026).** `audit:live` (`scripts/check/live-site.mjs`) reads the live
   site, one request at a time, for the live checks of `docs/launch-readiness.md`: pages, records,
   listing and noindex, error pages, API, headers and links. Network; never part of a gate.

@@ -13,7 +13,7 @@
  */
 import path from 'node:path';
 import { DRIVE_STORES, norm } from './holdings.mjs';
-import { PRIVATE_WORDS, privateWordsIn } from './private-words.mjs';
+import { privateList, privateWordsIn } from './private-words.mjs';
 
 /** @typedef {import('./holdings.mjs').Master} Master */
 /** @typedef {import('./holdings.mjs').Source} Source */
@@ -141,7 +141,7 @@ export function copyPlan(source, master, exists, root, { again = false, r2 = fal
     }
     if (!DRIVE_STORES.includes(l.store) || l.store === 'google-drive' || placeOf(l) === root.slice(0, 1).toUpperCase()) { elsewhere.push(from); continue; }
     const at = norm(from);
-    if (TOO_BROAD.test(at) || from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || privateWordsIn(at, PRIVATE_WORDS.neverCopied).length > 0) { refused.push(from); continue; }
+    if (TOO_BROAD.test(at) || from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || privateWordsIn(at, privateList('neverCopied')).length > 0) { refused.push(from); continue; }
     jobs.push({ from, to: `${root}/${source.id}/${names.get(from) ?? path.posix.basename(at)}`, bytes: l.bytes, files: l.files, store: l.store });
   }
   return { jobs, elsewhere, refused };

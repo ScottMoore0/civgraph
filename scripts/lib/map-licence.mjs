@@ -27,6 +27,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INTERNAL_FIELDS } from '@civgraph/core/internal-notes.mjs';
 import { licenceRights } from '@civgraph/core/licence-rights.mjs';
 import { RIGHTS } from '../build/build-licence-page.mjs';
 import { licenceResolver } from './provider-licences.mjs';
@@ -62,6 +63,7 @@ const NAMES = new Map([
   ['creative commons attribution 4.0', 'CC BY 4.0'],
   ['cc by sa 4.0', 'CC BY-SA 4.0'],
   ['creative commons attribution share alike 4.0', 'CC BY-SA 4.0'],
+  ['cc by nc nd 4.0', 'CC BY-NC-ND 4.0'],
   ['ogl', 'Open Government Licence v3.0'],
   ['ogl v3.0', 'Open Government Licence v3.0'],
   ['ogl 3.0', 'Open Government Licence v3.0'],
@@ -150,9 +152,6 @@ export function mapRights(map, resolve = null) {
   };
 }
 
-/** maps.json fields that are notes for the owner only, never published (owner, 29 Nov 2026). */
-export const INTERNAL_MAP_FIELDS = ['licenceReview', 'hiddenReason'];
-
 /**
  * A maps.json record without the owner's internal notes, for the Browse raw view.
  * @template {object} T
@@ -161,6 +160,6 @@ export const INTERNAL_MAP_FIELDS = ['licenceReview', 'hiddenReason'];
  */
 export function withoutInternalNotes(map) {
   const copy = /** @type {Record<string, unknown>} */ ({ ...map });
-  for (const field of INTERNAL_MAP_FIELDS) delete copy[field];
+  for (const field of INTERNAL_FIELDS) delete copy[field];
   return /** @type {T} */ (copy);
 }
