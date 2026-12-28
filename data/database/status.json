@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T03:33:42.271Z",
+  "generatedAt": "2026-12-28T05:30:25.878Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2267,7 +2267,7 @@
           "complete": 49,
           "partial": 56,
           "notDrawn": 23,
-          "versions": 7
+          "versions": 6
         },
         "series": [
           {
@@ -2433,7 +2433,7 @@
             "complete": 2,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 3
+            "versions": 2
           },
           {
             "id": "local-government-poor-law-unions",
@@ -2797,7 +2797,7 @@
           "complete": 2019,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 4
+          "versions": 3
         },
         "series": [
           {
@@ -2933,7 +2933,7 @@
             "complete": 17,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 3
+            "versions": 2
           },
           {
             "id": "statistics-other-births-deaths",
@@ -3728,8 +3728,8 @@
         "id": "transport",
         "name": "Transport",
         "totals": {
-          "known": 90,
-          "complete": 90,
+          "known": 87,
+          "complete": 87,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -3763,18 +3763,6 @@
             "versions": 1
           },
           {
-            "id": "roads-and-traffic-road-network",
-            "name": "Roads",
-            "scope": "Ireland",
-            "shelf": "transport",
-            "years": null,
-            "known": 9,
-            "complete": 9,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "parking-accessible-parking",
             "name": "Parking",
             "scope": "Republic of Ireland",
@@ -3805,8 +3793,8 @@
             "versions": 0
           },
           {
-            "id": "roads-and-traffic-traffic-management-and-signs",
-            "name": "Road Signs & Infrastructure",
+            "id": "roads-and-traffic-road-network",
+            "name": "Roads",
             "scope": "Ireland",
             "shelf": "transport",
             "years": null,
@@ -3814,7 +3802,7 @@
             "complete": 8,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 1
+            "versions": 0
           },
           {
             "id": "rail-and-public-transport-stations-and-stops",
@@ -3827,6 +3815,18 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
+          },
+          {
+            "id": "roads-and-traffic-traffic-management-and-signs",
+            "name": "Road Signs & Infrastructure",
+            "scope": "Ireland",
+            "shelf": "transport",
+            "years": null,
+            "known": 7,
+            "complete": 7,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 1
           },
           {
             "id": "air-and-sea-transport-harbours-and-ferries",
@@ -3908,9 +3908,12 @@
             "name": "Airports",
             "scope": "Republic of Ireland",
             "shelf": "transport",
-            "years": null,
-            "known": 2,
-            "complete": 2,
+            "years": [
+              2024,
+              2024
+            ],
+            "known": 1,
+            "complete": 1,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4228,25 +4231,13 @@
         "id": "local-services-and-amenities",
         "name": "Local Services & Amenities",
         "totals": {
-          "known": 47,
-          "complete": 47,
+          "known": 46,
+          "complete": 46,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
         },
         "series": [
-          {
-            "id": "parks-and-open-space-parks",
-            "name": "Parks & Open Spaces",
-            "scope": "Republic of Ireland",
-            "shelf": "local-services-and-amenities",
-            "years": null,
-            "known": 9,
-            "complete": 9,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
           {
             "id": "sport-and-recreation-sports-and-leisure-facilities",
             "name": "Sports & Leisure Facilities",
@@ -4258,6 +4249,18 @@
             ],
             "known": 9,
             "complete": 9,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "parks-and-open-space-parks",
+            "name": "Parks & Open Spaces",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 8,
+            "complete": 8,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4545,8 +4548,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 59,
-          "complete": 59,
+          "known": 58,
+          "complete": 58,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4558,8 +4561,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 25,
-            "complete": 25,
+            "known": 24,
+            "complete": 24,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4690,8 +4693,8 @@
         "id": "earth-and-terrain",
         "name": "Earth & Terrain",
         "totals": {
-          "known": 58,
-          "complete": 58,
+          "known": 56,
+          "complete": 56,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -4789,21 +4792,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
-          },
-          {
-            "id": "hills-and-mountains-hills-and-highlands--boundaries",
-            "name": "Hills & Highlands",
-            "scope": "Ireland",
-            "shelf": "earth-and-terrain",
-            "years": [
-              2026,
-              2026
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "aerial-imagery-and-elevation-elevation-models",

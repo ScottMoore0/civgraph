@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mapCredit, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
+import { combinedDerivedFromLines, compactRowCreditLine, creditLine, creditMakers, derivedFromLines, derivedFromSources, makersNamed, mapCredit, mapCreditNames, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
 
 // A layer built for Civgraph from other people's maps credits its builder as provider and says what it
 // was derived from in sourceCredits; every place that shows the credit shows both (owner, 17 Nov 2026).
@@ -174,13 +174,20 @@ test("a row's own short credit is its collapsed line; without one the compact cr
   assert.match(rowCreditLine(admin), /^Scott Moore; derived from Paddy Matthews' /);
 });
 
-test('a map has one credit wherever it is shown: the document\'s creator, and whoever its short name would leave out', () => {
-  const names = ['Scott Moore', 'Paddy Matthews', 'Central Statistics Office', 'CSO', 'OSNI'];
+test('a map has one credit wherever it is shown: names alone, its creator and everyone its lines were derived from', () => {
+  // The owner's rule of 26 Dec 2026: names on the map, every source in one list on the Details page.
+  const makers = creditMakers([['Scott Moore'], ['Paddy Matthews'], ['Phelim Birch'], ['CSO', 'Central Statistics Office'], ['Land & Property Services'], ['Land & Property Services (OSNI)'], ['Tailte Éireann']]);
   const paddy = "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs";
-  // Paddy Matthews's credit stays beside the shorter name; a line that names only the creator goes.
-  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: [paddy] }, names), `Scott Moore; derived ${paddy.slice(8)}`);
-  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: ['Derived from Local Government Districts 1984, Scott Moore'] }, names), 'Scott Moore');
-  assert.equal(mapCredit({ creator: 'Scott Moore', derivedFrom: ['Derived from the Wards map of the same date'] }, names), 'Scott Moore; derived from the Wards map of the same date', 'a line that names nobody is kept');
-  assert.equal(mapCredit({ creator: 'Central Statistics Office', provider: ['CSO'] }, names), 'Central Statistics Office');
-  assert.equal(mapCredit({ provider: ['CSO', 'OSNI'], derivedFrom: [] }, names), 'CSO, OSNI');
+  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: [paddy] }, makers), 'Scott Moore, Paddy Matthews');
+  assert.equal(mapCredit({ provider: ['Scott Moore'], derivedFrom: [PLU, 'Derived from the townland boundaries of Tailte Éireann (CC BY 4.0) and OSNI (OGL)'] }, makers),
+    'Scott Moore, Phelim Birch, Paddy Matthews, Tailte Éireann, Land & Property Services (OSNI)', 'in the order the lines name them, OSNI by its own name');
+  assert.equal(mapCredit({ provider: ['Scott Moore'], derivedFrom: ['Derived from the Wards map of the same date'] }, makers), 'Scott Moore');
+  assert.equal(mapCredit({ creator: 'Central Statistics Office', provider: ['CSO'], derivedFrom: ['Derived from the council boundaries of the CSO'] }, makers), 'Central Statistics Office', 'nobody twice, by whichever name');
+  assert.equal(mapCredit({ provider: ['CSO', 'Land & Property Services (OSNI)'], derivedFrom: ["Assembled from OSNI's Largescale Boundaries NI Outline"] }, makers), 'CSO, Land & Property Services (OSNI)');
+  assert.deepEqual(mapCreditNames({ provider: [' CSO ', '', null, 'CSO'] }, makers), ['CSO']);
+  assert.equal(mapCredit({}, makers), '');
+  // whole names only, and the longest of two that overlap
+  assert.deepEqual(makersNamed(['Derived from maps of Paddy Matthewson and OSNIX'], makers), []);
+  assert.deepEqual(makersNamed(['Derived from Land & Property Services (OSNI) boundaries'], makers), ['Land & Property Services (OSNI)']);
+  assert.deepEqual(derivedFromSources(['Scott Moore', paddy]), [{ label: paddy }], 'the line itself goes to the sources, word for word');
 });

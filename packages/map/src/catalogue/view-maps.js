@@ -18,6 +18,7 @@ import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
 import { aboutFor, alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
+import { IMAGE_LICENCES } from '../../../core/src/licence-rights.mjs';
 import { quotations } from '../../../ui/src/templates/components/index.js';
 import { referenceFieldsHtml } from '../../../core/src/reference-fields.mjs';
 import { rowFactsHtml } from '../../../core/src/row-facts.mjs';
@@ -359,12 +360,13 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   if (c.withoutMaps(s)) meta.push('<span class="cn-badge cn-badge--todo">To be added</span>');
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
   // Collapsed, the row names its makers and the people its maps were derived from, in a line or
-  // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
-  // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026). A row with a
-  // curator's short credit shows that while collapsed (credits.mjs shortRowCredit; owner, 21 Dec 2026).
+  // two; opened, it gives the full credit, derived-from lines and all, as its citation does
+  // (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026). A row with a curator's short
+  // credit shows that while collapsed (credits.mjs shortRowCredit; owner, 21 Dec 2026). A row of one
+  // map has its map's credit either way, names alone (credits.mjs mapCreditNames; owner, 26 Dec 2026).
   const first = /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]);
   const fullWho = single ? c.mapSummary(first.id, { date: false, short: true }) : rowCreditLine(s, { name: shortProvider });
-  const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : shortRowCredit(s, { name: shortProvider, people: PEOPLE });
+  const who = open || single ? fullWho : shortRowCredit(s, { name: shortProvider, people: PEOPLE });
   const second = [who, ...tally].filter(Boolean);
   // A shortened or long line, clamped to two lines while the row is closed, keeps its full text
   // for hovering; a row of one map has its summary on the title already.
@@ -585,6 +587,9 @@ function sourceListHtml(g) {
   }).join('')}</ol>`;
 }
 
+/** A note's words with the Creative Commons licence they name linked to its text, as those licences ask. @param {string} html escaped */
+const licenceLinked = (html) => html.replace(/\bCC BY(-SA)? 4\.0\b/g, (name, sa) => `<a href="${IMAGE_LICENCES[sa ? 'CC-BY-SA' : 'CC-BY-4.0'].url}" target="_blank" rel="noopener">${name}</a>`);
+
 /**
  * Our own references, each with its note and the day it was read, numbered on from the sources before them.
  * @param {import('./catalogue-types.d.ts').CatalogueReference[]} refs @param {number} [before] the last number before them
@@ -593,7 +598,7 @@ function referencesHtml(refs, before = 0) {
   return refs.map((ref, i) => {
     const label = esc(ref.label || ref.url);
     const link = ref.url ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener">${label}</a>` : label;
-    const note = ref.note ? ` <span class="catalogue-detail__ref-note">${esc(ref.note)}</span>` : '';
+    const note = ref.note ? ` <span class="catalogue-detail__ref-note">${licenceLinked(esc(ref.note))}</span>` : '';
     const accessed = ref.accessed ? ` <span class="catalogue-detail__ref-accessed">Accessed ${esc(ref.accessed)}</span>` : '';
     return `<div class="catalogue-detail__ref"><span class="catalogue-detail__ref-num">[${before + i + 1}]</span> ${link}${note}${referenceFieldsHtml(ref.fields, esc)}${accessed}</div>`;
   }).join('');
@@ -602,17 +607,19 @@ function referencesHtml(refs, before = 0) {
 /**
  * A map's one list of sources on its Details page (owner, 26 Dec 2026): Phelim Birch's in their order,
  * word for word, then ours that do not repeat one of them, numbered on; a map with none of theirs has
- * ours alone, less the files in its Download menu. '' when it has none.
+ * ours alone, less the files in its Download menu. Last, what it was derived from, word for word
+ * (credits.mjs derivedFromSources): its credit is names alone. '' when it has none.
  * @param {import('./catalogue-types.d.ts').CatalogueMapAbout | undefined} about
  * @param {import('./catalogue-types.d.ts').CatalogueReference[]} references the map's own references
+ * @param {import('./catalogue-types.d.ts').CatalogueReference[]} [derived] its derived-from lines
  */
-export function mapSourcesHtml(about, references) {
+export function mapSourcesHtml(about, references, derived = []) {
   const theirs = about?.sources || [];
   const title = (/** @type {string} */ text) => `<h3 class="catalogue-detail__section-title">${esc(text)}</h3>`;
   // None of theirs: ours, less any publisher's files, which are in the Download menu (`ours`).
-  const own = about?.ours || references;
+  const own = [...(about?.ours || references), ...derived];
   if (!theirs.length) return own.length ? `${title('Sources')}<div class="catalogue-detail__references">${referencesHtml(own)}</div>` : '';
-  const further = about?.further || [];
+  const further = [...(about?.further || []), ...derived];
   const last = Math.max(...theirs.flatMap((g) => g.items.map((it) => Number.parseInt(it.n, 10) || 0)));
   return `${title('Sources')}${theirs.map((g) => `<div class="cn-about__sources">${g.label ? `<span class="cn-about__sources-title">${esc(g.label)}</span>` : ''}${sourceListHtml(g)}</div>`).join('')}`
     + (further.length ? `<div class="catalogue-detail__references" data-our-sources>${referencesHtml(further, last)}</div>` : '');

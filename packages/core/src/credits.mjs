@@ -8,10 +8,14 @@
  * Parliament constituencies, from Counties of Ireland; owner-approved, 24 Nov 2026); both are
  * derived-from lines here.
  * Every place that shows a map's credit (the catalogue rows and citation, the map's Sources panel,
- * the image export, the agent maps index) reads it through here. Pure.
+ * the image export, the agent maps index) reads it through here.
+ * On the catalogue one map's credit is names alone and its derived-from lines are in its list of
+ * sources (mapCreditNames; owner, 26 Dec 2026); a row of several maps, the Sources panel and an
+ * exported image, which have no such list, keep the lines (creditLine). Pure.
  */
 
 const DERIVED = /^(?:derived|assembled) from\s/i;
+const LETTER = /[\p{L}\p{N}]/u;
 
 /**
  * The "Derived from ..." (or "Assembled from ...") lines of a record's source credits, trimmed, each once.
@@ -96,23 +100,71 @@ export function creditLine(providers, derived, { separator = ', ' } = {}) {
   return [names, ...lines].filter(Boolean).join('; ');
 }
 
+/** A maker a credit can name: the name it is shown by, and every way a derived-from line writes it. @typedef {{ name: string, written: readonly string[] }} CreditMaker */
+
 /**
- * One map's credit, the same words wherever it is shown (its hover text, its Details page, its
- * citation): the creator Phelim Birch's document gives it, else its providers, then what it was
- * derived from. With a creator given, a derived-from line that names nobody else is left out; one
- * that names anyone else (Paddy Matthews, OSNI) stays, for their credit's sake (owner, 26 Dec 2026).
+ * The makers of the providers registry, for finding them in a derived-from line. A body whose name
+ * ends in its initials is written by those too: "OSNI" for "Land & Property Services (OSNI)".
+ * @param {readonly (readonly string[])[]} entries  each entry's names, the one it is shown by first
+ * @returns {CreditMaker[]}
+ */
+export function creditMakers(entries) {
+  return entries.flatMap(([name, ...others]) => {
+    if (!name) return [];
+    const initials = /\(([A-Z]{3,})\)$/.exec(name)?.[1];
+    return [{ name, written: [name, ...others, ...(initials ? [initials] : [])] }];
+  });
+}
+
+/**
+ * The makers some lines name, each once, in the order the lines name them. The longest name wins
+ * where one holds another ("Land & Property Services (OSNI)", not "Land & Property Services").
+ * @param {readonly string[]} lines
+ * @param {readonly CreditMaker[]} makers
+ * @returns {string[]}  the names they are shown by
+ */
+export function makersNamed(lines, makers) {
+  const written = makers.flatMap((m) => m.written.map((words) => ({ words, name: m.name }))).sort((a, b) => b.words.length - a.words.length);
+  let text = lines.join('\n');
+  /** @type {{ name: string, at: number }[]} */
+  const found = [];
+  for (const { words, name } of written) {
+    if (!words) continue;
+    for (let at = text.indexOf(words); at >= 0; at = text.indexOf(words, at + words.length)) {
+      if (LETTER.test(text[at - 1] || '') || LETTER.test(text[at + words.length] || '')) continue;
+      found.push({ name, at });
+      text = text.slice(0, at) + ' '.repeat(words.length) + text.slice(at + words.length);
+    }
+  }
+  return [...new Set(found.sort((a, b) => a.at - b.at).map((f) => f.name))];
+}
+
+/**
+ * Whom one map credits, as names alone (owner's rule of 26 Dec 2026: "names on the map, every source
+ * in one list on the details page"): the creator Phelim Birch's document gives it, else its providers,
+ * then every other maker its derived-from lines name. The lines themselves are in its list of sources,
+ * word for word (derivedFromSources), so what was used, and from whom, is still said.
  * @param {{ creator?: string | undefined, provider?: readonly (string | null | undefined)[] | undefined, derivedFrom?: readonly string[] | undefined }} map
- * @param {readonly string[]} names  every name a provider goes by
+ * @param {readonly CreditMaker[]} makers  from creditMakers
+ * @returns {string[]}
+ */
+export function mapCreditNames({ creator, provider = [], derivedFrom = [] }, makers) {
+  const own = [...new Set((creator ? [creator] : provider).map((p) => String(p || '').trim()).filter(Boolean))];
+  const had = new Set(makersNamed(own, makers));
+  return [...own, ...makersNamed(derivedFrom, makers).filter((name) => !had.has(name))];
+}
+
+/**
+ * One map's credit, the same words wherever the catalogue shows it (its hover text, its Details
+ * page, its citation): mapCreditNames, with commas.
+ * @param {Parameters<typeof mapCreditNames>[0]} map
+ * @param {readonly CreditMaker[]} makers
  * @returns {string}
  */
-export function mapCredit({ creator, provider = [], derivedFrom = [] }, names) {
-  if (!creator) return creditLine(provider, derivedFrom);
-  const own = new Set(peopleNamed([creator], names));
-  return creditLine([creator], derivedFrom.filter((line) => {
-    const named = peopleNamed([line], names);
-    return !named.length || named.some((n) => !own.has(n));
-  }));
-}
+export const mapCredit = (map, makers) => mapCreditNames(map, makers).join(', ');
+
+/** A map's derived-from lines as entries of its list of sources, word for word. @param {readonly string[]} lines @returns {{ label: string }[]} */
+export const derivedFromSources = (lines) => derivedFromLines(lines).map((label) => ({ label }));
 
 /** One maker's share of a row: its providers, what its maps were derived from, and, when it made one map of several, that map's label. @typedef {{ provider: string[], derivedFrom: string[], label?: string }} RowCreditGroup */
 
@@ -169,8 +221,6 @@ export function rowCreditLine(row, { name = (p) => p } = {}) {
     .filter(Boolean)
     .join(' · ');
 }
-
-const LETTER = /[\p{L}\p{N}]/u;
 
 /**
  * The people a row's derived-from lines name, each once, in the order the lines name them. A
