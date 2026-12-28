@@ -61,7 +61,7 @@ test('IEX-01 every crosswalk row maps one IrelandElection.com id to one Election
 // still applies to it: no person ends up holding an id and one of its relatives.
 test('IEX-02 no crosswalk pair found by rule touches an ElectionsIreland id its pages give relatives', () => {
   const { persons = {} } = JSON.parse(readFileSync(at('ei-candidate-relatives.json'), 'utf8'));
-  const related = new Set(Object.entries(persons).filter(([, p]) => Object.keys(p.relatives || {}).length).flatMap(([id, p]) => [id, ...Object.keys(p.relatives)]));
+  const related = new Set(Object.entries(persons).flatMap(([id, p]) => [id, ...Object.keys(p.relatives || {})]));
   assert.deepEqual(crosswalk.filter((r) => !REVIEWED.has(r.link) && related.has(r.ei)).map((r) => `${r.ie} -> ${r.ei}`), []);
   const { entities } = JSON.parse(readFileSync(at('person_registry.json'), 'utf8'));
   const fused = entities.flatMap((e) => {

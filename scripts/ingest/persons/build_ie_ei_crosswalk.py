@@ -259,7 +259,7 @@ def find_pairs(rows, relatives):
             other = sorted({x['src'] for p in ie_pid for x in by_pid[p] if x['src'].startswith('ei:') and x['src'] != ei})
             if other and not ie_pid & ei_pid:
                 why.append('the ie person already holds ' + ' '.join(other))
-            if (relatives.get(ei) or {}).get('relatives') or any(ei in (v.get('relatives') or {}) for v in relatives.values()):
+            if ei in relatives or any(ei in (v.get('relatives') or {}) for v in relatives.values()):
                 why.append('ElectionsIreland names relatives')
             if SUFFIX.search(' '.join({r['name'] for r in by_src[ie] + theirs})):
                 why.append('Snr, Jnr or a numeral in the name')
