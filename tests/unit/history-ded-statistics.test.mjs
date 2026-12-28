@@ -81,15 +81,30 @@ test('the 1981 figures are those the book of 1986 prints beside its own', () => 
     [['Custom House A', '419', '184', '235', '325'], ['Custom House B', '351', '168', '183', '327']]);
 });
 
-test('the acres of 1936 add up to every district the census prints, Dundalk apart', () => {
-  const { districts, over21 } = JSON.parse(read('tests/fixtures/census-1936-printed-totals.json'));
+// The districts whose printed total is not the sum of their divisions: [county, district, printed, sum].
+const ACRES_DIFFER = {
+  // Dundalk's four divisions are printed 207, 295, 313 and 589.
+  1936: [['Louth', 'Dundalk Urban District', 1434, 1404]],
+  1946: [['Waterford', 'Waterford No 1 Rural District', 67161, 67160]],
+};
+for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
+  test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
+    const { districts } = JSON.parse(read(`tests/fixtures/census-${year}-printed-totals.json`));
+    const acres = new Map();
+    for (const r of once(rowsOf(year))) acres.set(`${r.County}|${r.District}`, (acres.get(`${r.County}|${r.District}`) || 0) + Number(r.Acres));
+    assert.equal(acres.size, districts.length);
+    const found = districts.map(([county, district, printed]) => [county, district, printed, acres.get(`${county}|${district}`)]);
+    assert.deepEqual(found.filter(([, , printed, total]) => printed !== total), differ);
+    for (const r of rowsOf(year)) assert.ok(Math.abs(Number(r[`Population_${year}`]) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
+  });
+}
+
+test('a figure the census misprints is corrected, with the printed one in Note', () => {
+  // The book of 1946 gives these two each other's acres and valuation; those of 1901, 1911, 1936 and 1956 do not.
+  assert.deepEqual(rowsOf(1946).filter((r) => r.Note.startsWith('Printed in')).map((r) => [r.Geography, r.Acres, r.Note]),
+    [['Killmallock', '6559', 'Printed in Table 11: 5,731'], ['Killoughrum', '5731', 'Printed in Table 11: 6,559']]);
+  const { over21 } = JSON.parse(read('tests/fixtures/census-1936-printed-totals.json'));
   const rows = rowsOf(1936);
-  const acres = new Map();
-  for (const r of rows) acres.set(`${r.County}|${r.District}`, (acres.get(`${r.County}|${r.District}`) || 0) + Number(r.Acres));
-  assert.equal(acres.size, districts.length);
-  // Dundalk's four divisions are printed 207, 295, 313 and 589, and the district 1,434.
-  assert.deepEqual(districts.filter(([county, district, printed]) => acres.get(`${county}|${district}`) !== printed), [['Louth', 'Dundalk Urban District', 1434]]);
-  for (const r of rows) assert.ok(Math.abs(Number(r.Population_1936) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
   // Table 11 misprints the 1926 people of two Dublin wards; Table 6 has them right.
   const wards = parseCsv(read('data/census/derived/roi-1936-borough-ward.csv')).rows;
   for (const [name, printed, change] of [['Ballybough', '11,451', '0.1'], ['Mountjoy', '15,930', '-4.3']]) {
