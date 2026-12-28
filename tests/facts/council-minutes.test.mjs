@@ -635,3 +635,14 @@ test('Wicklow and Limerick County Councils: their secretaries, their county mana
   run('chief-executive-council-limerick-county', ['Patrick J. Meghen', 'Denis F. Donovan (acting)', "Thomas M. O'Connor", 'D. Q. Dudley (acting)', 'R. B. Haslam']);
   run('finance-committee-chair-limerick-county', ['Earl of Dunraven and Mount-Earl', 'John H. Ryan', 'John B. Barrington', 'John Bourke', 'Michael de Lacy', 'Peter J. Clery', 'Edmond L. Lloyd', 'Sean Hartney', "Patrick M. O'Connor"]);
 });
+
+test('Limerick: the town clerks and city managers follow one another, and the minutes give the day where a directory prints the year', () => {
+  const all = [...tenures, ...json('data/offices/tenures/directory-1981-whos-who-1973.json').tenures];
+  for (const office of ['town-clerk-limerick-corporation', 'chief-executive-council-limerick-city']) {
+    const held = all.filter((/** @type {any} */ t) => t.officeId === office && (t.start || t.startBy) > '1932').sort((/** @type {any} */ a, /** @type {any} */ b) => ((a.start || a.startBy) < (b.start || b.startBy) ? -1 : 1));
+    assert.ok(held.length >= 8, office);
+    held.slice(1).forEach((/** @type {any} */ t, /** @type {number} */ i) => assert.ok((held[i].end || held[i].stillInPostOn) <= (t.start || t.startBy), t.id));
+    const macken = held.filter((/** @type {any} */ t) => t.personId === '916165');
+    assert.deepEqual(macken.map((/** @type {any} */ t) => [t.start, t.end, t.ended]), [['1946-05-07', '1959-02-17', 'resigned']]);
+  }
+});
