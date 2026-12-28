@@ -86,6 +86,8 @@ const ACRES_DIFFER = {
   // Dundalk's four divisions are printed 207, 295, 313 and 589.
   1936: [['Louth', 'Dundalk Urban District', 1434, 1404]],
   1946: [['Waterford', 'Waterford No 1 Rural District', 67161, 67160]],
+  // Howth Rural (6 acres) has no row; Longford's total is a misprint, as the county's 257,936 shows; Limerick's wards are measured from the map.
+  1956: [['Dublin', 'Dublin North Rural District', 23789, 23783], ['Longford', 'Longford Rural District', 100343, 109343], ['Limerick', 'Limerick City', 4706, 5142]],
 };
 for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
   test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
@@ -103,6 +105,7 @@ test('a figure the census misprints is corrected, with the printed one in Note',
   // The book of 1946 gives these two each other's acres and valuation; those of 1901, 1911, 1936 and 1956 do not.
   assert.deepEqual(rowsOf(1946).filter((r) => r.Note.startsWith('Printed in')).map((r) => [r.Geography, r.Acres, r.Note]),
     [['Killmallock', '6559', 'Printed in Table 11: 5,731'], ['Killoughrum', '5731', 'Printed in Table 11: 6,559']]);
+  assert.deepEqual(rowsOf(1956).filter((r) => r.Note).map((r) => [r.Geography, r.Acres, r.Note]), [['Mount Falcon', '6953', 'Printed in Table 11: 6,593']]);
   const { over21 } = JSON.parse(read('tests/fixtures/census-1936-printed-totals.json'));
   const rows = rowsOf(1936);
   // Table 11 misprints the 1926 people of two Dublin wards; Table 6 has them right.
