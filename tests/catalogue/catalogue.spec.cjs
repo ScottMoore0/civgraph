@@ -1705,6 +1705,13 @@ test('W59, W63c each series of statistics has its subject\'s icon in place of a 
 
 /* ------------------------------------------------------------------ Phelim Birch's review, 20 Nov 2026 */
 
+test('a link to a scanned sheet in the row it was a part of opens it in its row under Scanned', async ({ page }) => {
+  await open(page, 'cat=series/electoral-divisions-wards/wards-1993-wards92-castlereagh-2-raster');
+  const row = page.locator('[data-cn-series="historic-and-printed-maps-osni-wards-1992"] [data-cn-expand]').first();
+  await expect(row).toHaveAttribute('aria-expanded', 'true');
+  await expect(page).toHaveURL(/historic-and-printed-maps-osni-wards-1992/);
+});
+
 test('W63d the seven rows Phelim Birch moved are under Statistics › Other, and nowhere else; their addresses open them', async ({ page }) => {
   // Phelim Birch, Dec 2026: "They should all be moved to Statistics under Other"; owner, 23 Dec 2026.
   const moved = ['water-quality-wfd-status--boundaries', 'water-quality-pollution-risk--boundaries', 'geophysics-and-geochemical-survey-tellus-rural-soil', 'municipal-services-and-utilities-authorised-waste-sites', 'water-quality-river-water-quality', 'water-quality-river-water-quality-south-dublin', 'flooding-and-coastal-risk-extreme-sea-levels'];
