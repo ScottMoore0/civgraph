@@ -679,3 +679,10 @@ test('Galway County Council: the vice-chairmen of 1942 to 1960 and 2004 to 2008 
   assert.deepEqual([walsh?.end, nameOf.get(walsh?.personId)], ['2007-06-08', 'T. Walsh']);   // whether he is Tiarnan Walsh, chairman 1991-92, is for the owner
   assert.notEqual(walsh?.personId, '117998');
 });
+
+test('Wicklow County Council: the vice-chairmen of 1899 to 1928 follow one another, and William Byrne was elected on 22 February 1915', () => {
+  const terms = chairs('vice-chair-wicklow', '1899').filter((t) => (t.start || t.startBy) < '1929');
+  assert.equal(terms.length, 8);
+  terms.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (terms[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
+  assert.deepEqual([terms[1]?.end, terms[2]?.start], ['1914-11-16', '1915-02-22']);
+});
