@@ -667,3 +667,15 @@ test('Tuam: the town clerks of 1950 to 2012 follow one another, and the acting c
   terms.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (terms[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
   assert.equal(new Set(terms.map((t) => t.personId)).size, terms.length);   // whether the two Mannions are one man is for the owner
 });
+
+test('Galway County Council: the vice-chairmen of 1942 to 1960 and 2004 to 2008 follow one another, and a death is dated by the meeting that first reports it', () => {
+  const nameOf = new Map(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
+  const terms = chairs('vice-chair-galway-county', '1942');
+  const at = (/** @type {string} */ from, /** @type {string} */ to) => terms.filter((t) => (t.start || t.startBy) >= from && (t.start || t.startBy) < to);
+  for (const run of [at('1942-09-02', '1950'), at('2004-06-25', '2009')]) run.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (run[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
+  const keane = terms.find((t) => t.start === '1945-06-28');
+  assert.equal(keane?.stillInPostOn, '1948-01-17');
+  const walsh = terms.find((t) => t.startBy === '2007-03-26');
+  assert.deepEqual([walsh?.end, nameOf.get(walsh?.personId)], ['2007-06-08', 'T. Walsh']);   // whether he is Tiarnan Walsh, chairman 1991-92, is for the owner
+  assert.notEqual(walsh?.personId, '117998');
+});
