@@ -373,7 +373,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-wicklow:940576:by-1934-07-10',
       'councillor-wicklow:940583:by-1934-07-10',
       'councillor-wicklow:940589:1937-05-10',
-      'councillor-wicklow:940591:by-1925-07-06',
+      'councillor-wicklow:940591:by-1921-06-18',
       'councillor-wicklow:940618:by-1934-07-10',
       'councillor-wicklow:940640:by-1928-07-11',
     ],
@@ -505,4 +505,21 @@ test('Galway County Council 1899 to 1925, read twice: additional members are cho
   // one Thomas Collins and one Michael Connolly, who sat through the elections of 1908 and 1911
   assert.deepEqual([terms('942185', 'councillor').map((t) => t.slice(0, 2)), terms('942115', 'councillor').map((t) => t.slice(0, 2))], [[['1905-06-19', '1920-02-18']], [['1899-04-22', '1920-02-18']]]);
   assert.deepEqual([names.has('942216'), names.has('942116')], [false, false]);
+});
+
+test('Wicklow County Council 1899 to 1925, read twice: seats, ends and last meetings by the page, and additional members chosen again after each election', () => {
+  const terms = (/** @type {string} */ id, /** @type {string} */ office) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.officeId === `${office}-wicklow`)
+    .map((/** @type {any} */ t) => [t.start || t.startBy, t.end || t.stillInPostOn, t.ended || t.note || '', t.citations.at(-1).page]);
+  const by = (/** @type {string} */ name) => [...names].filter(([id, n]) => n === name && +id >= 940501 && +id < 941001).map(([id]) => id);
+  const only = (/** @type {string} */ name) => { const ids = by(name); assert.equal(ids.length, 1, name); return ids[0]; };
+  // the council asked Troy to think again; Short's letter was only read, and he sat again on 18 May 1914
+  assert.deepEqual(terms(only('Thomas J. Troy'), 'councillor'), [['1899-04-22', '1900-10-06', '', '327']]);
+  assert.deepEqual(terms(only('Patrick Short'), 'councillor').map((t) => t.slice(0, 3)), [['1907-02-25', '1908-02-24', 'In place of: R. R. Drought'], ['1908-06-15', '1911-05-15', 'Additional member'], ['1911-06-12', '1914-05-18', 'Additional member']]);
+  assert.deepEqual(terms(only('Richard Drought'), 'councillor').map((t) => t.slice(0, 2)), [['1899-04-22', '1902-05-26'], ['1902-06-14', '1905-04-25'], ['1905-06-14', '1906-06-14']]);
+  assert.deepEqual(terms(only('James Turner'), 'councillor'), [['1920-06-18', '1924-03-31', 'resigned', '114']]);
+  assert.deepEqual(terms(only('E. N. Wynne'), 'secretary'), [['1899-05-18', '1913-11-17', 'resigned', '68']]);
+  // members the first reading missed
+  for (const [n, from] of [["Pierce O'Mahony", '1902-01-13'], ['Myles Healy', '1909-08-23'], ['William Halligan', '1917-06-08'], ['Andrew Kinsella', '1920-08-16'], ["Felix O'Rafferty", '1920-08-16']]) assert.equal(terms(only(n), 'councillor')[0][0], from, n);
+  // one entry each: these sat through the elections, or came back from the same home
+  for (const n of ['Edmond C. Walsh', 'Joseph Dunne', 'Michael Kelly', 'John J. Reilly', 'Michael Fleming', 'Morgan Travers']) only(n);
 });
