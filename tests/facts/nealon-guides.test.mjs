@@ -27,7 +27,7 @@ test('every term and fact names one of the three books and a page', () => {
     for (const t of shared) assert.ok(!others.includes(`${t.officeId}:${t.personId}`), t.id);
   }
   const all = ['reference-offices.json', 'reference-occupations.json', 'reference-relations.json'].flatMap(rows);
-  assert.equal(all.length, 168 + 123 + 214);
+  assert.equal(all.length, 168 + 123 + 216);
   for (const r of all) {
     assert.match(r.source.title, /Nealon's Guide to the (28th|29th|31st) Dáil/, r.pid);
     assert.match(r.source.page, /^\d+$/, r.pid);
@@ -67,13 +67,14 @@ test('council seats: none in a council before it began, and an open one reads "f
   assert.equal(referenceOffices(doc, '101924').find((o) => o.office.startsWith('Member of Skibbereen'))?.held, undefined);
 });
 
-test('relatives are filed under both, and no marriage is', () => {
+test('relatives are filed under both; the one marriage is of two people who both held office', () => {
   const doc = json(PERSONS + 'reference-relations.json');
   const mine = rows('reference-relations.json');
   for (const r of mine) {
-    assert.ok(!/wife|husband|spouse/.test(r.value), r.pid);
     assert.ok(doc.people[r.person].some((o) => String(o.person) === r.pid), `${r.pid} and ${r.person}`);
   }
+  // Joe Costello TD and Emer Costello, councillor, Lord Mayor of Dublin and MEP (2011 guide, p. 62).
+  assert.deepEqual(mine.filter((r) => /wife|husband|spouse/.test(r.value)).map((r) => [r.pid, r.value, r.person, r.source.year, r.source.page]).sort(), [['100707', 'wife', '109191', 2011, '62'], ['109191', 'husband', '100707', 2011, '62']]);
   const names = referenceRelatives(doc, '101977', (id) => ({ title: id, slug: id }));
   assert.deepEqual(names.map((r) => [r.relation, r.personId]), [['father', '103118']]);
 });
