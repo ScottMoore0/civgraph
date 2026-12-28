@@ -27,6 +27,7 @@
  */
 import { CENSUS_NO_DATA_FILL, CENSUS_RAMPS, MAP_COLOURS } from './views/colours.mjs';
 
+import { withPieces } from '../../core/src/csv.mjs';
 import { siteNumber } from '../../core/src/format.js';
 export { parseCsv } from '../../core/src/csv.mjs';
 import { roundTo, statisticClasses } from './statistic-classes.mjs';
@@ -375,7 +376,7 @@ export function joinRows(entry, rows, crosswalk = null) {
   const byTileValue = new Map();
   /** @type {string[]} */
   const unmatched = [];
-  for (const row of rows) {
+  for (const row of withPieces(rows)) {
     const key = String(row[csvKey] ?? '').trim();
     if (!key) continue;
     const tileValue = crosswalk ? crosswalk.map?.[key] : key;
@@ -389,12 +390,12 @@ export function joinRows(entry, rows, crosswalk = null) {
 const drawnAgain = (row) => Boolean(row['Same_ground_as']);
 
 /**
- * Every area's row, once: parts that share a CSV share its rows.
+ * Every area's row, once: parts that share a CSV share its rows. A piece of a townland is coloured with it, and not counted again.
  * @param {JoinedRows[]} joins  one a part
  * @returns {CsvRow[]}
  */
 export function overlayRows(joins) {
-  return [...new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]))].filter((row) => !drawnAgain(row));
+  return [...new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]))].filter((row) => !drawnAgain(row) && !row['Part_of']);
 }
 
 /**

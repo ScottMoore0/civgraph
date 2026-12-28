@@ -59,13 +59,13 @@ export function stateSearch({ county, id, q }) {
 export const foldName = (name) => name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /**
- * The townlands whose names begin with what was typed, then those that hold it. A place the map draws twice is listed once.
+ * The townlands whose names begin with what was typed, then those that hold it. A place the map draws twice, or in pieces, is listed once.
  * @param {Row[]} rows @param {string} q
  * @returns {Row[]}
  */
 export function findTownlands(rows, q) {
   const wanted = foldName(q);
-  const places = rows.filter((row) => !row['Same_ground_as']);
+  const places = rows.filter((row) => !row['Same_ground_as'] && !row['Part_of']);
   if (!wanted) return places;
   const begin = [];
   const hold = [];

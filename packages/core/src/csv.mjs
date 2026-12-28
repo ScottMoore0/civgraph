@@ -8,6 +8,24 @@
  */
 
 /**
+ * The rows of a townland table with the pieces' figures filled in. A townland the map draws in pieces is one line of the census:
+ * a piece's row names it (Part_of, "tl-dublin-50631") and gets its figures, under the piece's own id and name.
+ * @template {Record<string, string>} R
+ * @param {R[]} rows one county's
+ * @returns {R[]}
+ */
+export function withPieces(rows) {
+  if (!rows.some((row) => row['Part_of'])) return rows;
+  const byId = new Map(rows.map((row) => [row['Id'], row]));
+  return rows.map((row) => {
+    const whole = row['Part_of'] ? byId.get(row['Part_of'].split('-').at(-1)) : undefined;
+    if (!whole) return row;
+    const own = Object.fromEntries(['Id', 'Geography', 'Parish', 'Barony', 'Part_of', 'Shared_with'].filter((c) => c in row).map((c) => [c, row[c]]));
+    return /** @type {R} */ ({ ...whole, ...own });
+  });
+}
+
+/**
  * One CSV field.
  * @param {unknown} value
  * @returns {string}

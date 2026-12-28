@@ -151,6 +151,17 @@ test('a place the map draws twice: counted and coloured once, and its second sha
   assert.equal(joined.byTileValue.get('9').X, '50');
 });
 
+test('a townland the map draws in pieces: each piece coloured with the figure of its one line, counted once', () => {
+  const entry = { id: 'x', valueColumn: 'X', csvKeyColumn: 'Id', joinKey: 'OBJECTID', unit: 'count', domain: [0, 100], breaks: [10], tableColumns: ['Shared_with', 'X'] };
+  const joined = joinRows(entry, parseCsv('Id,Geography,X,Same_ground_as,Part_of,Shared_with\n2,Beggarsbush,50,,,Part of Beggarsbush\n9,Part of Beggarsbush,,,tl-dublin-2,Beggarsbush\n8,Part of Elsewhere,,,tl-dublin-7,Elsewhere\n').rows);
+  assert.deepEqual(overlayFigures(entry, [joined]), [50]);
+  assert.equal(overlayRows([joined]).length, 1);
+  assert.ok(JSON.stringify(fillColorExpression(entry, joined, overlayClasses(entry, [50]))).includes('["2","9"]'));
+  const piece = statisticFor(entry, joined.byTileValue.get('9'));
+  assert.deepEqual([piece.areaName, piece.value, piece.other], ['Part of Beggarsbush', 50, [{ column: 'Shared_with', label: 'Shared with', text: 'Beggarsbush' }]]);
+  assert.equal(statisticFor(entry, joined.byTileValue.get('2')).other[0].text, 'Part of Beggarsbush');
+});
+
 test('a class that holds zero is grey, not the near-white of an area with no figure', () => {
   const classes = overlayClasses({ ...byId('data-population-change-1971-1981-ward1972'), breaks: [-7, -5, -3] }, [-8, -6, -4, -2, 1]);
   assert.equal(classes.at(-1).colour.toUpperCase(), '#BDBDBD');

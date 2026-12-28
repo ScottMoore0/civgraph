@@ -4,7 +4,7 @@
  * townlands-model.js; this only draws them.
  */
 import { SITE } from '../../../pkg/config/src/config.js';
-import { parseCsv } from '../../../pkg/core/src/csv.mjs';
+import { parseCsv, withPieces } from '../../../pkg/core/src/csv.mjs';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { html, raw, toHtmlString } from '../../../pkg/core/src/html.js';
 import {
@@ -45,7 +45,7 @@ async function text(url) {
 function tables(county) {
   const known = loaded.get(county);
   if (known) return known;
-  const pending = Promise.all(TABLES.map(async (table) => /** @type {Row[]} */ (parseCsv(await text(`${DATA}/${county}-${table}.csv`)).rows)))
+  const pending = Promise.all(TABLES.map(async (table) => /** @type {Row[]} */ (withPieces(parseCsv(await text(`${DATA}/${county}-${table}.csv`)).rows))))
     .then(([people = [], houses = [], land = [], about = []]) => {
       const keyed = (/** @type {Row[]} */ rows) => new Map(rows.map((row) => [String(row['Id']), row]));
       return { people, houses: keyed(houses), land: keyed(land), about: keyed(about) };
@@ -86,6 +86,7 @@ function detailHtml(people, data, county) {
   return html`
     <h2 id="tl-title" tabindex="-1">${people['Geography']}, County ${county.name}</h2>
     ${place ? html`<p class="tl-place">Civil ${place}. <a href="/maps/#layers=${county.map}">See the townlands of County ${county.name} on the map</a></p>` : ''}
+    ${people['Shared_with'] ? html`<p class="tl-place">Shared with: ${people['Shared_with']}</p>` : ''}
     ${lines.length ? html`
       <ul class="tl-change">${[changeLine(people, 1841, 1851), changeLine(people, 1841, 1911)]}</ul>
       <div class="tl-scroll" tabindex="0" role="region" aria-labelledby="tl-people-caption"><table class="tl-table">

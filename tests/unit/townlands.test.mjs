@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseCsv } from '@civgraph/core/csv.mjs';
+import { parseCsv, withPieces } from '@civgraph/core/csv.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
 import {
   TABLES, YEARS, bookDifferences, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
@@ -35,6 +35,9 @@ test('a name is found from its first letters, then from any of them', () => {
   assert.deepEqual(findTownlands(people, 'zz'), []);
   const again = [...people, { ...people[0], Id: '99999', Same_ground_as: `tl-kildare-${people[0]?.Id}` }];
   assert.equal(findTownlands(again, '').length, 3, 'a place the map draws twice is listed once');
+  const pieces = withPieces([...people, { ...Object.fromEntries(Object.keys(people[0] || {}).map((c) => [c, ''])), Id: '99998', Geography: 'Part of Ardree', Part_of: 'tl-kildare-5201', Shared_with: 'Ardree' }]);
+  assert.equal(findTownlands(pieces, '').length, 3, 'so is one it draws in pieces');
+  assert.deepEqual([of(pieces, '99998').Geography, of(pieces, '99998').Population_1891, of(pieces, '99998').Shared_with], ['Part of Ardree', of(people, '5201').Population_1891, 'Ardree']);
 });
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {

@@ -67,8 +67,8 @@ COUNTED_BLANK = ('ireland-1861-population-density-townland', 'ireland-1871-popul
 def with_blanks(made):
     for item in made:
         if item['id'] in COUNTED_BLANK:
-            # a place the map draws twice is counted once, as the map's key does
-            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline='')) if not row['Same_ground_as']]
+            # a place the map draws twice, or in pieces, is counted once, as the map's key does
+            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline='')) if not row['Same_ground_as'] and not row['Part_of']]
             item['noteFields'] = [['blank', f"{sum(not f for f in figures):,} of {len(figures):,} townlands"]]
     return made
 
@@ -80,26 +80,26 @@ def townland_entries():
     for year in YEARS:
         out.append(entry(
             f'ireland-{year}-population-density-townland', f'Population density {year} (by townland)', value=f'People_per_km2_{year}', label='People per km²',
-            columns=['Parish', 'County', *counted, 'Unclear', f'People_per_km2_{year}'], keywords=['population', 'population density', 'townland', 'all-island', str(year)],
+            columns=['Parish', 'County', 'Shared_with', *counted, 'Unclear', f'People_per_km2_{year}'], keywords=['population', 'population density', 'townland', 'all-island', str(year)],
             source=source('population of each townland', [book(year)]), **people, year=year, topic='population-density-historic',
             topicLabel='Population density per km² (early censuses)', theme='population', table=f'{book(year)} townland table', unit='density', ramp='viridis',
             domain=[0.5, 5000], breaks=[5, 10, 20, 40, 80, 160, 500]))
     for a, b, books, extra in ((1841, 1851, [1851], ['famine']), (1841, 1911, [1851, 1911], [])):
         out.append(entry(
             f'ireland-{a}-{b}-population-change-townland', f'Population change {a} to {b} (by townland)', value=f'Change_{a}_{b}_pct', label=f'Change {a} to {b} (%)',
-            columns=['Parish', 'County', *counted, 'Unclear', f'Change_{a}_{b}_pct'], keywords=['population change', 'townland', 'all-island', str(a), str(b), *extra],
+            columns=['Parish', 'County', 'Shared_with', *counted, 'Unclear', f'Change_{a}_{b}_pct'], keywords=['population change', 'townland', 'all-island', str(a), str(b), *extra],
             source=source('population of each townland', books), **people, period=f'{a}–{b}', **{**POPULATION, 'domain': [-100, 200], 'breaks': [-75, -50, -25, -10, 0, 10, 50]},
             table='Townland tables'))
     for year in (1841, 1851, 1891, 1901, 1911):
         out.append(entry(
             f'ireland-{year}-people-per-house-townland', f'People per inhabited house {year} (by townland)', value=f'People_per_house_{year}', label='People per inhabited house',
-            columns=['Parish', 'County', f'Houses_{year}', f'Inhabited_{year}', 'Unclear', f'People_per_house_{year}'], keywords=['houses', 'housing', 'townland', 'all-island', str(year)],
+            columns=['Parish', 'County', 'Shared_with', f'Houses_{year}', f'Inhabited_{year}', 'Unclear', f'People_per_house_{year}'], keywords=['houses', 'housing', 'townland', 'all-island', str(year)],
             source=source('houses of each townland', [book(year)]), **houses, year=year, topic='people-per-house-historic', topicLabel='People per inhabited house (early censuses)',
             theme='housing', table=f'{book(year)} townland table', unit='ratio', ramp='viridis', domain=[1, 12], breaks=[3, 4, 5, 6, 7, 8]))
     for year in BOOKS:
         out.append(entry(
             f'ireland-{year}-valuation-per-acre-townland', f'Valuation per acre {year} (by townland)', value=f'Pounds_per_acre_{year}', label=VALUATION_LABEL,
-            columns=['Parish', 'County', f'Acres_{year}', f'Valuation_{year}', 'Unclear', f'Pounds_per_acre_{year}'], keywords=['valuation', 'land', 'townland', 'all-island', str(year)],
+            columns=['Parish', 'County', 'Shared_with', f'Acres_{year}', f'Valuation_{year}', 'Unclear', f'Pounds_per_acre_{year}'], keywords=['valuation', 'land', 'townland', 'all-island', str(year)],
             source=source('area and valuation of each townland', [year]), **land, year=year, topic='land-valuation-historic', topicLabel='Valuation per acre (early censuses)',
             theme='housing', table=f'{year} townland table', unit='pounds', ramp='viridis', domain=[0.01, 20], breaks=[0.1, 0.25, 0.5, 0.75, 1, 1.5, 3]))
     return out
