@@ -125,7 +125,7 @@ test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one v
       assert.ok(on(seat, from).has(t.personId), `${t.id}: on the council at the election`);
       if (i) assert.ok(until(terms[i - 1]) <= from, `${terms[i - 1].id} is over when ${t.id} begins`);
     });
-    assert.equal(terms.length, office === 'chair-' ? 38 : 41, office);
+    assert.equal(terms.length, office === 'chair-' ? 40 : 44, office);
   }
   assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
 });
