@@ -60,9 +60,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # The townland census and island terrain unit tests run Python that needs numpy, which the
-      # runner's Python does not come with (3 tests failed without it, 28 December 2026).
-      - run: python -m pip install --quiet numpy==2.5.2
+      # The townland census and island terrain unit tests run Python that needs numpy, and one of the
+      # townland census tests OpenCV, which the runner's Python does not come with (28 December 2026).
+      - run: python -m pip install --quiet numpy==2.5.2 opencv-python-headless==5.0.0.93
       # The records build needs room: on a clean export it wrote 10.8 GB under tmp/records
       # (the 3.2 GB database, the order test's 3.4 GB reverse-loaded copy, and the election,
       # Browse and graph trees), against the 14 GB a standard runner guarantees. When the
