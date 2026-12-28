@@ -13,12 +13,17 @@ const names = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displ
 /** The people of one office a date falls in. @param {string} officeId @param {string} date */
 const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeId && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date);
 
-test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls', () => {
+test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls, and Tuam and Ballinasloe No 1 those of the days named here', () => {
+  /** @type {Record<string, string[]>} */
+  const polls = {
+    'councillor-tuam-town-commissioners': ['1870-10-15', '1879-10-15', '1907-01-15'],
+    'councillor-ballinasloe-no-1-rural-district-council': ['1908-06-02', '1911-06-06'],
+  };
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
-    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' ? 'elected' : 'co-opted', t.id);
+    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' || polls[t.officeId]?.includes(t.start) ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
@@ -135,12 +140,12 @@ test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, 
   const on = (/** @type {string} */ office, /** @type {string} */ date) => both.filter((t) => t.officeId === office && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || t.start || '') >= date);
   const no1 = on('councillor-ballinasloe-no-1-rural-district-council', '1908-06-09');
   assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => t.note === 'Additional member').length], [36, 3], 'Patrick Larkin was elected for two divisions, and Michael Hogan was co-opted before he was elected');
-  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1911-06-12').length, 41);
+  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1911-06-12').filter((t) => t.end !== '1911-06-12').length, 41, 'without those who lost their seats on 6 June 1911');
   // the council before it, by the last meetings read: 24 sat on 2 May 1908, all on it that day
   assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1908-05-02').filter((t) => (t.startBy || t.start) < '1908-06-01').length, 35);
   const ended = (/** @type {RegExp} */ note) => both.filter((t) => t.officeId === 'councillor-ballinasloe-no-1-rural-district-council' && note.test(t.note || '')).map((t) => (t.note || '').split('; ').at(-1));
   assert.deepEqual(ended(/Reported dead/).sort(), ['Reported dead: 18 December 1909', 'Reported dead: 22 February 1913', 'Reported dead: 7 March 1908', 'Reported dead: 9 November 1907']);
-  assert.deepEqual(ended(/Seat vacant/).sort(), ['Seat vacant: 25 January 1913', 'Seat vacant: 26 February 1916', 'Seat vacant: 9 November 1907']);
+  assert.deepEqual(ended(/Seat vacant/).sort(), ['Seat vacant: 25 January 1913', 'Seat vacant: 26 February 1916', 'Seat vacant: 8 June 1917', 'Seat vacant: 9 November 1907']);
   assert.equal(on('councillor-ballinasloe-town-commissioners', '1841-02-22').length, 21);
   assert.deepEqual(on('chair-ballinasloe-town-commissioners', '1882-10-23').map((t) => t.personId), ['124952'], 'the 4th Earl of Clancarty is the person held');
   assert.deepEqual(both.filter((t) => t.personId === '924199').map((t) => [t.officeId, t.start, t.stillInPostOn]), [['town-clerk-ballinasloe-town-commissioners', '1865-08-11', '1886-10-18']], 'Edward Steacie, one term');
@@ -294,8 +299,8 @@ test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at o
   for (const t of read) assert.ok(!t.end || t.end >= (t.start || t.startBy || ''), t.id);
 });
 
-test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 and 1946 have the notes the owner approved, and no other term says so', () => {
-  // the wording was approved on 28 December 2026 (data/owner-wording.json), for these seats only
+test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 and 1946 have the notes the owner approved, the others named here the same words, and no other term says so', () => {
+  // the owner approved the wording on 28 December 2026 for these 23; the others have the same words by his rule J of 26 December 2026 (data/owner-wording.json)
   /** @type {Record<string, string[]>} */
   const approved = {
     'Disqualified: rates not paid by 31 March 1942': [
@@ -332,11 +337,42 @@ test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 a
       'councillor-wicklow:940655:by-1945-06-28',
     ],
   };
+  /** @type {Record<string, string[]>} */
+  const sameWords = {
+    // same words: begin
+    'Disqualified under section 57, Local Government Act 1941': [
+      'councillor-limerick-county:100664:by-1934-07-10',
+      'councillor-limerick-county:179254:by-1960-07-12',
+      'councillor-limerick-county:940133:by-1934-07-10',
+      'councillor-limerick-county:940137:1939-10-28',
+      'councillor-limerick-county:940146:1941-06-21',
+      'councillor-limerick-county:940147:1941-06-21',
+      'councillor-limerick-county:940157:by-1942-09-02',
+      'councillor-limerick-county:940177:by-1934-07-10',
+      'councillor-limerick-county:940180:by-1934-07-10',
+    ],
+    'Disqualified: non-attendance at meetings': [
+      'councillor-ardee-town-commissioners:943840:by-1863-10-15',
+      'councillor-inishowen-rural-district-council:943943:by-1915-03-08',
+      'councillor-loughrea-town-commissioners:942413:by-1910-01-24',
+      'councillor-loughrea-town-commissioners:942426:1923-01-18',
+      'councillor-loughrea-town-commissioners:942428:by-1922-10-02',
+      'councillor-loughrea-town-commissioners:942429:by-1922-11-20',
+      'councillor-tuam-town-commissioners:942633:by-1920-01-23',
+    ],
+    'Disqualified: reason not given': [
+      'councillor-limerick-corporation:944535:1895-11-25',
+      'councillor-limerick-corporation:944541:1897-08-18',
+      'councillor-wicklow:940504:1906-02-26',
+    ],
+    // same words: end
+  };
   const parts = (/** @type {any} */ t) => (t.note || '').split('; ').filter((/** @type {string} */ n) => /disqualif/i.test(n));
   const said = tenures.filter((t) => parts(t).length || t.ended === 'disqualified');
-  assert.equal(said.length, 23);
+  assert.equal(Object.values(approved).flat().length, 23);
+  assert.equal(said.length, 23 + Object.values(sameWords).flat().length);
   for (const [note, ids] of Object.entries(approved)) {
-    assert.deepEqual(said.filter((t) => parts(t).length === 1 && parts(t)[0] === note).map((t) => t.id).sort(), [...ids].sort(), note);
+    assert.deepEqual(said.filter((t) => parts(t).length === 1 && parts(t)[0] === note).map((t) => t.id).sort(), [...ids, ...(sameWords[note] || [])].sort(), note);
   }
   const ended = (/** @type {string} */ office, /** @type {string[]} */ days) => said.filter((t) => t.officeId === office && days.includes(t.end || '')).length;
   assert.deepEqual([ended('councillor-galway-county', ['1938-04-16', '1942-05-09', '1942-05-30']), ended('councillor-wicklow', ['1942-05-18', '1946-04-08'])], [7, 16]);
