@@ -881,6 +881,17 @@ Children of married women ¦ ¦
 @catalogue.reference_field.in_force Brought into force by ¦ ¦
 @catalogue.reference_field.used_for Used for ¦ ¦
 
+# A map's label fields on its Details page, a line a language (packages/map/src/ui/map-details.js; owner, 26 Dec 2026). Approved (data/owner-wording.json).
+@catalogue.label_property.english Label property (English) ¦ ¦
+@catalogue.label_property.irish Label property (Irish) ¦ ¦
+@catalogue.label_property.ulster_scots Label property (Ulster-Scots) ¦ ¦
+# Two facts of a map's record on its Details page (packages/map/src/catalogue/view-maps.js detailRowsHtml), and the button back to the map whose source list a page was reached from (map-details.js; owner, 26 Dec 2026). Approved (data/owner-wording.json).
+@catalogue.changes_made Changes made ¦ ¦
+@catalogue.changes_ward_names Ward names: {names} ¦ ¦
+@catalogue.changes_redrawn Redrawn: {names} ¦ ¦
+@catalogue.unlocated {name} without a location ¦ ¦
+@catalogue.back_to_map Back to {name} ¦ ¦
+
 # A catalogue row's facts as a table (packages/core/src/row-facts.mjs ROW_FACT_TEXT; owner, 26 Dec 2026). Drafts (data/owner-wording.json).
 @catalogue.row_fact.number Number ¦ ¦
 @catalogue.row_fact.includes Includes ¦ ¦

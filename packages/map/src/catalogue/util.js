@@ -118,6 +118,9 @@ export const PEOPLE = (() => {
   return /** @type {import('./row-model.mjs').ProviderEntry[]} */ (providerRegistry.providers).filter((e) => ids.has(e[0])).flatMap((e) => e[3]);
 })();
 
+/** Every name a provider goes by, for telling whom a credit names (credits.mjs mapCredit). @type {string[]} */
+export const PROVIDER_NAMES = /** @type {import('./row-model.mjs').ProviderEntry[]} */ (providerRegistry.providers).flatMap((e) => e[3]);
+
 /** Short names for the jurisdictions, as the filters and rows show them (data/registries/jurisdictions.json). @type {Record<string, string>} */
 export const SCOPE_SHORT = Object.fromEntries(jurisdictions.map((j) => [j.name, j.filter]));
 /** The same for elections. An election held before partition (3 May 1921) covered the island because the

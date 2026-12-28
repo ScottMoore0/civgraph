@@ -123,6 +123,10 @@
 .test2-statistic-strip__item + .map-key { border-top: 1px solid var(--border); }
 .map-key__series { display: inline-flex; flex: none; align-items: center; gap: 10px; }
 .map-key__map { display: inline-flex; flex: none; align-items: center; gap: 5px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.map-key__band { box-sizing: border-box; flex: none; min-width: 18px; height: 12px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+/* A map of several bands: every band in view, on as many lines as it takes. */
+.map-key:has(.map-key__band) { flex-wrap: wrap; gap: 3px 14px; padding-block: 5px; }
+.map-key__series:has(.map-key__band) { flex: 0 1 auto; flex-wrap: wrap; gap: 3px 10px; }
 button.map-key__map { min-height: 28px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .test2-statistic-strip .test2-map-legend__swatch--line { box-sizing: border-box; flex: none; min-width: 18px; height: 12px; border-width: 2px; }
 /* Two maps compared: a line of its own, or the end of the two statistics' lines where they are wide. */

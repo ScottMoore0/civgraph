@@ -72,7 +72,7 @@ export class MessageMethods {
       const { buildMapSvg, svgToPng } = await import('../../app/map-image-export.js');
       // The app is what the export reads (map-image-export.js ExportApp: its election manager, map controller and
       // FlatGeobuf runtime); MapApp declares only what the method modules use of them, so the two do not overlap.
-      const result = await buildMapSvg(/** @type {import('../../app/map-image-export.js').ExportApp} */ (/** @type {unknown} */ (this)), mapId, { selection: options.selection || null, onProgress: progress });
+      const result = await buildMapSvg(/** @type {import('../../app/map-image-export.js').ExportApp} */ (/** @type {unknown} */ (this)), mapId, { selection: options.selection || null, onProgress: progress, name: uiController._catalogueNext?.shortIdOf?.(mapId) });
       if (format === 'png') {
         const png = await svgToPng(result.svg, result.width, result.height, 2);
         uiController.triggerBlobDownload(png, result.filename.replace(/\.svg$/, '.png'));

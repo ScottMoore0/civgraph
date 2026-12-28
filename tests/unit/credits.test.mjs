@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
+import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mapCredit, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
 
 // A layer built for Civgraph from other people's maps credits its builder as provider and says what it
 // was derived from in sourceCredits; every place that shows the credit shows both (owner, 17 Nov 2026).
@@ -94,7 +94,7 @@ test('the catalogue rows whose maps have different makers carry their groups', (
   const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
   const admin = rowCreditLine(row('local-government-administrative-areas'));
-  assert.match(admin, /^Scott Moore; derived from Paddy Matthews' .*; derived from XrysD's .* · XrysD \(04 Jul 1966 edition\) · Scott Moore; derived from Paddy Matthews' .* \(01 Apr 1930 edition\)$/);
+  assert.match(admin, /^Scott Moore; derived from Paddy Matthews' .*; derived from XrysD's .* · XrysD \(1966 edition\) · Scott Moore; derived from Paddy Matthews' .* \(01 Apr 1930 edition\)$/);
   assert.doesNotMatch(admin, /XrysD; derived/);
   const nuts = row('census-nuts-2-regions');
   assert.ok(nuts.credits.length >= 3, 'the NUTS row: Tailte Éireann and OSNI, Tailte Éireann, the CSO and OSNI');
@@ -158,7 +158,7 @@ test('every catalogue row and map keeps, collapsed, each person its full credit 
   for (const [id, m] of Object.entries(catalogue.maps)) check(/** @type {{ provider?: string[], derivedFrom?: string[] }} */ (m), id);
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
   assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'Birch, TÉ, LPS (OSNI), CSO');
-  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews and XrysD · XrysD (04 Jul 1966 edition) · Moore; derived from Paddy Matthews (01 Apr 1930 edition)');
+  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews and XrysD · XrysD (1966 edition) · Moore; derived from Paddy Matthews (01 Apr 1930 edition)');
 });
 
 test("a row's own short credit is its collapsed line; without one the compact credit stands", () => {
@@ -172,4 +172,15 @@ test("a row's own short credit is its collapsed line; without one the compact cr
   assert.equal(admin.name, 'Rural and Urban Districts');
   assert.equal(shortRowCredit(admin), 'Moore, XrysD, Matthews');
   assert.match(rowCreditLine(admin), /^Scott Moore; derived from Paddy Matthews' /);
+});
+
+test('a map has one credit wherever it is shown: the document\'s creator, and whoever its short name would leave out', () => {
+  const names = ['Scott Moore', 'Paddy Matthews', 'Central Statistics Office', 'CSO', 'OSNI'];
+  const paddy = "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs";
+  // Paddy Matthews's credit stays beside the shorter name; a line that names only the creator goes.
+  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: [paddy] }, names), `Scott Moore; derived ${paddy.slice(8)}`);
+  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: ['Derived from Local Government Districts 1984, Scott Moore'] }, names), 'Scott Moore');
+  assert.equal(mapCredit({ creator: 'Scott Moore', derivedFrom: ['Derived from the Wards map of the same date'] }, names), 'Scott Moore; derived from the Wards map of the same date', 'a line that names nobody is kept');
+  assert.equal(mapCredit({ creator: 'Central Statistics Office', provider: ['CSO'] }, names), 'Central Statistics Office');
+  assert.equal(mapCredit({ provider: ['CSO', 'OSNI'], derivedFrom: [] }, names), 'CSO, OSNI');
 });

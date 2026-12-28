@@ -323,14 +323,13 @@ if (existsSync(peoplePath)) {
   /** @type {{ maps?: Record<string, unknown>, rows?: Record<string, unknown> }} */
   const aboutDoc = existsSync(path.join(ROOT, aboutPath)) ? read(aboutPath) : {};
   if (!existsSync(path.join(ROOT, aboutPath)) && (Object.keys(desc.maps || {}).length || Object.values(desc.rows || {}).some((d) => /** @type {{ sources?: unknown }} */ (d).sources))) fail(`${aboutPath} is missing (run build-catalogue.mjs)`);
-  // A row's sources are its maps' (each version's own list its map's), and whole in the row's where the
-  // list covers several maps; a topic's are the topic's.
+  // A row's sources are its maps' (each version's own list its map's), each on its map's Details page
+  // and none in the opened row (owner, 26 Dec 2026); a topic's are the topic's.
   for (const [id, d] of Object.entries(desc.rows || {})) {
     const row = built.series.find((/** @type {{ id: string }} */ s) => s.id === id);
     const maps = row ? [...row.members, ...(row.local || [])].map((/** @type {{ id: string }} */ m) => m.id) : [];
     for (const g of /** @type {{ sources?: { map?: string, items: { n: string, text: unknown }[] }[] }} */ (d).sources || []) {
       if (!row) { if (seriesIds.has(id) && !aboutDoc.rows?.[id]) fail(`descriptions: topic ${id}'s sources are not built into ${aboutPath} (run build-catalogue.mjs)`); continue; }
-      if (maps.length > 1 && !aboutDoc.rows?.[id]) fail(`descriptions: row ${id}'s whole source list is not built into ${aboutPath} (run build-catalogue.mjs)`);
       for (const map of g.map ? [g.map] : maps) {
         const shown = JSON.stringify(/** @type {{ sources?: unknown }} */ (aboutDoc.maps?.[map] || {}).sources || []);
         for (const it of g.items) if (!shown.includes(JSON.stringify(it.text))) fail(`descriptions: source [${it.n}] of row ${id} is not built into ${aboutPath} for its map ${map} (run build-catalogue.mjs)`);

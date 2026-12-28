@@ -6,7 +6,8 @@
 import { escapeHtml } from '../../../core/src/html.js';
 import { MAP_COLOURS } from './colours.mjs';
 
-/** @typedef {{ id: string, name: string, colour: string, role: string | null }} KeyLayer */
+/** One band of a map shaded in bands ("55–59 dB"). @typedef {{ label: string, colour: string }} KeyBand */
+/** @typedef {{ id: string, name: string, colour: string, role: string | null, bands?: KeyBand[] }} KeyLayer */
 /** @typedef {{ name: string, colour: string, note: string }} ApproximateKey */
 /** What the line shows: the maps it names (none when there is nothing to tell apart) and the approximate ones. @typedef {{ layers: KeyLayer[], approximate: ApproximateKey[] }} MapKey */
 
@@ -28,6 +29,9 @@ export const editionWords = (layer) => (layer.role === 'older' ? '(older edition
 /** A map's outline as it is drawn. @param {KeyLayer} layer */
 export const mapSwatchHtml = (layer) => `<i class="test2-map-legend__swatch test2-map-legend__swatch--line${layer.role === 'older' ? ' test2-map-legend__swatch--older' : ''}" style="border-color:${esc(layer.role === 'older' ? MAP_COLOURS.olderEdition : layer.colour)}" aria-hidden="true"></i>`;
 
+/** The bands a map is shaded in, after its name. @param {KeyLayer} layer */
+const bandsHtml = (layer) => (layer.bands || []).map((band) => `<span class="map-key__map"><i class="test2-map-legend__swatch map-key__band" style="background:${esc(band.colour)}" aria-hidden="true"></i><span>${esc(band.label)}</span></span>`).join('');
+
 /** @param {MapKey} key @returns {string} '' with nothing to key */
 export function mapKeyHtml({ layers, approximate }) {
   if (!layers.length && !approximate.length) return '';
@@ -38,7 +42,7 @@ export function mapKeyHtml({ layers, approximate }) {
   return `<div class="map-key" role="group" aria-label="Boundary maps" tabindex="0">`
     + groups.map((group) => {
       const name = sharedSeries(group);
-      return `<span class="map-key__series">${name ? `<b>${esc(name)}</b>` : ''}${group.map((layer) => `<span class="map-key__map" title="${esc(`${layer.name} ${editionWords(layer)}`.trim())}">${mapSwatchHtml(layer)}<span>${esc(name ? parts(layer.name)[1] : layer.name)}</span>${layer.role ? ` <span class="visually-hidden">${editionWords(layer)}</span>` : ''}</span>`).join('')}</span>`;
+      return `<span class="map-key__series">${name ? `<b>${esc(name)}</b>` : ''}${group.map((layer) => `<span class="map-key__map" title="${esc(`${layer.name} ${editionWords(layer)}`.trim())}">${mapSwatchHtml(layer)}<span>${esc(name ? parts(layer.name)[1] : layer.name)}</span>${layer.role ? ` <span class="visually-hidden">${editionWords(layer)}</span>` : ''}</span>${bandsHtml(layer)}`).join('')}</span>`;
     }).join('')
     + (approximate.length ? `<button type="button" class="map-key__map" data-approximate-legend aria-haspopup="dialog">${approximate.map((entry) => `<i class="test2-map-legend__swatch test2-map-legend__swatch--line test2-map-legend__swatch--approx" style="border-color:${esc(entry.colour)}" aria-hidden="true"></i>`).join('')}<span>Approximate boundary</span></button>` : '')
     + '</div>';

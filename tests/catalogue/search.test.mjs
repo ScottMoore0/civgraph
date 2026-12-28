@@ -48,13 +48,14 @@ test('every word must match', () => {
 });
 
 test('a year narrows a series to its editions of that year', () => {
-  // (Was "census 1911", which found only the DED map now dated 1910, as Phelim Birch corrected.)
-  const r = search.query('wards 1993');
-  assert.ok(r.series.length, 'wards 1993 finds a series');
+  // (Was "census 1911", which found only the DED map now dated 1910, as Phelim Birch corrected; then
+  // "wards 1993", whose map he dates 1 August 1992, when the Order took effect.)
+  const r = search.query('wards 1992');
+  assert.ok(r.series.length, 'wards 1992 finds a series');
   for (const hit of r.series) {
     for (const id of hit.members) {
       const year = Number(/(\d{4})/.exec(catalogue.maps[id].date || '')?.[1]);
-      assert.equal(year, 1993, `${id} is a 1993 edition`);
+      assert.equal(year, 1992, `${id} is a 1992 edition`);
     }
   }
 });

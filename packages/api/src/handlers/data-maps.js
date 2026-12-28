@@ -13,6 +13,17 @@
  * wire to the client.
  */
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
+/**
+ * The name a download is given (?name=provinces-current: a map's ID in the catalogue), with the
+ * file's own extension; '' for a plain request or a name that is not such an ID.
+ * @param {string} url @param {string} key
+ */
+function downloadName(url, key) {
+    const name = new URL(url).searchParams.get('name') || '';
+    if (name.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) return '';
+    return `${name}${/\.[a-z0-9]+$/i.exec(key)?.[0] || ''}`;
+}
+
 /** @param {CatchAllContext} context */
 export async function onRequestGet(context) {
     // decodeURIComponent, matching ./data-browse.js.
@@ -58,6 +69,21 @@ export async function onRequestGet(context) {
         'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
         'Access-Control-Allow-Origin': '*',
     };
+
+    // A named download is the plain file, so what is saved is the file itself.
+    const saveAs = downloadName(context.request.url, key);
+    if (saveAs) {
+        const obj = await bucket.get(key);
+        if (!obj) return new Response('Not found', { status: 404 });
+        return new Response(obj.body, {
+            headers: {
+                ...baseHeaders,
+                'Content-Type': 'application/octet-stream',
+                'Content-Disposition': `attachment; filename="${saveAs}"`,
+                ...(obj.size ? { 'Content-Length': String(obj.size) } : {}),
+            },
+        });
+    }
 
     if (isJson) {
         const obj = await bucket.get(key);

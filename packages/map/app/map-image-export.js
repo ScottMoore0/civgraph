@@ -720,11 +720,11 @@ async function describeSources(app, mapIds) {
 
 /**
  * Build the SVG for one map in the current view.
- * options: { selection?: { properties, name }, width?, onProgress?(text), contextLandUrl? }
+ * options: { selection?: { properties, name }, width?, onProgress?(text), contextLandUrl?, name? (the map's short ID, for the file's name) }
  * Returns { svg, filename, width, height, featureCount, selectedName, election }.
  * @param {ExportApp} app
  * @param {string} mapId
- * @param {{ selection?: Selection | null, width?: number, onProgress?: (text: string) => void, contextLandUrl?: string, contextLoughsUrl?: string }} [options]
+ * @param {{ selection?: Selection | null, width?: number, onProgress?: (text: string) => void, contextLandUrl?: string, contextLoughsUrl?: string, name?: string | undefined }} [options]
  */
 export async function buildMapSvg(app, mapId, options = {}) {
   const onProgress = options.onProgress || (() => {});
@@ -997,7 +997,7 @@ export async function buildMapSvg(app, mapId, options = {}) {
     ''
   ].filter((part) => part !== '').join('\n');
 
-  const filename = `${slugify(drawId)}${selected?.name ? `-${slugify(selected.name)}` : ''}${election ? `-${slugify(election.title)}` : ''}.svg`;
+  const filename = `${slugify((drawId === mapId && options.name) || drawId)}${selected?.name ? `-${slugify(selected.name)}` : ''}${election ? `-${slugify(election.title)}` : ''}.svg`;
   return {
     svg,
     filename,

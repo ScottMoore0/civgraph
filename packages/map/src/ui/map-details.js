@@ -13,6 +13,7 @@ import { chronologicalColumnKind, columnMenuHtml, columnValueMatches, compareCol
 import { catalogueNextRequested } from '../catalogue/flag.js';
 import { ownDescription } from '../catalogue/row-model.mjs';
 import { labelFieldsForDetails } from '../renderer/labels.js';
+import { ulsterScotsField } from './feature-property-rows.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { cdnUrl } from '../cdn-url.js';
 import { licenceFor, overlayParts, parseCsv } from '../census-overlay.mjs';
@@ -62,6 +63,55 @@ export class MapDetailsMethods {
         return (map?.id && this._catalogueNext?.mapLabel?.(map.id)) || map?.name || '';
     }
 
+    /**
+     * Open the Details page of a map in another's source list, which then offers the way back (Phelim
+     * Birch, 21 Dec 2026). A map already on that way ends it, so the steps back never go round.
+     * @param {string} mapId @param {string} fromId @this {UIControllerThis}
+     */
+    openSourceMap(mapId, fromId) {
+        const to = dataService.detailPageId(mapId);
+        const from = new Map(this._detailFrom);
+        const way = new Set([fromId]);
+        for (let id = from.get(fromId)?.id; id && !way.has(id); id = from.get(id)?.id) way.add(id);
+        const scrollTop = this._catalogueScroller()?.scrollTop || 0;
+        if (way.has(to)) from.delete(to);
+        else from.set(to, { id: fromId, scrollTop });
+        this.showCatalogueDetailView(mapId);
+        // Opening a page from anywhere else forgets the way to it (showCatalogueDetailView).
+        /** @type {UIControllerFields['_detailFrom']} */ this._detailFrom = from;
+        this._drawDetailBack(to);
+        // The new page from its top, where its name and the way back are.
+        this._settleDetailPage(0);
+    }
+
+    /** A Details page at a height, its heading focused. @param {number} scrollTop @this {UIControllerThis} */
+    _settleDetailPage(scrollTop) {
+        const detailView = document.getElementById('catalogueDetailView');
+        if (detailView) this._settleDetailView(detailView, { tables: {}, scrollTop }, { restoreState: true });
+    }
+
+    /** The button back to the map whose source list this page was reached from. @param {string} mapId @this {UIControllerThis} */
+    _drawDetailBack(mapId) {
+        const catalogueLink = document.getElementById('catalogueBackLink');
+        document.getElementById('detailSourceBack')?.remove();
+        const { id: fromId = '', scrollTop = 0 } = this._detailFrom.get(mapId) || {};
+        const from = fromId && /** @type {MapRecord | undefined} */ (dataService.getMapById(fromId));
+        if (!catalogueLink || !from) return;
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.id = 'detailSourceBack';
+        back.className = 'catalogue-detail__back';
+        back.textContent = `Back to ${this._catalogueNext?.detailNames?.(fromId)?.title || from.name}`;
+        back.addEventListener('click', () => {
+            const way = this._detailFrom;
+            this.showCatalogueDetailView(fromId);
+            /** @type {UIControllerFields['_detailFrom']} */ this._detailFrom = way;
+            this._drawDetailBack(fromId);
+            this._settleDetailPage(scrollTop);
+        });
+        catalogueLink.after(' ', back);
+    }
+
     /** @param {string} mapId @param {boolean} [addToHistory] @this {UIControllerThis} */
     showCatalogueDetailView(mapId, addToHistory = true) {
         // A part of a map has no page of its own: its map's page opens (data-service.js detailPageId).
@@ -75,6 +125,7 @@ export class MapDetailsMethods {
         // Add to history
         if (addToHistory) {
             this._pushCatalogueHistoryEntry({ type: 'detail', mapId });
+            /** @type {UIControllerFields['_detailFrom']} */ this._detailFrom = new Map([...this._detailFrom].filter(([id]) => id !== mapId));
         }
         // Back to the catalogue returns to this map's row (showCatalogueListView).
         /** @type {UIControllerFields['_returnMapId']} */ this._returnMapId = map.id;
@@ -106,6 +157,9 @@ export class MapDetailsMethods {
         // classic pane, a map in no row, and a page drawn before the catalogue has loaded (it is
         // drawn again then) keep the map's own record.
         const drawnCatalogue = nextCatalogue && this._catalogueNext?.data ? this._catalogueNext : null;
+        // A phone opens no catalogue until it is asked for: loaded here, it draws this page again with
+        // the names, credit and description it has everywhere else (catalogue/index.js load).
+        if (nextCatalogue && !drawnCatalogue) void this.loadStatisticCards?.();
         const names = nextCatalogue ? this._catalogueNext?.detailNames?.(map.id) || null : null;
         const title = names?.title || map.name;
         const color = names?.colour || map.style?.color || MAP_COLOURS.swatch;
@@ -227,22 +281,17 @@ export class MapDetailsMethods {
             files: statisticCsvs(statistic).map((file) => ({ name: String(file.split('/').pop()), url: cdnUrl(file) })),
         }) : '';
 
-        // The label fields' names, with their languages when there is an Irish one.
-        const englishField = labelFields.english ? this.escapeHtml(labelFields.english) : '';
-        const irishField = labelFields.irish ? this.escapeHtml(labelFields.irish) : '';
-        let labelProperty = englishField;
-        if (irishField) labelProperty = englishField ? `${englishField} (English), ${irishField} (Irish)` : `${irishField} (Irish)`;
-
         /** The map's facts, with what Phelim Birch's details list settles once it has come. */
         const metaHtml = () => {
             const details = catalogue?.mapDetails?.(map.id) || null;
-            const named = [['English', details?.labels?.english], ['Irish', details?.labels?.irish], ['Ulster-Scots', details?.labels?.ulsterScots]].filter(([, field]) => field);
-            const property = named.length ? (named.length === 1 && details?.labels?.english ? this.escapeHtml(details.labels.english) : named.map(([language, field]) => `${this.escapeHtml(field)} (${language})`).join(', ')) : labelProperty;
-            const credit = map.provider ? this.escapeHtml(creditLine(map.provider, derivedFromLines(map.sourceCredits))) : 'Unknown';
+            // One line a language, leaving out those the map lacks (Phelim Birch, 24 Dec 2026).
+            const labels = { ...labelFields, ulsterScots: ulsterScotsField(/** @type {{ popupProperties?: unknown, categoricalProperties?: unknown }} */ (/** @type {unknown} */ (map))), ...details?.labels };
+            const named = /** @type {Array<[string, string]>} */ ([['English', labels.english], ['Irish', labels.irish], ['Ulster-Scots', labels.ulsterScots]].filter(([, field]) => field));
+            const credit = this.escapeHtml(catalogue?.creditOf?.(map.id) || (map.provider ? creditLine(map.provider, derivedFromLines(map.sourceCredits)) : 'Unknown'));
             return `
                 <div class="catalogue-detail__meta-row">
                     <span class="catalogue-detail__meta-label">${details ? 'Creator' : 'Provider'}</span>
-                    <span class="catalogue-detail__meta-value">${details?.creator ? this.escapeHtml(details.creator) : credit}</span>
+                    <span class="catalogue-detail__meta-value">${credit}</span>
                 </div>
                 ${names?.trail.length ? `
                 <div class="catalogue-detail__meta-row">
@@ -259,11 +308,11 @@ export class MapDetailsMethods {
                     <span class="catalogue-detail__meta-label">Slug</span>
                     <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${this.escapeHtml(map.slug)}</span>
                 </div>` : ''}
-                ${property ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Label Property</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${property}</span>
-                </div>` : ''}${details ? catalogue?.detailRowsHtml?.(map.id) || '' : ''}`;
+                ${named.map(([language, field]) => `
+                <div class="catalogue-detail__meta-row" data-label-property>
+                    <span class="catalogue-detail__meta-label">Label property (${language})</span>
+                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${this.escapeHtml(field)}</span>
+                </div>`).join('')}${catalogue?.detailRowsHtml?.(map.id) || ''}`;
         };
         /** The map's one list of sources; the classic pane keeps its References. */
         const sourcesHtml = () => (nextCatalogue
@@ -316,6 +365,7 @@ export class MapDetailsMethods {
         if (backLink) {
             backLink.addEventListener('click', () => this.showCatalogueListView());
         }
+        this._drawDetailBack(map.id);
 
         if (drawnCatalogue?.bindDetailActions) drawnCatalogue.bindDetailActions(/** @type {HTMLElement | null} */ (detailView.querySelector('[data-cn-detail-actions]')));
         else this.bindMapActionStrip(detailView, map, { activeClassTarget: detailView, variantsHost: detailView });
@@ -347,7 +397,7 @@ export class MapDetailsMethods {
             const a = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-detail-map]'));
             if (!a) return;
             event.preventDefault();
-            this.showCatalogueDetailView(String(a.dataset['detailMap']));
+            this.openSourceMap(String(a.dataset['detailMap']), map.id);
         };
         aboutBox?.addEventListener('click', follow);
         sourcesBox.addEventListener('click', follow);

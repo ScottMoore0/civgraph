@@ -691,7 +691,7 @@
         {
           "id": "wards-1993-vector",
           "mapId": "wards-1993",
-          "date": "1993-05-19",
+          "date": "1992-08-01",
           "name": "Wards 1993"
         },
         {
@@ -1069,7 +1069,7 @@
         {
           "id": "deas-2012-vector",
           "mapId": "deas-2012",
-          "date": "2014-05-22",
+          "date": "2014-02-12",
           "name": "District Electoral Areas 2012"
         }
       ]
@@ -1519,7 +1519,7 @@
         {
           "id": "provinces-1899-vector",
           "mapId": "provinces-1899",
-          "date": "1899",
+          "date": "1899-04-01",
           "name": "Provinces of Ireland 1899"
         },
         {
@@ -1675,8 +1675,8 @@
       ]
     },
     {
-      "id": "parliamentary:devolved-ni",
-      "name": "Devolved NI",
+      "id": "ni-constituencies",
+      "name": "Northern Ireland Constituencies",
       "maps": [
         {
           "id": "stormont-1920-vector",
@@ -1802,7 +1802,25 @@
     },
     {
       "id": "settlements",
-      "name": "Settlements",
+      "name": "Settlements (Republic of Ireland)",
+      "maps": [
+        {
+          "id": "roi-settlements-2011-vector",
+          "mapId": "roi-settlements-2011",
+          "date": "2011-04-10",
+          "name": "Settlements 2011"
+        },
+        {
+          "id": "roi-settlements-ungeneralised-vector",
+          "mapId": "roi-settlements-ungeneralised",
+          "date": "2015",
+          "name": "Settlements 2015"
+        }
+      ]
+    },
+    {
+      "id": "ni-settlements",
+      "name": "Settlements (Northern Ireland)",
       "maps": [
         {
           "id": "settlements-2005-vector",
@@ -1811,21 +1829,9 @@
           "name": "Settlements 2005"
         },
         {
-          "id": "roi-settlements-2011-vector",
-          "mapId": "roi-settlements-2011",
-          "date": "2011-04-10",
-          "name": "Settlements 2011"
-        },
-        {
           "id": "settlements-2015-vector",
           "mapId": "settlements-2015",
           "date": "2014-11",
-          "name": "Settlements 2015"
-        },
-        {
-          "id": "roi-settlements-ungeneralised-vector",
-          "mapId": "roi-settlements-ungeneralised",
-          "date": "2015",
           "name": "Settlements 2015"
         }
       ]
@@ -2037,6 +2043,84 @@
           "mapId": "local-authorities-2024",
           "date": "2019-05-31",
           "name": "Local Authorities 2019"
+        }
+      ]
+    },
+    {
+      "id": "pre-partition-counties",
+      "name": "Administrative Counties (pre-partition)",
+      "maps": [
+        {
+          "id": "local-authorities-1915-vector",
+          "mapId": "local-authorities-1915",
+          "date": "1915-04-01",
+          "name": "Local Authorities 1915 (Ireland — all-island)"
+        },
+        {
+          "id": "local-authorities-1920-06-19-vector",
+          "mapId": "local-authorities-1920-06-19",
+          "date": "1920-06-19",
+          "name": "Local Authorities 19 Jun 1920 (Ireland — all-island)"
+        },
+        {
+          "id": "local-authorities-1920-06-25-vector",
+          "mapId": "local-authorities-1920-06-25",
+          "date": "1920-06-25",
+          "name": "Local Authorities 25 Jun 1920 (Ireland — all-island)"
+        },
+        {
+          "id": "local-authorities-1920-10-04-vector",
+          "mapId": "local-authorities-1920-10-04",
+          "date": "1920-10-04",
+          "name": "Local Authorities 4 Oct 1920 (Ireland — all-island)"
+        }
+      ]
+    },
+    {
+      "id": "roi-local-electoral-areas",
+      "name": "Local Electoral Areas",
+      "maps": [
+        {
+          "id": "roi-lea-2008-vector",
+          "mapId": "roi-lea-2008",
+          "date": "2009-02-13",
+          "name": "Local Electoral Areas 2008"
+        },
+        {
+          "id": "roi-lea-2014-vector",
+          "mapId": "roi-lea-2014",
+          "date": "2014-01-31",
+          "name": "Local Electoral Areas 2014"
+        },
+        {
+          "id": "roi-lea-2019-vector",
+          "mapId": "roi-lea-2019",
+          "date": "2019-04-16",
+          "name": "Local Electoral Areas 2019"
+        }
+      ]
+    },
+    {
+      "id": "ni-bus-stops",
+      "name": "Bus Stops (Northern Ireland)",
+      "maps": [
+        {
+          "id": "translink-bus-stops-2024-vector",
+          "mapId": "translink-bus-stops-2024",
+          "date": "2018-01",
+          "name": "Translink Bus Stops (January 2018)"
+        },
+        {
+          "id": "translink-bus-stops-2026-vector",
+          "mapId": "translink-bus-stops-2026",
+          "date": "2026-04-03",
+          "name": "Translink Bus Stops (April 2026)"
+        },
+        {
+          "id": "translink-bus-stops-2026-11-vector",
+          "mapId": "translink-bus-stops-2026-11",
+          "date": "2026-11-12",
+          "name": "Translink Bus Stops (November 2026)"
         }
       ]
     },
@@ -11966,7 +12050,7 @@
       "name": "Boundary Commission for Northern Ireland, Final Recommendations (2018)",
       "category": "Parliamentary Constituencies",
       "group": "Elections and Government",
-      "date": 2018,
+      "date": "2018-09-05",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -12206,7 +12290,7 @@
       "name": "Boundary Commission for Northern Ireland, Revised Proposals (2018)",
       "category": "Parliamentary Constituencies",
       "group": "Elections and Government",
-      "date": 2018,
+      "date": "2018-01-30",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -40019,7 +40103,7 @@
       "name": "District Electoral Areas 2012",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": "2014-05-22",
+      "date": "2014-02-12",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -116451,8 +116535,8 @@
       ],
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -116465,19 +116549,46 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
-        ]
+        ],
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
+        ],
+        "outlineAsFill": true
       },
       "references": [
         {
@@ -116584,22 +116695,22 @@
           {
             "value": 54,
             "label": "50–54 dB",
-            "color": "#FFF176"
+            "color": "#FCC8D0"
           },
           {
             "value": 59,
             "label": "55–59 dB",
-            "color": "#FFB300"
+            "color": "#F698AA"
           },
           {
             "value": 64,
             "label": "60–64 dB",
-            "color": "#FB6A00"
+            "color": "#E86082"
           },
           {
             "value": 69,
             "label": "65–69 dB",
-            "color": "#E31A1C"
+            "color": "#CD285E"
           },
           {
             "value": 74,
@@ -116609,7 +116720,7 @@
           {
             "value": 1000,
             "label": "75 dB and above",
-            "color": "#5E3C99"
+            "color": "#630026"
           }
         ]
       }
@@ -116647,8 +116758,8 @@
       ],
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -116661,19 +116772,46 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
-        ]
+        ],
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
+        ],
+        "outlineAsFill": true
       },
       "references": [
         {
@@ -116768,22 +116906,22 @@
           {
             "value": 54,
             "label": "50–54 dB",
-            "color": "#FFF176"
+            "color": "#FCC8D0"
           },
           {
             "value": 59,
             "label": "55–59 dB",
-            "color": "#FFB300"
+            "color": "#F698AA"
           },
           {
             "value": 64,
             "label": "60–64 dB",
-            "color": "#FB6A00"
+            "color": "#E86082"
           },
           {
             "value": 69,
             "label": "65–69 dB",
-            "color": "#E31A1C"
+            "color": "#CD285E"
           },
           {
             "value": 74,
@@ -116793,7 +116931,7 @@
           {
             "value": 1000,
             "label": "75 dB and above",
-            "color": "#5E3C99"
+            "color": "#630026"
           }
         ]
       }
@@ -116831,8 +116969,8 @@
       ],
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -116845,19 +116983,46 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
-        ]
+        ],
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
+        ],
+        "outlineAsFill": true
       },
       "references": [
         {
@@ -116964,22 +117129,22 @@
           {
             "value": 54,
             "label": "50–54 dB",
-            "color": "#FFF176"
+            "color": "#FCC8D0"
           },
           {
             "value": 59,
             "label": "55–59 dB",
-            "color": "#FFB300"
+            "color": "#F698AA"
           },
           {
             "value": 64,
             "label": "60–64 dB",
-            "color": "#FB6A00"
+            "color": "#E86082"
           },
           {
             "value": 69,
             "label": "65–69 dB",
-            "color": "#E31A1C"
+            "color": "#CD285E"
           },
           {
             "value": 74,
@@ -116989,7 +117154,7 @@
           {
             "value": 1000,
             "label": "75 dB and above",
-            "color": "#5E3C99"
+            "color": "#630026"
           }
         ]
       }
@@ -134780,7 +134945,7 @@
       "name": "Highlands Without Settlements",
       "category": "Physical Geography",
       "group": "Physical Geography",
-      "date": "2026",
+      "date": "2014-11",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -146722,7 +146887,7 @@
       "name": "Mid Ulster District Electoral Areas",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 2012,
+      "date": "2014-02-12",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -165685,7 +165850,7 @@
       "name": "NUTS 2 Regions (All Ireland)",
       "category": "Census Statistical Areas",
       "group": "Public Services",
-      "date": "2011",
+      "date": "2003",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -167847,7 +168012,7 @@
       "name": "Polling Districts (Roscommon)",
       "category": "Boundaries",
       "group": "Built Environment",
-      "date": 2014,
+      "date": "2014-03",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -179405,7 +179570,7 @@
       "name": "District Electoral Areas (1993) — OSNI 1:50,000",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": null,
+      "date": "1993-05-19",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -180231,7 +180396,7 @@
       "name": "Wards (1993) — OSNI 1:50,000",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": "1993-05-19",
+      "date": "1992-08-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -185854,7 +186019,7 @@
       "name": "Provinces of Ireland 1899",
       "category": "Counties",
       "group": "History",
-      "date": "1899",
+      "date": "1899-04-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -191833,7 +191998,7 @@
       "name": "Local Electoral Areas 2008",
       "category": "Local Government Districts",
       "group": "Elections and Government",
-      "date": "2009-02-05",
+      "date": "2009-02-13",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -208109,7 +208274,7 @@
       "name": "Gaeltacht Boundaries, ungeneralised",
       "category": "Regional Divides",
       "group": "Physical Geography",
-      "date": 1982,
+      "date": "1982-12-02",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -208252,7 +208417,7 @@
       "name": "Gaeltacht Boundaries Generalised 20m",
       "category": "Regional Divides",
       "group": "Physical Geography",
-      "date": 1982,
+      "date": "1982-12-02",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -212573,7 +212738,7 @@
       "name": "NUTS2 Boundaries Ungeneralised (Tailte Éireann)",
       "category": "Regional Divides",
       "group": "Physical Geography",
-      "date": null,
+      "date": "2016",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -212737,7 +212902,7 @@
       "name": "NUTS 3 Regions, generalised 20 m (Tailte Éireann)",
       "category": "Regional Divides",
       "group": "Physical Geography",
-      "date": null,
+      "date": "2016",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -226160,7 +226325,7 @@
       "name": "Wards 1993",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": "1993-05-19",
+      "date": "1992-08-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -301787,8 +301952,8 @@
       ],
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -301801,18 +301966,45 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
+        ],
+        "outlineAsFill": true,
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
         ]
       },
       "references": [
@@ -301901,22 +302093,22 @@
           {
             "value": 54,
             "label": "50–54 dB",
-            "color": "#FFF176"
+            "color": "#FCC8D0"
           },
           {
             "value": 59,
             "label": "55–59 dB",
-            "color": "#FFB300"
+            "color": "#F698AA"
           },
           {
             "value": 64,
             "label": "60–64 dB",
-            "color": "#FB6A00"
+            "color": "#E86082"
           },
           {
             "value": 69,
             "label": "65–69 dB",
-            "color": "#E31A1C"
+            "color": "#CD285E"
           },
           {
             "value": 74,
@@ -301926,7 +302118,7 @@
           {
             "value": 1000,
             "label": "75 dB and above",
-            "color": "#5E3C99"
+            "color": "#630026"
           }
         ]
       },

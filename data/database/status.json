@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:42:07.509Z",
+  "generatedAt": "2026-12-28T03:33:42.271Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -298,7 +298,7 @@
         "licence": "Crown copyright, Open Government Licence",
         "unit": "items",
         "known": {
-          "value": 197,
+          "value": 202,
           "approximate": false,
           "basis": "Acts, Orders and Statutory Rules for Northern Ireland on legislation.gov.uk whose titles name boundaries, electoral areas, constituencies, wards or elections (a title search, so it misses some), together with any further items the site cites."
         },
@@ -306,11 +306,11 @@
           {
             "key": "cited",
             "label": "Cited on the site",
-            "value": 120
+            "value": 125
           }
         ],
         "facts": [
-          "186 found by the title search, and 11 more that the site cites."
+          "186 found by the title search, and 16 more that the site cites."
         ],
         "note": "Many older boundary orders (extensions of towns, for example) are not on legislation.gov.uk at all; the site cites those from the Belfast Gazette instead.",
         "detail": null,
@@ -2321,7 +2321,7 @@
             "scope": "Ireland",
             "shelf": "government-and-administration",
             "years": [
-              1899,
+              1915,
               1921
             ],
             "known": 6,
@@ -2411,7 +2411,7 @@
             "scope": "Northern Ireland",
             "shelf": "government-and-administration",
             "years": [
-              1984,
+              1985,
               2015
             ],
             "known": 2,
@@ -2568,7 +2568,7 @@
             "scope": "Northern Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              1921,
+              1924,
               1924
             ],
             "known": 56,
@@ -3102,7 +3102,10 @@
             "name": "Northern Ireland Census Areas",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
-            "years": null,
+            "years": [
+              2001,
+              2021
+            ],
             "known": 6,
             "complete": 6,
             "partial": 0,
@@ -3170,6 +3173,21 @@
             "versions": 0
           },
           {
+            "id": "settlements-settlements--ni",
+            "name": "Settlement Development Limits",
+            "scope": "Northern Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2005,
+              2014
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "settlements-settlements",
             "name": "Settlements",
             "scope": "Republic of Ireland",
@@ -3183,21 +3201,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
-          },
-          {
-            "id": "settlements-settlements--ni",
-            "name": "Settlements",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2005,
-              2014
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "census-small-areas",
@@ -3337,8 +3340,8 @@
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2026,
-              2026
+              2014,
+              2014
             ],
             "known": 1,
             "complete": 1,
@@ -3478,7 +3481,7 @@
           },
           {
             "id": "property-land-and-buildings-ni-government-land-and-property-register",
-            "name": "Government Land and Property Assets",
+            "name": "Government Land & Property Register",
             "scope": "Northern Ireland",
             "shelf": "planning-and-property",
             "years": [
@@ -4026,7 +4029,7 @@
           },
           {
             "id": "historic-and-printed-maps-osni-1-1m-thematic",
-            "name": "OSNI 1:1M Thematic",
+            "name": "1:1,000,000 Northern Ireland",
             "scope": "Northern Ireland",
             "shelf": "heritage-and-culture",
             "years": null,
@@ -4735,7 +4738,7 @@
           },
           {
             "id": "lidar-point-clouds",
-            "name": "3D Scans (LiDAR)",
+            "name": "3D Scans",
             "scope": "Northern Ireland",
             "shelf": "earth-and-terrain",
             "years": [
