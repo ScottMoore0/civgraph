@@ -10,6 +10,7 @@ import { nameKeys, matchNameKeys } from './name-keys.mjs';
 /** @typedef {import('./types.mjs').Geography} Geography */
 /** @typedef {import('./types.mjs').FeatureMatch} FeatureMatch */
 /** @typedef {import('./types.mjs').SyntheticRegion} SyntheticRegion */
+/** @typedef {import('./types.mjs').Anchor} Anchor */
 
 // Decorations on the Republic's local electoral area names; see buildFeatureLookup.
 const LEA_SEAT_SUFFIX = /\s*\(\d+\)\s*$/;
@@ -365,6 +366,45 @@ function unionFeatures(featureLookup, geography, resultName) {
 }
 
 /**
+ * The areas election-areas.json lists for a contest, or null when the election is not in it. A
+ * contest it does not name, or an area the map has not exactly once, gets nothing: these elections
+ * are never matched by a likeness of names.
+ * @param {FeatureLookup} featureLookup
+ * @param {Geography | null} geography
+ * @param {unknown} resultName
+ * @returns {FeatureItem[] | null}
+ */
+export function listedFeatures(featureLookup, geography, resultName) {
+  if (!geography?.areas) return null;
+  const wanted = listedAreas(geography, resultName);
+  const found = wanted.map((area) => (featureLookup.items || []).filter((item) => (typeof area === 'string'
+    ? item.name === area
+    : item.name === area.name && (item.aliases || []).includes(area.county))));
+  return found.every((items) => items.length === 1) ? found.flat() : [];
+}
+
+/**
+ * @param {Geography | null | undefined} geography
+ * @param {unknown} resultName
+ */
+function listedAreas(geography, resultName) {
+  return Object.entries(geography?.areas || {}).find(([name]) => normalizeName(name) === normalizeName(resultName))?.[1] || [];
+}
+
+/**
+ * Where the label of a listed area goes when the map has its name twice (Clifton in Belfast and in
+ * Bangor): the area's own centre, as the label positions are looked up by name.
+ * @param {Geography | null | undefined} geography
+ * @param {unknown} resultName
+ * @param {FeatureItem | null} match
+ * @returns {Anchor | null}
+ */
+export function listedAreaAnchor(geography, resultName, match) {
+  const shared = listedAreas(geography, resultName).some((area) => typeof area !== 'string');
+  return shared && Array.isArray(match?.center) ? { center: match.center, method: 'feature-index-center', area: null } : null;
+}
+
+/**
  * @param {FeatureLookup} featureLookup
  * @param {ElectionEntry} entry
  * @param {Geography} geography
@@ -375,6 +415,8 @@ function unionFeatures(featureLookup, geography, resultName) {
  */
 export function matchFeaturesForResult(featureLookup, entry, geography, result, matchEntry, singleFeature = null) {
   if (singleFeature) return [singleFeature];
+  const listed = listedFeatures(featureLookup, geography, result.constituency);
+  if (listed) return listed;
   const pinned = overriddenFeature(featureLookup, geography, result.constituency);
   if (pinned) return [pinned];
   const union = unionFeatures(featureLookup, geography, result.constituency);

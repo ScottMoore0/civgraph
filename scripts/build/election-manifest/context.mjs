@@ -8,6 +8,9 @@ export const ROOT = process.cwd();
 export const ELECTION_ROOT = path.join(ROOT, 'data/elections-source', 'data', 'elections');
 export const FEATURE_INDEX_DIR = path.join(ROOT, 'render', 'metadata', 'feature-indexes');
 export const FEATURE_INDEX_BASELINE = path.join(ROOT, 'data', 'database', 'election-feature-index-baseline.json');
+// Elections drawn on a map whose areas are not named, or not divided, as the contests are: each
+// contest's areas by the map's own names, with the law or map that says so.
+export const ELECTION_AREAS = path.join(ROOT, 'data', 'elections', 'election-areas.json');
 export const OUT_ANCHOR_DIR = path.join(ROOT, 'render', 'metadata', 'election-anchors-test2');
 export const OUT_MANIFEST = ELECTION_MANIFEST;
 // What the site knows of a body as data (data/registries/election-bodies.json): the map its

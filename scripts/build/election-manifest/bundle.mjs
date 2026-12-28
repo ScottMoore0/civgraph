@@ -15,7 +15,7 @@ import { ELECTION_TYPES, ROOT, ELECTION_ROOT } from './context.mjs';
 import { resultsInPapers } from './paper-values.mjs';
 import { normalizeName, slugify, parseNumber, unique, readJson, slash } from './records.mjs';
 import { nameKeys } from './name-keys.mjs';
-import { matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
+import { listedAreaAnchor, matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
 import { loadOrBuildAnchorIndex, findAnchorForMatch, isSyntheticNonGeographicResult, syntheticNonGeographicMatch } from './anchors.mjs';
 import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, ELECTORATE_NOTES, applyBallotDescriptions, applyBallotNames, applyDeclarationSheetWording, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
 import { enrichDailResultWithOfficialData, enrichDailResultWithWikipediaCounts } from './dail.mjs';
@@ -136,7 +136,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
       featureAliases: featureMatchFields.featureAliases,
       ...featureMatchFields.extra,
       matchName: match?.name ?? syntheticRegion?.name ?? null,
-      anchor: syntheticRegion?.anchor || (anchorIndex ? findAnchorForMatch(anchorIndex, match, result) : null),
+      anchor: syntheticRegion?.anchor || listedAreaAnchor(geography, result.constituency, match) || (anchorIndex ? findAnchorForMatch(anchorIndex, match, result) : null),
       syntheticRegion: syntheticRegion?.syntheticRegion || null,
       ...(syntheticRegion?.syntheticNonGeographic ? { syntheticNonGeographic: true } : {}),
       matched: Boolean(match || syntheticRegion)
@@ -189,7 +189,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
         featureAliases: featureMatchFields.featureAliases,
         ...featureMatchFields.extra,
         matchName: match?.name ?? syntheticRegion?.name ?? null,
-        anchor: syntheticRegion?.anchor || (anchorIndex ? findAnchorForMatch(anchorIndex, match, result) : null),
+        anchor: syntheticRegion?.anchor || listedAreaAnchor(geography, result.constituency, match) || (anchorIndex ? findAnchorForMatch(anchorIndex, match, result) : null),
         syntheticRegion: syntheticRegion?.syntheticRegion || null,
         ...(syntheticRegion?.syntheticNonGeographic ? { syntheticNonGeographic: true } : {}),
         matched: Boolean(match || syntheticRegion)

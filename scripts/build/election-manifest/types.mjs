@@ -133,8 +133,14 @@
  *   sourceMapId: string | null,
  *   singleConstituency?: boolean,
  *   featureNamePrefix?: string,
- *   featureOverrides?: Record<string, string>
+ *   featureOverrides?: Record<string, string>,
+ *   areas?: Record<string, ListedArea[]>
  * }} Geography
+ */
+/**
+ * An area of a contest in data/elections/election-areas.json: the map's own name for it, with its county
+ * where the map has that name twice.
+ * @typedef {string | { name: string, county: string }} ListedArea
  */
 /** A matched feature as a result records it. @typedef {{ id: string | number | null, name: string, aliases: string[] }} FeatureMatch */
 /**
