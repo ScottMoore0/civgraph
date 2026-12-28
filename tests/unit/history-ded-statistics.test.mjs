@@ -137,6 +137,7 @@ const ACRES_DIFFER = {
   1971: [['Dublin', 'Dublin City', 28519, 28889]],
   // Howth Rural (6 acres, no people) has no row.
   1961: [['Dublin', 'Dublin North Rural District', 23789, 23783]],
+  1966: [['Dublin', 'Dublin North Rural District', 23789, 23783]],
 };
 for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
   test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
