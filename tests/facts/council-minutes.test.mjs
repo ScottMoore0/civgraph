@@ -51,6 +51,8 @@ test('Limerick County Council as its first meeting of 22 April 1899 lists it', (
   assert.equal(first.filter((t) => /^Elected for: /.test(t.note || '')).length, 18);
   assert.equal(first.filter((t) => t.note === 'Named by: grand jury').length, 3);
   assert.deepEqual(sitting('chair-limerick-county', '1899-04-22').map((t) => names.get(t.personId)), ['Thomas B. Mitchell']);
+  const members = first.map((t) => names.get(t.personId));
+  for (const name of ['Thomas Hurley', 'John Coleman', 'Daniel Moloney', 'Patrick Raleigh', "John O'Neill", 'Robert Pigott', 'William Nunan', 'David Ruddle']) assert.ok(members.includes(name), `${name}, chairman of a rural district council`);
 });
 
 test('Wicklow County Council: a full council in 1934; a member of Parliament is the person held', () => {
