@@ -22,7 +22,7 @@ test('a list of members gives no start; a co-option, a chairman and a resignatio
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
     if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.start < (polls[t.officeId] || '') ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
-      assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
+      assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} ([A-Z][a-z]+ \d{4}|(January|February|March) 1[67]\d\d\/\d{1,2}) \(.+, .+, image \d+[LR]?\)$/, t.id);   // Old Style, to 1752: 16 January 1674/5
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
     }
   }
@@ -306,11 +306,23 @@ test('Inishowen Rural District Council: the 45 of the printed list, four co-opte
   assert.deepEqual(sitting(`chair-${c}`, '1917-06-01').map((t) => names.get(t.personId)), ["William Joseph O'Donnell"]);
 });
 
-test('Ardee Corporation: one portreeve at a time, 1769 to 1841; the terms of two names shared by several burgesses are left out', () => {
+test('Ardee Corporation, 1661 to 1841: two portreeves at a time until Michaelmas 1713, then one; the terms of two names shared by several burgesses are left out', () => {
   const terms = tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation').sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
-  terms.slice(1).forEach((t, i) => assert.ok((terms[i].end || '') <= (t.start || ''), t.id));
-  assert.equal(terms.length, 18);
+  const sole = terms.filter((t) => (t.start || t.startBy || '') >= '1713-09-29');
+  sole.slice(1).forEach((t, i) => assert.ok((sole[i].end || '') <= (t.start || ''), t.id));
+  assert.deepEqual([terms.length - sole.length, sole.length], [74, 64]);
+  for (let year = 1662; year < 1713; year += 1) assert.ok(sitting('portreeve-ardee-corporation', `${year}-05-01`).length <= 2, String(year));
   assert.deepEqual(['1778-10-01', '1784-10-01'].flatMap((d) => sitting('portreeve-ardee-corporation', d)), []);
+  assert.deepEqual(sitting('portreeve-ardee-corporation', '1694-05-01').map((t) => names.get(t.personId)).sort(), ['Alexander Robinson', 'Henry Allin']);
+});
+
+test('Ardee Corporation: the men who followed a portreeve dead or resigned, and four John Ruxtons kept apart', () => {
+  const at = (/** @type {string} */ start) => tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation' && t.start === start).map((t) => [names.get(t.personId), t.note]);
+  assert.deepEqual(['1675-01-16', '1724-01-06', '1727-07-19', '1751-02-20', '1757-11-02', '1767-01-19'].flatMap(at), [['Timothy Armitage', 'In place of: William Armitage'], ['William Aston', 'In place of: Robert Parkinson'],
+    ['William Ruxton', 'In place of: Henry, Lord Ferrard'], ['John Banks', 'In place of: William Ruxton'], ['John Banks', 'In place of: John Shirley'], ['John Ruxton', 'In place of: John Banks']]);
+  const ruxtons = new Set(tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation' && names.get(t.personId) === 'John Ruxton').map((t) => t.personId));
+  assert.equal(ruxtons.size, 4);
+  assert.ok(persons.filter((p) => +p.personId >= 942901 && +p.personId <= 942999).every((p) => p.basis.every((/** @type {string} */ o) => o.endsWith('-ardee-corporation'))));
 });
 
 /** Who chairs, in order, from a day on. @param {string} office @param {string} from */

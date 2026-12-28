@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load the members, chairmen and secretaries of councils named in the councils' own minute books, from 1769 (most from 1899).
+"""Load the members, chairmen and secretaries of councils named in the councils' own minute books, from 1661 (most from 1899).
 
 The owner's instruction of 26 Dec 2026 ("Read the council minute books for members, chairs and resignations"; stream w68-minute-books): the
 members listed at the first meeting after each election, the chairmen and vice-chairmen, co-options and whose seat they filled, resignations,
@@ -51,7 +51,7 @@ REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
     'Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the '
-    'councils\' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1769 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
+    'councils\' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1661 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')
 # a council of the rows (a town's is the site's id of it) -> its name, its institution on the site, who holds the books, the first number of its people
@@ -78,7 +78,7 @@ COUNCILS = {
     'drogheda-rural-district-council': ('Drogheda Rural District Council', 'drogheda-rural-district-council', 'Louth County Archives', 944960),
 }
 BOOKS = {'ardee-rural-district-council': 'Ardee No. 1 Rural District Council'}   # the name on the books, where the site's is shorter
-SECOND_RUN = {'drogheda-corporation': 944601}   # a council whose people outgrow the run above goes on from here
+SECOND_RUN = {'drogheda-corporation': 944601, 'ardee-corporation': 942901}   # a council whose people outgrow the run above goes on from here
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
          'mayor': ('Mayor of', 'mayor'), 'alderman': ('Alderman of', 'councillor'),
@@ -129,8 +129,9 @@ def numbers(people):
             following[p['key'].split(':')[0]] += bool(p.get('reserved'))   # registered once, since joined to a person held: the number stays his, unused
             continue
         council = p['key'].split(':')[0]
-        if following[council] == end[council] < SECOND_RUN.get(council, 0):
-            following[council], end[council] = SECOND_RUN[council], end_of[SECOND_RUN[council]]
+        second = SECOND_RUN.get(council)
+        if second and following[council] == end[council] != end_of[second]:
+            following[council], end[council] = second, end_of[second]
         if following[council] >= end[council]:
             sys.exit(f'FAIL: more people than {council} has numbers for')
         ids[p['key']] = str(following[council])
