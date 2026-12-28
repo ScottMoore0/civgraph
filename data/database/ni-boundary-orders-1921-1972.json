@@ -29,17 +29,17 @@
   "kind": "What the notice is. borough-charter, town-commissioners and new-town-designation change the standing of a place and not its boundary."
  },
  "counts": {
-  "orders": 235,
-  "citedOnMaps": 160,
+  "orders": 236,
+  "citedOnMaps": 161,
   "byVerification": {
    "cited-on-map": 30,
-   "printed-page-read": 166,
+   "printed-page-read": 167,
    "text-layer-extracted": 32,
    "listed-on-legislation-gov-uk": 7
   },
   "byKind": {
    "ward-order": 29,
-   "electoral-division-order": 56,
+   "electoral-division-order": 57,
    "district-boundary-alteration": 58,
    "district-constitution": 3,
    "town-constitution": 3,
@@ -57,8 +57,8 @@
   },
   "notYetDrawn": {
    "not-from-text": 7,
-   "drawable-from-text": 17,
-   "partial": 3,
+   "drawable-from-text": 18,
+   "partial": 2,
    "townlands": 1
   },
   "plansNotHeld": 27
@@ -2718,19 +2718,19 @@
     "Dunlarg",
     "Crossmore"
    ],
-   "summary": "Confirms Armagh County Council's order of 2 Dec 1947 adding a small area (valuation lot in Dunlarg townland, Crossmore DED) to Keady UD.",
+   "summary": "Confirms Armagh County Council's order of 2 Dec 1947 adding a small area (valuation lot 41 in Dunlarg townland, Crossmore DED) to Keady UD. The Schedule walks the new line from point A along the fences on the north-west, north and north-east of the lot for about 677 feet to the Keady-Armagh Road, then along the west side of the road for about 410 feet to point B on the former boundary. The order's map prevails over the words.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1386, 13 January 1948, p. 15",
+    "citation": "Belfast Gazette, issue 1386, 16 January 1948, pp. 15-16",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1386/page/15"
    },
    "verification": "printed-page-read",
-   "datesFrom": "map reference note",
+   "datesFrom": "printed page",
    "layers": [
     "admin-areas-1948-04-01",
     "county-ed-1948-04-01",
     "ded-1948-04-01"
    ],
-   "lineDescription": "map-reference-only",
+   "lineDescription": "line-in-words",
    "lineSignals": [
     "4 route phrases",
     "refers to a map or plan"
@@ -2748,7 +2748,7 @@
    ],
    "summary": "Crossmore DED reduced after the 1948 Keady UD alteration.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1389, 4 February 1948, p. 33",
+    "citation": "Belfast Gazette, issue 1389, 6 February 1948, p. 33",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1389/page/33"
    },
    "verification": "printed-page-read",
@@ -5892,6 +5892,41 @@
    "lineSignals": []
   },
   {
+   "id": "bg-809-485-k36",
+   "title": "Rural District of Kilkeel (district electoral divisions)",
+   "kind": "electoral-division-order",
+   "made": "1936-12-21",
+   "inForce": "1937-04-01",
+   "areas": [
+    "Kilkeel RD",
+    "Newcastle UD"
+   ],
+   "summary": "Revokes the order of 8 June 1923 and divides the rural district into 17 DEDs from 1 April 1937, when the town of Kilkeel leaves it: Annalong, Attical, Ballinran, Ballykeel, Ballymartin, Brackenagh, Bryansford, Cross, Drumreagh, Dunnaman, Fofanny, Glasdrumman, Greencastle, Killowen, Lisnacree, Maghera and Rosstrevor. Whole townlands, except the parts of Ballaghbeg, Murlough Upper and Tollymore outside Newcastle Urban District, in Maghera.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 809, 25 December 1936, pp. 485-486",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/485"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "tia-towns-ni-1921-05-03",
+    "tia-towns-ni-1925-04-01",
+    "tia-towns-ni-1927-04-01",
+    "tia-towns-ni-1934-08-01",
+    "tia-towns-ni-1937-04-01",
+    "tia-towns-ni-1959-05-29"
+   ],
+   "editionsAtDate": [
+    "admin-areas-1937-04-01",
+    "county-ed-1937-04-01",
+    "ded-1937-04-01"
+   ],
+   "lineDescription": "townland-schedule",
+   "lineSignals": [
+    "lists the townlands"
+   ]
+  },
+  {
    "id": "bg-2317-274-5c5964",
    "title": "New Town Designation Order (Northern Ireland) 1965",
    "kind": "new-town-designation",
@@ -6357,8 +6392,8 @@
     "bg-1386-15-0efed1",
     "bg-1389-33-0b296b"
    ],
-   "verdict": "partial",
-   "why": "The order adds one valuation lot shown on an annexed map; the text names it but does not walk the line. The Valuation map or the deposited plan settles it."
+   "verdict": "drawable-from-text",
+   "why": "The Schedule walks the added area in words and feet: the fences on three sides of valuation lot 41 in Dunlarg, then the west side of the Keady-Armagh Road to the former boundary. The points A and B are marked only on the order's map, which prevails; the valuation map would check which field is lot 41."
   },
   {
    "date": "1949-04-01",
