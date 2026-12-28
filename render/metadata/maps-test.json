@@ -1457,6 +1457,12 @@
       "name": "Education and Library Boards",
       "maps": [
         {
+          "id": "elb-1973-vector",
+          "mapId": "elb-1973",
+          "date": "1973-10-01",
+          "name": "Education and Library Boards 1973"
+        },
+        {
           "id": "elb-1984-vector",
           "mapId": "elb-1984",
           "date": "1985-05-15",
@@ -116192,6 +116198,140 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/elb-1984-vector.labels.geojson"
     },
     {
+      "id": "elb-1973-vector",
+      "sourceMapId": "elb-1973",
+      "name": "Education and Library Boards 1973",
+      "category": "Education and Library Boards",
+      "group": "Public Services",
+      "date": "1973-10-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Scott Moore"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/elb-1973/metadata.json",
+      "sourceLayer": "elb_1973",
+      "promoteId": "NAME",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          54.0227244,
+          -8.1775025
+        ],
+        [
+          55.3129843,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#c7c000",
+        "fillColor": "#c7c000",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Education and Library Boards 1973",
+          "note": "Formed by combining 1973 Local Government Districts."
+        },
+        {
+          "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
+          "url": "https://www.legislation.gov.uk/nisro/1972/131/contents/made"
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1972 (S.I. 1972 No. 1263 (N.I. 12)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1972/1263",
+          "note": "Lists the districts that make up each Board."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Derived from Local Government Districts 1973, Scott Moore"
+      ],
+      "keywords": [
+        "education",
+        "library board",
+        "1973",
+        "ELB",
+        "Education and Library Boards 1973",
+        "Education and Library Boards",
+        "Public Services",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "NAME",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#c7c000",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb",
+      "sourceDatasetLayer": "ELB1973",
+      "idProperty": "NAME",
+      "popupProperties": [
+        "NAME",
+        "DISTRICTS"
+      ],
+      "numericProperties": [],
+      "categoricalProperties": [
+        "NAME"
+      ],
+      "categoricalValues": {
+        "NAME": [
+          "Belfast Education and Library Board",
+          "North Eastern Education and Library Board",
+          "South Eastern Education and Library Board",
+          "Southern Education and Library Board",
+          "Western Education and Library Board"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/elb-1973-2026-12-28.fgb with GDAL PMTiles output.",
+      "generatedFrom": {
+        "pipeline": "build-test-pmtiles",
+        "sourceFile": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb",
+        "bytes": 5485976
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "bytes": 625215,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T18:11:13.067Z",
+        "fallback": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+        "sourceSha256": "19f8af4f49d77844a63ac0af22112a464748635a457f5da127107d1c3c856bf3",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/elb-1973-vector-2026-12-28.labels.geojson"
+    },
+    {
       "id": "elb-1993-vector",
       "sourceMapId": "elb-1993",
       "name": "Education and Library Boards 1993",
@@ -226632,10 +226772,10 @@
     {
       "id": "wards-1993-wards92-antrim-raster-image",
       "sourceMapId": "wards-1993-wards92-antrim-raster",
-      "name": "Antrim Wards 1992 (Raster)",
+      "name": "Antrim Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226714,10 +226854,10 @@
     {
       "id": "wards-1993-wards92-ards-raster-image",
       "sourceMapId": "wards-1993-wards92-ards-raster",
-      "name": "Ards Wards 1992 (Raster)",
+      "name": "Ards Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226796,10 +226936,10 @@
     {
       "id": "wards-1993-wards92-armagh-raster-image",
       "sourceMapId": "wards-1993-wards92-armagh-raster",
-      "name": "Armagh Wards 1992 (Raster)",
+      "name": "Armagh Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226878,10 +227018,10 @@
     {
       "id": "wards-1993-wards92-ballymena-raster-image",
       "sourceMapId": "wards-1993-wards92-ballymena-raster",
-      "name": "Ballymena Wards 1992 (Raster)",
+      "name": "Ballymena Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226960,10 +227100,10 @@
     {
       "id": "wards-1993-wards92-ballymoney-raster-image",
       "sourceMapId": "wards-1993-wards92-ballymoney-raster",
-      "name": "Ballymoney Wards 1992 (Raster)",
+      "name": "Ballymoney Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227042,10 +227182,10 @@
     {
       "id": "wards-1993-wards92-banbridge-raster-image",
       "sourceMapId": "wards-1993-wards92-banbridge-raster",
-      "name": "Banbridge Wards 1992 (Raster)",
+      "name": "Banbridge Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227124,10 +227264,10 @@
     {
       "id": "wards-1993-wards92-belfast-1-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-1-raster",
-      "name": "Belfast Wards 1992 (Sheet 1) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227206,10 +227346,10 @@
     {
       "id": "wards-1993-wards92-coleraine-raster-image",
       "sourceMapId": "wards-1993-wards92-coleraine-raster",
-      "name": "Coleraine Wards 1992 (Raster)",
+      "name": "Coleraine Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227288,10 +227428,10 @@
     {
       "id": "wards-1993-wards92-cookstown-raster-image",
       "sourceMapId": "wards-1993-wards92-cookstown-raster",
-      "name": "Cookstown Wards 1992 (Raster)",
+      "name": "Cookstown Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227370,10 +227510,10 @@
     {
       "id": "wards-1993-wards92-craigavon-raster-image",
       "sourceMapId": "wards-1993-wards92-craigavon-raster",
-      "name": "Craigavon Wards 1992 (Raster)",
+      "name": "Craigavon Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227452,10 +227592,10 @@
     {
       "id": "wards-1993-wards92-derry-raster-image",
       "sourceMapId": "wards-1993-wards92-derry-raster",
-      "name": "Derry Wards 1992 (Raster)",
+      "name": "Derry Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227534,10 +227674,10 @@
     {
       "id": "wards-1993-wards92-down-raster-image",
       "sourceMapId": "wards-1993-wards92-down-raster",
-      "name": "Down Wards 1992 (Raster)",
+      "name": "Down Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227616,10 +227756,10 @@
     {
       "id": "wards-1993-wards92-dungannon-raster-image",
       "sourceMapId": "wards-1993-wards92-dungannon-raster",
-      "name": "Dungannon Wards 1992 (Raster)",
+      "name": "Dungannon Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227698,10 +227838,10 @@
     {
       "id": "wards-1993-wards92-larne-raster-image",
       "sourceMapId": "wards-1993-wards92-larne-raster",
-      "name": "Larne Wards 1992 (Raster)",
+      "name": "Larne Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227780,10 +227920,10 @@
     {
       "id": "wards-1993-wards92-limavady-raster-image",
       "sourceMapId": "wards-1993-wards92-limavady-raster",
-      "name": "Limavady Wards 1992 (Raster)",
+      "name": "Limavady Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227862,10 +228002,10 @@
     {
       "id": "wards-1993-wards92-lisburn-raster-image",
       "sourceMapId": "wards-1993-wards92-lisburn-raster",
-      "name": "Lisburn Wards 1992 (Raster)",
+      "name": "Lisburn Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227944,10 +228084,10 @@
     {
       "id": "wards-1993-wards92-magherafelt-raster-image",
       "sourceMapId": "wards-1993-wards92-magherafelt-raster",
-      "name": "Magherafelt Wards 1992 (Raster)",
+      "name": "Magherafelt Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228026,10 +228166,10 @@
     {
       "id": "wards-1993-wards92-moyle-raster-image",
       "sourceMapId": "wards-1993-wards92-moyle-raster",
-      "name": "Moyle Wards 1992 (Raster)",
+      "name": "Moyle Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228108,10 +228248,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-1-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-1-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 1) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228190,10 +228330,10 @@
     {
       "id": "wards-1993-wards92-newtownabbey-raster-image",
       "sourceMapId": "wards-1993-wards92-newtownabbey-raster",
-      "name": "Newtownabbey Wards 1992 (Raster)",
+      "name": "Newtownabbey Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228272,10 +228412,10 @@
     {
       "id": "wards-1993-wards92-north-down-raster-image",
       "sourceMapId": "wards-1993-wards92-north-down-raster",
-      "name": "North Down Wards 1992 (Raster)",
+      "name": "North Down Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228354,10 +228494,10 @@
     {
       "id": "wards-1993-wards92-omagh-raster-image",
       "sourceMapId": "wards-1993-wards92-omagh-raster",
-      "name": "Omagh Wards 1992 (Raster)",
+      "name": "Omagh Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228436,10 +228576,10 @@
     {
       "id": "wards-1993-wards92-strabane-raster-image",
       "sourceMapId": "wards-1993-wards92-strabane-raster",
-      "name": "Strabane Wards 1992 (Raster)",
+      "name": "Strabane Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228518,10 +228658,10 @@
     {
       "id": "wards-1993-wards92-carrickfergus-raster-image",
       "sourceMapId": "wards-1993-wards92-carrickfergus-raster",
-      "name": "Carrickfergus Wards 1992 (Raster)",
+      "name": "Carrickfergus Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228601,10 +228741,10 @@
     {
       "id": "wards-1993-wards92-castlereagh-1-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-1-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228684,10 +228824,10 @@
     {
       "id": "wards-1993-wards92-castlereagh-2-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-2-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228766,10 +228906,10 @@
     {
       "id": "wards-1993-wards92-castlereagh-3-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-3-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 3) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 3)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228848,10 +228988,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-1-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-1-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228931,10 +229071,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-2-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-2-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229014,10 +229154,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-3-enniskillen-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229097,10 +229237,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-3-lisnaskea-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229180,10 +229320,10 @@
     {
       "id": "wards-1993-wards92-belfast-2-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-2-raster",
-      "name": "Belfast Wards 1992 (Sheet 2) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229263,10 +229403,10 @@
     {
       "id": "wards-1993-wards92-belfast-3-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-3-raster",
-      "name": "Belfast Wards 1992 (Sheet 3) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 3)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229346,10 +229486,10 @@
     {
       "id": "wards-1993-wards92-belfast-4-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-4-raster",
-      "name": "Belfast Wards 1992 (Sheet 4) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 4)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229429,10 +229569,10 @@
     {
       "id": "wards-1993-wards92-belfast-5-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-5-raster",
-      "name": "Belfast Wards 1992 (Sheet 5) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 5)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229512,10 +229652,10 @@
     {
       "id": "wards-1993-wards92-belfast-6-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-6-raster",
-      "name": "Belfast Wards 1992 (Sheet 6) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 6)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229595,10 +229735,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-kilkeel-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229678,10 +229818,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229761,10 +229901,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-newry-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-newry-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229844,10 +229984,10 @@
     {
       "id": "deas-1993-deas92-map1-northern-raster-image",
       "sourceMapId": "deas-1993-deas92-map1-northern-raster",
-      "name": "District Electoral Areas 1992, Map 1: Northern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 1: Northern Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229928,10 +230068,10 @@
     {
       "id": "deas-1993-deas92-map2-western-raster-image",
       "sourceMapId": "deas-1993-deas92-map2-western-raster",
-      "name": "District Electoral Areas 1992, Map 2: Western Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 2: Western Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230012,10 +230152,10 @@
     {
       "id": "deas-1993-deas92-map3-greater-belfast-raster-image",
       "sourceMapId": "deas-1993-deas92-map3-greater-belfast-raster",
-      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230096,10 +230236,10 @@
     {
       "id": "deas-1993-deas92-map4-south-eastern-raster-image",
       "sourceMapId": "deas-1993-deas92-map4-south-eastern-raster",
-      "name": "District Electoral Areas 1992, Map 4: South Eastern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 4: South Eastern Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -301498,5 +301638,5 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-ni-vector-2026-12-26.labels.geojson"
     }
   ],
-  "publicMapCount": 952
+  "publicMapCount": 996
 }
