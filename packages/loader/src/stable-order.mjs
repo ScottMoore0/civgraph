@@ -161,6 +161,66 @@ function identityColumns(t) {
 const idOf = (/** @type {unknown[]} */ values) => createHash('sha1').update(JSON.stringify(values)).digest('base64');
 
 /**
+ * SQLite's own order of two values of a group column (BINARY collation): NULL, numbers, then text
+ * by its UTF-8 bytes. JavaScript's `<` orders some characters outside the basic plane otherwise.
+ * @param {unknown} a
+ * @param {unknown} b
+ */
+function sqliteCompare(a, b) {
+  const rank = (/** @type {unknown} */ v) => (v === null || v === undefined ? 0 : typeof v === 'string' ? 2 : 1);
+  if (rank(a) !== rank(b)) return rank(a) - rank(b);
+  if (a === b || rank(a) === 0) return 0;
+  if (typeof a === 'string') return Buffer.compare(Buffer.from(a), Buffer.from(/** @type {string} */ (b)));
+  return /** @type {number} */ (a) < /** @type {number} */ (b) ? -1 : 1;
+}
+
+/** @param {unknown[]} a @param {unknown[]} b */
+export function compareGroups(a, b) {
+  for (let i = 0; i < a.length; i += 1) {
+    const c = sqliteCompare(a[i], b[i]);
+    if (c) return c;
+  }
+  return 0;
+}
+
+/**
+ * Reads a grouped table of the seed one group at a time. The groups must be asked for in the
+ * order SQLite sorts them (`ORDER BY` the group columns), as the build's own rows are read.
+ * The same rows a query per group finds: `group = ?` never matches a NULL, so a group with a
+ * NULL value has none.
+ * @param {SqliteHandle} seed
+ * @param {string} table
+ * @param {{ group: string[], sort: string[], idCols: string[], orderBy: string }} columns
+ * @returns {(wanted: unknown[]) => Map<string, SortKey[]>} each row's id in the group, with its sort keys in order
+ */
+function seedGroupReader(seed, table, { group, sort, idCols, orderBy }) {
+  const cols = [...new Set([...group, ...sort, ...idCols])];
+  const iter = seed.prepare(`SELECT ${cols.join(', ')} FROM ${table} ORDER BY ${orderBy}`).iterate()[Symbol.iterator]();
+  const next = () => { const n = iter.next(); return n.done ? null : /** @type {Record<string, unknown>} */ (n.value); };
+  let row = next();
+  /** @type {unknown[] | null} */
+  let asked = null;
+  return (wanted) => {
+    if (asked && compareGroups(asked, wanted) >= 0) throw new Error(`${table}: the groups are not read in order (${JSON.stringify(asked)}, then ${JSON.stringify(wanted)})`);
+    asked = wanted;
+    /** @type {Map<string, SortKey[]>} */
+    const byId = new Map();
+    const nulls = wanted.some((v) => v === null || v === undefined);
+    for (; row; row = next()) {
+      const c = compareGroups(group.map((name) => /** @type {Record<string, unknown>} */ (row)[name]), wanted);
+      if (c > 0) break;
+      if (c < 0 || nulls) continue;
+      const r = row;
+      const id = idOf(idCols.map((name) => r[name]));
+      const key = /** @type {SortKey} */ (sort.map((name) => r[name]));
+      const list = byId.get(id);
+      if (list) list.push(key); else byId.set(id, [key]);
+    }
+    return byId;
+  };
+}
+
+/**
  * Rewrite the sort keys of `db` (an open, writable build) against `seedFile`. Returns per table
  * the number of rows whose key changed, and the groups that had a seed.
  * @param {import('@civgraph/storage/node').SqliteHandle} db
@@ -192,31 +252,17 @@ export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log
       let rows = [];
       /** @type {Key | null} */
       let groupValues = null;
-      // A grouped table's seed is read in one pass, its rows by group (wave 45: a query per group
-      // was most of the time, 300,000 of them for graph_statements). The same rows a query per
-      // group finds: `group = ?` never matches a NULL, so a group with a NULL value has none.
-      /** @type {Map<string, Map<string, SortKey[]>> | null} */
-      const seedGroups = group.length ? new Map() : null;
-      if (seedGroups) {
-        const cols = [...new Set([...group, ...sort, ...idCols])];
-        for (const r of seed.prepare(`SELECT ${cols.join(', ')} FROM ${t.name} ORDER BY ${orderBy}`).iterate()) {
-          const values = group.map((c) => r[c]);
-          if (values.some((v) => v === null || v === undefined)) continue;
-          const gk = JSON.stringify(values);
-          let byId = seedGroups.get(gk);
-          if (!byId) { byId = new Map(); seedGroups.set(gk, byId); }
-          const id = idOf(idCols.map((c) => r[c]));
-          const list = byId.get(id);
-          const key = /** @type {SortKey} */ (sort.map((c) => r[c]));
-          if (list) list.push(key); else byId.set(id, [key]);
-        }
-      }
+      // A grouped table's seed is read in one pass, beside the build and in the same group order
+      // (wave 45: a query per group was most of the time, 300,000 of them for graph_statements).
+      // Only the group in hand is held: all of graph_statements at once took over a gigabyte
+      // (28 Dec 2026, a build stopped for want of memory).
+      const seedGroups = group.length ? seedGroupReader(seed, t.name, { group, sort, idCols, orderBy }) : null;
       const flush = () => {
         if (!rows.length) return;
         /** @type {Map<string, SortKey[]>} */
         let byId = new Map();
         if (seedGroups) {
-          byId = (groupValues || []).some((v) => v === null || v === undefined) ? new Map() : seedGroups.get(JSON.stringify(groupValues)) || new Map();
+          byId = seedGroups(groupValues || []);
         } else {
           for (const r of seedStmt.iterate()) {
             const id = idOf(idCols.map((c) => r[c]));
