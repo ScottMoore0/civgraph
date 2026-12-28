@@ -177,6 +177,9 @@ export function topicMeasures(s, t) {
   return (s.measures || []).slice(t.from, next?.from);
 }
 
+/** What each of a topic's measures shows (views/statistic-choices.mjs SHOWS). @param {CatalogueRow} s @param {CatalogueTopic} t */
+export const topicShows = (s, t) => topicMeasures(s, t).map((_, i) => s.shows?.[t.from + i] ?? 0);
+
 /** A statistic's label within its topic: "Catholic, NI 2021, by council", or "NI 2021, by ward" where the topic has one measure. @param {CatalogueRow} s @param {CatalogueRowMember} m */
 export function statisticLabel(s, m) {
   const topic = topicOf(s, m);

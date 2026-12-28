@@ -69,6 +69,16 @@ for (const [device, viewport] of [['computer', { width: 1280, height: 850 }], ['
       await fits(page);
     });
 
+    test('maps: the menus and the key of a statistic', async ({ page }) => {
+      test.setTimeout(150000);
+      await page.goto('/maps/#layers=data-2021-religion-catholic-lgd');
+      const strip = page.locator('#statisticStrip');
+      await expect(strip.locator('[data-statistic-choice="show"]')).toBeVisible({ timeout: 60000 });
+      // Two lines at most: Safari counts a menu's hidden width, which put them on three (27 Dec 2026).
+      await expect.poll(async () => (await strip.boundingBox()).height, { timeout: 5000 }).toBeLessThanOrEqual(76);
+      await fits(page);
+    });
+
     test('Browse: search for a person, open his page, then a contest', async ({ page }) => {
       await page.goto('/browse/');
       const box = page.getByRole('searchbox').or(page.getByRole('combobox')).first();

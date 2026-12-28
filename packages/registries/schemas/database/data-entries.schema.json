@@ -99,7 +99,9 @@
         "provider": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }] },
         "table": { "$ref": "#/$defs/text" },
         "unit": { "enum": ["percent", "count", "density", "ratio", "index", "years", "pounds", "euro", "rate", "change"] },
-        "estimate": { "type": "boolean" }
+        "estimate": { "type": "boolean" },
+        "mode": { "const": "most-common", "description": "The map shows which category of its grouping most are in (packages/map/src/most-common.mjs), its value column that category's share. None: one figure an area." },
+        "grouping": { "$ref": "#/$defs/slug", "description": "The set of categories, by id (data/registries/statistic-groupings.json); its columns are the categories' ids." }
       }
     }
   }

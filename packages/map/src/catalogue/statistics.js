@@ -11,7 +11,7 @@ import { choiceOptionsHtml, startingStatistic, statisticChoices, statisticsToRem
 import dataService from '../data-service.js';
 import { icon } from './icons.js';
 import { openMenu } from './menu.js';
-import { statisticName, topicMeasures, topicOf } from './row-model.mjs';
+import { statisticName, topicMeasures, topicOf, topicShows } from './row-model.mjs';
 import { esc, inkOn, shortProvider } from './util.js';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
@@ -44,6 +44,14 @@ function itemsOf(s, t) {
   }
   return items;
 }
+
+/** A topic's statistics and what each of its measures shows. @param {CatalogueRow} s @param {CatalogueTopic} t @returns {import('../views/statistic-choices.mjs').StatisticVersion} */
+const versionOf = (s, t) => ({ name: t.name, items: itemsOf(s, t), shows: topicShows(s, t) });
+
+/** The choices of a topic with one of its statistics chosen. @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} topic @param {string} id */
+const choicesOf = (c, s, topic, id) => statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic), {
+  ...versionOf(s, topic), versions: (s.topics || []).filter((t) => topic.versions?.includes(t.id)).map((t) => versionOf(s, t)),
+});
 
 /** The statistics on the map, oldest first. @param {CatalogueNext} c */
 export const statisticsOnMap = (c) => c.loadedIds().filter((id) => c.rec(id).kind === 'statistic');
@@ -174,13 +182,13 @@ export function panelOf(c, s) {
 
 /** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} topic @param {string} id */
 function choiceMenusHtml(c, s, topic, id) {
-  const choices = statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic));
+  const choices = choicesOf(c, s, topic, id);
   if (!choices) return '';
   const options = choiceOptionsHtml(choices);
   /** @param {keyof typeof options} kind @param {string} label */
   const menu = (kind, label) => `<label class="cn-choice"><span class="cn-label">${label}</span><select class="cn-picker__select" data-cn-pick-edition="${esc(s.id)}" data-cn-choice="${kind}">${options[kind]}</select></label>`;
   const measures = choices.measures.length > 0;
-  return `<div class="cn-choices" role="group" aria-label="${esc(topic.name)}: ${measures ? 'measure, ' : ''}place, year and area">${measures ? menu('measure', 'Measure') : ''}${menu('place', 'Place')}${menu('year', 'Year')}${menu('area', 'Area')}</div>`;
+  return `<div class="cn-choices" role="group" aria-label="${esc(topic.name)}: ${measures ? 'measure, ' : ''}place, year and area">${choices.shows.length ? menu('show', 'Show') : ''}${measures ? menu('measure', 'Measure') : ''}${menu('place', 'Place')}${menu('year', 'Year')}${menu('area', 'Area')}</div>`;
 }
 
 /** The rows, their opened panels and the quick picks follow the map and the place last chosen. @param {CatalogueNext} c */
@@ -270,15 +278,15 @@ export async function openMore(c, anchor, id) {
   ], { label: (s && topicOfMap(s, id)?.name) || 'More' });
 }
 
-/** What the strip itself does for its menu; fold where it can be folded. @typedef {{ key: () => void, catalogue: () => void, fold?: (() => void) | null }} StripActions */
+/** What the strip itself does for its menu; `show` where it has no room for the Show menu, fold where it can be folded. @typedef {{ key: () => void, catalogue: () => void, show?: boolean, fold?: (() => void) | null }} StripActions */
 
 /** The strip's menu for a statistic on the map. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id @param {StripActions} strip */
 export async function openStripMenu(c, anchor, id, strip) {
   await dataService.ensureStatistics(id);
   const s = cardOf(c, id);
   const topic = s && topicOfMap(s, id);
-  const choices = topic && statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic));
-  const others = choices ? [...choices.measures, ...choices.years, ...choices.places].filter((o) => o.id && o.id !== id) : [];
+  const choices = topic && choicesOf(c, s, topic, id);
+  const others = choices ? [...choices.shows, ...choices.measures, ...choices.years, ...choices.places].filter((o) => o.id && o.id !== id) : [];
   /** @type {import('./menu.js').MenuItem[]} */
   const compare = [
     { heading: `Compare ${topic?.name || ''} with` },
@@ -287,6 +295,7 @@ export async function openStripMenu(c, anchor, id, strip) {
   ];
   openMenu(anchor, [
     { label: 'Key and notes', icon: 'info', onSelect: strip.key },
+    ...(strip.show && choices ? [{ heading: 'Show' }, ...choices.shows.filter((o) => o.id && o.id !== id).map((o) => ({ label: o.label, icon: 'layers', onSelect: () => { changeStatistic(c, o.id, id); } })), { separator: true }] : []),
     ...(statisticsOnMap(c).length < 2 ? [{ label: 'Compare', icon: 'columns', onSelect: () => openMenu(anchor, compare, { label: 'Compare with' }) }] : []),
     { label: 'Remove from map', icon: 'x', onSelect: () => { c.toggleMap(id); } },
     ...(strip.fold ? [{ label: 'Fold to the colours', icon: 'chevron-down', onSelect: strip.fold }] : []),
@@ -321,7 +330,7 @@ export function shortPair(c, a, b) {
 export function stripCard(c, id) {
   const s = cardOf(c, id);
   const topic = s && topicOfMap(s, id);
-  const choices = topic && statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic));
+  const choices = topic && choicesOf(c, s, topic, id);
   if (!choices) return null;
   const pair = c.compare;
   return { choices, name: topic.name, credit: [dataService.getStatistic(id)?.provider || []].flat().map(shortProvider).join(', '), behind: Boolean(pair && id === (pair.value >= 50 ? pair.a : pair.b)) };

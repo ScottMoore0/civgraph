@@ -294,7 +294,13 @@ export class FeatureInfoMethods {
                 rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">Share of</span><span class="feature-info__metric-value" data-census-denominator>${esc(statistic.denominatorText ? `${statistic.denominatorText} ${statistic.denominatorLabel || ''}` : statistic.denominatorLabel)}</span></div>`);
             }
         }
-        for (const item of statistic.other || []) {
+        // A "Most common" map: how near the second is, then every category, the largest first.
+        if (statistic.near) rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">${esc(statistic.near.label)}</span><span class="feature-info__metric-value">${esc(statistic.near.text)}</span></div>`);
+        for (const item of statistic.breakdown || []) {
+            const swatch = item.colour ? `<i class="feature-info__swatch" style="background:${esc(item.colour)}" aria-hidden="true"></i>` : '';
+            rows.push(`<div class="feature-info__metric" data-census-category><span class="feature-info__metric-label">${swatch}${esc(item.label)}</span><span class="feature-info__metric-value">${esc(item.count)}${item.share ? ` (${esc(item.share)})` : ''}</span></div>`);
+        }
+        for (const item of statistic.breakdown ? [] : statistic.other || []) {
             rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">${esc(item.label)}</span><span class="feature-info__metric-value">${esc(item.text)}</span></div>`);
         }
         const why = statistic.missing && statistic.noFigureNote ? `<p class="feature-info__statistic-source" data-census-no-figure>${esc(statistic.noFigureNote)}</p>` : '';

@@ -76,7 +76,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
  *   units?: Record<string, string>, unit?: string, unitFromLabel?: boolean, aliases?: string[], description?: string,
  *   at?: Record<string, import('./statistics.mjs').StatisticAt>, measure?: Record<string, number>, measures?: string[],
- *   formerly?: Record<string, number>, topics?: import('./statistics.mjs').Topic[],
+ *   formerly?: Record<string, number>, topics?: import('./statistics.mjs').Topic[], shows?: Record<number, number>,
  *   current?: string[], range?: import('./row-years.mjs').CuratedRange, noCount?: boolean, ownNames?: boolean, rowNames?: Record<string, string>,
  *   noOrders?: string[], credit?: string, placesFrom?: string
  * }} SourceSeries
@@ -635,6 +635,7 @@ for (const s of source.series) {
     // row's links open on. A topic has the description and other names its own row had.
     ...(s.topics ? { topics: s.topics.map(topicOut) } : {}),
     ...(s.measures ? { measures: s.measures } : {}),
+    ...(s.shows ? { shows: s.shows } : {}),
     ...(s.formerly && Object.keys(s.formerly).length ? { formerly: s.formerly } : {}),
     // The curator's short credit for the collapsed row (credits.mjs shortRowCredit).
     ...(typeof s.credit === 'string' && s.credit.trim() ? { credit: s.credit.trim() } : {}),

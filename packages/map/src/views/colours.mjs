@@ -33,6 +33,9 @@ export const CENSUS_RAMPS = Object.fromEntries(Object.entries(colours.ramps.cens
 /** What a census area with no figure is filled with: nothing, so the outline alone shows it. */
 export const CENSUS_NO_DATA_FILL = colours.ramps.censusNoData;
 
+/** The "Most common" statistics maps' hues by name (mostCommon.hues; data/registries/statistic-groupings.json gives each category one). @type {Readonly<Record<string, string>>} */
+export const CENSUS_HUES = Object.freeze({ ...colours.mostCommon.hues });
+
 /** Body colours of the classic catalogue's elections list (packages/map/src/ui-controller.js). */
 export const BODY_COLOURS = Object.freeze({ ...colours.catalogue.bodies });
 

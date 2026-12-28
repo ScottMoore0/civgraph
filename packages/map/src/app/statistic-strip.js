@@ -9,7 +9,7 @@ import { stripPopUp } from './strip-popup.js';
 import { compareControlsHtml } from '../views/compare-controls.mjs';
 import { approximateNotesHtml, mapKeyHtml } from '../views/map-key.mjs';
 import { statisticKeyHtml, statisticStripHtml } from '../views/statistic-strip.mjs';
-import { statisticYears } from '../views/statistic-choices.mjs';
+import { SHOWS, statisticYears } from '../views/statistic-choices.mjs';
 
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
 
@@ -17,37 +17,48 @@ import { statisticYears } from '../views/statistic-choices.mjs';
 // sheet, packages/map/app/statistic-strip.css (loaded with this module, legend.js), whose container
 // queries repeat this width.
 const ONE_LINE = 780;
+// Narrower than this, a Show menu that would make the strip taller goes to the "More" menu (fitLine).
+const SHOW_ROOM = 375;
+/** The Show menus gone from their statistic's line, to come back when there is room. @type {WeakMap<HTMLElement, Element>} */
+const awayMenus = new WeakMap();
 
 /**
  * Lay a statistic out in as few lines as show its whole key. One line where the strip is wide (two
  * where it is not, which is the sheet's); where the colours would be cut off, two; where they still
- * would be, the unit and the publisher go under them.
+ * would be, the unit and the publisher go under them. The named categories of a "Most common" map
+ * wrap there where the strip is wide; on two lines they scroll sideways.
  * It depends on the key and the room alone, never on the layout before, so it cannot go to and fro.
- * @param {HTMLElement} item a statistic's line of the strip
- * @returns {boolean} whether the whole key shows
+ * @param {HTMLElement} item a statistic's line of the strip @param {boolean} twoLines a strip narrower than ONE_LINE
+ * @returns {boolean} whether the whole key shows, or can be scrolled to
  */
-function fitKey(item) {
+function fitKey(item, twoLines) {
   const scale = item.querySelector('.test2-statistic-strip__scale');
+  const names = Boolean(scale?.querySelector('.test2-statistic-strip__categories'));
   const whole = () => !scale || scale.scrollWidth <= scale.clientWidth;
   delete item.dataset['lines'];
-  for (const lines of ['2', '3']) {
+  for (const lines of names && twoLines ? ['2'] : ['2', '3']) {
     if (whole()) return true;
     item.dataset['lines'] = lines;
   }
-  return whole();
+  return names || whole();
 }
 
 /**
  * Lay a statistic out so that each of its menus is whole and clear of the others. Where one would
  * run under the "More" button, on a strip of two lines (narrower than ONE_LINE), the menus go closer together, their arrows
  * under their words ('close'); so and the button beside the colours ('under'); or so and on a line of
- * their own ('own'): the lowest of these in which every menu and every colour is whole. Then its key
- * (fitKey). It depends on the statistic and the room alone, as fitKey does.
+ * their own ('own'): the lowest of these in which every menu and every colour is whole. The Show menu,
+ * where it says no more than "One category", leaves a strip narrower than SHOW_ROOM for the "More"
+ * menu before the strip grows a line for it (openStripMenu). Then its key (fitKey). It depends on the statistic and the room alone, as fitKey does.
  * @param {HTMLElement} item a statistic's line of the strip @param {boolean} twoLines
  */
 function fitLine(item, twoLines) {
   delete item.dataset['menus'];
+  delete item.dataset['show'];
   const menus = item.querySelector('.stat-choices');
+  const away = awayMenus.get(item);
+  if (away) menus?.prepend(away);
+  awayMenus.delete(item);
   const more = item.querySelector('.test2-statistic-strip__more');
   if (twoLines && menus?.lastElementChild && more) {
     const texts = [...menus.querySelectorAll('.stat-choices__text')];
@@ -57,16 +68,33 @@ function fitLine(item, twoLines) {
       // The name keeps the 64 px it has, or its own width where that is less.
       const words = /** @type {HTMLElement[]} */ ([...item.querySelectorAll('.test2-statistic-strip__name > *')]);
       item.style.setProperty('--name', `${Math.min(64, Math.max(...words.map((word) => word.offsetWidth)))}px`);
-      let best = { layout: 'own', height: Infinity };
-      for (const layout of ['close', 'under', 'own']) {
-        item.dataset['menus'] = layout;
-        const whole = fitKey(item) && menus.scrollWidth <= menus.clientWidth;
-        if (whole && item.offsetHeight < best.height) best = { layout, height: item.offsetHeight };
+      // Where the menus end, not their scrollWidth: Safari counts a select's own width in it, which nobody sees.
+      const inside = () => [...menus.children].every((menu) => menu.getBoundingClientRect().right <= menus.getBoundingClientRect().right + 0.5)
+        && texts.every((text) => text.scrollWidth <= text.clientWidth);
+      const lowest = () => {
+        let best = { layout: 'own', height: Infinity };
+        for (const layout of ['close', 'under', 'own']) {
+          item.dataset['menus'] = layout;
+          const whole = fitKey(item, twoLines) && inside();
+          if (whole && item.offsetHeight < best.height) best = { layout, height: item.offsetHeight };
+        }
+        return best;
+      };
+      let best = lowest();
+      const show = item.querySelector('.stat-choices__choice:has([data-statistic-choice="show"])');
+      if (show && best.layout !== 'close' && item.offsetWidth < SHOW_ROOM && show.querySelector('.stat-choices__text')?.textContent === SHOWS[0]) {
+        item.dataset['show'] = 'more';
+        const without = lowest();
+        if (without.height < best.height) {
+          best = without;
+          awayMenus.set(item, show);
+          show.remove();
+        } else delete item.dataset['show'];
       }
       item.dataset['menus'] = best.layout;
     }
   }
-  fitKey(item);
+  fitKey(item, twoLines);
 }
 
 export class StatisticStrip {
@@ -149,7 +177,9 @@ export class StatisticStrip {
     if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (drawn.isConnected) this.fitKeys(drawn, true); });
     if (active) {
       const lines = /** @type {HTMLElement[]} */ ([...items.children]);
-      /** @type {HTMLElement | null | undefined} */ ((lines.find((line) => line.dataset['subject'] === subject) || lines[0])?.querySelector(held))?.focus({ preventScroll: true });
+      const line = lines.find((l) => l.dataset['subject'] === subject) || lines[0];
+      // The Show menu has gone to the "More" menu (fitLine): so does the focus it had.
+      /** @type {HTMLElement | null | undefined} */ (line?.querySelector(held) || (line?.dataset['show'] ? line.querySelector('[data-statistic-more]') : null))?.focus({ preventScroll: true });
     }
   }
 
@@ -220,6 +250,7 @@ export class StatisticStrip {
       if (statisticMore) uiController.openStatisticMenu?.(button, statisticMore, {
         key: () => this.openKey(statisticMore, button),
         catalogue: () => this.app.revealCatalogueOnPhone(),
+        show: button.closest('[data-show]') !== null,
         // Beside an election only, and only where the strip is narrow.
         fold: this.open && strip.offsetWidth < ONE_LINE ? () => this.fold(true) : null,
       });
@@ -251,7 +282,9 @@ export class StatisticStrip {
   fold(folded) {
     this.open = !folded;
     this.update();
-    /** @type {HTMLElement | null} */ (document.querySelector(folded ? '#statisticStrip [data-statistic-unfold]' : '#statisticStrip [data-statistic-choice]'))?.focus({ preventScroll: true });
+    const selector = folded ? '[data-statistic-unfold]' : '[data-statistic-choice]';
+    const shown = /** @type {HTMLElement[]} */ ([...document.querySelectorAll(`#statisticStrip ${selector}`)]).find((el) => el.getClientRects().length);
+    shown?.focus({ preventScroll: true });
   }
 
   /** A statistic's exact ranges and notes, over the map. @param {string} id @param {HTMLElement} [anchor] */

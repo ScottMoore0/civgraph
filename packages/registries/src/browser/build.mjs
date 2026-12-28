@@ -47,6 +47,8 @@
  *   jurisdictions.json   packages/map/src/catalogue (the Where buttons, a row's places), packages/map/src/
  *                        views/statistic-choices.mjs (a statistic's places), site/browse/list-render.js
  *                        (at /pkg/ through jurisdiction-names.mjs): the jurisdictions in order, with their names and small maps
+ *   statistic-groupings.json packages/map/src/most-common.mjs: the sets of categories of the "Most common"
+ *                        statistics maps, with their names and hues
  *   election-groups.json packages/map/src/catalogue/view-elections.js (the shelves, with the elections
  *                        also listed on them), packages/map/src/entity-detail-data.mjs (election-history
  *                        groups), site/apps/elections/views/home.js (the home page's groups and the
@@ -73,6 +75,7 @@ import { browserColours } from '../colours.mjs';
 import { browserCatalogueKinds } from '../catalogue-kinds.mjs';
 import { browserSourceKinds } from '../source-kinds.mjs';
 import { browserJurisdictions } from '../jurisdictions.mjs';
+import { browserStatisticGroupings } from '../statistic-groupings.mjs';
 import { browserProviders } from '../providers.mjs';
 import { browserElectionContext, browserSittingMembers } from '../election-context.mjs';
 import { browserPartyStrength } from '../party-strength.mjs';
@@ -197,6 +200,8 @@ export function browserSlices(root = REPO_ROOT) {
     'providers.json': browserProviders(loadRegistry('providers', { root })),
     'source-kinds.json': browserSourceKinds(loadRegistry('source-kinds', { root })),
     'jurisdictions.json': browserJurisdictions(loadRegistry('jurisdictions', { root })),
+    // Loaded only with a "Most common" map: its categories' names and hues.
+    'statistic-groupings.json': browserStatisticGroupings(loadRegistry('statistic-groupings', { root })),
     // The Elections app's facts beside the results: designations, governments, result volumes, leaflets.
     'election-context.json': browserElectionContext(loadRegistry('election-context', { root })),
     // Read by the elections API alone (view=outgoing).

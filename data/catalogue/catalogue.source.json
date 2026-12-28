@@ -786,7 +786,11 @@
         "census-statistics-age-0-14",
         "census-statistics-population-aged-10-19",
         "census-statistics-roi-age-15-24",
-        "census-statistics-age-65-plus"
+        "census-statistics-age-65-plus",
+        "census-statistics-most-common-age-group"
+       ],
+       "versions": [
+        "census-statistics-median-age"
        ]
       },
       {
@@ -801,7 +805,12 @@
        "rows": [
         "census-statistics-median-age",
         "census-statistics-median-age-female",
-        "census-statistics-median-age-male"
+        "census-statistics-median-age-male",
+        "census-statistics-mean-age",
+        "census-statistics-median-age-estimate"
+       ],
+       "versions": [
+        "census-statistics-age"
        ]
       },
       {
@@ -809,7 +818,8 @@
        "name": "Marriage/Civil Partnership",
        "rows": [
         "census-statistics-married",
-        "census-statistics-never-married"
+        "census-statistics-never-married",
+        "census-statistics-most-common-marital-status"
        ]
       },
       {
@@ -843,7 +853,8 @@
        "rows": [
         "census-statistics-average-household-size",
         "census-statistics-one-person-households",
-        "census-statistics-people-per-house-historic"
+        "census-statistics-people-per-house-historic",
+        "census-statistics-most-common-household-size"
        ]
       },
       {
@@ -854,13 +865,16 @@
         "census-statistics-couple-family-households",
         "census-statistics-lone-parent-family-households",
         "census-statistics-households-with-children",
-        "census-statistics-multi-family-households"
+        "census-statistics-multi-family-households",
+        "census-statistics-most-common-household-composition"
        ]
       },
       {
+       "id": "census-statistics-roi-no-internet",
        "name": "Internet Access",
        "rows": [
-        "census-statistics-roi-no-internet"
+        "census-statistics-roi-no-internet",
+        "census-statistics-most-common-internet"
        ]
       },
       {
@@ -869,7 +883,8 @@
        "rows": [
         "census-statistics-owner-occupied-households",
         "census-statistics-private-rented-households",
-        "census-statistics-social-rented-households"
+        "census-statistics-social-rented-households",
+        "census-statistics-most-common-tenure"
        ]
       },
       {
@@ -877,7 +892,8 @@
        "name": "Type",
        "rows": [
         "census-statistics-detached-houses",
-        "census-statistics-roi-flats"
+        "census-statistics-roi-flats",
+        "census-statistics-most-common-home-type"
        ]
       },
       {
@@ -886,25 +902,45 @@
        "rows": [
         "census-statistics-no-usual-residents",
         "census-statistics-roi-vacant-dwellings",
-        "census-statistics-roi-holiday-homes"
+        "census-statistics-roi-holiday-homes",
+        "census-statistics-most-common-occupancy-status"
        ]
       },
       {
+       "id": "census-statistics-roi-built-before-1919",
        "name": "Age",
        "rows": [
-        "census-statistics-roi-built-before-1919"
+        "census-statistics-roi-built-before-1919",
+        "census-statistics-most-common-year-built"
        ]
       },
       {
+       "id": "census-statistics-oil-heating",
        "name": "Oil Heating",
        "rows": [
+        "census-statistics-oil-heating"
+       ],
+       "versions": [
+        "census-statistics-most-common-heating"
+       ]
+      },
+      {
+       "id": "census-statistics-most-common-heating",
+       "name": "Central Heating",
+       "rows": [
+        "census-statistics-most-common-heating"
+       ],
+       "versions": [
         "census-statistics-oil-heating"
        ]
       },
       {
+       "id": "census-statistics-households-with-no-car-or-van",
        "name": "Car/Van Availability",
        "rows": [
-        "census-statistics-households-with-no-car-or-van"
+        "census-statistics-households-with-no-car-or-van",
+        "census-statistics-most-common-cars",
+        "census-statistics-cars-per-household"
        ]
       },
       {
@@ -916,15 +952,20 @@
        ]
       },
       {
+       "id": "census-statistics-crowded-persons-per-room",
        "name": "Persons Per Room",
        "rows": [
-        "census-statistics-crowded-persons-per-room"
+        "census-statistics-crowded-persons-per-room",
+        "census-statistics-most-common-persons-per-room",
+        "census-statistics-rooms-per-household"
        ]
       },
       {
+       "id": "census-statistics-crowded-occupancy-rating",
        "name": "Occupancy Rating",
        "rows": [
-        "census-statistics-crowded-occupancy-rating"
+        "census-statistics-crowded-occupancy-rating",
+        "census-statistics-most-common-occupancy-rating"
        ]
       },
       {
@@ -936,7 +977,8 @@
         "census-statistics-deprived-employment",
         "census-statistics-deprived-employment-25-64",
         "census-statistics-deprived-health",
-        "census-statistics-deprived-housing"
+        "census-statistics-deprived-housing",
+        "census-statistics-most-common-deprivation-dimensions"
        ]
       }
      ]
@@ -962,7 +1004,8 @@
         "census-statistics-roi-born-in-uk",
         "census-statistics-born-outside-ireland-uk",
         "census-statistics-born-outside-county-historic",
-        "census-statistics-born-outside-ireland-historic"
+        "census-statistics-born-outside-ireland-historic",
+        "census-statistics-most-common-birthplace"
        ]
       },
       {
@@ -971,19 +1014,36 @@
        "rows": [
         "census-statistics-british-only",
         "census-statistics-irish-only",
-        "census-statistics-northern-irish-only"
+        "census-statistics-northern-irish-only",
+        "census-statistics-most-common-national-identity"
        ]
       },
       {
+       "id": "census-statistics-roi-non-irish",
        "name": "Foreign Nationality",
        "rows": [
+        "census-statistics-roi-non-irish"
+       ],
+       "versions": [
+        "census-statistics-most-common-citizenship"
+       ]
+      },
+      {
+       "id": "census-statistics-most-common-citizenship",
+       "name": "Citizenship",
+       "rows": [
+        "census-statistics-most-common-citizenship"
+       ],
+       "versions": [
         "census-statistics-roi-non-irish"
        ]
       },
       {
+       "id": "census-statistics-irish-passport",
        "name": "Passport",
        "rows": [
-        "census-statistics-irish-passport"
+        "census-statistics-irish-passport",
+        "census-statistics-most-common-passports"
        ]
       },
       {
@@ -995,7 +1055,8 @@
         "census-statistics-roi-irish-traveller",
         "census-statistics-roi-black",
         "census-statistics-roi-asian",
-        "census-statistics-island-white"
+        "census-statistics-island-white",
+        "census-statistics-most-common-ethnic-group"
        ]
       },
       {
@@ -1006,7 +1067,11 @@
         "census-statistics-religion-presbyterian",
         "census-statistics-religion-church-of-ireland",
         "census-statistics-no-religion",
-        "census-statistics-methodists-historic"
+        "census-statistics-methodists-historic",
+        "census-statistics-most-common-religion"
+       ],
+       "versions": [
+        "census-statistics-religious-community-background"
        ]
       },
       {
@@ -1014,7 +1079,11 @@
        "name": "Religious Community Background",
        "rows": [
         "census-statistics-catholic-community-background",
-        "census-statistics-protestant-background"
+        "census-statistics-protestant-background",
+        "census-statistics-most-common-community-background"
+       ],
+       "versions": [
+        "census-statistics-religion"
        ]
       }
      ]
@@ -1032,19 +1101,24 @@
        "name": "Irish (Ability)",
        "rows": [
         "census-statistics-some-ability-in-irish",
-        "census-statistics-irish-speakers-by-county"
+        "census-statistics-irish-speakers-by-county",
+        "census-statistics-most-common-irish-ability"
        ]
       },
       {
+       "id": "census-statistics-roi-irish-daily",
        "name": "Irish (Speaking Frequency)",
        "rows": [
-        "census-statistics-roi-irish-daily"
+        "census-statistics-roi-irish-daily",
+        "census-statistics-most-common-irish-frequency"
        ]
       },
       {
+       "id": "census-statistics-some-ability-in-ulster-scots",
        "name": "Ulster-Scots (Ability)",
        "rows": [
-        "census-statistics-some-ability-in-ulster-scots"
+        "census-statistics-some-ability-in-ulster-scots",
+        "census-statistics-most-common-ulster-scots-ability"
        ]
       },
       {
@@ -1052,7 +1126,8 @@
        "name": "Main Language",
        "rows": [
         "census-statistics-main-language-not-english",
-        "census-statistics-roi-other-language-home"
+        "census-statistics-roi-other-language-home",
+        "census-statistics-most-common-main-language"
        ]
       }
      ]
@@ -1066,9 +1141,11 @@
      ],
      "statistics": [
       {
+       "id": "census-statistics-good-health",
        "name": "General Health",
        "rows": [
-        "census-statistics-good-health"
+        "census-statistics-good-health",
+        "census-statistics-most-common-general-health"
        ]
       },
       {
@@ -1076,13 +1153,16 @@
        "name": "Disability / Long-Term Illness",
        "rows": [
         "census-statistics-day-to-day-activities-limited",
-        "census-statistics-long-term-condition"
+        "census-statistics-long-term-condition",
+        "census-statistics-most-common-day-to-day-activities"
        ]
       },
       {
+       "id": "census-statistics-provides-unpaid-care",
        "name": "Unpaid Care",
        "rows": [
-        "census-statistics-provides-unpaid-care"
+        "census-statistics-provides-unpaid-care",
+        "census-statistics-most-common-unpaid-care"
        ]
       }
      ]
@@ -1103,7 +1183,8 @@
         "census-statistics-below-level-2",
         "census-statistics-roi-primary-education",
         "census-statistics-level-4-qualifications",
-        "census-statistics-roi-degree"
+        "census-statistics-roi-degree",
+        "census-statistics-most-common-qualifications"
        ]
       },
       {
@@ -1128,19 +1209,25 @@
        "name": "Employment",
        "rows": [
         "census-statistics-in-employment",
-        "census-statistics-unemployed"
+        "census-statistics-unemployed",
+        "census-statistics-most-common-economic-activity"
        ]
       },
       {
+       "id": "census-statistics-farming",
        "name": "Industry",
        "rows": [
-        "census-statistics-farming"
+        "census-statistics-farming",
+        "census-statistics-most-common-industry"
        ]
       },
       {
+       "id": "census-statistics-ns-sec-1-3-abc1-proxy",
        "name": "Socio-economic Classification",
        "rows": [
-        "census-statistics-ns-sec-1-3-abc1-proxy"
+        "census-statistics-ns-sec-1-3-abc1-proxy",
+        "census-statistics-most-common-socio-economic-class",
+        "census-statistics-most-common-social-class"
        ]
       },
       {
@@ -1150,13 +1237,16 @@
         "census-statistics-drive-to-work",
         "census-statistics-public-transport-to-work",
         "census-statistics-walk-cycle-to-work",
-        "census-statistics-work-mainly-at-or-from-home"
+        "census-statistics-work-mainly-at-or-from-home",
+        "census-statistics-most-common-travel-to-work"
        ]
       },
       {
+       "id": "census-statistics-roi-long-journey",
        "name": "Travel Time",
        "rows": [
-        "census-statistics-roi-long-journey"
+        "census-statistics-roi-long-journey",
+        "census-statistics-most-common-journey-time"
        ]
       },
       {
@@ -1592,7 +1682,8 @@
      "topic": "median-age",
      "words": [
       "average age"
-     ]
+     ],
+     "show": "average"
     },
     {
      "topic": "age-0-14",
@@ -1682,7 +1773,8 @@
      "words": [
       "people per home",
       "family size"
-     ]
+     ],
+     "show": "average"
     },
     {
      "topic": "one-person-households",
@@ -2320,14 +2412,16 @@
      "words": [
       "average age",
       "women"
-     ]
+     ],
+     "show": "average"
     },
     {
      "topic": "median-age-male",
      "words": [
       "average age",
       "men"
-     ]
+     ],
+     "show": "average"
     },
     {
      "topic": "couple-family-households",
@@ -2438,6 +2532,314 @@
       "voters",
       "register"
      ]
+    },
+    {
+     "topic": "most-common-religion",
+     "name": "Religion: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-community-background",
+     "name": "Religious Community Background: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "people-per-house-historic",
+     "show": "average"
+    },
+    {
+     "topic": "primary-class-size",
+     "show": "average"
+    },
+    {
+     "topic": "most-common-national-identity",
+     "name": "National identity: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-birthplace",
+     "name": "Birthplace: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-citizenship",
+     "name": "Citizenship: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-passports",
+     "name": "Passport: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-ethnic-group",
+     "name": "Ethnicity: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-main-language",
+     "name": "Main Language: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-irish-ability",
+     "name": "Irish (Ability): Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-irish-frequency",
+     "name": "Irish (Speaking Frequency): Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-ulster-scots-ability",
+     "name": "Ulster-Scots (Ability): Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-general-health",
+     "name": "General Health: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-day-to-day-activities",
+     "name": "Disability / Long-Term Illness: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-unpaid-care",
+     "name": "Unpaid Care: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-qualifications",
+     "name": "Highest Qualification: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-economic-activity",
+     "name": "Employment: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-industry",
+     "name": "Industry: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-socio-economic-class",
+     "name": "Socio-economic Classification: Most common socio-economic class",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-social-class",
+     "name": "Socio-economic Classification: Most common social class",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-travel-to-work",
+     "name": "Travel Method: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-journey-time",
+     "name": "Travel Time: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-tenure",
+     "name": "Ownership: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-home-type",
+     "name": "Type: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-household-size",
+     "name": "Household Size: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-household-composition",
+     "name": "Household Composition: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-heating",
+     "name": "Central Heating: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-cars",
+     "name": "Car/Van Availability: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-marital-status",
+     "name": "Marriage/Civil Partnership: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-age-group",
+     "name": "Age: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-deprivation-dimensions",
+     "name": "Deprivation: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-persons-per-room",
+     "name": "Persons Per Room: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-occupancy-rating",
+     "name": "Occupancy Rating: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-year-built",
+     "name": "Age: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-occupancy-status",
+     "name": "Vacancy: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "most-common-internet",
+     "name": "Internet Access: Most common",
+     "words": [
+      "largest",
+      "majority"
+     ]
+    },
+    {
+     "topic": "mean-age",
+     "name": "Age & Sex: Average age",
+     "show": "average"
+    },
+    {
+     "topic": "median-age-estimate",
+     "name": "Age & Sex: Median age (estimate)",
+     "show": "average"
+    },
+    {
+     "topic": "cars-per-household",
+     "name": "Car/Van Availability: Average cars and vans per household",
+     "show": "average"
+    },
+    {
+     "topic": "rooms-per-household",
+     "name": "Persons Per Room: Average rooms per household",
+     "show": "average"
     }
    ],
    "areas": [
@@ -9584,6 +9986,53 @@
    "id": "roi-1926-aged-65-returns-ded",
    "by": "Scott Moore (approved 27 Dec 2026, message 55 in the Civgraph Telegram group, quoting the list of these maps: \"I approve all of these, please proceed on these\")",
    "date": "2026-12-27"
+  },
+  {
+   "topics": [
+    "cars-per-household",
+    "mean-age",
+    "median-age-estimate",
+    "most-common-age-group",
+    "most-common-birthplace",
+    "most-common-cars",
+    "most-common-citizenship",
+    "most-common-community-background",
+    "most-common-day-to-day-activities",
+    "most-common-deprivation-dimensions",
+    "most-common-economic-activity",
+    "most-common-ethnic-group",
+    "most-common-general-health",
+    "most-common-heating",
+    "most-common-home-type",
+    "most-common-household-composition",
+    "most-common-household-size",
+    "most-common-industry",
+    "most-common-internet",
+    "most-common-irish-ability",
+    "most-common-irish-frequency",
+    "most-common-journey-time",
+    "most-common-main-language",
+    "most-common-marital-status",
+    "most-common-national-identity",
+    "most-common-occupancy-rating",
+    "most-common-occupancy-status",
+    "most-common-passports",
+    "most-common-persons-per-room",
+    "most-common-qualifications",
+    "most-common-religion",
+    "most-common-social-class",
+    "most-common-socio-economic-class",
+    "most-common-tenure",
+    "most-common-travel-to-work",
+    "most-common-ulster-scots-ability",
+    "most-common-unpaid-care",
+    "most-common-year-built",
+    "rooms-per-household"
+   ],
+   "maps": 772,
+   "sha256": "65482c9955e5cd067cd798d8534cc9a871d578fc676b4c96f694a0e5b4dea863",
+   "by": "Scott Moore (approved in the app, 28 Dec 2026: \"I approve\", to: \"17. \"Most common\" and \"Average\" maps. 772 maps, 801 files (206 MB) and three short notes. I recommend: approving them as their own update.\")",
+   "date": "2026-12-28"
   },
   {
    "id": "wards-1993-wards92-antrim-raster",
