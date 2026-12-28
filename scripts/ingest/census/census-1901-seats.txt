@@ -1,9 +1,10 @@
 // Census of Ireland 1901, the book of each county and city, Table XXXIV: people of each parliamentary division by religion, and those aged five and over
 // who were illiterate, as printed. A division that lies in several counties has a line for its part in each.
 // constituency on the map|county book|page|people of all ages, Roman Catholics, Protestant Episcopalians, Presbyterians, Methodists, all others|people aged five
-// and over, those illiterate, their proportion per cent. A dot in the book is 0 here; ? is a figure that cannot be read (in North Londonderry its first digit is
-// lost). A line marked = is a total: the part of Dublin Parliamentary Borough in that book.
-// Limerick's three divisions are not here: no copy of its book fit to read figures from is held.
+// and over, those illiterate, their proportion per cent. A dot in the book is 0 here. A line
+// marked = is a total: the part of Dublin Parliamentary Borough in that book.
+// Limerick: page images of the University of Southampton's scan (Internet Archive op1254512-1001, leaf 978); the same figures are in the summary for Munster,
+// pages 38 and 40. North Londonderry: the CSO copy has lost the first digit of 11336, which is printed in the General Report, Table 144, page 505.
 Carlow|Carlow|77|36793 32505 3896 153 197 42|33350 3009 9.0
 Leix|Carlow|77|955 894 50 11 0 0|843 123 14.6
 North Dublin|Dublin City|51|30142 20679 7095 1057 725 586|27047 1334 4.9
@@ -53,6 +54,9 @@ North Kerry|Kerry|175|39075 38237 790 4 22 22|35213 4735 13.4
 West Kerry|Kerry|175|43871 41685 1738 118 225 105|38766 7824 20.2
 South Kerry|Kerry|175|42081 40772 1101 73 66 69|37414 8132 21.7
 East Kerry|Kerry|175|40699 39817 802 25 42 13|36622 4586 12.5
+West Limerick|Limerick|177|50284 48750 1257 20 226 31|45697 5142 11.3
+East Limerick|Limerick|177|49644 48348 1175 58 33 30|45016 4755 10.6
+Limerick City|Limerick|177|46170 41593 3364 353 467 393|41394 5381 13.0
 North Tipperary|Tipperary|223|39669 36872 2462 87 209 39|36074 3513 9.7
 Mid Tipperary|Tipperary|223|40675 37718 2670 66 200 21|37016 3536 9.6
 South Tipperary|Tipperary|223|37144 35083 1801 142 85 33|33611 3773 11.2
@@ -91,7 +95,7 @@ Belfast East|Down|168|160 6 65 75 5 9|159 1 0.6
 Newry|Down|168|12884 8900 1769 1690 223 302|11512 1618 14.1
 North Fermanagh|Fermanagh|122|33535 16847 13104 748 2789 47|30571 4093 13.4
 South Fermanagh|Fermanagh|122|31895 19351 9995 534 1955 60|28958 3683 12.7
-North Londonderry|Londonderry|123|53787 18698 ? 21653 375 1725|48432 5365 11.1
+North Londonderry|Londonderry|123, General Report 505|53787 18698 11336 21653 375 1725|48432 5365 11.1
 South Londonderry|Londonderry|123|50725 24576 9192 15048 370 1539|46188 5598 12.1
 Londonderry City|Londonderry|123|39892 22022 7276 8981 701 912|35475 4403 12.4
 North Monaghan|Monaghan|108|38208 24768 7264 5652 303 221|34893 4288 12.3

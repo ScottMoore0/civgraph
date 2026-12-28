@@ -2,14 +2,14 @@
 """People of each Westminster constituency in 1901 by religion, and those who could not read or write.
 
 Source: Census of Ireland 1901, the book of each county and city, Table XXXIV, held as printed in census-1901-seats.txt.
-A constituency that lies in several counties is the sum of its parts. The three of Limerick have a blank row: the copy of its
-book that is held is compressed until digits change. In North Londonderry the book has lost the first digit of
-the Protestant Episcopalians.
+A constituency that lies in several counties is the sum of its parts. The Central Statistics Office has no legible book of
+Limerick: its page is read from the University of Southampton's scan (Internet Archive op1254512-1001). The CSO's copy of
+Londonderry has lost a digit in North Londonderry, printed in the General Report, page 505.
 
-Checks, all fatal: the religions of every line are its people, or fewer where one cannot be read; the illiterate are the
+Checks, all fatal: the religions of every line are its people; the illiterate are the
 printed proportion of those aged five and over (PRINT_ERRORS: the book's own slips); the divisions of Dublin in each of
-its two books add to the line for the borough; with Limerick's 146,098 people the seats have the 4,458,775 of all Ireland;
-every constituency is on the map of the Act of 1885, by its name there.
+its two books add to the line for the borough; the seats have the 4,458,775 people of all Ireland; every constituency is on
+the map of the Act of 1885, by its name there.
 
     python scripts/ingest/census/build_census_1901_seats.py [--check]
 
@@ -27,13 +27,11 @@ SEATS_1891 = 'data/census/derived/ireland-1891-westminster-constituency.csv'
 RELIGIONS = ['Catholic', 'ChurchOfIreland', 'Presbyterian', 'Methodist', 'OtherReligion']
 DUBLIN = {'College Green', 'Dublin Harbour', 'St Stephens Green', 'St Patricks'}
 PRINT_ERRORS = {('North Sligo', 'Sligo'): 15.6}
-IRELAND, LIMERICK = 4458775, 146098
-BLANK = 'East Limerick, Limerick City, West Limerick (the copy held is not legible)'
-ONE_LOST = 'North Londonderry (a digit is missing in print)'
+IRELAND = 4458775
 
 
 def add(rows):
-    return [None if None in column else sum(column) for column in zip(*rows)]
+    return [sum(column) for column in zip(*rows)]
 
 
 def read():
@@ -42,10 +40,9 @@ def read():
         if line.startswith('//'):
             continue
         name, book, page, religions, reading = line.split('|')
-        people = [None if f == '?' else int(f) for f in religions.split(' ')]
+        people = [int(f) for f in religions.split(' ')]
         aged, illiterate, printed = (float(f) for f in reading.split(' '))
-        rest = sum(f or 0 for f in people[1:])
-        assert (rest < people[0]) if None in people else (rest == people[0]), line
+        assert sum(people[1:]) == people[0], line
         assert abs(100 * illiterate / aged - printed) < 0.051 or PRINT_ERRORS.get((name, book)) == printed, line
         figures = [*people, int(aged), int(illiterate)]
         if name.startswith('= '):
@@ -62,7 +59,7 @@ def table():
     with (REPO / SEATS_1891).open(encoding='utf8', newline='') as file:
         on_map = list(csv.DictReader(file))
     keys = {row['Constituency'].lower(): row for row in on_map}
-    assert len(keys) == 100 and not [name for name in seats if name.lower() not in keys] and len(seats) == 97
+    assert len(keys) == 100 and keys.keys() == {name.lower() for name in seats}
     header = ['Constituency', 'Geography', 'Population_1901', *RELIGIONS, 'Aged_5_and_over', 'Cannot_read_or_write', 'Catholic_pct', 'ChurchOfIreland_pct', 'Presbyterian_pct',
               'Cannot_read_or_write_pct', 'Members', 'People_per_seat_calculated', 'Act', 'Table', 'Page']
     rows, people = [], 0
@@ -71,13 +68,10 @@ def table():
         figures = add(f for _, _, f in parts)
         population, *religions, aged, illiterate = figures
         people += population
-        shares = ['' if n is None else round(100 * n / population, 1) for n in religions[:3]]
-        rows.append([row['Constituency'], row['Geography'], population, *('' if n is None else n for n in religions), aged, illiterate, *shares, round(100 * illiterate / aged, 1),
+        shares = [round(100 * n / population, 1) for n in religions[:3]]
+        rows.append([row['Constituency'], row['Geography'], population, *religions, aged, illiterate, *shares, round(100 * illiterate / aged, 1),
                      row['Members'], round(population / int(row['Members'])), row['Act'], 'Table XXXIV', '; '.join(page for page, _, _ in parts)])
-    assert people + LIMERICK == IRELAND, people
-    unread = [row for key, row in keys.items() if key not in {name.lower() for name in seats}]
-    assert [row['Constituency'] for row in unread] and len(unread) == 3
-    rows += [[*(row.get(column, '') if column in ('Constituency', 'Geography', 'Members', 'Act') else '' for column in header)] for row in unread]
+    assert people == IRELAND, people
     out = io.StringIO()
     csv.writer(out, lineterminator='\n').writerows([header, *sorted(rows, key=lambda row: row[1])])
     return out.getvalue()
@@ -88,11 +82,11 @@ def entry(id, name, value, label, columns, keywords, **rest):
         'id': id, 'type': 'data-entry', 'name': f'{name} 1901 (by Westminster constituency)', 'slug': id, 'category': 'data-population', 'description': '',
         'geography': 'pc-1885-ireland', 'csv': CSV, 'joinKey': 'C1885', 'csvKeyColumn': 'Constituency', 'areaType': 'Westminster constituency 1885', 'jurisdiction': 'ireland',
         'provider': 'Census of Ireland', 'table': 'Table XXXIV', 'year': 1901, 'valueColumn': value, 'valueLabel': label, 'logarithmic': False, 'ramp': 'viridis',
-        'source': {'title': 'Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies)', 'url': 'https://archive.org/details/civgraph-cso-historical-reports',
+        'source': {'title': 'Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies; Limerick, University of Southampton copy)', 'url': 'https://archive.org/details/civgraph-cso-historical-reports',
                    'licence': {'name': 'Public domain', 'short': 'Public domain', 'url': 'https://creativecommons.org/publicdomain/mark/1.0/'}},
         'tableColumns': ['Geography', *columns, 'Page', value], 'columnLabels': {'Members': 'Seats', 'People_per_seat_calculated': 'People per seat (calculated by Civgraph)', 'Page': 'Page in the county report'},
         'keywords': ['census', 'historic', 'data', 'constituency', 'westminster', *keywords, 'all-island', '1901'],
-        'noteFields': [['boundaries', '1885'], *([['ages', '5 and over']] if 'Aged_5_and_over' in columns else []), ['blank', BLANK if value != 'ChurchOfIreland_pct' else f'{BLANK}; {ONE_LOST}']], **rest}
+        'noteFields': [['boundaries', '1885'], *([['ages', '5 and over']] if 'Aged_5_and_over' in columns else [])], **rest}
 
 
 def share(column, denominator, label, breaks, domain=(0, 100)):
