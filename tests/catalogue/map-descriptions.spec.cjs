@@ -82,7 +82,7 @@ test('M03 the first load does not ask for the descriptions; the first Details pa
   await expect.poll(() => page.evaluate(() => Boolean(window.uiController?._catalogueNext?.data)), { timeout: 45000 }).toBe(true);
   await page.waitForLoadState('networkidle');
   expect(asked).toEqual([]);
-  await page.evaluate(() => window.uiController.showCatalogueDetailView('nuts-1-1995'));
+  await page.evaluate(() => window.uiController.showCatalogueDetailView('fingal-polling-station-data'));
   const view = page.locator('#catalogueDetailView');
   await expect(view.locator('[data-map-about-loading]')).toHaveText('Loading...');
   await expect(view.locator('[data-map-about]')).toHaveCount(0);
@@ -123,7 +123,7 @@ test('M05 one list of sources: theirs, then ours that add something; our own alo
   // A reference of ours that repeats one of theirs is not shown twice.
   await expect(box.locator('a[href*="thegazette.co.uk/Belfast/issue/4253"]')).toHaveCount(1);
   await expect(page.locator('#catalogueDetailView')).not.toContainText('References');
-  const alone = 'pc-2008';
+  const alone = 'peacelines';
   expect(about[alone]?.sources).toBeUndefined();
   await page.evaluate((x) => window.uiController.showCatalogueDetailView(x), alone);
   await expect(box.locator('.catalogue-detail__section-title')).toHaveText(['Sources']);
@@ -147,7 +147,7 @@ test('M06 a version of a map shows only its own sources and details; the opened 
   await expect(fact('ID')).toHaveText('townlands-fingal');
   await expect(fact('Licence').locator('a')).toHaveText('CC BY 4.0');
   // A map with no details list keeps the facts it had.
-  await page.evaluate(() => window.uiController.showCatalogueDetailView('nuts-1-1995'));
+  await page.evaluate(() => window.uiController.showCatalogueDetailView('fingal-polling-station-data'));
   await expect(fact('Provider')).toHaveCount(1);
   await expect(fact('Feature count')).toHaveCount(0);
   await page.goto('about:blank');

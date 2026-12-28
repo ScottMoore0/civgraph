@@ -2581,6 +2581,8 @@ export class CatalogueNext {
     const section = sectionOfKind(s.kind);
     const shelf = this.categoryOf(s) || this.shelfById?.get(s.shelf);
     const r = this.rec(id);
+    // The row's one main map stands for the row, also under a name of its own ("Municipal Districts, 2019 (current)").
+    const main = s.members.filter((m) => !m.of);
     return {
       title: mapTitle(s, id),
       // The date the row shows for it, so a date derived from its name or its row is on the page too.
@@ -2590,7 +2592,7 @@ export class CatalogueNext {
         flatSection: FLAT_SECTIONS.has(section),
         shelf: shelf && { name: MapsView.shelfName(section, shelf), flat: shelf.flat },
         subject: this.subjectById?.get(s.subject),
-        row: { name: s.name, maps: rowMapCount(s), title: mapTitle(s, id) },
+        row: { name: s.name, maps: rowMapCount(s), title: main.length === 1 && main[0]?.id === id ? s.name : mapTitle(s, id) },
       }),
       // The row's colour, as the catalogue draws every map in the row: a map's own older colour
       // (Administrative Counties 1921 and 1927 kept their purple) showed only here (Phelim Birch, 27 Nov 2026).

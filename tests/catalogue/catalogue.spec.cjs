@@ -533,8 +533,8 @@ test('C18 search finds maps (despite typos, by year) and elections (by constitue
   await open(page);
   await search(page, 'townlnds');
   await expect(row(page, 'townlands-townlands')).toBeVisible();
-  await search(page, 'wards 1993');
-  await expect(pane(page).locator('.cn-chip--hit').first()).toContainText('1993');
+  await search(page, 'wards 1992');
+  await expect(pane(page).locator('.cn-chip--hit').first()).toContainText('1992');
   await search(page, 'dungannon');
   await expect(pane(page).locator('.cn-tabs [data-cn-tab="elections"] .cn-tab__count')).not.toHaveText('0');
   await pane(page).locator('.cn-tabs [data-cn-tab="elections"]').click();
@@ -751,7 +751,7 @@ test('N17 council maps follow their edition; hovers name the unit; parts downloa
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await ed.locator('[data-cn-expand]').click();
   await openPick(ed, '2019 (current)');
-  await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('County Dublin');
+  await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('Dublin City & County');
   await openPick(ed, '1997');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toHaveCount(0);
   // Parts have their own download.
@@ -955,7 +955,8 @@ test("N06b a map's note is not in the first load: the first opened row asks for 
   const noted = catalogue.series.flatMap((s) => (s.members.length === 1 ? [] : s.members.filter((m) => !m.of && catalogue.maps[m.id]?.note).map((m) => ({ s, m }))));
   // A row whose maps Phelim Birch has not described: a described map's note is not shown (owner, 26 Dec 2026).
   const NOTED = 'electoral-divisions-district-electoral-divisions';
-  const [first, second] = noted.filter(({ s }) => s.id === NOTED);
+  const [first] = noted.filter(({ s }) => s.id === NOTED);
+  const other = first.s.members.find((m) => !m.of && m.id !== first.m.id);
   const asked = [];
   page.on('request', (r) => { if (r.url().includes('view=map-notes')) asked.push(r.url()); });
   /** @type {() => void} */
@@ -974,9 +975,11 @@ test("N06b a map's note is not in the first load: the first opened row asks for 
   await expect(facts.locator('dt').last()).toHaveText('Note');
   await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(1);
   await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[first.m.id].note.replace(/\s+/g, ' ').trim());
-  // Kept: another map's note is drawn with its facts, with no second request.
-  await openPick(row(page, NOTED), second.m.label);
-  await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[second.m.id].note.replace(/\s+/g, ' ').trim());
+  // Kept: another map chosen, then this one again, and its note is drawn with no second request.
+  await openPick(row(page, NOTED), other.label);
+  await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(0);
+  await openPick(row(page, NOTED), first.m.label);
+  await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[first.m.id].note.replace(/\s+/g, ' ').trim());
   expect(asked).toHaveLength(1);
 });
 
@@ -1211,10 +1214,11 @@ test('N22 a copied map link opens its row, even one that named only the section'
   // The row's title starts below the sticky section tabs, not under them.
   const [tabsBottom, titleTop] = await page.evaluate(() => [document.querySelector('[data-cn-tabs]').getBoundingClientRect().bottom, document.querySelector('[data-cn-series="electoral-divisions-electoral-divisions"] .cn-row__name').getBoundingClientRect().top]);
   expect(titleTop).toBeGreaterThanOrEqual(tabsBottom);
-  // "Copy link" now names the row and edition, whatever the pane is showing.
+  // "Copy link" now names the row and edition, whatever the pane is showing (a map with no short link).
+  expect(catalogue.maps['dail-2013'].shortId).toBeUndefined();
   await pane(page).locator('[data-cn-tab="historic"]').click();
-  const link = await page.evaluate(() => window.uiController._catalogueNext.shareUrl('eds-1986'));
-  expect(new URLSearchParams(new URL(link).hash.slice(1)).get('cat')).toBe('series/electoral-divisions-electoral-divisions/eds-1986');
+  const link = await page.evaluate(() => window.uiController._catalogueNext.shareUrl('dail-2013'));
+  expect(new URLSearchParams(new URL(link).hash.slice(1)).get('cat')).toBe('series/constituencies-d-il-ireann-constituencies/dail-2013');
   // A map with an ID in Phelim Birch's document has a short link; the server sends it on to its row (site/_redirects).
   const brief = await page.evaluate((id) => window.uiController._catalogueNext.shareUrl(id), LGD_NEWEST);
   expect(new URL(brief).pathname).toBe(`/maps/${catalogue.maps[LGD_NEWEST].shortId}`);
@@ -1474,12 +1478,12 @@ test('N43 load-order colours, the legend\'s names in the loaded-layers panel, an
   expect(colours.map((c) => c.toLowerCase())).toEqual(palette.slice(0, 3).map((c) => c.toLowerCase()));
   // The panel names each layer as the legend does.
   const names = await page.locator('#activeLayersList .active-layer-item__name').allTextContents();
-  expect(names.sort()).toEqual(['Baronies, Republic of Ireland (Generalised 20m)', 'Civil Parishes, All-island', 'Counties, 1922'].sort());
+  expect(names.sort()).toEqual(['Baronies (Republic of Ireland) (Generalised 20m)', 'Civil Parishes', 'Counties, 1922'].sort());
   // A reader's colour, kept with the layer's preferences; Reset brings back the load-order colour.
   await page.evaluate(() => document.getElementById('activeLayers')?.classList.remove('hidden'));
   await page.locator('#activeLayersList .opacity-toggle-btn[data-map-id="baronies-roi-20m"]').click();
   const input = page.locator('#activeLayersList .layer-colour-input[data-map-id="baronies-roi-20m"]');
-  await expect(input).toHaveAttribute('aria-label', 'Colour, Baronies, Republic of Ireland (Generalised 20m)');
+  await expect(input).toHaveAttribute('aria-label', 'Colour, Baronies (Republic of Ireland) (Generalised 20m)');
   await input.evaluate((el) => { el.value = '#123456'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('baronies-roi-20m'))).toBe('#123456');
   await page.locator('#activeLayersList .layer-colour-reset[data-map-id="baronies-roi-20m"]').click();
@@ -1795,9 +1799,9 @@ test('N51 a map\'s Details page names it as the catalogue does, not as the old l
   await open(page);
   await page.evaluate(() => window.uiController.showCatalogueDetailView('all-ireland-townlands'));
   const view = page.locator('#catalogueDetailView');
-  await expect(view.locator('.catalogue-detail__name')).toHaveText(`${town.name}, ${member.label}`);
-  // The row holds several maps, so the line ends with its name (N52).
-  await expect(view.locator('.catalogue-detail__trail')).toHaveText(`Boundaries › ${shelf.name} › ${town.name}`);
+  await expect(view.locator('.catalogue-detail__name')).toHaveText(member.title);
+  // The map is named as the row, so the line does not say it again (his list: "Boundaries -> Historic Geographies").
+  await expect(view.locator('.catalogue-detail__trail')).toHaveText(`Boundaries › ${shelf.name}`);
   await expect(view.locator('.catalogue-detail__meta')).not.toContainText('Category');
   await expect(view.locator('.catalogue-detail__badge--group')).toHaveCount(0);
   // A map's parts go by the catalogue's names for them.
@@ -1927,12 +1931,13 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   // A map with no description of its own: no block, no placeholder.
   await page.goto('about:blank');
   await open(page);
-  const counties = row(page, 'electoral-divisions-wards');
-  expect(about['wards-1993']).toBeUndefined();
-  expect(await description('wards-1993')).toBe('');
+  const counties = row(page, 'local-government-administrative-areas');
+  expect(about['admin-areas-1936-04-01']).toBeUndefined();
+  expect(await description('admin-areas-1936-04-01')).toBe('');
   await counties.scrollIntoViewIfNeeded();
   await counties.locator('[data-cn-expand]').click();
   await expect(counties.locator('.cn-picker')).toBeVisible();
+  await openPick(counties, '01 Apr 1936');
   await expect(counties.locator('.cn-mapdesc')).toHaveCount(0);
 });
 
@@ -1959,7 +1964,7 @@ test('N57 an old address naming Townlands 1844 (in no row) opens the Townlands p
   await expect(page.locator('#catalogueDetailView')).toBeVisible({ timeout: 45000 });
   await expect.poll(() => page.evaluate(() => window.__civgraphTest2.app.currentDetailMapId), { timeout: 45000 }).toBe('all-ireland-townlands');
   await expect.poll(() => page.evaluate(() => new URLSearchParams(location.hash.slice(1)).get('detail'))).toBe('all-ireland-townlands');
-  await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText('Townlands, All-island');
+  await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText('Townlands');
   // eds-roi-1921-06-28 is in no row: its parts go by the labels its map gives them, under "Parts".
   await page.evaluate(() => window.uiController.showCatalogueDetailView('eds-roi-1921-06-28'));
   const view = page.locator('#catalogueDetailView');
@@ -2019,7 +2024,7 @@ test('N60 the Details page: a one-map row\'s main map does not end its Section l
   await open(page);
   const trail = page.locator('#catalogueDetailView .catalogue-detail__trail');
   await page.evaluate(() => window.uiController.showCatalogueDetailView('roi-municipal-districts-2019'));
-  await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText('Municipal Districts');
+  await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText('Municipal Districts, 2019 (current)');
   await expect(trail).not.toContainText('Municipal Districts');
   await page.evaluate(() => window.uiController.showCatalogueDetailView('oda-map-00639-municipal-district'));
   await expect(trail).toHaveText(/› Municipal Districts$/);
