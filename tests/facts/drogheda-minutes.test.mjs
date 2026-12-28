@@ -8,7 +8,9 @@ const json = (/** @type {string} */ f) => JSON.parse(readFileSync(f, 'utf8'));
 /** @type {Array<{ id: string, personId: string, officeId: string, start: string | null, end: string | null, began: string | null, ended: string | null, startBy?: string, stillInPostOn?: string, note?: string, matchedBy: string, citations: Array<{ title: string, url: string | null }> }>} */
 const tenures = json('data/offices/tenures/drogheda-corporation-1649-1842.json').tenures;
 const dalton = json('data/offices/tenures/books-county-histories.json').tenures;
-const names = new Map(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
+// the people registered, and the candidates of the registry (Peter Van Homrigh, recorder, later a member of Parliament)
+const names = new Map([...json('data/elections/persons/person_registry.json').entities, ...json('data/elections/persons/non-candidate-persons.json').persons]
+  .map((/** @type {any} */ p) => [String(p.personId), p.displayName]));
 const from = (/** @type {any} */ t) => String(t.start || t.startBy);
 const held = (/** @type {string} */ office, /** @type {string} */ year) => tenures.filter((t) => t.officeId.startsWith(`${office}-`) && from(t).startsWith(year));
 const who = (/** @type {typeof tenures} */ list) => list.map((t) => names.get(t.personId)).sort();
@@ -62,5 +64,23 @@ test('an alderman put out and restored has two terms', () => {
     const first = of.find((t) => t.end === out);
     assert.match(first?.note || '', /Disfranchised: /, name);
     assert.ok(of.some((t) => t.start === back && t.personId === first?.personId), name);
+  }
+});
+
+test('eleven members of Parliament whom a source names in both posts keep one page each; the others stay apart', () => {
+  const offices = (/** @type {string} */ id) => [...new Set(tenures.filter((t) => t.personId === id).map((t) => t.officeId.split('-drogheda')[0]))].sort();
+  /** @type {Array<[string, string, string[]]>} */
+  const joined = [['126008', '935544', ['alderman', 'mayor', 'sheriff']], ['125755', '935621', ['alderman', 'mayor', 'sheriff']], ['126047', '935294', ['alderman', 'mayor', 'recorder']],
+    ['179006', '935586', ['alderman', 'mayor', 'sheriff']], ['125412', '935287', ['alderman', 'mayor']], ['900435', '935162', ['alderman', 'mayor', 'sheriff', 'town-clerk']],
+    ['900598', '945066', ['alderman', 'recorder']], ['900744', '935178', ['alderman', 'mayor']], ['901501', '935145', ['alderman', 'mayor']],
+    ['900573', '945040', ['recorder']], ['900602', '935179', ['alderman', 'mayor']]];
+  for (const [held, dropped, posts] of joined) {
+    assert.deepEqual(offices(held), posts, held);
+    assert.deepEqual(offices(dropped), [], dropped);
+  }
+  // John Forbes and William Graham: the dates of death differ. Robert Rochfort: no one source names him in both posts.
+  for (const [member, other] of [['900739', '945078'], ['901447', '935216'], ['901092', '945064']]) {
+    assert.deepEqual(offices(member), [], member);
+    assert.ok(offices(other).length, other);
   }
 });

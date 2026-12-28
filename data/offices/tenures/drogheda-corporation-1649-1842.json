@@ -3,8 +3,8 @@
  "description": "The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda from April 1649 to October 1842, from the minutes of its corporation (Louth County Archives, DC_MB_1_1 to DC_MB_1_4), read twice, and the High Sheriff of 1899 (DC_MB_001_011). A mayor or sheriff was elected in spring and sworn on 29 September: startBy is the year and the note gives the day of the election; start is the day he was sworn where the minutes have it, or of an election to a vacancy. An alderman sat for life: start is his election, stillInPostOn the last day the books name him, and a death has the day it was reported. The books of 1650 to 1655 are lost but for a few leaves. Those elected who refused, were excused or did not serve are left out. Years are counted from 1 January. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-minutes (w75-drogheda; owner, 28 Dec 2026).",
  "tenures": [
   {
-   "id": "alderman-drogheda-corporation:935145:1649-10-05",
-   "personId": "935145",
+   "id": "alderman-drogheda-corporation:901501:1649-10-05",
+   "personId": "901501",
    "officeId": "alderman-drogheda-corporation",
    "start": "1649-10-05",
    "startPrecision": "day",
@@ -13,7 +13,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935145 is joined to 901501 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -940,6 +940,37 @@
    ]
   },
   {
+   "id": "alderman-drogheda-corporation:900435:1673-07-02",
+   "personId": "900435",
+   "officeId": "alderman-drogheda-corporation",
+   "start": "1673-07-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1676-10-11",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: 935162 is joined to 900435 in person_id_confirmed_merges.csv, which gives the proof",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 2 July 1673 (Louth County Archives, DC_MB_1_1_Part_01, image 181R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_1_Part_01.pdf",
+     "citation": "Minutes of Drogheda Corporation, 2 July 1673, DC_MB_1_1_Part_01, image 181R",
+     "fact": "DC-MB-1-1-Part-01-181R@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 11 October 1676 (Louth County Archives, DC_MB_1_1_Part_01, image 196L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_1_Part_01.pdf",
+     "citation": "Minutes of Drogheda Corporation, 11 October 1676, DC_MB_1_1_Part_01, image 196L",
+     "fact": "DC-MB-1-1-Part-01-196L@w75-drogheda"
+    }
+   ]
+  },
+  {
    "id": "alderman-drogheda-corporation:935161:1673-07-02",
    "personId": "935161",
    "officeId": "alderman-drogheda-corporation",
@@ -967,37 +998,6 @@
      "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_1_Part_01.pdf",
      "citation": "Minutes of Drogheda Corporation, 22 September 1687, DC_MB_1_1_Part_01, image 247R",
      "fact": "DC-MB-1-1-Part-01-247R@w75-drogheda"
-    }
-   ]
-  },
-  {
-   "id": "alderman-drogheda-corporation:935162:1673-07-02",
-   "personId": "935162",
-   "officeId": "alderman-drogheda-corporation",
-   "start": "1673-07-02",
-   "startPrecision": "day",
-   "stillInPostOn": "1676-10-11",
-   "end": null,
-   "endPrecision": null,
-   "began": "elected",
-   "ended": null,
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
-   "citations": [
-    {
-     "kind": "official",
-     "title": "Minutes of Drogheda Corporation, 2 July 1673 (Louth County Archives, DC_MB_1_1_Part_01, image 181R)",
-     "publisher": "Louth County Archives",
-     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_1_Part_01.pdf",
-     "citation": "Minutes of Drogheda Corporation, 2 July 1673, DC_MB_1_1_Part_01, image 181R",
-     "fact": "DC-MB-1-1-Part-01-181R@w75-drogheda"
-    },
-    {
-     "kind": "official",
-     "title": "Minutes of Drogheda Corporation, 11 October 1676 (Louth County Archives, DC_MB_1_1_Part_01, image 196L)",
-     "publisher": "Louth County Archives",
-     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_1_Part_01.pdf",
-     "citation": "Minutes of Drogheda Corporation, 11 October 1676, DC_MB_1_1_Part_01, image 196L",
-     "fact": "DC-MB-1-1-Part-01-196L@w75-drogheda"
     }
    ]
   },
@@ -1761,8 +1761,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935178:1688-01-15",
-   "personId": "935178",
+   "id": "alderman-drogheda-corporation:900744:1688-01-15",
+   "personId": "900744",
    "officeId": "alderman-drogheda-corporation",
    "start": "1688-01-15",
    "startPrecision": "day",
@@ -1770,7 +1770,7 @@
    "endPrecision": null,
    "began": "elected",
    "ended": null,
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935178 is joined to 900744 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -1845,8 +1845,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935178:1692-04-06",
-   "personId": "935178",
+   "id": "alderman-drogheda-corporation:900744:1692-04-06",
+   "personId": "900744",
    "officeId": "alderman-drogheda-corporation",
    "start": "1692-04-06",
    "startPrecision": "day",
@@ -1855,7 +1855,7 @@
    "began": "elected",
    "ended": null,
    "note": "Reported dead: 1 May 1717",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935178 is joined to 900744 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -1876,8 +1876,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935179:1694-01-22",
-   "personId": "935179",
+   "id": "alderman-drogheda-corporation:900602:1694-01-22",
+   "personId": "900602",
    "officeId": "alderman-drogheda-corporation",
    "start": "1694-01-22",
    "startPrecision": "day",
@@ -1886,7 +1886,7 @@
    "endPrecision": null,
    "began": "elected",
    "ended": null,
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935179 is joined to 900602 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -3070,8 +3070,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:945066:1729-07-01",
-   "personId": "945066",
+   "id": "alderman-drogheda-corporation:900598:1729-07-01",
+   "personId": "900598",
    "officeId": "alderman-drogheda-corporation",
    "start": "1729-07-01",
    "startPrecision": "day",
@@ -3080,7 +3080,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: Samuel Pendleton · Reported dead: 13 January 1762",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "the person Civgraph holds: 945066 is joined to 900598 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -4379,6 +4379,37 @@
    ]
   },
   {
+   "id": "alderman-drogheda-corporation:126008:1767-01-14",
+   "personId": "126008",
+   "officeId": "alderman-drogheda-corporation",
+   "start": "1767-01-14",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "In place of: Townley Patten · Reported dead: 7 March 1814",
+   "matchedBy": "the person Civgraph holds: 935544 is joined to 126008 in person_id_confirmed_merges.csv, which gives the proof",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 14 January 1767 (Louth County Archives, DC_MB_1_2_Part_01, image 142R)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_2_Part_01.pdf",
+     "citation": "Minutes of Drogheda Corporation, 14 January 1767, DC_MB_1_2_Part_01, image 142R",
+     "fact": "DC-MB-1-2-Part-01-142R@w75-drogheda"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Drogheda Corporation, 7 March 1814 (Louth County Archives, DC_MB_1_3_Part_01, image 38L)",
+     "publisher": "Louth County Archives",
+     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_3_Part_01.pdf",
+     "citation": "Minutes of Drogheda Corporation, 7 March 1814, DC_MB_1_3_Part_01, image 38L",
+     "fact": "DC-MB-1-3-Part-01-38L@w75-drogheda"
+    }
+   ]
+  },
+  {
    "id": "alderman-drogheda-corporation:935536:1767-01-14",
    "personId": "935536",
    "officeId": "alderman-drogheda-corporation",
@@ -4406,37 +4437,6 @@
      "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_2_Part_02.pdf",
      "citation": "Minutes of Drogheda Corporation, 10 February 1786, DC_MB_1_2_Part_02, image 30R",
      "fact": "DC-MB-1-2-Part-02-30R@w75-drogheda"
-    }
-   ]
-  },
-  {
-   "id": "alderman-drogheda-corporation:935544:1767-01-14",
-   "personId": "935544",
-   "officeId": "alderman-drogheda-corporation",
-   "start": "1767-01-14",
-   "startPrecision": "day",
-   "end": null,
-   "endPrecision": null,
-   "began": "elected",
-   "ended": null,
-   "note": "In place of: Townley Patten · Reported dead: 7 March 1814",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
-   "citations": [
-    {
-     "kind": "official",
-     "title": "Minutes of Drogheda Corporation, 14 January 1767 (Louth County Archives, DC_MB_1_2_Part_01, image 142R)",
-     "publisher": "Louth County Archives",
-     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_2_Part_01.pdf",
-     "citation": "Minutes of Drogheda Corporation, 14 January 1767, DC_MB_1_2_Part_01, image 142R",
-     "fact": "DC-MB-1-2-Part-01-142R@w75-drogheda"
-    },
-    {
-     "kind": "official",
-     "title": "Minutes of Drogheda Corporation, 7 March 1814 (Louth County Archives, DC_MB_1_3_Part_01, image 38L)",
-     "publisher": "Louth County Archives",
-     "url": "https://apps.louthcoco.ie/digitalarchives/drogcorp/DC_MB_1_3_Part_01.pdf",
-     "citation": "Minutes of Drogheda Corporation, 7 March 1814, DC_MB_1_3_Part_01, image 38L",
-     "fact": "DC-MB-1-3-Part-01-38L@w75-drogheda"
     }
    ]
   },
@@ -5108,8 +5108,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935287:1784-01-14",
-   "personId": "935287",
+   "id": "alderman-drogheda-corporation:125412:1784-01-14",
+   "personId": "125412",
    "officeId": "alderman-drogheda-corporation",
    "start": "1784-01-14",
    "startPrecision": "day",
@@ -5118,7 +5118,7 @@
    "began": "elected",
    "ended": "resigned",
    "note": "In place of: Sydenham Singleton",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935287 is joined to 125412 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -5403,8 +5403,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935586:1792-09-28",
-   "personId": "935586",
+   "id": "alderman-drogheda-corporation:179006:1792-09-28",
+   "personId": "179006",
    "officeId": "alderman-drogheda-corporation",
    "start": "1792-09-28",
    "startPrecision": "day",
@@ -5414,7 +5414,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: Hugh Montgomery Lyons",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935586 is joined to 179006 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -5722,8 +5722,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935287:1803-04-04",
-   "personId": "935287",
+   "id": "alderman-drogheda-corporation:125412:1803-04-04",
+   "personId": "125412",
    "officeId": "alderman-drogheda-corporation",
    "start": "1803-04-04",
    "startPrecision": "day",
@@ -5732,7 +5732,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: James Forde · Reported dead: 6 March 1823",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935287 is joined to 125412 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -5856,8 +5856,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935294:1804-07-16",
-   "personId": "935294",
+   "id": "alderman-drogheda-corporation:126047:1804-07-16",
+   "personId": "126047",
    "officeId": "alderman-drogheda-corporation",
    "start": "1804-07-16",
    "startPrecision": "day",
@@ -5866,7 +5866,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: Oliver Fairtlough · Reported dead: 5 April 1831",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935294 is joined to 126047 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -5887,8 +5887,8 @@
    ]
   },
   {
-   "id": "alderman-drogheda-corporation:935621:1807-03-19",
-   "personId": "935621",
+   "id": "alderman-drogheda-corporation:125755:1807-03-19",
+   "personId": "125755",
    "officeId": "alderman-drogheda-corporation",
    "start": "1807-03-19",
    "startPrecision": "day",
@@ -5897,7 +5897,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: James Metcalf · Reported dead: 2 March 1822",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935621 is joined to 125755 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -7297,8 +7297,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935145:by-1650",
-   "personId": "935145",
+   "id": "mayor-drogheda-corporation:901501:by-1650",
+   "personId": "901501",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -7308,7 +7308,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 19 April 1650",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935145 is joined to 901501 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -8156,8 +8156,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935162:by-1676",
-   "personId": "935162",
+   "id": "mayor-drogheda-corporation:900435:by-1676",
+   "personId": "900435",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -8167,7 +8167,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 5 April 1676",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935162 is joined to 900435 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -8857,8 +8857,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935178:by-1693",
-   "personId": "935178",
+   "id": "mayor-drogheda-corporation:900744:by-1693",
+   "personId": "900744",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -8868,7 +8868,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 26 April 1693",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935178 is joined to 900744 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -8890,8 +8890,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935179:by-1694",
-   "personId": "935179",
+   "id": "mayor-drogheda-corporation:900602:by-1694",
+   "personId": "900602",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -8901,7 +8901,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 18 April 1694",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935179 is joined to 900602 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -11403,8 +11403,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935544:by-1768",
-   "personId": "935544",
+   "id": "mayor-drogheda-corporation:126008:by-1768",
+   "personId": "126008",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -11414,7 +11414,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 15 April 1768",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935544 is joined to 126008 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -12219,8 +12219,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935586:by-1793",
-   "personId": "935586",
+   "id": "mayor-drogheda-corporation:179006:by-1793",
+   "personId": "179006",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -12230,7 +12230,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 12 April 1793",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935586 is joined to 179006 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -12252,8 +12252,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935586:by-1794",
-   "personId": "935586",
+   "id": "mayor-drogheda-corporation:179006:by-1794",
+   "personId": "179006",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -12263,7 +12263,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 2 May 1794",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935586 is joined to 179006 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -12582,8 +12582,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935287:by-1804",
-   "personId": "935287",
+   "id": "mayor-drogheda-corporation:125412:by-1804",
+   "personId": "125412",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -12593,7 +12593,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 13 April 1804",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935287 is joined to 125412 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -12714,8 +12714,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935621:by-1808",
-   "personId": "935621",
+   "id": "mayor-drogheda-corporation:125755:by-1808",
+   "personId": "125755",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -12725,7 +12725,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 29 April 1808",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935621 is joined to 125755 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -12813,8 +12813,8 @@
    ]
   },
   {
-   "id": "mayor-drogheda-corporation:935294:by-1811",
-   "personId": "935294",
+   "id": "mayor-drogheda-corporation:126047:by-1811",
+   "personId": "126047",
    "officeId": "mayor-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -12824,7 +12824,7 @@
    "began": null,
    "ended": null,
    "note": "Mayor, elected 26 April 1811",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935294 is joined to 126047 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -14133,8 +14133,8 @@
    ]
   },
   {
-   "id": "recorder-drogheda-corporation:945040:1687-02-15",
-   "personId": "945040",
+   "id": "recorder-drogheda-corporation:900573:1687-02-15",
+   "personId": "900573",
    "officeId": "recorder-drogheda-corporation",
    "start": "1687-02-15",
    "startPrecision": "day",
@@ -14144,7 +14144,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: William Porter",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "the person Civgraph holds: 945040 is joined to 900573 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -14218,8 +14218,8 @@
    ]
   },
   {
-   "id": "recorder-drogheda-corporation:945066:1707-07-11",
-   "personId": "945066",
+   "id": "recorder-drogheda-corporation:900598:1707-07-11",
+   "personId": "900598",
    "officeId": "recorder-drogheda-corporation",
    "start": "1707-07-11",
    "startPrecision": "day",
@@ -14228,7 +14228,7 @@
    "began": "elected",
    "ended": "resigned",
    "note": "In place of: Robert Rochford",
-   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "matchedBy": "the person Civgraph holds: 945066 is joined to 900598 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -14381,8 +14381,8 @@
    ]
   },
   {
-   "id": "recorder-drogheda-corporation:935294:1797-09-28",
-   "personId": "935294",
+   "id": "recorder-drogheda-corporation:126047:1797-09-28",
+   "personId": "126047",
    "officeId": "recorder-drogheda-corporation",
    "start": "1797-09-28",
    "startPrecision": "day",
@@ -14391,7 +14391,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: John Forbes · Reported dead: 5 April 1831",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935294 is joined to 126047 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -15344,8 +15344,8 @@
    ]
   },
   {
-   "id": "sheriff-drogheda-town:935162:by-1667",
-   "personId": "935162",
+   "id": "sheriff-drogheda-town:900435:by-1667",
+   "personId": "900435",
    "officeId": "sheriff-drogheda-town",
    "start": null,
    "startPrecision": null,
@@ -15355,7 +15355,7 @@
    "began": null,
    "ended": null,
    "note": "Sheriff, elected 18 April 1667",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935162 is joined to 900435 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -21744,8 +21744,8 @@
    ]
   },
   {
-   "id": "sheriff-drogheda-town:935544:by-1765",
-   "personId": "935544",
+   "id": "sheriff-drogheda-town:126008:by-1765",
+   "personId": "126008",
    "officeId": "sheriff-drogheda-town",
    "start": null,
    "startPrecision": null,
@@ -21755,7 +21755,7 @@
    "began": null,
    "ended": null,
    "note": "Sheriff, elected 19 April 1765",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935544 is joined to 126008 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -23121,8 +23121,8 @@
    ]
   },
   {
-   "id": "sheriff-drogheda-town:935585:by-1786",
-   "personId": "935585",
+   "id": "sheriff-drogheda-town:179006:by-1786",
+   "personId": "179006",
    "officeId": "sheriff-drogheda-town",
    "start": null,
    "startPrecision": null,
@@ -23132,7 +23132,7 @@
    "began": null,
    "ended": null,
    "note": "Sheriff, elected 28 April 1786",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935586 is joined to 179006 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -23154,8 +23154,8 @@
    ]
   },
   {
-   "id": "sheriff-drogheda-town:935586:by-1786",
-   "personId": "935586",
+   "id": "sheriff-drogheda-town:935585:by-1786",
+   "personId": "935585",
    "officeId": "sheriff-drogheda-town",
    "start": null,
    "startPrecision": null,
@@ -24309,8 +24309,8 @@
    ]
   },
   {
-   "id": "sheriff-drogheda-town:935621:by-1804",
-   "personId": "935621",
+   "id": "sheriff-drogheda-town:125755:by-1804",
+   "personId": "125755",
    "officeId": "sheriff-drogheda-town",
    "start": null,
    "startPrecision": null,
@@ -24320,7 +24320,7 @@
    "began": null,
    "ended": null,
    "note": "Sheriff, elected 13 April 1804",
-   "matchedBy": "the person Civgraph holds: the same office in the same year",
+   "matchedBy": "the person Civgraph holds: 935621 is joined to 125755 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -26918,8 +26918,8 @@
    ]
   },
   {
-   "id": "town-clerk-drogheda-corporation:935162:1676-04-07",
-   "personId": "935162",
+   "id": "town-clerk-drogheda-corporation:900435:1676-04-07",
+   "personId": "900435",
    "officeId": "town-clerk-drogheda-corporation",
    "start": "1676-04-07",
    "startPrecision": "day",
@@ -26928,7 +26928,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: Richard Lloyd · Seat vacant: 21 August 1676",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935162 is joined to 900435 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -26980,8 +26980,8 @@
    ]
   },
   {
-   "id": "town-clerk-drogheda-corporation:935162:1677-10-12",
-   "personId": "935162",
+   "id": "town-clerk-drogheda-corporation:900435:1677-10-12",
+   "personId": "900435",
    "officeId": "town-clerk-drogheda-corporation",
    "start": "1677-10-12",
    "startPrecision": "day",
@@ -26990,7 +26990,7 @@
    "began": "elected",
    "ended": null,
    "note": "In place of: Thomas Leigh",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935162 is joined to 900435 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
@@ -27026,8 +27026,8 @@
    ]
   },
   {
-   "id": "town-clerk-drogheda-corporation:935162:by-1690-10-12",
-   "personId": "935162",
+   "id": "town-clerk-drogheda-corporation:900435:by-1690-10-12",
+   "personId": "900435",
    "officeId": "town-clerk-drogheda-corporation",
    "start": null,
    "startPrecision": null,
@@ -27037,7 +27037,7 @@
    "began": null,
    "ended": null,
    "note": "Reported dead: 20 January 1710",
-   "matchedBy": "the person Civgraph holds: the same full name in the same corporation, at most six years between",
+   "matchedBy": "the person Civgraph holds: 935162 is joined to 900435 in person_id_confirmed_merges.csv, which gives the proof",
    "citations": [
     {
      "kind": "official",
