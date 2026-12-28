@@ -70,7 +70,8 @@ export default definePlugin({
     directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
     limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
     oldMayors: { env: 'CIVGRAPH_OLD_MAYORS', description: 'the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 as w68-old-mayors prepared them (old-mayors-import.json: institutions, offices, persons, tenures)' },
-    countyHistories: { env: 'CIVGRAPH_COUNTY_HISTORIES', description: 'the yearly officers of Galway, Drogheda, Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of five counties as w68-old-mayors read them in county and town histories (county-histories-import.json: institutions, offices, persons, tenures)' },
+    countyHistories: { env: 'CIVGRAPH_COUNTY_HISTORIES', description: 'the yearly officers of Galway, Drogheda, Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of five counties as w68-old-mayors read them in county and town histories (county-histories-import-2.json: institutions, offices, persons, tenures)' },
+    droghedaMinutes: { env: 'CIVGRAPH_DROGHEDA_MINUTES', description: 'the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda 1649-1842 as w75-drogheda read them in the minutes of the corporation (drogheda-1649-import.json: institutions, offices, persons, tenures)' },
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
     dibDates: { env: 'CIVGRAPH_DIB_DATES', description: 'the dates of birth and death of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-dates.json: people, also)' },
@@ -260,6 +261,12 @@ export default definePlugin({
     'county-histories': {
       title: 'Load the yearly officers and High Sheriffs in the county and town histories (data/offices/tenures/books-county-histories.json, fourteen new offices, persons from 934001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'county-histories', '--rows', '{input:countyHistories}', '--write'],
+    },
+    // The corporation's own minutes (owner, 28 Dec 2026; w75-drogheda). After county-histories, whose people it uses and which leaves these terms
+    // to it, and after council-minutes, which registers the town clerk of 1842 and the councillor of 1899.
+    'drogheda-minutes': {
+      title: 'Load the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda 1649-1842 from its minutes (data/offices/tenures/drogheda-corporation-1649-1842.json, one new office, persons from 945001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-minutes', '--rows', '{input:droghedaMinutes}', '--write'],
     },
     // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
     // whose people and offices it shares.

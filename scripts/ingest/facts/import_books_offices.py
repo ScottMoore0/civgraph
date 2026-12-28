@@ -24,6 +24,10 @@ the Calendar of Ancient Records of Dublin, Caulfield's council books of Cork (18
 Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of Clare, Limerick, Sligo, Waterford and Westmeath, from the lists printed
 in nine county and town histories. The same rule of names. Run it after old-mayors and council-directories.
 
+--set drogheda-minutes (w75-drogheda): the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda, April 1649 to October 1842, from the
+minutes of its corporation, each term with D'Alton's entry of the same year where he has one. A mayor's or sheriff's term D'Alton and the minutes
+both have is in this set and not in county-histories, and a person D'Alton names keeps his number (registerKey). Run it after county-histories.
+
 --set belfast-gazette (w68-gazette): the appointments printed in the Belfast Gazette, 1922 to 2026: ministers and parliamentary secretaries,
 lord and vice lieutenants, high sheriffs, senators and judges of Northern Ireland. Its rows are in the repository,
 data/facts/belfast-gazette-offices.json, read by eye from the page and checked against its text. Its "dated" rows are terms other steps
@@ -37,12 +41,12 @@ and listed there. A book shows a person in post on a date Civgraph reads from it
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
 Inputs (outside the repository):
-  --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures;
+  --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json, county-histories-import-2.json or drogheda-1649-import.json: institutions, offices, persons and tenures;
              for belfast-gazette data/facts/belfast-gazette-offices.json, with its notices and the terms it dates
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
@@ -127,12 +131,26 @@ SETS = {
         'tag': '@w68-county-histories',
         'description': (
             'Yearly officers of towns and counties from the lists printed in county and town histories: Galway 1274 to 1819 (Hardiman, 1820), '
-            'Drogheda 1285 to 1842 (D\'Alton, vol. 1, 1844), Waterford city 1377 to 1891, the county of Waterford 1270 to 1891, New Ross 1658 '
+            'Drogheda 1285 to 1842 (D\'Alton, vol. 1, 1844; the terms of 1649 to 1841 that the corporation\'s minutes also have are in drogheda-corporation-1649-1842.json), Waterford city 1377 to 1891, the county of Waterford 1270 to 1891, New Ross 1658 '
             'to 1835 and Clonmel 1843 to 1894 (Egan, about 1894), Kilkenny (Egan, about 1884, and Healy, vol. 1, 1893), and the High Sheriffs of '
             'Clare 1577 to 1892 (Frost, 1893), Limerick 1700 to 1786 (Ferrar, 1787), Sligo 1577 to 1891 (Wood-Martin, vol. 3, 1892) and Westmeath 1727 to '
             '1853 (Grand Juries of the County of Westmeath, vol. 1, 1853). A list gives a year, not a day: startBy is that year and the note says it. '
             'A year or name a list lacks or prints wrongly is left out, not filled in. Written by scripts/ingest/facts/import_books_offices.py '
             '--set county-histories (w68-old-mayors, owner, 26 Dec 2026).'),
+    },
+    'drogheda-minutes': {
+        'out': os.path.join(TENURES_DIR, 'drogheda-corporation-1649-1842.json'),
+        'register': os.path.join(FACTS_DIR, 'drogheda-minutes-register.json'),
+        'ids': (945001, 945999),
+        'tag': '@w75-drogheda',
+        'description': (
+            'The mayors, sheriffs, aldermen, recorders and town clerks of Drogheda from April 1649 to October 1842, from the minutes of its corporation '
+            '(Louth County Archives, DC_MB_1_1 to DC_MB_1_4), read twice, and the High Sheriff of 1899 (DC_MB_001_011). A mayor or sheriff was elected in '
+            'spring and sworn on 29 September: startBy is the year and the note gives the day of the election; start is the day he was sworn where the '
+            'minutes have it, or of an election to a vacancy. An alderman sat for life: start is his election, stillInPostOn the last day the books name '
+            'him, and a death has the day it was reported. The books of 1650 to 1655 are lost but for a few leaves. Those elected who refused, were excused '
+            'or did not serve are left out. Years are counted from 1 January. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-minutes '
+            '(w75-drogheda; owner, 28 Dec 2026).'),
     },
     'dib': {
         'out': os.path.join(TENURES_DIR, 'dictionary-of-irish-biography-2009.json'),
