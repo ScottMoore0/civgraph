@@ -76,8 +76,12 @@ test('PMS-06 John Beirne of Roscommon is one man, over the Snr/Jnr and two-Oirea
   assert.equal(redirect.get(111146), 100298);
   const row = confirmed.find(([keep, drop]) => keep === '100298' && drop === '111146');
   assert.ok(row && row.at(-1).includes('official-ids') && row.at(-1).includes('ei-relatives'));
-  // No other pair carries an override.
-  assert.equal(confirmed.filter((r) => /ei-relatives|official-ids/.test(r.at(-1) || '')).length, 1);
+  // The pairs that carry an override, each read and approved by name; no other may.
+  // 112251 is George Edward (Ted) Russell of Limerick (owner, 27 Dec 2026, question 131; Potter 2007, p. 193).
+  assert.deepEqual(
+    confirmed.filter((r) => /ei-relatives|official-ids/.test(r.at(-1) || '')).map(([keep, drop]) => `${drop}>${keep}`),
+    ['111146>100298', '112251>100686'],
+  );
 });
 
 test('PMS-07 James Watt of Dunseark holds Bernagh 1927-33, Coalisland 1936 and Aghnahoe 1939; Webb was a misprint', () => {
