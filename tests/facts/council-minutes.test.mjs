@@ -228,7 +228,7 @@ test('Limerick Corporation, 1901 to 1956: every day the minutes name the whole c
   const seats = (date) => ['alderman-limerick-corporation', 'councillor-limerick-corporation'].map((office) => sitting(office, date).filter((t) => t.end !== date).length);
   // [aldermen, councillors]; 1922: Gough's and three more absent, two seats empty (L/MIN/12, image 448L); 1928 to 1932: less those the books name by surname alone or a namesake may be
   for (const [date, a, c] of /** @type {[string, number, number][]} */ ([['1901-01-23', 8, 32], ['1904-01-23', 8, 32], ['1907-01-23', 8, 32], ['1910-01-24', 8, 32], ['1913-01-23', 8, 32], ['1916-01-24', 8, 32],
-    ['1919-01-23', 8, 32], ['1922-01-30', 8, 30], ['1928-07-07', 8, 31], ['1931-07-04', 8, 28], ['1932-08-27', 8, 28], ['1934-11-22', 4, 11], ['1942-08-29', 4, 11], ['1945-06-25', 4, 11], ['1950-09-30', 4, 13],
+    ['1919-01-23', 8, 32], ['1922-01-30', 8, 30], ['1928-07-07', 8, 31], ['1931-07-04', 8, 29], ['1932-08-27', 8, 29], ['1934-11-22', 4, 11], ['1942-08-29', 4, 11], ['1945-06-25', 4, 11], ['1950-09-30', 4, 13],
     ['1952-06-28', 3, 14], ['1955-07-04', 4, 13], ['1956-06-30', 4, 13]])) assert.deepEqual(seats(date), [a, c], date);
 });
 
@@ -337,12 +337,12 @@ test('Ardee Corporation, 1661 to 1841: two portreeves at a time until Michaelmas
   assert.deepEqual(sitting('portreeve-ardee-corporation', '1694-05-01').map((t) => names.get(t.personId)).sort(), ['Alexander Robinson', 'Henry Allin']);
 });
 
-test('Ardee Corporation: the men who followed a portreeve dead or resigned, and four John Ruxtons kept apart', () => {
+test('Ardee Corporation: the men who followed a portreeve dead or resigned, and five John Ruxtons kept apart', () => {
   const at = (/** @type {string} */ start) => tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation' && t.start === start).map((t) => [names.get(t.personId), t.note]);
   assert.deepEqual(['1675-01-16', '1724-01-06', '1727-07-19', '1751-02-20', '1757-11-02', '1767-01-19'].flatMap(at), [['Timothy Armitage', 'In place of: William Armitage'], ['William Aston', 'In place of: Robert Parkinson'],
     ['William Ruxton', 'In place of: Henry, Lord Ferrard'], ['John Banks', 'In place of: William Ruxton'], ['John Banks', 'In place of: John Shirley'], ['John Ruxton', 'In place of: John Banks']]);
   const ruxtons = new Set(tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation' && names.get(t.personId) === 'John Ruxton').map((t) => t.personId));
-  assert.equal(ruxtons.size, 4);
+  assert.equal(ruxtons.size, 5);
   assert.ok(persons.filter((p) => +p.personId >= 942901 && +p.personId <= 942999).every((p) => p.basis.every((/** @type {string} */ o) => o.endsWith('-ardee-corporation'))));
 });
 
@@ -532,8 +532,23 @@ test('Wicklow County Council 1899 to 1925, read twice: seats, ends and last meet
   for (const [n, from] of [["Pierce O'Mahony", '1902-01-13'], ['Myles Healy', '1909-08-23'], ['William Halligan', '1917-06-08'], ['Andrew Kinsella', '1920-08-16'], ["Felix O'Rafferty", '1920-08-16']]) assert.equal(terms(only(n), 'councillor')[0][0], from, n);
   // one entry each: these sat through the elections without a break
   for (const n of ['Edmond C. Walsh', 'Joseph Dunne', 'Michael Kelly', 'John J. Reilly']) only(n);
-  // came back after five years and two: two entries each
-  for (const n of ['Michael Fleming', 'Morgan Travers']) assert.equal(by(n).length, 2, n);
+});
+
+test('one man in two or three services, by the owner\'s answer of 28 December 2026: O\'Malley and Cusack of Limerick, Fleming, Travers, O\'Neill and Metcalfe of Wicklow', () => {
+  const service = (/** @type {string} */ id, /** @type {string} */ office) => tenures.filter((t) => t.personId === id && t.officeId === office).map((t) => `${t.start || t.startBy} ${t.end || t.stillInPostOn || ''}`).sort();
+  assert.deepEqual(service('944205', 'councillor-limerick-corporation'), ['1928-10-11 1934-07-09', '1941-11-11 1945-05-08']);
+  assert.deepEqual(service('944328', 'councillor-limerick-corporation'), ['1925-06-30 1934-10-31', '1942-08-29 1950-08-14']);
+  assert.deepEqual(service('940581', 'councillor-wicklow'), ['1902-06-14 1908-05-25', '1913-05-19 1914-05-18', '1920-06-18 1928-07-11']);
+  assert.deepEqual(service('940586', 'councillor-wicklow'), ['1908-02-24 1914-02-23', '1914-06-08 1920-05-17', '1922-06-28 1925-02-28']);
+  assert.deepEqual(service('940523', 'councillor-wicklow'), ['1920-06-18 1921-06-18', '1922-06-28 1925-06-08']);
+  assert.deepEqual(service('940546', 'councillor-wicklow'), ['1920-02-16 1925-06-08', '1925-07-06 ']);
+  // John J. Metcalfe of the later service stays apart, and so do the two halves of John Ruxton's
+  assert.deepEqual([service('940547', 'councillor-wicklow').length, service('943971', 'portreeve-ardee-corporation'), service('942943', 'portreeve-ardee-corporation')], [3, ['1758-09-29 1759-09-29'], ['1767-01-19 1767-09-29', '1769-09-29 1770-09-29']]);
+  const merges = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/);
+  for (const pair of ['944328,944317', '940581,940637', '940586,940639', '940523,940518', '940546,940553']) {
+    assert.ok(merges.some((l) => l.startsWith(`${pair},`)), pair);
+    assert.equal(names.has(pair.split(',')[1]), false, pair);
+  }
 });
 
 test('Tuam and Loughrea: four members are persons held, and ten of names the records also have elsewhere are persons of their own (Scott, 28 December 2026)', () => {
