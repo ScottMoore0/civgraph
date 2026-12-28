@@ -39,7 +39,7 @@ const firstYearOf1984Areas = (entry) => (String(entry.date || '') < '1985-05-15'
  * The elections listed one by one with their map and areas, by election key.
  * @type {Map<string, Geography>}
  */
-const LISTED_ELECTIONS = new Map((/** @type {{ elections: Array<{ election: string, sourceMapId: string, areas: Geography['areas'] }> }} */ (existsSync(ELECTION_AREAS) ? readJson(ELECTION_AREAS) : { elections: [] }).elections)
+const LISTED_ELECTIONS = new Map((/** @type {{ elections: Array<{ election: string, sourceMapId: string, areas: NonNullable<Geography['areas']> }> }} */ (existsSync(ELECTION_AREAS) ? readJson(ELECTION_AREAS) : { elections: [] }).elections)
   .map(({ election, sourceMapId, areas }) => [election, { sourceMapId, areas }]));
 
 /**
