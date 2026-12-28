@@ -423,3 +423,15 @@ test('councillors joined by name on 28 December 2026 have their terms, and the f
   // the Patrick Kennedy of 1908 is another man than the alderman of 1967
   assert.deepEqual([of('102051').length, of('944330').length > 0], [1, true]);
 });
+
+test('Galway County Council 1899 to 1916: the deaths and the resignation are dated by the page that reports them, and Andrew Kenny has two terms', () => {
+  const terms = (/** @type {string} */ id, /** @type {string} */ office) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.officeId === `${office}-galway-county`)
+    .map((/** @type {any} */ t) => [t.start || t.startBy, t.end || t.stillInPostOn, t.ended || t.note || '', t.citations.at(-1).page]);
+  assert.deepEqual(terms('942175', 'chair'), [['1912-02-14', '1914-02-04', 'Reported dead: 6 May 1914', '515']]);
+  assert.deepEqual(terms('942175', 'councillor'), [['1902-06-16', '1914-02-04', 'Reported dead: 6 May 1914', '515']]);
+  assert.deepEqual(terms('942085', 'councillor'), [['1899-04-22', '1913-08-20', 'resigned', '463']]);
+  assert.deepEqual(terms('942164', 'councillor'), [['1899-04-22', '1900-08-31', 'Reported dead: 12 October 1900', '212']]);
+  assert.deepEqual([names.get('942124'), terms('942124', 'councillor')], ['Patrick Nevin', [['1899-04-22', '1900-02-06', '', '138']]]);
+  // Owen Egan had the Mountbellew seat from June 1910 to May 1911
+  assert.deepEqual(terms('942003', 'councillor'), [['1899-04-22', '1910-04-27', '', '195'], ['1911-06-19', '1916-08-01', 'Reported dead: 1 November 1916', '765']]);
+});
