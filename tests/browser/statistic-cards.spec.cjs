@@ -611,6 +611,8 @@ test('a statistic of several census years steps through them on the time slider,
   // No playback and no boundary changes: its stops are years of figures, not maps.
   await expect(page.locator('#timelinePlay')).toBeHidden();
   await expect(page.locator('#timelineChangesGroup')).toBeHidden();
+  // The opening move to the layer has ended: read during it, 'before' was a place on the way (28 Dec 2026).
+  await expect.poll(() => page.evaluate(() => { const { map } = window.__civgraphTest2.mapController; return map.loaded() && !map.isMoving(); }), { timeout: 30000 }).toBe(true);
   const before = await view(page);
   await range.focus();
   await page.keyboard.press('End');
