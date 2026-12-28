@@ -125,6 +125,8 @@ test('a figure for several divisions together has the area of them all, not of o
 const ACRES_DIFFER = {
   // Enniskillen No 2's total is a misprint, as the county's 467,162 shows.
   1951: [['Cavan', 'Enniskillen Rural District', 40506, 40508]],
+  // The wards of Dublin are measured from the map: the census prints the city's acres alone.
+  1971: [['Dublin', 'Dublin City', 28519, 28889]],
 };
 for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
   test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
@@ -137,6 +139,11 @@ for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
     for (const r of rowsOf(year)) assert.ok(Math.abs(Number(r[`Population_${year}`]) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
   });
 }
+
+test('a figure the census misprints is corrected, with the printed one in Note', () => {
+  // The district's 147,102 acres, and every other census, give Owenbrin 11,183.
+  assert.deepEqual(rowsOf(1971).filter((r) => r.Note).map((r) => [r.Geography, r.Acres, r.Note]), [['Owenbrin', '11183', 'Printed in Table 11: 1,183']]);
+});
 
 test('the books of 1986 and 1991 agree on every division they both count', () => {
   // The 1991 book prints the 1986 figure beside its own.
