@@ -89,6 +89,34 @@ test('religion by DED in 1936: the persons of Volume 1, the State totals of Volu
   }
 });
 
+test('a figure for several divisions together has the area of them all, not of one', () => {
+  // Bray's four had the area of Bray No 1 alone in 1966 and 1971, and eight times the density.
+  const acres = (r) => Number(r.Acres || Number(r.Hectares) * 2.4710538);
+  const years = Object.keys(DRAWN).map(Number);
+  const place = (r) => `${r.District}|${r.County}`;
+  let checked = 0;
+  for (const year of years) {
+    const rows = rowsOf(year);
+    const shared = rows.filter((r) => rows.some((o) => o !== r && o.Geography === r.Geography && place(o) === place(r)));
+    for (const r of once(shared)) {
+      const before = years.filter((y) => y < year).map((y) => once(rowsOf(y)).filter((o) => place(o) === place(r)));
+      // A division on two shapes of the map (Rathcooney) has its own area on both.
+      const largest = Math.max(0, ...before.flat().filter((o) => o.Geography !== r.Geography).map(acres));
+      const total = sum(once(rows.filter((o) => place(o) === place(r))).map((o) => ({ acres: acres(o) })), 'acres');
+      const wasTotal = Math.max(0, ...before.map((own) => own.reduce((all, o) => all + acres(o), 0)));
+      if (/together|added areas/.test(r.Geography)) assert.ok(acres(r) > largest, `${year} ${r.Geography}: ${acres(r)} acres, and one division had ${largest}`);
+      assert.ok(total > 0.9 * wasTotal, `${year} ${r.District}: ${total} acres, and it had ${wasTotal}`);
+      assert.ok(Math.abs(Number(r[`Population_${year}`]) / (acres(r) * 0.0040468564) - Number(r.People_per_km2)) <= 0.005 * Number(r.People_per_km2), `${year} ${r.Geography}: density`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked >= 18, `${checked} shared figures checked`);
+  for (const [year, density] of [[1966, '2757.5'], [1971, '3141.4']]) {
+    const bray = rowsOf(year).filter((r) => r.District === 'Bray Urban District');
+    assert.deepEqual(bray.map((r) => [r.Acres, r.People_per_km2]), Array(4).fill(['1138', density]));
+  }
+});
+
 test('the books of 1986 and 1991 agree on every division they both count', () => {
   // The 1991 book prints the 1986 figure beside its own.
   const key = (r) => PROVINCES.map((p) => r[`fid_${p}`]).join();
