@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
+    "seanad-press-2026-12-28": "Two Seanad by-elections of 2009 that were held with the winner only: the votes of 14 December from The Irish Times, and the return without a poll in November.",
     "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
     "seanad-1922-official-report-2026-12-28": "The Seanad election of 7 December 1922 by the Dáil: the electorate and the poll from the official report on its conduct.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
@@ -125,6 +126,120 @@
     "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own."
   },
   "records": [
+    {
+      "batch": "seanad-press-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2009-12-14/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "The Irish Times, 15 December 2009: Green Party's Ó Brolcháin wins Seanad byelection",
+        "publisher": "The Irish Times",
+        "url": "https://www.irishtimes.com/news/green-party-s-o-brolchain-wins-seanad-byelection-1.790106",
+        "accessed": "2026-12-28",
+        "kind": "newspaper"
+      },
+      "additionalSources": [
+        {
+          "title": "The Irish Times, 14 December 2009: Ex-Green mayor wins Seanad seat",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/ex-green-mayor-wins-seanad-seat-1.850612",
+          "accessed": "2026-12-28",
+          "kind": "newspaper"
+        }
+      ],
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the votes of the 3 candidates are from The Irish Times of 15 December 2009. They add up to the valid poll of 205 in its report of 14 December.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "205"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "The figures are as the reports print them."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Niall",
+              "Surname": "Ó Brolcháin",
+              "candidateName": "Niall Ó Brolcháin",
+              "Party_Name": "Green",
+              "Candidate_First_Pref_Votes": "119",
+              "Transfers": "",
+              "Total_Votes": "119",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Owen",
+              "Surname": "Bannigan",
+              "candidateName": "Owen Bannigan",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "54",
+              "Transfers": "",
+              "Total_Votes": "54",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:739"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "James",
+              "Surname": "Heffernan",
+              "candidateName": "James Heffernan",
+              "Party_Name": "Irish Labour",
+              "Candidate_First_Pref_Votes": "32",
+              "Transfers": "",
+              "Total_Votes": "32",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:8736"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-press-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2009-11-25/administrative-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: James Carroll",
+        "publisher": "ElectionsIreland.org (Christopher Took and Seán Donnelly)",
+        "url": "https://electionsireland.org/candidate.cfm?ID=9899",
+        "accessed": "2026-12-28",
+        "kind": "results-compilation"
+      },
+      "additionalSources": [
+        {
+          "title": "Wikipedia, James Carroll (Louth politician)",
+          "publisher": "Wikimedia Foundation",
+          "url": "https://en.wikipedia.org/wiki/James_Carroll_(Louth_politician)",
+          "accessed": "2026-12-28",
+          "kind": "web"
+        }
+      ],
+      "reason": "Deemed elected without a poll: the only candidate nominated.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        }
+      ]
+    },
     {
       "batch": "seanad-certificates-2026-12-07",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/1998-06-23/labour-panel.json",
