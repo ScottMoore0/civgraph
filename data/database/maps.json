@@ -4860,795 +4860,6 @@
             "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1993_50k.fgb"
           },
           "labelProperty": "WARDS"
-        },
-        {
-          "id": "wards-1993-wards92-antrim-raster",
-          "label": "Antrim LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-antrim.png"
-          },
-          "bounds": [
-            [
-              54.4173899,
-              -6.5886851
-            ],
-            [
-              54.9096233,
-              -5.4198804
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            142,
-            143,
-            144,
-            368,
-            476,
-            478,
-            479,
-            480,
-            481,
-            482,
-            483,
-            484,
-            485,
-            486,
-            487,
-            488,
-            489,
-            490,
-            491
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-ards-raster",
-          "label": "Ards LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-ards.png"
-          },
-          "bounds": [
-            [
-              54.2600751,
-              -5.9520938
-            ],
-            [
-              54.7595124,
-              -4.7473262
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            261,
-            262,
-            268,
-            269,
-            270,
-            271,
-            272,
-            273,
-            274,
-            275,
-            276,
-            277,
-            278,
-            279,
-            280,
-            281,
-            282,
-            283,
-            284,
-            285,
-            309,
-            310,
-            311,
-            312,
-            313,
-            314,
-            315,
-            316,
-            317,
-            318,
-            319,
-            320,
-            321,
-            322
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-armagh-raster",
-          "label": "Armagh LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-armagh.png"
-          },
-          "bounds": [
-            [
-              54.0977043,
-              -7.0047467
-            ],
-            [
-              54.5765811,
-              -5.8399728
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            45,
-            46,
-            47,
-            48,
-            49,
-            50,
-            51,
-            52,
-            53,
-            55,
-            99,
-            100,
-            101,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            117,
-            615
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-banbridge-raster",
-          "label": "Banbridge LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-banbridge.png"
-          },
-          "bounds": [
-            [
-              54.0123227,
-              -6.464054
-            ],
-            [
-              54.4968213,
-              -5.3472805
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            18,
-            54,
-            63,
-            64,
-            65,
-            66,
-            67,
-            68,
-            69,
-            70,
-            71,
-            73,
-            74,
-            75,
-            97,
-            98,
-            253
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-belfast-1-raster",
-          "label": "Belfast LGD 1992 (Sheet 1)",
-          "files": {
-            "image": "data/maps/raster/wards92-belfast-1.png"
-          },
-          "bounds": [
-            [
-              54.512724,
-              -6.0940699
-            ],
-            [
-              54.6867806,
-              -5.6764156
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            145,
-            146,
-            147,
-            148,
-            149,
-            150,
-            151,
-            152,
-            153,
-            154,
-            155,
-            156,
-            157,
-            158,
-            159,
-            165,
-            166,
-            167,
-            171,
-            176,
-            177,
-            178,
-            179,
-            180,
-            181,
-            182,
-            183,
-            184,
-            185,
-            186,
-            187,
-            188,
-            189,
-            190,
-            191,
-            192,
-            193,
-            194,
-            195,
-            206,
-            222,
-            223,
-            224,
-            225,
-            226,
-            227,
-            228,
-            229,
-            230,
-            233
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-ballymena-raster",
-          "label": "Ballymena LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-ballymena.png"
-          },
-          "bounds": [
-            [
-              54.7308664,
-              -6.5888839
-            ],
-            [
-              55.2182601,
-              -5.3998639
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            389,
-            454,
-            455,
-            456,
-            457,
-            458,
-            459,
-            460,
-            461,
-            462,
-            463,
-            464,
-            465,
-            466,
-            467,
-            468,
-            469,
-            470,
-            471,
-            472,
-            473,
-            474,
-            475,
-            477
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-ballymoney-raster",
-          "label": "Ballymoney LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-ballymoney.png"
-          },
-          "bounds": [
-            [
-              54.8561739,
-              -6.708678
-            ],
-            [
-              55.3418207,
-              -5.5045562
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            394,
-            395,
-            396,
-            397,
-            398,
-            434,
-            435,
-            436,
-            437,
-            438,
-            439,
-            440,
-            442,
-            443,
-            444,
-            452
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-coleraine-raster",
-          "label": "Coleraine LGD 1992",
-          "files": {
-            "image": "data/maps/raster/wards92-coleraine.png"
-          },
-          "bounds": [
-            [
-              54.8164252,
-              -7.4521651
-            ],
-            [
-              55.3233861,
-              -6.2234599
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map",
-          "coLoadMapId": "wards-1993",
-          "coLoadWardIndices": [
-            416,
-            418,
-            419,
-            420,
-            421,
-            422,
-            423,
-            424,
-            425,
-            426,
-            427,
-            428,
-            429,
-            430,
-            431,
-            432,
-            433,
-            441,
-            445,
-            446,
-            453,
-            543
-          ]
-        },
-        {
-          "id": "wards-1993-wards92-cookstown-raster",
-          "label": "Cookstown Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-cookstown.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-craigavon-raster",
-          "label": "Craigavon Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-craigavon.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-derry-raster",
-          "label": "Derry Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-derry.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-down-raster",
-          "label": "Down Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-down.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-dungannon-raster",
-          "label": "Dungannon Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-dungannon.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-larne-raster",
-          "label": "Larne Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-larne.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-limavady-raster",
-          "label": "Limavady Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-limavady.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-lisburn-raster",
-          "label": "Lisburn Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-lisburn.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-magherafelt-raster",
-          "label": "Magherafelt Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-magherafelt.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-moyle-raster",
-          "label": "Moyle Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-moyle.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-newtownabbey-raster",
-          "label": "Newtownabbey Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-newtownabbey.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-newry-mourne-1-raster",
-          "label": "Newry & Mourne Wards 1992 (Sheet 1) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-newry-mourne-1.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-north-down-raster",
-          "label": "North Down Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-north-down.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-omagh-raster",
-          "label": "Omagh Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-omagh.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-strabane-raster",
-          "label": "Strabane Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-strabane.png"
-          }
-        },
-        {
-          "id": "wards-1993-wards92-carrickfergus-raster",
-          "label": "Carrickfergus Wards 1992 (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-carrickfergus.png"
-          },
-          "bounds": [
-            [
-              54.6798839,
-              -5.9054802
-            ],
-            [
-              54.747043,
-              -5.7431891
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-castlereagh-1-raster",
-          "label": "Castlereagh Wards 1992 (Sheet 1) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-castlereagh-1.png"
-          },
-          "bounds": [
-            [
-              54.4919084,
-              -5.9847542
-            ],
-            [
-              54.5593574,
-              -5.8273348
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-castlereagh-2-raster",
-          "label": "Castlereagh Wards 1992 (Sheet 2) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-castlereagh-2.png"
-          },
-          "bounds": [
-            [
-              54.5401899,
-              -5.9655722
-            ],
-            [
-              54.6070134,
-              -5.8095237
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-castlereagh-3-raster",
-          "label": "Castlereagh Wards 1992 (Sheet 3) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-castlereagh-3.png"
-          },
-          "bounds": [
-            [
-              54.5552019,
-              -5.8566057
-            ],
-            [
-              54.6233215,
-              -5.692381
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-fermanagh-1-raster",
-          "label": "Fermanagh Wards 1992 (Sheet 1) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-fermanagh-1.png"
-          },
-          "bounds": [
-            [
-              54.3647589,
-              -8.2731607
-            ],
-            [
-              54.8159705,
-              -7.1591387
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-fermanagh-2-raster",
-          "label": "Fermanagh Wards 1992 (Sheet 2) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-fermanagh-2.png"
-          },
-          "bounds": [
-            [
-              54.0000294,
-              -8.102207
-            ],
-            [
-              54.4536065,
-              -7.0543493
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
-          "label": "Fermanagh Wards 1992 (Sheet 3, Enniskillen) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-fermanagh-3-enniskillen.png"
-          },
-          "bounds": [
-            [
-              54.3226436,
-              -7.6730885
-            ],
-            [
-              54.3746215,
-              -7.5980439
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
-          "label": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-fermanagh-3-lisnaskea.png"
-          },
-          "bounds": [
-            [
-              54.2396016,
-              -7.4711788
-            ],
-            [
-              54.2714406,
-              -7.4229316
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-belfast-2-raster",
-          "label": "Belfast Wards 1992 (Sheet 2) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-belfast-2.png"
-          },
-          "bounds": [
-            [
-              54.6030655,
-              -6.0920956
-            ],
-            [
-              54.669608,
-              -5.9303399
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-belfast-3-raster",
-          "label": "Belfast Wards 1992 (Sheet 3) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-belfast-3.png"
-          },
-          "bounds": [
-            [
-              54.5997326,
-              -5.9453576
-            ],
-            [
-              54.6636442,
-              -5.7991925
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-belfast-4-raster",
-          "label": "Belfast Wards 1992 (Sheet 4) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-belfast-4.png"
-          },
-          "bounds": [
-            [
-              54.5441309,
-              -6.090877
-            ],
-            [
-              54.6122792,
-              -5.9390904
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-belfast-5-raster",
-          "label": "Belfast Wards 1992 (Sheet 5) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-belfast-5.png"
-          },
-          "bounds": [
-            [
-              54.5454971,
-              -5.948889
-            ],
-            [
-              54.6092278,
-              -5.8068645
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-belfast-6-raster",
-          "label": "Belfast Wards 1992 (Sheet 6) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-belfast-6.png"
-          },
-          "bounds": [
-            [
-              54.559775,
-              -6.0114578
-            ],
-            [
-              54.6266741,
-              -5.8500803
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
-          "label": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-newry-mourne-2-kilkeel.png"
-          },
-          "bounds": [
-            [
-              54.0512046,
-              -6.0405262
-            ],
-            [
-              54.0737897,
-              -5.9759705
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
-          "label": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-newry-mourne-2-warrenpoint.png"
-          },
-          "bounds": [
-            [
-              54.0935369,
-              -6.2762484
-            ],
-            [
-              54.1263662,
-              -6.2117549
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "wards-1993-wards92-newry-mourne-2-newry-raster",
-          "label": "Newry & Mourne Wards 1992 (Sheet 2, Newry) (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/wards92-newry-mourne-2-newry.png"
-          },
-          "bounds": [
-            [
-              54.150567,
-              -6.3687977
-            ],
-            [
-              54.1967221,
-              -6.30216
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
         }
       ],
       "references": [
@@ -7111,84 +6322,6 @@
         "district"
       ],
       "date": "1993-05-19",
-      "variants": [
-        {
-          "id": "deas-1993-deas92-map1-northern-raster",
-          "label": "DEAs 1992, Map 1: Northern Area (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/deas92-map1-northern.png"
-          },
-          "bounds": [
-            [
-              54.438495,
-              -7.5123384
-            ],
-            [
-              55.3967012,
-              -5.1147742
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "deas-1993-deas92-map2-western-raster",
-          "label": "DEAs 1992, Map 2: Western Area (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/deas92-map2-western.png"
-          },
-          "bounds": [
-            [
-              54.0657176,
-              -8.2383357
-            ],
-            [
-              55.0193602,
-              -5.8609041
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "deas-1993-deas92-map3-greater-belfast-raster",
-          "label": "DEAs 1992, Map 3: Greater Belfast Area (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/deas92-map3-greater-belfast.png"
-          },
-          "bounds": [
-            [
-              54.2772521,
-              -6.4134688
-            ],
-            [
-              54.9239586,
-              -4.8282446
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        },
-        {
-          "id": "deas-1993-deas92-map4-south-eastern-raster",
-          "label": "DEAs 1992, Map 4: South Eastern Area (Historic Map Scan)",
-          "files": {
-            "image": "data/maps/raster/deas92-map4-south-eastern.png"
-          },
-          "bounds": [
-            [
-              53.8205092,
-              -7.0736781
-            ],
-            [
-              54.803278,
-              -4.6973966
-            ]
-          ],
-          "opacity": 0.8,
-          "description": "OSNI scanned raster map"
-        }
-      ],
       "references": [
         {
           "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (1993) - Open Data NI",
@@ -30275,10 +29408,9 @@
     },
     {
       "id": "wards-1993-wards92-antrim-raster",
-      "name": "Antrim Wards 1992 (Raster)",
+      "name": "Antrim Wards 1992",
       "slug": "wards-1993-wards92-antrim-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-antrim.png"
@@ -30298,14 +29430,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Antrim ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-antsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-ards-raster",
-      "name": "Ards Wards 1992 (Raster)",
+      "name": "Ards Wards 1992",
       "slug": "wards-1993-wards92-ards-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-ards.png"
@@ -30325,14 +29467,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Ards ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-ardsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-armagh-raster",
-      "name": "Armagh Wards 1992 (Raster)",
+      "name": "Armagh Wards 1992",
       "slug": "wards-1993-wards92-armagh-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-armagh.png"
@@ -30352,14 +29504,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Armagh ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-armsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-banbridge-raster",
-      "name": "Banbridge Wards 1992 (Raster)",
+      "name": "Banbridge Wards 1992",
       "slug": "wards-1993-wards92-banbridge-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-banbridge.png"
@@ -30379,14 +29541,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Banbridge ward map 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-bansh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-belfast-1-raster",
-      "name": "Belfast Wards 1992 (Sheet 1) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 1)",
       "slug": "wards-1993-wards92-belfast-1-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-belfast-1.png"
@@ -30406,14 +29578,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Belfast ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-ballymena-raster",
-      "name": "Ballymena Wards 1992 (Raster)",
+      "name": "Ballymena Wards 1992",
       "slug": "wards-1993-wards92-ballymena-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-ballymena.png"
@@ -30433,14 +29615,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Ballymena ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-bmenash-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-ballymoney-raster",
-      "name": "Ballymoney Wards 1992 (Raster)",
+      "name": "Ballymoney Wards 1992",
       "slug": "wards-1993-wards92-ballymoney-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-ballymoney.png"
@@ -30460,14 +29652,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Ballymoney ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-bmoneysh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-coleraine-raster",
-      "name": "Coleraine Wards 1992 (Raster)",
+      "name": "Coleraine Wards 1992",
       "slug": "wards-1993-wards92-coleraine-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-coleraine.png"
@@ -30487,14 +29689,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Coleraine ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-colsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-cookstown-raster",
-      "name": "Cookstown Wards 1992 (Raster)",
+      "name": "Cookstown Wards 1992",
       "slug": "wards-1993-wards92-cookstown-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-cookstown.png"
@@ -30514,14 +29726,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Cookstown ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-coosh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-craigavon-raster",
-      "name": "Craigavon Wards 1992 (Raster)",
+      "name": "Craigavon Wards 1992",
       "slug": "wards-1993-wards92-craigavon-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-craigavon.png"
@@ -30541,14 +29763,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Craigavon ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-crash-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-derry-raster",
-      "name": "Derry Wards 1992 (Raster)",
+      "name": "Derry Wards 1992",
       "slug": "wards-1993-wards92-derry-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-derry.png"
@@ -30568,14 +29800,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Derry ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-dersh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-down-raster",
-      "name": "Down Wards 1992 (Raster)",
+      "name": "Down Wards 1992",
       "slug": "wards-1993-wards92-down-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-down.png"
@@ -30595,14 +29837,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Down District Council ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-dowsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-dungannon-raster",
-      "name": "Dungannon Wards 1992 (Raster)",
+      "name": "Dungannon Wards 1992",
       "slug": "wards-1993-wards92-dungannon-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-dungannon.png"
@@ -30622,14 +29874,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Dungannon ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-dunsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-larne-raster",
-      "name": "Larne Wards 1992 (Raster)",
+      "name": "Larne Wards 1992",
       "slug": "wards-1993-wards92-larne-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-larne.png"
@@ -30649,14 +29911,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Larne ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-larsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-limavady-raster",
-      "name": "Limavady Wards 1992 (Raster)",
+      "name": "Limavady Wards 1992",
       "slug": "wards-1993-wards92-limavady-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-limavady.png"
@@ -30676,14 +29948,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Limavady ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-limsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-lisburn-raster",
-      "name": "Lisburn Wards 1992 (Raster)",
+      "name": "Lisburn Wards 1992",
       "slug": "wards-1993-wards92-lisburn-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-lisburn.png"
@@ -30703,14 +29985,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Lisburn ward map 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-lissh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-magherafelt-raster",
-      "name": "Magherafelt Wards 1992 (Raster)",
+      "name": "Magherafelt Wards 1992",
       "slug": "wards-1993-wards92-magherafelt-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-magherafelt.png"
@@ -30730,14 +30022,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Magherafelt ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-magsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-moyle-raster",
-      "name": "Moyle Wards 1992 (Raster)",
+      "name": "Moyle Wards 1992",
       "slug": "wards-1993-wards92-moyle-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-moyle.png"
@@ -30757,14 +30059,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Moyle ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-moysh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-newtownabbey-raster",
-      "name": "Newtownabbey Wards 1992 (Raster)",
+      "name": "Newtownabbey Wards 1992",
       "slug": "wards-1993-wards92-newtownabbey-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-newtownabbey.png"
@@ -30784,14 +30096,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Newtownabbey ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newabbsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-newry-mourne-1-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 1) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 1)",
       "slug": "wards-1993-wards92-newry-mourne-1-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-newry-mourne-1.png"
@@ -30811,14 +30133,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Newry and Mourne ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newmoush-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-north-down-raster",
-      "name": "North Down Wards 1992 (Raster)",
+      "name": "North Down Wards 1992",
       "slug": "wards-1993-wards92-north-down-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-north-down.png"
@@ -30838,14 +30170,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "North Down ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-nordowsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-omagh-raster",
-      "name": "Omagh Wards 1992 (Raster)",
+      "name": "Omagh Wards 1992",
       "slug": "wards-1993-wards92-omagh-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-omagh.png"
@@ -30865,14 +30207,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Omagh ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-omash-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-strabane-raster",
-      "name": "Strabane Wards 1992 (Raster)",
+      "name": "Strabane Wards 1992",
       "slug": "wards-1993-wards92-strabane-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "files": {
         "image": "https://data.civgraph.net/data/maps/raster/wards92-strabane.png"
@@ -30892,14 +30244,24 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993
+      "date": 1992,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "references": [
+        {
+          "label": "Strabane ward map 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-strsh-1"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-carrickfergus-raster",
-      "name": "Carrickfergus Wards 1992 (Raster)",
+      "name": "Carrickfergus Wards 1992",
       "slug": "wards-1993-wards92-carrickfergus-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -30922,7 +30284,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -30935,10 +30297,9 @@
     },
     {
       "id": "wards-1993-wards92-castlereagh-1-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 1)",
       "slug": "wards-1993-wards92-castlereagh-1-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -30961,7 +30322,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -30974,10 +30335,9 @@
     },
     {
       "id": "wards-1993-wards92-castlereagh-2-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 2)",
       "slug": "wards-1993-wards92-castlereagh-2-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31000,17 +30360,21 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "references": []
+      "references": [
+        {
+          "label": "Castlereagh ward boundaries 1992 (sheet 2 of 3) (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-cassh-2"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-castlereagh-3-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 3) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 3)",
       "slug": "wards-1993-wards92-castlereagh-3-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31033,17 +30397,21 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "references": []
+      "references": [
+        {
+          "label": "Castlereagh ward boundaries 1992 (sheet 3 of 3) (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-cassh-3"
+        }
+      ]
     },
     {
       "id": "wards-1993-wards92-fermanagh-1-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 1)",
       "slug": "wards-1993-wards92-fermanagh-1-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31066,7 +30434,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31079,10 +30447,9 @@
     },
     {
       "id": "wards-1993-wards92-fermanagh-2-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 2)",
       "slug": "wards-1993-wards92-fermanagh-2-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31105,7 +30472,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31118,10 +30485,9 @@
     },
     {
       "id": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen)",
       "slug": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31144,7 +30510,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31157,10 +30523,9 @@
     },
     {
       "id": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea)",
       "slug": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31183,7 +30548,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31196,10 +30561,9 @@
     },
     {
       "id": "wards-1993-wards92-belfast-2-raster",
-      "name": "Belfast Wards 1992 (Sheet 2) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 2)",
       "slug": "wards-1993-wards92-belfast-2-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31222,7 +30586,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31235,10 +30599,9 @@
     },
     {
       "id": "wards-1993-wards92-belfast-3-raster",
-      "name": "Belfast Wards 1992 (Sheet 3) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 3)",
       "slug": "wards-1993-wards92-belfast-3-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31261,7 +30624,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31274,10 +30637,9 @@
     },
     {
       "id": "wards-1993-wards92-belfast-4-raster",
-      "name": "Belfast Wards 1992 (Sheet 4) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 4)",
       "slug": "wards-1993-wards92-belfast-4-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31300,7 +30662,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31313,10 +30675,9 @@
     },
     {
       "id": "wards-1993-wards92-belfast-5-raster",
-      "name": "Belfast Wards 1992 (Sheet 5) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 5)",
       "slug": "wards-1993-wards92-belfast-5-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31339,7 +30700,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31352,10 +30713,9 @@
     },
     {
       "id": "wards-1993-wards92-belfast-6-raster",
-      "name": "Belfast Wards 1992 (Sheet 6) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 6)",
       "slug": "wards-1993-wards92-belfast-6-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31378,7 +30738,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31391,10 +30751,9 @@
     },
     {
       "id": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel)",
       "slug": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31417,7 +30776,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31430,10 +30789,9 @@
     },
     {
       "id": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint)",
       "slug": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31456,7 +30814,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31469,10 +30827,9 @@
     },
     {
       "id": "wards-1993-wards92-newry-mourne-2-newry-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry)",
       "slug": "wards-1993-wards92-newry-mourne-2-newry-raster",
       "category": "wards",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31495,7 +30852,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31508,10 +30865,9 @@
     },
     {
       "id": "deas-1993-deas92-map1-northern-raster",
-      "name": "District Electoral Areas 1992, Map 1: Northern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 1: Northern Area",
       "slug": "deas-1993-deas92-map1-northern-raster",
       "category": "deas",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31534,7 +30890,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31547,10 +30903,9 @@
     },
     {
       "id": "deas-1993-deas92-map2-western-raster",
-      "name": "District Electoral Areas 1992, Map 2: Western Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 2: Western Area",
       "slug": "deas-1993-deas92-map2-western-raster",
       "category": "deas",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31573,7 +30928,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31586,10 +30941,9 @@
     },
     {
       "id": "deas-1993-deas92-map3-greater-belfast-raster",
-      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area",
       "slug": "deas-1993-deas92-map3-greater-belfast-raster",
       "category": "deas",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31612,7 +30966,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
@@ -31625,10 +30979,9 @@
     },
     {
       "id": "deas-1993-deas92-map4-south-eastern-raster",
-      "name": "District Electoral Areas 1992, Map 4: South Eastern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 4: South Eastern Area",
       "slug": "deas-1993-deas92-map4-south-eastern-raster",
       "category": "deas",
-      "hidden": true,
       "featured": false,
       "provider": [
         "Land & Property Services (OSNI)"
@@ -31651,7 +31004,7 @@
         "color": "#DA70D6",
         "weight": 0
       },
-      "date": 1993,
+      "date": 1992,
       "license": "Open Government Licence v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "references": [
