@@ -5,6 +5,7 @@ import { titleCaseName } from '../../lib/title-case-name.mjs';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { formerRegisterDate, titlePageDate } from './register-title-dates.mjs';
 
 const ROOT = process.cwd();
 const SCRATCH_DIR = path.join(ROOT, 'tmp', 'ni-assembly-registers');
@@ -443,8 +444,11 @@ function buildBrowseRegisterRecords(sourceRows) {
     const nonNilInterestCount = interests.filter((interest) => !interest.isNone).length;
     const title = `${memberName} - ${electedBody} - ${date || 'Undated register'}`;
     const sourceCount = sourceRefs.length;
+    const formerDate = electedBody === 'Assembly' ? formerRegisterDate(date) : null;
+    const formerKey = formerDate && [canonicalMemberName(memberName), electedBody, formerDate].join('|');
     return compactObject({
       id: `ni-register-record:${shortHash(key)}`,
+      previousSlugs: formerKey ? [`ni-register-record-${shortHash(formerKey)}`] : null,
       type: 'register-interest',
       recordKind: 'politician-body-date-register',
       title,
@@ -1495,6 +1499,8 @@ function parseCsv(text) {
 
 /** @param {InventoryRecord} record */
 function inferAssemblyRecordDate(record) {
+  const printed = titlePageDate(record.url) || titlePageDate(record.finalUrl);
+  if (printed) return printed;
   const text = [record.title, record.linkText, record.url, record.finalUrl].filter(Boolean).join(' ');
   return isoDateFromText(text);
 }
@@ -1546,9 +1552,9 @@ function monthNumber(value) {
 /** @param {string | null} isoDate */
 function humanDate(isoDate) {
   if (!isoDate) return null;
-  const [year, month, day] = /** @type {[number, number, number]} */ (isoDate.split('-').map(Number));
+  const [year, month, day] = /** @type {[number, number, number | undefined]} */ (isoDate.split('-').map(Number));
   const monthName = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1];
-  return `${day} ${monthName} ${year}`;
+  return day ? `${day} ${monthName} ${year}` : `${monthName} ${year}`;
 }
 
 /** @param {unknown} value */
