@@ -496,7 +496,7 @@ test('councillors joined by name on 28 December 2026 have their terms, and the t
 });
 
 test('Bray Urban District Council, 1965 to 1967: twelve members, one resigned on 9 May 1967; the chairmen and the vice-chairman; none joined to a person held elsewhere', () => {
-  const bray = tenures.filter((t) => t.officeId.endsWith('-bray-udc'));
+  const bray = tenures.filter((t) => t.officeId.endsWith('-bray-udc') && !t.officeId.startsWith('town-clerk-'));
   const members = sitting('councillor-bray-udc', '1965-11-09').map((t) => t.personId);
   assert.equal(new Set(members).size, 12);
   assert.deepEqual([sitting('councillor-bray-udc', '1967-05-09').length, sitting('councillor-bray-udc', '1967-06-13').length], [12, 11]);
@@ -507,7 +507,7 @@ test('Bray Urban District Council, 1965 to 1967: twelve members, one resigned on
 });
 
 test('Wicklow Urban District Council, 1967 to 1974: nine members in July 1967, T. Byrne co-opted in place of James Everett; the members of 1974 are apart where only initials are printed', () => {
-  const town = tenures.filter((t) => t.officeId.endsWith('-wicklow-udc'));
+  const town = tenures.filter((t) => t.officeId.endsWith('-wicklow-udc') && !t.officeId.startsWith('town-clerk-'));
   const on = (/** @type {string} */ day) => sitting('councillor-wicklow-udc', day).map((t) => names.get(t.personId) || t.personId).sort();
   assert.deepEqual(on('1967-07-08'), ['100021', 'E. Kavanagh', 'F. Conway', 'J. Kane', 'Liam Turner', 'M. McEnroy', 'P. Doyle', 'P. McNamara', 'T. A. Delahunt']);
   assert.deepEqual(on('1968-04-23'), ['E. Kavanagh', 'F. Conway', 'J. Kane', 'Liam Turner', 'M. McEnroy', 'P. Doyle', 'P. McNamara', 'T. A. Delahunt', 'T. Byrne']);
@@ -634,6 +634,19 @@ test('Wicklow and Limerick County Councils: their secretaries, their county mana
   run('secretary-limerick-county', ['Robert Roche', 'John J. Quaid', "Laurence O'Donnell", 'J. J. King (acting)', 'T. F. Broe', 'A. McMahon (acting)', 'Denis F. Donovan', 'J. Ryan (acting)', 'Denis F. Donovan', 'G. Ward (acting)', 'R. B. Haslam', 'G. Ward (acting)', 'D. Q. Dudley', 'M. C. Dillon (acting)', 'M. C. Dillon']);
   run('chief-executive-council-limerick-county', ['Patrick J. Meghen', 'Denis F. Donovan (acting)', "Thomas M. O'Connor", 'D. Q. Dudley (acting)', 'R. B. Haslam']);
   run('finance-committee-chair-limerick-county', ['Earl of Dunraven and Mount-Earl', 'John H. Ryan', 'John B. Barrington', 'John Bourke', 'Michael de Lacy', 'Peter J. Clery', 'Edmond L. Lloyd', 'Sean Hartney', "Patrick M. O'Connor"]);
+});
+
+test('Wicklow and Bray Urban District Councils: their town clerks, one at a time, and a page of the county council names the county council', () => {
+  const nameOf = new Map(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
+  for (const [office, want] of Object.entries({
+    'town-clerk-bray-udc': ['Sean Mac Cathmhaoil', 'E. J. Fennell', 'D. F. McCarthy'],
+    'town-clerk-wicklow-udc': ['John McGrath', 'S. Desmond', 'T. Broderick', 'U. McCabe', 'P. Hughes'],
+  })) {
+    const terms = chairs(office, '1');
+    assert.deepEqual(terms.map((t) => nameOf.get(t.personId)), want);
+    terms.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (terms[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
+    for (const c of terms.flatMap((/** @type {any} */ t) => t.citations)) assert.equal(c.title.includes('Minutes of Wicklow County Council'), c.title.includes('WCCA/WCC/'), c.title);
+  }
 });
 
 test('Limerick: the town clerks and city managers follow one another, and the minutes give the day where a directory prints the year', () => {
