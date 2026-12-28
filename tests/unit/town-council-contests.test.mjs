@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { NO_PARTY_RECORDED, isWinnersOnlyRecord, summarizeResult } from '@civgraph/core/election-domain.mjs';
 import { contestStatementErrors } from '@civgraph/core/figure-sources.mjs';
-import { contestNotes, formatElectionSubtitle } from '../../scripts/build/election-manifest/classify.mjs';
+import { formatElectionSubtitle } from '../../scripts/build/election-manifest/classify.mjs';
 import { canonicalElectionTitle } from '../../scripts/lib/election-names.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -78,7 +78,7 @@ test('1967 parties: no council has more members of a party than the Department\'
     const at = Object.keys(docs).find((k) => k.startsWith(`1967-06-28/${town}-`)) ?? '';
     const held = [0, 0, 0, 0];
     for (const g of docs[at].Constituency.countGroup) if (g.Party_Name) held[(['Fianna Fáil', 'Fine Gael', 'Irish Labour'].indexOf(g.Party_Name) + 4) % 4] += 1;
-    if (blank.includes(town)) { assert.ok(held.every((n, i) => n <= (book[i] ?? 0)), town); assert.deepEqual(docs[at].noteFields.map((/** @type {string[]} */ f) => f[0]), ['elected'], town); } else assert.deepEqual(held, book, town);
+    if (blank.includes(town)) { assert.ok(held.every((n, i) => n <= (book[i] ?? 0)), town); assert.deepEqual(docs[at].alsoGiven.filter((/** @type {any} */ g) => g.value !== null).map((/** @type {any} */ g) => g.value), book.filter((n) => n), town); } else assert.deepEqual(held, book, town);
   }
 });
 
@@ -119,15 +119,16 @@ test('people: each member has a declared key, his name and his council; only the
   assert.deepEqual(rows.filter((l) => /,(ei|ie):\d+,/.test(l) && !OF_VOLUMES.test(l)).map((l) => l.split(',').slice(2, 4)).sort(), [['D. P. Honan', 'ie:6740'], ['Michael Carty', 'ei:8484'], ['S. Treacy', 'ei:488'], ['S. Treacy', 'ei:488'], ['Seamus Pattison', 'ei:1'], ['T. Kyne', 'ei:2368'], ['V. J. McHugh', 'ei:2389']]);
 });
 
-test('what the sources say beside the list is fields, not sentences', () => {
-  for (const [at, doc] of Object.entries(docs)) {
+test('what the sources say beside the list is rows of a table, and a source is named by its title alone', () => {
+  for (const doc of [...Object.values(docs), ...bookDocs]) {
+    const at = `${doc.date} ${doc.constituency}`;
     assert.equal(doc.sourceNote, undefined, at);
-    for (const [field, text] of doc.noteFields ?? []) {
-      assert.ok(['elected', 'names', 'votes'].includes(field) || doc.Constituency.countGroup.some((/** @type {any} */ g) => g.candidateName === field), `${at}: ${field}`);
-      assert.doesNotMatch(text, /\. [A-Z][a-z]+ [a-z]+ [a-z]|\.$/, `${at}: ${text}`);
+    for (const g of doc.alsoGiven ?? []) {
+      if (['votes', 'party', 'name'].includes(g.figure) || (g.of && g.count)) assert.ok(doc.Constituency.countGroup.some((/** @type {any} */ c) => c.candidateName === g.of), `${at}: ${g.of}`);
     }
+    // In brackets a title has only a place, a description of the volume or an archive's reference.
+    for (const s of [doc.source, ...(doc.sources ?? [])]) for (const [, words] of s.title.matchAll(/\(([^()]*)\)/g)) assert.match(words, /^(Cork|typescript tables A to C|February 1975|b|(KCA|LTC1|TTC)[-/].*)$/, `${at}: ${s.title}`);
   }
-  assert.deepEqual(contestNotes(docs['1967-06-28/clonmel-corporation']), [{ label: 'First preferences', text: 'S. Treacy 722, S. Lyons 440' }]);
 });
 
 /** the key rows of the volumes' candidates: the batch, and after it the fact that ties the candidate to a person held */
@@ -151,7 +152,7 @@ test('1994 to 2009: the seats and candidates the volumes count, every figure wit
     if (!info.Valid_Poll) { assert.ok(elected.every((g) => g.unopposed && g.Total_Votes === ''), at); assert.ok(['1994-06-09 Cootehill Town Commissioners', '1999-06-11 Loughrea Town Commissioners'].includes(at), at); continue; }
     // The book of 1994 gives the spoilt votes of a council with areas in one sum: the area has none, and a note has the sum.
     if (doc.date.startsWith('1994') && doc.constituency.includes(', ')) {
-      assert.ok(!info.Spoiled && !info.Total_Poll && doc.noteFields.some((/** @type {string[]} */ n) => n[0] === 'Spoilt votes'), at);
+      assert.ok(!info.Spoiled && !info.Total_Poll && doc.alsoGiven.some((/** @type {any} */ g) => g.figure === 'spoiled' && g.whole), at);
     } else assert.equal(number(info.Valid_Poll) + number(info.Spoiled), number(info.Total_Poll), at);
     assert.ok(number(info.Total_Electorate) > number(info.Total_Poll || info.Valid_Poll), at);
     assert.equal(number(info.Quota), Math.floor(number(info.Valid_Poll) / (elected.length + 1)) + 1, at);
@@ -161,24 +162,27 @@ test('1994 to 2009: the seats and candidates the volumes count, every figure wit
   }
 });
 
-test('1994 to 2009: each total is the last one plus the transfer, but where the book misprints it and the contest says at which count', () => {
-  /** @type {string[]} */
-  const odd = [];
+test('1994 to 2009: each total is the last one plus the transfer, but where the book misprints one of them and the contest has it both ways', () => {
+  const odd = new Set();
   for (const doc of bookDocs) {
-    const notes = (doc.noteFields ?? []).filter((/** @type {string[]} */ f) => f[0] === 'Counts').map((/** @type {string[]} */ f) => f[1]).join(' ');
+    const at = `${doc.date} ${doc.constituency}`;
     const last = new Map();
     for (const g of doc.Constituency.countGroup) {
       const who = g.Candidate_Id || 'non-transferable';
+      const count = number(g.Count_Number);
+      /** the figure worked out for this cell @param {string} figure */
+      const right = (figure) => (doc.alsoGiven ?? []).find((/** @type {any} */ a) => a.figure === figure && a.count === g.Count_Number && (a.of ?? 'Non-transferable') === g.candidateName)?.value;
       const held = last.get(who);
-      // a count after one with no total printed has nothing to be checked against
-      if (g.Count_Number !== '1' && g.Total_Votes !== '' && !Number.isNaN(held?.votes) && number(g.Total_Votes) !== (held?.at === number(g.Count_Number) - 1 || who === 'non-transferable' ? (held?.votes ?? 0) : NaN) + number(g.Transfers)) {
-        odd.push(`${doc.date} ${doc.constituency}`);
-        assert.match(notes, new RegExp(`count ${g.Count_Number}:`), `${doc.date} ${doc.constituency}, count ${g.Count_Number}: ${g.candidateName}`);
-      }
-      last.set(who, { at: number(g.Count_Number), votes: g.Total_Votes === '' ? NaN : number(g.Total_Votes) });
+      const joined = held?.at === count - 1 || who === 'non-transferable';
+      const total = right('count') ?? (g.Total_Votes === '' ? null : number(g.Total_Votes));
+      const transfer = right('transfer') ?? number(g.Transfers);
+      if (right('count') !== undefined || right('transfer') !== undefined) odd.add(at);
+      for (const a of doc.alsoGiven ?? []) if (a.figure !== 'validPoll' && a.count === g.Count_Number && (a.of ?? 'Non-transferable') === g.candidateName) assert.equal(a.shown ?? 0, number(a.figure === 'count' ? g.Total_Votes : g.Transfers), `${at}, count ${count}: ${g.candidateName}, as printed`);
+      if (count > 1 && total !== null && (joined || !held)) assert.equal(total, (held?.votes ?? 0) + transfer, `${at}, count ${count}: ${g.candidateName}`);
+      last.set(who, { at: count, votes: total ?? (held?.votes ?? 0) + transfer });
     }
   }
-  assert.equal(new Set(odd).size, 15, [...new Set(odd)].join('; '));
+  assert.equal(odd.size, 16, [...odd].join('; '));
 });
 
 test('1994 to 2009: every candidate has a declared key, and one key on one day is one person in two areas of one council', () => {

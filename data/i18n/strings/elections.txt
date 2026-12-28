@@ -1328,7 +1328,14 @@ parliamentary constituencies ¦ ¦
 @elections.official_check.name Name ¦ ¦
 @elections.official_check.names_from Names: ¦ ¦
 @elections.official_check.votes_from First preferences: ¦ ¦
-@elections.official_check.valid_poll_from Valid poll: ¦ ¦
 @elections.official_check.candidate_from {name}: ¦ ¦
 @elections.official_check.says {source} ({value}) ¦ ¦
 @elections.official_check.read_partly {source} ({read} of the {count}, without {names}) ¦ ¦
+# What a source gives beside a contest's figures (packages/core/src/also-given.mjs). Drafts but for the labels already in use.
+@elections.official_check.also_given Also given ¦ ¦
+@elections.official_check.source_column Source ¦ ¦
+@elections.official_check.count_of Count {n}: {name} ¦ ¦
+@elections.official_check.count_transfer Count {n}: {name}, transfer ¦ ¦
+@elections.official_check.whole_council {figure} (whole council) ¦ ¦
+@elections.official_check.non_transferable Non-transferable ¦ ¦
+@elections.official_check.calculated Calculated by Civgraph ¦ ¦

@@ -3,7 +3,7 @@
   "date": "1967-06-28",
   "constituency": "Ennis Urban District Council",
   "source": {
-    "title": "Irish Press, 1 July 1967, p. 5 (the members elected)",
+    "title": "Irish Press, 1 July 1967, p. 5",
     "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
     "url": "https://irishnewsarchive.com/?a=d&d=IPR19670701.1.5",
     "kind": "newspaper",
@@ -11,14 +11,14 @@
   },
   "sources": [
     {
-      "title": "Evening Herald, 30 June 1967, p. 4 (the members elected)",
+      "title": "Evening Herald, 30 June 1967, p. 4",
       "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
       "url": "https://irishnewsarchive.com/?a=d&d=EHD19670630.1.4",
       "kind": "newspaper",
       "accessed": "2026-12-24"
     },
     {
-      "title": "Local Elections, 1967 (typescript tables A to C), Table A, p. 2 (the poll) and Table B, p. 7 (seats by party)",
+      "title": "Local Elections, 1967 (typescript tables A to C), Table A, p. 2 and Table B, p. 7",
       "publisher": "Department of Local Government",
       "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
       "kind": "official",
@@ -33,15 +33,19 @@
     "validPoll": 3,
     "spoiled": 3
   },
-  "noteFields": [
-    [
-      "O. J. Linnane",
-      "Evening Herald, 30 June 1967, p. 4 (O. G. Linnane)"
-    ],
-    [
-      "T. F. Smyth",
-      "Evening Herald, 30 June 1967, p. 4 (T. F. Smythe)"
-    ]
+  "alsoGiven": [
+    {
+      "figure": "name",
+      "of": "O. J. Linnane",
+      "value": "O. G. Linnane",
+      "source": "Evening Herald, 30 June 1967, p. 4"
+    },
+    {
+      "figure": "name",
+      "of": "T. F. Smyth",
+      "value": "T. F. Smythe",
+      "source": "Evening Herald, 30 June 1967, p. 4"
+    }
   ],
   "Constituency": {
     "countInfo": {

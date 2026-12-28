@@ -3,7 +3,7 @@
   "date": "1967-06-28",
   "constituency": "Clonmel Corporation",
   "source": {
-    "title": "Cork Examiner, 30 June 1967, p. 15 (the members elected)",
+    "title": "Cork Examiner, 30 June 1967, p. 15",
     "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
     "url": "https://irishnewsarchive.com/?a=d&d=IEX19670630.1.15",
     "kind": "newspaper",
@@ -11,21 +11,21 @@
   },
   "sources": [
     {
-      "title": "Irish Independent, 1 July 1967, p. 11 (the members elected)",
+      "title": "Irish Independent, 1 July 1967, p. 11",
       "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
       "url": "https://irishnewsarchive.com/?a=d&d=IND19670701.1.11",
       "kind": "newspaper",
       "accessed": "2026-12-24"
     },
     {
-      "title": "Irish Press, 30 June 1967, p. 5 (the candidates)",
+      "title": "Irish Press, 30 June 1967, p. 5",
       "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
       "url": "https://irishnewsarchive.com/?a=d&d=IPR19670630.1.5",
       "kind": "newspaper",
       "accessed": "2026-12-24"
     },
     {
-      "title": "Local Elections, 1967 (typescript tables A to C), Table A, p. 2 (the poll) and Table B, p. 6 (seats by party)",
+      "title": "Local Elections, 1967 (typescript tables A to C), Table A, p. 2 and Table B, p. 6",
       "publisher": "Department of Local Government",
       "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
       "kind": "official",
@@ -40,11 +40,19 @@
     "validPoll": 4,
     "spoiled": 4
   },
-  "noteFields": [
-    [
-      "votes",
-      "S. Treacy 722, S. Lyons 440"
-    ]
+  "alsoGiven": [
+    {
+      "figure": "votes",
+      "of": "S. Treacy",
+      "value": 722,
+      "source": "Cork Examiner, 30 June 1967, p. 15"
+    },
+    {
+      "figure": "votes",
+      "of": "S. Lyons",
+      "value": 440,
+      "source": "Cork Examiner, 30 June 1967, p. 15"
+    }
   ],
   "Constituency": {
     "countInfo": {

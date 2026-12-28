@@ -11,7 +11,7 @@
   },
   "sources": [
     {
-      "title": "Local Elections, 1967 (typescript tables A to C), Table A, p. 4 (the poll) and Table B, p. 8 (seats by party)",
+      "title": "Local Elections, 1967 (typescript tables A to C), Table A, p. 4 and Table B, p. 8",
       "publisher": "Department of Local Government",
       "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
       "kind": "official",
@@ -27,11 +27,35 @@
     "spoiled": 2
   },
   "partyLabels": "none-recorded",
-  "noteFields": [
-    [
-      "elected",
-      "Department of Local Government, 1967, p. 8 (Fianna Fáil 4, Fine Gael 3, Others 2)"
-    ]
+  "alsoGiven": [
+    {
+      "figure": "seats",
+      "of": "Fianna Fáil",
+      "party": "Fianna Fáil",
+      "value": 4,
+      "source": "Local Elections, 1967 (typescript tables A to C), Table B, p. 8"
+    },
+    {
+      "figure": "seats",
+      "of": "Fine Gael",
+      "party": "Fine Gael",
+      "value": 3,
+      "source": "Local Elections, 1967 (typescript tables A to C), Table B, p. 8"
+    },
+    {
+      "figure": "seats",
+      "of": "Others",
+      "party": "Independent",
+      "value": 2,
+      "source": "Local Elections, 1967 (typescript tables A to C), Table B, p. 8"
+    },
+    {
+      "figure": "seats",
+      "of": "No party recorded",
+      "party": "No party recorded",
+      "value": null,
+      "source": "Local Elections, 1967 (typescript tables A to C), Table B, p. 8"
+    }
   ],
   "Constituency": {
     "countInfo": {

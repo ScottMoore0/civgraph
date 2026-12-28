@@ -13,11 +13,28 @@
     "all": 1,
     "seats": 1
   },
-  "noteFields": [
-    [
-      "Counts",
-      "count 9: Robert Brix Lloyd 154 + 154, printed with a dash; count 12: Josie Murray 334 + 14, printed 387; count 13: Josie Murray 387 + 39, printed with a dash; count 14: Josie Murray 0 − 387, printed with a dash"
-    ]
+  "alsoGiven": [
+    {
+      "figure": "transfer",
+      "count": "9",
+      "of": "Robert Brix Lloyd",
+      "shown": 154,
+      "value": -154
+    },
+    {
+      "figure": "count",
+      "count": "12",
+      "of": "Josie Murray",
+      "shown": 387,
+      "value": 348
+    },
+    {
+      "figure": "count",
+      "count": "13",
+      "of": "Josie Murray",
+      "shown": null,
+      "value": 387
+    }
   ],
   "Constituency": {
     "countInfo": {

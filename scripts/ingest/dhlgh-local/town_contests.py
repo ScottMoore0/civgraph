@@ -6,7 +6,7 @@ every candidate and every count, from the Department's book of 1994 and volume 2
                                                                             the identity rows of new people
 
 Every figure stands as the book prints it. Where a sheet's own figures do not agree (a total that is not the last one
-plus the transfer) the contest says so in a note, and MISPRINTS lists it: any other sheet that does not close stops
+plus the transfer) the contest has it both ways (alsoGiven, packages/core/src/also-given.mjs), and MISPRINTS lists it: any other sheet that does not close stops
 the run. The book of 1994 is a scan without text: its sheets come from the transcription kept beside it, 1994/count-sheets.json,
 read twice from the page images. SOURCES_DIR holds a folder for each year (MANIFEST.tsv has each file's address and sha256).
 """
@@ -61,23 +61,24 @@ SIGNS = {('1994', 10, 3, 7): (5, 179), ('1999', 35, 10, 11): (-5, 405), ('1999',
 NO_PARTY_RECORDED = {('2004', 'Midleton Town Council'): {'Margaret Trundle'}}
 LABELS_IN_LIST = {('1994', 19): {'Roddy McGuinn': 'F.F.'}, ('1994', 56): {'John Maguire': 'NON-P'}}
 ELECTORATES = {('1999', 97): (4147, 143), ('2009', 42): (3886, 139)}  # and the printed page
-# Notes on the heading figures
+# What the book gives elsewhere for a figure: (figure, candidate, value, printed page), without a page where it is worked out
 HEADING_NOTES = {
-    ('1994', 19): [['Roddy McGuinn', 'no party on the count sheet; F.F. in the list of members elected and in the party table, p. 114']],
-    ('1994', 49): [['Tom Bellew', 'Non-Party on the count sheet; F.G. in the list of members elected']],
-    ('1994', 56): [['John Maguire', 'no party on the count sheet; Non-Party in the list of members elected']],
-    ('1994', 58): [['Hillery Saunders', 'F.F. on the count sheet; counted with Fine Gael in the party table, p. 114']],
-    ('1994', 82): [['Norma Foley', 'F.F. on the count sheet and in the party table, p. 115; F.G. in the list of members elected']],
-    ('1999', 19): [['Valid poll', '6,903 in the heading and from count 14; the first preferences and counts 1 to 13 add up to 6,906']],
-    ('1999', 66): [['Electorate', '5,930 in Table A, p. 142']],
-    ('1999', 97): [['Electorate', '2,369, the total poll, in the heading; 4,147 in Table A, p. 143']],
-    ('2009', 42): [['Electorate', '2,588, the total poll, in the heading; 3,886 in Table A, p. 139']],
-    ('2009', 64): [['Valid poll', '2,113, with 34 spoilt votes, in Table A, p. 140']],
+    ('1994', 49): [('party', 'Tom Bellew', 'Fine Gael', 41)],  # Non-Party in the table, F.G. in the list of members elected
+    ('1994', 58): [('party', 'Hillery Saunders', 'Fine Gael', 114)],  # F.F. on the sheet, counted with Fine Gael in the party table
+    ('1994', 82): [('party', 'Norma Foley', 'Fine Gael', 75)],  # F.F. in the table and the party table, F.G. in the list of members elected
+    ('1999', 19): [('validPoll', None, 6906, None)],  # 6,903 in the heading and from count 14; the first preferences and counts 1 to 13 make 6,906
+    ('1999', 66): [('electorate', None, 5930, 142)],
+    ('1999', 97): [('electorate', None, 2369, 86)],  # the heading prints the total poll
+    ('2009', 42): [('electorate', None, 2588, 30)],  # the same
+    ('2009', 64): [('validPoll', None, 2113, 140), ('spoiled', None, 34, 140)],
 }
 # In the book's list of members elected, but not marked in the table: (year, PDF page): printed row
 UNMARKED = {('2009', 100): 7}  # Victor Fisher, Letterkenny
 # Navan prints the quota of the last member elected one row up, against a candidate already excluded.
 ROW_UP = {('1999', 87): (15, 17, 11)}
+# Carrick-on-Suir, 2009 (PDF p. 58): the row of Jim Drohan is printed one count early. Every count makes the valid poll, and every transfer adds up,
+# with + 5 and 175 at count 11, + 8 and 183 at 12, + 2 and 185 at 13 and - 185 at 14.
+SHIFTED = {'Jim Drohan': [('transfer', 11, 8, 5), ('count', 11, 183, 175), ('transfer', 12, 2, 8), ('count', 12, 185, 183), ('transfer', 13, -185, 2), ('transfer', 14, None, -185)]}
 STYLES = {'CORPORATION': 'Corporation', 'BOROUGH COUNCIL': 'Borough Council', 'URBAN DISTRICT COUNCIL': 'Urban District Council',
           'TOWN COMMISSIONERS': 'Town Commissioners', 'TOWN COUNCIL': 'Town Council'}
 TOWNS = {'Droichead Nua': 'Newbridge', 'Muine Bheag': 'Muinebeag', 'Muinebheag': 'Muinebeag', 'Portlaoighise': 'Portlaoise', 'Carrick-On-Suir': 'Carrick-on-Suir'}
@@ -142,24 +143,38 @@ def repaired(sheet, year):
 
 
 def count_notes(sheet, names):
-    """what does not agree on a sheet, count by count, in figures"""
+    """the misprints of a sheet that does not close: what is printed (shown) and what the other figures make it (value)
+
+    A total that is not the last one plus the transfer is right, and the transfer wrong, where the count's totals make the valid poll."""
     n, last, valid = sheet['n'], max(k for _, k in sheet['cells']), sheet['meta']['valid_poll']
-    sign = lambda t: f'− {-t}' if t < 0 else f'+ {t}'
-    out = []
+    shifted = next((name for name in names if name in SHIFTED), None)
+    if shifted:
+        return [{'figure': figure, 'count': str(k), 'of': shifted, 'shown': shown, 'value': value} for figure, k, shown, value in SHIFTED[shifted]]
+    cell = lambda r, k: [v or 0 for v in sheet['cells'].get((r, k), (0, 0))[:2]]
+    row = lambda figure, k, r, shown, value: {'figure': figure, 'count': str(k), 'of': names[r] if r < n else None, 'shown': shown, 'value': value}
+    held, out = [cell(r, 1)[1] for r in range(n + 1)], []
     for k in range(2, last + 1):
-        said = []
+        closes, said = sum(cell(r, k)[1] for r in range(n + 1)) == valid, []
+        before = list(held)
         for r in range(n + 1):
-            (_, was, _, _), (t, now, _, _) = (sheet['cells'].get((r, q), (None, 0, None, 0)) for q in (k - 1, k))
-            who = names[r] if r < n else 'non-transferable'
-            if now is None or (was and not now and not t):
-                said.append(f'{who} {was} {sign(t)}, no total printed' if t else f'{who} {was}, then no figure printed')
-            elif was is not None and now != was + (t or 0):
-                said.append(f'{who} {was} {sign(t)}, ' + (f'printed {now}' if now else 'printed with a dash') if t else f'{who} {was}, then {now} with no transfer printed')
-        total = sum(sheet['cells'].get((r, k), (0, 0))[1] or 0 for r in range(n + 1))
-        if not said and total != valid and not any(f'count {q}:' in x for x in out for q in range(2, k)):
-            said.append(f'the votes add up to {total:,}')
-        if said:
-            out.append(f"count {k}: {'; '.join(said)}")
+            transfer, total = cell(r, k)
+            if total == held[r] + transfer:
+                held[r] = total
+            elif closes:
+                said.append(row('transfer', k, r, transfer or None, total - held[r]))
+                held[r] = total
+            else:
+                held[r] += transfer
+                said.append(row('count', k, r, total or None, held[r]))
+        kept = [r for r in range(n + 1) if before[r] and not held[r] and sum(held) + before[r] == valid]
+        if not closes and not said and kept:  # a surplus of nothing printed as a transfer of every vote (Wicklow, 1999)
+            held[kept[0]] = before[kept[0]]
+            said += [row('transfer', k, kept[0], cell(kept[0], k)[0], 0), row('count', k, kept[0], None, before[kept[0]])]
+        elif not closes and not said:
+            said.append({'figure': 'validPoll', 'count': str(k), 'shown': valid, 'value': sum(held)})
+        elif not closes and sum(held) != valid:
+            raise SystemExit(f"not settled: PDF p. {sheet['page']}, count {k}: {sum(held)} of {valid}")
+        out += said
     return out
 
 
@@ -229,12 +244,13 @@ def contest(sheet, year, forms):
         problems = ['listed in MISPRINTS and closes']
     group, names, trouble = rows_of(sheet, forms)
     first, last = (p - book['offset'] for p in (sheet['pages'][0], sheet['pages'][-1]))
-    notes = [*HEADING_NOTES.get(key, [])]
+    page = lambda p: {'source': f"{book['title']}, p. {p}"} if p else {}
+    notes = [{'figure': figure, **({'of': of} if of else {}), 'value': value, **page(p)} for figure, of, value, p in HEADING_NOTES.get(key, [])]
     printed_counts = count_notes(sheet, names) if key in MISPRINTS and key != ('1999', 19) else []
     if key in ROW_UP:
-        printed_counts.append(f'counts 11 to 14: the {meta["quota"]} of {names[ROW_UP[key][1]]} is printed on the row of {names[ROW_UP[key][0]]}')
-    if printed_counts:
-        notes.append(['Counts', '; '.join(printed_counts)])
+        above, row, start = ROW_UP[key]
+        notes += [{'figure': 'count', 'count': f"{start} to {max(k for _, k in sheet['cells'])}", 'of': names[r], 'shown': shown, 'value': value, 'source': f"{book['title']}, p. {first}"} for r, shown, value in ((row, meta['quota'], None), (above, None, meta['quota']))]
+    notes += printed_counts
     listed = LABELS_IN_LIST.get(key, {})
     blank = {row['candidateName'] for row in group if row['Candidate_Id'] and row.get('Party_As_Printed') == ''}
     unrecorded = blank - set(listed) if year == '1994' else NO_PARTY_RECORDED.get((year, name), set())
@@ -244,7 +260,7 @@ def contest(sheet, year, forms):
         elif row['candidateName'] in listed:
             row['Party_Name'] = PARTIES[listed[row['candidateName']]]
     if 'councilSpoiled' in sheet:
-        notes.append(['Spoilt votes', f"{sheet['councilSpoiled']} for the whole council, p. {sheet['statisticsPage'] - book['offset']}"])
+        notes.append({'figure': 'spoiled', 'value': sheet['councilSpoiled'], **page(sheet['statisticsPage'] - book['offset']), 'whole': True})
     doc = document({**book, 'date': sheet.get('date', book['date'])}, name, first, last, meta, group, notes, ELECTORATES.get(key), sheet.get('statisticsPage'))
     return ({**doc, 'partyLabels': 'none-recorded'} if unrecorded else doc), problems + trouble
 
@@ -263,7 +279,7 @@ def document(book, name, first, last, meta, group, notes=(), table=None, statist
             'source': cite(f'p. {first}' if first == last else f'pp. {first}-{last}'),
             **({'sources': [cite(f'p. {p}') for p in further]} if further else {}),
             'figureSources': {'all': 1, **({'electorate': 2} if table else {}), **({'totalPoll': 2, 'spoiled': 2} if invalid_page else {}), 'seats': 1},
-            **({'noteFields': list(notes)} if notes else {}),
+            **({'alsoGiven': list(notes)} if notes else {}),
             'Constituency': {'countInfo': info, 'countGroup': group}}
 
 
@@ -306,11 +322,11 @@ def main():
                 print(f"FAILED {year} PDF p. {s['page']} {doc['constituency']}: {problems}")
         made = [doc for doc, _ in made] + [unopposed(book, entry, forms) for entry in UNOPPOSED.get(year, [])]
         rows = [{r['Candidate_Id'] for r in d['Constituency']['countGroup']} - {''} for d in made]
-        print(f"{year}: {len(made)} contests, {sum(map(len, rows))} candidates, {sum(int(d['Constituency']['countInfo']['Number_Of_Seats']) for d in made)} seats, {sum('noteFields' in d for d in made)} with a note")
+        print(f"{year}: {len(made)} contests, {sum(map(len, rows))} candidates, {sum(int(d['Constituency']['countInfo']['Number_Of_Seats']) for d in made)} seats, {sum('alsoGiven' in d for d in made)} with other figures")
         docs += made
     for doc in docs:
-        for field, text in doc.get('noteFields', []):
-            print(f"  {doc['date'][:4]} {doc['constituency']} | {field}: {text}")
+        for row in doc.get('alsoGiven', []):
+            print(f"  {doc['date'][:4]} {doc['constituency']} | {row}")
     if '--write' in rest and not failed:
         for doc in docs:
             save(os.path.join(ELECTIONS, 'elections', SLUG, doc['date'], slug_of(doc['constituency']) + '.json'), doc)

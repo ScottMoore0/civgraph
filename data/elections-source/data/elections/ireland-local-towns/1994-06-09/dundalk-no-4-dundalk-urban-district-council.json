@@ -13,15 +13,19 @@
     "all": 1,
     "seats": 1
   },
-  "noteFields": [
-    [
-      "Tom Bellew",
-      "Non-Party on the count sheet; F.G. in the list of members elected"
-    ],
-    [
-      "Spoilt votes",
-      "149 for the whole council, p. 110"
-    ]
+  "alsoGiven": [
+    {
+      "figure": "party",
+      "of": "Tom Bellew",
+      "value": "Fine Gael",
+      "source": "Local Elections, 1994, p. 41"
+    },
+    {
+      "figure": "spoiled",
+      "value": 149,
+      "source": "Local Elections, 1994, p. 110",
+      "whole": true
+    }
   ],
   "Constituency": {
     "countInfo": {

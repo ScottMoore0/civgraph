@@ -13,11 +13,49 @@
     "all": 1,
     "seats": 1
   },
-  "noteFields": [
-    [
-      "Counts",
-      "count 11: Jim Drohan 170 + 8, printed 183; count 13: Jim Drohan 185 − 185, printed 185"
-    ]
+  "alsoGiven": [
+    {
+      "figure": "transfer",
+      "count": "11",
+      "of": "Jim Drohan",
+      "shown": 8,
+      "value": 5
+    },
+    {
+      "figure": "count",
+      "count": "11",
+      "of": "Jim Drohan",
+      "shown": 183,
+      "value": 175
+    },
+    {
+      "figure": "transfer",
+      "count": "12",
+      "of": "Jim Drohan",
+      "shown": 2,
+      "value": 8
+    },
+    {
+      "figure": "count",
+      "count": "12",
+      "of": "Jim Drohan",
+      "shown": 185,
+      "value": 183
+    },
+    {
+      "figure": "transfer",
+      "count": "13",
+      "of": "Jim Drohan",
+      "shown": -185,
+      "value": 2
+    },
+    {
+      "figure": "transfer",
+      "count": "14",
+      "of": "Jim Drohan",
+      "shown": null,
+      "value": -185
+    }
   ],
   "Constituency": {
     "countInfo": {

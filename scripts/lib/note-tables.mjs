@@ -145,7 +145,7 @@ function reader(record) {
       table.listed = { candidates: number(a), validPoll: number(b) };
       // A paper's first list of the count: the Irish Press can have the start of one on one day and the rest the next.
       from('votes', papers.split(/, the | and the /).map((paper) => {
-        const found = sources.find((s) => String(s.title).startsWith(`${paper}, `) && /\((?:the count|the first count)\)$/.test(String(s.title)));
+        const found = sources.find((s) => String(s.title).startsWith(`${paper}, `) && /^the (?:first )?count(?:;|$)/.test(String(s.gives)));
         if (!found) throw new Error(`${table.sourceFile}: no citation is ${paper}'s count`);
         return { title: String(found.title).replace(/ \([^()]*\)$/, '') };
       }));

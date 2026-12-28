@@ -56,11 +56,17 @@ export const OFFICIAL_CHECK_TEXT = Object.freeze({
   name: 'Name',
   namesFrom: 'Names:',
   votesFrom: 'First preferences:',
-  // The words of the row "Valid poll", over the sources that differ on it.
-  validPollFrom: 'Valid poll:',
   candidateFrom: '{name}:',
   says: '{source} ({value})',
   readPartly: '{source} ({read} of the {count}, without {names})',
+  // What a source gives beside the figures shown (also-given.mjs).
+  alsoGiven: 'Also given',
+  sourceColumn: 'Source',
+  countOf: 'Count {n}: {name}',
+  countTransfer: 'Count {n}: {name}, transfer',
+  wholeCouncil: '{figure} (whole council)',
+  nonTransferable: 'Non-transferable',
+  calculated: 'Calculated by Civgraph',
 });
 
 /**
@@ -166,7 +172,7 @@ export function officialCheckTable(check, candidates, { words = OFFICIAL_CHECK_T
 
 /** The rows an older note's table can have after the first three, in their order. */
 const NOTE_ROWS = /** @type {const} */ (['electorate', 'seats', 'quota', 'spoiled', 'totalPoll']);
-const NOTE_LINES = /** @type {const} */ ({ electorate: 'electorateFrom', seats: 'seatsFrom', elected: 'membersFrom', names: 'namesFrom', votes: 'votesFrom', validPoll: 'validPollFrom' });
+const NOTE_LINES = /** @type {const} */ ({ electorate: 'electorateFrom', seats: 'seatsFrom', elected: 'membersFrom', names: 'namesFrom', votes: 'votesFrom' });
 
 /**
  * An older note's table: the contest's figures beside the official ones, what was corrected and the sources.
@@ -222,7 +228,7 @@ export function noteCheckTable(check, candidates, { words = OFFICIAL_CHECK_TEXT,
     corrections,
     candidatesFrom: check.candidatesFrom === 'source' ? words.fromSource : '',
     officialFrom: check.book ? fill(words.book, check.book) : '',
-    more: (check.from || []).map(({ of, sources }) => ({ label: typeof of === 'string' ? words[NOTE_LINES[of]] : fill(words.candidateFrom, { name: of.candidate }), text: sources.map(cite).join('; ') })),
+    more: (check.from || []).map(({ of, sources }) => ({ label: of === 'validPoll' ? `${words.validPoll}:` : typeof of === 'string' ? words[NOTE_LINES[of]] : fill(words.candidateFrom, { name: of.candidate }), text: sources.map(cite).join('; ') })),
   };
 }
 
