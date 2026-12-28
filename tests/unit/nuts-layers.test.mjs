@@ -76,12 +76,12 @@ test('the Tailte NUTS maps label each area by its own name, not "Ireland"', () =
   }
 });
 
-test('the Republic-only Tailte Eireann maps and the 2003-13 map built from council maps are versions of their iteration, not rows or members of their own (Phelim Birch review #8, #9)', () => {
+test('the Republic-only Tailte Eireann maps are versions of their iteration, not rows or members of their own (Phelim Birch review #8, #9)', () => {
   assert.deepEqual(series.variantOf, {
     'tailte-nuts2-boundaries-ungeneralised': 'nuts-2-2016-2021',
     'tailte-nuts3-boundaries-generalised-20m': 'nuts-3-2016-2021',
-    'nuts-2-2003-2013': 'nuts-2-all-ireland',
   });
+  // The one built from council maps is hidden (Phelim Birch, 27 Dec 2026: the two are identical).
   const all = read('data/catalogue/catalogue.source.json').series;
   for (const id of Object.keys(series.variantOf)) assert.equal(all.filter((s) => s.members.includes(id)).length, 1, `${id} is in one row`);
 });

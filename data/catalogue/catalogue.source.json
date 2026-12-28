@@ -640,8 +640,7 @@
    "name": "Hills & Uplands",
    "kind": "Dataset",
    "series": [
-    "hills-and-mountains-hills-and-highlands",
-    "hills-and-mountains-hills-and-highlands--boundaries"
+    "hills-and-mountains-hills-and-highlands"
    ],
    "toBeAdded": []
   },
@@ -3190,7 +3189,6 @@
     "habitat-coastal-vegetated-shingle",
     "habitat-deciduous-woodland",
     "habitat-fen",
-    "oda-map-00571-fossit-3-town",
     "habitat-grassland-grouped",
     "habitat-heath",
     "habitat-lake",
@@ -3207,7 +3205,6 @@
     "habitat-woodland-grouped"
    ],
    "labels": {
-    "oda-map-00571-fossit-3-town": "Fossitt Habitats — Town",
     "habitat-coastal-grouped": "Coastal",
     "habitat-heath": "Heath",
     "habitat-woodland-grouped": "Woodland",
@@ -4348,8 +4345,7 @@
     "nuts-3-1995",
     "nuts-3-1981-1992",
     "tailte-nuts2-boundaries-ungeneralised",
-    "tailte-nuts3-boundaries-generalised-20m",
-    "nuts-2-2003-2013"
+    "tailte-nuts3-boundaries-generalised-20m"
    ],
    "labels": {
     "nuts-1-2024-2027": "NUTS 1, 2024-27 (current)",
@@ -4358,7 +4354,6 @@
     "nuts-2-2016-2021": "NUTS 2, 2016-21",
     "nuts-3-2016-2021": "NUTS 3, 2016-21",
     "nuts-1-2003-2021": "NUTS 1, 2003-21",
-    "nuts-2-2003-2013": "NUTS 2, 2003-13 (built from council maps)",
     "nuts-3-2003-2013": "NUTS 3, 2003-13",
     "nuts-1-1999": "NUTS 1, 1999",
     "nuts-2-1999": "NUTS 2, 1999",
@@ -4380,7 +4375,6 @@
     "nuts-2-2016-2021": "NUTS 2 Regions",
     "nuts-3-2016-2021": "NUTS 3 Regions",
     "nuts-1-2003-2021": "NUTS 1 Regions",
-    "nuts-2-2003-2013": "NUTS 2 Regions",
     "nuts-3-2003-2013": "NUTS 3 Regions",
     "nuts-1-1999": "NUTS 1 Regions",
     "nuts-2-1999": "NUTS 2 Regions",
@@ -4399,11 +4393,6 @@
     "nuts-2-2016-2021": [
      2021
     ],
-    "nuts-2-2003-2013": [
-     2006,
-     2010,
-     2013
-    ],
     "nuts-3-2016-2021": [
      2021
     ],
@@ -4420,8 +4409,7 @@
    },
    "variantOf": {
     "tailte-nuts2-boundaries-ungeneralised": "nuts-2-2016-2021",
-    "tailte-nuts3-boundaries-generalised-20m": "nuts-3-2016-2021",
-    "nuts-2-2003-2013": "nuts-2-all-ireland"
+    "tailte-nuts3-boundaries-generalised-20m": "nuts-3-2016-2021"
    },
    "versionLabels": {
     "nuts-2-2016-2021": "Built from council maps",
@@ -4663,19 +4651,16 @@
    "arrangement": "set",
    "members": [
     "tailte-gaeltacht-boundaries-ungeneralised",
-    "roi-gaeltacht-areas",
     "tailte-gaeltacht-boundaries-generalised-20m",
     "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m"
    ],
    "variantOf": {
-    "roi-gaeltacht-areas": "tailte-gaeltacht-boundaries-ungeneralised",
     "tailte-gaeltacht-boundaries-generalised-20m": "tailte-gaeltacht-boundaries-ungeneralised",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised"
    },
    "labels": {
     "tailte-gaeltacht-boundaries-ungeneralised": "1982",
-    "roi-gaeltacht-areas": "CSO, Census 2011",
     "tailte-gaeltacht-boundaries-generalised-20m": "Generalised 20m",
     "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Language Planning Areas",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Generalised 20m"
@@ -5299,8 +5284,7 @@
     "dlr-speed-signs",
     "tii-marker-plates",
     "tii-traffic-counter-locations",
-    "tii-wim-sensor-locations",
-    "tailte-road-rail-intersections"
+    "tii-wim-sensor-locations"
    ],
    "labels": {
     "dcc-dublin-city-council-traffic-poles-with-cctv": "CCTV Traffic Poles (Dublin City)",
@@ -5310,7 +5294,6 @@
     "dcc-traffic-signals-and-scats-sites-locations": "Traffic Signals & SCATS Sites (Dublin City)",
     "tii-traffic-counter-locations": "Traffic Counters",
     "tii-wim-sensor-locations": "Weigh-in-Motion Sensors",
-    "tailte-road-rail-intersections": "Road & Rail Intersections",
     "dcc-traffic-signal-sites-juctions": "Traffic signals only"
    },
    "kind": "Places",
@@ -5333,7 +5316,6 @@
     "osni-open-data-50k-transport-text-labelling",
     "transport-lines-road-rail",
     "tii-national-road-network",
-    "dlr-dlr-roads-schedule",
     "dlr-bridges",
     "tailte-road-intersections",
     "tailte-road-interchanges",
@@ -5342,7 +5324,6 @@
    "labels": {
     "tailte-roads": "Major Roads (Republic of Ireland)",
     "tii-national-road-network": "National Road Network",
-    "dlr-dlr-roads-schedule": "Roads Schedule (DLR)",
     "dlr-bridges": "Bridges (Dún Laoghaire-Rathdown)",
     "tailte-road-intersections": "Intersections",
     "tailte-road-interchanges": "Interchanges",
@@ -5906,8 +5887,7 @@
     "dlr-access-points-to-main-parks",
     "oda-map-00661-playgrounds-roscommon",
     "dlr-playgrounds",
-    "dcc-allotments-and-community-gardens",
-    "dlr-council-allotments"
+    "dcc-allotments-and-community-gardens"
    ],
    "labels": {
     "cork-city-parks": "Parks (Cork City)",
@@ -5917,8 +5897,7 @@
     "dlr-access-points-to-main-parks": "Park Entrances (Dún Laoghaire-Rathdown)",
     "oda-map-00661-playgrounds-roscommon": "Playgrounds (Roscommon)",
     "dlr-playgrounds": "Playgrounds (Dún Laoghaire-Rathdown)",
-    "dcc-allotments-and-community-gardens": "Allotments & Community Gardens (Dublin City)",
-    "dlr-council-allotments": "Council Allotments (DLR)"
+    "dcc-allotments-and-community-gardens": "Allotments & Community Gardens (Dublin City)"
    },
    "kind": "Places",
    "unitFromLabel": true
@@ -5976,11 +5955,9 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
-    "tailte-airports",
     "tailte-runways"
    ],
    "labels": {
-    "tailte-airports": "Airports",
     "tailte-runways": "Runways"
    },
    "kind": "Places",
@@ -6244,23 +6221,6 @@
     "dobih-v18-4-binnions"
    ],
    "kind": "Places"
-  },
-  {
-   "subject": "hills-and-mountains",
-   "id": "hills-and-mountains-hills-and-highlands--boundaries",
-   "name": "Hills & Highlands",
-   "scope": "Ireland",
-   "arrangement": "set",
-   "members": [
-    "irish-hill-summit-domains",
-    "irish-hill-prominence-domains"
-   ],
-   "kind": "Boundary",
-   "labels": {
-    "irish-hill-summit-domains": "Irish Hill Summit Domains",
-    "irish-hill-prominence-domains": "Irish Hill Prominence Domains"
-   },
-   "unitFromLabel": true
   },
   {
    "id": "conflict-and-segregation-peacelines",
@@ -7582,6 +7542,51 @@
    "id": "civil-parishes-ulster",
    "why": "A part of a map Phelim Birch's email of 24 Dec 2026 replaces, approved by the owner on 26 Dec 2026: its address opens the new map.",
    "to": "civil-parishes-all-island"
+  },
+  {
+   "id": "roi-gaeltacht-areas",
+   "why": "Phelim Birch's comment (24 Dec 2026): \"Remove the CSO 2011 version it's redundant\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "tailte-gaeltacht-boundaries-ungeneralised"
+  },
+  {
+   "id": "nuts-2-2003-2013",
+   "why": "Phelim Birch's comment (27 Dec 2026): \"Keep the CSO/OSNI one, remove the council maps one. The two are identical\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "nuts-2-all-ireland"
+  },
+  {
+   "id": "oda-map-00571-fossit-3-town",
+   "why": "Phelim Birch's comment (2 Dec 2026): \"Remove this one, there appears to be no online description of the survey/what this map represents exactly\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "nature-habitats-and-designated-sites-habitat-network"
+  },
+  {
+   "id": "irish-hill-summit-domains",
+   "why": "Phelim Birch's comment (2 Dec 2026): \"Can't find these maps anywhere in the sources given, or by searching online. Remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "hills-and-mountains-hills-and-highlands"
+  },
+  {
+   "id": "irish-hill-prominence-domains",
+   "why": "Phelim Birch's comment (2 Dec 2026): \"Can't find these maps anywhere in the sources given, or by searching online. Remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "hills-and-mountains-hills-and-highlands"
+  },
+  {
+   "id": "tailte-airports",
+   "why": "Phelim Birch's comment (4 Dec 2026): \"I've no idea what this one is meant to be of. ... Remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "air-and-sea-transport-airports-group"
+  },
+  {
+   "id": "dlr-dlr-roads-schedule",
+   "why": "Phelim Birch's comment (3 Dec 2026): \"Can't find any copy of this one. Remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "roads-and-traffic-road-network"
+  },
+  {
+   "id": "tailte-road-rail-intersections",
+   "why": "Phelim Birch's comment (4 Dec 2026): \"This doesn't seem to match its description, remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "roads-and-traffic-traffic-management-and-signs"
+  },
+  {
+   "id": "dlr-council-allotments",
+   "why": "Phelim Birch's comment (5 Dec 2026): \"This map is broken, even at the original source ... Remove\" Hidden, not removed: the file and its old link stay (owner's rule of 26 Dec 2026).",
+   "to": "parks-and-open-space-parks"
   }
  ],
  "signedOff": [
@@ -9504,7 +9509,8 @@
   "water-quality-catchment-management-areas": "rivers-lakes-and-catchments-river-basins-group",
   "water-quality-river-water-quality--roi": "water-quality-river-water-quality",
   "water-quality-water-monitoring-points--roi": "water-quality-water-monitoring-points",
-  "water-quality-wfd-status": "rivers-lakes-and-catchments-rivers-and-lakes"
+  "water-quality-wfd-status": "rivers-lakes-and-catchments-rivers-and-lakes",
+  "hills-and-mountains-hills-and-highlands--boundaries": "hills-and-mountains-hills-and-highlands"
  },
  "doubledIds": {
   "dail-constituencies-2013": "his 2013 map and South Dublin's excerpt of it",
