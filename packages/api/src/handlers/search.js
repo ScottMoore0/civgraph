@@ -5,6 +5,7 @@
  *
  * Falls back to reading the static names index from the origin when KV is not configured.
  */
+import { searchableName } from '@civgraph/core/county-spellings.mjs';
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
 
 // In-memory cache for the names index, per Worker isolate.
@@ -87,7 +88,7 @@ export async function onRequestGet(context) {
     // point was wrong.
     for (const feature of names) {
         const name = (feature.name || '').toLowerCase();
-        if (!name.includes(lowerQuery)) continue;
+        if (!searchableName(name).includes(lowerQuery)) continue;
         matches.push({
             ...feature,
             score: name.startsWith(lowerQuery) ? 2 : 1
