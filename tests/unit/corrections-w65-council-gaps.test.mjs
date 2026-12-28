@@ -158,3 +158,18 @@ test('no title, address or doubled name', () => {
     for (const c of contestOf(at).candidates) assert.doesNotMatch(c.name, /,|\d|^(Mrs|Miss|Dr)\b|\b(Street|Road|Avenue|Park|Co\.)\b/, `${at}: ${c.name}`);
   }
 });
+
+test('a source is named by its title alone: what it gives is kept beside the title, for us, never in brackets in it', () => {
+  // In brackets a title has only a place, a ward or electoral area, a description of the volume or an archive's reference.
+  const NAMED = /^(Cork|Clonmel|(East|North|West) Ward|Tinnahinch|Carrickmacross|Galway|Sligo Corporation|typescript tables A to C|February 1975|WCCA\/WCC\/M34)$/;
+  const all = json('data/elections/corrections/source-checked-fixes.json').records;
+  let beside = 0;
+  for (const r of all) for (const s of [r.source, ...(r.additionalSources || [])]) {
+    if (!s?.title || (r.batch !== BATCH && !s.gives)) continue;
+    for (const [, words] of s.title.matchAll(/\(([^()]*)\)/g)) assert.match(words, NAMED, `${r.sourceFile}: ${s.title}`);
+    if (s.gives === undefined) continue;
+    beside += 1;
+    assert.ok(typeof s.gives === 'string' && s.gives.trim() && !s.title.includes(s.gives), `${r.sourceFile}: ${s.title}`);
+  }
+  assert.ok(beside >= 149, `${beside} sources have what they give beside the title`);
+});
