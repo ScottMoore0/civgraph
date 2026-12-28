@@ -186,11 +186,11 @@ test('C04 a row\'s link and a map\'s link can be copied', async ({ page, context
   await open(page);
   // A row of several maps links to itself.
   await row(page, LGD).locator('.cn-row__end [data-cn-act="row-link"]').click();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(`cat=series/${LGD}`);
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/maps\/local-government-districts$/); // the short link, by the document's ID (owner, 26 Dec 2026)
   // A map's own link is on its Details page.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id, true), LGD_NEWEST);
   await page.locator('[data-cn-detail-actions] [data-cn-act="copy-link"]').click();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(`layers=${LGD_NEWEST}`);
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(new URL(`/maps/${catalogue.maps[LGD_NEWEST].shortId}`, page.url()).href);
 });
 
 test('C04b Cite offers citation styles, a row\'s and a map\'s, and copies the one chosen (owner approval, 18 Dec 2026)', async ({ page, context }) => {
@@ -202,7 +202,7 @@ test('C04b Cite offers citation styles, a row\'s and a map\'s, and copies the on
   const menu = page.locator('.cn-menu');
   await expect(menu.locator('[role="menuitem"]')).toHaveText(styles);
   await menu.getByRole('menuitem', { name: 'APA' }).click();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/\[Map series\]\. Civgraph\. .*cat=series\//);
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/\[Map series\]\. Civgraph\. .*\/maps\/local-government-districts/);
   // A map's Details page: its Cite menu, then RIS copied.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id, true), LGD_NEWEST);
   await page.locator('[data-cn-detail-actions] [data-cn-act="cite"]').click();
@@ -211,7 +211,7 @@ test('C04b Cite offers citation styles, a row\'s and a map\'s, and copies the on
   // Windows' clipboard gives the lines back with CRLF.
   const ris = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
   expect(ris.startsWith('TY  - MAP\n'), ris).toBe(true);
-  expect(ris).toContain(LGD_NEWEST);
+  expect(ris).toContain(`/maps/${catalogue.maps[LGD_NEWEST].shortId}`);
   expect(ris.trimEnd().endsWith('ER  -'), ris).toBe(true);
 });
 
@@ -343,7 +343,8 @@ test('C09 provider and feature count are shown', async ({ page }) => {
   await open(page);
   await row(page, LGD).locator('[data-cn-expand]').click();
   // The opened row leaves out the title, authors and geometry (user, 2026-10-05).
-  await expect(row(page, LGD).locator('.cn-facts')).not.toContainText('Local Government Boundary Commission');
+  await expect(row(page, LGD).locator('.cn-panel .cn-mapdesc')).toBeVisible();
+  await expect(row(page, LGD).locator('.cn-panel')).not.toContainText('Local Government Boundary Commission');
   // The opened row keeps its strip of chips (N54); a chip's hover names the provider.
   await expect(row(page, LGD).locator(`:scope > .cn-chips [data-cn-toggle="${LGD_NEWEST}"]`)).toHaveAttribute('title', /Local Government Boundary Commission/);
   await expect(row(page, 'electoral-divisions-wards').locator('.cn-row__credit')).toContainText(/462 Wards/);
@@ -749,9 +750,9 @@ test('N17 council maps follow their edition; hovers name the unit; parts downloa
   // The 2019 ED council maps show with the 2019 edition only.
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await ed.locator('[data-cn-expand]').click();
-  await openPick(ed, '31 May 2019 (current)');
+  await openPick(ed, '2019 (current)');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('County Dublin');
-  await openPick(ed, '15 Feb 1997');
+  await openPick(ed, '1997');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toHaveCount(0);
   // Parts have their own download.
   const town = row(page, 'townlands-townlands');
@@ -810,7 +811,7 @@ test('N19 a link that opens one map (Browse) opens its row at that map', async (
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await expect(ed.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
   await expect(ed).toBeVisible();
-  await expectPicked(ed, '15 Apr 1983');
+  await expectPicked(ed, '1983');
 });
 
 test('N20 placeholders, transport order, constituency hovers and dates', async ({ page }) => {
@@ -827,9 +828,9 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   expect(names[0]).toBe('Roads');
   // The collision rows are one since Phelim Birch's review of 12 Nov 2026 (#46/#47), listed under
   // Statistics since his comment of 15 Nov 2026; and "NI" left the defects row (#49).
-  expect(names.slice(-4)).toEqual(['Harbours, Ferries & Piers', 'Parking', 'Potholes', 'Surface Defects']);
+  expect(names.slice(-4)).toEqual(['Potholes', 'Surface Defects', 'Way Points', 'GDF2s']); // the document's order (owner, 26 Dec 2026)
   expect(names).not.toContain('Road Traffic Collisions');
-  // Water opens with the coast (#70: the shelf's `first` list).
+  // Water runs in the document's order (the shelf's `first` list; the coast opened it before 26 Dec 2026).
   expect((await pane(page).locator('#cn-shelf-water .cn-row__name').allTextContents())[0]).toBe('Coast');
   // A constituency map's hover gives no election-day date; its label keeps the year.
   await pane(page).locator('[data-cn-tab="boundaries"]').click();
@@ -943,14 +944,18 @@ test('N06 opening a row keeps its strip of chips; "Details for" chooses a map, b
   // The chosen map has its Zoom, Download and Details beside the menu.
   await expect(r.locator('.cn-picker [data-cn-act="details"]')).toHaveCount(1);
   await openPick(r, '1985');
-  await expect(r.locator('.cn-panel .cn-facts')).toContainText('1985');
+  // Its description, in place of its date (owner, 26 Dec 2026).
+  await expect(r.locator('.cn-panel .cn-mapdesc')).toContainText('1985');
+  await expect(r.locator('.cn-panel dt', { hasText: 'Date' })).toHaveCount(0);
   await expect(r.locator('.cn-ed__title')).toHaveCount(0);
   await expect.poll(() => route(page)).toMatch(new RegExp(`^series/${LGD}/`));
 });
 
 test("N06b a map's note is not in the first load: the first opened row asks for the notes, once, and shows them with the facts", async ({ page }) => {
   const noted = catalogue.series.flatMap((s) => (s.members.length === 1 ? [] : s.members.filter((m) => !m.of && catalogue.maps[m.id]?.note).map((m) => ({ s, m }))));
-  const [first, second] = [noted.find(({ s }) => s.id === LGD), noted.filter(({ s }) => s.id === LGD)[1]];
+  // A row whose maps Phelim Birch has not described: a described map's note is not shown (owner, 26 Dec 2026).
+  const NOTED = 'electoral-divisions-district-electoral-divisions';
+  const [first, second] = noted.filter(({ s }) => s.id === NOTED);
   const asked = [];
   page.on('request', (r) => { if (r.url().includes('view=map-notes')) asked.push(r.url()); });
   /** @type {() => void} */
@@ -959,9 +964,9 @@ test("N06b a map's note is not in the first load: the first opened row asks for 
   await page.route('**/_api/catalogue?view=map-notes*', async (r) => { await held; await r.continue(); });
   await open(page);
   expect(asked).toEqual([]);
-  await row(page, LGD).locator('[data-cn-expand]').click();
-  await openPick(row(page, LGD), first.m.label);
-  const facts = row(page, LGD).locator('.cn-panel .cn-facts');
+  await row(page, NOTED).locator('[data-cn-expand]').click();
+  await openPick(row(page, NOTED), first.m.label);
+  const facts = row(page, NOTED).locator('.cn-panel .cn-facts');
   await expect(facts).toBeVisible();
   await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(0);
   release();
@@ -970,7 +975,7 @@ test("N06b a map's note is not in the first load: the first opened row asks for 
   await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(1);
   await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[first.m.id].note.replace(/\s+/g, ' ').trim());
   // Kept: another map's note is drawn with its facts, with no second request.
-  await openPick(row(page, LGD), second.m.label);
+  await openPick(row(page, NOTED), second.m.label);
   await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[second.m.id].note.replace(/\s+/g, ' ').trim());
   expect(asked).toHaveLength(1);
 });
@@ -1201,7 +1206,7 @@ test('N22 a copied map link opens its row, even one that named only the section'
   await open(page, 'layers=eds-2019&lng=-8.05000&lat=53.50197&zoom=5.86&cat=boundaries', { shelves: 'closed' });
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await expect(ed.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
-  await expectPicked(ed, '31 May 2019 (current)');
+  await expectPicked(ed, '2019 (current)');
   await expect(ed).toBeInViewport();
   // The row's title starts below the sticky section tabs, not under them.
   const [tabsBottom, titleTop] = await page.evaluate(() => [document.querySelector('[data-cn-tabs]').getBoundingClientRect().bottom, document.querySelector('[data-cn-series="electoral-divisions-electoral-divisions"] .cn-row__name').getBoundingClientRect().top]);
@@ -1210,6 +1215,9 @@ test('N22 a copied map link opens its row, even one that named only the section'
   await pane(page).locator('[data-cn-tab="historic"]').click();
   const link = await page.evaluate(() => window.uiController._catalogueNext.shareUrl('eds-1986'));
   expect(new URLSearchParams(new URL(link).hash.slice(1)).get('cat')).toBe('series/electoral-divisions-electoral-divisions/eds-1986');
+  // A map with an ID in Phelim Birch's document has a short link; the server sends it on to its row (site/_redirects).
+  const brief = await page.evaluate((id) => window.uiController._catalogueNext.shareUrl(id), LGD_NEWEST);
+  expect(new URL(brief).pathname).toBe(`/maps/${catalogue.maps[LGD_NEWEST].shortId}`);
 });
 
 test('N23 elections: shelves start closed, general elections by default, by-elections one click away', async ({ page }) => {
@@ -1902,29 +1910,26 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   await one.locator('[data-cn-expand]').click();
   await expect(one.locator('.cn-picker')).toBeVisible();
   await expect(one.locator('.cn-mapdesc')).toHaveCount(0);
-  // The mechanism, with a description given to two maps of a row: the chosen map's shows under
+  // Two maps of a row, each with Phelim Birch's description: the chosen map's shows under
   // "Details for", and only that one; choosing the other shows its own.
   const several = catalogue.series.find((x) => x.id === 'counties-counties');
   const [a, b] = several.members.filter((m) => !m.of);
-  await page.evaluate(([ida, idb]) => {
-    const c = window.uiController._catalogueNext;
-    const texts = { [ida]: 'First test description.', [idb]: 'Second test description.' };
-    c.mapDescription = (id) => texts[id] || '';
-  }, [a.id, b.id]);
+  const about = require('../../data/catalogue/map-about.json').maps;
   await pane(page).locator('[data-cn-tab="boundaries"]').click();
   const r = row(page, several.id);
   await r.scrollIntoViewIfNeeded();
   await r.locator('[data-cn-expand]').click();
   await openPick(r, a.label);
-  await expect(r.locator('.cn-panel .cn-mapdesc')).toHaveText('First test description.');
+  await expect(r.locator('.cn-panel .cn-mapdesc')).toContainText(about[a.id].text[0]);
   await openPick(r, b.label);
-  await expect(r.locator('.cn-panel .cn-mapdesc')).toHaveText('Second test description.');
+  await expect(r.locator('.cn-panel .cn-mapdesc')).toContainText(about[b.id].text[0]);
   await expect(r.locator('.cn-mapdesc')).toHaveCount(1);
   // A map with no description of its own: no block, no placeholder.
   await page.goto('about:blank');
   await open(page);
-  expect(await description('counties-ireland')).toBe('');
-  const counties = row(page, 'counties-counties');
+  const counties = row(page, 'electoral-divisions-wards');
+  expect(about['wards-1993']).toBeUndefined();
+  expect(await description('wards-1993')).toBe('');
   await counties.scrollIntoViewIfNeeded();
   await counties.locator('[data-cn-expand]').click();
   await expect(counties.locator('.cn-picker')).toBeVisible();
@@ -2002,7 +2007,7 @@ test('N59 the open map\'s button closes it again; another map\'s opens that one'
   await expect(r.locator('.cn-panel .cn-ed')).toHaveCount(0);
   await pickMore(r).click();
   await expect(pickMore(r)).toHaveAttribute('aria-expanded', 'true');
-  await expect(r.locator('.cn-panel .cn-facts')).toContainText('1985');
+  await expect(r.locator('.cn-panel .cn-mapdesc')).toContainText('1985');
   // Closed, then another map chosen: that one opens.
   await pickMore(r).click();
   await picker(r).selectOption({ label: '1993' });

@@ -25,7 +25,7 @@ import { GROUP_TERM_PREFIXES } from '@civgraph/core/browse-groups.mjs';
 /**
  * A kind of the catalogue-kinds registry (data/registries/catalogue-kinds.json).
  * @typedef {{ id: string, section: string, sectionLabel: string, flat?: boolean, shelfNames?: Record<string, string>,
- *   mergedShelves?: Record<string, { name: string, shelves: string[] }> }} CatalogueKind
+ *   mergedShelves?: Record<string, { name: string, shelves: string[], before?: string }> }} CatalogueKind
  */
 /** A rule's conditions. @typedef {{ type?: string, category?: string, publisher?: string, keyword?: string, title?: string, not?: string }} Conditions */
 /** @typedef {Conditions & { to: string, themes?: string }} Rule */
@@ -90,7 +90,7 @@ export function catalogueSections(catalogue, kinds, electionGroups, browseHeadin
   const sections = kinds.map((kind) => ({ path: kind.section, name: kind.sectionLabel, headings: [] }));
   // The shelves' order, a merged shelf where its first part stands; the categories' own order.
   const shelfAt = new Map((catalogue.shelves || []).map((shelf, i) => [shelf.id, i]));
-  for (const kind of kinds) for (const [id, m] of Object.entries(kind.mergedShelves || {})) shelfAt.set(id, Math.min(...m.shelves.map((s) => shelfAt.get(s) ?? Infinity)));
+  for (const kind of kinds) for (const [id, m] of Object.entries(kind.mergedShelves || {})) shelfAt.set(id, m.before ? (shelfAt.get(m.before) ?? 0) - 0.5 : Math.min(...m.shelves.map((s) => shelfAt.get(s) ?? Infinity)));
   const categorySeries = (catalogue.subjects || []).flatMap((subject) => (subject.categories || []).flatMap((category) => category.series));
   const at = (/** @type {string} */ series, /** @type {[string, string][]} */ place) => [shelfAt.get(place[1]?.[0] || '') ?? -1, categorySeries.indexOf(series)];
   const ordered = [...places].map(([series, place]) => ({ place, key: at(series, place) }))

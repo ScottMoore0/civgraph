@@ -69,3 +69,18 @@ test('the coastline from the OSNI orthophotos is a timeline of 13 years, on the 
   // Lines have no areas to compare, so none of its steps is in the change index.
   assert.deepEqual(Object.keys(read('data/timeline-changes/index.json').pairs).filter((id) => id.includes('ortho-coverage')), []);
 });
+
+test('the timelines are those of Phelim Birch\'s list of 24 Dec 2026', () => {
+  // Northern Ireland's constituencies are no longer joined to Westminster's, nor its settlements to the Republic's.
+  assert.deepEqual(chains.get('settlements'), ['roi-settlements-ungeneralised', 'roi-settlements-2011']);
+  assert.deepEqual(chains.get('ni-settlements'), ['settlements-2015', 'settlements-2005']);
+  const parliamentary = maps.timeSeriesChains.find((/** @type {{ id: string }} */ c) => c.id === 'parliamentary');
+  assert.deepEqual(parliamentary.segments.map((/** @type {{ column: string }} */ s) => s.column), ['UK Parliament', 'Dáil Éireann']);
+  assert.equal(chains.get('ni-constituencies')?.length, 10);
+  assert.ok(!chains.get('ni-constituencies')?.some((id) => id.startsWith('pc-')));
+  for (const id of ['local-authorities-1920-10-04', 'local-authorities-1915']) assert.ok(chains.get('pre-partition-counties')?.includes(id));
+  for (const id of ['roi-lea-2019', 'roi-lea-2014', 'roi-lea-2008']) assert.ok(chains.get('roi-local-electoral-areas')?.includes(id));
+  // Every bus stop map held is on it: the map of November 2026, once it lands, must be named in the class too.
+  const stops = maps.maps.filter((/** @type {{ id: string }} */ m) => /^translink-bus-stops-/.test(m.id)).map((/** @type {{ id: string }} */ m) => m.id);
+  assert.deepEqual([...(chains.get('ni-bus-stops') || [])].sort(), stops.sort());
+});

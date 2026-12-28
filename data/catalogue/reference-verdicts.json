@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "What becomes of each of our own references (maps.json) on a map that has sources of Phelim Birch's: repeat (one of theirs, numbered `of`, is the same source; not shown), download (a file; in the Download menu; on a map with none of theirs too, owner 23 Dec 2026, item 1h), keep (shown under Further sources). Judged on 23 Dec 2026 (owner: \"Do this\"). Read by scripts/lib/map-sources.mjs; the catalogue check fails on a reference with no verdict, so none is dropped unseen. The references themselves stay in maps.json.",
+ "about": "What becomes of each of our own references (maps.json) on a map that has sources of Phelim Birch's: repeat (one of theirs, numbered `of`, is the same source; not shown), download (a file; in the Download menu; on a map with none of theirs too, owner 23 Dec 2026, item 1h), keep (shown in the same list, after theirs). Judged on 23 Dec 2026 (owner: \"Do this\"). Read by scripts/lib/map-sources.mjs; the catalogue check fails on a reference with no verdict, so none is dropped unseen. The references themselves stay in maps.json.",
  "verdicts": [
   {
    "map": "admin-areas-1969-04-01",
@@ -1922,8 +1922,9 @@
    "map": "counties-ireland",
    "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
    "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
-   "verdict": "keep",
-   "reason": "the source of the Northern Ireland counties, which their list leaves blank"
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
   },
   {
    "map": "counties-county-boroughs-1915",
@@ -4578,14 +4579,6 @@
    "reason": "a file of the data, not a source"
   },
   {
-   "map": "roi-gaeltacht-areas",
-   "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/",
-   "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
-   "verdict": "repeat",
-   "of": "1",
-   "reason": "the same address"
-  },
-  {
    "map": "tailte-gaeltacht-boundaries-generalised-20m",
    "url": "https://data.gov.ie/dataset/gaeltacht-boundaries-generalised-20m-national-administrative-boundaries-2015",
    "label": "data.gov.ie — Gaeltacht Boundaries Generalised 20m — Tailte Éireann",
@@ -5020,8 +5013,9 @@
    "map": "elb-1993",
    "url": "https://www.legislation.gov.uk/nisi/1986/594/schedules/2009-04-01",
    "label": "The Education and Libraries (Northern Ireland) Order 1986 (S.I. 1986 No. 594 (N.I. 3)), Schedule 1",
-   "verdict": "keep",
-   "reason": "a law, order or gazette notice their list does not name"
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
   },
   {
    "map": "elb-1984",
@@ -7827,6 +7821,103 @@
    "label": "Settlements Generalised 20m — GeoJSON download",
    "verdict": "download",
    "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "provinces-1955",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+   "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "provinces-1955",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
+   "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/dca132e91eb94f0ba7c9568b60f0e15a",
+   "label": "ONS Open Geography — International Territorial Levels Level 3 (January 2025) Names and Codes in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/6b9e75300d464335a4164b3da52f5ba1",
+   "label": "ONS Open Geography — Local Authority District (April 2025) to LAU1 to ITL3 to ITL2 to ITL1 (January 2025) Lookup in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/8c4d546ee4a446819b5ff39ff81cf009",
+   "label": "ONS Open Geography — Local Authority District (April 2021) to LAU1 to ITL3 to ITL2 to ITL1 (January 2021) Lookup in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/dd4fcbccc7e144b3addf4e053e54941f",
+   "label": "ONS Open Geography — ITL Level 3 (2021) to ITL Level 3 (2025) Lookup in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://civgraph.net/maps/#layers=lgd-2012",
+   "label": "Civgraph — Local Government Districts 2012 (OSNI)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://civgraph.net/maps/#layers=nuts-3-2016-2021",
+   "label": "Civgraph — NUTS 3 Regions 2016–2021",
+   "verdict": "keep",
+   "reason": "a Civgraph map this one was made from, not in their list"
+  },
+  {
+   "map": "env-noise-major-roads-lden",
+   "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping",
+   "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "env-noise-agglomeration-lden",
+   "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping",
+   "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-gaeltacht-boundaries-ungeneralised",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/da1eb0efe35546c3ad951c87bb67cb03",
+   "label": "Tailte Éireann — Gaeltacht Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/2171ff392dd24185ba7be46339a4fcd7",
+   "label": "Tailte Éireann — Gaeltacht Language Planning Area Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "ni-1921",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+   "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   }
  ]
 }

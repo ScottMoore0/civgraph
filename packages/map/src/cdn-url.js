@@ -32,3 +32,20 @@ export function cdnUrl(key) {
 }
 
 export default cdnUrl;
+
+/**
+ * The address a map's file is downloaded from under the map's own name (owner, 26 Dec 2026:
+ * provinces-current.fgb, not Provinces_1955.fgb): the site's own /data/maps/ route, which serves the
+ * same files and names the download (packages/api/src/handlers/data-maps.js). The file's own address
+ * is unchanged. A file of another site, or a map with no short ID, keeps its address.
+ * @param {string} url @param {string | null | undefined} name the map's `shortId`
+ * @returns {{ url: string, filename: string }}
+ */
+export function namedDownload(url, name) {
+    const file = url.split('/').pop() || '';
+    if (!name || !url.startsWith(`${CDN_BASE}/data/maps/`)) return { url, filename: file };
+    const filename = `${name}${/\.[a-z0-9]+$/i.exec(file)?.[0] || ''}`;
+    const path = url.slice(CDN_BASE.length);
+    if (typeof window !== 'undefined' && window.location?.hostname === 'localhost') return { url: `/_r${path}`, filename };
+    return { url: `${path}?name=${encodeURIComponent(name)}`, filename };
+}

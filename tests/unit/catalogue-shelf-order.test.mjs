@@ -18,9 +18,13 @@ test('an id the shelf does not show is skipped, and a row is never listed twice'
   assert.equal(ids(orderShelfRows(rows, { first: ['x', 'b'], last: ['b', 'y'] })), 'bacde');
 });
 
-test('Water opens with the coast, then the seas, then the lakes (Phelim Birch review #70, and his comment of 3 Dec 2026)', () => {
+test('Water runs in the order of Phelim Birch\'s document (owner, 26 Dec 2026; the coast opened it before)', () => {
   const src = JSON.parse(readFileSync('data/catalogue/catalogue.source.json', 'utf8'));
-  assert.deepEqual(src.shelves.find((/** @type {{ id: string }} */ s) => s.id === 'water').first, ['coasts-seas-and-islands-coastline', 'coasts-seas-and-islands-seas-and-island', 'rivers-lakes-and-catchments-rivers-and-lakes--boundaries']);
+  const water = src.shelves.find((/** @type {{ id: string }} */ s) => s.id === 'water').first;
+  assert.deepEqual(water.filter((/** @type {string} */ id) => !/--points$|monitoring-points$|rivers-and-lakes$/.test(id)), [
+    'municipal-services-and-utilities-water-supply', 'water-quality-water-bodies', 'water-quality-drinking-water-protected-areas', 'rivers-lakes-and-catchments-river-basins-group',
+    'rivers-lakes-and-catchments-rivers-and-lakes--boundaries', 'flooding-and-coastal-risk-community-scale-coastal-flood-extents', 'coasts-seas-and-islands-seas-and-island', 'coasts-seas-and-islands-coastline',
+  ]);
 });
 
 test('a row named "Other ..." goes to the end of its shelf, after the last rows (Phelim Birch review #18)', () => {

@@ -92,11 +92,11 @@ test('the committed verdicts: every reference of ours is shown, in the Download 
   assert.equal(count('keep') + count('download') + count('repeat'), verdicts.length);
 });
 
-test('a flat record has the same list: theirs in their words with their first link, then ours marked further', () => {
+test('a flat record has the same list: theirs in their words with their first link, then ours', () => {
   const about = { sources: [{ items: [item('1', [{ text: 'X', url: 'https://x' }, { text: ': used for Y.' }]), item('2', 'Counties, 1957'), item('3', [{ text: 'X again', url: 'https://x' }])] }], further: [{ label: 'An act', note: 'n' }] };
   about.sources[0].items[1].map = 'c2';
   assert.deepEqual(combinedReferences(/** @type {any} */ (about), [{ label: 'not used' }], (id) => `/maps/#layers=${id}`), [
-    { label: 'X: used for Y.', url: 'https://x' }, { label: 'Counties, 1957', url: '/maps/#layers=c2' }, { label: 'X again' }, { label: 'An act', note: 'n', further: true },
+    { label: 'X: used for Y.', url: 'https://x' }, { label: 'Counties, 1957', url: '/maps/#layers=c2' }, { label: 'X again' }, { label: 'An act', note: 'n' },
   ]);
   const own = [{ label: 'ours' }];
   assert.equal(combinedReferences(undefined, own, () => null), own);

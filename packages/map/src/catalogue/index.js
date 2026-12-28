@@ -33,8 +33,8 @@ import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { plural, esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
-import { compactRowCreditLine, creditLine, derivedFromLines, rowCreditLine } from '../../../core/src/credits.mjs';
-import { cdnUrl } from '../cdn-url.js';
+import { compactRowCreditLine, creditLine, derivedFromLines, mapCredit, rowCreditLine } from '../../../core/src/credits.mjs';
+import { cdnUrl, namedDownload } from '../cdn-url.js';
 import { openMenu, closeMenu } from './menu.js';
 import { loadAuth, loginHref, openEditDialog, suggestEditOffered } from './edit.js';
 import { decadeDomain, binCounts, indexOf, updateSlider, stepYear } from './slider.js';
@@ -50,7 +50,7 @@ import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLangua
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
 import { aboutFor, catalogueTrail, comparable, detailHolders, hasNoMaps, listsRow, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
-import { PEOPLE, PROVIDERS } from './util.js';
+import { PEOPLE, PROVIDER_NAMES, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
@@ -286,6 +286,8 @@ export class CatalogueNext {
     // load either: ensureMapAbout asks for them when a Details page opens, once.
     /** @type {import('./catalogue-types').CatalogueMapAboutDocument | null} */
     this.mapAbout = null;
+    /** Whether the last ask for them failed (fillDescriptions). */
+    this.mapAboutFailed = false;
     /** @type {Promise<void> | undefined} */
     this.mapAboutPromise = undefined;
     // The maps' notes (?view=map-notes), not in the first load either: fillNotes asks for them when
@@ -654,6 +656,7 @@ export class CatalogueNext {
     this.ui.syncDownloadButtons?.(scope);
     this.rovingChips(scope);
     this.fillNotes(scope);
+    this.fillDescriptions(scope);
     this.syncState();
     if (this.scrollTarget) requestAnimationFrame(() => this.scrollToTarget());
   }
@@ -718,7 +721,7 @@ export class CatalogueNext {
   /* ================================================================ data helpers (used by the views) */
 
   /** @param {string} id @returns {CatalogueMapRec} */
-  rec(id) { return this.data.maps[id] || {}; }
+  rec(id) { return this.data?.maps[id] || {}; }
   /** @param {string} id @returns {MapRecord | null} the record as the UI reads it (ui-controller-types.d.ts) */
   full(id) { try { return /** @type {MapRecord | undefined} */ (this.data?.maps[id]?.kind === 'statistic' ? dataService.getStatistic(id) : dataService.getMapById(id)) || null; } catch { return null; } }
   /**
@@ -861,12 +864,24 @@ export class CatalogueNext {
     const shown = (/** @type {string} */ p) => (short ? shortProvider(p) : p);
     // A layer built from other people's maps says so after its provider (packages/core/src/credits.mjs).
     const derived = r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits);
-    const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : creditLine(raw.map(shown), derived);
+    const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : short ? creditLine(raw.map(shown), derived) : this.creditOf(id);
     let count = '';
     const n = shownCount(r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null), r);
     if (n) count = `${siteNumber(n)} ${unitWord(r.unit || (m && this.ui.getMapFeatureUnitLabel ? this.ui.getMapFeatureUnitLabel(m, n) : 'features'), n)}`;
     const constituencies = /^constituencies-/.test(this.seriesOfMap?.get(id) || '');
     return [date && r.date && !constituencies ? mapDate(r) : '', providers, count].filter(Boolean).join(' · ');
+  }
+
+  /** A map's full credit, the one its hover text, its Details page and its citation all show
+   * (credits.mjs mapCredit). @param {string} id */
+  creditOf(id) {
+    const r = this.rec(id);
+    const m = this.full(id);
+    return mapCredit({
+      creator: r.creator,
+      provider: (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean),
+      derivedFrom: r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits),
+    }, PROVIDER_NAMES);
   }
 
   /** Contributors suggest edits to a map; anyone else is sent to sign in first (packages/map/src/catalogue/edit.js). */
@@ -909,26 +924,15 @@ export class CatalogueNext {
   /** The facts a map's details list adds to its Details page. @param {string} mapId */
   detailRowsHtml(mapId) {
     const details = this.mapDetails(mapId);
-    return details ? MapsView.detailRowsHtml(details, mapId) : '';
+    const { licence, shortId } = this.rec(mapId);
+    const facts = this.mapAbout?.maps[mapId];
+    // A map with no details list still names its licence here: the opened row no longer does.
+    if (!details) return MapsView.detailRowsHtml(licence ? { licence: [{ name: licence }] } : {}, '', facts);
+    return MapsView.detailRowsHtml(details.licence?.length || !licence ? details : { ...details, licence: [{ name: licence }] }, shortId || mapId, facts);
   }
 
   /** What Phelim Birch's details list settles for a map, once the descriptions have come. @param {string} mapId */
   mapDetails(mapId) { return this.mapAbout?.maps[mapId]?.details || null; }
-
-  /**
-   * The whole source list of an opened row whose one list covers several of its maps (Townlands), each
-   * part under the version it is for; '' for any other row. It comes with the maps' descriptions.
-   * @param {CatalogueRow} s
-   */
-  rowSourcesHtml(s) {
-    if (!s.wholeSources) return '';
-    if (this.mapAbout) return `<details class="cn-row-sources"><summary>Sources</summary>${MapsView.sourcesHtml(this.mapAbout.rows[s.id])}</details>`;
-    void this.ensureMapAbout().then(() => {
-      const box = this.root?.querySelector(`[data-cn-row-sources="${CSS.escape(s.id)}"]`);
-      if (box && this.mapAbout) box.outerHTML = this.rowSourcesHtml(s);
-    });
-    return `<div data-cn-row-sources="${s.id}"></div>`;
-  }
 
   /** Whether the maps' descriptions have come (or a Details page need not wait for them). */
   get mapAboutLoaded() {
@@ -946,8 +950,9 @@ export class CatalogueNext {
     this.mapAboutPromise ||= fetch(CATALOGUE_MAP_ABOUT_URL).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`map-about: ${r.status}`))))
       .then((/** @type {import('./catalogue-types').CatalogueMapAboutDocument} */ doc) => {
         this.mapAbout = { schemaVersion: doc.schemaVersion, maps: doc.maps || {}, rows: doc.rows || {} };
+        this.mapAboutFailed = false;
       })
-      .catch(() => { this.mapAboutPromise = undefined; });
+      .catch(() => { this.mapAboutPromise = undefined; this.mapAboutFailed = true; });
     return this.mapAboutPromise;
   }
 
@@ -985,6 +990,26 @@ export class CatalogueNext {
     const label = this.labelOf(mapId);
     const row = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(mapId)));
     return MapsView.mapAboutHtml(about, { heading: label === row?.name ? '' : label });
+  }
+
+  /** Whether an opened row shows a map's description in place of its date: it has one, and a failed
+   * answer has not left the row without it. @param {string} id */
+  describedHere(id) { return Boolean(this.rec(id).described && !this.mapAboutFailed); }
+
+  /**
+   * The descriptions of the maps in the rows just opened, drawn before the maps' descriptions came
+   * (view-maps.js mapDescriptionHtml keeps the place). A failed answer draws the rows again with the
+   * dates they would have had.
+   * @param {ParentNode} scope
+   */
+  fillDescriptions(scope) {
+    if (this.mapAbout || !scope.querySelector('[data-cn-description-of]')) return;
+    void this.ensureMapAbout().then(() => {
+      if (this.mapAboutFailed) { this.refreshResults(); return; }
+      this.root?.querySelectorAll('[data-cn-description-of]').forEach((box) => {
+        box.innerHTML = MapsView.mapAboutHtml(this.mapAbout?.maps[box.getAttribute('data-cn-description-of') || '']);
+      });
+    });
   }
 
   /** @param {FilterKey} key */
@@ -1104,7 +1129,9 @@ export class CatalogueNext {
       };
       const at = shelves.indexOf(/** @type {(typeof parts)[number]} */ (parts[0]));
       shelves = shelves.filter((x) => !parts.includes(x));
-      shelves.splice(at, 0, merged);
+      // Before the shelf it names (Environment before Water, as Phelim Birch's document has them), else in its first part's place.
+      const before = shelves.findIndex((x) => x.sh.id === m.before);
+      shelves.splice(before >= 0 ? before : at, 0, merged);
     }
     // The Statistics section has a shelf for each category; a statistic of another subject keeps its own.
     if (this.section === 'statistics') {
@@ -2331,7 +2358,7 @@ export class CatalogueNext {
         out.push({ label: `${part}: FlatGeobuf (.fgb)`, icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(cid) });
       }
     }
-    if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: /** @type {{ geojson: string }} */ (full.files).geojson, download: true });
+    if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: namedDownload(/** @type {{ geojson: string }} */ (full.files).geojson, this.shortIdOf(id)).url, download: true });
     for (const d of this.ui.getSourceDownloads?.(full) || []) if (d?.file) out.push({ label: d.label || 'Source file', icon: 'download', href: d.file, download: true });
     // The publisher's own files of the data (reference-verdicts.json `download`): links, not sources.
     for (const d of this.mapAbout?.maps[id]?.downloads || []) if (d.url) out.push({ label: d.label || d.url, icon: 'link', href: d.url, external: true });
@@ -2413,10 +2440,16 @@ export class CatalogueNext {
     try { await navigator.clipboard.writeText(text); this.announce(`${what} copied`); return true; } catch { window.prompt(`Copy the ${what.toLowerCase()}:`, text); return false; }
   }
 
+  /** A map's ID in Phelim Birch's document, where it gives one: its short address and its files'
+   * name (scripts/build/catalogue/short-links.mjs). @param {string} id */
+  shortIdOf(id) { return this.rec(id).shortId; }
+
   /** A map's link opens its row at that map, whatever the pane showed when it was copied (a link
    * copied with the row closed said only cat=boundaries; Phelim Birch's review, 2026-10-11). */
   /** @param {string} id */
   shareUrl(id) {
+    const short = this.shortIdOf(id);
+    if (short) return `${location.origin}/maps/${short}`;
     const url = app()?.buildLayerShareUrl?.(id) || `${location.origin}/maps/#layers=${encodeURIComponent(id)}`;
     const route = this.resolveRoute(`map/${id}`);
     if (!route) return url;
@@ -2447,7 +2480,7 @@ export class CatalogueNext {
     const local = s?.local?.find((x) => x.id === id);
     const m = s?.members.find((x) => x.id === id) || local;
     const year = yearOf(r.date);
-    const who = creditLine(r.provider || [], r.derivedFrom || []) || 'Civgraph';
+    const who = this.creditOf(id) || 'Civgraph';
     const title = (s && statisticName(s, m)) || (s && (s.members.length > 1 || local) ? `${s.name}, ${m?.label || ''}` : (s?.name || r.name || id));
     this.citeMenu(btn, { who, title, year: year || undefined, kind: 'map layer', url: this.shareUrl(id), accessed: accessedOn(new Date()) }, () => this.flash(btn, 'Citation copied'));
   }
@@ -2475,6 +2508,7 @@ export class CatalogueNext {
   /** A row's own address: the catalogue opened at the row, nothing put on the map.
    * @param {CatalogueRow} s */
   rowShareUrl(s) {
+    if (s.shortId && typeof location !== 'undefined') return `${location.origin}/maps/${s.shortId}`;
     const base = typeof location !== 'undefined' ? `${location.origin}${location.pathname.startsWith('/maps') ? location.pathname : '/maps/'}` : '/maps/';
     return `${base}#cat=${encodeURIComponent(`series/${s.id}`).replace(/%2F/g, '/')}`;
   }

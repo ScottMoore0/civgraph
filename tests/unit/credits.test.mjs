@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
+import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mapCredit, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
 
 // A layer built for Civgraph from other people's maps credits its builder as provider and says what it
 // was derived from in sourceCredits; every place that shows the credit shows both (owner, 17 Nov 2026).
@@ -172,4 +172,15 @@ test("a row's own short credit is its collapsed line; without one the compact cr
   assert.equal(admin.name, 'Rural and Urban Districts');
   assert.equal(shortRowCredit(admin), 'Moore, XrysD, Matthews');
   assert.match(rowCreditLine(admin), /^Scott Moore; derived from Paddy Matthews' /);
+});
+
+test('a map has one credit wherever it is shown: the document\'s creator, and whoever its short name would leave out', () => {
+  const names = ['Scott Moore', 'Paddy Matthews', 'Central Statistics Office', 'CSO', 'OSNI'];
+  const paddy = "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs";
+  // Paddy Matthews's credit stays beside the shorter name; a line that names only the creator goes.
+  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: [paddy] }, names), `Scott Moore; derived ${paddy.slice(8)}`);
+  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: ['Derived from Local Government Districts 1984, Scott Moore'] }, names), 'Scott Moore');
+  assert.equal(mapCredit({ creator: 'Scott Moore', derivedFrom: ['Derived from the Wards map of the same date'] }, names), 'Scott Moore; derived from the Wards map of the same date', 'a line that names nobody is kept');
+  assert.equal(mapCredit({ creator: 'Central Statistics Office', provider: ['CSO'] }, names), 'Central Statistics Office');
+  assert.equal(mapCredit({ provider: ['CSO', 'OSNI'], derivedFrom: [] }, names), 'CSO, OSNI');
 });

@@ -126,6 +126,9 @@ const rows = catalogueRows(paragraphs, {
   stop: (p) => plain(p.runs).trim() === 'Handy references' || (p.style === 'Heading3' && /general election$/.test(plain(p.runs).trim())),
 });
 
+/** Row headings his document has with a slip in them, by the hand list (`headingSlips`). */
+for (const slip of JSON.parse(readFileSync(HAND, 'utf8')).headingSlips || []) for (const row of rows) if (row.heading === slip.heading) row.heading = slip.row;
+
 // The rows this run imports: all, or those from --from to --to.
 const headings = rows.map((r) => r.heading);
 const [first, last] = [FROM ? headings.indexOf(FROM) : 0, TO ? headings.indexOf(TO) : rows.length - 1];
@@ -139,7 +142,7 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[], details?: import('./map-description-match.mjs').KeptDetails[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
-/** @type {{ apply?: boolean, matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string }, mapTextsTheirs?: { rows: string[], why: string }, groups?: import('./map-description-match.mjs').VersionGroup[] }} */
+/** @type {{ apply?: boolean, rowNames?: { name: string, row: string }[], matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string }, mapTextsTheirs?: { rows: string[], why: string }, groups?: import('./map-description-match.mjs').VersionGroup[] }} */
 const hand = JSON.parse(readFileSync(HAND, 'utf8'));
 /** Whether the hand list's matches are imported, or wait for Phelim's confirmation (its `apply`). */
 const handApplied = hand.apply === true;
@@ -147,7 +150,7 @@ const handApplied = hand.apply === true;
 const rowMatches = matchRows(rows, catalogue, descriptions, handApplied ? hand.rows : []);
 /** Rows of his document whose own text waits (the hand list's `rowTextsHeld`): their maps' texts do not. */
 const heldText = new Set(hand.rowTextsHeld?.rows || []);
-const names = rowNameIndex(rowMatches, catalogue);
+const names = rowNameIndex(rowMatches, catalogue, hand.rowNames);
 /** The maps by the name their details lists give each ("Administrative Counties (Éire), 1942"), which their sources use. @type {Map<string, string>} */
 const listNames = new Map();
 const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue) || listNames.get(squash(text)) || null;

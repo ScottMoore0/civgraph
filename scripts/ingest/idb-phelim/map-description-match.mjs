@@ -293,19 +293,23 @@ export function matchRows(rows, catalogue, descriptions, byHand = []) {
  * The rows a source may name, by the names it may use: each matched heading's names, and each
  * catalogue row's name unless a heading of his has it (he cites his own document: "District Electoral
  * Divisions/Wards" is his Republic row, though the catalogue has a pre-partition row of that name). A
- * name two rows share names neither.
+ * name two rows share names neither, unless the hand list says whose it is (`rowNames`).
  * @param {Map<DocRow, RowMatch>} rowMatches
  * @param {CatalogueLike} catalogue
+ * @param {{ name: string, row: string }[]} [byHand]
  * @returns {Map<string, string | null>} name -> row id, null where ambiguous
  */
-export function rowNameIndex(rowMatches, catalogue) {
+export function rowNameIndex(rowMatches, catalogue, byHand = []) {
   /** @type {Map<string, Set<string>>} */
   const ids = new Map();
   const add = (/** @type {string} */ name, /** @type {string} */ id) => ids.set(name, new Set([...(ids.get(name) || []), id]));
   for (const [row, m] of rowMatches) if (m.id) for (const n of headingNames(row.heading)) add(n, m.id);
   const his = new Set(ids.keys());
   for (const s of catalogue.series) if (!his.has(squash(s.name))) add(squash(s.name), s.id);
-  return new Map([...ids].map(([n, set]) => [n, set.size === 1 ? /** @type {string} */ ([...set][0]) : null]));
+  return new Map([
+    ...[...ids].map(([n, set]) => /** @type {[string, string | null]} */ ([n, set.size === 1 ? /** @type {string} */ ([...set][0]) : null])),
+    ...byHand.map(({ name, row }) => /** @type {[string, string]} */ ([squash(name), row]))
+  ]);
 }
 
 /**

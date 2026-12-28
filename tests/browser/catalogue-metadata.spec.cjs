@@ -51,7 +51,8 @@ test('1955 counties and provinces catalogue metadata is exposed correctly', asyn
   expect(seen.provinces1955.exists).toBe(true);
   expect(seen.provinces1955.label).toBe('1955 (current)');
   expect(seen.provinces1955.title).toContain('1955');
-  expect(seen.provinces1955.title.split(' · ')[1]).toBe(seen.recorded.provinces1955.join(', '));
+  // Phelim Birch's document names its creators, as its Details page does (owner, 26 Dec 2026).
+  expect(seen.provinces1955.title.split(' · ')[1]).toBe('Land & Property Services (Ordnance Survey of Northern Ireland) (NI), Tailte Éireann (ROI)');
 
   // The 2019 provinces map is hidden as a copy of the 1955 one, so the catalogue offers no chip for it.
   expect(seen.provincesCurrent).toBe(0);

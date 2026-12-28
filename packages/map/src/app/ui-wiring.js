@@ -9,6 +9,7 @@ import uiController from '../ui-controller.js';
 import { normalizeEntityName } from './helpers.mjs';
 import { loadFailureText } from './load-failure-text.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
+import { namedDownload } from '../cdn-url.js';
 
 /**
  * The app as these methods see it: they are wired once init has made the map controller, and read
@@ -239,7 +240,9 @@ export class UiWiringMethods {
     uiController.onDownloadFgb = async (mapId) => {
       const mapConfig = dataService.getMapById(mapId);
       const url = resolveMapDownloadUrl(mapConfig, (id) => dataService.getMapById(id));
-      if (url) this.triggerDownload(url, url.split('/').pop());
+      if (!url) return;
+      const file = namedDownload(url, uiController._catalogueNext?.shortIdOf?.(mapId));
+      this.triggerDownload(file.url, file.filename);
     };
     uiController.onExportMapImage = (mapId, format, options) => this.exportMapImage(mapId, format, options);
     uiController.onAddressSelect = (lat, lon, name) => this.mapController.addAddressMarker(lat, lon, name);

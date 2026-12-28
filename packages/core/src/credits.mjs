@@ -96,6 +96,24 @@ export function creditLine(providers, derived, { separator = ', ' } = {}) {
   return [names, ...lines].filter(Boolean).join('; ');
 }
 
+/**
+ * One map's credit, the same words wherever it is shown (its hover text, its Details page, its
+ * citation): the creator Phelim Birch's document gives it, else its providers, then what it was
+ * derived from. With a creator given, a derived-from line that names nobody else is left out; one
+ * that names anyone else (Paddy Matthews, OSNI) stays, for their credit's sake (owner, 26 Dec 2026).
+ * @param {{ creator?: string | undefined, provider?: readonly (string | null | undefined)[] | undefined, derivedFrom?: readonly string[] | undefined }} map
+ * @param {readonly string[]} names  every name a provider goes by
+ * @returns {string}
+ */
+export function mapCredit({ creator, provider = [], derivedFrom = [] }, names) {
+  if (!creator) return creditLine(provider, derivedFrom);
+  const own = new Set(peopleNamed([creator], names));
+  return creditLine([creator], derivedFrom.filter((line) => {
+    const named = peopleNamed([line], names);
+    return !named.length || named.some((n) => !own.has(n));
+  }));
+}
+
 /** One maker's share of a row: its providers, what its maps were derived from, and, when it made one map of several, that map's label. @typedef {{ provider: string[], derivedFrom: string[], label?: string }} RowCreditGroup */
 
 /**

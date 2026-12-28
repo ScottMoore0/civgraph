@@ -140,17 +140,17 @@ test('the Details page shows the words, links, numbers and credit, escaped', () 
   assert.equal(sourcesHtml(undefined), '');
 });
 
-test('one list of sources: theirs, then ours that add something; ours alone, numbered, where there are none of theirs', () => {
+test('one list of sources: theirs, then ours that add something, numbered on; ours alone where there are none of theirs', () => {
   const ours = [{ label: 'Ours & more', url: 'https://x.ie/a', note: 'p. 3' }, { label: 'A book' }];
   const alone = mapSourcesHtml(undefined, ours);
   assert.match(alone, /^<h3 class="catalogue-detail__section-title">Sources<\/h3>/);
   assert.match(alone, /\[1\]<\/span> <a href="https:\/\/x\.ie\/a" target="_blank" rel="noopener">Ours &amp; more<\/a> <span class="catalogue-detail__ref-note">p\. 3/);
   assert.match(alone, /\[2\]<\/span> A book/);
-  assert.doesNotMatch(alone, /Further sources/);
-  const both = mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }] }], further: [{ label: 'A book' }] }, ours);
-  assert.ok(both.indexOf('Theirs') < both.indexOf('Further sources') && both.indexOf('Further sources') < both.indexOf('A book'));
+  const both = mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }, { n: '2', text: 'Theirs too' }] }], further: [{ label: 'A book' }] }, ours);
+  assert.equal(both.match(/<h3/g)?.length, 1, 'one list under one heading');
+  assert.match(both, /\[1\]<\/span> Theirs<.*\[2\]<\/span> Theirs too<.*\[3\]<\/span> A book/s);
   assert.doesNotMatch(both, /Ours &amp; more/, 'only what the verdicts keep');
-  assert.doesNotMatch(mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }] }] }, ours), /Further sources/);
+  assert.doesNotMatch(mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }] }] }, ours), /\[2\]/);
   assert.equal(mapSourcesHtml(undefined, []), '');
   // A map with none of theirs whose files went to the Download menu lists the rest (owner, 23 Dec 2026, item 1h).
   const moved = mapSourcesHtml({ downloads: [{ label: 'A file', url: 'https://x.ie/a.zip' }], ours: [{ label: 'A book' }] }, [...ours, { label: 'A file', url: 'https://x.ie/a.zip' }]);
@@ -175,12 +175,13 @@ test('the imported descriptions: maps of the catalogue, built with the credit in
   assert.ok(Object.values(built.maps).every((/** @type {any} */ m) => !m.about), 'no map description in catalogue.json');
   assert.ok(built.series.every((/** @type {any} */ s) => !s.about?.sources), 'no row source list in catalogue.json');
   for (const [id, d] of Object.entries(desc.rows)) if (/** @type {any} */ (d).sources && built.series.some((/** @type {any} */ s) => s.id === id)) {
-    // A row's one list is its maps': each version its own. Whole in the row's only where it covers several.
+    // A row's one list is its maps': each version its own, on its Details page (owner, 26 Dec 2026).
     const row = built.series.find((/** @type {any} */ s) => s.id === id);
     const maps = [...row.members, ...(row.local || [])];
-    if (maps.length > 1) assert.deepEqual(aboutDoc.rows[id], /** @type {any} */ (d).sources, `row ${id}'s whole list`);
-    else assert.deepEqual(aboutDoc.maps[maps[0].id].sources.flatMap((/** @type {any} */ g) => g.items), /** @type {any} */ (d).sources.flatMap((/** @type {any} */ g) => g.items), `row ${id}'s sources are its map's`);
-    assert.equal(Boolean(row.wholeSources), maps.length > 1);
+    if (maps.length > 1) {
+      const shown = new Set(maps.flatMap((/** @type {any} */ m) => (aboutDoc.maps[m.id]?.sources || []).flatMap((/** @type {any} */ g) => g.items.map((/** @type {any} */ it) => JSON.stringify(it.text)))));
+      for (const g of /** @type {any} */ (d).sources) for (const it of g.items) assert.ok(shown.has(JSON.stringify(it.text)), `row ${id}: source ${it.n} is on one of its maps' pages`);
+    } else assert.deepEqual(aboutDoc.maps[maps[0].id].sources.flatMap((/** @type {any} */ g) => g.items), /** @type {any} */ (d).sources.flatMap((/** @type {any} */ g) => g.items), `row ${id}'s sources are its map's`);
   }
   const ids = Object.keys(desc.maps || {});
   assert.ok(ids.length > 200, `${ids.length} map descriptions`);
@@ -190,6 +191,8 @@ test('the imported descriptions: maps of the catalogue, built with the credit in
     assert.ok(about, `${id} is built into map-about.json`);
     assert.equal(about.by, 'Phelim Birch', `${id} is credited`);
     assert.deepEqual(about.text, desc.maps[id].text, `${id}: the words as imported`);
+    // In its opened row it takes the place of the map's date, and of our own note (owner, 26 Dec 2026).
+    if (about.text.length && built.maps[id].kind !== 'statistic') assert.deepEqual([built.maps[id].described, built.maps[id].note], [true, undefined], `${id}: its description takes its note's place`);
     for (const g of about.sources || []) for (const it of g.items) if (it.map) assert.ok(built.maps[it.map], `${id}: source map ${it.map} exists`);
   }
   for (const id of ['nuts-1-2024-2027', 'nuts-1-2003-2021', 'nuts-1-1999', 'nuts-1-1995', 'nuts-2-1995', 'nuts-3-1995', 'nuts-1-1981-1992', 'nuts-2-1981-1992', 'nuts-3-1981-1992']) assert.ok(desc.maps[id], `${id} has its description`);

@@ -126,6 +126,8 @@ class DataService {
     this.fuse = null;
     /** @type {Map<string, MapClassInfo>} */
     this.mapClassIndex = new Map();
+    /** The column of each parallel timeline last on the map (noteTimelineColumns). @type {Map<string, number>} */
+    this.timelineColumns = new Map();
   }
 
   /**
@@ -855,10 +857,29 @@ class DataService {
   getColumnClassIds(chain, mapId) {
     if (!chain?.parallel || !Array.isArray(chain.segments)) return null;
     const cls = this.getAllClasses().find((c) => c.maps?.includes(mapId));
-    const segment = cls && chain.segments.find((seg) => seg.classIds?.includes(cls.id));
+    let segment = cls && chain.segments.find((seg) => seg.classIds?.includes(cls.id));
+    // A map before the columns divide continues the column it was reached from, else the first: the 1918
+    // constituencies step to Westminster's, and to the Dáil's when stepped back to from a Dáil map
+    // (Phelim Birch's list of timelines, 24 Dec 2026).
+    if (!segment && cls && chain.predecessor?.classIds?.includes(cls.id)) segment = chain.segments[this.timelineColumns.get(chain.id) || 0];
     if (!segment) return null;
     // The segment was found by its classIds, so it has them.
     return [.../** @type {string[]} */ (segment.classIds), ...(chain.predecessor?.classIds || [])];
+  }
+
+  /**
+   * Remember which column of each parallel chain is on the map, for the maps before the columns divide;
+   * a chain with no map on is forgotten.
+   * @param {string[]} activeMapIds
+   */
+  noteTimelineColumns(activeMapIds) {
+    const classes = this.getAllClasses();
+    for (const chain of this.getTimeSeriesChains().filter((c) => c.parallel)) {
+      const active = classes.filter((c) => activeMapIds.some((id) => c.maps?.includes(id))).map((c) => c.id);
+      const column = (chain.segments || []).findIndex((seg) => seg.classIds?.some((id) => active.includes(id)));
+      if (column >= 0) this.timelineColumns.set(chain.id, column);
+      else if (!chain.predecessor?.classIds?.some((id) => active.includes(id))) this.timelineColumns.delete(chain.id);
+    }
   }
 
   /**

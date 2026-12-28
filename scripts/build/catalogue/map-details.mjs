@@ -145,3 +145,27 @@ export function settleCategory(list, own) {
   for (const url of f('further').match(/https?:\/\/[^\s,]+(?:\([^)]*\))?[^\s,]*/g) || []) if (!own.links.some((l) => sameAddress(l, url))) differences.push({ map: `row ${own.id}`, field: 'Further information', theirs: url, ours: own.links.join(' '), shown: 'ours', why: 'the row does not give this link' });
   return differences;
 }
+
+/**
+ * The short addresses of a row and its maps: the "ID" of each details list in Phelim Birch's document
+ * (/maps/provinces-current; owner, 26 Dec 2026). A map keeps its own id everywhere else. Only what the
+ * document gives is used: a map it gives none has none.
+ * @param {{ row?: { details?: DetailList[] } | undefined, members: { id: string }[], headings: Record<string, { details?: DetailList[] } | undefined> }} from
+ * @returns {{ row?: string, maps: Map<string, string> }}
+ */
+export function shortIds({ row, members, headings }) {
+  /** @type {{ row?: string, maps: Map<string, string> }} */
+  const out = { maps: new Map() };
+  const held = new Set(members.map((m) => m.id));
+  const give = (/** @type {string | undefined} */ map, /** @type {DetailList} */ list) => {
+    const id = wordsOf(list.fields['id']);
+    if (!map || !held.has(map) || unknown(id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return;
+    out.maps.set(map, id);
+  };
+  for (const list of row?.details || []) {
+    // A category's own list has the years it covers; any other is its one map's, or its version's.
+    if (list.fields['dates'] && !list.map) { const id = wordsOf(list.fields['id']); if (!unknown(id)) out.row = id; } else give(list.map || members[0]?.id, list);
+  }
+  for (const m of members) for (const list of headings[m.id]?.details || []) give(list.map || m.id, list);
+  return out;
+}

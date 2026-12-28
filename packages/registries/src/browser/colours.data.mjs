@@ -79,6 +79,14 @@ export default {
    "#d97706",
    "#92400e"
   ],
+  "noiseBands": [
+   "#FCC8D0",
+   "#F698AA",
+   "#E86082",
+   "#CD285E",
+   "#9E0142",
+   "#630026"
+  ],
   "census": {
    "viridis": [
     "#440154",

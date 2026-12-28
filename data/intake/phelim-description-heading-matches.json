@@ -2,6 +2,20 @@
  "about": "Phelim Birch's map headings in his descriptions document (the Google Doc \"Civgraph Descriptions & Sources\") that the importer's own rules (map-description-match.mjs) cannot place, each resolved by hand to the one map it certainly names, with how. Read by scripts/ingest/idb-phelim/import-map-descriptions.mjs; a heading listed here is matched to this map only if the map is in the catalogue. Headings not listed stay unmatched and are reported. w59-catalogue, 18 Dec 2026, against the document as last edited 17 Dec 2026.",
  "status": "CONFIRMED BY PHELIM BIRCH (email of 21 Dec 2026, answer 6: \"Sheets 1-3 have no mistakes\"; sheets 4 and 5 answered). apply is true: the importer uses the list.",
  "apply": true,
+ "headingSlips": [
+  {
+   "heading": "Open Government Licence v3.0Roads",
+   "row": "Roads",
+   "how": "the words of a licence pasted before the row's heading; its maps are those of Roads (24 Dec 2026 export)"
+  }
+ ],
+ "rowNames": [
+  {
+   "name": "District Electoral Divisions/Wards",
+   "row": "electoral-divisions-electoral-divisions",
+   "how": "his sources still use the name this row's heading had until 24 Dec 2026, when he shortened it to \"Electoral Divisions (Republic of Ireland)\""
+  }
+ ],
  "rowTextsHeld": {
   "why": "his document had \"(To be written by Scott)\" here until 21 Dec 2026: whose text this is, and its credit, wait for the owner",
   "rows": [
@@ -29,12 +43,13 @@
   ]
  },
  "mapTextsTheirs": {
-  "why": "the row's own text is Scott Moore's in the document's wording (owner, 26 Dec 2026); the texts and sources of its maps are Phelim Birch's, imported before that, and stay his",
+  "why": "the row's own text is Scott Moore's in the document's wording (owner, 26 Dec 2026); the texts and sources of its maps are Phelim Birch's, imported before that, and stay his. Education and Library Boards: their details list says Phelim Birch described the 1993 map, and the 1985 text they have since added is in the same words (24 Dec 2026)",
   "rows": [
    "census-itl-regions",
    "census-travel-to-work-areas",
    "settlements-highlands-without-settlements",
-   "property-land-and-buildings-ni-government-land-and-property-register"
+   "property-land-and-buildings-ni-government-land-and-property-register",
+   "public-service-areas-education-and-library-boards"
   ]
  },
  "rows": [
@@ -1878,7 +1893,7 @@
   },
   {
    "row": "Hills & Highlands",
-   "heading": "Highlands Above 199m",
+   "heading": "Highlands (199m+)",
    "id": "highlands-above-199m",
    "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
   },
@@ -2101,16 +2116,28 @@
    "how": "on the site already: the sources under his row, whose one map this is; the map has since joined Heritage Sites & Landmarks (w60, 20 Dec 2026)"
   },
   {
-   "row": "Education and Library Boards",
-   "heading": "1984",
-   "id": "elb-1984",
-   "how": "the row has two maps and their document two headings; the other is 1993. The site dates and labels this one 1985 (23 Dec 2026)"
-  },
-  {
    "row": "Gaeltacht Areas",
    "heading": "Language Planning Areas",
    "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
    "how": "the row's Language Planning Areas map, whose label it is"
+  },
+  {
+   "row": "ITL Regions",
+   "heading": "ITL 3 2021-25 (current)",
+   "id": "itl-3-2021-2025",
+   "how": "the row's ITL 3 map of 2021 to 2025, beside his ITL 1 and ITL 2 of those years"
+  },
+  {
+   "row": "Environmental Noise",
+   "heading": "Major Roads (Northern Ireland)",
+   "id": "env-noise-major-roads-lden",
+   "how": "the row's only map of major roads"
+  },
+  {
+   "row": "Environmental Noise",
+   "heading": "Belfast Agglomeration",
+   "id": "env-noise-agglomeration-lden",
+   "how": "the row's only map of the agglomeration"
   }
  ],
  "groups": [
@@ -2207,8 +2234,8 @@
   {
    "in": "tailte-gaeltacht-boundaries-ungeneralised",
    "label": "Ungeneralised",
-   "map": "roi-gaeltacht-areas",
-   "how": "its one source is the CSO's Census 2011 file, which is this version, not Tailte Éireann's ungeneralised file added since"
+   "map": "tailte-gaeltacht-boundaries-ungeneralised",
+   "how": "the map the heading is matched to, whose source his list now gives (24 Dec 2026; it was the CSO copy of Census 2011)"
   },
   {
    "in": "tailte-gaeltacht-boundaries-ungeneralised",
@@ -2218,7 +2245,13 @@
   },
   {
    "in": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
-   "label": "",
+   "label": "Ungeneralised",
+   "map": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "how": "the map the heading is matched to"
+  },
+  {
+   "in": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "label": "Generalised 20m",
    "map": "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m",
    "how": "its one source is Tailte Éireann's \"Generalised 20m\" dataset, which is this version"
   },

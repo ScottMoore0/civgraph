@@ -1675,8 +1675,8 @@
       ]
     },
     {
-      "id": "parliamentary:devolved-ni",
-      "name": "Devolved NI",
+      "id": "ni-constituencies",
+      "name": "Northern Ireland Constituencies",
       "maps": [
         {
           "id": "stormont-1920-vector",
@@ -1802,7 +1802,25 @@
     },
     {
       "id": "settlements",
-      "name": "Settlements",
+      "name": "Settlements (Republic of Ireland)",
+      "maps": [
+        {
+          "id": "roi-settlements-2011-vector",
+          "mapId": "roi-settlements-2011",
+          "date": "2011-04-10",
+          "name": "Settlements 2011"
+        },
+        {
+          "id": "roi-settlements-ungeneralised-vector",
+          "mapId": "roi-settlements-ungeneralised",
+          "date": "2015",
+          "name": "Settlements 2015"
+        }
+      ]
+    },
+    {
+      "id": "ni-settlements",
+      "name": "Settlements (Northern Ireland)",
       "maps": [
         {
           "id": "settlements-2005-vector",
@@ -1811,21 +1829,9 @@
           "name": "Settlements 2005"
         },
         {
-          "id": "roi-settlements-2011-vector",
-          "mapId": "roi-settlements-2011",
-          "date": "2011-04-10",
-          "name": "Settlements 2011"
-        },
-        {
           "id": "settlements-2015-vector",
           "mapId": "settlements-2015",
           "date": "2014-11",
-          "name": "Settlements 2015"
-        },
-        {
-          "id": "roi-settlements-ungeneralised-vector",
-          "mapId": "roi-settlements-ungeneralised",
-          "date": "2015",
           "name": "Settlements 2015"
         }
       ]
@@ -2037,6 +2043,78 @@
           "mapId": "local-authorities-2024",
           "date": "2019-05-31",
           "name": "Local Authorities 2019"
+        }
+      ]
+    },
+    {
+      "id": "pre-partition-counties",
+      "name": "Administrative Counties (pre-partition)",
+      "maps": [
+        {
+          "id": "local-authorities-1915-vector",
+          "mapId": "local-authorities-1915",
+          "date": "1915-04-01",
+          "name": "Local Authorities 1915 (Ireland — all-island)"
+        },
+        {
+          "id": "local-authorities-1920-06-19-vector",
+          "mapId": "local-authorities-1920-06-19",
+          "date": "1920-06-19",
+          "name": "Local Authorities 19 Jun 1920 (Ireland — all-island)"
+        },
+        {
+          "id": "local-authorities-1920-06-25-vector",
+          "mapId": "local-authorities-1920-06-25",
+          "date": "1920-06-25",
+          "name": "Local Authorities 25 Jun 1920 (Ireland — all-island)"
+        },
+        {
+          "id": "local-authorities-1920-10-04-vector",
+          "mapId": "local-authorities-1920-10-04",
+          "date": "1920-10-04",
+          "name": "Local Authorities 4 Oct 1920 (Ireland — all-island)"
+        }
+      ]
+    },
+    {
+      "id": "roi-local-electoral-areas",
+      "name": "Local Electoral Areas",
+      "maps": [
+        {
+          "id": "roi-lea-2008-vector",
+          "mapId": "roi-lea-2008",
+          "date": "2009-02-05",
+          "name": "Local Electoral Areas 2008"
+        },
+        {
+          "id": "roi-lea-2014-vector",
+          "mapId": "roi-lea-2014",
+          "date": "2014-01-31",
+          "name": "Local Electoral Areas 2014"
+        },
+        {
+          "id": "roi-lea-2019-vector",
+          "mapId": "roi-lea-2019",
+          "date": "2019-04-16",
+          "name": "Local Electoral Areas 2019"
+        }
+      ]
+    },
+    {
+      "id": "ni-bus-stops",
+      "name": "Bus Stops (Northern Ireland)",
+      "maps": [
+        {
+          "id": "translink-bus-stops-2024-vector",
+          "mapId": "translink-bus-stops-2024",
+          "date": "2018-01",
+          "name": "Translink Bus Stops (January 2018)"
+        },
+        {
+          "id": "translink-bus-stops-2026-vector",
+          "mapId": "translink-bus-stops-2026",
+          "date": "2026-04-03",
+          "name": "Translink Bus Stops (April 2026)"
         }
       ]
     },
@@ -55819,8 +55897,8 @@
       "metadataUrl": "/render/tiles/generated/env-noise-agglomeration-lden/metadata.json",
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -55833,19 +55911,46 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
-        ]
+        ],
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
+        ],
+        "outlineAsFill": true
       },
       "labelProperty": null,
       "labelPropertyFallbacks": [],
@@ -55943,8 +56048,8 @@
       "metadataUrl": "/render/tiles/generated/env-noise-major-rail-lden/metadata.json",
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -55957,19 +56062,46 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
-        ]
+        ],
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
+        ],
+        "outlineAsFill": true
       },
       "labelProperty": null,
       "labelPropertyFallbacks": [],
@@ -56064,8 +56196,8 @@
       "metadataUrl": "/render/tiles/generated/env-noise-major-roads-lden/metadata.json",
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -56078,19 +56210,46 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
-        ]
+        ],
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
+        ],
+        "outlineAsFill": true
       },
       "labelProperty": null,
       "labelPropertyFallbacks": [],

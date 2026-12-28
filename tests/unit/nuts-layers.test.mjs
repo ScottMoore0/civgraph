@@ -55,7 +55,7 @@ test('the catalogue row lists the NUTS maps in the order of Phelim Birch\'s docu
   // By NUTS iteration, not by Republic and Northern Ireland (Phelim Birch review #8); his document's order
   // and headings since his answers of 21 Dec 2026, when 1999 and 2024-27 got their own maps at every level.
   assert.deepEqual(series.members.filter((id) => !series.variantOf[id]).map((id) => series.labels[id]), [
-    'NUTS 2024-27 Level 1', 'NUTS 2024-27 Level 2', 'NUTS 2024-27 Level 3', 'NUTS 2016-21 Level 2', 'NUTS 2016-21 Level 3',
+    'NUTS 2024-27 Level 1 (current)', 'NUTS 2024-27 Level 2 (current)', 'NUTS 2024-27 Level 3 (current)', 'NUTS 2016-21 Level 2', 'NUTS 2016-21 Level 3',
     'NUTS 2003-21 Level 1', 'NUTS 2003-13 Level 2', 'NUTS 2003-13 Level 3', 'NUTS 1999 Level 1', 'NUTS 1999 Level 2', 'NUTS 1999 Level 3',
     'NUTS 1995 Level 1', 'NUTS 1995 Level 2', 'NUTS 1995 Level 3', 'NUTS 1981-92 Level 1', 'NUTS 1981-92 Level 2', 'NUTS 1981-92 Level 3',
   ]);
@@ -114,7 +114,8 @@ test("Phelim Birch's NUTS maps carry his names, his credit, CC BY 4.0, no descri
     assert.equal(m.licence, 'CC-BY-4.0', id);
     assert.equal(m.description, undefined, id);
     assert.match(m.files.fgb, /^https:\/\/data\.civgraph\.net\/data\/maps\/census-areas\/NUTS[123]_Ireland_[0-9-]+\.fgb$/, id);
-    assert.equal(series.labels[id], m.name, id);
+    // The document's heading says which maps are in force.
+    assert.equal(series.labels[id].replace(/ \(current\)$/, ''), m.name, id);
     assert.ok(series.members.includes(id), id);
     const layer = layers.get(`${id}-vector`);
     assert.ok(layer, id);

@@ -117,9 +117,9 @@ test('M05 one list of sources: theirs, then ours that add something; our own alo
   expect(about[id].further.length).toBeGreaterThan(0);
   await openDetails(page, id);
   const box = page.locator('#catalogueDetailView [data-map-sources]');
-  await expect(box.locator('.catalogue-detail__section-title')).toHaveText(['Sources', 'Further sources']);
+  await expect(box.locator('.catalogue-detail__section-title')).toHaveText(['Sources']);
   await expect(box.locator('.cn-about__list li')).toHaveCount(about[id].sources[0].items.length);
-  await expect(box.locator('[data-further-sources] .catalogue-detail__ref')).toHaveCount(about[id].further.length);
+  await expect(box.locator('[data-our-sources] .catalogue-detail__ref')).toHaveCount(about[id].further.length);
   // A reference of ours that repeats one of theirs is not shown twice.
   await expect(box.locator('a[href*="thegazette.co.uk/Belfast/issue/4253"]')).toHaveCount(1);
   await expect(page.locator('#catalogueDetailView')).not.toContainText('References');
@@ -134,7 +134,7 @@ test('M05 one list of sources: theirs, then ours that add something; our own alo
   await expect(box).not.toContainText(/GeoJSON download|KML download/);
 });
 
-test('M06 a version of a map shows only its own sources and details; the opened row has the whole list', async ({ page }) => {
+test('M06 a version of a map shows only its own sources and details; the opened row lists no sources', async ({ page }) => {
   await openDetails(page, 'townlands-in-fcc3');
   const view = page.locator('#catalogueDetailView');
   await expect(view.locator('[data-map-sources] .cn-about__list li')).toHaveCount(1);
@@ -144,7 +144,7 @@ test('M06 a version of a map shows only its own sources and details; the opened 
   await expect(fact('Creator')).toHaveText('Fingal County Council');
   await expect(fact('Geographical extent')).toHaveText('Fingal');
   await expect(fact('Feature count')).toHaveText('574 Townlands');
-  await expect(fact('ID')).toHaveText('townlands-in-fcc3');
+  await expect(fact('ID')).toHaveText('townlands-fingal');
   await expect(fact('Licence').locator('a')).toHaveText('CC BY 4.0');
   // A map with no details list keeps the facts it had.
   await page.evaluate(() => window.uiController.showCatalogueDetailView('nuts-1-1995'));
@@ -153,8 +153,9 @@ test('M06 a version of a map shows only its own sources and details; the opened 
   await page.goto('about:blank');
   await page.goto('/maps/#cat=series/townlands-townlands');
   const row = page.locator('#catalogueFlatView [data-cn-series="townlands-townlands"]');
-  await row.locator('.cn-row-sources > summary').click({ timeout: 45000 });
-  await expect(row.locator('.cn-row-sources .cn-about__sources-title')).toHaveText(descriptions.rows['townlands-townlands'].sources.map((g) => `Sources (${g.label})`));
+  await expect(row.locator('.cn-about')).not.toHaveCount(0, { timeout: 45000 });
+  await expect(row.locator('.cn-about__sources, .cn-row-sources')).toHaveCount(0);
+  await expect(row.locator('.cn-facts dt', { hasText: 'Licence' })).toHaveCount(0);
 });
 
 test('M07 the links to a publisher\'s files are in the Download menu, not among the sources', async ({ page }) => {
@@ -167,3 +168,37 @@ test('M07 the links to a publisher\'s files are in the Download menu, not among 
   await expect(links).toHaveText(about[id].downloads.map((d) => d.label));
   await expect(links.first()).toHaveAttribute('rel', 'noopener');
 });
+
+for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['phone', { width: 390, height: 844 }]]) {
+  test(`M08 a map opened from another's source list has a button back to it, by mouse and by keyboard (${name})`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/maps/#cat=boundaries');
+    await page.waitForFunction(() => window.uiController?._catalogueNext?.data || document.querySelector('#catalogueBtn, [data-tab="catalogue"], .map-empty-hint button'), null, { timeout: 45000 });
+    if (name === 'phone') await page.getByRole('button', { name: /Open the catalogue/ }).click();
+    await expect(page.locator('#catalogueFlatView [data-cn-root]')).toBeVisible({ timeout: 30000 });
+    const heading = page.locator('#catalogueDetailHeading');
+    const back = page.locator('#detailSourceBack');
+    await page.evaluate(() => window.uiController.showCatalogueDetailView('counties-ireland-1957'));
+    await expect(heading).toHaveText('Counties, 1957');
+    await expect(back).toHaveCount(0);
+    await page.locator('[data-map-sources] [data-detail-map="counties-ireland"]').first().click();
+    await expect(heading).toHaveText('Counties, 1977 (current)');
+    await expect(back).toHaveText('Back to Counties, 1957');
+    await expect(back).toBeInViewport();
+    await expect(heading).toBeFocused();
+    // By keyboard, straight after the button to the catalogue.
+    await page.locator('#catalogueBackLink').focus();
+    await page.keyboard.press('Tab');
+    await expect(back).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(heading).toHaveText('Counties, 1957');
+    await expect(heading).toBeFocused();
+    // Where the reader left it, at its sources.
+    await expect(page.locator('[data-map-sources] [data-detail-map="counties-ireland"]').first()).toBeInViewport();
+    await expect(back).toHaveCount(0);
+    // Opened any other way, the same page has no such button.
+    await page.evaluate(() => window.uiController.showCatalogueDetailView('counties-ireland'));
+    await expect(heading).toHaveText('Counties, 1977 (current)');
+    await expect(back).toHaveCount(0);
+  });
+}

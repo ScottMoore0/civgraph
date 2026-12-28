@@ -4,7 +4,7 @@
  "kinds": [
   { "id": "Boundary", "meaning": "areas with edges", "section": "boundaries", "sectionLabel": "Boundaries", "icon": "land-divisions", "filterLabel": "Boundaries",
     "shelfNames": { "people-and-places": "Census & Statistical Areas" },
-    "mergedShelves": { "environment": { "name": "Environment", "shelves": ["local-services-and-amenities", "environment-and-land-use", "earth-and-terrain"] } } },
+    "mergedShelves": { "environment": { "name": "Environment", "shelves": ["local-services-and-amenities", "environment-and-land-use", "earth-and-terrain"], "before": "water" } } },
   { "id": "Places", "meaning": "places and routes (points and lines)", "section": "places", "sectionLabel": "Places", "icon": "route", "filterLabel": "Places" },
   { "id": "Statistics", "meaning": "figures mapped onto areas", "section": "statistics", "sectionLabel": "Statistics", "icon": "chart-column", "filterLabel": "Statistics" },
   { "id": "Historic", "meaning": "scanned images of printed map sheets (historic editions), and continuous surfaces drawn as images and 3D scans (Surfaces & Scans, Phelim Birch 15 Nov 2026; owner, 18 Dec 2026), shown as a section of their own, labelled Scanned (the section id historic is kept, so its addresses still answer)", "section": "historic", "sectionLabel": "Scanned", "icon": "historic-maps", "flat": true }

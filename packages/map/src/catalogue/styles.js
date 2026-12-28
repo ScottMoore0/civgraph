@@ -245,8 +245,6 @@ export const CATALOGUE_CSS = `
 [data-map-sources] .cn-about__sources { margin: 0; }
 [data-map-sources] .catalogue-detail__ref { font-size: 12.5px; }
 [data-map-sources] a { color: var(--link); overflow-wrap: anywhere; }
-.cn-row-sources { margin: 0 0 8px; font-size: 13px; }
-.cn-row-sources > summary { cursor: pointer; font-weight: 600; }
 .cn-about--map { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cn-line, var(--color-border)); }
 .cn-about__loading { margin: 8px 0 0; font-size: 12.5px; color: var(--cn-muted, var(--color-text-muted)); }
 /* A map's own description, at the head of its facts in the opened row (view-maps.js mapDescriptionHtml). */
