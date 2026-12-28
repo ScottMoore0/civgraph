@@ -21,6 +21,11 @@ export const STATISTIC_NOTE_TEXT = Object.freeze({
   noReturn: 'No return',
   ageNotKnown: 'Age not known',
   againstPrinted: 'Against the printed county figures',
+  censusDate: 'Census date',
+  figuresFrom: 'Figures from',
+  kitchens: 'Kitchens counted',
+  ages: 'Ages',
+  notCounted: 'Not counted',
 });
 
 /** @typedef {keyof typeof STATISTIC_NOTE_TEXT} NoteWord */

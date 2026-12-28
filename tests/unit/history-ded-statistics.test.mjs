@@ -23,7 +23,7 @@ const once = (rows) => [...new Map(rows.map((r) => [JSON.stringify({ ...r, ...Ob
 const sum = (rows, column) => rows.reduce((total, row) => total + Number(row[column]), 0);
 
 test('every statistic names columns its CSV has, and says how boundaries were treated', () => {
-  assert.equal(entries.length, 22);
+  assert.equal(entries.length, 32);
   for (const entry of entries) {
     const { header } = parseCsv(read(entry.csv));
     for (const column of [entry.valueColumn, ...entry.tableColumns, ...entry.parts.map((p) => p.csvKeyColumn)]) assert.ok(header.includes(column), `${entry.id}: no column ${column}`);
@@ -54,12 +54,106 @@ for (const [year, [drawn, off]] of Object.entries(DRAWN)) {
   });
 }
 
+test('the share of women is one series, 1936 to 1991, from the printed men and women of the same divisions', () => {
+  // Those of 1951, 1961 and 1971 are on the maps of the whole island.
+  const island = JSON.parse(read('data/database/data-entries/island-deds.json')).dataEntries;
+  const own = [...entries, ...island].filter((e) => e.topic === 'female-share-historic' && e.year > 1926).sort((a, b) => a.year - b.year);
+  assert.deepEqual(own.map((e) => e.year), Object.keys(DRAWN).map(Number));
+  assert.equal(new Set(own.map((e) => JSON.stringify([e.topicLabel, e.breaks, e.domain]))).size, 1);
+  for (const { csv, year } of own) {
+    const rows = parseCsv(read(csv)).rows;
+    const same = [...PROVINCES.map((p) => `fid_${p}`), 'Geography', 'District', 'County', `Population_${year}`, `Males_${year}`, `Females_${year}`, 'Page'];
+    const line = (r) => same.map((c) => r[c]).join('|');
+    assert.deepEqual(rows.map(line), rowsOf(year).map(line));
+    for (const r of rows) if (Number(r[`Population_${year}`])) assert.ok(Math.abs(Number(r[`Females_pct_${year}`]) - 100 * r[`Females_${year}`] / r[`Population_${year}`]) < 0.0501, r.Geography);
+  }
+});
+
+test('religion by DED in 1936: the persons of Volume 1, the State totals of Volume 3, and one figure worked out', () => {
+  const own = entries.filter((e) => e.theme === 'religion');
+  assert.deepEqual(own.map((e) => e.valueColumn), ['Catholic_pct', 'ChurchOfIreland_pct', 'Presbyterian_pct']);
+  const rows = parseCsv(read(own[0].csv)).rows;
+  const key = (r) => [...PROVINCES.map((p) => r[`fid_${p}`]), r.Geography, r.District, r.County, r.Population_1936].join('|');
+  assert.deepEqual(rows.map(key), rowsOf(1936).map(key));
+  // The State's figures in Table 10 of the same volume, by constituency, which was read separately.
+  assert.deepEqual(['Catholic', 'ChurchOfIreland', 'Methodist'].map((c) => sum(rows, c)), [2773920, 145030, 9649]);
+  const parts = ['ChurchOfIreland', 'Presbyterian', 'Methodist', 'Others'];
+  const columns = ['Catholic', 'Other_religions', 'Other_religions_males', 'Other_religions_females', ...parts];
+  const unread = rows.flatMap((r) => columns.filter((c) => r[c] === '').map((c) => `${r.Geography}: ${c}`));
+  assert.deepEqual(unread, ['Cullenwaine: Others', 'Clenor: Others', 'Doneraile: Others', 'Kilmeena: Other_religions_females', 'Fairymount: Other_religions_females', 'Tulsk: Other_religions']);
+  // Its nine people of other religions are all Church of Ireland. No area of the maps is blank.
+  const leighlin = rows.find((r) => r.Geography === 'Old Leighlin');
+  assert.deepEqual([leighlin.Other_religions, leighlin.ChurchOfIreland, leighlin.Presbyterian, leighlin.Presbyterian_pct], ['9', '9', '0', '0.0']);
+  assert.deepEqual(own.map((e) => e.noteFields), [undefined, undefined, [['calculated', 'Old Leighlin']]]);
+  for (const r of rows) for (const { valueColumn } of own) assert.notEqual(r[valueColumn], '', r.Geography);
+  for (const r of rows.filter((row) => columns.every((c) => row[c] !== ''))) {
+    assert.equal(Number(r.Catholic) + Number(r.Other_religions), Number(r.Population_1936), r.Geography);
+    assert.equal(Number(r.Other_religions_males) + Number(r.Other_religions_females), Number(r.Other_religions), r.Geography);
+    assert.equal(sum([r], 'ChurchOfIreland') + sum([r], 'Presbyterian') + sum([r], 'Methodist') + sum([r], 'Others'), Number(r.Other_religions), r.Geography);
+  }
+});
+
+test('a figure for several divisions together has the area of them all, not of one', () => {
+  // Bray's four had the area of Bray No 1 alone in 1966 and 1971, and eight times the density.
+  const acres = (r) => Number(r.Acres || Number(r.Hectares) * 2.4710538);
+  const years = Object.keys(DRAWN).map(Number);
+  const place = (r) => `${r.District}|${r.County}`;
+  let checked = 0;
+  for (const year of years) {
+    const rows = rowsOf(year);
+    const shared = rows.filter((r) => rows.some((o) => o !== r && o.Geography === r.Geography && place(o) === place(r)));
+    for (const r of once(shared)) {
+      const before = years.filter((y) => y < year).map((y) => once(rowsOf(y)).filter((o) => place(o) === place(r)));
+      // A division on two shapes of the map (Rathcooney) has its own area on both.
+      const largest = Math.max(0, ...before.flat().filter((o) => o.Geography !== r.Geography).map(acres));
+      const total = sum(once(rows.filter((o) => place(o) === place(r))).map((o) => ({ acres: acres(o) })), 'acres');
+      const wasTotal = Math.max(0, ...before.map((own) => own.reduce((all, o) => all + acres(o), 0)));
+      if (/together|added areas/.test(r.Geography)) assert.ok(acres(r) > largest, `${year} ${r.Geography}: ${acres(r)} acres, and one division had ${largest}`);
+      assert.ok(total > 0.9 * wasTotal, `${year} ${r.District}: ${total} acres, and it had ${wasTotal}`);
+      assert.ok(Math.abs(Number(r[`Population_${year}`]) / (acres(r) * 0.0040468564) - Number(r.People_per_km2)) <= 0.005 * Number(r.People_per_km2), `${year} ${r.Geography}: density`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked >= 18, `${checked} shared figures checked`);
+  for (const [year, density] of [[1966, '2757.5'], [1971, '3141.4']]) {
+    const bray = rowsOf(year).filter((r) => r.District === 'Bray Urban District');
+    assert.deepEqual(bray.map((r) => [r.Acres, r.People_per_km2]), Array(4).fill(['1138', density]));
+  }
+});
+
 test('Rathcooney, one division in the book and two parts on the map of 1957, has its figure on both', () => {
   for (const [year, people] of [[1956, '2550'], [1961, '2490']]) {
     const rows = rowsOf(year).filter((r) => r.Geography === 'Rathcooney');
     assert.deepEqual(rows.map((r) => [r.fid_munster, r[`Population_${year}`], r.District]), [['90', people, 'Cork Rural District'], ['1081', people, 'Cork Rural District']]);
     assert.ok(!entries.some((e) => e.year === year && /Cork/.test(e.legendNote)), 'the note is about towns whose divisions share a figure');
   }
+});
+
+// The districts whose printed total is not the sum of their divisions: [county, district, printed, sum].
+const ACRES_DIFFER = {
+  // Enniskillen No 2's total is a misprint, as the county's 467,162 shows.
+  1951: [['Cavan', 'Enniskillen Rural District', 40506, 40508]],
+  // The wards of Dublin are measured from the map: the census prints the city's acres alone.
+  1971: [['Dublin', 'Dublin City', 28519, 28889]],
+  // Howth Rural (6 acres, no people) has no row.
+  1961: [['Dublin', 'Dublin North Rural District', 23789, 23783]],
+  1966: [['Dublin', 'Dublin North Rural District', 23789, 23783]],
+};
+for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
+  test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
+    const { districts } = JSON.parse(read(`tests/fixtures/census-${year}-printed-totals.json`));
+    const acres = new Map();
+    for (const r of once(rowsOf(year))) acres.set(`${r.County}|${r.District}`, (acres.get(`${r.County}|${r.District}`) || 0) + Number(r.Acres));
+    assert.equal(acres.size, districts.length);
+    const found = districts.map(([county, district, printed]) => [county, district, printed, acres.get(`${county}|${district}`)]);
+    assert.deepEqual(found.filter(([, , printed, total]) => printed !== total), differ);
+    for (const r of rowsOf(year)) assert.ok(Math.abs(Number(r[`Population_${year}`]) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
+  });
+}
+
+test('a figure the census misprints is corrected, with the printed one in Note', () => {
+  // The district's 147,102 acres, and every other census, give Owenbrin 11,183.
+  assert.deepEqual(rowsOf(1971).filter((r) => r.Note).map((r) => [r.Geography, r.Acres, r.Note]), [['Owenbrin', '11183', 'Printed in Table 11: 1,183']]);
 });
 
 test('the books of 1986 and 1991 agree on every division they both count', () => {
@@ -108,4 +202,15 @@ test('the row numbers still name the same DEDs in the map files', () => {
     }
   }
   assert.ok(checked >= 8, `${checked} map files checked`);
+});
+
+test('divisions that share one printed figure name each other in the tables of women, so that each figure can be counted once', () => {
+  for (const { csv, year } of entries.filter((e) => e.topic === 'female-share-historic')) {
+    const rows = parseCsv(read(csv)).rows;
+    const together = new Map();
+    for (const r of rows) together.set(`${r.Geography}|${r.District}`, [...(together.get(`${r.Geography}|${r.District}`) || []), r]);
+    for (const members of together.values()) {
+      for (const r of members) assert.equal(r.Shared_with ? r.Shared_with.split(', ').length : 0, members.length - 1, `${year} ${r.Geography}`);
+    }
+  }
 });

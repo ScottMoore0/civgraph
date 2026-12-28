@@ -364,8 +364,9 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-roi-1950",
-   "csv": "data/census/derived/roi-1951-ded.csv",
+   "csv": "data/census/derived/roi-1951-ded-2026-12-28.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1951",
    "jurisdiction": "roi",
@@ -447,7 +448,7 @@
     }
    },
    "geography": "eds-roi-1950",
-   "csv": "data/census/derived/roi-1951-ded.csv",
+   "csv": "data/census/derived/roi-1951-ded-2026-12-28.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1951",
    "jurisdiction": "roi",
@@ -693,8 +694,9 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-roi-1957",
-   "csv": "data/census/derived/roi-1961-ded-2026-12-28.csv",
+   "csv": "data/census/derived/roi-1961-ded-2026-12-28-2.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1961",
    "jurisdiction": "roi",
@@ -776,7 +778,7 @@
     }
    },
    "geography": "eds-roi-1957",
-   "csv": "data/census/derived/roi-1961-ded-2026-12-28.csv",
+   "csv": "data/census/derived/roi-1961-ded-2026-12-28-2.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1961",
    "jurisdiction": "roi",
@@ -857,8 +859,9 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-roi-1966",
-   "csv": "data/census/derived/roi-1966-ded.csv",
+   "csv": "data/census/derived/roi-1966-ded-2026-12-28-2.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1966",
    "jurisdiction": "roi",
@@ -939,8 +942,9 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-roi-1966",
-   "csv": "data/census/derived/roi-1966-ded.csv",
+   "csv": "data/census/derived/roi-1966-ded-2026-12-28-2.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1966",
    "jurisdiction": "roi",
@@ -1022,8 +1026,9 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-1971",
-   "csv": "data/census/derived/roi-1971-ded.csv",
+   "csv": "data/census/derived/roi-1971-ded-2026-12-28-2.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1971",
    "jurisdiction": "roi",
@@ -1104,8 +1109,9 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-1971",
-   "csv": "data/census/derived/roi-1971-ded.csv",
+   "csv": "data/census/derived/roi-1971-ded-2026-12-28-2.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1971",
    "jurisdiction": "roi",
@@ -1804,6 +1810,890 @@
     30
    ],
    "legendNote": "Both figures are from the 1991 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1936-roman-catholics-historic-ded",
+   "type": "data-entry",
+   "name": "Roman Catholics 1936 (by District Electoral Division)",
+   "slug": "roi-1936-roman-catholics-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Catholic",
+    "Population_1936",
+    "Page",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "ded",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1936, Volume 3, Part 1, Table 12: religions in each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume3/C_1936_VOL_3_Pt1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1936",
+   "csv": "data/census/derived/roi-1936-ded-religion.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1936",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1936 Volume 3 Part 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1936",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1921",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1936,
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Population_1936",
+    "label": "people"
+   }
+  },
+  {
+   "id": "roi-1936-church-of-ireland-historic-ded",
+   "type": "data-entry",
+   "name": "Church of Ireland 1936 (by District Electoral Division)",
+   "slug": "roi-1936-church-of-ireland-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "ChurchOfIreland",
+    "Population_1936",
+    "Page",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "ded",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1936, Volume 3, Part 1, Table 12: religions in each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume3/C_1936_VOL_3_Pt1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1936",
+   "csv": "data/census/derived/roi-1936-ded-religion.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1936",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1936 Volume 3 Part 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1936",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1921",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1936,
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Population_1936",
+    "label": "people"
+   },
+   "legendNote": "The census calls them Protestant Episcopalians."
+  },
+  {
+   "id": "roi-1936-presbyterians-historic-ded",
+   "type": "data-entry",
+   "name": "Presbyterians 1936 (by District Electoral Division)",
+   "slug": "roi-1936-presbyterians-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Presbyterian",
+    "Population_1936",
+    "Page",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "ded",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1936, Volume 3, Part 1, Table 12: religions in each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume3/C_1936_VOL_3_Pt1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1936",
+   "csv": "data/census/derived/roi-1936-ded-religion.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1936",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1936 Volume 3 Part 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1936",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1921",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1936,
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Population_1936",
+    "label": "people"
+   },
+   "noteFields": [
+    [
+     "calculated",
+     "Old Leighlin"
+    ]
+   ]
+  },
+  {
+   "id": "roi-1936-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1936 (by District Electoral Division)",
+   "slug": "roi-1936-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1936",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Males_1936",
+    "Females_1936",
+    "Population_1936",
+    "Page",
+    "Females_pct_1936"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1936, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1936",
+   "csv": "data/census/derived/roi-1936-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1936",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1936 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1936",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1921",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1936,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1936",
+   "denominator": {
+    "column": "Population_1936",
+    "label": "people"
+   }
+  },
+  {
+   "id": "roi-1946-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1946 (by District Electoral Division)",
+   "slug": "roi-1946-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1946",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1946",
+    "Females_1946",
+    "Population_1946",
+    "Page",
+    "Females_pct_1946"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1946"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1946, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1946",
+   "csv": "data/census/derived/roi-1946-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1946",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1946 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1946",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1944",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1946,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1946",
+   "denominator": {
+    "column": "Population_1946",
+    "label": "people"
+   },
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1956-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1956 (by District Electoral Division)",
+   "slug": "roi-1956-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1956",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1956",
+    "Females_1956",
+    "Population_1956",
+    "Page",
+    "Females_pct_1956"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1956"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1956, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1956results/volume1/C_1956_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1954",
+   "csv": "data/census/derived/roi-1956-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1956",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1956 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1954",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1956,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1956",
+   "denominator": {
+    "column": "Population_1956",
+    "label": "people"
+   },
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "roi-1966-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1966 (by District Electoral Division)",
+   "slug": "roi-1966-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1966",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1966",
+    "Females_1966",
+    "Population_1966",
+    "Page",
+    "Females_pct_1966"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1966"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1966, Volume 1, Table 11: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1966results/volume1/C_1966_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1966",
+   "csv": "data/census/derived/roi-1966-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1966",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1966 Volume 1 Table 11",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1963",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1966",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1966,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1966",
+   "denominator": {
+    "column": "Population_1966",
+    "label": "people"
+   },
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "roi-1981-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1981 (by District Electoral Division)",
+   "slug": "roi-1981-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1981",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1981",
+    "Females_1981",
+    "Population_1981",
+    "Page",
+    "Females_pct_1981"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1981"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1981, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1981results/volume1/C_1981_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1980",
+   "csv": "data/census/derived/roi-1981-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1981",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1981 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1979",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1980",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1981,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1981",
+   "denominator": {
+    "column": "Population_1981",
+    "label": "people"
+   },
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Drogheda, Dundalk and Wexford have one figure each, and so do the areas added to Waterford City."
+  },
+  {
+   "id": "roi-1986-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1986 (by District Electoral Division)",
+   "slug": "roi-1986-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1986",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1986",
+    "Females_1986",
+    "Population_1986",
+    "Page",
+    "Females_pct_1986"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1986"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1986, Volume 1, Table 12: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1986results/volume1/C_1986_V1_T12.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1986-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1986 Volume 1 Table 12",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1986,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1986",
+   "denominator": {
+    "column": "Population_1986",
+    "label": "people"
+   },
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
+  },
+  {
+   "id": "roi-1991-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1991 (by District Electoral Division)",
+   "slug": "roi-1991-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1991",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1991",
+    "Females_1991",
+    "Population_1991",
+    "Page",
+    "Females_pct_1991"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1991"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1991, Volume 1, Table 13: population and area of each District Electoral Division",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1991results/volume1/C1991_V1_T13.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1986",
+   "csv": "data/census/derived/roi-1991-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1986",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "1991 Volume 1 Table 13",
+   "parts": [
+    {
+     "geography": "eds-connacht-1986",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1986",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1983",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1991,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1991",
+   "denominator": {
+    "column": "Population_1991",
+    "label": "people"
+   },
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Drogheda, Dundalk and Wexford have one figure each."
   }
  ]
 }

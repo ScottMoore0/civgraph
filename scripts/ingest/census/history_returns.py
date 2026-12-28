@@ -257,10 +257,10 @@ def statistic(slug, name, value, label, year, columns, words, topic, theme, unit
         **({'numeratorColumn': of[0], 'denominator': {'column': of[1], 'label': of[2]}} if of else {}), **rest)
 
 
-def percent(slug, name, column, total, label, year, words, topic, theme, breaks, counted):
+def percent(slug, name, column, total, label, year, words, topic, theme, breaks, counted, **rest):
     """A share of people: its count, total and percentage columns follow from the count's name."""
     count, whole_ = f'{column}_{year}', f'{total}_{year}'
-    return statistic(slug, f'{name} {year}', f'{column}_pct_{year}', label, year, [count, whole_], words, topic, theme, 'percent', [0, 100], breaks, (count, whole_, counted))
+    return statistic(slug, f'{name} {year}', f'{column}_pct_{year}', label, year, [count, whole_], words, topic, theme, 'percent', [0, 100], breaks, (count, whole_, counted), **rest)
 
 
 def statistics():
@@ -270,7 +270,7 @@ def statistics():
     out = [percent('irish-speakers', 'Irish speakers', 'Irish_speakers', 'People', f'Irish speakers {y} (%)', y, irish, ('irish-speakers-returns', 'Irish speakers (census returns)'), 'language', [2, 5, 10, 25, 50, 75], 'people') for y in YEARS]
     out.append(statistic('irish-speakers-change', 'Change in Irish speakers 1901 to 1911', 'Irish_speakers_change_points', 'Change 1901 to 1911 (percentage points)', None, [f'Irish_speakers_pct_{y}' for y in YEARS], irish,
                          ('irish-speakers-returns-change', 'Change in Irish speakers (census returns)'), 'language', 'change', [-100, 100], [-20, -10, -5, 0, 5, 10]))
-    out.append(percent('cannot-read', 'People who could not read', 'Cannot_read', 'Aged_9_and_over', 'Cannot read (%)', 1901, ['illiteracy', 'literacy', 'education'], ('cannot-read-or-write-returns', 'People who cannot read or write (census returns)'), 'education', [4, 6, 8, 10, 15, 25], 'people aged 9 and over'))
+    out.append(percent('cannot-read', 'People who could not read', 'Cannot_read', 'Aged_9_and_over', 'Cannot read (%)', 1901, ['illiteracy', 'literacy', 'education'], ('cannot-read-or-write-returns', 'People who cannot read or write (census returns)'), 'education', [4, 6, 8, 10, 15, 25], 'people aged 9 and over', noteFields=[['ages', '9 and over']]))
     for (column, _), slug, name, breaks in zip(FAITHS, ('roman-catholics', 'church-of-ireland', 'presbyterians'), ('Roman Catholics', 'Church of Ireland', 'Presbyterians'), ([10, 25, 50, 75, 90, 95, 99], [1, 5, 10, 20, 30, 50], [1, 5, 10, 25, 50, 75])):
         out.append(percent(slug, name, column, 'Religion_answered', CHURCH_OF_IRELAND if slug == 'church-of-ireland' else f'{name} (%)', 1901, ['religion', name.lower()], (f'{slug}-returns', f'{name} (census returns)'), 'religion', breaks, 'people whose religion is known'))
     for y in YEARS:

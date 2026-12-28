@@ -1254,7 +1254,13 @@
    "denominator": {
     "column": "Aged_9_and_over",
     "label": "people aged 9 and over"
-   }
+   },
+   "noteFields": [
+    [
+     "ages",
+     "9 and over"
+    ]
+   ]
   },
   {
    "id": "ireland-1911-one-room-homes-ded",
@@ -1380,6 +1386,7 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
+   "hidden": true,
    "geography": "eds-1926",
    "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
    "joinKey": "civ_fid",

@@ -1,0 +1,419 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1901-roman-catholics-westminster",
+   "type": "data-entry",
+   "name": "Roman Catholics 1901 (by Westminster constituency)",
+   "slug": "ireland-1901-roman-catholics-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1901-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "Table XXXIV",
+   "year": 1901,
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "source": {
+    "title": "Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies; Limerick, University of Southampton copy)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "tableColumns": [
+    "Geography",
+    "Population_1901",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Page",
+    "Catholic_pct"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "religion",
+    "roman catholics",
+    "all-island",
+    "1901"
+   ],
+   "noteFields": [
+    [
+     "boundaries",
+     "1885"
+    ]
+   ],
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Population_1901",
+    "label": "people"
+   }
+  },
+  {
+   "id": "ireland-1901-church-of-ireland-westminster",
+   "type": "data-entry",
+   "name": "Church of Ireland 1901 (by Westminster constituency)",
+   "slug": "ireland-1901-church-of-ireland-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1901-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "Table XXXIV",
+   "year": 1901,
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "source": {
+    "title": "Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies; Limerick, University of Southampton copy)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "tableColumns": [
+    "Geography",
+    "Population_1901",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Page",
+    "ChurchOfIreland_pct"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "religion",
+    "church of ireland",
+    "all-island",
+    "1901"
+   ],
+   "noteFields": [
+    [
+     "boundaries",
+     "1885"
+    ]
+   ],
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Population_1901",
+    "label": "people"
+   }
+  },
+  {
+   "id": "ireland-1901-presbyterians-westminster",
+   "type": "data-entry",
+   "name": "Presbyterians 1901 (by Westminster constituency)",
+   "slug": "ireland-1901-presbyterians-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1901-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "Table XXXIV",
+   "year": 1901,
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "source": {
+    "title": "Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies; Limerick, University of Southampton copy)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "tableColumns": [
+    "Geography",
+    "Population_1901",
+    "Catholic",
+    "ChurchOfIreland",
+    "Presbyterian",
+    "Methodist",
+    "OtherReligion",
+    "Page",
+    "Presbyterian_pct"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "religion",
+    "presbyterians",
+    "all-island",
+    "1901"
+   ],
+   "noteFields": [
+    [
+     "boundaries",
+     "1885"
+    ]
+   ],
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Population_1901",
+    "label": "people"
+   }
+  },
+  {
+   "id": "ireland-1901-cannot-read-or-write-westminster",
+   "type": "data-entry",
+   "name": "People who could not read or write 1901 (by Westminster constituency)",
+   "slug": "ireland-1901-cannot-read-or-write-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1901-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "Table XXXIV",
+   "year": 1901,
+   "valueColumn": "Cannot_read_or_write_pct",
+   "valueLabel": "Cannot read or write (%)",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "source": {
+    "title": "Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies; Limerick, University of Southampton copy)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "tableColumns": [
+    "Geography",
+    "Cannot_read_or_write",
+    "Aged_5_and_over",
+    "Page",
+    "Cannot_read_or_write_pct"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "illiteracy",
+    "literacy",
+    "education",
+    "all-island",
+    "1901"
+   ],
+   "noteFields": [
+    [
+     "boundaries",
+     "1885"
+    ],
+    [
+     "ages",
+     "5 and over"
+    ]
+   ],
+   "topic": "cannot-read-or-write",
+   "topicLabel": "People who cannot read or write",
+   "theme": "education",
+   "unit": "percent",
+   "domain": [
+    0,
+    62
+   ],
+   "breaks": [
+    4,
+    6,
+    8,
+    10,
+    15,
+    25
+   ],
+   "numeratorColumn": "Cannot_read_or_write",
+   "denominator": {
+    "column": "Aged_5_and_over",
+    "label": "people aged 5 and over"
+   }
+  },
+  {
+   "id": "ireland-1901-people-per-seat-westminster",
+   "type": "data-entry",
+   "name": "People per seat 1901 (by Westminster constituency)",
+   "slug": "ireland-1901-people-per-seat-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/ireland-1901-westminster-constituency.csv",
+   "joinKey": "C1885",
+   "csvKeyColumn": "Constituency",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "Table XXXIV",
+   "year": 1901,
+   "valueColumn": "People_per_seat_calculated",
+   "valueLabel": "People per seat (calculated by Civgraph)",
+   "logarithmic": false,
+   "ramp": "viridis",
+   "source": {
+    "title": "Census of Ireland, 1901, county books, Table XXXIV (Central Statistics Office copies; Limerick, University of Southampton copy)",
+    "url": "https://archive.org/details/civgraph-cso-historical-reports",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "tableColumns": [
+    "Geography",
+    "Population_1901",
+    "Members",
+    "Page",
+    "People_per_seat_calculated"
+   ],
+   "columnLabels": {
+    "Members": "Seats",
+    "People_per_seat_calculated": "People per seat (calculated by Civgraph)",
+    "Page": "Page in the county report"
+   },
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "constituency",
+    "westminster",
+    "population",
+    "seats",
+    "representation",
+    "all-island",
+    "1901"
+   ],
+   "noteFields": [
+    [
+     "boundaries",
+     "1885"
+    ]
+   ],
+   "topic": "people-per-seat",
+   "topicLabel": "People per seat",
+   "theme": "population",
+   "unit": "count",
+   "domain": [
+    10000,
+    125000
+   ],
+   "breaks": [
+    30000,
+    35000,
+    40000,
+    45000,
+    50000,
+    55000,
+    60000
+   ]
+  }
+ ]
+}

@@ -6,13 +6,20 @@ from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history.json'
 CC_BY = {'name': 'Creative Commons Attribution 4.0 International', 'short': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/'}
+FEMALE_SHARE = 'Female population share (early censuses)'  # one series, 1926 to 1991
+
+
+# The Republic's statistics that the whole island's took in (island-deds.json, which is built from them): kept as its parts
+# but not shown, and their old addresses open the island's (ISLAND_STATISTIC_IDS, packages/core/src/layer-renames.mjs).
+IN_THE_ISLANDS = {*(f'roi-{years}-population-change-ded' for years in ('1911-1926', '1961-1966', '1966-1971')),
+                  *(f'roi-{year}-population-density-ded' for year in (1926, 1951, 1961, 1966, 1971)), 'roi-1926-female-share-ded'}
 
 
 def entry(id, name, *, value, label, columns, keywords, source, **rest):
     return {
         'id': id, 'type': 'data-entry', 'name': name, 'slug': id, 'category': 'data-population', 'description': '',
         'valueColumn': value, 'valueLabel': label, 'logarithmic': False, 'tableColumns': columns,
-        'keywords': ['census', 'historic', 'data', *keywords], 'source': source, **rest}
+        'keywords': ['census', 'historic', 'data', *keywords], 'source': source, **({'hidden': True} if id in IN_THE_ISLANDS else {}), **rest}
 
 
 # ---- Counties, 1841 to 2021/2022 -----------------------------------------------------------------------------
@@ -120,7 +127,7 @@ def deds_1911():
         one('ireland-1911-cannot-read-or-write-ded', 'People who could not read or write 1911', 'Cannot_read_or_write_pct', 'Cannot read or write (%)',
             ['Cannot_read_or_write', 'Aged_9_and_over'], ['illiteracy', 'literacy', 'education', '1911'], {'HCA09': 'religion and literacy'}, year=1911,
             topic='cannot-read-or-write', topicLabel='People who cannot read or write', theme='education', unit='percent', ramp='viridis', domain=[0, 62],
-            breaks=[4, 6, 8, 10, 15, 25], numeratorColumn='Cannot_read_or_write', denominator={'column': 'Aged_9_and_over', 'label': 'people aged 9 and over'}),
+            breaks=[4, 6, 8, 10, 15, 25], numeratorColumn='Cannot_read_or_write', denominator={'column': 'Aged_9_and_over', 'label': 'people aged 9 and over'}, noteFields=[['ages', '9 and over']]),
         one('ireland-1911-one-room-homes-ded', 'People living in one-room homes 1911', 'People_in_one_room_homes_pct', 'In one-room homes (%)',
             ['One_room_homes', 'People_in_one_room_homes', 'Population_1911'], ['housing', 'tenements', 'overcrowding', '1911'], {'HCA13': 'tenements of one room by occupants'},
             year=1911, topic='one-room-homes', topicLabel='People living in one-room homes', theme='housing', unit='percent', ramp='viridis', domain=[0, 41],

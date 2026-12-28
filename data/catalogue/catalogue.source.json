@@ -955,7 +955,8 @@
        "rows": [
         "census-statistics-crowded-persons-per-room",
         "census-statistics-most-common-persons-per-room",
-        "census-statistics-rooms-per-household"
+        "census-statistics-rooms-per-household",
+        "census-statistics-rooms-per-person"
        ]
       },
       {
@@ -1773,6 +1774,13 @@
       "family size"
      ],
      "show": "average"
+    },
+    {
+     "topic": "rooms-per-person",
+     "words": [
+      "housing",
+      "overcrowding"
+     ]
     },
     {
      "topic": "one-person-households",
@@ -3097,6 +3105,12 @@
      "type": "DED 1936",
      "name": "Electoral division",
      "official": "District Electoral Divisions 1936",
+     "size": 3
+    },
+    {
+     "type": "DED 1937",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1937",
      "size": 3
     },
     {
@@ -7829,6 +7843,51 @@
    "id": "deds-ni-1926",
    "why": "Owner, 2026-12-08: the same 701 divisions, shape for shape, as the map of 24 Jun 1925, which stands for the 1926 Census too.",
    "to": "ded-1925-06-24"
+  },
+  {
+   "id": "roi-1911-1926-population-change-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1911-1926-population-change-ded"
+  },
+  {
+   "id": "roi-1961-1966-population-change-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1961-1966-population-change-ded"
+  },
+  {
+   "id": "roi-1966-1971-population-change-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1966-1971-population-change-ded"
+  },
+  {
+   "id": "roi-1926-population-density-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1926-population-density-ded"
+  },
+  {
+   "id": "roi-1951-population-density-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1951-population-density-ded"
+  },
+  {
+   "id": "roi-1961-population-density-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1961-population-density-ded"
+  },
+  {
+   "id": "roi-1966-population-density-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1966-population-density-ded"
+  },
+  {
+   "id": "roi-1971-population-density-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1971-population-density-ded"
+  },
+  {
+   "id": "roi-1926-female-share-ded",
+   "why": "Owner, 2026-12-26: keep the fuller map and send the old address to it. The map of the whole island has the same figures and Northern Ireland's beside them.",
+   "to": "ireland-1926-female-share-ded"
   },
   {
    "id": "roi-lea-cso-2022",

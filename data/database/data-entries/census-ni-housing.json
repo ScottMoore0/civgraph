@@ -1,0 +1,901 @@
+{
+ "dataEntries": [
+  {
+   "id": "ni-1926-rooms-per-person-ded",
+   "type": "data-entry",
+   "name": "Rooms per person 1926 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1926-rooms-per-person-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1925-06-24",
+   "csv": "data/census/derived/ni-1926-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Rooms_per_person",
+   "valueLabel": "Rooms per person",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "County",
+    "Private_families",
+    "People_in_private_families",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1926",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1926 County Reports Table 5",
+   "year": 1926,
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    3
+   ],
+   "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“including bedrooms and kitchens, but excluding sculleries (i.e., rooms used only for washing, cleaning, or cooking)” (General Report, p. xix)"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1937-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1937 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1937-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1935-06-26",
+   "csv": "data/census/derived/ni-1937-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Population_1937",
+    "Acres",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population density",
+    "ded",
+    "1937"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1937",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1937 County Reports Table 4",
+   "year": 1937,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1926-1937-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1926 to 1937 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1926-1937-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1935-06-26",
+   "csv": "data/census/derived/ni-1937-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Change_1926_1937_pct",
+   "valueLabel": "Change 1926 to 1937 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Population_1926",
+    "Population_1937",
+    "Page",
+    "Change_1926_1937_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "1926",
+    "ded",
+    "1937"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1937",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1937 County Reports Table 4",
+   "period": "1926–1937",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
+   ],
+   "legendNote": "Both figures are from the 1937 census, for the same boundaries."
+  },
+  {
+   "id": "ni-1937-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1937 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1937-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1935-06-26",
+   "csv": "data/census/derived/ni-1937-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Female_pct",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Males",
+    "Females",
+    "Population_1937",
+    "Page",
+    "Female_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1937"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1937",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1937 County Reports Table 4",
+   "year": 1937,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females",
+   "denominator": {
+    "column": "Population_1937",
+    "label": "people"
+   },
+   "noteFields": [
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1937-rooms-per-person-ded",
+   "type": "data-entry",
+   "name": "Rooms per person 1937 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1937-rooms-per-person-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1935-06-26",
+   "csv": "data/census/derived/ni-1937-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Rooms_per_person",
+   "valueLabel": "Rooms per person",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Private_families",
+    "People_in_private_families",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ded",
+    "1937"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1937, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1937",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1937 County Reports Table 4",
+   "year": 1937,
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    3
+   ],
+   "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“including bedrooms and kitchens, but excluding sculleries (i.e., rooms used only for washing, cleaning, or cooking)” (General Summary, p. iv)"
+    ],
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1937-1951-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1937 to 1951 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1937-1951-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1950-04-01",
+   "csv": "data/census/derived/ni-1951-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Change_1937_1951_pct",
+   "valueLabel": "Change 1937 to 1951 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Population_1937",
+    "Population_1951",
+    "Page",
+    "Change_1937_1951_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "1937",
+    "ded",
+    "1951"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1951",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1951 County Reports Table 4",
+   "period": "1937–1951",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "77 of 703 divisions, 17% of people"
+    ],
+    [
+     "blank",
+     "1 of 626 divisions: Moybane (print not clear)"
+    ]
+   ],
+   "legendNote": "Both figures are from the 1951 census, for the same boundaries."
+  },
+  {
+   "id": "ni-1951-rooms-per-person-ded",
+   "type": "data-entry",
+   "name": "Rooms per person 1951 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1951-rooms-per-person-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1950-04-01",
+   "csv": "data/census/derived/ni-1951-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Rooms_per_person",
+   "valueLabel": "Rooms per person",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Private_households",
+    "People_in_private_households",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ded",
+    "1951"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1951",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1951 County Reports Table 4",
+   "year": 1951,
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    3
+   ],
+   "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“including bedrooms and kitchens but excluding sculleries (i.e., compartments used only for washing, cleaning, or cooking)” (General Report, p. xiv)"
+    ],
+    [
+     "notOnMap",
+     "77 of 703 divisions, 17% of people"
+    ],
+    [
+     "blank",
+     "2 of 626 divisions: Faughanvale, Waringstown (print not clear)"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1951-1961-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1951 to 1961 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1951-1961-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1958-04-01",
+   "csv": "data/census/derived/ni-1961-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Change_1951_1961_pct",
+   "valueLabel": "Change 1951 to 1961 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Population_1951",
+    "Population_1961",
+    "Page",
+    "Change_1951_1961_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "1951",
+    "ded",
+    "1961"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1961",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1961 County Reports Table 4",
+   "period": "1951–1961",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "94 of 703 divisions, 28% of people"
+    ]
+   ],
+   "legendNote": "Both figures are from the 1961 census, for the same boundaries."
+  },
+  {
+   "id": "ni-1961-rooms-per-person-ded",
+   "type": "data-entry",
+   "name": "Rooms per person 1961 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1961-rooms-per-person-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1958-04-01",
+   "csv": "data/census/derived/ni-1961-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Rooms_per_person",
+   "valueLabel": "Rooms per person",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Private_households",
+    "People_in_private_households",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ded",
+    "1961"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1961",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1961 County Reports Table 4",
+   "year": 1961,
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    3
+   ],
+   "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“normally used by the household for living, eating or sleeping purposes” (General Report, p. xix)"
+    ],
+    [
+     "notOnMap",
+     "94 of 703 divisions, 28% of people"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1971-rooms-per-person-ded",
+   "type": "data-entry",
+   "name": "Rooms per person 1971 (Northern Ireland, by District Electoral Division)",
+   "slug": "ni-1971-rooms-per-person-ded",
+   "category": "data-population",
+   "description": "",
+   "geography": "ded-1969-04-02",
+   "csv": "data/census/derived/ni-1971-ded.csv",
+   "joinKey": "civ_fid",
+   "csvKeyColumn": "civ_fid",
+   "valueColumn": "Rooms_per_person",
+   "valueLabel": "Rooms per person",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "Shared_with",
+    "Borough_or_district",
+    "County",
+    "Private_households",
+    "People_in_private_households",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ded",
+    "1971"
+   ],
+   "source": {
+    "title": "Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "areaType": "DED 1971",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1971 County Reports Table 4",
+   "year": 1971,
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "unit": "ratio",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    3
+   ],
+   "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“provided they were at least 6 feet wide” (Summary Tables, p. vii)"
+    ],
+    [
+     "notOnMap",
+     "123 of 708 divisions, 40% of people"
+    ],
+    [
+     "blank",
+     "2 of 585 divisions: Glenshesk, Ouley (print not clear)"
+    ]
+   ]
+  },
+  {
+   "id": "ni-1981-household-size-ward1972",
+   "type": "data-entry",
+   "name": "Average household size (Census 1981, by 1972 Ward)",
+   "slug": "ni-1981-household-size-ward1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-1972",
+   "csv": "data/census/derived/ni-1981-housing-ward1972.csv",
+   "joinKey": "W72_ID",
+   "csvKeyColumn": "W72_ID",
+   "valueColumn": "People_per_household",
+   "ramp": "viridis",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "District",
+    "Households",
+    "People_in_households",
+    "Page",
+    "People_per_household"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "1981",
+    "data",
+    "average household size",
+    "ward",
+    "1972"
+   ],
+   "source": {
+    "title": "The Northern Ireland Census 1981, Summary Report, Table 4 (Registrar General Northern Ireland, HMSO, 1983)",
+    "url": "https://www.nisra.gov.uk/publications/1981-census-reports",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
+   "year": 1981,
+   "areaType": "Ward 1972",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1981 Summary Report Table 4",
+   "unit": "ratio",
+   "noteFields": [
+    [
+     "notCounted",
+     "5,971 households (estimate)"
+    ]
+   ],
+   "topic": "household-size",
+   "topicLabel": "Average household size",
+   "theme": "households",
+   "domain": [
+    1.5,
+    5
+   ],
+   "breaks": [
+    2.5,
+    2.75,
+    3,
+    3.25,
+    3.5,
+    4
+   ]
+  },
+  {
+   "id": "ni-1981-rooms-per-person-ward1972",
+   "type": "data-entry",
+   "name": "Rooms per person (Census 1981, by 1972 Ward)",
+   "slug": "ni-1981-rooms-per-person-ward1972",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-1972",
+   "csv": "data/census/derived/ni-1981-housing-ward1972.csv",
+   "joinKey": "W72_ID",
+   "csvKeyColumn": "W72_ID",
+   "valueColumn": "Rooms_per_person",
+   "ramp": "viridis",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "District",
+    "People_in_households",
+    "Rooms",
+    "Page",
+    "Rooms_per_person"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "1981",
+    "data",
+    "rooms",
+    "housing",
+    "overcrowding",
+    "ward",
+    "1972"
+   ],
+   "source": {
+    "title": "The Northern Ireland Census 1981, Summary Report, Table 4 (Registrar General Northern Ireland, HMSO, 1983)",
+    "url": "https://www.nisra.gov.uk/publications/1981-census-reports",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
+   "year": 1981,
+   "areaType": "Ward 1972",
+   "jurisdiction": "ni",
+   "provider": "Registrar General for Northern Ireland",
+   "table": "1981 Summary Report Table 4",
+   "unit": "ratio",
+   "noteFields": [
+    [
+     "kitchens",
+     "Not “less than 2 metres (6 feet 6 inches) wide” (Summary Report, p. x)"
+    ],
+    [
+     "notCounted",
+     "5,971 households (estimate)"
+    ]
+   ],
+   "topic": "rooms-per-person",
+   "topicLabel": "Rooms per person",
+   "theme": "housing",
+   "domain": [
+    0.4,
+    3
+   ],
+   "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.75
+   ]
+  }
+ ]
+}

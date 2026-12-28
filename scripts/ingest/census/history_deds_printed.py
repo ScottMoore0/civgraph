@@ -12,10 +12,21 @@ where the 1991 book gives none and the 1986 book does. Page is the printed page.
 prints it, without its footnote marks and "(pt.)"; a figure for several divisions together carries our own label.
 In 1986 and 1991 a division printed in two parts, one in a town and one outside it, is their sum, and Page gives both pages.
 One digit is unreadable: the females of Howth in 1991, printed 4,7?0; 4,750 is its persons less its males.
-"""
-import json
 
-from history_entries import CC_BY, POPULATION, entry
+roi-1936-ded-religion.csv is Volume 3, Part 1, Table 12 of 1936, the last census to print religion by DED. Its persons are
+those of Volume 1 for every DED. Seven of its figures do not show on the page. Six are blank, none of them on a map. The Presbyterians
+of Old Leighlin are worked out: its nine people of other religions are all Church of Ireland, so there are none.
+
+roi-<year>-ded-sexes.csv is written here from roi-<year>-ded.csv: the printed males and females of each division, and
+the women as a share of its people. The tables give 1979 no sexes. Shared_with names the other divisions that have the same one
+printed figure (census-roi-shared-divisions.txt), which is counted once.
+"""
+import csv
+import io
+import json
+from pathlib import Path
+
+from history_entries import CC_BY, FEMALE_SHARE, POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-deds.json'
@@ -35,8 +46,11 @@ CENSUSES = {
     1991: ('eds-1986', (1986, 1986, 1983, 1963), (1986,), 'census1991results/volume1/C1991_V1_T13.pdf'),
 }
 # A table corrected since it was published has a new name: Custom House A and B of Waterford City had each other's figures (1981);
-# the map of 1957 has Rathcooney in two parts, and the one figure is on a row for each (1956, 1961).
-CORRECTED = {1956: '-2026-12-28', 1961: '-2026-12-28', 1981: '-2026-12-26'}
+# Bray's four divisions, printed together, had the area of Bray No 1 alone (1966, 1971).
+# The acres of some divisions were another census's: each is now as its own Table 11 prints it (1951, 1961, 1966, 1971).
+# The map of 1957 has Rathcooney in two parts, and the one figure is on a row for each (1956, 1961).
+# The book misprints the acres of Owenbrin (1971). Note keeps a figure printed otherwise.
+CORRECTED = {1951: '-2026-12-28', 1956: '-2026-12-28', 1961: '-2026-12-28-2', 1966: '-2026-12-28-2', 1971: '-2026-12-28-2', 1981: '-2026-12-26'}
 # The number of the table in Volume 1, where it is not 11.
 TABLES = {1981: 12, 1986: 12, 1991: 13}
 # A census drawn on an earlier one's map has its areas (a map has one kind of area).
@@ -58,6 +72,25 @@ def where(year, geography, files):
             'parts': [{'geography': f'eds-{province}-{file}', 'csvKeyColumn': f'fid_{province}'} for province, file in zip(PROVINCES, files)]}
 
 
+def shared_with(year, rows):
+    """For each row of a census's table, the other divisions of the map that share its figure; or None when no two do."""
+    names, together = {}, {}
+    for line in Path(__file__).with_name('census-roi-shared-divisions.txt').read_text(encoding='utf8').splitlines():
+        if not line.startswith('//') and str(year) in line.split('|')[0].split(' '):
+            province, group = line.split('|')[1].split(' ', 1)
+            names |= {(f'fid_{province}', *part.split('=')[:1]): part.split('=')[1] for part in group.split(', ')}
+    for at, row in enumerate(rows):
+        together.setdefault((row['Geography'], row['District']), []).append(at)
+    out = [''] * len(rows)
+    for members in together.values():
+        if len(members) > 1:
+            own = {at: next(names.pop((column, value)) for column, value in rows[at].items() if column.startswith('fid_') and value) for at in members}
+            for at in members:
+                out[at] = ', '.join(name for other, name in own.items() if other != at)
+    assert not names, (year, names)
+    return out if any(out) else None
+
+
 def entries():
     out = []
     for year, (geography, files, earlier, report) in CENSUSES.items():
@@ -72,6 +105,49 @@ def entries():
     return out
 
 
+def religions_1936():
+    geography, files, _, _ = CENSUSES[1936]
+    table = '1936 Volume 3 Part 1 Table 12'
+    drawn = {**where(1936, geography, files), 'csv': 'data/census/derived/roi-1936-ded-religion.csv', 'table': table}
+    printed = {'title': 'CSO, Census of Population 1936, Volume 3, Part 1, Table 12: religions in each District Electoral Division',
+               'url': REPORTS + 'census1936results/volume3/C_1936_VOL_3_Pt1_T12.pdf', 'licence': CC_BY}
+    return [entry(
+        f'roi-1936-{topic}-ded', f'{plain} 1936 (by District Electoral Division)', value=f'{column}_pct', label=f'{plain} (%)',
+        columns=['District', 'County', column, 'Population_1936', 'Page', f'{column}_pct'], keywords=['religion', plain.lower(), 'ded', '1936'],
+        source=printed, **drawn, year=1936, topic=topic, topicLabel=label, theme='religion', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
+        numeratorColumn=column, denominator={'column': 'Population_1936', 'label': 'people'},
+        **({'legendNote': 'The census calls them Protestant Episcopalians.'} if column == 'ChurchOfIreland' else {}),
+        **({'noteFields': [['calculated', 'Old Leighlin']]} if column == 'Presbyterian' else {}))
+        for topic, label, column, breaks in RELIGIONS for plain in [label.split(' (')[0]]]
+
+
+def sexes():
+    """The share of women in every census that prints the sexes, one series with 1926 (history_returns_1926.py). Also writes its tables."""
+    out = []
+    for year, (geography, files, _, report) in CENSUSES.items():
+        drawn = where(year, geography, files)
+        people, males, females, share = f'Population_{year}', f'Males_{year}', f'Females_{year}', f'Females_pct_{year}'
+        with open(REPO / drawn['csv'], encoding='utf8', newline='') as held:
+            rows = list(csv.DictReader(held))
+        kept = [*(f'fid_{province}' for province in PROVINCES), 'Geography', 'District', 'County', people, males, females]
+        text = io.StringIO()
+        table = csv.writer(text, lineterminator='\n')
+        shared = shared_with(year, rows)
+        table.writerow([*kept, *(['Shared_with'] if shared else []), share, 'Page'])
+        for at, row in enumerate(rows):
+            count = int(row[people])
+            assert int(row[males]) + int(row[females]) == count, row
+            table.writerow([*(row[column] for column in kept), *([shared[at]] if shared else []), round(100 * int(row[females]) / count, 1) if count else '', row['Page']])
+        drawn['csv'] = f'data/census/derived/roi-{year}-ded-sexes.csv'
+        (REPO / drawn['csv']).write_text(text.getvalue(), encoding='utf8', newline='\n')
+        out.append(entry(
+            f'roi-{year}-female-share-ded', f'Female population share {year} (by District Electoral Division)', value=share, label='Female (%)',
+            columns=[*(['Shared_with'] if shared else []), 'District', 'County', males, females, people, 'Page', share], keywords=['female population share', 'women', 'sex', 'ded', str(year)],
+            source=source(year, report), **drawn, year=year, topic='female-share-historic', topicLabel=FEMALE_SHARE, theme='population', unit='percent',
+            ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52], numeratorColumn=females, denominator={'column': people, 'label': 'people'}))
+    return out
+
+
 def change(before, after, year, drawn, printed):
     value = f'Change_{before}_{after}_pct'
     return entry(
@@ -81,6 +157,7 @@ def change(before, after, year, drawn, printed):
 
 
 if __name__ == '__main__':
-    made = entries()
+    # The women of 1951, 1961 and 1971 are on the maps of the whole island (build_census_island_deds.py).
+    made = entries() + religions_1936() + [e for e in sexes() if e['year'] not in (1951, 1961, 1971)]
     OUT.write_text(json.dumps({'dataEntries': made}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT.name}: {len(made)} entries')
