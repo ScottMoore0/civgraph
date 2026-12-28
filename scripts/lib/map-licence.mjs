@@ -63,6 +63,7 @@ const NAMES = new Map([
   ['creative commons attribution 4.0', 'CC BY 4.0'],
   ['cc by sa 4.0', 'CC BY-SA 4.0'],
   ['creative commons attribution share alike 4.0', 'CC BY-SA 4.0'],
+  ['cc by nc nd 4.0', 'CC BY-NC-ND 4.0'],
   ['ogl', 'Open Government Licence v3.0'],
   ['ogl v3.0', 'Open Government Licence v3.0'],
   ['ogl 3.0', 'Open Government Licence v3.0'],
