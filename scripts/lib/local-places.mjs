@@ -23,11 +23,8 @@ const EVERYWHERE = [
 const IN_JSON = new RegExp(`${DRIVE}(?:\\\\\\\\|/(?!/))`, 'g');
 const IN_TEXT = new RegExp(`${DRIVE}(?:\\\\|/(?!/))`, 'g');
 
-/**
- * Paths that are not ours: the values of a publisher's own attribute table, shown as published, and
- * the folder every Windows computer has.
- */
-const NOT_OURS = [/^.:\\\\lcatext\\\\/, /^.:\/WIP_Staff_Folders\//, /^.:\\{1,2}Program Files/];
+/** A path that is nobody's own: the folder every Windows computer has. */
+const NOT_OURS = [/^.:\\{1,2}Program Files/];
 
 /**
  * The local places a text names.

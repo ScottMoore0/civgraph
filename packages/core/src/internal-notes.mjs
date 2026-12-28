@@ -26,6 +26,13 @@ const PATH = String.raw`(?:(?<![A-Za-z0-9%])[A-Za-z]:(?:\\{1,2}|/(?!/))[A-Za-z]|
 /** A value that is only a path on a computer: its field, or its place in a list, goes. */
 const LOCAL_PATH = new RegExp(`^${PATH}`);
 
+/**
+ * Whether a value is only a path on a computer. The map's own lists of a feature's fields leave
+ * such a value out (feature-property-rows.mjs): the tiles hold what the publisher's file held.
+ * @param {unknown} value
+ */
+export const isLocalPath = (value) => typeof value === 'string' && LOCAL_PATH.test(value.trim());
+
 /** Anything that is a working note: what publicNote takes out, and what must not be in public data. */
 export const INTERNAL_NOTE = new RegExp(`${JOB}|${OWNER}|${PATH}|\\bapply\\.py\\b|Civgraph-internal`);
 
@@ -93,7 +100,7 @@ export function publicNote(text) {
 export function publicValue(value) {
   if (typeof value === 'string') return /** @type {T} */ (publicNote(value));
   if (Array.isArray(value)) {
-    const out = value.filter((v) => !(typeof v === 'string' && LOCAL_PATH.test(v))).map(publicValue);
+    const out = value.filter((v) => !isLocalPath(v)).map(publicValue);
     return out.length !== value.length || out.some((v, i) => v !== value[i]) ? /** @type {T} */ (out) : value;
   }
   if (!value || typeof value !== 'object') return value;
@@ -101,7 +108,7 @@ export function publicValue(value) {
   /** @type {Record<string, unknown>} */
   const out = {};
   for (const [key, inner] of Object.entries(value)) {
-    if (INTERNAL_FIELDS.includes(key) || (typeof inner === 'string' && LOCAL_PATH.test(inner))) { changed = true; continue; }
+    if (INTERNAL_FIELDS.includes(key) || isLocalPath(inner)) { changed = true; continue; }
     out[key] = publicValue(inner);
     if (out[key] !== inner) changed = true;
   }

@@ -61,9 +61,8 @@ test('no public layer or map record names a folder on a computer', () => {
   for (const record of [...layers, ...maps, renderRest, catalogueRest]) {
     assert.deepEqual(folders(JSON.parse(publicText(JSON.stringify(record)))), [], record.id);
   }
-  // None of ours in the files themselves: only two publishers' own attribute values.
-  const held = [...layers, ...maps].filter((r) => folders(r).length).map((r) => r.id).sort();
-  assert.deepEqual(held, ['designated-lca-vector', 'opw-fsu-catchments-gauged-vector']);
+  // Nor do the files themselves, two publishers' own attribute values included (28 Dec 2026).
+  assert.deepEqual([...layers, ...maps].filter((r) => folders(r).length).map((r) => r.id), []);
 });
 
 test('the loader writes no working note, and the scan finds one that got in another way', () => {
