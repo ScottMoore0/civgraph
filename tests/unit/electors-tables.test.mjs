@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { faults, outputs, parseReturns, readTables } from '../../scripts/ingest/parliamentary-papers/build-electors-tables.mjs';
+import { parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { loansTable } from '../../scripts/ingest/parliamentary-papers/lgb-loans.mjs';
 import { byBarony } from '../../scripts/ingest/parliamentary-papers/electors-by-barony.mjs';
 
@@ -43,9 +44,27 @@ test('ELTAB-03 a barony is the one of its name in the 1831 census: the men the p
   assert.deepEqual(more, ['Londonderry|Coleraine Half', 'Westmeath|Demifore']);
 });
 
-test('ELTAB-04 no county has a barony figure on the map where its baronies add up to far more than its electors', () => {
-  const map = outputs(text).get('data/census/derived/ireland-1846-electors-barony-map-2026-12-27.csv');
-  assert.doesNotMatch(String(map), /,(Mayo|Londonderry),/);
+test('ELTAB-04 a county whose figure the same paper contradicts by more than a tenth has the other figure in its Note, and a misread figure there is still caught', () => {
+  /** @param {string} name @param {string} area @param {string} column */
+  const figure = (name, area, column) => Number(table(name).lines.find((l) => l.area === area)?.figures[table(name).columns.indexOf(column)]);
+  const baronies = (/** @type {string} */ name, /** @type {string} */ column, /** @type {string} */ county) => table(name).lines.filter((l) => l.area.endsWith(`, ${county}`)).reduce((n, l) => n + (Number(l.figures[table(name).columns.indexOf(column)]) || 0), 0);
+  const noted = [];
+  for (const [year, other] of /** @type {[number, (county: string) => number][]} */ ([
+    [1844, (c) => baronies('1844-electors-barony', 'Electors', c)], [1845, (c) => baronies('1846-electors-barony', 'Electors_1845', c)], [1846, (c) => baronies('1846-electors-barony', 'Electors', c)],
+    [1847, (c) => figure('1847-electors-entitled', `${c} county`, 'Entitled_1847')], [1848, (c) => figure('1848-register-lists', `${c} county`, 'On_register_1848')],
+  ])) {
+    for (const l of table(`${year}-electors`).lines.filter((x) => x.area.endsWith(' county'))) {
+      const [is, was] = [Number(l.figures[0]), other(l.area.replace(' county', ''))];
+      const far = Math.abs(is - was) > 0.1 * Math.min(is, was);
+      assert.equal(l.note.includes(`Also printed: ${was.toLocaleString('en-GB')} `), far, `${year} ${l.area}: ${is} and ${was}, note "${l.note}"`);
+      if (far) noted.push(`${year} ${l.area}`);
+    }
+  }
+  assert.equal(noted.length, 30);
+  assert.ok(noted.includes('1844 Mayo county') && noted.includes('1846 Tyrone county') && noted.includes('1847 Armagh county'));
+  const wrong = text.replace(/^(Mayo county\|3\|)752 /m, '$1753 ');
+  assert.ok(wrong !== text);
+  assert.ok(parseReturns(wrong).flatMap(faults).some((f) => /^1844-electors Mayo county: classes add to 752, 753 printed/.test(f)));
 });
 
 test('ELTAB-05 the parts of the unions in two or more counties add up to each union, and each line to its area and valuation', () => {
@@ -158,9 +177,44 @@ test('ELTAB-14 every table without a map is listed for the Downloads page, once,
   for (const t of tables) assert.match(t.source.url, /^https:\/\/archive\.org\/details\/op\d+-1001$/, t.id);
 });
 
-test('ELTAB-15 the count of blank baronies under a map takes in those with a row but no figure', () => {
+test('ELTAB-15 a barony the map draws elsewhere than in 1842 is blank, with Drogheda, and no other count is drawn on two areas', () => {
+  const files = outputs(text);
+  const { dataEntries } = /** @type {{ dataEntries: { id: string, csv: string, unit: string, joinKey: string, valueColumn: string, valueLabel: string, tableColumns: string[], noteFields: string[][] }[] }} */ (JSON.parse(String(files.get('data/database/data-entries/electors-1825-1884.json'))));
+  assert.equal(dataEntries.length, 21);
+  assert.deepEqual(dataEntries.filter((e) => e.joinKey !== 'COUNTY').map((e) => [e.id, e.unit]), [['ireland-1842-tenements-valued-barony', 'percent']]);
+  const [tenements] = dataEntries.filter((e) => e.unit === 'percent');
+  const notes = Object.fromEntries(tenements?.noteFields ?? []);
+  const rows = parseCsv(String(files.get(String(tenements?.csv)))).rows;
+  assert.equal(notes['blank'], `${339 - rows.length} of 339 baronies`);
+  assert.equal(notes['combined'], '96 of 317 baronies');
+  assert.equal(notes['notOnMap'], 'Donore, Dublin; St. Sepulchre, Dublin');
+  assert.match(String(notes['changed']), /Naas South, Kildare; Nethercross, Dublin; Newcastle, Dublin; Offaly East, Kildare/);
+  assert.ok(rows.every((r) => r['Geography'] && r['Under_5_pct'] && r['Geography'] !== 'Drogheda'));
+  assert.equal(rows.find((r) => r['civ_fid'] === '132')?.['Geography'], 'Iveagh Lower, Lower Half');
+  for (const e of dataEntries.filter((x) => x.joinKey === 'COUNTY')) {
+    assert.deepEqual(e.noteFields.slice(0, 3).map(([field]) => field), ['boundaries', 'qualification', 'notCounted'], e.id);
+    const counties = parseCsv(String(files.get(e.csv))).rows;
+    assert.deepEqual([counties.length, new Set(counties.map((r) => r['COUNTY'])).size], [32, 32], e.id);
+    assert.equal(e.tableColumns.includes('Note'), counties.some((r) => r['Note']), e.id);
+  }
+});
+
+test('ELTAB-16 the years a register covers, who could vote, and what a slip of the press left beside it', () => {
   const { dataEntries } = JSON.parse(String(outputs(text).get('data/database/data-entries/electors-1825-1884.json')));
-  const blank = (/** @type {string} */ id) => dataEntries.find((/** @type {{ id: string }} */ e) => e.id === id).noteFields.find((/** @type {string[]} */ n) => n[0] === 'blank')[1];
-  assert.equal(blank('ireland-1842-tenements-valued-barony'), '12 of 339 baronies');
-  assert.equal(blank('ireland-1842-parliamentary-electors-barony'), '7 of 339 baronies');
+  const of = (/** @type {number} */ year) => dataEntries.find((/** @type {{ id: string }} */ e) => new RegExp(`^ireland-${year}-(registered-freeholders|parliamentary-electors)-county$`).test(e.id));
+  assert.match(of(1844).valueLabel, /registered from 1 February 1836 to 1 February 1844$/);
+  assert.match(of(1835).valueLabel, /registered up to 1 February 1835$/);
+  assert.match(of(1842).valueLabel, /registered and entitled to vote, 1842-43$/);
+  assert.doesNotMatch(of(1884).valueLabel, /February/);
+  assert.deepEqual([1825, 1831, 1849, 1851].map((y) => of(y).noteFields[1][1].split(/[ ;(]/)[0]), ['40s.', '£10', '£10', '£12']);
+  assert.equal(of(1853).columnLabels.Freeholders_10_and_5, 'Freeholders, £10 and £5');
+  const cork = (/** @type {string} */ name, /** @type {string} */ area) => table(name).lines.find((l) => l.area === `${area}, Cork`);
+  assert.deepEqual(['Kinalea', 'Kinataloon', 'Kinsale', 'Orrery and Kilmore'].map((a) => cork('1842-electors-barony', a)?.figures[0]), ['49', '192', '113', '53']);
+  for (const [name, area] of /** @type {[string, string][]} */ ([['1842-electors-barony', 'Kinalea'], ['1842-electors-barony', 'Kinataloon'], ['1842-electors-barony', 'Kinsale'], ['1842-electors-barony', 'Orrery and Kilmore'], ['1844-electors-barony', 'Carbery, East, West Div.'], ['1844-electors-barony', 'Carbery, West, East Div.']])) assert.match(String(cork(name, area)?.note), /^Also printed: /, area);
+});
+
+test('ELTAB-17 a table read by the number of the image in the scan says Image, not Page', () => {
+  const files = [...outputs(text)].filter(([, body]) => /^[^\n]*,Image,/.test(body)).map(([name]) => name);
+  assert.equal(files.length, 69);
+  assert.ok(files.every((f) => !/labourers-cottages-union-2026/.test(f) || !f.includes('ireland-1897')));
 });

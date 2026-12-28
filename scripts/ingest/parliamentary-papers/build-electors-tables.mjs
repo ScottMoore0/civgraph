@@ -113,6 +113,9 @@ const SUMS = {
 };
 const known = (/** @type {string | undefined} */ f) => f !== undefined && f !== '?' && f !== '.';
 
+/** A line's note without the other figure it names: that figure does not excuse a sum that is wrong. @param {Line} l */
+const why = (l) => l.note.replace(/(^|; )also printed.*$/i, '');
+
 /** What does not add up in a table and is not explained there. @param {Return} r */
 export function faults(r) {
   const out = [];
@@ -126,13 +129,13 @@ export function faults(r) {
     for (const [column, parts] of Object.entries(SUMS)) {
       // A part ending in "?" is one that not every year, or every province, has.
       const has = parts.filter((p) => !p.endsWith('?') || !['.', undefined].includes(at(p.slice(0, -1)))).map((p) => p.replace('?', ''));
-      if (!r.columns.includes(column) || !has.length || !has.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || /print|edge/i.test(l.note)) continue;
+      if (!r.columns.includes(column) || !has.length || !has.every((p) => known(at(p)) && r.columns.includes(p)) || !known(at(column)) || /print|edge/i.test(why(l))) continue;
       const adds = has.reduce((n, p) => n + number(at(p)), 0);
       if (adds !== number(at(column))) out.push(`${r.table} ${l.area} ${column}: adds to ${adds}, ${at(column)} printed`);
     }
     const sum = classSum(r, l);
     const total = l.figures[totalColumn(r)];
-    if (sum !== null && known(total) && sum !== number(total) && !l.note) out.push(`${r.table} ${l.area}: classes add to ${sum}, ${total} printed`);
+    if (sum !== null && known(total) && sum !== number(total) && !why(l)) out.push(`${r.table} ${l.area}: classes add to ${sum}, ${total} printed`);
   }
   let from = 0;
   for (const [to = '0', ...printed] of r.totals) {
@@ -163,6 +166,9 @@ const file = (/** @type {string} */ table, /** @type {string} */ kind) => `data/
 /** What the two parts of an area's name are, "Antrim / Doagh", where they are not a union and its county. @type {Record<string, string[]>} */
 const PARTS = { 'province-year-part': ['Geography', 'Year'], 'year-week-part': ['Year', 'Week_ended'], 'district-union-part': ['Geography', 'Union'], 'union-order-part': ['Geography', 'Order_date'], 'union-loan-part': ['Geography', 'County', 'Loan'], 'division-union-part': ['Geography', 'Union', 'County', 'Barony'] };
 
+/** The tables of the Local Government Board read by the number of the image in the scan, not the page printed on it. */
+export const IMAGES = /-(dispensaries-(union|province)|dispensary-districts|labourers-cottage-[a-z]+(-union)?|labourers-cottages-grant-union|(workhouse|outdoor-relief)-classes-half-year|workhouse-(admissions-province|deaths-four-weeks|spirits-union|unsound-mind-union)|poor-relief-act-union|port-vessels|sanitary-orders-loans-year|scarlet-fever-smallpox-fever-quarter|seed-potato-loans-union|state-aided-emigration-union|trim-district-school|unsound-mind-province|vaccinations-province|night-lodgers-week)$|^18(8\d|9[0-6])-labourers-cottages-union$/;
+
 /** The tables as files: the county seats apart from the boroughs, since only the counties have a map. @param {Return} r @returns {{ file: string, header: string[], rows: string[][] }[]} */
 export function tablesOf(r) {
   const total = totalColumn(r);
@@ -175,7 +181,7 @@ export function tablesOf(r) {
     const figures = l.figures.map((f, i) => (added && i === total ? String(sum) : known(f) ? written(f) : ''));
     return [...figures, page, [added ? 'No total printed: the classes added' : '', l.note].filter(Boolean).join('; '), r.basis, `${paper.cite}`, `https://archive.org/details/${paper.item}-1001`];
   };
-  const rest = [...r.columns, 'Page', 'Note', 'Register', 'Paper', 'Scan'];
+  const rest = [...r.columns, IMAGES.test(r.table) ? 'Image' : 'Page', 'Note', 'Register', 'Paper', 'Scan'];
   if (r.areas.endsWith('-part')) return [{ file: file(r.table, ''), header: [...(PARTS[r.areas] ?? ['Geography', 'County']), ...rest], rows: r.lines.map((l) => [...l.area.split(' / '), ...row(l)]) }];
   if (r.areas !== 'seat') return [{ file: file(r.table, ''), header: [r.areas.endsWith('year') ? 'Year' : 'Geography', ...rest], rows: r.lines.map((l) => [l.area, ...row(l)]) }];
   const counties = r.lines.filter((l) => / county$/.test(l.area));
@@ -193,12 +199,17 @@ const MAPPED = {
   '1842-electors-counties': 'electors', '1843-electors': 'electors', '1844-electors': 'electors', '1845-electors': 'electors', '1846-electors': 'electors', '1847-electors': 'electors', '1848-electors': 'electors', '1849-electors': 'electors',
   '1851-electors': 'electors', '1853-electors-counties': 'electors', '1859-electors': 'electors', '1860-electors-counties': 'electors', '1873-electors-counties': 'electors', '1884-electors-counties': 'electors',
 };
-/** The barony tables that are maps too: the year of a column of electors, and the columns shown with it. @type {Record<string, { year: number, column: string, columns: string[] }[]>} */
-const BARONIES = {
-  '1842-electors-barony': [{ year: 1842, column: 'Electors', columns: ['Freeholders_50', 'Freeholders_20', 'Freeholders_10', 'Leaseholders_20', 'Leaseholders_10', 'Rent_charges', 'Men_20_and_over_1831'] }, { year: 1842, column: 'Tenements', columns: ['Tenements_under_5'] }],
-  '1844-electors-barony': [{ year: 1844, column: 'Electors', columns: [] }],
-  '1846-electors-barony': [{ year: 1845, column: 'Electors_1845', columns: [] }, { year: 1846, column: 'Electors', columns: [] }],
-};
+/** The return with the tenements of each barony. Its electors, and those of 1844 to 1846, have no map: many areas of the map hold two baronies of the returns, and a count is not drawn twice. */
+const TENEMENTS = '1842-electors-barony';
+/** Who could vote for the counties, from the year given: the classes the papers print, and the Act. @type {[from: number, text: string][]} */
+const QUALIFICATIONS = [
+  [1825, '40s. freeholders'],
+  [1831, '£10 freeholders (10 Geo. IV, c. 8)'],
+  [1832, '£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)'],
+  [1851, '£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)'],
+];
+/** The counties of the map are those of its own date (data/database/maps.json, counties-ireland). */
+const COUNTY_BOUNDARIES = '1977';
 const TOPIC = {
   freeholders: { topic: 'registered-freeholders', topicLabel: 'Registered freeholders', name: 'Registered freeholders', column: 'Freeholders', words: ['freeholders', 'freehold', 'forty shilling freeholders'], domain: [400, 25000], breaks: [1000, 2000, 4000, 6000, 8000, 10000, 15000] },
   electors: { topic: 'parliamentary-electors', topicLabel: 'Parliamentary electors', name: 'Parliamentary electors', column: 'Electors', words: ['electors', 'electorate', 'voters', 'register'], domain: [400, 16000], breaks: [1000, 1500, 2000, 3000, 4000, 6000, 9000] },
@@ -206,7 +217,7 @@ const TOPIC = {
 /** The words for a column, where its own name is not enough. @type {Record<string, string>} */
 const LABELS = {
   Valuation_pounds: 'Valuation (£)', Area_acres: 'Area (acres)', Tenements_under_5: 'Tenements under £5', Page: 'Page in the paper', Rated_occupiers_all: 'Occupiers rated to the poor rate', Other_qualification: 'Electors with other qualifications', Members: 'Seats',
-  Freeholders_40s: 'Freeholders, 40s.', Freeholders_100: 'Freeholders, £100', Freeholders_50: 'Freeholders, £50', Freeholders_20: 'Freeholders, £20', Freeholders_10: 'Freeholders, £10', Freeholders_under_5: 'Freeholders, under £5', Freeholders_no_value: 'Freeholders, value not stated',
+  Freeholders_40s: 'Freeholders, 40s.', Freeholders_100: 'Freeholders, £100', Freeholders_50: 'Freeholders, £50', Freeholders_20: 'Freeholders, £20', Freeholders_10: 'Freeholders, £10', Freeholders_10_and_5: 'Freeholders, £10 and £5', Freeholders_under_5: 'Freeholders, under £5', Freeholders_no_value: 'Freeholders, value not stated',
   Leaseholders_50: 'Leaseholders, £50', Leaseholders_20: 'Leaseholders, £20', Leaseholders_10: 'Leaseholders, £10', Leaseholders_10_or_under: 'Leaseholders, £10 or under', Leaseholders_no_value: 'Leaseholders, value not stated',
   Rent_charges_100: 'Rent charges, £100', Rent_charges_50: 'Rent charges, £50', Rent_charges_20: 'Rent charges, £20', Rent_charges_10: 'Rent charges, £10', Rent_charges_no_value: 'Rent charges, value not stated',
   Clergy_50: 'Clergy, £50', Clergy_20: 'Clergy, £20', Clergy_10: 'Clergy, £10', Of_50: 'All classes, £50', Of_20: 'All classes, £20', Of_10: 'All classes, £10', Electors_1835: 'Electors in 1835', Men_20_and_over_1831: 'Men aged 20 and over, 1831',
@@ -229,6 +240,7 @@ function statistic(r, counties) {
   const used = r.columns.filter((c) => c !== kind.column && counties.rows.some((row) => number(row[counties.header.indexOf(c)]) > 0));
   const tableColumns = [kind.column, ...used, 'Page', ...(counties.rows.some((row) => row[counties.header.indexOf('Note')]) ? ['Note'] : [])];
   const first = r.table.startsWith('1825') || r.table.startsWith('1831');
+  const none = counties.rows.filter((row) => row[counties.header.indexOf(kind.column)] === '').map((row) => row[1]);
   return {
     id, type: 'data-entry', name: `${kind.name} ${r.year} (by county)`, slug: id, category: 'data-population', description: '',
     valueColumn: kind.column, valueLabel: first ? `Freeholders ${r.basis}` : `Electors of the county, outside its boroughs, ${r.basis}`, logarithmic: false, tableColumns,
@@ -237,6 +249,7 @@ function statistic(r, counties) {
     geography: 'counties-ireland', csv: counties.file, joinKey: 'COUNTY', csvKeyColumn: 'COUNTY', areaType: 'County', jurisdiction: 'ireland', provider: 'House of Commons',
     columnLabels: Object.fromEntries(tableColumns.flatMap((c) => (LABELS[c] ? [[c, LABELS[c]]] : []))),
     year: r.year, topic: kind.topic, topicLabel: kind.topicLabel, theme: 'population', unit: 'count', ramp: 'viridis', domain: kind.domain, breaks: kind.breaks,
+    noteFields: [['boundaries', COUNTY_BOUNDARIES], ['qualification', QUALIFICATIONS.findLast(([from]) => from <= r.year)?.[1]], ['notCounted', 'Boroughs and cities'], ...(none.length ? [['noReturn', none.join(', ')]] : [])],
   };
 }
 
@@ -262,12 +275,12 @@ export function outputs(text) {
     }
     const counties = tables.find((t) => t.header[0] === 'COUNTY');
     if (MAPPED[r.table] && counties) entries.push(statistic(r, counties));
-    for (const year of BARONIES[r.table] ?? []) {
+    if (r.table === TENEMENTS) {
       const paper = paperOf(r);
-      const map = baronyTable(r, year);
-      const name = `data/census/derived/ireland-${year.year}-${year.column === 'Tenements' ? 'tenements' : 'electors'}-barony-map-${EDITION}.csv`;
+      const map = baronyTable(r);
+      const name = `data/census/derived/ireland-${r.year}-tenements-barony-map-${EDITION}.csv`;
       files.set(name, [map.header, ...map.rows.map((l) => [...l, paper.cite, `https://archive.org/details/${paper.item}-1001`])].map((l) => l.map(cell).join(',')).join('\n') + '\n');
-      entries.push(baronyStatistic({ ...year, csv: name, cite: paper.cite, basis: r.basis, source: sourceOf(paper, r.paper.slice(0, 4)), labels: LABELS, notes: map.notes }));
+      entries.push(baronyStatistic({ year: r.year, csv: name, cite: paper.cite, source: sourceOf(paper, r.paper.slice(0, 4)), notes: map.notes }));
     }
   }
   const loans = loansTable(readFileSync(path.join(REPO_ROOT, HERE, 'lgb-loans.txt'), 'utf8'));

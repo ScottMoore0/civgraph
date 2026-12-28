@@ -3,7 +3,7 @@
 //
 // lgb-loans.txt holds each yearly list as read from the page images:
 //   # the year ended 31 March|the total printed under the list
-//   Authority|its kind|£ or £.s.d|purpose|date|page|note
+//   Authority|its kind|£ or £.s.d|purpose|date|image of the scan|note
 // The lists of 1883 to 1885 print their totals to the pound. The list of 1889 is in the one report that is not held.
 import { LGB_PAPERS } from './lgb-reports.mjs';
 
@@ -24,5 +24,5 @@ export function loansTable(text) {
   }
   const wrong = lists.filter((l) => (l.printed.includes('.') ? l.sum !== pence(l.printed) : Math.abs(l.sum - pence(l.printed)) >= 240));
   if (wrong.length) throw new Error(`loans: ${wrong.map((l) => `${l.year} adds to ${l.sum / 240}, ${l.printed} printed`).join('; ')}`);
-  return { header: ['Year_ended_31_March', 'Authority', 'Kind', 'Loan_pounds', 'Purpose', 'Sanctioned', 'Page', 'Note', 'Paper', 'Scan'], rows: lists.flatMap((l) => l.rows) };
+  return { header: ['Year_ended_31_March', 'Authority', 'Kind', 'Loan_pounds', 'Purpose', 'Sanctioned', 'Image', 'Note', 'Paper', 'Scan'], rows: lists.flatMap((l) => l.rows) };
 }

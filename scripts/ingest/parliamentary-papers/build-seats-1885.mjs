@@ -78,7 +78,7 @@ function contest(seat) {
 
 const SHARED = {
   type: 'data-entry', category: 'data-population', description: '', logarithmic: false, geography: 'pc-1885-ireland', joinKey: 'C1885', csvKeyColumn: 'Constituency',
-  areaType: 'Westminster constituency 1885', jurisdiction: 'ireland', provider: 'House of Commons', unit: 'percent', ramp: 'viridis', legendNote: 'The boundaries are those of 1885.',
+  areaType: 'Westminster constituency 1885', jurisdiction: 'ireland', provider: 'House of Commons', unit: 'percent', ramp: 'viridis',
 };
 const licence = (/** @type {string} */ year) => ({ name: `Public domain (a parliamentary paper of ${year}); facts only from the scan, which is CC BY-NC-ND 3.0`, short: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' });
 
@@ -117,7 +117,7 @@ export function outputs() {
       tableColumns: ['Geography', 'Population_1881', ...FAITHS.map((x) => x.column), 'Other', 'Not_stated', 'Page'], columnLabels: { Not_stated: 'Information refused', Page: 'Page in the paper' },
       keywords: ['census', 'historic', 'data', 'religion', f.word, 'constituency', 'westminster', 'ulster', '1881'], table: 'H.C. 1884-85 (335)',
       source: { title: 'Return of the religious denominations of the population in each constituency formed in Ulster by the Redistribution of Seats Act, 1885 (H.C. 1884-85 (335), lxii, 339), pp. 2–3', url: 'https://archive.org/details/op1251623-1001', licence: licence('1885') },
-      csv: RELIGION_CSV, year: 1881, topic: f.topic, topicLabel: `${f.label} (early censuses)`, theme: 'religion', domain: [0, 100], breaks: f.breaks, numeratorColumn: f.column, denominator: { column: 'Population_1881', label: 'people' }, noteFields: [['noReturn', 'the constituencies outside Ulster']],
+      csv: RELIGION_CSV, year: 1881, topic: f.topic, topicLabel: `${f.label} (early censuses)`, theme: 'religion', domain: [0, 100], breaks: f.breaks, numeratorColumn: f.column, denominator: { column: 'Population_1881', label: 'people' }, noteFields: [['boundaries', '1885'], ['noReturn', 'the constituencies outside Ulster']],
     })),
   ];
   return new Map([[RELIGION_CSV, csvOf(religion)], [ILLITERATE_CSV, csvOf(illiterate)], [ENTRIES, `${JSON.stringify({ dataEntries: entries }, null, 2)}\n`]]);
