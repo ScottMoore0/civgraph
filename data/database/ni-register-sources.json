@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T19:57:08.196Z",
+  "generatedAt": "2026-12-28T20:32:08.353Z",
   "title": "Northern Ireland register of interests source records",
   "summary": {
     "scrapedAssemblySourceCount": 75,
@@ -2469,6 +2469,73 @@
       ]
     },
     {
+      "id": "ni-register:assembly:html:3315a8c292c7aa1d",
+      "slug": "ni-register-assembly-html-ni-assembly-register-of-members-interests-26-november-2001-c84954c0",
+      "type": "register-source-document",
+      "title": "NI Assembly Register of Members Interests (26 November 2001)",
+      "subtitle": "Archive / html / 26 November 2001",
+      "category": "Registers of interests",
+      "date": "2001-11-26",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "description": "NI Assembly register of interests html. edition dated 26 November 2001. content type text/html",
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+      "references": [
+        {
+          "label": "Archive register landing page",
+          "url": "https://archive.niassembly.gov.uk/members/expenses/register_home.htm"
+        },
+        {
+          "label": "Provider source URL",
+          "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm"
+        }
+      ],
+      "downloads": [
+        {
+          "label": "html source",
+          "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+          "type": "html"
+        }
+      ],
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "html",
+        "archive"
+      ],
+      "sourceHierarchy": [
+        "Browse",
+        "Registers of interests",
+        "Northern Ireland Assembly",
+        "Archive"
+      ],
+      "status": "Available",
+      "statusChips": [
+        "html",
+        "HTTP 200",
+        "archive"
+      ],
+      "parentId": "ni-register:assembly:collection",
+      "parentTitle": "Northern Ireland Assembly Register of Members Interests",
+      "sourceItems": [
+        {
+          "sourcePageId": "archive",
+          "sourcePageUrl": "https://archive.niassembly.gov.uk/members/expenses/register_home.htm",
+          "title": "Register of Members' Interests",
+          "linkText": "Register of Members' Interests",
+          "kind": "html",
+          "contentType": "text/html",
+          "httpStatus": 200,
+          "bytes": 83693,
+          "sha256": "cbf87ef3ba2b532bfb43d2c82bd8da6c96e6db3022ed15fd371bea6b18f2cd66",
+          "lastModified": "Wed, 26 Nov 2014 12:13:53 GMT",
+          "providerUrl": "https://archive.niassembly.gov.uk/members/expenses/register.htm"
+        }
+      ]
+    },
+    {
       "id": "ni-register:assembly:html:3f0b845672b76a87",
       "slug": "ni-register-assembly-html-ni-assembly-register-of-members-interests-28-april-2010-77404fb5",
       "type": "register-source-document",
@@ -4398,72 +4465,6 @@
           "sha256": "ae495175ea0f81d84ef0572428dd13d9de625dfb2b7578e0f40ab1ae2804f373",
           "lastModified": "Wed, 26 Nov 2014 12:13:53 GMT",
           "providerUrl": "https://archive.niassembly.gov.uk/members/expenses/register2.htm"
-        }
-      ]
-    },
-    {
-      "id": "ni-register:assembly:html:3315a8c292c7aa1d",
-      "slug": "ni-register-assembly-html-ni-assembly-register-of-members-interests-c84954c0",
-      "type": "register-source-document",
-      "title": "NI Assembly Register of Members' Interests",
-      "subtitle": "Archive / html",
-      "category": "Registers of interests",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "description": "NI Assembly register of interests html. content type text/html",
-      "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
-      "references": [
-        {
-          "label": "Archive register landing page",
-          "url": "https://archive.niassembly.gov.uk/members/expenses/register_home.htm"
-        },
-        {
-          "label": "Provider source URL",
-          "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm"
-        }
-      ],
-      "downloads": [
-        {
-          "label": "html source",
-          "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
-          "type": "html"
-        }
-      ],
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "html",
-        "archive"
-      ],
-      "sourceHierarchy": [
-        "Browse",
-        "Registers of interests",
-        "Northern Ireland Assembly",
-        "Archive"
-      ],
-      "status": "Available",
-      "statusChips": [
-        "html",
-        "HTTP 200",
-        "archive"
-      ],
-      "parentId": "ni-register:assembly:collection",
-      "parentTitle": "Northern Ireland Assembly Register of Members Interests",
-      "sourceItems": [
-        {
-          "sourcePageId": "archive",
-          "sourcePageUrl": "https://archive.niassembly.gov.uk/members/expenses/register_home.htm",
-          "title": "Register of Members' Interests",
-          "linkText": "Register of Members' Interests",
-          "kind": "html",
-          "contentType": "text/html",
-          "httpStatus": 200,
-          "bytes": 83693,
-          "sha256": "cbf87ef3ba2b532bfb43d2c82bd8da6c96e6db3022ed15fd371bea6b18f2cd66",
-          "lastModified": "Wed, 26 Nov 2014 12:13:53 GMT",
-          "providerUrl": "https://archive.niassembly.gov.uk/members/expenses/register.htm"
         }
       ]
     },

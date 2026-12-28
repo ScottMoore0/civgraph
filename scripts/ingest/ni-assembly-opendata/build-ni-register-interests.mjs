@@ -5,7 +5,8 @@ import { titleCaseName } from '../../lib/title-case-name.mjs';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { formerRegisterDate, titlePageDate } from './register-title-dates.mjs';
+import { headingGuard, joinedHeading, memberHeadingParts, pageBlocks } from './register-reader.mjs';
+import { formerRegisterRecords, titlePageDate } from './register-title-dates.mjs';
 
 const ROOT = process.cwd();
 const SCRATCH_DIR = path.join(ROOT, 'tmp', 'ni-assembly-registers');
@@ -21,6 +22,28 @@ const GENERATED_AT = new Date().toISOString();
 const INTEREST_SHARD_SIZE = 750;
 const BROWSE_REGISTER_SHARD_TARGET_BYTES = 24 * 1024 * 1024; // budget ceiling exposed to the validator (< 25 MB Pages limit)
 const BROWSE_REGISTER_SHARD_PACK_TARGET_BYTES = 16 * 1024 * 1024; // smaller pack target: re-shards to ~16 MB with headroom under the ceiling
+/** The marks of HTML's accented letters. */
+const ACCENTS = /** @type {const} */ ({ acute: '\u0301', grave: '\u0300', circ: '\u0302', uml: '\u0308', cedil: '\u0327', tilde: '\u0303' });
+/**
+ * Editions held and not read, so that none of their entries is on the site: any other edition with no
+ * member stops the build. register2.htm is the fifth edition as updated on 14 October 2009, whose
+ * headings stand in two tags.
+ */
+const EDITIONS_NOT_READ = new Set(['https://archive.niassembly.gov.uk/members/expenses/register2.htm']);
+/**
+ * Editions read whole and held back. register.htm, the third edition (26 November 2001), prints members'
+ * addresses with house numbers, some of them homes: it waits for the owner's decision (28 December 2026).
+ * Until then it gave two members one false entry each. Without its line here its 108 members are published.
+ */
+const EDITIONS_HELD_BACK = new Set(['https://archive.niassembly.gov.uk/members/expenses/register.htm']);
+/** What the reader could not take, one line each: any stops the build. @type {string[]} */
+const unreadHeadings = [];
+/** The member headings read in each edition, by the edition's address. @type {Map<string, string[]>} */
+const registerMembers = new Map();
+/** Each edition's date, by its address. @type {Map<string, string | null>} */
+const editionDates = new Map();
+/** The headings of a page that are neither a member nor a category, and how often. @type {Map<string, number>} */
+const pageHeadings = new Map();
 const PDF_EMPTY_INTEREST_TEXT = 'No registrable interests included under this category in the PDF text.';
 
 /**
@@ -98,6 +121,15 @@ function main() {
   const currentAssemblyInterests = buildCurrentAssemblyInterests(inventoryRecords, sourceIdByInventoryUrl);
   const historicalAssemblyInterests = buildHistoricalAssemblyHtmlInterests(inventoryRecords, sourceIdByInventoryUrl);
   const historicalAssemblyPdfInterests = buildHistoricalAssemblyPdfInterests(inventoryRecords, sourceIdByInventoryUrl);
+  // For a check of the readings against the editions: --members <file> writes them and stops.
+  const membersOut = process.argv.indexOf('--members') > 0 ? process.argv[process.argv.indexOf('--members') + 1] : null;
+  if (membersOut) {
+    writeFileSync(membersOut, JSON.stringify({ members: Object.fromEntries(registerMembers), pageHeadings: Object.fromEntries(pageHeadings), unread: unreadHeadings }, null, 1));
+    return;
+  }
+  if (unreadHeadings.length) {
+    throw new Error(`Register of interests: ${unreadHeadings.length} place(s) where a member's heading may be unread, so entries would be filed under the member before it. Teach register-reader.mjs the heading:\n${unreadHeadings.slice(0, 40).join('\n')}`);
+  }
   const mpInterests = buildMpInterests();
   const interests = [
     ...currentAssemblyInterests,
@@ -153,6 +185,12 @@ function main() {
       mpExtracts: MP_EXTRACTS.length,
       pdfSourceRecords: inventoryRecords.filter((record) => record.kind === 'pdf').length,
       note: 'Structured MLA rows are extracted from the current provider JSON API, historical HTML register pages, and PDF register editions. NI MP rows are extracted from the supplied CSV files after NI-only filtering.'
+    }),
+    // The members' headings read in each edition, a nil return's too (the check holds them to the Assembly's size).
+    editions: inventoryRecords.flatMap((record) => {
+      const url = String(record.finalUrl || record.url);
+      const members = registerMembers.get(url)?.length;
+      return members && !EDITIONS_HELD_BACK.has(url) ? [{ url, date: editionDates.get(url), members }] : [];
     }),
     shards: interestShards,
     canonicalShards: canonicalInterestShards,
@@ -444,11 +482,10 @@ function buildBrowseRegisterRecords(sourceRows) {
     const nonNilInterestCount = interests.filter((interest) => !interest.isNone).length;
     const title = `${memberName} - ${electedBody} - ${date || 'Undated register'}`;
     const sourceCount = sourceRefs.length;
-    const formerDate = electedBody === 'Assembly' ? formerRegisterDate(date) : null;
-    const formerKey = formerDate && [canonicalMemberName(memberName), electedBody, formerDate].join('|');
+    const former = electedBody === 'Assembly' ? formerRegisterRecords(String(memberName || ''), date) : [];
     return compactObject({
       id: `ni-register-record:${shortHash(key)}`,
-      previousSlugs: formerKey ? [`ni-register-record-${shortHash(formerKey)}`] : null,
+      previousSlugs: former.length ? former.map((was) => `ni-register-record-${shortHash([canonicalMemberName(was.memberName), electedBody, was.date].join('|'))}`) : null,
       type: 'register-interest',
       recordKind: 'politician-body-date-register',
       title,
@@ -868,6 +905,7 @@ function buildHistoricalAssemblyHtmlInterests(inventoryRecords, sourceIdByInvent
     const html = decodePage(readFileSync(fullPath));
     const sourceRecordId = sourceIdByInventoryUrl.get(record.url) || sourceIdByInventoryUrl.get(record.finalUrl) || `ni-register:assembly:html:${shortHash(record.url)}`;
     const rows = extractAssemblyHtmlRows(html, record, sourceRecordId);
+    if (EDITIONS_HELD_BACK.has(String(record.finalUrl || record.url))) continue;
     for (const row of rows) {
       const key = [
         row.sourceRecordId,
@@ -982,12 +1020,17 @@ function extractAssemblyPdfRows(pages, record, sourceRecordId) {
     }));
   };
 
+  const guard = headingGuard(String(record.finalUrl || record.url), unreadHeadings);
   for (let index = 0; index < lines.length; index += 1) {
     const item = /** @type {{ page: number; text: string; }} */ (lines[index]);
     const text = item.text;
-    const member = parseMemberHeading({ tag: 'h2' }, text);
+    // A long heading may run on to the next line.
+    const joined = joinedHeading(text, lines[index + 1]?.text);
+    const member = parseMemberHeading(joined || text);
     if (member) {
+      if (joined) index += 1;
       flush();
+      guard.member(/** @type {string} */ (member.heading));
       currentMember = member;
       currentCategory = null;
       currentCategoryNumber = null;
@@ -996,6 +1039,7 @@ function extractAssemblyPdfRows(pages, record, sourceRecordId) {
     const category = parsePdfCategoryHeading(lines, index);
     if (currentMember && category) {
       flush();
+      guard.category(category.category);
       currentCategory = category.category;
       currentCategoryNumber = category.number;
       currentPageStart = item.page;
@@ -1003,6 +1047,13 @@ function extractAssemblyPdfRows(pages, record, sourceRecordId) {
       index += category.consumed;
       continue;
     }
+    // The printer's note closes the register: it is no member's entry.
+    if (/^(?:Printed in Northern Ireland by|Published by Authority of the Northern Ireland Assembly)/i.test(text)) {
+      flush();
+      currentCategory = null;
+      continue;
+    }
+    if (currentMember) guard.text(text);
     if (currentMember && currentCategory) {
       currentTexts.push(text);
       currentPageEnd = item.page;
@@ -1010,7 +1061,16 @@ function extractAssemblyPdfRows(pages, record, sourceRecordId) {
     }
   }
   flush();
+  noteMembers(record, guard.members(), editionDate);
   return rows;
+}
+
+/** Keeps the members read in an edition; one with none is a fault. @param {InventoryRecord} record @param {string[]} members @param {string | null} date */
+function noteMembers(record, members, date) {
+  const edition = String(record.finalUrl || record.url);
+  editionDates.set(edition, date);
+  registerMembers.set(edition, members);
+  if (!members.length && !EDITIONS_NOT_READ.has(edition)) unreadHeadings.push(`${edition}: no member's heading was read`);
 }
 
 /** @param {PdfPage[]} pages @param {string | null} editionDate */
@@ -1077,7 +1137,7 @@ function parsePdfCategoryHeading(lines, index) {
   let consumed = 0;
   if (shouldJoinPdfCategoryContinuation(category) && lines[index + 1]) {
     const next = /** @type {PdfLine} */ (lines[index + 1]).text;
-    if (!parseMemberHeading({ tag: 'h2' }, next) && !/^(\d{1,2})\.\s*/.test(next)) {
+    if (!memberHeadingParts(next) && !/^(\d{1,2})\.\s*/.test(next)) {
       category = cleanText(`${category} ${next}`);
       consumed = 1;
     }
@@ -1095,6 +1155,8 @@ function parsePdfCategoryHeading(lines, index) {
 function normalizePdfKnownCategory(category, number) {
   const value = normalizeCategory(category)
     .replace(/\bDonat ions\b/gi, 'Donations')
+    .replace(/\bpr ofession\b/gi, 'profession')
+    .replace(/\(\s+/g, '(')
     .replace(/[�\u2019]/g, "'")
     .replace(/\s+/g, ' ')
     .replace(/[.]+$/g, '')
@@ -1109,7 +1171,7 @@ function normalizePdfKnownCategory(category, number) {
     [3, /^Gifts,\s*benefits and hospitality(?:\s*\(UK\))?$/i, 'Gifts, benefits and hospitality'],
     [4, /^Electoral Support and Political Donations$/i, 'Electoral Support and Political Donations'],
     [4, /^Visits$/i, 'Visits'],
-    [5, /^Gifts,\s*Benefits and Hospitality\s*\(UK\)$/i, 'Gifts, benefits and hospitality (UK)'],
+    [5, /^Gifts,\s*Benefits and Hospitality\s*\(U\.?K\.?\)$/i, 'Gifts, benefits and hospitality (UK)'],
     [5, /^Shareholdings$/i, 'Shareholdings'],
     [6, /^Overseas Visits$/i, 'Overseas visits'],
     [6, /^Land and Property$/i, 'Land and Property'],
@@ -1121,6 +1183,7 @@ function normalizePdfKnownCategory(category, number) {
     [9, /^Family members who benefit from Office Cost Expenditure$/i, 'Family members who benefit from Office Cost Expenditure'],
     [10, /^Miscellaneous(?: Interests)?$/i, 'Miscellaneous Interests'],
     [11, /^Unremunerated Interests$/i, 'Unremunerated Interests'],
+    [12, /^Family members who benefit from Office Cost Expenditure$/i, 'Family members who benefit from Office Cost Expenditure'],
     [12, /^Family Members who benefit from Assembly Members['?] Allowances$/i, "Family members who benefit from Assembly Members' Allowances"]
   ];
   const match = tests.find(([expectedNumber, pattern]) => expectedNumber === number && pattern.test(value));
@@ -1130,9 +1193,9 @@ function normalizePdfKnownCategory(category, number) {
 /** @param {string} category */
 function shouldJoinPdfCategoryContinuation(category) {
   if (!category) return true;
-  if (isLikelyCategory(category) && !/\b(from|of|and|with|who|Donat|Expenditure)$/i.test(category)) return false;
+  if (isLikelyCategory(category) && !/\b(from|of|and|with|who|pr|Donat|Expenditure)$/i.test(category)) return false;
   if (/\bDonat$/i.test(category)) return true;
-  if (/\b(from|of|and|with|who|Office Cost)$/i.test(category)) return true;
+  if (/\b(from|of|and|with|who|pr|Office Cost)$/i.test(category)) return true;
   if (category.length < 12 && !isLikelyCategory(category)) return true;
   return false;
 }
@@ -1239,44 +1302,49 @@ function extractAssemblyHtmlRows(html, record, sourceRecordId) {
     }));
   };
 
+  const guard = headingGuard(String(record.finalUrl || record.url), unreadHeadings);
   for (const token of tokens) {
     const text = cleanText(token.text);
     if (!text || isNavigationText(text)) continue;
-    const member = parseMemberHeading(token, text);
+    const member = parseMemberHeading(text, token.tag);
     if (member) {
       flush();
+      guard.member(/** @type {string} */ (member.heading));
       currentMember = member;
       currentCategory = null;
       continue;
     }
-    if (currentMember && isCategoryToken(token, text)) {
+    if (currentMember && token.tag && isCategoryToken(token, text)) {
       flush();
       currentCategory = normalizeCategory(text);
+      guard.category(currentCategory);
       continue;
     }
+    // A heading of the page itself (a letter of the alphabet, "Find MLAs") closes the member's entries.
+    if (currentMember && /^h[1-4]$/.test(token.tag)) {
+      flush();
+      guard.text(text);
+      if (!/^\p{L}$|^\d+\.?$/u.test(text)) pageHeadings.set(text, (pageHeadings.get(text) || 0) + 1);
+      currentCategory = null;
+      continue;
+    }
+    if (currentMember) guard.text(text);
+    if (!token.tag) continue;   // outside every block: a heading may stand there, an entry never does
     if (currentMember && currentCategory && isBodyToken(token, text)) {
       currentTexts.push(text);
     }
   }
   flush();
+  noteMembers(record, guard.members(), editionDate);
   return rows;
 }
 
 /** @param {string} html */
 function tokenizeHtml(html) {
-  const cleanedHtml = String(html || '')
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ');
-  const tokens = [];
-  const blockRe = /<(h[1-6]|p|li|blockquote|td)\b[^>]*>([\s\S]*?)<\/\1>/gi;
-  let match;
-  while ((match = blockRe.exec(cleanedHtml))) {
-    const tag = /** @type {string} */ (match[1]).toLowerCase();
-    const text = cleanHtmlText(match[2]);
-    if (text) tokens.push({ tag, text });
-  }
-  return tokens;
+  return pageBlocks(html).flatMap((block) => {
+    const text = cleanHtmlText(block.html);
+    return text ? [{ tag: block.tag, text }] : [];
+  });
 }
 
 /** @param {unknown} value */
@@ -1287,32 +1355,15 @@ function cleanHtmlText(value) {
     .replace(/<[^>]+>/g, ' ')));
 }
 
-/** @param {{ tag?: string }} token @param {string} text */
-function parseMemberHeading(token, text) {
-  let value = cleanText(text)
-    .replace(/\bMLA\b\.?/gi, '')
-    .replace(/\bMP\b\.?/gi, '')
-    .replace(/\s+-\s+Register.*$/i, '')
-    .trim();
-  if (!value || !value.includes(',')) return null;
-  if (value.length > 130) return null;
-  const isHeadingTag = /^h[2-6]$/.test(token.tag || '');
-  const hasConstituencySuffix = /\([A-Za-z][^)]{2,60}\)\s*$/.test(value);
-  if (!isHeadingTag && !(token.tag === 'p' && hasConstituencySuffix)) return null;
-  if (isLikelyCategory(value) || /^category\s+\d/i.test(value)) return null;
-  const match = value.match(/^([A-Za-z][A-Za-z.'`\- ]{1,60}),\s*([^()]{1,80}?)(?:\s*\(([^)]+)\))?$/);
-  if (!match) return null;
-  const surname = cleanText(match[1]);
-  const given = cleanText(match[2]);
-  if (!surname || !given) return null;
-  if (/^\d/.test(given)) return null;
-  if (uppercaseRatio(surname) < 0.55) return null;
-  if (/\b(register|interest|directorship|employment|office|land|shareholding|miscellaneous|visit|gift|donation|client|sponsorship)\b/i.test(`${surname} ${given}`)) return null;
-  return compactObject({
-    memberName: titleCaseName(`${given} ${surname}`),
-    heading: value,
-    constituency: match[3] ? cleanText(match[3]) : null
-  });
+/** @param {string} text @param {string} [tag]  the page's tag, where there is one */
+function parseMemberHeading(text, tag = '') {
+  const parts = memberHeadingParts(text, { inHeadingTag: /^h[2-6]$/.test(tag) });
+  if (!parts) return null;
+  return {
+    memberName: titleCaseName(`${parts.given} ${parts.surname}`),
+    heading: parts.heading,
+    constituency: parts.constituency
+  };
 }
 
 /** @param {{ tag?: string }} _token @param {string} text */
@@ -1343,6 +1394,8 @@ function normalizeKnownAssemblyCategory(text) {
     .replace(/^\d+[.)]?\s*/, '')
     .replace(/^[a-z][.)]\s*/i, '')
     .replace(/\bDonat ions\b/gi, 'Donations')
+    .replace(/\bpr ofession\b/gi, 'profession')
+    .replace(/\(\s+/g, '(')
     .replace(/[�\u2019]/g, "'")
     .replace(/[.]+$/g, '')
     .replace(/\s+/g, ' ')
@@ -1351,7 +1404,7 @@ function normalizeKnownAssemblyCategory(text) {
   const patterns = [
     [/^Directorships$/i, 'Directorships'],
     [/^Employment and Earnings$/i, 'Employment and Earnings'],
-    [/^Remunerated employment,\s*office,\s*profession,\s*etc$/i, 'Remunerated Employment, Office, Profession, etc'],
+    [/^(?:Remunerated|Renumerative) employment,\s*office,\s*profession,\s*etc$/i, 'Remunerated Employment, Office, Profession, etc'],
     [/^Donations and other support$/i, 'Donations and other support'],
     [/^Elected\/Public Office$/i, 'Elected/Public Office'],
     [/^Gifts,\s*benefits and hospitality(?:\s*\(UK\))?$/i, /UK/i.test(value) ? 'Gifts, benefits and hospitality (UK)' : 'Gifts, benefits and hospitality'],
@@ -1380,7 +1433,7 @@ function isBodyToken(token, text) {
 
 /** @param {string} text */
 function isNavigationText(text) {
-  return /^(back to top|top|home|email|print this page|register of interests|members' register of interests)$/i.test(cleanText(text));
+  return /^(back to top|top|home|email|print this page|register of interests|members' register of interests|(?:[a-z] )?alphabetical index|[a-z])$/i.test(cleanText(text));
 }
 
 function buildMpInterests() {
@@ -1570,6 +1623,8 @@ function decodeEntities(value) {
     amp: '&',
     apos: "'",
     copy: '(c)',
+    dagger: '†',
+    mdash: '—',
     gt: '>',
     hellip: '...',
     laquo: '<<',
@@ -1584,17 +1639,11 @@ function decodeEntities(value) {
     rsquo: "'"
   };
   return String(value || '')
+    // An accented letter, in its own case: "Caitr&Iacute;ona" in a heading, "F&eacute;ile" in a text.
+    .replace(/&([A-Za-z])(acute|grave|circ|uml|cedil|tilde);/g, (_, letter, accent) => (letter + ACCENTS[/** @type {keyof typeof ACCENTS} */ (accent)]).normalize('NFC'))
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, number) => String.fromCodePoint(Number(number)))
     .replace(/&([a-z]+);/gi, (match, name) => Object.hasOwn(named, name.toLowerCase()) ? /** @type {string} hasOwn checked it */ (named[name.toLowerCase()]) : match);
-}
-
-/** @param {unknown} value */
-function uppercaseRatio(value) {
-  const letters = String(value || '').replace(/[^A-Za-z]/g, '');
-  if (!letters) return 0;
-  const uppercase = letters.replace(/[^A-Z]/g, '').length;
-  return uppercase / letters.length;
 }
 
 /** @param {unknown} value */
