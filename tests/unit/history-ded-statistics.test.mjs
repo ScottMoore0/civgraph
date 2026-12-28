@@ -121,6 +121,23 @@ test('a figure for several divisions together has the area of them all, not of o
   }
 });
 
+// The districts whose printed total is not the sum of their divisions: [county, district, printed, sum].
+const ACRES_DIFFER = {
+  // Enniskillen No 2's total is a misprint, as the county's 467,162 shows.
+  1951: [['Cavan', 'Enniskillen Rural District', 40506, 40508]],
+};
+for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
+  test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
+    const { districts } = JSON.parse(read(`tests/fixtures/census-${year}-printed-totals.json`));
+    const acres = new Map();
+    for (const r of once(rowsOf(year))) acres.set(`${r.County}|${r.District}`, (acres.get(`${r.County}|${r.District}`) || 0) + Number(r.Acres));
+    assert.equal(acres.size, districts.length);
+    const found = districts.map(([county, district, printed]) => [county, district, printed, acres.get(`${county}|${district}`)]);
+    assert.deepEqual(found.filter(([, , printed, total]) => printed !== total), differ);
+    for (const r of rowsOf(year)) assert.ok(Math.abs(Number(r[`Population_${year}`]) / (Number(r.Acres) * 0.0040468564224) - Number(r.People_per_km2)) < 0.051, r.Geography);
+  });
+}
+
 test('the books of 1986 and 1991 agree on every division they both count', () => {
   // The 1991 book prints the 1986 figure beside its own.
   const key = (r) => PROVINCES.map((p) => r[`fid_${p}`]).join();

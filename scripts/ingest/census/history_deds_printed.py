@@ -47,7 +47,8 @@ CENSUSES = {
 }
 # A table corrected since it was published has a new name: Custom House A and B of Waterford City had each other's figures (1981);
 # Bray's four divisions, printed together, had the area of Bray No 1 alone (1966, 1971).
-CORRECTED = {1966: '-2026-12-28', 1971: '-2026-12-28', 1981: '-2026-12-26'}
+# The acres of some divisions were another census's: each is now as its own Table 11 prints it (1951).
+CORRECTED = {1951: '-2026-12-28', 1966: '-2026-12-28', 1971: '-2026-12-28', 1981: '-2026-12-26'}
 # The number of the table in Volume 1, where it is not 11.
 TABLES = {1981: 12, 1986: 12, 1991: 13}
 # A census drawn on an earlier one's map has its areas (a map has one kind of area).
