@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { codeLabel, notePart, ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, shownNames, unregisteredNames, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 
 const texts = new Map([['i18n:a', 'One.'], ['i18n:b', 'Two.'], ['data-entry:x:legendNote', 'Two.'], ['data-entry:y:legendNote', 'Two, changed.']]);
 const textAt = (/** @type {string} */ place) => texts.get(place) ?? null;
@@ -48,6 +48,32 @@ test('the register finds every place it names, and refuses the publish while any
   // A draft is refused; an approved text, or a note made from approved patterns ("generated"), is not.
   if (register.items.some((/** @type {{ status: string }} */ i) => i.status === 'draft')) assert.match(out, /stop the publish/);
   else assert.equal(out, '');
+});
+
+test("a map's name that is new, or not the one it had, is refused until it is on the register", () => {
+  const baseline = { statistics: { old: 'Old', renamed: 'Before' }, maps: { county: 'Counties' } };
+  const names = shownNames(
+    [{ id: 'old', name: 'Old' }, { id: 'renamed', name: 'After' }, { id: 'new', name: 'New' }, { id: 'draft', name: 'Draft' }, { id: 'unseen', name: 'Unseen', hidden: true }, { id: 'constructor', name: 'Odd' }],
+    [{ id: 'county', name: 'Counties' }, { id: 'old', name: 'Old' }, { id: 'ward', name: 'Wards' }],
+  );
+  const register = { schemaVersion: 1, items: [{ id: 'd', status: /** @type {const} */ ('draft'), at: ['data-entry:draft:name', 'map-name:ward'] }] };
+  assert.deepEqual(unregisteredNames(register, names, baseline), [
+    'data-entry:renamed:name: a name not on the register: "After"',
+    'data-entry:new:name: a name not on the register: "New"',
+    'data-entry:constructor:name: a name not on the register: "Odd"',
+    'map-name:old: a name not on the register: "Old"',
+  ]);
+});
+
+test('every name the site shows is on the register or was published before 28 December 2026, and that list only shrinks', () => {
+  const read = (/** @type {string} */ file) => JSON.parse(readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));
+  const baseline = read('config/map-names-baseline.json');
+  const names = shownNames(read('data/database/data-entries.json').dataEntries, read('data/database/maps.json').maps);
+  assert.ok(names.length > 3000);
+  assert.deepEqual(unregisteredNames(read('data/owner-wording.json'), names, baseline), []);
+  assert.ok(Object.keys(baseline.statistics).length <= 2707 && Object.keys(baseline.maps).length <= 984);
+  // The check itself asks: a register with nothing on it leaves the new names of the census maps refused.
+  assert.match(readFileSync(new URL('../../scripts/check/rules/owner-wording.mjs', import.meta.url), 'utf8'), /unregisteredNames\(register, shownNames\(entries\.values\(\), maps\.values\(\)\), baseline\)/);
 });
 
 test('the publish runs the check before it builds, loads or pushes anything', () => {
