@@ -226,10 +226,18 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
 test('Limerick Corporation, 1901 to 1956: every day the minutes name the whole council, the seats they name are filled', () => {
   /** @param {string} date */
   const seats = (date) => ['alderman-limerick-corporation', 'councillor-limerick-corporation'].map((office) => sitting(office, date).filter((t) => t.end !== date).length);
-  // [aldermen, councillors]; 1922: Gough's and three more absent, two seats empty (L/MIN/12, image 448L); 1928 to 1932: less those the books name by surname alone or a namesake may be
+  // [aldermen, councillors]; 1922: Gough's and three more absent, two seats empty (L/MIN/12, image 448L); 1928: less one the books name by surname alone; 1931: Rooney, Ferguson and Quilligan have no first name in them
   for (const [date, a, c] of /** @type {[string, number, number][]} */ ([['1901-01-23', 8, 32], ['1904-01-23', 8, 32], ['1907-01-23', 8, 32], ['1910-01-24', 8, 32], ['1913-01-23', 8, 32], ['1916-01-24', 8, 32],
-    ['1919-01-23', 8, 32], ['1922-01-30', 8, 30], ['1928-07-07', 8, 31], ['1931-07-04', 8, 29], ['1932-08-27', 8, 29], ['1934-11-22', 4, 11], ['1942-08-29', 4, 11], ['1945-06-25', 4, 11], ['1950-09-30', 4, 13],
+    ['1919-01-23', 8, 32], ['1922-01-30', 8, 30], ['1928-07-07', 8, 31], ['1931-07-04', 8, 32], ['1932-08-27', 8, 32], ['1934-11-22', 4, 11], ['1942-08-29', 4, 11], ['1945-06-25', 4, 11], ['1950-09-30', 4, 13],
     ['1952-06-28', 3, 14], ['1955-07-04', 4, 13], ['1956-06-30', 4, 13]])) assert.deepEqual(seats(date), [a, c], date);
+});
+
+test('Limerick Corporation: a member is there until the last roll that names him, also a roll part-way down a page', () => {
+  const still = (/** @type {string} */ id) => tenures.find((t) => t.id === id)?.stillInPostOn;
+  assert.equal(still('councillor-limerick-corporation:944302:by-1911-01-23'), '1913-11-06');   // Michael Gough: L/MIN/11, image 285R
+  assert.equal(still('councillor-limerick-corporation:944321:by-1920-01-30'), '1920-03-09');   // Patrick E. Bourke: L/MIN/12, image 319L
+  assert.equal(still('alderman-limerick-corporation:915050:by-1920-01-30'), '1924-03-13');     // Stephen Mary O'Mara: L/MIN/12, image 754L
+  assert.equal(still('councillor-limerick-corporation:944323:by-1934-11-22'), '1941-10-14');   // Patrick F. Shanny: L/MIN/19, image 301
 });
 
 test('Limerick: a mayor and the member the directories print are one number, and every join states its two facts', () => {
@@ -404,6 +412,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
   const sameWords = {
     // same words: begin
     'Disqualified under section 57, Local Government Act 1941': [
+      'councillor-limerick-corporation:944323:by-1934-11-22',
       'councillor-limerick-county:100664:by-1925-07-06',
       'councillor-limerick-county:179254:by-1960-07-12',
       'councillor-limerick-county:940133:by-1934-07-10',
@@ -418,6 +427,8 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-ardee-town-commissioners:943840:by-1863-10-15',
       'councillor-ballinasloe-no-1-rural-district-council:944762:by-1907-11-09',
       'councillor-inishowen-rural-district-council:943943:by-1915-03-08',
+      'councillor-limerick-corporation:915047:by-1914-01-23',
+      'councillor-limerick-corporation:944266:by-1920-01-30',
       'councillor-loughrea-town-commissioners:942413:by-1910-01-24',
       'councillor-loughrea-town-commissioners:942426:1923-01-18',
       'councillor-loughrea-town-commissioners:942428:by-1922-10-02',
@@ -448,6 +459,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
     'Disqualified: reason not given': [
       'councillor-limerick-corporation:944535:1895-11-25',
       'councillor-limerick-corporation:944541:1897-08-18',
+      'councillor-limerick-corporation:944321:by-1920-01-30',
       'councillor-tuam-town-commissioners:942521:1869-10-15',
       'councillor-tuam-town-commissioners:942532:1843-12-29',
       'councillor-wicklow:940504:1906-02-26',
