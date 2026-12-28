@@ -560,6 +560,22 @@ test('office: infobox, holders oldest first linked to persons and cited, other n
   assert.deepEqual(holdersByDate([{ name: 'b' }, { name: 'a', start: '1990' }]).map((h) => h.name), ['a', 'b']);
 });
 
+test('office: the dissolutions of its council, with the commissioner a source names or that none is named', () => {
+  const body = render(officeBody({
+    slug: 'chair-kerry', title: 'Chairman of Kerry County Council',
+    dissolutions: [
+      { dissolved: '1923-05', until: '1926', replacedBy: 'commissioner', commissioners: [{ name: 'Philip Monahan', personSlug: 'philip-monahan-918540' }], citations: [{ title: 'Potter, p. 444' }] },
+      { dissolved: '1930', until: '1932', replacedBy: 'commissioner', citations: [{ title: 'Potter, p. 444' }] },
+      { dissolved: '1936', until: '1994', abolished: true, replacedBy: 'county-council', citations: [{ title: 'Potter, p. 445' }] },
+    ],
+  }, { canonical: CANONICAL }));
+  assert.ok(sectionIds(body).includes('dissolutions'));
+  assert.ok(body.includes('Commissioner: <a href="/browse/persons/philip-monahan-918540">Philip Monahan</a>'));
+  assert.ok(body.includes('Commissioner, not named in the source'));
+  assert.ok(body.includes('1994 <span class="cg-muted">(abolished)</span>'));
+  assert.ok(body.includes('County council'));
+});
+
 test('office: the department renames that join a minister’s title to the titles before and after it, each order cited', () => {
   const record = {
     slug: 'ie-minister-for-health-and-children', title: 'Minister for Health and Children (Ireland)', institution: 'Government of Ireland',

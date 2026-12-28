@@ -114,3 +114,17 @@ test('a party page shows officers and internal contests', () => {
   assert.match(contests, /href="#\/elections\/uup-leadership-1995-09-08"/);
   assert.equal(fn('renderPartyInternalContestsPanel')({}), '');
 });
+
+test('an office page shows when the state dissolved its council, and who took its place or that no one is named', () => {
+  const html = fn('renderOfficeHoldersPanel')({
+    holders: [],
+    dissolutions: [
+      { dissolved: '1923-05-30', until: '1926', replacedBy: 'commissioner', commissioners: [{ name: 'A. Person', personSlug: 'a-person-1' }], citations: cite },
+      { dissolved: '1923', until: '1930', abolished: true, replacedBy: 'commissioner', citations: cite },
+    ],
+  });
+  assert.match(html, /<h2>Dissolutions<\/h2>/);
+  assert.match(html, /Commissioner: <a href="#\/persons\/a-person-1" data-browse-link>A\. Person<\/a>/);
+  assert.match(html, /Commissioner, not named in the source/);
+  assert.match(html, /1930 <small class="browse-muted">\(abolished\)<\/small>/);
+});
