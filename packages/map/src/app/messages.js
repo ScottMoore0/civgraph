@@ -8,6 +8,7 @@
 import uiController from '../ui-controller.js';
 import dataService from '../data-service.js';
 import { setHidden } from '../state-helpers.mjs';
+import { timelineLevelName } from './timeline/dates.mjs';
 import { containMapOverlay } from '../renderer/map-overlay.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 
@@ -210,5 +211,14 @@ export class MessageMethods {
     const cat = uiController._catalogueNext;
     // A map in no series looks up undefined, which names no series.
     return cat?.seriesById?.get(/** @type {string} */ (cat.seriesOfMap?.get(mapId)))?.name || '';
+  }
+
+  /** What the timeline a map is on is called: its own name where several share one ("NUTS 2",
+   * dates.mjs timelineLevelName), else its category's. The first needs no catalogue, which a phone
+   * loads only when it is opened.
+   * @this {MessageApp} @param {string} mapId */
+  timelineName(mapId) {
+    const all = dataService.getTimeSeriesChains().map((chain) => chain.name);
+    return timelineLevelName(dataService.getChainForMap(mapId)?.name, all) || this.mapCategoryName(mapId);
   }
 }

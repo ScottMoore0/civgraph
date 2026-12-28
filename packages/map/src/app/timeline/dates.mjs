@@ -76,6 +76,20 @@ export function formatHectares(value) {
 }
 
 /**
+ * The part in brackets that sets a timeline apart from others of the same name in Phelim Birch's list
+ * of timelines: "NUTS 2" for "NUTS Regions (NUTS 2)" beside "(NUTS 1)" and "(NUTS 3)". '' for a
+ * timeline alone in its name ("Electoral Divisions (Republic of Ireland)").
+ * @param {string | undefined} name  the timeline's name
+ * @param {Array<string | undefined>} all  every timeline's name
+ * @returns {string}
+ */
+export function timelineLevelName(name, all) {
+  const [, family = '', level = ''] = /^(.+?) \((.+)\)$/.exec(String(name || '')) || [];
+  if (!family || new Set(all.filter((other) => other?.startsWith(`${family} (`))).size < 2) return '';
+  return level.trim();
+}
+
+/**
  * The line under the timeline's date: the catalogue category (row) of the map shown, as the
  * catalogue names it ("Counties", not the map's own "Counties of Ireland 1922 (all-island)"),
  * dropped when it would only repeat the date above it (a row named "2017", or by the date itself).

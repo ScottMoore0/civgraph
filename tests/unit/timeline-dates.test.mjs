@@ -2,8 +2,9 @@
 //
 //   node --test tests/unit/timeline-dates.test.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { formatHectares, parseTimelineDate, timelineChangeName, timelineSublabel, yearOnlyMapDate } from '@civgraph/map/src/app/timeline/dates.mjs';
+import { formatHectares, parseTimelineDate, timelineChangeName, timelineLevelName, timelineSublabel, yearOnlyMapDate } from '@civgraph/map/src/app/timeline/dates.mjs';
 
 const iso = (date) => date?.toISOString().slice(0, 10) ?? null;
 
@@ -59,4 +60,15 @@ test('timelineSublabel: the catalogue category under the date, unless it only re
   assert.equal(timelineSublabel('1 Jan 1919', '1 Jan 1919'), '');
   assert.equal(timelineSublabel('', '1977'), '');
   assert.equal(timelineSublabel(undefined, '1977'), '');
+});
+
+test('timelineLevelName: timelines sharing a name are told apart by the name in brackets', () => {
+  const all = ['Counties', 'NUTS Regions (NUTS 1)', 'NUTS Regions (NUTS 2)', 'NUTS Regions (NUTS 3)',
+    'Electoral Divisions (Republic of Ireland)', 'Small Census Areas', 'Small Census Areas (Republic of Ireland)', undefined];
+  assert.equal(timelineLevelName('NUTS Regions (NUTS 2)', all), 'NUTS 2');
+  for (const name of ['Counties', 'Electoral Divisions (Republic of Ireland)', 'Small Census Areas (Republic of Ireland)', undefined]) {
+    assert.equal(timelineLevelName(name, all), '', String(name));
+  }
+  const site = JSON.parse(readFileSync(new URL('../../data/database/maps.json', import.meta.url), 'utf8')).timeSeriesChains.map((/** @type {{ name: string }} */ t) => t.name);
+  assert.deepEqual(site.map((/** @type {string} */ name) => timelineLevelName(name, site)).filter(Boolean), ['NUTS 1', 'NUTS 2', 'NUTS 3']);
 });
