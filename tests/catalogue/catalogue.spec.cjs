@@ -281,7 +281,7 @@ test('C06b a map made of one layer per province offers each province\'s FlatGeob
     try { for (const d of n.downloadsFor('eds-roi-1954', { images: false })) await d.onSelect?.(); } finally { HTMLAnchorElement.prototype.click = orig; }
     return got;
   });
-  expect(urls.map((u) => u.split('/').pop())).toEqual(['DEDs_Connacht_1919.fgb', 'Wards_DEDs_Leinster_1954_2026-11-23.fgb', 'Wards_DEDs_Munster_1950.fgb', 'DEDs_Ulster_1921.fgb']);
+  expect(urls.map((u) => u.split('/').pop())).toEqual(['DEDs_Connacht_1919.fgb', 'Wards_DEDs_Leinster_1954_2026-12-28.fgb', 'Wards_DEDs_Munster_1950.fgb', 'DEDs_Ulster_1921.fgb']);
 });
 
 test('C07 other versions of an edition and a map\'s parts are reachable', async ({ page }) => {
