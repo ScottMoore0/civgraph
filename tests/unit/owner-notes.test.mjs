@@ -46,8 +46,17 @@ test("a census table's facts: shared rows, rows no map draws, areas from the map
 test('every pattern in use is approved as it stands, with his words and day', () => {
   const { approved, refusals } = approvedPatterns(register, (id) => keyed.get(patternKey(id)) ?? null);
   assert.deepEqual(refusals, []);
-  assert.equal(approved.size, 20);
-  for (const p of register.patterns) assert.deepEqual([p.approved.on, p.approved.words], ['2026-12-24', 'I approve the patterns and tables.'], p.id);
+  assert.equal(approved.size, 24);
+  // Four patterns for names and values from a source hold their own words; he approved them on 28 December.
+  const OWN = { spokesperson: '{party} {post} on {subject}', 'ni-leader': 'Leader in Northern Ireland, {party}', 'council-post': '{post} of {council}', passage: '{area} | {proposed} | {page} | {passage}' };
+  assert.deepEqual(Object.fromEntries(register.patterns.filter((p) => p.words).map((p) => [p.id, p.approved.text])), OWN);
+  for (const p of register.patterns) {
+    if (!p.words) assert.deepEqual([p.approved.on, p.approved.words], ['2026-12-24', 'I approve the patterns and tables.'], p.id);
+    else {
+      assert.equal(p.approved.on, '2026-12-28', p.id);
+      assert.match(p.approved.words, /^I approve \(Scott, in the app, 28 Dec 2026, to: "Wording for the second update\. Four patterns, 46 labels and "Shared with"/, p.id);
+    }
+  }
 });
 
 test('the 45 notes the owner saw come out character for character', () => {

@@ -204,7 +204,7 @@
   },
   {
    "id": "spokesperson",
-   "status": "draft",
+   "status": "approved",
    "words": "{party} {post} on {subject}",
    "fills": "a party; the post; the subject as the source prints it",
    "blanks": {
@@ -212,17 +212,27 @@
      "spokesperson",
      "junior spokesperson"
     ]
+   },
+   "approved": {
+    "on": "2026-12-28",
+    "text": "{party} {post} on {subject}",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
    }
   },
   {
    "id": "ni-leader",
-   "status": "draft",
+   "status": "approved",
    "words": "Leader in Northern Ireland, {party}",
-   "fills": "a party"
+   "fills": "a party",
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Leader in Northern Ireland, {party}",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "council-post",
-   "status": "draft",
+   "status": "approved",
    "words": "{post} of {council}",
    "fills": "a post; the council or place",
    "blanks": {
@@ -235,13 +245,23 @@
      "Lord Mayor",
      "Deputy Lord Mayor"
     ]
+   },
+   "approved": {
+    "on": "2026-12-28",
+    "text": "{post} of {council}",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
    }
   },
   {
    "id": "passage",
-   "status": "draft",
+   "status": "approved",
    "words": "{area} | {proposed} | {page} | {passage}",
-   "fills": "one row of the table of passages: the area, what was proposed, the page and the passage as printed"
+   "fills": "one row of the table of passages: the area, what was proposed, the page and the passage as printed",
+   "approved": {
+    "on": "2026-12-28",
+    "text": "{area} | {proposed} | {page} | {passage}",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   }
  ],
  "items": [
@@ -577,24 +597,39 @@
   },
   {
    "id": "w65-town-councils-title",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.title"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Town councils of Ireland since 1700",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-description",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.description"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Town councils of Ireland since 1700: {n} cities and towns, with county, years and kind of council.",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-key-towns",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.key_towns"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Cities and towns",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-key-source",
@@ -608,24 +643,39 @@
   },
   {
    "id": "w65-town-councils-page-of",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.page_of"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Table 2",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-key-ni",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.key_ni"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Kind of council: Northern Ireland councils closed by 1973",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-ni-source",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.ni_source"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Civgraph’s list of councils",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-col-town",
@@ -662,17 +712,27 @@
   },
   {
    "id": "w65-town-councils-col-kind",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.col_kind"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Kind of council",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-col-earlier",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.col_earlier"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Earlier kind",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-col-page",
@@ -693,54 +753,89 @@
   },
   {
    "id": "w65-town-councils-not-known",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.not_known"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Not known",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-or-later",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.or_later"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "{year} or later",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-did-not-last",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.did_not_last"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Did not last",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-councils-also-given",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.town_councils.also_given",
     "i18n:pages.boundary_commission.also_given",
     "i18n:elections.official_check.also_given"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Also given",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-title",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.title"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "The Irish Boundary Commission, 1925",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-description",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.description"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "The Irish Boundary Commission, 1925: proposed changes to the border, by division, with acres, people and townlands.",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-key-changed",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.key_changed"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Border changed",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-changed",
@@ -752,10 +847,15 @@
   },
   {
    "id": "w65-boundary-commission-people-year",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.people_year"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "1911 census",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-col-area",
@@ -767,87 +867,147 @@
   },
   {
    "id": "w65-boundary-commission-col-proposed",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.col_proposed"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Proposed",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-col-reason",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.col_reason"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "From the report",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-decision-free",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.decision_free"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "To the Irish Free State",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-decision-part-free",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.decision_part_free"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Part to the Irish Free State",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-decision-north",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.decision_north"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "To Northern Ireland",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-decision-part-north",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.decision_part_north"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Part to Northern Ireland",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-decision-none",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.decision_none"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "No change",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-proposed-way",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.proposed_way"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Proposed: {way}",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-named",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.named"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Named",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-means-named",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.means_named"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "In the report",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-worked-out",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.worked_out"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Worked out",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-means-worked-out",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.means_worked_out"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "From the report’s acres and people and the 1911 census",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-divided",
@@ -859,52 +1019,87 @@
   },
   {
    "id": "w65-boundary-commission-means-divided",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.means_divided"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "By the proposed line",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-means-nearly",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.means_nearly"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Sums differ from the report’s",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-whole-division",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.whole_division"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Whole division",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-not-settled",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.not_settled"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Not settled",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-listed-above",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.listed_above"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Listed above",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-places",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.places"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "People by place, 1911",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-places-claim",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.places_claim"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Claimed for the Irish Free State",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-calculated",
@@ -916,10 +1111,15 @@
   },
   {
    "id": "w65-boundary-commission-share",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.share"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Catholics (%)",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-col-division",
@@ -931,10 +1131,15 @@
   },
   {
    "id": "w65-boundary-commission-col-acres",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.col_acres"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Acres",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-col-people",
@@ -946,10 +1151,15 @@
   },
   {
    "id": "w65-boundary-commission-col-catholics",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:pages.boundary_commission.col_catholics"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Catholics",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-boundary-commission-col-others",
@@ -985,24 +1195,39 @@
   },
   {
    "id": "w65-also-given-count-of",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.count_of"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Count {n}: {name}",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-also-given-count-transfer",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.count_transfer"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Count {n}: {name}, transfer",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-also-given-whole-council",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.official_check.whole_council"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "{figure} (whole council)",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-also-given-non-transferable",
@@ -1014,24 +1239,39 @@
   },
   {
    "id": "w65-town-elections-name",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "election-body:ireland-local-towns:name"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Town councils (Ireland)",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-elections-short",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "election-body:ireland-local-towns:shortLabel"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Irish town councils",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-elections-title",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "election-body:ireland-local-towns:title"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "{year} Irish town council elections",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-town-elections-type",
@@ -1043,10 +1283,15 @@
   },
   {
    "id": "w65-town-elections-noun",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "election-body:ireland-local-towns:contestNoun"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "council",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   },
   {
    "id": "w65-offices",
@@ -5383,10 +5628,15 @@
   },
   {
    "id": "office-shared-with",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n-line:Shared with"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-28",
+    "text": "Shared with",
+    "words": "I approve (Scott, in the app, 28 Dec 2026, to: \"Wording for the second update. Four patterns, 46 labels and \"Shared with\", replacing 610 lines.\")"
+   }
   }
  ]
 }
