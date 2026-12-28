@@ -109,7 +109,25 @@ test('Tuam: fifteen town commissioners at the elections of 1859 and 1899 and in 
   for (let y = 1856; y < 1934; y++) assert.ok(on(`${y}-08-31`) <= 15, String(y));
   assert.equal(both.filter((t) => /^9250(9[2-9]|10[0-5])$/.test(t.personId) || /^92510[0-5]$/.test(t.personId)).filter((t) => t.id.endsWith(':by-1884') && t.citations.some((c) => /^Minutes/.test(c.title))).length, 13);
   assert.deepEqual(both.filter((t) => t.personId === '159005').map((t) => [t.officeId.split('-tuam')[0], t.start || t.startBy]).sort(), [['chair', '1921-01-24'], ['councillor', '1920-01-23']], 'Eileen Costello, senator');
-  assert.deepEqual(both.filter((t) => t.officeId.startsWith('vice-chair-')).map((t) => t.start).sort(), ['1928-07-07', '1929-06-29', '1930-06-27', '1931-06-27', '1932-08-30', '1933-11-21', '1934-07-06']);
+  assert.deepEqual(both.filter((t) => t.officeId.startsWith('vice-chair-') && (t.start || t.startBy || '') < '1935').map((t) => t.start).sort(), ['1928-07-07', '1929-06-29', '1930-06-27', '1931-06-27', '1932-08-30', '1933-11-21', '1934-07-06']);
+});
+
+test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one vice-chairman at a time, each on the council, and the last mayor in office at the last meeting', () => {
+  const all = tenures.filter((t) => t.officeId.endsWith('-tuam-town-commissioners'));
+  const seat = all.filter((t) => t.officeId.startsWith('councillor-'));
+  const on = (/** @type {any[]} */ list, /** @type {string} */ date) => new Set(list.filter((t) => (t.start || t.startBy || '9') <= date && until(t) >= date).map((t) => t.personId));
+  for (let y = 1935; y < 1942; y++) assert.ok(on(seat, `${y}-12-31`).size <= 15, String(y));
+  for (let y = 1945; y < 2014; y++) for (const d of ['02-01', '05-01', '08-31', '12-31']) assert.ok(on(seat, `${y}-${d}`).size <= 9, `${y}-${d}`);
+  for (const office of ['chair-', 'vice-chair-']) {
+    const terms = all.filter((t) => t.officeId.startsWith(office) && (t.start || t.startBy || '') >= '1935').sort((a, b) => ((a.start || a.startBy) < (b.start || b.startBy) ? -1 : 1));
+    terms.forEach((t, i) => {
+      const from = t.start || t.startBy || '';
+      assert.ok(on(seat, from).has(t.personId), `${t.id}: on the council at the election`);
+      if (i) assert.ok(until(terms[i - 1]) <= from, `${terms[i - 1].id} is over when ${t.id} begins`);
+    });
+    assert.equal(terms.length, office === 'chair-' ? 38 : 41, office);
+  }
+  assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
 });
 
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {
