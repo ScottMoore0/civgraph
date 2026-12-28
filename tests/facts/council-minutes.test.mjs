@@ -659,3 +659,11 @@ test('Limerick: the town clerks and city managers of the minutes follow one anot
     assert.ok(!held.some((t) => ['916165', '916051'].includes(t.personId)), office);   // whether they are one man is for the owner
   }
 });
+
+test('Tuam: the town clerks of 1950 to 2012 follow one another, and the acting clerks of 1969 and 1979 are two entries', () => {
+  const nameOf = new Map(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
+  const terms = chairs('town-clerk-tuam-town-commissioners', '1950');
+  assert.deepEqual(terms.map((t) => `${nameOf.get(t.personId)}${t.began === 'acting' ? ' (acting)' : ''}`), ["Gerard H. O'Connor", 'W. Mannion (acting)', 'Padraic King', 'Frank Dawson (acting)', 'Gerry Glennon', 'Tom Gilmore', 'W. B. Mannion (acting)', 'G. Heneghan (acting)', 'Angela Holian']);
+  terms.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (terms[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
+  assert.equal(new Set(terms.map((t) => t.personId)).size, terms.length);   // whether the two Mannions are one man is for the owner
+});
