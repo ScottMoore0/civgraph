@@ -649,13 +649,13 @@ test('Wicklow and Bray Urban District Councils: their town clerks, one at a time
   }
 });
 
-test('Limerick: the town clerks and city managers follow one another, and the minutes give the day where a directory prints the year', () => {
-  const all = [...tenures, ...json('data/offices/tenures/directory-1981-whos-who-1973.json').tenures];
+test('Limerick: the town clerks and city managers of the minutes follow one another, each man both, and none is joined to a man of the directories', () => {
   for (const office of ['town-clerk-limerick-corporation', 'chief-executive-council-limerick-city']) {
-    const held = all.filter((/** @type {any} */ t) => t.officeId === office && (t.start || t.startBy) > '1932').sort((/** @type {any} */ a, /** @type {any} */ b) => ((a.start || a.startBy) < (b.start || b.startBy) ? -1 : 1));
+    const held = chairs(office, '1932-12-14').filter((t) => t.citations.some((c) => c.title.startsWith('Minutes of ')));
     assert.ok(held.length >= 8, office);
-    held.slice(1).forEach((/** @type {any} */ t, /** @type {number} */ i) => assert.ok((held[i].end || held[i].stillInPostOn) <= (t.start || t.startBy), t.id));
-    const macken = held.filter((/** @type {any} */ t) => t.personId === '916165');
-    assert.deepEqual(macken.map((/** @type {any} */ t) => [t.start, t.end, t.ended]), [['1946-05-07', '1959-02-17', 'resigned']]);
+    held.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (held[i]); assert.ok((p.end || p.stillInPostOn) <= (t.start || t.startBy), t.id); });
+    assert.deepEqual(held.filter((t) => t.personId === '944289').map((t) => [t.start, t.end, t.ended]), [['1946-05-07', '1959-02-17', 'resigned']]);
+    assert.deepEqual(held.filter((t) => t.personId === '944545').map((t) => [t.start, t.stillInPostOn]), [['1959-10-05', '1972-12-11']]);
+    assert.ok(!held.some((t) => ['916165', '916051'].includes(t.personId)), office);   // whether they are one man is for the owner
   }
 });
