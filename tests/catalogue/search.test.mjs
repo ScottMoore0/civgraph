@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CatalogueSearch, PeopleSearch, coveringPoint, normalise, parseQuery, withinOneEdit, wordMatch } from '@civgraph/map/catalogue/search.js';
+import { CatalogueSearch, PeopleSearch, coveringPoint, knownYear, normalise, parseQuery, withinOneEdit, wordMatch } from '@civgraph/map/catalogue/search.js';
 import { splitCataloguePane } from '@civgraph/core/catalogue-pane.mjs';
 
 const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
@@ -58,6 +58,17 @@ test('a year narrows a series to its editions of that year', () => {
       assert.equal(year, 1992, `${id} is a 1992 edition`);
     }
   }
+});
+
+test('one year also finds a map known by it: the wards dated 1992 are "Wards 1993" to many', () => {
+  const wards = (q, filters) => search.query(q, filters).series.find((s) => s.id === 'electoral-divisions-wards')?.members || [];
+  assert.deepEqual(wards('wards 1993').sort(), wards('wards 1992').sort());
+  assert.ok(wards('wards 1993').includes('wards-1993'));
+  assert.deepEqual(wards('wards 1994'), [], 'a year no ward map has finds none');
+  assert.deepEqual(wards('wards 1993-1994'), [], 'a range stays on the dates');
+  assert.deepEqual(wards('wards 1993', { from: 1993, to: 1994 }), [], 'so does the date filter');
+  assert.deepEqual(knownYear({ name: 'Wards 1993' }, 1992), { known: 1993 });
+  for (const [name, dated] of [['Wards 1993', 1993], ['Wards', 1992], ['NUTS 2 Regions 2003-2013', 2016], ['Wards 1993', null]]) assert.deepEqual(knownYear({ name }, dated), {}, name);
 });
 
 test('constituencies and places are found by name', () => {
