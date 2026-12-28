@@ -302,6 +302,17 @@ export function checkFactsModel(model, refs = {}) {
   };
   for (const inst of model.institutions) {
     if (inst.partyId && !knownParty(inst.partyId)) err(`institution ${inst.id}: unknown party ${inst.partyId}`);
+    let last = '';
+    for (const d of inst.dissolutions || []) {
+      const what = `institution ${inst.id}, dissolved ${d.dissolved}`;
+      const until = d.restored || d.abolished;
+      if (Boolean(d.restored) === Boolean(d.abolished)) err(`${what}: it is either restored or abolished`);
+      if (!notAfter(d.dissolved, until)) err(`${what}: ends (${until}) before it starts`);
+      if (last && !notAfter(last, d.dissolved)) err(`${what}: before the end of the dissolution above it (${last})`);
+      if (d.commissioners && d.replacedBy !== 'commissioner') err(`${what}: names a commissioner, and says the ${d.replacedBy} took its place`);
+      for (const c of d.commissioners || []) if (c.personId && !knownPerson(c.personId)) err(`${what}: unknown person ${c.personId}`);
+      last = until || d.dissolved;
+    }
   }
   for (const office of model.offices) {
     if (!institutionIds.has(office.institution)) err(`office ${office.id}: unknown institution ${office.institution}`);

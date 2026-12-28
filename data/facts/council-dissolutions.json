@@ -1,0 +1,683 @@
+{
+ "schemaVersion": 1,
+ "description": "Local authorities dissolved by ministers of the Irish state since 1922, from Matthew Potter's table and the pages cited (the owner's answer of 27 December 2026 to question 133). `restored` and `abolished` are the table's years, except where another page cited gives the month or the day: for Dublin (1969) and Naas (1985) the table's 1973 and 1988 are the years the first commissioner went and the former members were made commissioners, and p. 304 gives the return of an elected council. `commissioners` are those a source names; without it, none is named in the sources read. Loaded by scripts/ingest/facts/import_council_dissolutions.py.",
+ "sources": {
+  "potter": {
+   "kind": "book",
+   "title": "Matthew Potter, The Municipal Revolution in Ireland (2011)",
+   "publisher": "Irish Academic Press",
+   "url": null
+  },
+  "roche": {
+   "kind": "book",
+   "title": "Desmond Roche, Local Government in Ireland (1982)",
+   "publisher": "Institute of Public Administration",
+   "url": null
+  },
+  "leitrim": {
+   "kind": "official",
+   "title": "Minutes of Leitrim County Council, 12 June 1923 (Leitrim County Library, Leitrim County Council Minute Book, May 1920 - July 1924)",
+   "publisher": "Leitrim County Library",
+   "url": "https://leitrimdoc.ie/wp-content/uploads/2023/04/Leitrim-Council-Minute-Book_May1920-July1924.pdf"
+  }
+ },
+ "added": [
+  {
+   "institution": {
+    "id": "dublin-board-of-guardians",
+    "name": "Dublin Board of Guardians",
+    "kind": "board-of-guardians",
+    "jurisdiction": "ireland"
+   },
+   "office": {
+    "id": "guardian-dublin-board-of-guardians",
+    "name": "Guardian, Dublin Board of Guardians",
+    "kind": "member"
+   }
+  }
+ ],
+ "dissolutions": [
+  {
+   "institution": "council-kerry",
+   "dissolved": "1923-05",
+   "restored": "1926",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "Philip Monahan",
+     "personId": "918540"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "potter:264",
+    "roche:53"
+   ]
+  },
+  {
+   "institution": "council-leitrim",
+   "dissolved": "1923-05-30",
+   "restored": "1926",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "Padraig O'Siochfhradha",
+     "personId": "941062"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "leitrim:334"
+   ]
+  },
+  {
+   "institution": "dublin-board-of-guardians",
+   "dissolved": "1923",
+   "abolished": "1930",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444",
+    "potter:299",
+    "roche:101"
+   ]
+  },
+  {
+   "institution": "council-dublin",
+   "dissolved": "1924-05",
+   "restored": "1930",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "P. J. Hernon"
+    },
+    {
+     "name": "Dr W. Dwyer"
+    },
+    {
+     "name": "S. Murphy"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "roche:53"
+   ]
+  },
+  {
+   "institution": "council-kilrush-udc",
+   "dissolved": "1924",
+   "restored": "1925",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-cork",
+   "dissolved": "1924-10",
+   "restored": "1929",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "Philip Monahan",
+     "personId": "918540"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "roche:53",
+    "potter:264"
+   ]
+  },
+  {
+   "institution": "council-cobh-udc",
+   "dissolved": "1924",
+   "restored": "1928",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-offaly",
+   "dissolved": "1924-09-04",
+   "restored": "1928-07",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "David O'Keeffe"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "potter:371"
+   ]
+  },
+  {
+   "institution": "council-tipperary-udc",
+   "dissolved": "1924",
+   "restored": "1928",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-ennis-udc",
+   "dissolved": "1926",
+   "restored": "1934",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "P. J. Meghen"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "potter:294"
+   ]
+  },
+  {
+   "institution": "rathkeale-town-commissioners",
+   "dissolved": "1926",
+   "abolished": "1994",
+   "replacedBy": "county-council",
+   "cite": [
+    "potter:444",
+    "potter:303"
+   ]
+  },
+  {
+   "institution": "roscommon-town-commissioners",
+   "dissolved": "1927",
+   "abolished": "1994",
+   "replacedBy": "county-council",
+   "cite": [
+    "potter:444",
+    "potter:303"
+   ]
+  },
+  {
+   "institution": "council-bray-udc",
+   "dissolved": "1928",
+   "restored": "1934",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-bundoran-udc",
+   "dissolved": "1929",
+   "restored": "1934",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-ballyshannon-town-commissioners",
+   "dissolved": "1930",
+   "restored": "1950",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-kerry",
+   "dissolved": "1930",
+   "restored": "1932",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-mayo",
+   "dissolved": "1931",
+   "restored": "1932",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-wicklow-udc",
+   "dissolved": "1932",
+   "restored": "1934",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-tipperary-south",
+   "dissolved": "1934-02-20",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "P. J. Meghen"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "potter:358"
+   ]
+  },
+  {
+   "institution": "council-kilkenny",
+   "dissolved": "1934",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:444"
+   ]
+  },
+  {
+   "institution": "council-laois",
+   "dissolved": "1934",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "P. Bartley"
+    }
+   ],
+   "cite": [
+    "potter:444",
+    "roche:105"
+   ]
+  },
+  {
+   "institution": "council-waterford-county",
+   "dissolved": "1934",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-westmeath",
+   "dissolved": "1935",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-listowel-udc",
+   "dissolved": "1935",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-longford-udc",
+   "dissolved": "1935",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "fethard-town-commissioners",
+   "dissolved": "1936",
+   "abolished": "1994",
+   "replacedBy": "county-council",
+   "cite": [
+    "potter:445",
+    "potter:303"
+   ]
+  },
+  {
+   "institution": "council-waterford-city",
+   "dissolved": "1937-05-05",
+   "restored": "1939",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "P. J. Meghen"
+    }
+   ],
+   "cite": [
+    "potter:445",
+    "potter:342"
+   ]
+  },
+  {
+   "institution": "callan-town-commissioners",
+   "dissolved": "1940",
+   "abolished": "1994",
+   "replacedBy": "county-council",
+   "cite": [
+    "potter:445",
+    "potter:303"
+   ]
+  },
+  {
+   "institution": "council-granard-town-commissioners",
+   "dissolved": "1941",
+   "restored": "1942",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-dublin-county",
+   "dissolved": "1941",
+   "restored": "1948",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-edenderry-town-commissioners",
+   "dissolved": "1942",
+   "restored": "1945",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-kilkenny-borough",
+   "dissolved": "1942",
+   "restored": "1945",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-killarney-udc",
+   "dissolved": "1942",
+   "restored": "1945",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-clare",
+   "dissolved": "1942",
+   "restored": "1945",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "bandon-town-commissioners",
+   "dissolved": "1943",
+   "restored": "1945-06",
+   "replacedBy": "county-council",
+   "cite": [
+    "potter:445",
+    "potter:361"
+   ]
+  },
+  {
+   "institution": "council-roscommon",
+   "dissolved": "1944",
+   "restored": "1945",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-kerry",
+   "dissolved": "1945",
+   "restored": "1948",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-dublin",
+   "dissolved": "1969-04-25",
+   "restored": "1974-06-28",
+   "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "John Garvin",
+     "personId": "916160"
+    }
+   ],
+   "cite": [
+    "potter:445",
+    "potter:304"
+   ]
+  },
+  {
+   "institution": "council-bray-udc",
+   "dissolved": "1969",
+   "restored": "1973",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445"
+   ]
+  },
+  {
+   "institution": "council-naas-udc",
+   "dissolved": "1985-08-02",
+   "restored": "1994",
+   "replacedBy": "commissioner",
+   "cite": [
+    "potter:445",
+    "potter:304"
+   ]
+  }
+ ],
+ "notHeld": [
+  {
+   "body": "Kerry Board of Health",
+   "years": "1923-1926 (first time)",
+   "page": "444"
+  },
+  {
+   "body": "Mohill Rural District Council",
+   "years": "1923-abolished 1925",
+   "page": "444"
+  },
+  {
+   "body": "New Ross Urban District Council",
+   "years": "1924-1925",
+   "page": "444"
+  },
+  {
+   "body": "Meelick Rural District Council",
+   "years": "1924-abolished 1925",
+   "page": "444"
+  },
+  {
+   "body": "Longford Board of Health",
+   "years": "1924-1925",
+   "page": "444"
+  },
+  {
+   "body": "Roscommon Board of Health",
+   "years": "1924-1925",
+   "page": "444"
+  },
+  {
+   "body": "West Cork Board of Health",
+   "years": "1924-1927",
+   "page": "444"
+  },
+  {
+   "body": "Offaly Board of Health",
+   "years": "1924-1928",
+   "page": "444"
+  },
+  {
+   "body": "Westport Urban District Council",
+   "years": "1925-1928",
+   "page": "444"
+  },
+  {
+   "body": "Leitrim Board of Health",
+   "years": "1925-1926 (first time)",
+   "page": "444"
+  },
+  {
+   "body": "North Cork Board of Health",
+   "years": "1925-1927",
+   "page": "444"
+  },
+  {
+   "body": "South Cork Board of Health",
+   "years": "1925-1927",
+   "page": "444"
+  },
+  {
+   "body": "Cork District Mental Hospital Committee",
+   "years": "1925-1928",
+   "page": "444"
+  },
+  {
+   "body": "Trim Urban District Council",
+   "years": "1926-1942",
+   "page": "444"
+  },
+  {
+   "body": "Howth Urban District Council",
+   "years": "1928-1934",
+   "page": "444"
+  },
+  {
+   "body": "Limerick City Board of Health",
+   "years": "1929-1931",
+   "page": "444"
+  },
+  {
+   "body": "Kerry Board of Health",
+   "years": "1930-1934 (second time)",
+   "page": "444"
+  },
+  {
+   "body": "Killarney Mental Hospital Committee",
+   "years": "1930-1934",
+   "page": "444"
+  },
+  {
+   "body": "Galway County Board of Health",
+   "years": "1930-1934",
+   "page": "444"
+  },
+  {
+   "body": "Mayo Board of Health",
+   "years": "1930-1934",
+   "page": "444"
+  },
+  {
+   "body": "Mayo Mental Hospital Committee",
+   "years": "1930-1934",
+   "page": "444"
+  },
+  {
+   "body": "Tipperary S. Riding Board of Health",
+   "years": "1934-abolished 1942",
+   "page": "444"
+  },
+  {
+   "body": "Kilkenny Board of Health",
+   "years": "1934-abolished 1942",
+   "page": "444"
+  },
+  {
+   "body": "Kilkenny Mental Hospital Committee",
+   "years": "1934-1942",
+   "page": "444"
+  },
+  {
+   "body": "Laois Board of Health",
+   "years": "1934-abolished 1942",
+   "page": "444"
+  },
+  {
+   "body": "Waterford Board of Health",
+   "years": "1934-abolished 1942",
+   "page": "445"
+  },
+  {
+   "body": "Westmeath Board of Health",
+   "years": "1935-abolished 1942",
+   "page": "445"
+  },
+  {
+   "body": "Passage West Urban District Council",
+   "years": "1938-1942",
+   "page": "445"
+  },
+  {
+   "body": "Leitrim Board of Health",
+   "years": "1938-abolished 1942 (second time)",
+   "page": "445"
+  },
+  {
+   "body": "Buncrana Urban District Council",
+   "years": "1939-1942 (first time)",
+   "page": "445"
+  },
+  {
+   "body": "Ballinasloe Mental Hospital Committee",
+   "years": "1940-1942",
+   "page": "445"
+  },
+  {
+   "body": "Monaghan Board of Health",
+   "years": "1940-abolished 1942",
+   "page": "445"
+  },
+  {
+   "body": "Newcastle West Town Commissioners",
+   "years": "1941-abolished 1994",
+   "page": "445"
+  },
+  {
+   "body": "Balrothery Board of Assistance",
+   "years": "1941-1948",
+   "page": "445"
+  },
+  {
+   "body": "Rathdown Board of Assistance",
+   "years": "1941-1948",
+   "page": "445"
+  },
+  {
+   "body": "Dublin Board of Assistance",
+   "years": "1942-1948",
+   "page": "445"
+  },
+  {
+   "body": "Clare Board of Health",
+   "years": "1942-abolished 1942",
+   "page": "445"
+  },
+  {
+   "body": "Clare Mental Hospital Committee",
+   "years": "1942-1945",
+   "page": "445"
+  },
+  {
+   "body": "Buncrana Urban District Council",
+   "years": "1952-1954 (second time)",
+   "page": "445"
+  },
+  {
+   "body": "Dublin City Vocational Education Committee",
+   "years": "1969-1973",
+   "page": "445"
+  }
+ ]
+}

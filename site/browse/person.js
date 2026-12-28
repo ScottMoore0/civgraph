@@ -157,6 +157,17 @@ export function renderAffiliationTimelinePanel(item) {
 }
 
 /**
+ * Who took the place of a dissolved council: the commissioners a source names, or that it names none.
+ * @param {BrowseItem} row  a dissolution of an office page
+ */
+function replacedByHtml(row) {
+  if (row['replacedBy'] === 'county-council') return escapeHtml('County council');
+  const names = normalizeArray(row['commissioners']);
+  if (!names.length) return escapeHtml('Commissioner, not named in the source');
+  return `${escapeHtml('Commissioner')}: ${names.map((c) => personRecordLink(c['personSlug'], c['name'])).join(', ')}`;
+}
+
+/**
  * @param {BrowseItem} item
  */
 export function renderOfficeHoldersPanel(item) {
@@ -168,6 +179,12 @@ export function renderOfficeHoldersPanel(item) {
     tenureHowHtml(row),
     factCitations(row['citations'])
   ], { before: '<p class="browse-panel-note browse-detail__body">The holders Civgraph\'s loaded sources record, each cited. The list can be incomplete; a blank end is a tenure the source leaves open.</p>' })
+    + renderSimpleTable('Dissolutions', ['Dissolved', 'Until', 'Replaced by', 'Source'], normalizeArray(item['dissolutions']), (row) => [
+      escapeHtml(formatDate(row['dissolved'])),
+      `${escapeHtml(formatDate(row['until']))}${row['abolished'] ? ' <small class="browse-muted">(abolished)</small>' : ''}`,
+      replacedByHtml(row),
+      factCitations(row['citations'])
+    ])
     + renderSimpleTable('Other names', ['Name', 'Note'], names, (row) => [escapeHtml(row['name'] || ''), escapeHtml(row['note'] || '')])
     + (sources.length ? renderCollapsiblePanel('Sources for this office', citationList(sources), countText(sources.length, 'source'), { className: 'browse-detail__panel--supporting' }) : '');
 }

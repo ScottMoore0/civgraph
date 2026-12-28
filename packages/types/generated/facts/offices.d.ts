@@ -26,6 +26,18 @@ export interface OfficesDocument {
     }[];
     partyId?: Slug;
     bodySlug?: Slug;
+    /** The times the state dissolved a local authority, oldest first: the day, month or year, when an elected body returned (restored) or the body was abolished instead, who took its place, and the commissioners a source names. Without commissioners, none is named in the sources read. Written by scripts/ingest/facts/import_council_dissolutions.py. */
+    dissolutions?: Array<{
+      dissolved: Date;
+      restored?: Date;
+      abolished?: Date;
+      replacedBy: "commissioner" | "county-council";
+      commissioners?: {
+        name: string;
+        personId?: string;
+      }[];
+      citations: import('./citation.js').CitationDocument[];
+    }>;
   }>;
   offices: Array<{
     id: Slug;

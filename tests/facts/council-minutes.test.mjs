@@ -13,14 +13,14 @@ const names = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displ
 /** The people of one office a date falls in. @param {string} officeId @param {string} date */
 const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeId && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date);
 
-test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick before 1899 reports its polls', () => {
+test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls', () => {
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
-    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, t.officeId.endsWith('-limerick-corporation') && t.start < '1899' ? 'elected' : 'co-opted', t.id);
+    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
-      assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
+      assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
     }
   }
@@ -54,10 +54,18 @@ test('Donegal County Council: a vice-chairman who resigns his seat ends both; th
 
 test('Drogheda Corporation: six aldermen and eighteen councillors in 1899, 1914 and 1925, but for the seats the books do not account for', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
-  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date).length;
-  // 1899: the sixth alderman, T. A. Dickson, may be the member of Parliament and is not entered
-  assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[5, 18], [6, 18], [6, 18]]);
+  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date && !(t.end === date && t.ended === 'term-ended')).length;
+  // the old council's terms end on the day the new one first met
+  assert.deepEqual(['1899-01-23', '1914-01-23', '1925-06-30'].map((d) => [on('alderman', d), on('councillor', d)]), [[6, 18], [6, 18], [6, 18]]);
   assert.deepEqual(both.filter((t) => t.officeId === 'mayor-drogheda-corporation' && t.start === '1915-01-23').map((t) => t.personId), ['918478'], 'Luke J. Elcock, once');
+});
+
+test('the rural councils of County Louth: twenty-five members in Ardee No. 1 by April 1919, and nine in Drogheda from 14 June 1920, three of them co-opted', () => {
+  assert.equal(tenures.filter((t) => t.officeId === 'councillor-ardee-rural-district-council').length, 25);
+  const nine = sitting('councillor-drogheda-rural-district-council', '1920-06-14');
+  assert.deepEqual([nine.length, nine.filter((t) => t.note === 'Additional member').length], [9, 3]);
+  assert.deepEqual(tenures.filter((t) => t.officeId === 'chair-drogheda-rural-district-council' && t.start).map((t) => [t.personId, t.start]), [['918555', '1920-06-14']], 'Andrew Collier, after Patrick Donegan');
+  assert.deepEqual(tenures.filter((t) => t.officeId === 'chair-ardee-rural-district-council').map((t) => [t.personId, t.end || t.stillInPostOn]), [['918420', '1919-06-09'], ['918554', '1922-06-20']]);
 });
 
 /** The last day a term is shown: its end, the day his death or the empty seat was reported, or the last meeting that names him. @param {typeof tenures[number]} t */
@@ -83,12 +91,38 @@ test('Ardee: thirteen commissioners of 1843, nine in every third year from 1860 
   assert.deepEqual(both.filter((t) => t.personId === '924118' || t.personId === '926012').map((t) => [t.officeId.split('-ardee')[0], t.start]), [['councillor', '1871-03-13'], ['town-clerk', '1880-05-06']]);
 });
 
+test('Loughrea: twelve town commissioners in each of the years 1910 to 1934 that the books hold, and Michael Hagarty of Dundalk is the commissioner of 1884', () => {
+  const ours = tenures.filter((t) => t.officeId.endsWith('-loughrea-town-commissioners'));
+  const on = (/** @type {string} */ date) => new Set(ours.filter((t) => t.officeId.startsWith('councillor-') && (t.start || t.startBy || '9') <= date && until(t) >= date).map((t) => t.personId)).size;
+  for (const d of ['1910-02-01', '1912-02-01', '1913-02-01', '1914-02-01', '1916-02-01', '1917-02-01', '1918-02-01', '1919-04-01', '1920-02-05', '1923-02-06', '1924-02-01', '1926-07-01', '1928-10-20', '1931-02-01', '1932-07-05', '1933-08-01', '1934-07-07']) assert.equal(on(d), d === '1934-07-07' ? 0 : 12, d);
+  assert.deepEqual(ours.filter((t) => t.officeId.startsWith('chair-') && t.start).map((t) => t.start).sort(), ['1919-01-23', '1920-01-30', '1923-02-05', '1923-04-16']);
+  assert.equal(new Set(ours.filter((t) => t.officeId.startsWith('chair-') && (t.start || '') > '1923').map((t) => t.personId)).size, 1, 'Patrick Cahill');
+  const hagarty = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures].filter((t) => t.personId === '925296');
+  assert.deepEqual(hagarty.map((t) => t.officeId).sort(), ['chair-dundalk-town-commissioners', 'councillor-dundalk-town-commissioners']);
+});
+
+test('Tuam: fifteen town commissioners at the elections of 1859 and 1899 and in 1920, never more, and the thirteen men the directory of 1884 lists found in the minutes', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures].filter((t) => t.officeId.endsWith('-tuam-town-commissioners'));
+  const on = (/** @type {string} */ date) => new Set(both.filter((t) => t.officeId.startsWith('councillor-') && (t.start || t.startBy || '9') <= date && until(t) >= date).map((t) => t.personId)).size;
+  assert.equal(on('1843-12-10'), 21);
+  for (const d of ['1859-12-31', '1861-12-31', '1888-12-31', '1893-12-31', '1899-02-20', '1905-02-20', '1910-02-20', '1920-02-20', '1926-06-30', '1929-06-30']) assert.equal(on(d), 15, d);
+  for (let y = 1856; y < 1934; y++) assert.ok(on(`${y}-08-31`) <= 15, String(y));
+  assert.equal(both.filter((t) => /^9250(9[2-9]|10[0-5])$/.test(t.personId) || /^92510[0-5]$/.test(t.personId)).filter((t) => t.id.endsWith(':by-1884') && t.citations.some((c) => /^Minutes/.test(c.title))).length, 13);
+  assert.deepEqual(both.filter((t) => t.personId === '159005').map((t) => [t.officeId.split('-tuam')[0], t.start || t.startBy]).sort(), [['chair', '1921-01-24'], ['councillor', '1920-01-23']], 'Eileen Costello, senator');
+  assert.deepEqual(both.filter((t) => t.officeId.startsWith('vice-chair-')).map((t) => t.start).sort(), ['1928-07-07', '1929-06-29', '1930-06-27', '1931-06-27', '1932-08-30', '1933-11-21', '1934-07-06']);
+});
+
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const on = (/** @type {string} */ office, /** @type {string} */ date) => both.filter((t) => t.officeId === office && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || t.start || '') >= date);
   const no1 = on('councillor-ballinasloe-no-1-rural-district-council', '1908-06-09');
-  assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => t.note === 'Additional member').length], [37, 3], 'Patrick Larkin was elected for two divisions');
+  assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => t.note === 'Additional member').length], [36, 3], 'Patrick Larkin was elected for two divisions, and Michael Hogan was co-opted before he was elected');
   assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1911-06-12').length, 41);
+  // the council before it, by the last meetings read: 24 sat on 2 May 1908, all on it that day
+  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1908-05-02').filter((t) => (t.startBy || t.start) < '1908-06-01').length, 35);
+  const ended = (/** @type {RegExp} */ note) => both.filter((t) => t.officeId === 'councillor-ballinasloe-no-1-rural-district-council' && note.test(t.note || '')).map((t) => (t.note || '').split('; ').at(-1));
+  assert.deepEqual(ended(/Reported dead/).sort(), ['Reported dead: 18 December 1909', 'Reported dead: 22 February 1913', 'Reported dead: 7 March 1908', 'Reported dead: 9 November 1907']);
+  assert.deepEqual(ended(/Seat vacant/).sort(), ['Seat vacant: 25 January 1913', 'Seat vacant: 26 February 1916', 'Seat vacant: 9 November 1907']);
   assert.equal(on('councillor-ballinasloe-town-commissioners', '1841-02-22').length, 21);
   assert.deepEqual(on('chair-ballinasloe-town-commissioners', '1882-10-23').map((t) => t.personId), ['124952'], 'the 4th Earl of Clancarty is the person held');
   assert.deepEqual(both.filter((t) => t.personId === '924199').map((t) => [t.officeId, t.start, t.stillInPostOn]), [['town-clerk-ballinasloe-town-commissioners', '1865-08-11', '1886-10-18']], 'Edward Steacie, one term');
@@ -107,7 +141,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4})$/;
+  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|Incomplete|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman|Disqualified): \d+ \w+ \d{4})$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 
@@ -137,12 +171,16 @@ test('Limerick Corporation: the forty members of 1899, 1920 and 1925, eight of 1
 });
 
 test('Limerick: a mayor and the member the directories print are one number, and every join states its two facts', () => {
-  const rows = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((r) => /w68-minute-books, 26 Dec 2026/.test(r));
-  assert.equal(rows.length, 29);
-  for (const r of rows) assert.match(r, /two facts besides the name\): Limerick Corporation(, and the | in his year as mayor, and the ward\. | in 1857, and the office of mayor ).+L\/MIN\/\d, p\. \d+/, r.slice(0, 60));
+  const rows = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/).filter((r) => /w68-minute-books, 26 Dec 2026.*Limerick Corporation/.test(r));
+  const byRule2 = rows.filter((r) => r.includes('; standing rule 2 of 26 Dec 2026)'));   // the three members of the Dail of the councils of 1955 and 1960
+  assert.deepEqual(byRule2.map((r) => r.split(',').slice(0, 2).join(',')), ['101106,179714', '101929,155755', '100140,179625']);
+  for (const r of byRule2) assert.match(r, /the full name, the council and the service on it.+L\/MIN\/\d+, p+\. \d+/, r.slice(0, 60));
+  const byTwoFacts = rows.filter((r) => !byRule2.includes(r));
+  assert.equal(byTwoFacts.length, 29);
+  for (const r of byTwoFacts) assert.match(r, /two facts besides the name\): Limerick Corporation(, and the | in his year as mayor, and the ward\. | in 1857, and the office of mayor ).+L\/MIN\/\d, p\. \d+/, r.slice(0, 60));
   const directories = json('data/offices/tenures/council-directories.json').tenures;
   const mayors = new Set(json('data/offices/tenures/books-limerick-mayors.json').tenures.map((/** @type {any} */ t) => t.personId));
-  for (const r of rows) {
+  for (const r of byTwoFacts) {
     const [keep, drop] = r.split(',');
     assert.ok(mayors.has(keep) && !names.has(drop), r.slice(0, 60));
     assert.ok(directories.some((/** @type {any} */ t) => t.personId === keep && t.officeId.endsWith('-limerick-corporation')), keep);
@@ -162,6 +200,21 @@ test('Limerick Corporation, 1854 to 1898: eight aldermen and thirty-two councill
   for (let year = 1854; year < 1899; year += 1) assert.deepEqual([on('alderman', `${year}-12-02`), on('councillor', `${year}-12-02`)], [8, empty[year] || 32], String(year));
 });
 
+test('Drogheda Corporation, 1842 to 1898: two aldermen and six councillors for each ward, but for the seats the books leave open', () => {
+  const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+  const on = (/** @type {string} */ role, /** @type {string} */ date) => both.filter((t) => t.officeId === `${role}-drogheda-corporation` && (t.start || t.startBy || '9') <= date
+    && (t.end ? t.end > date : (t.stillInPostOn || t.startBy || t.start || '') >= date || /Reported dead|Seat vacant/.test(t.note || '') && date < gone(t))).length;
+  /** The day the council heard of the death or filled the seat. @param {typeof tenures[number]} t */
+  const gone = (t) => { const d = /(?:Reported dead|Seat vacant): (\d+ \w+ \d{4})/.exec(t.note || ''); return d ? new Date(`${d[1]} UTC`).toISOString().slice(0, 10) : ''; };
+  // the return of November 1842 fills all twenty-four; no year has more
+  for (let year = 1842; year < 1899; year += 1) {
+    const [a, c] = [on('alderman', `${year}-12-01`), on('councillor', `${year}-12-01`)];
+    assert.ok(a === 6 || (a === 5 && [1853, 1892, 1893].includes(year)), `${year} ${a}`);
+    assert.ok(c <= 18 && c >= (year === 1887 ? 16 : 17), `${year} ${c}`);
+  }
+  assert.deepEqual(both.filter((t) => t.personId === '935325' && t.officeId === 'alderman-drogheda-corporation').map((t) => t.start), ['1842-10-25'], 'Thomas Carty, mayor of 1842, thirty years an alderman');
+});
+
 // The numbers of the candidates are given by the persons step, so both hold from the first landing on: until then neither man is a candidate.
 test('a member who is a candidate of the same election is one person: Dundalk 1920, Galway 1934', () => {
   const directories = json('data/offices/tenures/council-directories.json');
@@ -173,4 +226,58 @@ test('a member who is a candidate of the same election is one person: Dundalk 19
   const elected = json('data/elections/persons/person_registry.json').entities.filter((/** @type {any} */ e) => e.sourceIds.some((/** @type {string} */ k) => k.endsWith('||Galway County Council 1934')));
   assert.ok(elected.length === 0 || elected.length === 8, String(elected.length));
   for (const e of elected) assert.ok(tenures.some((t) => t.personId === String(e.personId) && t.officeId === 'councillor-galway-county'), e.displayName);
+});
+
+test('three men with two entries each are one person: Ternan of Drogheda, and Collins and Jones of Limerick County', () => {
+  for (const [keep, drop, body] of [['918675', '923160', 'drogheda-corporation'], ['100457', '156638', 'limerick-county'], ['101105', '155757', 'limerick-county']]) {
+    const all = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
+    assert.ok(all.some((/** @type {any} */ t) => t.personId === keep && t.officeId.endsWith(body)), keep);
+    assert.ok(!all.some((/** @type {any} */ t) => t.personId === drop), drop);
+  }
+});
+
+test('Limerick County from 1934, read by the indexes: a member or secretary with no end shown is marked Incomplete', () => {
+  const later = tenures.filter((/** @type {any} */ t) => /^(councillor|secretary)-limerick-county$/.test(t.officeId) && /Incomplete/.test(t.note || ''));
+  assert.equal(later.length, 90);
+  for (const t of later) assert.ok(!t.end, t.id);
+});
+
+test('Louth County Council: a member whose death the minutes report in 1923 is not in post after it, though the directory of 1925 still prints him', () => {
+  const murphy = json('data/offices/tenures/council-directories.json').tenures.find((/** @type {any} */ t) => t.id.startsWith('councillor-louth:918418:'));
+  assert.deepEqual([murphy.start, murphy.began, murphy.stillInPostOn], ['1913-07-24', 'co-opted', '1923']);
+  assert.match(murphy.note, /Reported dead: 3 December 1923$/);
+});
+
+test('Inishowen Rural District Council: the 45 of the printed list, four co-opted, a chairman and a vice-chairman at a time', () => {
+  const c = 'inishowen-rural-district-council';
+  const members = tenures.filter((t) => t.officeId === `councillor-${c}`);
+  assert.equal(members.filter((t) => t.startBy === '1915-03-08').length, 45);
+  assert.deepEqual(members.filter((t) => t.start).map((t) => t.note), ['In place of: William Quigley', 'In place of: Patrick McConalogue', "In place of: Patrick O'Doherty", 'In place of: Daniel McCarron']);
+  assert.deepEqual(sitting(`chair-${c}`, '1917-06-01').map((t) => names.get(t.personId)), ["William Joseph O'Donnell"]);
+});
+
+test('Ardee Corporation: one portreeve at a time, 1769 to 1841; the terms of two names shared by several burgesses are left out', () => {
+  const terms = tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation').sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
+  terms.slice(1).forEach((t, i) => assert.ok((terms[i].end || '') <= (t.start || ''), t.id));
+  assert.equal(terms.length, 18);
+  assert.deepEqual(['1778-10-01', '1784-10-01'].flatMap((d) => sitting('portreeve-ardee-corporation', d)), []);
+});
+
+/** Who chairs, in order, from a day on. @param {string} office @param {string} from */
+const chairs = (office, from) => tenures.filter((t) => t.officeId === office && (t.start || t.startBy || '') >= from).sort((a, b) => ((a.start || a.startBy || '') < (b.start || b.startBy || '') ? -1 : 1));
+
+test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at once, and no end before a beginning', () => {
+  for (const [office, from, least] of /** @type {[string, string, number]} */ ([['chair-galway-county', '1934-07-01', 41], ['chair-wicklow', '1940-06-01', 18]])) {
+    const list = chairs(office, from);
+    assert.ok(list.length >= least, `${office}: ${list.length}`);
+    list.forEach((t, i) => { const next = list[i + 1]; assert.ok(!t.end || !next || t.end <= (next.start || next.startBy || '9'), `${t.id} runs into ${next?.id}`); });
+  }
+  const read = tenures.filter((t) => /-(galway-county|wicklow)$/.test(t.officeId));
+  for (const t of read) assert.ok(!t.end || t.end >= (t.start || t.startBy || ''), t.id);
+});
+
+test('Wicklow: sixteen seats were lost by disqualification in 1942 and 1946, and after 1950 no reason is given', () => {
+  const out = tenures.filter((t) => /Disqualified/.test(t.note || ''));
+  assert.equal(out.filter((t) => t.officeId === 'councillor-wicklow').length, 16);
+  assert.ok(out.every((t) => (t.end || '9') < '1950' && t.endedBy == null));
 });
