@@ -12,7 +12,7 @@ const entries = JSON.parse(read('data/database/data-entries/history-deds.json'))
 const PROVINCES = ['connacht', 'leinster', 'munster', 'ulster'];
 const TOTALS = { 1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 2898264, 1961: 2818341, 1966: 2884002, 1971: 2978248, 1979: 3368217, 1981: 3443405, 1986: 3540643, 1991: 3525719 };
 // Year: the features drawn in each province, the areas no map draws.
-const DRAWN = { 1936: [[646, 1024, 1073, 312], 0], 1946: [[646, 1023, 1076, 312], 0], 1951: [[646, 1023, 1077, 312], 0], 1956: [[646, 1031, 1081, 312], 0], 1961: [[646, 1032, 1081, 312], 4], 1966: [[646, 1032, 1081, 312], 1], 1971: [[646, 1163, 1187, 312], 1], 1981: [[646, 1164, 1190, 312], 0], 1986: [[664, 1265, 1200, 312], 0], 1991: [[664, 1265, 1200, 312], 0] };
+const DRAWN = { 1936: [[646, 1024, 1073, 312], 0], 1946: [[646, 1023, 1076, 312], 0], 1951: [[646, 1023, 1077, 312], 0], 1956: [[646, 1031, 1081, 312], 0], 1961: [[646, 1032, 1082, 312], 4], 1966: [[646, 1032, 1081, 312], 1], 1971: [[646, 1163, 1187, 312], 1], 1981: [[646, 1164, 1190, 312], 0], 1986: [[664, 1265, 1200, 312], 0], 1991: [[664, 1265, 1200, 312], 0] };
 // Divisions with one 1981 figure in the book of 1981 and another in that of 1986: new bounds (Dublin, Galway), ground added to a town
 // counted another way (Enniscorthy, Bray, Killarney, Clones), and Lismore, where the books disagree. The same name in the same district.
 const DIFFER_1981 = ['Ballintemple', 'Barna', 'Cabra West A', 'Carrowbrowne', 'Clones Rural', 'Clones Urban', 'Clontarf East A', 'Clontarf East B', 'Enniscorthy Rural', 'Enniscorthy Urban', 'Galway Rural', 'Killarney Rural', 'Killarney Urban', 'Kilmacanoge', 'Kimmage E', 'Lismore Rural', 'Lismore Urban', 'Pembroke East D', 'Phoenix Park'];
@@ -121,12 +121,22 @@ test('a figure for several divisions together has the area of them all, not of o
   }
 });
 
+test('Rathcooney, one division in the book and two parts on the map of 1957, has its figure on both', () => {
+  for (const [year, people] of [[1961, '2490']]) {
+    const rows = rowsOf(year).filter((r) => r.Geography === 'Rathcooney');
+    assert.deepEqual(rows.map((r) => [r.fid_munster, r[`Population_${year}`], r.District]), [['90', people, 'Cork Rural District'], ['1081', people, 'Cork Rural District']]);
+    assert.ok(!entries.some((e) => e.year === year && /Cork/.test(e.legendNote)), 'the note is about towns whose divisions share a figure');
+  }
+});
+
 // The districts whose printed total is not the sum of their divisions: [county, district, printed, sum].
 const ACRES_DIFFER = {
   // Enniskillen No 2's total is a misprint, as the county's 467,162 shows.
   1951: [['Cavan', 'Enniskillen Rural District', 40506, 40508]],
   // The wards of Dublin are measured from the map: the census prints the city's acres alone.
   1971: [['Dublin', 'Dublin City', 28519, 28889]],
+  // Howth Rural (6 acres, no people) has no row.
+  1961: [['Dublin', 'Dublin North Rural District', 23789, 23783]],
 };
 for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
   test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
