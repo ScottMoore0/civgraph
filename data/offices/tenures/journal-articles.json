@@ -3,90 +3,6 @@
  "description": "Tenures from journal articles the owner holds (owner approvals of 4 December 2026): the Irish governments of 1988-97 (the Ministers, the Ministers of State with their responsibility in the note, the Government Chief Whip and the chairs of the Houses), the opposition front benches, the Northern Ireland Executive of 1999-2000, the party leaders, and the Provisional Government of Ireland of January 1922, from the Irish Political Studies and European Journal of Political Research data yearbooks and McColgan (Irish Historical Studies 20, 1977). A tenure another source gave first and these refine keeps its id and its citations. A year-end list shows a person in post by that day (startBy) and still in post on a later one (stillInPostOn), not when the tenure began or ended. Facts only, each cited to the article and page. Written by scripts/ingest/facts/import_journal_offices.py. Schema: data/schemas/tenures.schema.json.",
  "tenures": [
   {
-   "id": "cathaoirleach:103683:to-1992-01-21",
-   "personId": "103683",
-   "officeId": "cathaoirleach",
-   "start": null,
-   "startPrecision": null,
-   "end": "1992-01-21",
-   "endPrecision": "day",
-   "began": "elected",
-   "ended": "resigned",
-   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Doherty.D.1977-07-05); decided by research (two sources): Oireachtas member database: Seán Doherty (Seán-Doherty.D.1977-07-05) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Seán Doherty (Roscommon politician)\", names the office; the other candidate(s): 112591: the Oireachtas record does not show it in 1992; 122002: no Oireachtas member record",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
-     "page": "204",
-     "url": "https://doi.org/10.1080/07907189308406519",
-     "fact": "07907189308406519#66"
-    }
-   ]
-  },
-  {
-   "id": "cathaoirleach:109894:1996-11",
-   "personId": "109894",
-   "officeId": "cathaoirleach",
-   "start": "1996-11",
-   "startPrecision": "month",
-   "end": null,
-   "endPrecision": null,
-   "began": "elected",
-   "ended": null,
-   "matchedBy": "name, party and membership in the period (Oireachtas member code Liam-T-Cosgrave.D.1981-06-30); surname and forename (variants) lookup (the stage-3 id fails the check)",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
-     "page": "208",
-     "url": "https://doi.org/10.1080/07907189708406579",
-     "fact": "07907189708406579#79"
-    }
-   ]
-  },
-  {
-   "id": "cathaoirleach:112278:to-1996-11-18",
-   "personId": "112278",
-   "officeId": "cathaoirleach",
-   "start": null,
-   "startPrecision": null,
-   "end": "1996-11-18",
-   "endPrecision": "day",
-   "began": "elected",
-   "ended": "died",
-   "matchedBy": "name, party and membership in the period (Oireachtas member code Liam-Naughten.S.1981-10-08); stage-3 matcher",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
-     "page": "209",
-     "url": "https://doi.org/10.1080/07907189708406579",
-     "fact": "07907189708406579#77"
-    }
-   ]
-  },
-  {
-   "id": "ceann-comhairle:101274:1992-12-14",
-   "personId": "101274",
-   "officeId": "ceann-comhairle",
-   "start": "1992-12-14",
-   "startPrecision": "day",
-   "end": null,
-   "endPrecision": null,
-   "began": "elected",
-   "ended": null,
-   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Treacy.D.1961-10-11); decided by research (two sources): Oireachtas member database: Seán Treacy (Seán-Treacy.D.1961-10-11) a member of 27th Dáil in 1992 (independent); Wikipedia, \"Seán Treacy (politician)\", names the office; the other candidate(s): 118402: no Oireachtas member record",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
-     "page": "214",
-     "url": "https://doi.org/10.1080/07907189308406519",
-     "fact": "07907189308406519#67"
-    }
-   ]
-  },
-  {
    "id": "fianna-fail-deputy-leader:103125:by-2007-05",
    "personId": "103125",
    "officeId": "fianna-fail-deputy-leader",
@@ -11107,27 +11023,6 @@
      "page": "289",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#7"
-    }
-   ]
-  },
-  {
-   "id": "leas-cheann-comhairle:109609:1993-02-10",
-   "personId": "109609",
-   "officeId": "leas-cheann-comhairle",
-   "start": "1993-02-10",
-   "startPrecision": "day",
-   "end": null,
-   "endPrecision": null,
-   "began": "elected",
-   "ended": null,
-   "matchedBy": "name, party and membership in the period (Oireachtas member code Joe-Jacob.D.1987-03-10); stage-3 matcher",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
-     "page": "232",
-     "url": "https://doi.org/10.1080/07907189408406534",
-     "fact": "07907189408406534#59"
     }
    ]
   },

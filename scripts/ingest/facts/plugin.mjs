@@ -237,6 +237,12 @@ export default definePlugin({
       title: 'Load the new facts of the stage-6 papers (data/offices/tenures/academic-papers.json, party events, dates of birth and death)',
       argv: ['python', 'scripts/ingest/facts/import_papers_new_facts.py', '--stage6', '{input:stage6Papers}', '--images', '{input:stage6Images}', '--write'],
     },
+    // The chairs of the two Houses of the Oireachtas from the start (28 Dec 2026, w79-gaps-votes), each election read in the Official
+    // Report. After every step that writes a tenure of the four offices.
+    'oireachtas-chairs': {
+      title: 'Load the chairs and deputy chairs of Dáil Éireann and Seanad Éireann from the start (data/offices/tenures/oireachtas-chairs.json)',
+      argv: ['python', 'scripts/ingest/facts/import_oireachtas_chairs.py', '--write'],
+    },
     // The mayors of Limerick (owner, 23 Dec 2026; w65-potter-boundary). After the steps above, whose offices and
     // persons it leaves alone.
     'limerick-mayors': {
