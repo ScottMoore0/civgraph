@@ -2,7 +2,7 @@
  * NI Boundaries - Feature Loader
  * Handles viewport-aware loading of pre-processed per-feature JSON files with LOD support.
  */
-import { searchableName } from '@civgraph/core/county-spellings.mjs';
+import { searchableName } from '../../core/src/county-spellings.mjs';
 import { debugLog } from './debug-log.js';
 import { defineFlagFields } from './state-helpers.mjs';
 import { fetchSearch, fetchSpatial, fetchSpatialBatch } from './api-client.mjs';

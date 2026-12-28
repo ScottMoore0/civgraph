@@ -5,7 +5,7 @@
  * installMethods: `this` is the controller.
  */
 
-import { searchableName } from '@civgraph/core/county-spellings.mjs';
+import { searchableName } from '../../../core/src/county-spellings.mjs';
 import dataService from '../data-service.js';
 import featureLoader from '../feature-loader.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
