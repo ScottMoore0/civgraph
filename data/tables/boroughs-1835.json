@@ -3,6 +3,11 @@
  "description": "The boroughs of the page /pages/boroughs-1835, each with its town and county as the page of town councils gives them (data/tables/town-councils.json), the body its facts are filed under (data/offices/body-facts.json) and its row in the electors of January 1835 (data/census/derived/ireland-1835-westminster-constituency.csv), where the report counts electors too.",
  "boroughs": [
   {
+   "town": "Antrim",
+   "county": "Antrim",
+   "body": "irish-commons-antrim"
+  },
+  {
    "town": "Ardee",
    "county": "Louth",
    "body": "ardee-corporation"
@@ -15,7 +20,8 @@
   {
    "town": "Armagh",
    "county": "Armagh",
-   "body": "armagh-corporation"
+   "body": "armagh-corporation",
+   "electors1835": "Armagh borough"
   },
   {
    "town": "Askeaton",
@@ -84,9 +90,15 @@
    "body": "bangor-corporation"
   },
   {
+   "town": "Bannow",
+   "county": "Wexford",
+   "body": "irish-commons-bannow"
+  },
+  {
    "town": "Belfast",
    "county": "Antrim",
-   "body": "belfast-corporation"
+   "body": "belfast-corporation",
+   "electors1835": "Belfast borough"
   },
   {
    "town": "Belturbet",
@@ -102,6 +114,11 @@
    "town": "Callan",
    "county": "Kilkenny",
    "body": "callan-corporation"
+  },
+  {
+   "town": "Cariesfort",
+   "county": "Wicklow",
+   "body": "irish-commons-carysfort"
   },
   {
    "town": "Carlingford",
@@ -122,7 +139,8 @@
   {
    "town": "Carrickfergus",
    "county": "Antrim",
-   "body": "carrickfergus-corporation"
+   "body": "carrickfergus-corporation",
+   "electors1835": "Carrickfergus county town"
   },
   {
    "town": "Cashel",
@@ -165,6 +183,11 @@
    "body": "clonmel-corporation"
   },
   {
+   "town": "Clonmines",
+   "county": "Wexford",
+   "body": "irish-commons-clonmines"
+  },
+  {
    "town": "Coleraine",
    "county": "Derry/Londonderry",
    "body": "coleraine-corporation"
@@ -194,6 +217,12 @@
    "town": "Donegal",
    "county": "Donegal",
    "body": "donegal-corporation"
+  },
+  {
+   "town": "Downpatrick",
+   "county": "Down",
+   "body": "irish-commons-downpatrick",
+   "electors1835": "Downpatrick borough"
   },
   {
    "town": "Drogheda",
@@ -246,6 +275,11 @@
    "town": "Fethard",
    "county": "Tipperary",
    "body": "fethard-county-tipperary-corporation"
+  },
+  {
+   "town": "Fethard",
+   "county": "Wexford",
+   "body": "irish-commons-fethard-county-wexford"
   },
   {
    "town": "Fore",
@@ -316,7 +350,8 @@
   {
    "town": "Kilkenny",
    "county": "Kilkenny",
-   "body": "kilkenny-corporation"
+   "body": "kilkenny-corporation",
+   "electors1835": "Kilkenny city"
   },
   {
    "town": "Killileagh",
@@ -338,6 +373,11 @@
    "county": "Cork",
    "body": "kinsale-corporation",
    "electors1835": "Kinsale borough"
+  },
+  {
+   "town": "Knocktopher",
+   "county": "Kilkenny",
+   "body": "irish-commons-knocktopher"
   },
   {
    "town": "Lanesborough",
@@ -462,6 +502,16 @@
    "town": "Strabane",
    "county": "Tyrone",
    "body": "strabane-corporation"
+  },
+  {
+   "town": "Taghmon",
+   "county": "Wexford",
+   "body": "irish-commons-taghmon"
+  },
+  {
+   "town": "Thomastown",
+   "county": "Kilkenny",
+   "body": "irish-commons-thomastown"
   },
   {
    "town": "Tralee",

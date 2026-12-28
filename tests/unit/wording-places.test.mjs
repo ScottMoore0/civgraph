@@ -34,8 +34,8 @@ test('every word of the three table pages, every passage and every note on a tow
   }
 });
 
-test('every office the Nealon guides (90) and the report on boroughs of 1835 (50) added is held by the sign-off', () => {
+test('every office the Nealon guides (90) and the report on boroughs of 1835 (77) added is held by the sign-off', () => {
   const offices = new Map(json('data/offices/offices.json').offices.map((/** @type {{ id: string, name: string }} */ o) => [o.id, o.name]));
   for (const place of held) if (place.startsWith('office-name:')) assert.ok(offices.has(place.slice(12)), place);
-  assert.equal([...held].filter((p) => p.startsWith('office-name:')).length, 140);
+  assert.equal([...held].filter((p) => p.startsWith('office-name:')).length, 167);
 });

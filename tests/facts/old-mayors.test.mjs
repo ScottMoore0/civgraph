@@ -45,7 +45,9 @@ test('every term is cited to a page; Cork and Youghal say which manuscript the l
     const late = /named as late High Sheriff/.test(t.note);
     // the Commissioners' report of 1835 says the sheriff the editor's list gives for 1814 did not serve; the term keeps both sources
     const doubted = t.id === 'sheriff-dublin-city:932301:by-1814';
-    assert.equal(t.citations.length, late || doubted ? 2 : 1, t.id);
+    // twenty sovereigns of Belfast the same Commissioners' Appendix names with a date in the term (its own test counts them)
+    const again = t.officeId === 'sovereign-belfast' && t.citations.length === 2 && t.citations[1].fact.endsWith('@w69-municipal-1835');
+    assert.equal(t.citations.length, late || doubted || again ? 2 : 1, t.id);
     if (doubted) assert.deepEqual([t.citations[1].page, t.citations[1].readerNote], ['24', texts['source_mc1835-not-sheriff']]);
     if (late) assert.equal(t.citations[1].url, 'https://en.wikipedia.org/wiki/Sheriff_of_Dublin_City', t.id);
     const [c] = t.citations;
