@@ -159,8 +159,11 @@ export function boroughs1835Html(data, w) {
     const f = facts.find((x) => x.kind === kind && x.source === GENERAL_REPORT);
     return `<td>${f ? esc(f.total === undefined ? bodyFactText(f, w) : num(f.total)) : ''}</td>`;
   };
+  // Two boroughs of one name (St Johnstown) are told apart by their county, in the heading and in its address.
+  const shared = new Set(data.boroughs.map((b) => b.town).filter((town, i, all) => all.indexOf(town) !== i));
+  const name = (/** @type {Borough} */ b) => (shared.has(b.town) ? `${b.town} (${b.county})` : b.town);
   const cite = (/** @type {BodyFact} */ f) => w('source_page', { source: w(`source_${f.source.replace(/-/g, '_')}`), page: f.page });
-  const index = data.boroughs.map((b) => `<tr><th scope="row"><a href="#${slugify(b.town)}">${esc(b.town)}</a></th><td>${esc(b.county)}</td>${['corporators', 'revenue', 'expenditure', 'debt'].map((k) => cell(of(b), k)).join('')}</tr>`);
+  const index = data.boroughs.map((b) => `<tr><th scope="row"><a href="#${slugify(name(b))}">${esc(b.town)}</a></th><td>${esc(b.county)}</td>${['corporators', 'revenue', 'expenditure', 'debt'].map((k) => cell(of(b), k)).join('')}</tr>`);
   const sections = data.boroughs.map((b) => {
     const rows = bodyFactRows(of(b)).sort((x, y) => BODY_FACT_KINDS.indexOf(x.fact.kind) - BODY_FACT_KINDS.indexOf(y.fact.kind)).map(({ fact: f, repeats: local }) => ({
       kind: f.kind, what: label(f), when: when(f),
@@ -172,7 +175,7 @@ export function boroughs1835Html(data, w) {
       const last = rows.map((r) => r.kind).lastIndexOf('electors');
       rows.splice(last + 1, 0, { kind: 'electors', what: w('kind_electors'), when: w('when_1835'), text: num(Number(later['Electors'])), source: w('source_page', { source: w('source_return'), page: String(later['Page']) }) });
     }
-    return `<h2 id="${slugify(b.town)}">${esc(b.town)}</h2>\n${table(b.town, [w('col_what'), w('col_when'), w('col_figure'), w('col_source')], [],
+    return `<h2 id="${slugify(name(b))}">${esc(name(b))}</h2>\n${table(name(b), [w('col_what'), w('col_when'), w('col_figure'), w('col_source')], [],
       rows.map((r) => `<tr><th scope="row">${esc(r.what)}</th><td>${esc(r.when)}</td><td>${esc(r.text)}</td><td>${esc(r.source)}</td></tr>`))}`;
   });
   return [

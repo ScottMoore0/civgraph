@@ -166,7 +166,7 @@ SETS = {
         'tag': '@w69-municipal-1835',
         'description': (
             'Heads, recorders, clerks, treasurers, bailiffs, aldermen and burgesses of Irish boroughs, from the reports of the Commissioners on '
-            'Municipal Corporations in Ireland (1835), for the boroughs whose report is held. A start is a date the page prints; startBy is the last '
+            'Municipal Corporations in Ireland (1835 and 1836), for the boroughs whose report is held. A start is a date the page prints; startBy is the last '
             'day of the inquiry in the town, or the date of the list or account that names the person. People named only by a title of rank or by '
             'a surname are left out. Written by scripts/ingest/facts/import_books_offices.py --set municipal-1835 from '
             'data/facts/municipal-1835-offices.json (w69-municipal-1835).'),

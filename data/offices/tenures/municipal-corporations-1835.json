@@ -1,7 +1,392 @@
 {
  "schemaVersion": 1,
- "description": "Heads, recorders, clerks, treasurers, bailiffs, aldermen and burgesses of Irish boroughs, from the reports of the Commissioners on Municipal Corporations in Ireland (1835), for the boroughs whose report is held. A start is a date the page prints; startBy is the last day of the inquiry in the town, or the date of the list or account that names the person. People named only by a title of rank or by a surname are left out. Written by scripts/ingest/facts/import_books_offices.py --set municipal-1835 from data/facts/municipal-1835-offices.json (w69-municipal-1835).",
+ "description": "Heads, recorders, clerks, treasurers, bailiffs, aldermen and burgesses of Irish boroughs, from the reports of the Commissioners on Municipal Corporations in Ireland (1835 and 1836), for the boroughs whose report is held. A start is a date the page prints; startBy is the last day of the inquiry in the town, or the date of the list or account that names the person. People named only by a title of rank or by a surname are left out. Written by scripts/ingest/facts/import_books_offices.py --set municipal-1835 from data/facts/municipal-1835-offices.json (w69-municipal-1835).",
  "tenures": [
+  {
+   "id": "alderman-coleraine-corporation:955252:by-1724-08-27",
+   "personId": "955252",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1724-08-27",
+   "stillInPostOn": "1728-03-31",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1044",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "fact": "mc1835-a3-p1044@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955250:by-1726-03-23",
+   "personId": "955250",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1726-03-23",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1044",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "fact": "mc1835-a3-p1044@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955251:by-1726-03-23",
+   "personId": "955251",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1726-03-23",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1044",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "fact": "mc1835-a3-p1044@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955253:by-1726-12-26",
+   "personId": "955253",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1726-12-26",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1044",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+     "fact": "mc1835-a3-p1044@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:125383:by-1829",
+   "personId": "125383",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "a major general, member for the county of Londonderry when admitted in 1802 (p. 1031): that was Lord George Thomas Beresford; one George Beresford in the corporation",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955245:by-1829",
+   "personId": "955245",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955246:by-1829",
+   "personId": "955246",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955254:by-1829",
+   "personId": "955254",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955255:by-1829",
+   "personId": "955255",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955256:by-1829",
+   "personId": "955256",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955257:by-1829",
+   "personId": "955257",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955258:by-1829",
+   "personId": "955258",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955259:by-1829",
+   "personId": "955259",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955260:by-1829",
+   "personId": "955260",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955261:by-1829",
+   "personId": "955261",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-coleraine-corporation:955262:by-1829",
+   "personId": "955262",
+   "officeId": "alderman-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
   {
    "id": "alderman-dublin-corporation:931846:1800",
    "personId": "931846",
@@ -795,6 +1180,402 @@
    ]
   },
   {
+   "id": "alderman-londonderry-corporation:955202:by-1818",
+   "personId": "955202",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1818",
+   "stillInPostOn": "1825-03-08",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1197",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "fact": "mc1835-a3-p1197@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1214",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+     "fact": "mc1835-a3-p1214@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955204:by-1822",
+   "personId": "955204",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1822",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1207",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+     "fact": "mc1835-a3-p1207@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955207:by-1823-03-17",
+   "personId": "955207",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1823-03-17",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1209",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1209",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1209",
+     "fact": "mc1835-a3-p1209@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955208:by-1825-03-08",
+   "personId": "955208",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1825-03-08",
+   "stillInPostOn": "1830",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1214",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+     "fact": "mc1835-a3-p1214@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1225",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1225",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1225",
+     "fact": "mc1835-a3-p1225@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955222:by-1825-03-08",
+   "personId": "955222",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1825-03-08",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1214",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+     "fact": "mc1835-a3-p1214@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955206:by-1826",
+   "personId": "955206",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1826",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1216",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+     "fact": "mc1835-a3-p1216@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:123776:by-1829",
+   "personId": "123776",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "“Representative for the city in Parliament” (p. 1131); Robert A. Ferguson, alderman, in the accounts of 1829; History of Parliament, House of Commons 1820–1832 (2009) has the member an alderman from 1829",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1223",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+     "fact": "mc1835-a3-p1223@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955201:by-1834-01-11",
+   "personId": "955201",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955209:by-1834-01-11",
+   "personId": "955209",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955210:by-1834-01-11",
+   "personId": "955210",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955223:by-1834-01-11",
+   "personId": "955223",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955224:by-1834-01-11",
+   "personId": "955224",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955225:by-1834-01-11",
+   "personId": "955225",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "alderman-londonderry-corporation:955226:by-1834-01-11",
+   "personId": "955226",
+   "officeId": "alderman-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "bailiff-athlone-corporation:955011:by-1824-10-10",
    "personId": "955011",
    "officeId": "bailiff-athlone-corporation",
@@ -868,6 +1649,72 @@
    ]
   },
   {
+   "id": "chamberlain-coleraine-corporation:955248:by-1823-12-19",
+   "personId": "955248",
+   "officeId": "chamberlain-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1823-12-19",
+   "end": "1831-09-29",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "resigned",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1039",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1039",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1039",
+     "fact": "mc1835-a3-p1039@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1041",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1041",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1041",
+     "fact": "mc1835-a3-p1041@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "chamberlain-coleraine-corporation:955246:1831",
+   "personId": "955246",
+   "officeId": "chamberlain-coleraine-corporation",
+   "start": "1831",
+   "startPrecision": "year",
+   "stillInPostOn": "1834-01-02",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1038",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1038",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1038",
+     "fact": "mc1835-a3-p1038@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1042",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1042",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1042",
+     "fact": "mc1835-a3-p1042@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "chamberlain-limerick-corporation:955091:by-1833-10",
    "personId": "955091",
    "officeId": "chamberlain-limerick-corporation",
@@ -888,6 +1735,108 @@
      "page": "361",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 361",
      "fact": "mc1835-a1-p361@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "chamberlain-londonderry-corporation:955220:by-1811-02-02",
+   "personId": "955220",
+   "officeId": "chamberlain-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1811-02-02",
+   "stillInPostOn": "1819-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1186",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+     "fact": "mc1835-a3-p1186@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1199",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1199",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1199",
+     "fact": "mc1835-a3-p1199@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "chamberlain-londonderry-corporation:955221:by-1821-02-02",
+   "personId": "955221",
+   "officeId": "chamberlain-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1821-02-02",
+   "stillInPostOn": "1824-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1203",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+     "fact": "mc1835-a3-p1203@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1212",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1212",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1212",
+     "fact": "mc1835-a3-p1212@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "chamberlain-londonderry-corporation:955216:by-1825-02-02",
+   "personId": "955216",
+   "officeId": "chamberlain-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1825-02-02",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1213",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1213",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1213",
+     "fact": "mc1835-a3-p1213@w69-municipal-1835"
     }
    ]
   },
@@ -1653,6 +2602,851 @@
      "page": "166",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 166",
      "fact": "mc1835-a1-p166@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:125393:1793-04-05",
+   "personId": "125393",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1793-04-05",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the report calls him Recorder and, in the Coleraine list of 1829, “Member for the city of Londonderry” (p. 1031); Civgraph has one Sir George Fitzgerald Hill, member for the city to 1830",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955257:1794-12-25",
+   "personId": "955257",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1794-12-25",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955260:1795-12-25",
+   "personId": "955260",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1795-12-25",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:125383:1802-10-01",
+   "personId": "125383",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1802-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "a major general, member for the county of Londonderry when admitted in 1802 (p. 1031): that was Lord George Thomas Beresford; one George Beresford in the corporation",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955247:1805-10-01",
+   "personId": "955247",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1805-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955268:1806-10-01",
+   "personId": "955268",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1806-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955201:1809-10-02",
+   "personId": "955201",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1809-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "assistant barrister for the county of Antrim in the reports on Coleraine and on Londonderry (pp. 1031, 1132); registered from the report",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955269:1809-10-02",
+   "personId": "955269",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1809-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955255:1811-10-01",
+   "personId": "955255",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1811-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955270:1811-10-01",
+   "personId": "955270",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1811-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955271:1812-10-01",
+   "personId": "955271",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1812-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955272:1812-10-01",
+   "personId": "955272",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1812-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955273:1812-10-01",
+   "personId": "955273",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1812-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955256:1814-10-01",
+   "personId": "955256",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1814-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955274:1814-10-01",
+   "personId": "955274",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1814-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955275:1817-10-01",
+   "personId": "955275",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1817-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955245:1820-10-02",
+   "personId": "955245",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1820-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955261:1820-10-02",
+   "personId": "955261",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1820-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955246:1821-10-01",
+   "personId": "955246",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1821-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955276:1821-12-19",
+   "personId": "955276",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1821-12-19",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955258:1822-10-01",
+   "personId": "955258",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1822-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955277:1824-10-01",
+   "personId": "955277",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1824-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955278:1826-10-02",
+   "personId": "955278",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1826-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955279:1826-10-02",
+   "personId": "955279",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1826-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955280:1827-10-01",
+   "personId": "955280",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1827-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955281:1828-10-01",
+   "personId": "955281",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1828-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955282:1828-10-01",
+   "personId": "955282",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1828-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955263:by-1829",
+   "personId": "955263",
+   "officeId": "councillor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955264:by-1829",
+   "personId": "955264",
+   "officeId": "councillor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955265:by-1829",
+   "personId": "955265",
+   "officeId": "councillor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955266:by-1829",
+   "personId": "955266",
+   "officeId": "councillor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955267:by-1829",
+   "personId": "955267",
+   "officeId": "councillor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955283:1830-10-01",
+   "personId": "955283",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1830-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955284:1830-10-01",
+   "personId": "955284",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1830-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-coleraine-corporation:955285:1831-10-01",
+   "personId": "955285",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1831-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
     }
    ]
   },
@@ -3157,6 +4951,331 @@
    ]
   },
   {
+   "id": "councillor-enniskillen-corporation:123895:by-1833-09-24",
+   "personId": "123895",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "brother of the Earl of Enniskillen, the patron (p. 1085), as was the borough’s member of this full name (History of Parliament, House of Commons 1820–1832 (2009))",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955289:by-1833-09-24",
+   "personId": "955289",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955290:by-1833-09-24",
+   "personId": "955290",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955294:by-1833-09-24",
+   "personId": "955294",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955295:by-1833-09-24",
+   "personId": "955295",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955296:by-1833-09-24",
+   "personId": "955296",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955297:by-1833-09-24",
+   "personId": "955297",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955298:by-1833-09-24",
+   "personId": "955298",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955299:by-1833-09-24",
+   "personId": "955299",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955300:by-1833-09-24",
+   "personId": "955300",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955301:by-1833-09-24",
+   "personId": "955301",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955302:by-1833-09-24",
+   "personId": "955302",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-enniskillen-corporation:955303:by-1833-09-24",
+   "personId": "955303",
+   "officeId": "councillor-enniskillen-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-24",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1085",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+     "fact": "mc1835-a3-p1085@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "councillor-limerick-corporation:955105:by-1833-10",
    "personId": "955105",
    "officeId": "councillor-limerick-corporation",
@@ -4157,6 +6276,895 @@
    ]
   },
   {
+   "id": "councillor-londonderry-corporation:955206:by-1818",
+   "personId": "955206",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1818",
+   "stillInPostOn": "1821",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1197",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "fact": "mc1835-a3-p1197@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1204",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1204",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1204",
+     "fact": "mc1835-a3-p1204@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955207:by-1818",
+   "personId": "955207",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1818",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1197",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "fact": "mc1835-a3-p1197@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955216:by-1821",
+   "personId": "955216",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1821",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1204",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1204",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1204",
+     "fact": "mc1835-a3-p1204@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955227:by-1822",
+   "personId": "955227",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1822",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1207",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+     "fact": "mc1835-a3-p1207@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955228:by-1826",
+   "personId": "955228",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1826",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1216",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+     "fact": "mc1835-a3-p1216@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:123776:by-1827",
+   "personId": "123776",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1827",
+   "stillInPostOn": "1828",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "“Representative for the city in Parliament” (p. 1131); Robert A. Ferguson, alderman, in the accounts of 1829; History of Parliament, House of Commons 1820–1832 (2009) has the member an alderman from 1829",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1218",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1218",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1218",
+     "fact": "mc1835-a3-p1218@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1220",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+     "fact": "mc1835-a3-p1220@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955229:by-1827",
+   "personId": "955229",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1827",
+   "stillInPostOn": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1218",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1218",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1218",
+     "fact": "mc1835-a3-p1218@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1223",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+     "fact": "mc1835-a3-p1223@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955230:by-1829",
+   "personId": "955230",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1223",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+     "fact": "mc1835-a3-p1223@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955231:by-1832",
+   "personId": "955231",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1228",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1228",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1228",
+     "fact": "mc1835-a3-p1228@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:125209:by-1834-01-11",
+   "personId": "125209",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "one Sir Robert Bateson on Civgraph, member for the county of Londonderry; History of Parliament, House of Commons 1820–1832 (2009) calls him a burgess of Londonderry",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:125393:by-1834-01-11",
+   "personId": "125393",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "the report calls him Recorder and, in the Coleraine list of 1829, “Member for the city of Londonderry” (p. 1031); Civgraph has one Sir George Fitzgerald Hill, member for the city to 1830",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955232:by-1834-01-11",
+   "personId": "955232",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955233:by-1834-01-11",
+   "personId": "955233",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955234:by-1834-01-11",
+   "personId": "955234",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955235:by-1834-01-11",
+   "personId": "955235",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955236:by-1834-01-11",
+   "personId": "955236",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955237:by-1834-01-11",
+   "personId": "955237",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955238:by-1834-01-11",
+   "personId": "955238",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955239:by-1834-01-11",
+   "personId": "955239",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955240:by-1834-01-11",
+   "personId": "955240",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955241:by-1834-01-11",
+   "personId": "955241",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955242:by-1834-01-11",
+   "personId": "955242",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955243:by-1834-01-11",
+   "personId": "955243",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-londonderry-corporation:955244:by-1834-01-11",
+   "personId": "955244",
+   "officeId": "councillor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955304:by-1831",
+   "personId": "955304",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955305:by-1831",
+   "personId": "955305",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955306:by-1831",
+   "personId": "955306",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955307:by-1831",
+   "personId": "955307",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955308:by-1831",
+   "personId": "955308",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955309:by-1831",
+   "personId": "955309",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955310:by-1831",
+   "personId": "955310",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-longford-corporation:955311:by-1831",
+   "personId": "955311",
+   "officeId": "councillor-longford-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": "1831-04",
+   "endPrecision": "month",
+   "began": null,
+   "ended": "resigned",
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1248",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1248",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1248",
+     "fact": "mc1835-a3-p1248@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "councillor-monaghan-corporation:955146:by-1833-09-20",
    "personId": "955146",
    "officeId": "councillor-monaghan-corporation",
@@ -4782,6 +7790,306 @@
    ]
   },
   {
+   "id": "councillor-sligo-corporation:124119:by-1833-09-19",
+   "personId": "124119",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "son of Owen Wynn, the patron (p. 1267), as was the borough’s member John Arthur Wynne (History of Parliament, House of Commons 1820–1832 (2009)); one John among the burgesses",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:125666:by-1833-09-19",
+   "personId": "125666",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "patron of the borough (p. 1267), as was its member Owen Wynne of Hazelwood (History of Parliament, House of Commons 1820–1832 (2009))",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955312:by-1833-09-19",
+   "personId": "955312",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955313:by-1833-09-19",
+   "personId": "955313",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955314:by-1833-09-19",
+   "personId": "955314",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955315:by-1833-09-19",
+   "personId": "955315",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955316:by-1833-09-19",
+   "personId": "955316",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955317:by-1833-09-19",
+   "personId": "955317",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955318:by-1833-09-19",
+   "personId": "955318",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955319:by-1833-09-19",
+   "personId": "955319",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955320:by-1833-09-19",
+   "personId": "955320",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "councillor-sligo-corporation:955321:by-1833-09-19",
+   "personId": "955321",
+   "officeId": "councillor-sligo-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "councillor-tralee-corporation:955183:1833-02",
    "personId": "955183",
    "officeId": "councillor-tralee-corporation",
@@ -5357,6 +8665,330 @@
    ]
   },
   {
+   "id": "deputy-recorder-of-londonderry:955201:by-1834-01-11",
+   "personId": "955201",
+   "officeId": "deputy-recorder-of-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955206:by-1810",
+   "personId": "955206",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1810",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1810",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1188",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+     "fact": "mc1835-a3-p1188@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955211:by-1810",
+   "personId": "955211",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1810",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1810",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1188",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+     "fact": "mc1835-a3-p1188@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955212:by-1811",
+   "personId": "955212",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1811",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1811",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1190",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+     "fact": "mc1835-a3-p1190@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955213:by-1811",
+   "personId": "955213",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1811",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1811",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1190",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+     "fact": "mc1835-a3-p1190@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955214:by-1812",
+   "personId": "955214",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1812",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1812",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1192",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+     "fact": "mc1835-a3-p1192@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955215:by-1812",
+   "personId": "955215",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1812",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1812",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1192",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+     "fact": "mc1835-a3-p1192@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955207:by-1813",
+   "personId": "955207",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1813",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1813",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1194",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1194",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1194",
+     "fact": "mc1835-a3-p1194@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955216:by-1813",
+   "personId": "955216",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1813",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1813",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1194",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1194",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1194",
+     "fact": "mc1835-a3-p1194@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955209:by-1814",
+   "personId": "955209",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1814",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1814",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1195",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+     "fact": "mc1835-a3-p1195@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955217:by-1814",
+   "personId": "955217",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1814",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1814",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1195",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+     "fact": "mc1835-a3-p1195@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955218:by-1815",
+   "personId": "955218",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1815",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1815",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1197",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "fact": "mc1835-a3-p1197@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "high-sheriff-county-londonderry:955219:by-1815",
+   "personId": "955219",
+   "officeId": "high-sheriff-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1815",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "High Sheriff for 1815",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1197",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "fact": "mc1835-a3-p1197@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "high-sheriff-dublin-city:955066:by-1832",
    "personId": "955066",
    "officeId": "high-sheriff-dublin-city",
@@ -5457,6 +9089,103 @@
    ]
   },
   {
+   "id": "mayor-coleraine-corporation:955245:by-1827-07-03",
+   "personId": "955245",
+   "officeId": "mayor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1827-07-03",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1039",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1039",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1039",
+     "fact": "mc1835-a3-p1039@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-coleraine-corporation:955246:by-1829",
+   "personId": "955246",
+   "officeId": "mayor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1030",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+     "fact": "mc1835-a3-p1030@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-coleraine-corporation:955245:by-1830-01-01",
+   "personId": "955245",
+   "officeId": "mayor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1830-01-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1036",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1036",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1036",
+     "fact": "mc1835-a3-p1036@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-coleraine-corporation:955245:by-1831-09-29",
+   "personId": "955245",
+   "officeId": "mayor-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831-09-29",
+   "stillInPostOn": "1832-03-25",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1042",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1042",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1042",
+     "fact": "mc1835-a3-p1042@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "mayor-dublin-corporation:955051:by-1832",
    "personId": "955051",
    "officeId": "mayor-dublin-corporation",
@@ -5527,6 +9256,447 @@
      "page": "361",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 361",
      "fact": "mc1835-a1-p361@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955200:by-1811-02-02",
+   "personId": "955200",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1811-02-02",
+   "stillInPostOn": "1812-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1186",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+     "fact": "mc1835-a3-p1186@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1188",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+     "fact": "mc1835-a3-p1188@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955201:by-1813-02-02",
+   "personId": "955201",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1813-02-02",
+   "stillInPostOn": "1814-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1190",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+     "fact": "mc1835-a3-p1190@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1192",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+     "fact": "mc1835-a3-p1192@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955202:by-1814-12-31",
+   "personId": "955202",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1814-12-31",
+   "stillInPostOn": "1816-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1193",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1193",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1193",
+     "fact": "mc1835-a3-p1193@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1195",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+     "fact": "mc1835-a3-p1195@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955203:by-1817-02-02",
+   "personId": "955203",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1817-02-02",
+   "stillInPostOn": "1818-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1197",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+     "fact": "mc1835-a3-p1197@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1198",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1198",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1198",
+     "fact": "mc1835-a3-p1198@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955204:by-1819-02-02",
+   "personId": "955204",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1819-02-02",
+   "stillInPostOn": "1820-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1199",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1199",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1199",
+     "fact": "mc1835-a3-p1199@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1203",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+     "fact": "mc1835-a3-p1203@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955205:by-1821-02-02",
+   "personId": "955205",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1821-02-02",
+   "stillInPostOn": "1822-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1203",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+     "fact": "mc1835-a3-p1203@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1206",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1206",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1206",
+     "fact": "mc1835-a3-p1206@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955206:by-1822",
+   "personId": "955206",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1822",
+   "stillInPostOn": "1824-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1207",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+     "fact": "mc1835-a3-p1207@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1211",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1211",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1211",
+     "fact": "mc1835-a3-p1211@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955207:by-1824-02-14",
+   "personId": "955207",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1824-02-14",
+   "stillInPostOn": "1826-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1212",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1212",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1212",
+     "fact": "mc1835-a3-p1212@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1215",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1215",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1215",
+     "fact": "mc1835-a3-p1215@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955208:by-1826",
+   "personId": "955208",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1826",
+   "stillInPostOn": "1828-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1216",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+     "fact": "mc1835-a3-p1216@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1220",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+     "fact": "mc1835-a3-p1220@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955209:by-1828",
+   "personId": "955209",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1828",
+   "stillInPostOn": "1830-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1220",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+     "fact": "mc1835-a3-p1220@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1224",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1224",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1224",
+     "fact": "mc1835-a3-p1224@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955206:by-1830",
+   "personId": "955206",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1830",
+   "stillInPostOn": "1831-02-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1225",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1225",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1225",
+     "fact": "mc1835-a3-p1225@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1226",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1226",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1226",
+     "fact": "mc1835-a3-p1226@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955208:by-1831",
+   "personId": "955208",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1227",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1227",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1227",
+     "fact": "mc1835-a3-p1227@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1229",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1229",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1229",
+     "fact": "mc1835-a3-p1229@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "mayor-londonderry-corporation:955210:by-1832-11-02",
+   "personId": "955210",
+   "officeId": "mayor-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832-11-02",
+   "stillInPostOn": "1833-10-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1131",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+     "fact": "mc1835-a3-p1131@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1230",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1230",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1230",
+     "fact": "mc1835-a3-p1230@w69-municipal-1835"
     }
    ]
   },
@@ -5630,6 +9800,336 @@
    ]
   },
   {
+   "id": "provost-enniskillen:955286:by-1710-06-26",
+   "personId": "955286",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1710-06-26",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1066",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1066",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1066",
+     "fact": "mc1835-a3-p1066@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955287:by-1818-07-18",
+   "personId": "955287",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1818-07-18",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1077",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1077",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1077",
+     "fact": "mc1835-a3-p1077@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955288:by-1823-09-29",
+   "personId": "955288",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1823-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1079",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+     "fact": "mc1835-a3-p1079@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955288:by-1826-09-29",
+   "personId": "955288",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1826-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1080",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1080",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1080",
+     "fact": "mc1835-a3-p1080@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955289:by-1827-09-29",
+   "personId": "955289",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1827-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1080",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1080",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1080",
+     "fact": "mc1835-a3-p1080@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955288:by-1828-09-29",
+   "personId": "955288",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1828-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1081",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1081",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1081",
+     "fact": "mc1835-a3-p1081@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955289:by-1829-09-29",
+   "personId": "955289",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1829-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1081",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1081",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1081",
+     "fact": "mc1835-a3-p1081@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955288:by-1830-09-29",
+   "personId": "955288",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1830-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1082",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1082",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1082",
+     "fact": "mc1835-a3-p1082@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955289:by-1831-09-29",
+   "personId": "955289",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1083",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+     "fact": "mc1835-a3-p1083@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955290:by-1832-09-29",
+   "personId": "955290",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1083",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+     "fact": "mc1835-a3-p1083@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-enniskillen:955289:by-1833-06-01",
+   "personId": "955289",
+   "officeId": "provost-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-06-01",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1067",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1067",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1067",
+     "fact": "mc1835-a3-p1067@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-sligo:955312:by-1833-09-19",
+   "personId": "955312",
+   "officeId": "provost-sligo",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1833-09-19",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1267",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+     "fact": "mc1835-a3-p1267@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "provost-strabane:955322:1810",
+   "personId": "955322",
+   "officeId": "provost-strabane",
+   "start": "1810",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-09-28",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1277",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1277",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1277",
+     "fact": "mc1835-a3-p1277@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1279",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+     "fact": "mc1835-a3-p1279@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1280",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1280",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1280",
+     "fact": "mc1835-a3-p1280@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "provost-tralee:955174:by-1833-10-17",
    "personId": "955174",
    "officeId": "provost-tralee",
@@ -5699,6 +10199,39 @@
      "page": "142",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 142",
      "fact": "mc1835-a1-p142@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "recorder-of-coleraine:955247:1805",
+   "personId": "955247",
+   "officeId": "recorder-of-coleraine",
+   "start": "1805",
+   "startPrecision": "year",
+   "stillInPostOn": "1834-01-02",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1023",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1023",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1023",
+     "fact": "mc1835-a3-p1023@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1031",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+     "fact": "mc1835-a3-p1031@w69-municipal-1835"
     }
    ]
   },
@@ -5775,6 +10308,90 @@
    ]
   },
   {
+   "id": "recorder-of-enniskillen:955291:by-1824-08-20",
+   "personId": "955291",
+   "officeId": "recorder-of-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1824-08-20",
+   "stillInPostOn": "1825-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1079",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+     "fact": "mc1835-a3-p1079@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "recorder-of-enniskillen:955292:by-1825-09-29",
+   "personId": "955292",
+   "officeId": "recorder-of-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1825-09-29",
+   "stillInPostOn": "1830-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1079",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+     "fact": "mc1835-a3-p1079@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1082",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1082",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1082",
+     "fact": "mc1835-a3-p1082@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "recorder-of-enniskillen:955293:by-1831-09-29",
+   "personId": "955293",
+   "officeId": "recorder-of-enniskillen",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831-09-29",
+   "stillInPostOn": "1832-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1083",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+     "fact": "mc1835-a3-p1083@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "recorder-of-limerick:955090:1820",
    "personId": "955090",
    "officeId": "recorder-of-limerick",
@@ -5799,6 +10416,40 @@
    ]
   },
   {
+   "id": "recorder-of-londonderry:125393:by-1811-02-02",
+   "personId": "125393",
+   "officeId": "recorder-of-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1811-02-02",
+   "stillInPostOn": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the report calls him Recorder and, in the Coleraine list of 1829, “Member for the city of Londonderry” (p. 1031); Civgraph has one Sir George Fitzgerald Hill, member for the city to 1830",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1132",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+     "fact": "mc1835-a3-p1132@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1186",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+     "fact": "mc1835-a3-p1186@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "recorder-of-portarlington:955164:1795",
    "personId": "955164",
    "officeId": "recorder-of-portarlington",
@@ -5819,6 +10470,31 @@
      "page": "248",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 248",
      "fact": "mc1835-a1-p248@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "recorder-of-strabane:955323:by-1823-09-29",
+   "personId": "955323",
+   "officeId": "recorder-of-strabane",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1823-09-29",
+   "stillInPostOn": "1824-09-29",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1279",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+     "fact": "mc1835-a3-p1279@w69-municipal-1835"
     }
    ]
   },
@@ -6114,6 +10790,30 @@
    ]
   },
   {
+   "id": "town-clerk-coleraine-corporation:955249:by-1831-10-04",
+   "personId": "955249",
+   "officeId": "town-clerk-coleraine-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831-10-04",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1033",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1033",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1033",
+     "fact": "mc1835-a3-p1033@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "town-clerk-limerick-corporation:955105:by-1833-10",
    "personId": "955105",
    "officeId": "town-clerk-limerick-corporation",
@@ -6134,6 +10834,30 @@
      "page": "361",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 361",
      "fact": "mc1835-a1-p361@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "town-clerk-londonderry-corporation:955216:by-1834-01-11",
+   "personId": "955216",
+   "officeId": "town-clerk-londonderry-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1834-01-11",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1123",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1123",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1123",
+     "fact": "mc1835-a3-p1123@w69-municipal-1835"
     }
    ]
   },
@@ -6212,6 +10936,40 @@
    ]
   },
   {
+   "id": "treasurer-strabane-corporation:955324:by-1832-09-29",
+   "personId": "955324",
+   "officeId": "treasurer-strabane-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832-09-29",
+   "stillInPostOn": "1833-09-28",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1279",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+     "fact": "mc1835-a3-p1279@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1280",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1280",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1280",
+     "fact": "mc1835-a3-p1280@w69-municipal-1835"
+    }
+   ]
+  },
+  {
    "id": "vice-provost-ennis:955088:by-1825",
    "personId": "955088",
    "officeId": "vice-provost-ennis",
@@ -6256,6 +11014,40 @@
      "page": "126",
      "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835), p. 126",
      "fact": "mc1835-a1-p126@w69-municipal-1835"
+    }
+   ]
+  },
+  {
+   "id": "vice-sovereign-longford:955311:by-1831",
+   "personId": "955311",
+   "officeId": "vice-sovereign-longford",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831",
+   "end": "1831-04",
+   "endPrecision": "month",
+   "began": null,
+   "ended": "resigned",
+   "note": "Deputy Sovereign",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1248",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1248",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1248",
+     "fact": "mc1835-a3-p1248@w69-municipal-1835"
+    },
+    {
+     "kind": "official",
+     "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "publisher": null,
+     "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+     "page": "1252",
+     "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+     "fact": "mc1835-a3-p1252@w69-municipal-1835"
     }
    ]
   }

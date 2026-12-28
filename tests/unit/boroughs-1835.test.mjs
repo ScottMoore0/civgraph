@@ -48,8 +48,8 @@ test('a sum the First Report repeats is one row with both sources; one that diff
   assert.deepEqual(sizes([local({ quote: 'some debts' }), report({ money: { printed: 'some debts' } })]), [1, 1], 'words are not a sum');
   const byBody = new Map(boroughs.map((b) => [b.body, doc.facts.filter((f) => f.body === b.body)]));
   const folded = [...byBody.values()].flatMap((facts) => { const rows = bodyFactRows(facts); assert.equal(rows.length + rows.filter((r) => r.repeats).length, facts.length, facts[0].body); return rows.filter((r) => r.repeats).map((r) => `${r.fact.body.replace('-corporation', '')} ${r.fact.kind}`); });
-  assert.deepEqual(folded.sort(), ['baltinglass revenue', 'bandon revenue', 'castlemartyr revenue', 'charleville revenue', 'clonakilty debt', 'cork debt', 'cork expenditure', 'drogheda debt',
-    'dundalk debt', 'dungannon revenue', 'ennis revenue', 'kinsale debt', 'midleton revenue', 'youghal expenditure', 'youghal revenue']);
+  assert.deepEqual(folded.sort(), ['baltinglass revenue', 'bandon revenue', 'boyle revenue', 'castlemartyr revenue', 'charleville revenue', 'clonakilty debt', 'coleraine debt', 'cork debt', 'cork expenditure', 'donegal revenue', 'drogheda debt',
+    'dundalk debt', 'dungannon revenue', 'ennis revenue', 'kinsale debt', 'longford revenue', 'midleton revenue', 'youghal expenditure', 'youghal revenue']);
   const page = readFileSync('site/pages/boroughs-1835.html', 'utf8');
   assert.match(page, /Average expenditure<\/th><td>1833<\/td><td>£6,153 13s\. 1d\. \(average of five years\)<\/td><td>First Report, p\. 46; Appendix, Part I, p\. 46<\/td>/);
   assert.match(page, /<td>none\. “They have no income at present”<\/td><td>First Report, p\. 48; Appendix, Part I, p\. 154 \(quotation\)<\/td>/);
@@ -80,14 +80,15 @@ test('the rules refuse a fact with no date, a body the site lacks, money of free
 
 test('every borough has facts, every fact is on the page, and a borough is linked to its table', () => {
   const bodies = new Set(boroughs.map((b) => b.body));
-  assert.equal(boroughs.length, 92);
-  assert.equal(new Set(boroughs.map((b) => b.town)).size, 92);
+  assert.equal(boroughs.length, 97);
+  assert.equal(new Set(boroughs.map((b) => `${b.town}|${b.county}`)).size, 97);
   assert.deepEqual([...new Set(doc.facts.map((f) => f.body))].filter((b) => !bodies.has(b)), []);
   const councils = new Set(json('data/tables/town-councils.json').towns.map((/** @type {{ town: string, county: string }} */ t) => `${t.town}|${t.county}`));
   for (const b of boroughs) assert.ok(councils.has(`${b.town}|${b.county}`), b.town);
   const page = readFileSync('site/pages/boroughs-1835.html', 'utf8');
   for (const [, id] of page.matchAll(/<th scope="row"><a href="#([^"]+)">/g)) assert.ok(page.includes(`<h2 id="${id}">`), id);
-  assert.equal([...page.matchAll(/<h2 id="/g)].length, 92);
+  assert.equal([...page.matchAll(/<h2 id="/g)].length, 97);
+  for (const id of ['st-johnstown-donegal', 'st-johnstown-longford']) assert.equal(page.split(`<h2 id="${id}">`).length, 2, 'two boroughs of one name');
 });
 
 test('the electors of January 1835 stand beside the report’s, each with its own source', () => {

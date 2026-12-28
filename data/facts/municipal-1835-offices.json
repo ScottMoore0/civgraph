@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The office-holders named in the report of the Commissioners on Municipal Corporations in Ireland (1835), each read twice from the page image: the rows scripts/ingest/facts/import_books_offices.py --set municipal-1835 loads. \"notices\" are the pages by their mark. A start is a date the page prints; startBy is the last day of the inquiry in the town, or the date of the list or account that names the person. \"dated\" gives three terms of the directory of 1820 the dates the report prints. Edit the rows here (w69-municipal-1835).",
+ "description": "The office-holders named in the report of the Commissioners on Municipal Corporations in Ireland (1835 and 1836), each read twice from the page image: the rows scripts/ingest/facts/import_books_offices.py --set municipal-1835 loads. \"notices\" are the pages by their mark. A start is a date the page prints; startBy is the last day of the inquiry in the town, or the date of the list or account that names the person. \"dated\" gives three terms of the directory of 1820 the dates the report prints. Edit the rows here (w69-municipal-1835).",
  "institutions": [
   {
    "id": "athy-corporation",
@@ -409,6 +409,24 @@
    "name": "Wicklow Corporation (before 1841)",
    "kind": "council",
    "jurisdiction": "ireland"
+  },
+  {
+   "id": "strabane-corporation",
+   "name": "Strabane Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "ballyshannon-corporation",
+   "name": "Ballyshannon Corporation (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
+  },
+  {
+   "id": "st-johnstown-county-donegal-corporation",
+   "name": "St Johnstown Corporation, County Donegal (before 1841)",
+   "kind": "council",
+   "jurisdiction": "ireland"
   }
  ],
  "offices": [
@@ -663,6 +681,118 @@
    "institution": "tuam-corporation",
    "jurisdiction": "ireland",
    "kind": "councillor"
+  },
+  {
+   "id": "mayor-coleraine-corporation",
+   "name": "Mayor of Coleraine Corporation (before 1841)",
+   "institution": "coleraine-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "alderman-coleraine-corporation",
+   "name": "Alderman of Coleraine Corporation (before 1841)",
+   "institution": "coleraine-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "councillor-coleraine-corporation",
+   "name": "Member of Coleraine Corporation (before 1841)",
+   "institution": "coleraine-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "recorder-of-coleraine",
+   "name": "Recorder of Coleraine",
+   "institution": "coleraine-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "town-clerk-coleraine-corporation",
+   "name": "Town Clerk, Coleraine Corporation (before 1841)",
+   "institution": "coleraine-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "chamberlain-coleraine-corporation",
+   "name": "Chamberlain, Coleraine Corporation (before 1841)",
+   "institution": "coleraine-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "deputy-recorder-of-londonderry",
+   "name": "Deputy Recorder of Londonderry",
+   "institution": "londonderry-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "chamberlain-londonderry-corporation",
+   "name": "Chamberlain, Londonderry Corporation (before 1921)",
+   "institution": "londonderry-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
+  },
+  {
+   "id": "provost-enniskillen",
+   "name": "Provost of Enniskillen",
+   "institution": "enniskillen-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "recorder-of-enniskillen",
+   "name": "Recorder of Enniskillen",
+   "institution": "enniskillen-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "councillor-enniskillen-corporation",
+   "name": "Member of Enniskillen Corporation (before 1841)",
+   "institution": "enniskillen-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "vice-sovereign-longford",
+   "name": "Vice-Sovereign of Longford",
+   "institution": "longford-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "councillor-longford-corporation",
+   "name": "Member of Longford Corporation (before 1841)",
+   "institution": "longford-corporation",
+   "jurisdiction": "ireland",
+   "kind": "councillor"
+  },
+  {
+   "id": "provost-strabane",
+   "name": "Provost of Strabane",
+   "institution": "strabane-corporation",
+   "jurisdiction": "ireland",
+   "kind": "mayor"
+  },
+  {
+   "id": "recorder-of-strabane",
+   "name": "Recorder of Strabane",
+   "institution": "strabane-corporation",
+   "jurisdiction": "ireland",
+   "kind": "judge"
+  },
+  {
+   "id": "treasurer-strabane-corporation",
+   "name": "Treasurer, Strabane Corporation (before 1841)",
+   "institution": "strabane-corporation",
+   "jurisdiction": "ireland",
+   "kind": "official"
   }
  ],
  "persons": [
@@ -2560,6 +2690,1228 @@
     "sovereign-tuam"
    ],
    "citation": "mc1835-a1-p436"
+  },
+  {
+   "key": "mc1835 londonderry thomas scott",
+   "name": "Thomas Scott",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1186"
+  },
+  {
+   "key": "mc1835 londonderry john curry",
+   "name": "John Curry",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "deputy-recorder-of-londonderry",
+    "alderman-londonderry-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1190"
+  },
+  {
+   "key": "mc1835 londonderry marcus samuel hill",
+   "name": "Marcus Samuel Hill",
+   "aliases": [
+    "Marcus Hill",
+    "M. S. Hill"
+   ],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1193"
+  },
+  {
+   "key": "mc1835 londonderry william alexander",
+   "name": "William Alexander",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1197"
+  },
+  {
+   "key": "mc1835 londonderry william scott",
+   "name": "William Scott",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1199"
+  },
+  {
+   "key": "mc1835 londonderry sir john maginniss",
+   "name": "Sir John Maginniss",
+   "aliases": [
+    "John Maginniss",
+    "J. Maginniss"
+   ],
+   "basis": [
+    "mayor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1203"
+  },
+  {
+   "key": "mc1835 londonderry john dysart",
+   "name": "John Dysart",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "high-sheriff-county-londonderry",
+    "alderman-londonderry-corporation",
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1207"
+  },
+  {
+   "key": "mc1835 londonderry john rea",
+   "name": "John Rea",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "high-sheriff-county-londonderry",
+    "alderman-londonderry-corporation",
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1212"
+  },
+  {
+   "key": "mc1835 londonderry richard young",
+   "name": "Richard Young",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1216"
+  },
+  {
+   "key": "mc1835 londonderry conolly skipton",
+   "name": "Conolly Skipton",
+   "aliases": [
+    "Connolly Skipton",
+    "C. Skipton"
+   ],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "high-sheriff-county-londonderry",
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1220"
+  },
+  {
+   "key": "mc1835 londonderry george hill",
+   "name": "George Hill",
+   "aliases": [],
+   "basis": [
+    "mayor-londonderry-corporation",
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry william ball",
+   "name": "William Ball",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1188"
+  },
+  {
+   "key": "mc1835 londonderry john murry",
+   "name": "John Murry",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1190"
+  },
+  {
+   "key": "mc1835 londonderry t. kennedy",
+   "name": "T. Kennedy",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1190"
+  },
+  {
+   "key": "mc1835 londonderry j. coningham",
+   "name": "J. Coningham",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1192"
+  },
+  {
+   "key": "mc1835 londonderry david ross",
+   "name": "David Ross",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1192"
+  },
+  {
+   "key": "mc1835 londonderry james gregg",
+   "name": "James Gregg",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry",
+    "chamberlain-londonderry-corporation",
+    "town-clerk-londonderry-corporation",
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1194"
+  },
+  {
+   "key": "mc1835 londonderry marcus m'causland",
+   "name": "Marcus M'Causland",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1195"
+  },
+  {
+   "key": "mc1835 londonderry samuel curry",
+   "name": "Samuel Curry",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1197"
+  },
+  {
+   "key": "mc1835 londonderry tristram cary",
+   "name": "Tristram Cary",
+   "aliases": [],
+   "basis": [
+    "high-sheriff-county-londonderry"
+   ],
+   "citation": "mc1835-a3-p1197"
+  },
+  {
+   "key": "mc1835 londonderry joseph curry",
+   "name": "Joseph Curry",
+   "aliases": [],
+   "basis": [
+    "chamberlain-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1186"
+  },
+  {
+   "key": "mc1835 londonderry william curry",
+   "name": "William Curry",
+   "aliases": [],
+   "basis": [
+    "chamberlain-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1203"
+  },
+  {
+   "key": "mc1835 londonderry john nicholson",
+   "name": "John Nicholson",
+   "aliases": [
+    "Major John Nicholson"
+   ],
+   "basis": [
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry joshua gillespie",
+   "name": "Joshua Gillespie",
+   "aliases": [],
+   "basis": [
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry john schoales",
+   "name": "John Schoales",
+   "aliases": [],
+   "basis": [
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry william boyd",
+   "name": "William Boyd",
+   "aliases": [],
+   "basis": [
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry captain john hart",
+   "name": "Captain John Hart",
+   "aliases": [
+    "John Hart"
+   ],
+   "basis": [
+    "alderman-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry william macky",
+   "name": "William Macky",
+   "aliases": [
+    "William Mackay"
+   ],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry harvey nicholson",
+   "name": "Harvey Nicholson",
+   "aliases": [
+    "H. Nicholson"
+   ],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry andrew knox",
+   "name": "Andrew Knox",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1218"
+  },
+  {
+   "key": "mc1835 londonderry john murray",
+   "name": "John Murray",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry adam schoales",
+   "name": "Adam Schoales",
+   "aliases": [
+    "A. Schoales"
+   ],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry joseph e. miller",
+   "name": "Joseph E. Miller",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry john thompson mackay",
+   "name": "John Thompson Mackay",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry william m'clintock",
+   "name": "William M'Clintock",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry samuel cruikshank",
+   "name": "Samuel Cruikshank",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1131"
+  },
+  {
+   "key": "mc1835 londonderry andrew fergusson",
+   "name": "Andrew Fergusson",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry john fergusson",
+   "name": "John Fergusson",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry william patterson",
+   "name": "William Patterson",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry alexander major",
+   "name": "Alexander Major",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry captain george knox",
+   "name": "Captain George Knox",
+   "aliases": [
+    "George Knox"
+   ],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry richard harvey",
+   "name": "Richard Harvey",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry connolly leckey",
+   "name": "Connolly Leckey",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry thomas bateson",
+   "name": "Thomas Bateson",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 londonderry james major",
+   "name": "James Major",
+   "aliases": [],
+   "basis": [
+    "councillor-londonderry-corporation"
+   ],
+   "citation": "mc1835-a3-p1132"
+  },
+  {
+   "key": "mc1835 coleraine hugh lyle",
+   "name": "Hugh Lyle",
+   "aliases": [
+    "Hugh Lisle",
+    "H. Lyle"
+   ],
+   "basis": [
+    "mayor-coleraine-corporation",
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1039"
+  },
+  {
+   "key": "mc1835 coleraine john boyd",
+   "name": "John Boyd",
+   "aliases": [],
+   "basis": [
+    "mayor-coleraine-corporation",
+    "chamberlain-coleraine-corporation",
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine thomas staples",
+   "name": "Thomas Staples",
+   "aliases": [],
+   "basis": [
+    "recorder-of-coleraine",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1023"
+  },
+  {
+   "key": "mc1835 coleraine h. b. beresford",
+   "name": "H. B. Beresford",
+   "aliases": [],
+   "basis": [
+    "chamberlain-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1039"
+  },
+  {
+   "key": "mc1835 coleraine c. j. knox",
+   "name": "C. J. Knox",
+   "aliases": [],
+   "basis": [
+    "town-clerk-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1033"
+  },
+  {
+   "key": "mc1835 coleraine william jackson",
+   "name": "William Jackson",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1044"
+  },
+  {
+   "key": "mc1835 coleraine griffin howard",
+   "name": "Griffin Howard",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1044"
+  },
+  {
+   "key": "mc1835 coleraine arthur church",
+   "name": "Arthur Church",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1044"
+  },
+  {
+   "key": "mc1835 coleraine rev. james smith",
+   "name": "Rev. James Smith",
+   "aliases": [
+    "James Smith"
+   ],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1044"
+  },
+  {
+   "key": "mc1835 coleraine rev. thomas richardson",
+   "name": "Rev. Thomas Richardson",
+   "aliases": [
+    "Thomas Richardson",
+    "Rev. Thos. Richardson"
+   ],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine richard hunter",
+   "name": "Richard Hunter",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine john cromie",
+   "name": "John Cromie",
+   "aliases": [
+    "John Cromei"
+   ],
+   "basis": [
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine marcus samuel hill",
+   "name": "Marcus Samuel Hill",
+   "aliases": [
+    "Marcus Hill"
+   ],
+   "basis": [
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine john knox",
+   "name": "John Knox",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine sir john bruce",
+   "name": "Sir John Bruce",
+   "aliases": [
+    "John Bruce"
+   ],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine charles cobbe beresford",
+   "name": "Charles Cobbe Beresford",
+   "aliases": [
+    "Charles Cobb Beresford"
+   ],
+   "basis": [
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine theophilus jones",
+   "name": "Theophilus Jones",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation",
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine edward m'naughten",
+   "name": "Edward M'Naughten",
+   "aliases": [],
+   "basis": [
+    "alderman-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1030"
+  },
+  {
+   "key": "mc1835 coleraine thomas bewley monsel",
+   "name": "Thomas Bewley Monsel",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine marcus m'causland",
+   "name": "Marcus M'Causland",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine dominick knox",
+   "name": "Dominick Knox",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine connolly gage",
+   "name": "Connolly Gage",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine j. c. beresford, jun.",
+   "name": "J. C. Beresford, jun.",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine barre beresford",
+   "name": "Barre Beresford",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine henry clements",
+   "name": "Henry Clements",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine john meara",
+   "name": "John Meara",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine nicholas herbert",
+   "name": "Nicholas Herbert",
+   "aliases": [
+    "Rev. Nicholas Herbert"
+   ],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine james stirling",
+   "name": "James Stirling",
+   "aliases": [
+    "James Sterling"
+   ],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine john boyle",
+   "name": "John Boyle",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine james spencer knox",
+   "name": "James Spencer Knox",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine james jones, jun.",
+   "name": "James Jones, jun.",
+   "aliases": [
+    "Rev. James Jones"
+   ],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine john rea",
+   "name": "John Rea",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine thomas scott",
+   "name": "Thomas Scott",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine george hill",
+   "name": "George Hill",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine john montgomery",
+   "name": "John Montgomery",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine w. hamilton ashe",
+   "name": "W. Hamilton Ashe",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine george m'cartney",
+   "name": "George M'Cartney",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine alexander alexander",
+   "name": "Alexander Alexander",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine marcus g. beresford",
+   "name": "Marcus G. Beresford",
+   "aliases": [
+    "Rev. Marcus Beresford"
+   ],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine robert hezlet",
+   "name": "Robert Hezlet",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 coleraine samuel knox",
+   "name": "Samuel Knox",
+   "aliases": [],
+   "basis": [
+    "councillor-coleraine-corporation"
+   ],
+   "citation": "mc1835-a3-p1031"
+  },
+  {
+   "key": "mc1835 enniskillen john cole",
+   "name": "John Cole",
+   "aliases": [],
+   "basis": [
+    "provost-enniskillen"
+   ],
+   "citation": "mc1835-a3-p1066"
+  },
+  {
+   "key": "mc1835 enniskillen robert burrowes",
+   "name": "Robert Burrowes",
+   "aliases": [],
+   "basis": [
+    "provost-enniskillen"
+   ],
+   "citation": "mc1835-a3-p1077"
+  },
+  {
+   "key": "mc1835 enniskillen rev. thomas johnston",
+   "name": "Rev. Thomas Johnston",
+   "aliases": [
+    "Thomas Johnston"
+   ],
+   "basis": [
+    "provost-enniskillen"
+   ],
+   "citation": "mc1835-a3-p1079"
+  },
+  {
+   "key": "mc1835 enniskillen hamilton irvine",
+   "name": "Hamilton Irvine",
+   "aliases": [
+    "Hamilton Irvin"
+   ],
+   "basis": [
+    "provost-enniskillen",
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1080"
+  },
+  {
+   "key": "mc1835 enniskillen charles ovenden",
+   "name": "Charles Ovenden",
+   "aliases": [],
+   "basis": [
+    "provost-enniskillen",
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1083"
+  },
+  {
+   "key": "mc1835 enniskillen moses frith",
+   "name": "Moses Frith",
+   "aliases": [],
+   "basis": [
+    "recorder-of-enniskillen"
+   ],
+   "citation": "mc1835-a3-p1079"
+  },
+  {
+   "key": "mc1835 enniskillen fowkes moore",
+   "name": "Fowkes Moore",
+   "aliases": [],
+   "basis": [
+    "recorder-of-enniskillen"
+   ],
+   "citation": "mc1835-a3-p1079"
+  },
+  {
+   "key": "mc1835 enniskillen arthur thompson",
+   "name": "Arthur Thompson",
+   "aliases": [],
+   "basis": [
+    "recorder-of-enniskillen"
+   ],
+   "citation": "mc1835-a3-p1083"
+  },
+  {
+   "key": "mc1835 enniskillen richard magennis",
+   "name": "Richard Magennis",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen william gabbett",
+   "name": "William Gabbett",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen william corry",
+   "name": "William Corry",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen baptist gamble swift",
+   "name": "Baptist Gamble Swift",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen adam nixon",
+   "name": "Adam Nixon",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen joseph maguire",
+   "name": "Joseph Maguire",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen rev. james fox",
+   "name": "Rev. James Fox",
+   "aliases": [
+    "James Fox"
+   ],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen rev. james rogers",
+   "name": "Rev. James Rogers",
+   "aliases": [
+    "James Rogers"
+   ],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen rev. abraham hamilton",
+   "name": "Rev. Abraham Hamilton",
+   "aliases": [
+    "Abraham Hamilton"
+   ],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 enniskillen richard deane",
+   "name": "Richard Deane",
+   "aliases": [],
+   "basis": [
+    "councillor-enniskillen-corporation"
+   ],
+   "citation": "mc1835-a3-p1085"
+  },
+  {
+   "key": "mc1835 longford admiral sir thomas packenham",
+   "name": "Admiral Sir Thomas Packenham",
+   "aliases": [
+    "Thomas Packenham"
+   ],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford captain william packenham",
+   "name": "Captain William Packenham",
+   "aliases": [
+    "William Packenham"
+   ],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford henry hamilton",
+   "name": "Henry Hamilton",
+   "aliases": [],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford james stewart",
+   "name": "James Stewart",
+   "aliases": [],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford henry stewart, jun.",
+   "name": "Henry Stewart, jun.",
+   "aliases": [],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford henry smith",
+   "name": "Henry Smith",
+   "aliases": [],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford henry burleigh",
+   "name": "Henry Burleigh",
+   "aliases": [],
+   "basis": [
+    "councillor-longford-corporation"
+   ],
+   "citation": "mc1835-a3-p1252"
+  },
+  {
+   "key": "mc1835 longford william alexander williamson",
+   "name": "William Alexander Williamson",
+   "aliases": [],
+   "basis": [
+    "councillor-longford-corporation",
+    "vice-sovereign-longford"
+   ],
+   "citation": "mc1835-a3-p1248"
+  },
+  {
+   "key": "mc1835 sligo john ormsley",
+   "name": "John Ormsley",
+   "aliases": [],
+   "basis": [
+    "provost-sligo",
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo william willoughby wynn",
+   "name": "William Willoughby Wynn",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo owen wynn, jun.",
+   "name": "Owen Wynn, jun.",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo richard wynn",
+   "name": "Richard Wynn",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo bartholomew carter",
+   "name": "Bartholomew Carter",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo john yeates",
+   "name": "John Yeates",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo hercules slade",
+   "name": "Hercules Slade",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo rev. charles hamilton",
+   "name": "Rev. Charles Hamilton",
+   "aliases": [
+    "Charles Hamilton"
+   ],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo james noble",
+   "name": "James Noble",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 sligo william fowatt",
+   "name": "William Fowatt",
+   "aliases": [],
+   "basis": [
+    "councillor-sligo-corporation"
+   ],
+   "citation": "mc1835-a3-p1267"
+  },
+  {
+   "key": "mc1835 strabane sir j. j. burgoyne",
+   "name": "Sir J. J. Burgoyne",
+   "aliases": [
+    "J. J. Burgoyne"
+   ],
+   "basis": [
+    "provost-strabane"
+   ],
+   "citation": "mc1835-a3-p1277"
+  },
+  {
+   "key": "mc1835 strabane e. edie",
+   "name": "E. Edie",
+   "aliases": [],
+   "basis": [
+    "recorder-of-strabane"
+   ],
+   "citation": "mc1835-a3-p1279"
+  },
+  {
+   "key": "mc1835 strabane william stevenson",
+   "name": "William Stevenson",
+   "aliases": [],
+   "basis": [
+    "treasurer-strabane-corporation"
+   ],
+   "citation": "mc1835-a3-p1279"
   }
  ],
  "tenures": [
@@ -5474,6 +6826,2035 @@
    "citations": [
     "mc1835-a1-p436"
    ]
+  },
+  {
+   "person": "+mc1835 londonderry thomas scott",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1811-02-02",
+   "stillInPostOn": "1812-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1186",
+    "mc1835-a3-p1188"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john curry",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1813-02-02",
+   "stillInPostOn": "1814-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1190",
+    "mc1835-a3-p1192"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry marcus samuel hill",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1814-12-31",
+   "stillInPostOn": "1816-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1193",
+    "mc1835-a3-p1195"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william alexander",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1817-02-02",
+   "stillInPostOn": "1818-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1197",
+    "mc1835-a3-p1198"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william scott",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1819-02-02",
+   "stillInPostOn": "1820-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1199",
+    "mc1835-a3-p1203"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry sir john maginniss",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1821-02-02",
+   "stillInPostOn": "1822-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1203",
+    "mc1835-a3-p1206"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john dysart",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1822",
+   "stillInPostOn": "1824-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1207",
+    "mc1835-a3-p1211"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john rea",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1824-02-14",
+   "stillInPostOn": "1826-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1212",
+    "mc1835-a3-p1215"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry richard young",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1826",
+   "stillInPostOn": "1828-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1216",
+    "mc1835-a3-p1220"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry conolly skipton",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1828",
+   "stillInPostOn": "1830-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1220",
+    "mc1835-a3-p1224"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john dysart",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1830",
+   "stillInPostOn": "1831-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1225",
+    "mc1835-a3-p1226"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry richard young",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1227",
+    "mc1835-a3-p1229"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry george hill",
+   "officeId": "mayor-londonderry-corporation",
+   "startBy": "1832-11-02",
+   "stillInPostOn": "1833-10-19",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1230"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william ball",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1810",
+   "notes": [],
+   "title": "High Sheriff for 1810",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1188"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john dysart",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1810",
+   "notes": [],
+   "title": "High Sheriff for 1810",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1188"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john murry",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1811",
+   "notes": [],
+   "title": "High Sheriff for 1811",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1190"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry t. kennedy",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1811",
+   "notes": [],
+   "title": "High Sheriff for 1811",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1190"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry j. coningham",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1812",
+   "notes": [],
+   "title": "High Sheriff for 1812",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1192"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry david ross",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1812",
+   "notes": [],
+   "title": "High Sheriff for 1812",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1192"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry james gregg",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1813",
+   "notes": [],
+   "title": "High Sheriff for 1813",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1194"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john rea",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1813",
+   "notes": [],
+   "title": "High Sheriff for 1813",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1194"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry conolly skipton",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1814",
+   "notes": [],
+   "title": "High Sheriff for 1814",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1195"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry marcus m'causland",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1814",
+   "notes": [],
+   "title": "High Sheriff for 1814",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1195"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry samuel curry",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1815",
+   "notes": [],
+   "title": "High Sheriff for 1815",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1197"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry tristram cary",
+   "officeId": "high-sheriff-county-londonderry",
+   "startBy": "1815",
+   "notes": [],
+   "title": "High Sheriff for 1815",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1197"
+   ]
+  },
+  {
+   "person": "125393",
+   "officeId": "recorder-of-londonderry",
+   "startBy": "1811-02-02",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "matchedBy": "the report calls him Recorder and, in the Coleraine list of 1829, “Member for the city of Londonderry” (p. 1031); Civgraph has one Sir George Fitzgerald Hill, member for the city to 1830",
+   "citations": [
+    "mc1835-a3-p1132",
+    "mc1835-a3-p1186"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john curry",
+   "officeId": "deputy-recorder-of-londonderry",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry joseph curry",
+   "officeId": "chamberlain-londonderry-corporation",
+   "startBy": "1811-02-02",
+   "stillInPostOn": "1819-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1186",
+    "mc1835-a3-p1199"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william curry",
+   "officeId": "chamberlain-londonderry-corporation",
+   "startBy": "1821-02-02",
+   "stillInPostOn": "1824-02-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1203",
+    "mc1835-a3-p1212"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry james gregg",
+   "officeId": "chamberlain-londonderry-corporation",
+   "startBy": "1825-02-02",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1213"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry james gregg",
+   "officeId": "town-clerk-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1123"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry marcus samuel hill",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1818",
+   "stillInPostOn": "1825-03-08",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1197",
+    "mc1835-a3-p1214"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william scott",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1822",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1207"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john rea",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1823-03-17",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1209"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john nicholson",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1825-03-08",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1214"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry richard young",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1825-03-08",
+   "stillInPostOn": "1830",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1214",
+    "mc1835-a3-p1225"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john dysart",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1826",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1216"
+   ]
+  },
+  {
+   "person": "123776",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1829",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "matchedBy": "“Representative for the city in Parliament” (p. 1131); Robert A. Ferguson, alderman, in the accounts of 1829; History of Parliament, House of Commons 1820–1832 (2009) has the member an alderman from 1829",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1223"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry joshua gillespie",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry george hill",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry conolly skipton",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john curry",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john schoales",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william boyd",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry captain john hart",
+   "officeId": "alderman-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john dysart",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1818",
+   "stillInPostOn": "1821",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1197",
+    "mc1835-a3-p1204"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john rea",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1818",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1197"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry james gregg",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1821",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1204"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william macky",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1822",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1207"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry harvey nicholson",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1826",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1216"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry andrew knox",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1827",
+   "stillInPostOn": "1829",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1218",
+    "mc1835-a3-p1223"
+   ]
+  },
+  {
+   "person": "123776",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1827",
+   "stillInPostOn": "1828",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "“Representative for the city in Parliament” (p. 1131); Robert A. Ferguson, alderman, in the accounts of 1829; History of Parliament, House of Commons 1820–1832 (2009) has the member an alderman from 1829",
+   "citations": [
+    "mc1835-a3-p1218",
+    "mc1835-a3-p1220"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john murray",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1829",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1223"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry adam schoales",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1832",
+   "stillInPostOn": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131",
+    "mc1835-a3-p1228"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry joseph e. miller",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john thompson mackay",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william m'clintock",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry samuel cruikshank",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1131"
+   ]
+  },
+  {
+   "person": "125393",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "the report calls him Recorder and, in the Coleraine list of 1829, “Member for the city of Londonderry” (p. 1031); Civgraph has one Sir George Fitzgerald Hill, member for the city to 1830",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry andrew fergusson",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john fergusson",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry william patterson",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry alexander major",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry captain george knox",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry richard harvey",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry connolly leckey",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "125209",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "one Sir Robert Bateson on Civgraph, member for the county of Londonderry; History of Parliament, House of Commons 1820–1832 (2009) calls him a burgess of Londonderry",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry thomas bateson",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry james major",
+   "officeId": "councillor-londonderry-corporation",
+   "startBy": "1834-01-11",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1132"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine hugh lyle",
+   "officeId": "mayor-coleraine-corporation",
+   "startBy": "1827-07-03",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1039"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john boyd",
+   "officeId": "mayor-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine hugh lyle",
+   "officeId": "mayor-coleraine-corporation",
+   "startBy": "1830-01-01",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1036"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine hugh lyle",
+   "officeId": "mayor-coleraine-corporation",
+   "startBy": "1831-09-29",
+   "stillInPostOn": "1832-03-25",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1042"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine thomas staples",
+   "officeId": "recorder-of-coleraine",
+   "start": "1805",
+   "startPrecision": "year",
+   "stillInPostOn": "1834-01-02",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1023",
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine h. b. beresford",
+   "officeId": "chamberlain-coleraine-corporation",
+   "startBy": "1823-12-19",
+   "end": "1831-09-29",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1039",
+    "mc1835-a3-p1041"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john boyd",
+   "officeId": "chamberlain-coleraine-corporation",
+   "start": "1831",
+   "startPrecision": "year",
+   "stillInPostOn": "1834-01-02",
+   "began": "appointed",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1038",
+    "mc1835-a3-p1042"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine c. j. knox",
+   "officeId": "town-clerk-coleraine-corporation",
+   "startBy": "1831-10-04",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1033"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine william jackson",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1726-03-23",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1044"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine griffin howard",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1726-03-23",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1044"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine arthur church",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1724-08-27",
+   "stillInPostOn": "1728-03-31",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1044"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine rev. james smith",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1726-12-26",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1044"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john boyd",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine rev. thomas richardson",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine richard hunter",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine hugh lyle",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john cromie",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine marcus samuel hill",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john knox",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine sir john bruce",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine charles cobbe beresford",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine theophilus jones",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "125383",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "a major general, member for the county of Londonderry when admitted in 1802 (p. 1031): that was Lord George Thomas Beresford; one George Beresford in the corporation",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine edward m'naughten",
+   "officeId": "alderman-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1030"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine thomas bewley monsel",
+   "officeId": "councillor-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine marcus m'causland",
+   "officeId": "councillor-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine dominick knox",
+   "officeId": "councillor-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine connolly gage",
+   "officeId": "councillor-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine j. c. beresford, jun.",
+   "officeId": "councillor-coleraine-corporation",
+   "startBy": "1829",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "125393",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1793-04-05",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "the report calls him Recorder and, in the Coleraine list of 1829, “Member for the city of Londonderry” (p. 1031); Civgraph has one Sir George Fitzgerald Hill, member for the city to 1830",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine marcus samuel hill",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1794-12-25",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine charles cobbe beresford",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1795-12-25",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "125383",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1802-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "a major general, member for the county of Londonderry when admitted in 1802 (p. 1031): that was Lord George Thomas Beresford; one George Beresford in the corporation",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine thomas staples",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1805-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine barre beresford",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1806-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine henry clements",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1809-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 londonderry john curry",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1809-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "assistant barrister for the county of Antrim in the reports on Coleraine and on Londonderry (pp. 1031, 1132); registered from the report",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john meara",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1811-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine richard hunter",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1811-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine nicholas herbert",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1812-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine james stirling",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1812-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john boyle",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1812-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john cromie",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1814-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine james spencer knox",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1814-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine james jones, jun.",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1817-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine hugh lyle",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1820-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine theophilus jones",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1820-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john boyd",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1821-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john rea",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1821-12-19",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john knox",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1822-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine thomas scott",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1824-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine george hill",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1826-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine john montgomery",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1826-10-02",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine w. hamilton ashe",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1827-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine george m'cartney",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1828-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine alexander alexander",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1828-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine marcus g. beresford",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1830-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine robert hezlet",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1830-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 coleraine samuel knox",
+   "officeId": "councillor-coleraine-corporation",
+   "start": "1831-10-01",
+   "startPrecision": "day",
+   "stillInPostOn": "1832-04-11",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1031"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen john cole",
+   "officeId": "provost-enniskillen",
+   "startBy": "1710-06-26",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1066"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen robert burrowes",
+   "officeId": "provost-enniskillen",
+   "startBy": "1818-07-18",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1077"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. thomas johnston",
+   "officeId": "provost-enniskillen",
+   "startBy": "1823-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1079"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. thomas johnston",
+   "officeId": "provost-enniskillen",
+   "startBy": "1826-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1080"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen hamilton irvine",
+   "officeId": "provost-enniskillen",
+   "startBy": "1827-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1080"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. thomas johnston",
+   "officeId": "provost-enniskillen",
+   "startBy": "1828-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1081"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen hamilton irvine",
+   "officeId": "provost-enniskillen",
+   "startBy": "1829-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1081"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. thomas johnston",
+   "officeId": "provost-enniskillen",
+   "startBy": "1830-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1082"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen hamilton irvine",
+   "officeId": "provost-enniskillen",
+   "startBy": "1831-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1083"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen charles ovenden",
+   "officeId": "provost-enniskillen",
+   "startBy": "1832-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1083"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen hamilton irvine",
+   "officeId": "provost-enniskillen",
+   "startBy": "1833-06-01",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1067"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen moses frith",
+   "officeId": "recorder-of-enniskillen",
+   "startBy": "1824-08-20",
+   "stillInPostOn": "1825-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1079"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen fowkes moore",
+   "officeId": "recorder-of-enniskillen",
+   "startBy": "1825-09-29",
+   "stillInPostOn": "1830-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1079",
+    "mc1835-a3-p1082"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen arthur thompson",
+   "officeId": "recorder-of-enniskillen",
+   "startBy": "1831-09-29",
+   "stillInPostOn": "1832-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1083"
+   ]
+  },
+  {
+   "person": "123895",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "brother of the Earl of Enniskillen, the patron (p. 1085), as was the borough’s member of this full name (History of Parliament, House of Commons 1820–1832 (2009))",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen richard magennis",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen william gabbett",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen hamilton irvine",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen william corry",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen baptist gamble swift",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen charles ovenden",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen adam nixon",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen joseph maguire",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. james fox",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. james rogers",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen rev. abraham hamilton",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 enniskillen richard deane",
+   "officeId": "councillor-enniskillen-corporation",
+   "startBy": "1833-09-24",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1085"
+   ]
+  },
+  {
+   "person": "+mc1835 longford admiral sir thomas packenham",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford captain william packenham",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford henry hamilton",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford james stewart",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford henry stewart, jun.",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford henry smith",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford henry burleigh",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford william alexander williamson",
+   "officeId": "councillor-longford-corporation",
+   "startBy": "1831",
+   "end": "1831-04",
+   "endPrecision": "month",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1248",
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 longford william alexander williamson",
+   "officeId": "vice-sovereign-longford",
+   "startBy": "1831",
+   "end": "1831-04",
+   "endPrecision": "month",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Deputy Sovereign",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1248",
+    "mc1835-a3-p1252"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo john ormsley",
+   "officeId": "provost-sligo",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "125666",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "patron of the borough (p. 1267), as was its member Owen Wynne of Hazelwood (History of Parliament, House of Commons 1820–1832 (2009))",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "124119",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "son of Owen Wynn, the patron (p. 1267), as was the borough’s member John Arthur Wynne (History of Parliament, House of Commons 1820–1832 (2009)); one John among the burgesses",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo william willoughby wynn",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo owen wynn, jun.",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo richard wynn",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo bartholomew carter",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo john yeates",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo hercules slade",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo rev. charles hamilton",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo james noble",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo william fowatt",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 sligo john ormsley",
+   "officeId": "councillor-sligo-corporation",
+   "startBy": "1833-09-19",
+   "notes": [],
+   "title": "Burgess",
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1267"
+   ]
+  },
+  {
+   "person": "+mc1835 strabane sir j. j. burgoyne",
+   "officeId": "provost-strabane",
+   "start": "1810",
+   "startPrecision": "year",
+   "stillInPostOn": "1833-09-28",
+   "began": "elected",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1277",
+    "mc1835-a3-p1279",
+    "mc1835-a3-p1280"
+   ]
+  },
+  {
+   "person": "+mc1835 strabane e. edie",
+   "officeId": "recorder-of-strabane",
+   "startBy": "1823-09-29",
+   "stillInPostOn": "1824-09-29",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1279"
+   ]
+  },
+  {
+   "person": "+mc1835 strabane william stevenson",
+   "officeId": "treasurer-strabane-corporation",
+   "startBy": "1832-09-29",
+   "stillInPostOn": "1833-09-28",
+   "notes": [],
+   "matchedBy": "registered from the report: no one on Civgraph is proven to be the same person",
+   "citations": [
+    "mc1835-a3-p1279",
+    "mc1835-a3-p1280"
+   ]
   }
  ],
  "dated": [
@@ -5754,6 +9135,478 @@
    "url": "https://archive.org/details/op1245190-1001",
    "page": "981",
    "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835), p. 981"
+  },
+  "mc1835-a3-p1023": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1023",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1023",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1023"
+  },
+  "mc1835-a3-p1038": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1038",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1038",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1038"
+  },
+  "mc1835-a3-p1030": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1030",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1030"
+  },
+  "mc1835-a3-p1031": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1031",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1031"
+  },
+  "mc1835-a3-p1033": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1033",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1033",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1033"
+  },
+  "mc1835-a3-p1036": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1036",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1036",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1036"
+  },
+  "mc1835-a3-p1039": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1039",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1039",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1039"
+  },
+  "mc1835-a3-p1041": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1041",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1041",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1041"
+  },
+  "mc1835-a3-p1042": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1042",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1042",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1042"
+  },
+  "mc1835-a3-p1044": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1044",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1044"
+  },
+  "mc1835-a3-p1066": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1066",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1066",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1066"
+  },
+  "mc1835-a3-p1067": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1067",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1067",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1067"
+  },
+  "mc1835-a3-p1077": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1077",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1077",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1077"
+  },
+  "mc1835-a3-p1079": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1079",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1079"
+  },
+  "mc1835-a3-p1080": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1080",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1080",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1080"
+  },
+  "mc1835-a3-p1081": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1081",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1081",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1081"
+  },
+  "mc1835-a3-p1082": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1082",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1082",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1082"
+  },
+  "mc1835-a3-p1083": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1083",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1083"
+  },
+  "mc1835-a3-p1085": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1085",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1085"
+  },
+  "mc1835-a3-p1123": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1123",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1123",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1123"
+  },
+  "mc1835-a3-p1131": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1131",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1131"
+  },
+  "mc1835-a3-p1132": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1132",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1132"
+  },
+  "mc1835-a3-p1186": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1186",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1186"
+  },
+  "mc1835-a3-p1188": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1188",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1188"
+  },
+  "mc1835-a3-p1190": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1190",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1190"
+  },
+  "mc1835-a3-p1192": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1192",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1192"
+  },
+  "mc1835-a3-p1193": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1193",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1193",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1193"
+  },
+  "mc1835-a3-p1194": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1194",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1194",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1194"
+  },
+  "mc1835-a3-p1195": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1195",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1195"
+  },
+  "mc1835-a3-p1197": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1197",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1197"
+  },
+  "mc1835-a3-p1198": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1198",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1198",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1198"
+  },
+  "mc1835-a3-p1199": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1199",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1199",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1199"
+  },
+  "mc1835-a3-p1203": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1203",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1203"
+  },
+  "mc1835-a3-p1204": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1204",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1204",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1204"
+  },
+  "mc1835-a3-p1206": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1206",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1206",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1206"
+  },
+  "mc1835-a3-p1207": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1207",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1207"
+  },
+  "mc1835-a3-p1209": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1209",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1209",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1209"
+  },
+  "mc1835-a3-p1211": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1211",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1211",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1211"
+  },
+  "mc1835-a3-p1212": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1212",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1212",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1212"
+  },
+  "mc1835-a3-p1213": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1213",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1213",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1213"
+  },
+  "mc1835-a3-p1214": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1214",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1214"
+  },
+  "mc1835-a3-p1215": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1215",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1215",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1215"
+  },
+  "mc1835-a3-p1216": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1216",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1216"
+  },
+  "mc1835-a3-p1218": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1218",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1218",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1218"
+  },
+  "mc1835-a3-p1220": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1220",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1220"
+  },
+  "mc1835-a3-p1223": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1223",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1223"
+  },
+  "mc1835-a3-p1224": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1224",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1224",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1224"
+  },
+  "mc1835-a3-p1225": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1225",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1225",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1225"
+  },
+  "mc1835-a3-p1226": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1226",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1226",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1226"
+  },
+  "mc1835-a3-p1227": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1227",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1227",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1227"
+  },
+  "mc1835-a3-p1228": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1228",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1228",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1228"
+  },
+  "mc1835-a3-p1229": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1229",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1229",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1229"
+  },
+  "mc1835-a3-p1230": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1230",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1230",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1230"
+  },
+  "mc1835-a3-p1248": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1248",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1248",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1248"
+  },
+  "mc1835-a3-p1252": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1252",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1252"
+  },
+  "mc1835-a3-p1267": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1267",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1267"
+  },
+  "mc1835-a3-p1277": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1277",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1277",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1277"
+  },
+  "mc1835-a3-p1279": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1279",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1279"
+  },
+  "mc1835-a3-p1280": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1280",
+   "publisher": null,
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4",
+   "page": "1280",
+   "citation": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836), p. 1280"
   },
   "mc1835-d1-p24": {
    "kind": "official",
