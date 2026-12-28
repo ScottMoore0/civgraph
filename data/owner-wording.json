@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-name:<map id>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id>, source-kind:<kind> or contest-source-check:<body>/<date>/<contest file> (the check note of the contest's own source). The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs). Every name of a map or statistic the site shows must be an item here, unless it is the name in config/map-names-baseline.json (those published on 28 Dec 2026).",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) data-entry:<id>:<field>, map-name:<map id>, map-reference:<map id>:<start of the reference's label>, map-data-note:<map id>, source-kind:<kind> or contest-source-check:<body>/<date>/<contest file> (the check note of the contest's own source). The drafts of w62-1901-cork (22 Dec 2026) are set out for him in w62-1901-cork-wording.md. Patterns (24 Dec 2026): `patterns` holds each sentence-with-blanks the owner approved, with his words and day; an item whose status is \"generated\" is a note made of `parts` (a pattern and its facts, or `from: \"table\"` for facts read from the census table of the statistic), written into its places by scripts/build/owner-notes.mjs and refused unless it is exactly its approved patterns filled from those facts (packages/core/src/owner-notes.mjs). Every name of a map or statistic the site shows must be an item here, unless it is the name in config/live-wording-baseline.json (those published on 28 Dec 2026); so must every topic, legend note and value label of a statistic whose words are not in that file.",
  "patterns": [
   {
    "id": "A",
@@ -6321,6 +6321,38 @@
    "status": "draft",
    "at": [
     "data-entry:roi-1991-female-share-ded:name"
+   ]
+  },
+  {
+   "id": "w80-value-label-rooms-per-person",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1926-rooms-per-person-ded:valueLabel",
+    "data-entry:ni-1937-rooms-per-person-ded:valueLabel",
+    "data-entry:ni-1951-rooms-per-person-ded:valueLabel",
+    "data-entry:ni-1961-rooms-per-person-ded:valueLabel",
+    "data-entry:ni-1971-rooms-per-person-ded:valueLabel"
+   ]
+  },
+  {
+   "id": "w80-value-label-change-1926-to-1937",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1926-1937-population-change-ded:valueLabel"
+   ]
+  },
+  {
+   "id": "w80-value-label-change-1937-to-1951",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1937-1951-population-change-ded:valueLabel"
+   ]
+  },
+  {
+   "id": "w80-value-label-change-1951-to-1961",
+   "status": "draft",
+   "at": [
+    "data-entry:ni-1951-1961-population-change-ded:valueLabel"
    ]
   }
  ]

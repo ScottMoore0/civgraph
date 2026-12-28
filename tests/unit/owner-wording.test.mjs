@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { codeLabel, notePart, ordersText, shownNames, unregisteredNames, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, shownNames, unregisteredNames, unregisteredWords, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 
 const texts = new Map([['i18n:a', 'One.'], ['i18n:b', 'Two.'], ['data-entry:x:legendNote', 'Two.'], ['data-entry:y:legendNote', 'Two, changed.']]);
 const textAt = (/** @type {string} */ place) => texts.get(place) ?? null;
@@ -67,13 +67,40 @@ test("a map's name that is new, or not the one it had, is refused until it is on
 
 test('every name the site shows is on the register or was published before 28 December 2026, and that list only shrinks', () => {
   const read = (/** @type {string} */ file) => JSON.parse(readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));
-  const baseline = read('config/map-names-baseline.json');
+  const baseline = read('config/live-wording-baseline.json');
   const names = shownNames(read('data/database/data-entries.json').dataEntries, read('data/database/maps.json').maps);
   assert.ok(names.length > 3000);
   assert.deepEqual(unregisteredNames(read('data/owner-wording.json'), names, baseline), []);
   assert.ok(Object.keys(baseline.statistics).length <= 2707 && Object.keys(baseline.maps).length <= 984);
   // The check itself asks: a register with nothing on it leaves the new names of the census maps refused.
   assert.match(readFileSync(new URL('../../scripts/check/rules/owner-wording.mjs', import.meta.url), 'utf8'), /unregisteredNames\(register, shownNames\(entries\.values\(\), maps\.values\(\)\), baseline\)/);
+});
+
+test('a topic, legend note or value label in new words is refused until it is on the register', () => {
+  const baseline = { words: { topicLabel: ['Religion'], legendNote: ['Some towns grew.'], valueLabel: ['Catholic (%)'] } };
+  const statistics = [
+    // Words the site had already may go on another map; words it had only as another field may not.
+    { id: 'same', topicLabel: 'Religion', legendNote: 'Some towns grew.', valueLabel: 'Catholic (%)' },
+    { id: 'new', topicLabel: 'Religion (early)', legendNote: 'Some towns shrank.', valueLabel: 'Religion' },
+    { id: 'listed', topicLabel: 'Rooms', valueLabel: 'Rooms' },
+    { id: 'unseen', topicLabel: 'Unseen', hidden: true },
+    { id: 'none', legendNote: '' },
+  ];
+  const register = { schemaVersion: 1, items: [{ id: 'd', status: /** @type {const} */ ('draft'), at: ['data-entry:listed:topicLabel'] }] };
+  assert.deepEqual(unregisteredWords(register, statistics, baseline), [
+    'data-entry:new:topicLabel: words not on the register: "Religion (early)"',
+    'data-entry:new:legendNote: words not on the register: "Some towns shrank."',
+    'data-entry:new:valueLabel: words not on the register: "Religion"',
+    'data-entry:listed:valueLabel: words not on the register: "Rooms"',
+  ]);
+});
+
+test('every topic, legend note and value label shown is on the register or was on the site on 28 December 2026, and that list only shrinks', () => {
+  const read = (/** @type {string} */ file) => JSON.parse(readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));
+  const baseline = read('config/live-wording-baseline.json');
+  assert.deepEqual(unregisteredWords(read('data/owner-wording.json'), read('data/database/data-entries.json').dataEntries, baseline), []);
+  for (const [field, most] of Object.entries({ topicLabel: 304, legendNote: 371, valueLabel: 142 })) assert.ok(baseline.words[field].length <= most, field);
+  assert.match(readFileSync(new URL('../../scripts/check/rules/owner-wording.mjs', import.meta.url), 'utf8'), /unregisteredWords\(register, entries\.values\(\), baseline\)/);
 });
 
 test('the publish runs the check before it builds, loads or pushes anything', () => {

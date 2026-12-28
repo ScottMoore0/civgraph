@@ -37,7 +37,8 @@
  *
  * The register can only answer for what is on it, so a name written in the data and not listed would
  * go out unseen: unregisteredNames below refuses every name of a map or statistic that is neither an
- * item nor, unchanged, in config/map-names-baseline.json (the names published on 28 Dec 2026).
+ * item nor, unchanged, in config/live-wording-baseline.json (what the site showed on 28 Dec 2026), and
+ * unregisteredWords every topic, legend note and value label of a statistic whose words are new.
  *
  * Patterns (owner, 24 Dec 2026: "I approve the patterns and tables."): the register's `patterns`
  * sign off a sentence with blanks (packages/core/src/owner-notes.mjs), each with his words and day
@@ -172,6 +173,27 @@ export function unregisteredNames(register, names, baseline) {
   const listed = new Set((register.items || []).flatMap((item) => item.at || []));
   return names.filter((n) => !listed.has(n.place) && !(Object.hasOwn(baseline[n.kind], n.id) && baseline[n.kind][n.id] === n.text))
     .map((n) => `${n.place}: a name not on the register: "${n.text}"`);
+}
+
+/** The fields of a statistic whose words, besides its name, readers see on the map. */
+const WORD_FIELDS = /** @type {const} */ (['topicLabel', 'legendNote', 'valueLabel']);
+
+/**
+ * One line for every new topic, legend note and value label of a statistic that is shown and that no
+ * item of the register names: new when the site had those words, as that field, on no statistic.
+ * @param {WordingRegister} register
+ * @param {Iterable<Record<string, unknown>>} statistics
+ * @param {{ words: Record<typeof WORD_FIELDS[number], string[]> }} baseline
+ * @returns {string[]}
+ */
+export function unregisteredWords(register, statistics, baseline) {
+  const listed = new Set((register.items || []).flatMap((item) => item.at || []));
+  const shown = [...statistics].filter((e) => !e['hidden']);
+  return WORD_FIELDS.flatMap((field) => {
+    const before = new Set(baseline.words[field]);
+    return shown.filter((e) => e[field] && !before.has(String(e[field])) && !listed.has(`data-entry:${e['id']}:${field}`))
+      .map((e) => `data-entry:${e['id']}:${field}: words not on the register: "${e[field]}"`);
+  });
 }
 
 /**
