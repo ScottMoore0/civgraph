@@ -696,3 +696,18 @@ test('Limerick, 1853 to 1932: members who died in office are not in post after t
   assert.deepEqual(['940069', '940007', '940017'].map((id) => at(`councillor-limerick-county:${id}:by-1925-07-06`)), [['1929-09-14', '5 October 1929'], ['1931-01-24', '4 July 1931'], ['1931-08-29', '8 October 1932']]);
   assert.deepEqual([at('councillor-limerick-county:940216:by-1928-07-10'), at('councillor-limerick-county:940219:by-1926-08-28')], [['1929-11-30', '26 April 1930'], ['1932-11-05', '19 November 1932']]);
 });
+
+test('Limerick Corporation, 1844 to 1926: eleven men who died in office are last in post at the last meeting that names them', () => {
+  const dead = tenures.filter((/** @type {any} */ t) => /-limerick-corporation:/.test(t.id) && /Reported dead: /.test(t.note || '') && t.stillInPostOn);
+  const at = (/** @type {string} */ reported) => dead.filter((/** @type {any} */ t) => t.note.endsWith(`Reported dead: ${reported}`)).map((/** @type {any} */ t) => t.stillInPostOn);
+  assert.deepEqual(['10 June 1844', '24 June 1845', '8 April 1847', '22 April 1847', '27 September 1849', '10 December 1849', '4 February 1850', '12 May 1852', '7 October 1926'].map(at),
+    [['1844-06-03'], ['1845-03-11'], ['1847-01-05'], ['1847-03-25'], ['1849-06-21'], ['1849-11-01'], ['1849-12-01'], ['1852-04-06'], ['1926-07-01']]);
+  assert.deepEqual(at('23 March 1848'), ['1848-02-24', '1848-02-24']); // Richard Kane and Martin Honan, one resolution
+  assert.deepEqual(at('20 April 1848'), []);
+});
+
+test('Limerick County Council, 1926: John McCormack is one member from 1926, and Patrick O\'Connor is not joined to Patrick M. O\'Connor of 1928', () => {
+  const of = (/** @type {string} */ id) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.id.startsWith('councillor-limerick-county:')).map((/** @type {any} */ t) => [t.startBy, t.stillInPostOn]);
+  assert.deepEqual(of('940058'), [['1926-03-27', '1945-05-26']]);
+  assert.deepEqual(of('940234'), [['1926-02-27', '1926-08-28']]);
+});
