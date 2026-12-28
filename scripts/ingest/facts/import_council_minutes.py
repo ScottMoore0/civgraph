@@ -71,6 +71,7 @@ COUNCILS = {
     'ardee-corporation': ('Ardee Corporation', 'ardee-corporation', 'Louth County Archives', 943970),
     'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
     'limerick-corporation': ('Limerick Corporation', 'limerick-corporation', 'Limerick Archives', 944201),
+    'wicklow-udc': ('Wicklow Urban District Council', 'council-wicklow-udc', 'Wicklow County Archives', 941401),
     'bray-udc': ('Bray Urban District Council', 'council-bray-udc', 'Wicklow County Archives', 944660),
     'ballinasloe-no-1-rural-district-council': ('Ballinasloe No. 1 Rural District Council', 'ballinasloe-no-1-rural-district-council', 'Galway County Council Archives', 944701),
     'ballinasloe-no-2-rural-district-council': ('Ballinasloe No. 2 Rural District Council', 'ballinasloe-no-2-rural-district-council', 'Galway County Council Archives', 944791),
