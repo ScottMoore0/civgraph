@@ -141,6 +141,9 @@ def take(folder, slug, books, gaz, n, by_eye):
             n['gaps: readings'] += len(cells)
         readings.houses_that_add_up(r, x['readings'])
         for m in x.get('in_note', ()):
+            if x.get('second') and m in ('area', 'val'):
+                r.acres_with_another = True     # printed once for both parishes, on the townland's other line
+                continue
             if m == 'area' and any(o.id == r.id != '' and o is not r for o in rows):
                 continue        # its acres are in the townland's other line: the two together are the townland
             r.reads.setdefault('gap1', {})[m] = (None, True)

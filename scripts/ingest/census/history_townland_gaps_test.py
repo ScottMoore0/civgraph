@@ -106,6 +106,13 @@ class Gaps(unittest.TestCase):
             self.take({'1891': [a, b]}, entry(y=300, place='its printed name', second=second))
             self.assertEqual((a.id, b.id), (kept, '1'))
 
+    def test_an_asterisk_in_the_book_of_1911_says_the_other_line_has_the_acres_and_the_value(self):
+        for book, value in (('1911', 12.25), ('1901', None)):
+            a, b = line(book, '1', 'Rathdrumin', 'Rath', (40, 0, 0), {}), line(book, '', 'Rathdrumin', 'Rathe', None, {}, y=300)
+            self.take({book: [a, b]}, entry(book=book, readings=[{'val': [12, 5, 0]}] * 2, place='its printed name', second=True),
+                      entry(book=book, y=300, readings=[{f'p{book}': 7}] * 2, in_note=['area', 'val'], place='its printed name', second=True))
+            self.assertEqual([b.id, T.land({book: [a, b]}, book, 'area')[0], T.land({book: [a, b]}, book, 'val')[0]], ['1', 40, value])
+
     def test_the_second_line_read_before_is_not_counted_twice(self):
         a, b = line('1891', '1', 'Rathdrumin', 'Mallow', (9, 0, 0), {}, y=0), line('1891', '', 'Rathdrumin', 'Mallow', (9, 0, 0), {}, y=300)
         books = {'1891': [a, b]}

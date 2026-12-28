@@ -1377,7 +1377,9 @@ def pounds(v):
 
 def land(own, book, name):
     rows = own.get(book)
-    got = [r.settle(name) for r in rows or () if not (name == 'area' and r.acres_with_another)]
+    # The book of 1911 prints the acres and the value of a townland in two parishes once, on one line, with an asterisk on the
+    # other ("Included with portion of townland in adjoining parish").
+    got = [r.settle(name) for r in rows or () if not (r.acres_with_another and (name == 'area' or book == '1911' and r.settle(name)[0] is None))]
     if not got or any(v is None for v, _, _ in got):
         return None, False
     return sum(acres(v) if name == 'area' else pounds(v) for v, _, _ in got), all(ok for _, ok, _ in got)
