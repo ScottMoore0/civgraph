@@ -17,7 +17,11 @@ essential. The owner has said he cannot stress this enough. It is private:
   held or not, where each copy is, how far it has been read, and what it feeds. A
   count such as "116 papers" is not enough.
 - **Check it first.** Before downloading, requesting or scanning anything, or asking the
-  owner to approve that, search the index and its item lists by title and by item number.
+  owner to approve that, search the index and its item lists by title and by item number:
+  `node C:/Users/scomo/boundaries-website/.claude/holdings/find.mjs <words, item number or
+  part of a path>`. If it ends with code 3 a list could not be read: that is not "not held".
+- **How far read.** Every held item says how far it has been read, or "not read";
+  `npm run holdings:check` flags one that does not.
 - **Record what is not held too**, with where it could be got and what it would settle.
 - **Accurate.** Take what is held from the files on disk, not from memory. Correct a wrong
   or stale entry as soon as it is noticed.
