@@ -63,3 +63,9 @@ test('a map that uses OSNI open data carries the Open Government Licence sentenc
   assert.equal(ids.length, 12);
   for (const id of ids) assert.match(maps.get(id).attribution || '', /Contains public sector information licensed under the Open Government Licence v3\.0\./, id);
 });
+
+test("a map that uses Tailte Éireann's open data carries its CC BY sentence", () => {
+  const ids = Object.values(BEFORE).flat().filter((id) => shown(id).credit.includes('Tailte Éireann'));
+  assert.equal(ids.length, 9);
+  for (const id of ids) assert.match(maps.get(id).attribution || '', /Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4\.0 International \(CC BY 4\.0\) licence\./, id);
+});
