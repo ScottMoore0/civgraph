@@ -123,7 +123,7 @@ test('WO-05 the by-elections: fifty seats, titled by the by-election templates, 
   const by = contests().filter((c) => c.date >= '1937' && !GENERAL.has(c.date) && (c.doc.cause || /winner's membership/.test(c.doc.sourceNote || '')));
   const seats = by.reduce((n, c) => n + Number(c.doc.Constituency.countInfo.Number_Of_Seats), 0);
   assert.equal(seats, 50);
-  assert.equal(by.length, 47);
+  assert.equal(by.length, 48); // the two of 27 April 2018 are a contest each
   // Wikipedia's list names the vacancy of every one but Frederick Summerfield's (1945).
   assert.deepEqual(by.filter((c) => !c.doc.cause).map((c) => `${c.date}/${c.file}`), ['1945-03-07/industrial-and-commercial-panel.json']);
   // Counted (2014, 2021, 2022, 2026) and unopposed (2019, 2024) by-elections carry no winners-only flag.

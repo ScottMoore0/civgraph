@@ -18,7 +18,8 @@ with no member code; not-seated, an Oireachtas record that is not a winner of th
 second or misnamed record of another member); anything left unsettled FAILs the build.
 
 Put right by hand since, and undone by a new run: the by-election of 2001 is filed under its poll,
-18 December, not the start of the membership (20 December).
+18 December, not the start of the membership (20 December); and the
+two seats of 27 April 2018 are two contests, one for each sub-panel of the Agricultural Panel.
 """
 from __future__ import annotations
 

@@ -191,6 +191,8 @@ export default {
     "contests": [
      "Administrative Panel",
      "Agricultural Panel",
+     "Agricultural Panel (Nominating Bodies Sub-Panel)",
+     "Agricultural Panel (Oireachtas Sub-Panel)",
      "Cultural and Educational Panel",
      "Industrial and Commercial Panel",
      "Labour Panel"

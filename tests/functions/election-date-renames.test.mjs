@@ -168,3 +168,15 @@ test('the Seanad by-election of 2001 is filed under its poll, 18 December, and e
   assert.ok(slugs.length >= 3, `${slugs.length} published slugs`);
   for (const old of slugs) assert.ok(['', '-agricultural-panel', '-overall-results'].includes(resolveElectionSlugAlias(old).slice(slug.length)) && resolveElectionSlugAlias(old).startsWith(slug), old);
 });
+
+test('the two Seanad by-elections of 27 April 2018 are two contests, and the old contest address leads to the day that lists both', () => {
+  const dir = path.join(SOURCE, 'seanad-eireann', '2018-04-27');
+  const files = JSON.parse(readFileSync(path.join(dir, '_index.json'), 'utf8'));
+  assert.deepEqual(files.map((/** @type {any} */ f) => [f.name, f.seats]), [['Agricultural Panel (Nominating Bodies Sub-Panel)', 1], ['Agricultural Panel (Oireachtas Sub-Panel)', 1]]);
+  const winners = files.map((/** @type {any} */ f) => JSON.parse(readFileSync(path.join(dir, f.file), 'utf8')).Constituency);
+  assert.deepEqual(winners.map((/** @type {any} */ c) => c.countGroup.map((/** @type {any} */ r) => [r.candidateName, r.Candidate_First_Pref_Votes])), [[['Ian Marshall', '']], [['Anthony Lawlor', '']]]);
+  assert.ok(winners.every((/** @type {any} */ c) => c.countInfo.Candidates_Recorded === 'winners'));
+  const slug = 'seanad-eireann-2018-04-27';
+  assert.equal(resolveElectionSlugAlias(`${slug}-agricultural-panel`), slug);
+  for (const now of ['', '-overall-results', '-agricultural-panel-nominating-bodies-sub-panel', '-agricultural-panel-oireachtas-sub-panel']) assert.equal(resolveElectionSlugAlias(slug + now), slug + now);
+});

@@ -144,6 +144,10 @@ export function retiredRoundTarget(value) {
 // rounds, 22c749eecb round 2; each was in sitemaps/browse-elections.xml), and the district
 // electoral areas of 1973-2011 published under ARK's import code.
 export const RETIRED_CONTEST_SLUGS = [
+  // The two Seanad by-elections of 27 April 2018, one for each sub-panel of the Agricultural Panel,
+  // were filed as one contest for two seats (Seanad debates, 1 May 2018; The Irish Times, 27 April
+  // 2018): the day's own page lists both.
+  ['seanad-eireann-2018-04-27-agricultural-panel', 'seanad-eireann-2018-04-27'],
   // A Castlereagh Rural division misprinted under the Belfast Rural heading (12cd5ac496).
   ['belfast-rural-district-council-1936-06-04-dundonald', 'castlereagh-rural-district-council-1936-06-04-dundonald'],
   // Staging's names for divisions refiled under their own (12cd5ac496): Dungannon Rural 1952

@@ -77,7 +77,7 @@ test('election-types: the word for one round of an STV count, by body (owner, 28
 
 test('election-types: the Seanad panels are on their own pages only, out of the tools (owner O7, 29 Nov 2026)', async () => {
   const { pagesOnlyContest, bodiesWithPagesOnlyContests } = await import('@civgraph/registries/browser/election-type-names.mjs');
-  for (const panel of ['Administrative Panel', 'Agricultural Panel', 'Cultural and Educational Panel', 'Industrial and Commercial Panel', 'Labour Panel', 'LABOUR PANEL']) {
+  for (const panel of ['Administrative Panel', 'Agricultural Panel', 'Agricultural Panel (Oireachtas Sub-Panel)', 'Agricultural Panel (Nominating Bodies Sub-Panel)', 'Cultural and Educational Panel', 'Industrial and Commercial Panel', 'Labour Panel', 'LABOUR PANEL']) {
     assert.equal(pagesOnlyContest('seanad-eireann', panel), true, panel);
   }
   // The university seats stay in the tools, and so does every other body's contest.
