@@ -73,9 +73,28 @@ test('the divisions of 1937 to 1971 add to the people printed for Northern Irela
     assert.equal(once.length, divisions - 1, year);
     assert.deepEqual([`Population_${year}`, 'Males', 'Females'].map((c) => sum(once, c)), people, year);
 const left = sum(rows.filter((r) => r.civ_fid === ''), `Population_${year}`);
-    const said = `${divisions - areas} divisions, where ${Math.round(100 * left / people[0])}% of people lived, are not on the map`;
-    for (const entry of entries.filter((e) => e.csv.includes(`ni-${year}-ded`))) assert.ok(entry.legendNote?.includes(said), `${entry.id}: ${said}`);
+    const said = `${divisions - areas} of ${divisions} divisions, ${Math.round(100 * left / people[0])}% of people`;
+    for (const entry of entries.filter((e) => e.csv.includes(`ni-${year}-ded`))) assert.ok(entry.noteFields.some(([field, value]) => field === 'notOnMap' && value === said), `${entry.id}: ${said}`);
   }
+});
+
+test('rooms per person has one set of ranges for every census, and each says which kitchens it counts and where that is printed', () => {
+  const rooms = entries.filter((e) => e.topic === 'rooms-per-person');
+  assert.deepEqual(rooms.map((e) => e.year), [1926, 1937, 1951, 1961, 1971, 1981]);
+  assert.equal(new Set(rooms.map((e) => JSON.stringify([e.breaks, e.domain, e.ramp, e.topicLabel]))).size, 1);
+  for (const e of rooms) assert.match(e.noteFields.find(([field]) => field === 'kitchens')?.[1] || '', /“.+” \(.+, p\. [ivx]+\)$/, e.id);
+});
+
+test('each area of the map without a figure is named, and two that share one figure name each other', () => {
+  for (const e of entries.filter((x) => /ni-19(?:37|51|61|71)-ded/.test(x.csv))) {
+    const { rows } = parseCsv(read(e.csv));
+    const blank = rows.filter((r) => r.civ_fid !== '' && r[e.valueColumn] === '').map((r) => r.District).sort();
+    const said = e.noteFields.find(([field]) => field === 'blank')?.[1] || '';
+    assert.deepEqual(blank.filter((name) => !said.includes(name)), [], e.id);
+    assert.equal(blank.length, Number(/^(\d+) of /.exec(said)?.[1] || 0), e.id);
+    assert.deepEqual(rows.filter((r) => r.Shared_with !== '').map((r) => r.Shared_with).sort(), ['Bessbrook North', 'Bessbrook South'], e.id);
+  }
+  assert.equal(parseCsv(read(divisions.csv)).rows.filter((r) => r.Shared_with !== '').length, 4);
 });
 
 test('nothing is worked out from a figure the books misprint or that belongs to another area', () => {

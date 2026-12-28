@@ -39,12 +39,13 @@ test('each draws the four provinces’ maps and Northern Ireland’s, and every 
     assert.equal(parts[4].csv, `data/census/derived/island/ni-${yearOf(e)}-ded.csv`);
     for (const { csv, csvKeyColumn } of [parts[0], parts[4]]) {
       const { header } = parseCsv(read(csv));
-      for (const column of [e.valueColumn, csvKeyColumn, ...e.tableColumns]) assert.ok(header.includes(column), `${e.id}: ${csv} has no ${column}`);
+      // Shared_with is only in a table where two divisions share a figure.
+      for (const column of [e.valueColumn, csvKeyColumn, ...e.tableColumns.filter((c) => c !== 'Shared_with')]) assert.ok(header.includes(column), `${e.id}: ${csv} has no ${column}`);
     }
   }
 });
 
-test('Northern Ireland’s divisions add to the people printed for it, each area of its map has one line, and the note says who is left out', () => {
+test('Northern Ireland’s divisions add to the people printed for it, each area of its map has one line, and a field says who is left out', () => {
   for (const [year, [people, divisions, areas]] of Object.entries(NORTH)) {
     const rows = rowsOf(`data/census/derived/island/ni-${year}-ded.csv`);
     assert.equal(rows.length, divisions, year);
@@ -53,8 +54,34 @@ test('Northern Ireland’s divisions add to the people printed for it, each area
     const total = (list) => list.reduce((n, r) => n + Number(r[`Population_${year}`]), 0);
     assert.equal(total(once), people, year);
     if (year === '1926') continue;
-    const said = `In Northern Ireland, ${divisions - areas} divisions, where ${Math.round(100 * total(rows.filter((r) => r.civ_fid === '')) / people)}% of people lived, are not on the map`;
-    for (const e of entries.filter((x) => String(yearOf(x)) === year)) assert.ok(e.legendNote.includes(said), `${e.id}: ${said}`);
+    const said = `Northern Ireland: ${divisions - areas} of ${divisions} divisions, ${Math.round(100 * total(rows.filter((r) => r.civ_fid === '')) / people)}% of people`;
+    for (const e of entries.filter((x) => String(yearOf(x)) === year)) assert.ok(e.noteFields.some(([field, value]) => field === 'notOnMap' && value === said), `${e.id}: ${said}`);
+  }
+});
+
+test('each map gives the day of the census on both sides, the book where it is a later one, and every area without a figure', () => {
+  const field = (e, name) => e.noteFields.find(([key]) => key === name)?.[1] || '';
+  const days = Object.fromEntries(entries.filter((e) => e.year).map((e) => [e.year, field(e, 'censusDate')]));
+  assert.deepEqual(days, { 1926: '18 April 1926', 1951: '8 April 1951', 1961: 'Republic: 9 April 1961; Northern Ireland: 23 April 1961',
+    1966: 'Republic: 17 April 1966; Northern Ireland: 9 October 1966', 1971: 'Republic: 18 April 1971; Northern Ireland: 25 April 1971' });
+  for (const e of entries.filter((x) => yearOf(x) === 1966)) assert.equal(field(e, 'figuresFrom'), 'Republic: 1966 census; Northern Ireland: 1971 census', e.id);
+  for (const e of entries) {
+    const blank = [e.csv, e.parts[4].csv].flatMap((csv) => rowsOf(csv).filter((r) => r[e.valueColumn] === '' && Object.keys(r).some((c) => /^(?:fid_|civ_fid)/.test(c) && r[c] !== '')));
+    const said = e.noteFields.filter(([key]) => key === 'blank').map(([, value]) => value).join(' ');
+    if (blank.length > 10) assert.ok(said.includes(` ${blank.length} of `), e.id);
+    else assert.deepEqual(blank.filter((r) => !said.includes(r.Geography)).map((r) => r.Geography), [], e.id);
+    if (!blank.length) assert.equal(said, '', e.id);
+  }
+});
+
+test('divisions that share one figure name each other, so that each figure can be counted once', () => {
+  for (const year of [1951, 1961, 1966, 1971]) {
+    const rows = rowsOf(`data/census/derived/island/roi-${year}-ded.csv`);
+    const own = rowsOf(entriesOf('history-deds').find((e) => e.id === `roi-${year}-population-density-ded`).csv);
+    assert.deepEqual(rows.map(({ Shared_with: _, ...r }) => r), own, `${year}: the Republic's own table and one column more`);
+    const shape = (r) => ['connacht', 'leinster', 'munster', 'ulster'].map((p) => r[`fid_${p}`]).join('|');
+    const together = Map.groupBy(rows.filter((r) => shape(r) !== '|||'), (r) => `${r.Geography}|${r.District}`);
+    for (const members of together.values()) for (const r of members) assert.equal(r.Shared_with ? r.Shared_with.split(', ').length : 0, members.length - 1, `${year} ${r.Geography}`);
   }
 });
 
@@ -78,7 +105,8 @@ test('an old link to a map of the Republic alone opens the island’s: on the ma
     assert.ok(own && island, from);
     assert.deepEqual([isPublicStatistic(own, () => true), isPublicStatistic(island, () => true)], [false, true], from);
     // Nothing the old map had is lost: the same figures on the same boundary maps, and one more.
-    assert.deepEqual([island.csv, island.valueColumn, island.parts.slice(0, 4)], [own.csv, own.valueColumn, own.parts], from);
+    assert.deepEqual([island.valueColumn, island.parts.slice(0, 4)], [own.valueColumn, own.parts], from);
+    assert.deepEqual(rowsOf(island.csv).map(({ Shared_with: _, ...r }) => r), rowsOf(own.csv), from);
     assert.equal(resolveLegacyLayerId(from), to, 'layers=, detail= and source= in a map link');
     assert.equal(placed.get(from), to, 'the catalogue’s row');
     const page = await browsePageHandler('maps')(/** @type {any} */ ({ request: new Request(`https://civgraph.net/browse/maps/${from}`), env: {} }));

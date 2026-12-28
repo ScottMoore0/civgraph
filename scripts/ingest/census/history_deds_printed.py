@@ -14,15 +14,17 @@ In 1986 and 1991 a division printed in two parts, one in a town and one outside 
 One digit is unreadable: the females of Howth in 1991, printed 4,7?0; 4,750 is its persons less its males.
 
 roi-1936-ded-religion.csv is Volume 3, Part 1, Table 12 of 1936, the last census to print religion by DED. Its persons are
-those of Volume 1 for every DED. Seven of its figures do not show on the page and are blank, one of them on a map (the
-Presbyterians of Old Leighlin); none is filled from a total.
+those of Volume 1 for every DED. Seven of its figures do not show on the page. Six are blank, none of them on a map. The Presbyterians
+of Old Leighlin are worked out: its nine people of other religions are all Church of Ireland, so there are none.
 
 roi-<year>-ded-sexes.csv is written here from roi-<year>-ded.csv: the printed males and females of each division, and
-the women as a share of its people. The tables give 1979 no sexes.
+the women as a share of its people. The tables give 1979 no sexes. Shared_with names the other divisions that have the same one
+printed figure (census-roi-shared-divisions.txt), which is counted once.
 """
 import csv
 import io
 import json
+from pathlib import Path
 
 from history_entries import CC_BY, FEMALE_SHARE, POPULATION, RELIGIONS, entry
 from history_lib import REPO
@@ -67,6 +69,25 @@ def where(year, geography, files):
             'parts': [{'geography': f'eds-{province}-{file}', 'csvKeyColumn': f'fid_{province}'} for province, file in zip(PROVINCES, files)]}
 
 
+def shared_with(year, rows):
+    """For each row of a census's table, the other divisions of the map that share its figure; or None when no two do."""
+    names, together = {}, {}
+    for line in Path(__file__).with_name('census-roi-shared-divisions.txt').read_text(encoding='utf8').splitlines():
+        if not line.startswith('//') and str(year) in line.split('|')[0].split(' '):
+            province, group = line.split('|')[1].split(' ', 1)
+            names |= {(f'fid_{province}', *part.split('=')[:1]): part.split('=')[1] for part in group.split(', ')}
+    for at, row in enumerate(rows):
+        together.setdefault((row['Geography'], row['District']), []).append(at)
+    out = [''] * len(rows)
+    for members in together.values():
+        if len(members) > 1:
+            own = {at: next(names.pop((column, value)) for column, value in rows[at].items() if column.startswith('fid_') and value) for at in members}
+            for at in members:
+                out[at] = ', '.join(name for other, name in own.items() if other != at)
+    assert not names, (year, names)
+    return out if any(out) else None
+
+
 def entries():
     out = []
     for year, (geography, files, earlier, report) in CENSUSES.items():
@@ -92,7 +113,8 @@ def religions_1936():
         columns=['District', 'County', column, 'Population_1936', 'Page', f'{column}_pct'], keywords=['religion', plain.lower(), 'ded', '1936'],
         source=printed, **drawn, year=1936, topic=topic, topicLabel=label, theme='religion', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
         numeratorColumn=column, denominator={'column': 'Population_1936', 'label': 'people'},
-        **({'legendNote': 'The census calls them Protestant Episcopalians.'} if column == 'ChurchOfIreland' else {}))
+        **({'legendNote': 'The census calls them Protestant Episcopalians.'} if column == 'ChurchOfIreland' else {}),
+        **({'noteFields': [['calculated', 'Old Leighlin']]} if column == 'Presbyterian' else {}))
         for topic, label, column, breaks in RELIGIONS for plain in [label.split(' (')[0]]]
 
 
@@ -107,16 +129,17 @@ def sexes():
         kept = [*(f'fid_{province}' for province in PROVINCES), 'Geography', 'District', 'County', people, males, females]
         text = io.StringIO()
         table = csv.writer(text, lineterminator='\n')
-        table.writerow([*kept, share, 'Page'])
-        for row in rows:
+        shared = shared_with(year, rows)
+        table.writerow([*kept, *(['Shared_with'] if shared else []), share, 'Page'])
+        for at, row in enumerate(rows):
             count = int(row[people])
             assert int(row[males]) + int(row[females]) == count, row
-            table.writerow([*(row[column] for column in kept), round(100 * int(row[females]) / count, 1) if count else '', row['Page']])
+            table.writerow([*(row[column] for column in kept), *([shared[at]] if shared else []), round(100 * int(row[females]) / count, 1) if count else '', row['Page']])
         drawn['csv'] = f'data/census/derived/roi-{year}-ded-sexes.csv'
         (REPO / drawn['csv']).write_text(text.getvalue(), encoding='utf8', newline='\n')
         out.append(entry(
             f'roi-{year}-female-share-ded', f'Female population share {year} (by District Electoral Division)', value=share, label='Female (%)',
-            columns=['District', 'County', males, females, people, 'Page', share], keywords=['female population share', 'women', 'sex', 'ded', str(year)],
+            columns=[*(['Shared_with'] if shared else []), 'District', 'County', males, females, people, 'Page', share], keywords=['female population share', 'women', 'sex', 'ded', str(year)],
             source=source(year, report), **drawn, year=year, topic='female-share-historic', topicLabel=FEMALE_SHARE, theme='population', unit='percent',
             ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52], numeratorColumn=females, denominator={'column': people, 'label': 'people'}))
     return out

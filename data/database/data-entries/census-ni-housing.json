@@ -3,7 +3,7 @@
   {
    "id": "ni-1926-rooms-per-person-ded",
    "type": "data-entry",
-   "name": "Rooms per person 1926 (by District Electoral Division)",
+   "name": "Rooms per person 1926 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1926-rooms-per-person-ded",
    "category": "data-population",
    "description": "",
@@ -16,6 +16,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "County",
     "Private_families",
     "People_in_private_families",
@@ -56,19 +57,25 @@
     3
    ],
    "breaks": [
-    0.7,
     0.8,
     0.9,
     1,
     1.1,
     1.25,
-    1.5
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“including bedrooms and kitchens, but excluding sculleries (i.e., rooms used only for washing, cleaning, or cooking)” (General Report, p. xix)"
+    ]
    ]
   },
   {
    "id": "ni-1937-population-density-ded",
    "type": "data-entry",
-   "name": "Population density 1937 (by District Electoral Division)",
+   "name": "Population density 1937 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1937-population-density-ded",
    "category": "data-population",
    "description": "",
@@ -81,6 +88,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Population_1937",
@@ -108,7 +116,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "year": 1937,
    "topic": "population-density-historic",
    "topicLabel": "Population density per km² (early censuses)",
@@ -127,6 +134,12 @@
     100,
     1000,
     10000
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
    ]
   },
   {
@@ -145,6 +158,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Population_1926",
@@ -173,7 +187,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "Both figures are from the 1937 census, for the same boundaries. In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "period": "1926–1937",
    "topic": "population-present-change",
    "topicLabel": "Change in population present on census night",
@@ -191,12 +204,19 @@
     0,
     10,
     30
-   ]
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
+   ],
+   "legendNote": "Both figures are from the 1937 census, for the same boundaries."
   },
   {
    "id": "ni-1937-female-share-ded",
    "type": "data-entry",
-   "name": "Female population share 1937 (by District Electoral Division)",
+   "name": "Female population share 1937 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1937-female-share-ded",
    "category": "data-population",
    "description": "",
@@ -209,6 +229,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Males",
@@ -239,7 +260,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "year": 1937,
    "topic": "female-share-historic",
    "topicLabel": "Female population share (early censuses)",
@@ -262,12 +282,18 @@
    "denominator": {
     "column": "Population_1937",
     "label": "people"
-   }
+   },
+   "noteFields": [
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
+   ]
   },
   {
    "id": "ni-1937-rooms-per-person-ded",
    "type": "data-entry",
-   "name": "Rooms per person 1937 (by District Electoral Division)",
+   "name": "Rooms per person 1937 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1937-rooms-per-person-ded",
    "category": "data-population",
    "description": "",
@@ -280,6 +306,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Private_families",
@@ -310,7 +337,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1937 County Reports Table 4",
-   "legendNote": "In Northern Ireland, 12 divisions, where 2% of people lived, are not on the map; their figures are in the table only.",
    "year": 1937,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -322,13 +348,23 @@
     3
    ],
    "breaks": [
-    0.7,
     0.8,
     0.9,
     1,
     1.1,
     1.25,
-    1.5
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“including bedrooms and kitchens, but excluding sculleries (i.e., rooms used only for washing, cleaning, or cooking)” (General Summary, p. iv)"
+    ],
+    [
+     "notOnMap",
+     "12 of 699 divisions, 2% of people"
+    ]
    ]
   },
   {
@@ -347,6 +383,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Population_1937",
@@ -375,7 +412,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1951 County Reports Table 4",
-   "legendNote": "Both figures are from the 1951 census, for the same boundaries. In Northern Ireland, 77 divisions, where 17% of people lived, are not on the map; their figures are in the table only.",
    "period": "1937–1951",
    "topic": "population-present-change",
    "topicLabel": "Change in population present on census night",
@@ -393,12 +429,23 @@
     0,
     10,
     30
-   ]
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "77 of 703 divisions, 17% of people"
+    ],
+    [
+     "blank",
+     "1 of 626 divisions: Moybane (print not clear)"
+    ]
+   ],
+   "legendNote": "Both figures are from the 1951 census, for the same boundaries."
   },
   {
    "id": "ni-1951-rooms-per-person-ded",
    "type": "data-entry",
-   "name": "Rooms per person 1951 (by District Electoral Division)",
+   "name": "Rooms per person 1951 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1951-rooms-per-person-ded",
    "category": "data-population",
    "description": "",
@@ -411,6 +458,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Private_households",
@@ -441,7 +489,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1951 County Reports Table 4",
-   "legendNote": "In Northern Ireland, 77 divisions, where 17% of people lived, are not on the map; their figures are in the table only.",
    "year": 1951,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -453,13 +500,27 @@
     3
    ],
    "breaks": [
-    0.7,
     0.8,
     0.9,
     1,
     1.1,
     1.25,
-    1.5
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“including bedrooms and kitchens but excluding sculleries (i.e., compartments used only for washing, cleaning, or cooking)” (General Report, p. xiv)"
+    ],
+    [
+     "notOnMap",
+     "77 of 703 divisions, 17% of people"
+    ],
+    [
+     "blank",
+     "2 of 626 divisions: Faughanvale, Waringstown (print not clear)"
+    ]
    ]
   },
   {
@@ -478,6 +539,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Population_1951",
@@ -506,7 +568,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1961 County Reports Table 4",
-   "legendNote": "Both figures are from the 1961 census, for the same boundaries. In Northern Ireland, 94 divisions, where 28% of people lived, are not on the map; their figures are in the table only.",
    "period": "1951–1961",
    "topic": "population-present-change",
    "topicLabel": "Change in population present on census night",
@@ -524,12 +585,19 @@
     0,
     10,
     30
-   ]
+   ],
+   "noteFields": [
+    [
+     "notOnMap",
+     "94 of 703 divisions, 28% of people"
+    ]
+   ],
+   "legendNote": "Both figures are from the 1961 census, for the same boundaries."
   },
   {
    "id": "ni-1961-rooms-per-person-ded",
    "type": "data-entry",
-   "name": "Rooms per person 1961 (by District Electoral Division)",
+   "name": "Rooms per person 1961 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1961-rooms-per-person-ded",
    "category": "data-population",
    "description": "",
@@ -542,6 +610,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Private_households",
@@ -572,7 +641,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1961 County Reports Table 4",
-   "legendNote": "In Northern Ireland, 94 divisions, where 28% of people lived, are not on the map; their figures are in the table only.",
    "year": 1961,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -584,19 +652,29 @@
     3
    ],
    "breaks": [
-    0.7,
     0.8,
     0.9,
     1,
     1.1,
     1.25,
-    1.5
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“normally used by the household for living, eating or sleeping purposes” (General Report, p. xix)"
+    ],
+    [
+     "notOnMap",
+     "94 of 703 divisions, 28% of people"
+    ]
    ]
   },
   {
    "id": "ni-1971-rooms-per-person-ded",
    "type": "data-entry",
-   "name": "Rooms per person 1971 (by District Electoral Division)",
+   "name": "Rooms per person 1971 (Northern Ireland, by District Electoral Division)",
    "slug": "ni-1971-rooms-per-person-ded",
    "category": "data-population",
    "description": "",
@@ -609,6 +687,7 @@
    "logarithmic": false,
    "tableColumns": [
     "District",
+    "Shared_with",
     "Borough_or_district",
     "County",
     "Private_households",
@@ -639,7 +718,6 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "1971 County Reports Table 4",
-   "legendNote": "In Northern Ireland, 123 divisions, where 40% of people lived, are not on the map; their figures are in the table only.",
    "year": 1971,
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
@@ -651,13 +729,27 @@
     3
    ],
    "breaks": [
-    0.7,
     0.8,
     0.9,
     1,
     1.1,
     1.25,
-    1.5
+    1.5,
+    1.75
+   ],
+   "noteFields": [
+    [
+     "kitchens",
+     "“provided they were at least 6 feet wide” (Summary Tables, p. vii)"
+    ],
+    [
+     "notOnMap",
+     "123 of 708 divisions, 40% of people"
+    ],
+    [
+     "blank",
+     "2 of 585 divisions: Glenshesk, Ouley (print not clear)"
+    ]
    ]
   },
   {
@@ -707,7 +799,12 @@
    "provider": "Registrar General for Northern Ireland",
    "table": "1981 Summary Report Table 4",
    "unit": "ratio",
-   "legendNote": "Counted households only: an estimated 5,971 were not counted.",
+   "noteFields": [
+    [
+     "notCounted",
+     "5,971 households (estimate)"
+    ]
+   ],
    "topic": "household-size",
    "topicLabel": "Average household size",
    "theme": "households",
@@ -773,21 +870,31 @@
    "provider": "Registrar General for Northern Ireland",
    "table": "1981 Summary Report Table 4",
    "unit": "ratio",
-   "legendNote": "Counted households only: an estimated 5,971 were not counted.",
+   "noteFields": [
+    [
+     "kitchens",
+     "Not “less than 2 metres (6 feet 6 inches) wide” (Summary Report, p. x)"
+    ],
+    [
+     "notCounted",
+     "5,971 households (estimate)"
+    ]
+   ],
    "topic": "rooms-per-person",
    "topicLabel": "Rooms per person",
    "theme": "housing",
    "domain": [
-    0.9,
+    0.4,
     3
    ],
    "breaks": [
+    0.8,
+    0.9,
+    1,
+    1.1,
     1.25,
-    1.4,
     1.5,
-    1.6,
-    1.75,
-    2
+    1.75
    ]
   }
  ]

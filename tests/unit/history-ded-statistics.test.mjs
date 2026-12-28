@@ -69,7 +69,7 @@ test('the share of women is one series, 1936 to 1991, from the printed men and w
   }
 });
 
-test('religion by DED in 1936: the persons of Volume 1, the State totals of Volume 3, and nothing filled in', () => {
+test('religion by DED in 1936: the persons of Volume 1, the State totals of Volume 3, and one figure worked out', () => {
   const own = entries.filter((e) => e.theme === 'religion');
   assert.deepEqual(own.map((e) => e.valueColumn), ['Catholic_pct', 'ChurchOfIreland_pct', 'Presbyterian_pct']);
   const rows = parseCsv(read(own[0].csv)).rows;
@@ -80,8 +80,12 @@ test('religion by DED in 1936: the persons of Volume 1, the State totals of Volu
   const parts = ['ChurchOfIreland', 'Presbyterian', 'Methodist', 'Others'];
   const columns = ['Catholic', 'Other_religions', 'Other_religions_males', 'Other_religions_females', ...parts];
   const unread = rows.flatMap((r) => columns.filter((c) => r[c] === '').map((c) => `${r.Geography}: ${c}`));
-  assert.deepEqual(unread, ['Old Leighlin: Presbyterian', 'Cullenwaine: Others', 'Clenor: Others', 'Doneraile: Others', 'Kilmeena: Other_religions_females', 'Fairymount: Other_religions_females', 'Tulsk: Other_religions']);
-  assert.equal(rows.find((r) => r.Geography === 'Old Leighlin').Presbyterian_pct, '');
+  assert.deepEqual(unread, ['Cullenwaine: Others', 'Clenor: Others', 'Doneraile: Others', 'Kilmeena: Other_religions_females', 'Fairymount: Other_religions_females', 'Tulsk: Other_religions']);
+  // Its nine people of other religions are all Church of Ireland. No area of the maps is blank.
+  const leighlin = rows.find((r) => r.Geography === 'Old Leighlin');
+  assert.deepEqual([leighlin.Other_religions, leighlin.ChurchOfIreland, leighlin.Presbyterian, leighlin.Presbyterian_pct], ['9', '9', '0', '0.0']);
+  assert.deepEqual(own.map((e) => e.noteFields), [undefined, undefined, [['calculated', 'Old Leighlin']]]);
+  for (const r of rows) for (const { valueColumn } of own) assert.notEqual(r[valueColumn], '', r.Geography);
   for (const r of rows.filter((row) => columns.every((c) => row[c] !== ''))) {
     assert.equal(Number(r.Catholic) + Number(r.Other_religions), Number(r.Population_1936), r.Geography);
     assert.equal(Number(r.Other_religions_males) + Number(r.Other_religions_females), Number(r.Other_religions), r.Geography);
@@ -163,4 +167,15 @@ test('the row numbers still name the same DEDs in the map files', () => {
     }
   }
   assert.ok(checked >= 8, `${checked} map files checked`);
+});
+
+test('divisions that share one printed figure name each other in the tables of women, so that each figure can be counted once', () => {
+  for (const { csv, year } of entries.filter((e) => e.topic === 'female-share-historic')) {
+    const rows = parseCsv(read(csv)).rows;
+    const together = new Map();
+    for (const r of rows) together.set(`${r.Geography}|${r.District}`, [...(together.get(`${r.Geography}|${r.District}`) || []), r]);
+    for (const members of together.values()) {
+      for (const r of members) assert.equal(r.Shared_with ? r.Shared_with.split(', ').length : 0, members.length - 1, `${year} ${r.Geography}`);
+    }
+  }
 });

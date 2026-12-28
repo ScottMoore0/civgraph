@@ -127,7 +127,7 @@ def deds_1911():
         one('ireland-1911-cannot-read-or-write-ded', 'People who could not read or write 1911', 'Cannot_read_or_write_pct', 'Cannot read or write (%)',
             ['Cannot_read_or_write', 'Aged_9_and_over'], ['illiteracy', 'literacy', 'education', '1911'], {'HCA09': 'religion and literacy'}, year=1911,
             topic='cannot-read-or-write', topicLabel='People who cannot read or write', theme='education', unit='percent', ramp='viridis', domain=[0, 62],
-            breaks=[4, 6, 8, 10, 15, 25], numeratorColumn='Cannot_read_or_write', denominator={'column': 'Aged_9_and_over', 'label': 'people aged 9 and over'}),
+            breaks=[4, 6, 8, 10, 15, 25], numeratorColumn='Cannot_read_or_write', denominator={'column': 'Aged_9_and_over', 'label': 'people aged 9 and over'}, noteFields=[['ages', '9 and over']]),
         one('ireland-1911-one-room-homes-ded', 'People living in one-room homes 1911', 'People_in_one_room_homes_pct', 'In one-room homes (%)',
             ['One_room_homes', 'People_in_one_room_homes', 'Population_1911'], ['housing', 'tenements', 'overcrowding', '1911'], {'HCA13': 'tenements of one room by occupants'},
             year=1911, topic='one-room-homes', topicLabel='People living in one-room homes', theme='housing', unit='percent', ramp='viridis', domain=[0, 41],

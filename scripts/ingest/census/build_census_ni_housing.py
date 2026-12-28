@@ -27,12 +27,13 @@ scripts/ingest/census/census-ni-deds-<year>.txt. Each book gives the population 
 the two before) on its own boundaries, and every change is worked out from one book. That of 1971 did not do so for
 21 divisions whose area had changed (*): no change, and no density of 1966, is worked out for them. The map of each
 census is that of the divisions in force; it leaves out some, most of them in towns, whose rows have no key.
+The two of TOGETHER name each other in Shared_with: their one figure is counted once.
 
 Checks, all fatal: in every line males and females are the persons, and the people in private households no more (but
 in the lines of PEOPLE_OVER, where the book says so); every column adds to its district's printed total, or misses it
 by what NOT_ADDING says of the book; every area of the map has one line.
 
-    python scripts/ingest/census/build_census_ni_housing.py [--check]
+    python scripts/ingest/census/build_census_ni_housing.py [--check]   (then npm run build:owner-notes, which writes the notes of the changes)
 
 Outputs (tracked): data/census/derived/ni-1981-housing-ward1972.csv, data/census/derived/ni-1926-ded.csv,
 data/census/derived/ni-<1937, 1951, 1961, 1971>-ded.csv, data/database/data-entries/census-ni-housing.json
@@ -116,7 +117,7 @@ def divisions_1926():
             assert None in (total, *values) or sum(values) == total, (county, name, column)
         for m in members:
             pair = next((p for p in TOGETHER if m[0] in p), None)
-            row = [m[0], name if name.endswith('Borough') else county, m[2], *m[3:], m[1]]
+            row = [m[0], name if name.endswith('Borough') else county, m[2], *m[3:], m[1], '']
             if pair:
                 together.setdefault(pair, []).append(row)
             else:
@@ -124,15 +125,15 @@ def divisions_1926():
     for (first, second), (a, b) in together.items():
         both = [None if None in v else sum(v) for v in zip(a[3:11], b[3:11])]
         assert a[2] == b[2] and first == a[0]
-        rows += [[f'{first} and {second} together', a[1], a[2], *both, a[11] or b[11], key[12]] for key in (a, b)]
+        rows += [[f'{first} and {second} together', a[1], a[2], *both, a[11] or b[11], key[12], other] for key, other in ((a, second), (b, first))]
     out = []
-    for name, county, page, area, before, persons, males, females, families, people, rooms, estimated, key in rows:
+    for name, county, page, area, before, persons, males, females, families, people, rooms, estimated, key, shared in rows:
         acres = area / 160
         change = '' if before is None or estimated else round(100 * (persons / before - 1), 1)
-        out.append([key, name, county, round(acres, 2), '' if before is None else before, persons, males, females, families, people, rooms,
+        out.append([key, name, shared, county, round(acres, 2), '' if before is None else before, persons, males, females, families, people, rooms,
                     round(persons / (acres * ACRE_KM2), 1), change, round(100 * females / persons, 1), round(rooms / people, 2), page])
     assert sorted(int(r[0]) for r in out) == list(range(701))
-    return table(['civ_fid', 'District', 'County', 'Acres', 'Population_1911', 'Population_1926', 'Males', 'Females', 'Private_families', 'People_in_private_families',
+    return table(['civ_fid', 'District', 'Shared_with', 'County', 'Acres', 'Population_1911', 'Population_1926', 'Males', 'Females', 'Private_families', 'People_in_private_families',
                   'Rooms', 'People_per_km2', 'Change_1911_1926_pct', 'Female_pct', 'Rooms_per_person', 'Page'], out)
 
 
@@ -173,7 +174,7 @@ def divisions_later(year):
         assert not key or key not in seen, (key, name)
         seen[key] = name
         districts[-1][2].append(row)
-        out.append([key, name, *reversed(districts[-1][0]), row, page])
+        out.append([key, name, *reversed(districts[-1][0]), row, page, ''])
     for (county, name), printed, members in districts:
         assert (printed is None) == (len(members) == 1), name
         for f in fields if printed else []:
@@ -188,19 +189,19 @@ def divisions_later(year):
     pair = [r for r in out if r[1] in (first, second)]
     both = {**{f: sum(r[4][f] for r in pair) for f in fields}, 'moved': False}
     for r in pair:
-        r[1], r[4] = f'{first} and {second} together', both
+        r[1], r[4], r[6] = f'{first} and {second} together', both, second if r[1] == first else first
     change = lambda row, a, b: '' if row['moved'] or None in (row[a], row[b]) else round(100 * (row[b] / row[a] - 1), 1)
     show = lambda v: '' if v is None else v
-    header = ['civ_fid', 'District', 'Borough_or_district', 'County', 'Hectares' if year == 1971 else 'Acres', *(f'Population_{p}' for p in populations),
+    header = ['civ_fid', 'District', 'Shared_with', 'Borough_or_district', 'County', 'Hectares' if year == 1971 else 'Acres', *(f'Population_{p}' for p in populations),
               'Males', 'Females', f'Private_{homes}', f'People_in_private_{homes}', 'Rooms',
               *(['People_per_km2_1966'] if year == 1971 else []), 'People_per_km2',
               *(f'Change_{a}_{b}_pct' for a, b in zip(populations, populations[1:])), 'Female_pct', 'Rooms_per_person', 'Page']
     table_rows = []
-    for key, name, district, county, row, page in out:
+    for key, name, district, county, row, page, shared in out:
         area = None if row['area'] is None else row['area'] / 100 if year == 1971 else row['area']
         km2 = None if area is None else area / 100 if year == 1971 else area * ACRE_KM2
         density = lambda p: '' if km2 is None else round(row[p] / km2, 1)
-        table_rows.append([key, name, district, county, show(area), *(show(row[p]) for p in populations), row['males'], row['females'], *(show(row[f]) for f in ('homes', 'people', 'rooms')),
+        table_rows.append([key, name, shared, district, county, show(area), *(show(row[p]) for p in populations), row['males'], row['females'], *(show(row[f]) for f in ('homes', 'people', 'rooms')),
                            *(['' if row['moved'] else density(1966)] if year == 1971 else []), density(year), *(change(row, a, b) for a, b in zip(populations, populations[1:])),
                            percent(row['females'], row[year]), '' if None in (row['rooms'], row['people']) else round(row['rooms'] / row['people'], 2), page])
     return table(header, table_rows)
@@ -216,7 +217,7 @@ def ward_entry(id, name, value, columns, keywords, **rest):
                    'url': 'https://www.nisra.gov.uk/publications/1981-census-reports', 'licence': OGL},
         'joinCrosswalk': 'data/database/census-join-crosswalks/wards-1972.json', 'year': 1981, 'areaType': 'Ward 1972', 'jurisdiction': 'ni',
         'provider': 'Registrar General for Northern Ireland', 'table': '1981 Summary Report Table 4', 'unit': 'ratio',
-        'legendNote': 'Counted households only: an estimated 5,971 were not counted.', **rest}
+        'noteFields': [*([KITCHENS[1981]] if value == 'Rooms_per_person' else []), ['notCounted', '5,971 households (estimate)']], **rest}
 
 
 DENSITY = dict(topic='population-density-historic', topicLabel='Population density per km² (early censuses)', theme='population', unit='density', ramp='viridis', domain=[0.5, 50000],
@@ -225,39 +226,53 @@ CHANGE = dict(topic='population-present-change', topicLabel='Change in populatio
               breaks=[-30, -20, -10, 0, 10, 30])
 FEMALE = dict(topic='female-share-historic', topicLabel='Female population share (early censuses)', theme='population', unit='percent', ramp='viridis', domain=[20, 65],
               breaks=[44, 46, 47.5, 49, 50, 52], numeratorColumn='Females')
-ROOMS = dict(topic='rooms-per-person', topicLabel='Rooms per person', theme='housing', unit='ratio', ramp='viridis', domain=[0.4, 3], breaks=[0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5])
+ROOMS = dict(topic='rooms-per-person', topicLabel='Rooms per person', theme='housing', unit='ratio', ramp='viridis', domain=[0.4, 3], breaks=[0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75])
+# Whether a kitchen is a room, as each census prints it: from 1971 every kitchen of a size, before that one lived in.
+KITCHENS = {year: ['kitchens', text] for year, text in {
+    1926: '“including bedrooms and kitchens, but excluding sculleries (i.e., rooms used only for washing, cleaning, or cooking)” (General Report, p. xix)',
+    1937: '“including bedrooms and kitchens, but excluding sculleries (i.e., rooms used only for washing, cleaning, or cooking)” (General Summary, p. iv)',
+    1951: '“including bedrooms and kitchens but excluding sculleries (i.e., compartments used only for washing, cleaning, or cooking)” (General Report, p. xiv)',
+    1961: '“normally used by the household for living, eating or sleeping purposes” (General Report, p. xix)',
+    1971: '“provided they were at least 6 feet wide” (Summary Tables, p. vii)',
+    1981: 'Not “less than 2 metres (6 feet 6 inches) wide” (Summary Report, p. x)'}.items()}
 
 
 def not_drawn(year):
-    """What a reader is told of the divisions the map lacks (a draft: data/owner-wording.json): how many, and how much of the people."""
+    """The field on the divisions the map lacks: how many, and how much of the people."""
     book = 1971 if year == 1966 else year
     rows = list(csv.DictReader(io.StringIO(divisions_later(book))))
     people = {(r['District'] if r['District'].endswith(' together') else i): int(r[f'Population_{year}']) for i, r in enumerate(rows)}
     left = [int(r[f'Population_{year}']) for r in rows if not r['civ_fid']]
-    return f'In Northern Ireland, {len(left)} divisions, where {round(100 * sum(left) / sum(people.values()))}% of people lived, are not on the map; their figures are in the table only.'
+    return f'{len(left)} of {len(rows)} divisions, {round(100 * sum(left) / sum(people.values()))}% of people'
+
+
+def blanks(year, column):
+    """The divisions on the map that have no figure in a column of divisions_later(year): the printed figure it needs is not legible, or is a misprint the book shows."""
+    rows = [r for r in csv.DictReader(io.StringIO(divisions_later(year))) if r['civ_fid']]
+    return [f"{len(names)} of {len(rows)} divisions: {', '.join(names)} (print not clear)" for names in [sorted(r['District'] for r in rows if r[column] == '')] if names]
 
 
 def later_entries(year):
     """The statistics only Northern Ireland has: those both sides have are in build_census_island_deds.py."""
     layer, _, populations, homes = LATER[year]
     area = 'Hectares' if year == 1971 else 'Acres'
-    by = '(by District Electoral Division)'
-    undrawn = not_drawn(year)
+    by = '(Northern Ireland, by District Electoral Division)'
+    undrawn = ['notOnMap', not_drawn(year)]
 
     def entry(id, name, value, label, columns, keywords, **rest):
-        made = division_entry(id, name, value, label, columns, keywords, **{'legendNote': undrawn, **rest})
+        fields = [*([KITCHENS[year]] if value == 'Rooms_per_person' else []), undrawn, *(['blank', b] for b in blanks(year, value))]
+        made = division_entry(id, name, value, label, columns, keywords, **rest, noteFields=fields)
         source = {'title': f'Registrar General for Northern Ireland, Census of Population of Northern Ireland {year}, the report of each county and county borough, Table 4', 'licence': OGL}
         return {**made, 'geography': layer, 'csv': f'data/census/derived/ni-{year}-ded.csv', 'source': source, 'areaType': f'DED {year}', 'table': f'{year} County Reports Table 4',
-                'tableColumns': ['District', 'Borough_or_district', *made['tableColumns'][1:]], 'keywords': [*made['keywords'][:-1], str(year)]}
+                'tableColumns': ['District', 'Shared_with', 'Borough_or_district', *made['tableColumns'][2:]], 'keywords': [*made['keywords'][:-1], str(year)]}
 
     made = []
     if year == 1937:
         made.append(entry('ni-1937-population-density-ded', f'Population density 1937 {by}', 'People_per_km2', 'People per km²', ['Population_1937', area], ['population density'], year=year, **DENSITY))
-    if year < 1971:  # the Republic's census before was in another year, so the name says whose change this is
+    if year < 1971:
         a = populations[0]
-        made.append(entry(f'ni-{a}-{year}-population-change-ded', f'Population change {a} to {year} (Northern Ireland, by District Electoral Division)', f'Change_{a}_{year}_pct', f'Change {a} to {year} (%)',
-                          [f'Population_{a}', f'Population_{year}'], ['population change', str(a)], period=f'{a}–{year}', **CHANGE,
-                          legendNote=f'Both figures are from the {year} census, for the same boundaries. {undrawn}'))
+        made.append(entry(f'ni-{a}-{year}-population-change-ded', f'Population change {a} to {year} {by}', f'Change_{a}_{year}_pct', f'Change {a} to {year} (%)',
+                          [f'Population_{a}', f'Population_{year}'], ['population change', str(a)], period=f'{a}–{year}', **CHANGE))
     if year == 1937:
         made.append(entry('ni-1937-female-share-ded', f'Female population share 1937 {by}', 'Female_pct', 'Female (%)', ['Males', 'Females', 'Population_1937'],
                           ['female population share', 'women', 'sex'], year=year, **FEMALE, denominator={'column': 'Population_1937', 'label': 'people'}))
@@ -270,7 +285,7 @@ def division_entry(id, name, value, label, columns, keywords, **rest):
     return {
         'id': id, 'type': 'data-entry', 'name': name, 'slug': id, 'category': 'data-population', 'description': '',
         'geography': 'ded-1925-06-24', 'csv': 'data/census/derived/ni-1926-ded.csv', 'joinKey': 'civ_fid', 'csvKeyColumn': 'civ_fid',
-        'valueColumn': value, 'valueLabel': label, 'logarithmic': False, 'tableColumns': ['District', 'County', *columns, 'Page', value],
+        'valueColumn': value, 'valueLabel': label, 'logarithmic': False, 'tableColumns': ['District', 'Shared_with', 'County', *columns, 'Page', value],
         'keywords': ['census', 'historic', 'data', *keywords, 'ded', '1926'],
         'source': {'title': 'Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3', 'licence': OGL},
         'areaType': 'DED 1926', 'jurisdiction': 'ni', 'provider': 'Registrar General for Northern Ireland', 'table': '1926 County Reports Table 5', **rest}
@@ -278,14 +293,19 @@ def division_entry(id, name, value, label, columns, keywords, **rest):
 
 def entries():
     return [
-        division_entry('ni-1926-rooms-per-person-ded', 'Rooms per person 1926 (by District Electoral Division)', 'Rooms_per_person', 'Rooms per person',
-                       ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, **ROOMS),
+        division_entry('ni-1926-rooms-per-person-ded', 'Rooms per person 1926 (Northern Ireland, by District Electoral Division)', 'Rooms_per_person', 'Rooms per person',
+                       ['Private_families', 'People_in_private_families', 'Rooms'], ['rooms', 'housing', 'overcrowding'], year=1926, **ROOMS, noteFields=[KITCHENS[1926]]),
         *(entry for year in LATER for entry in later_entries(year)),
         ward_entry('ni-1981-household-size-ward1972', 'Average household size (Census 1981, by 1972 Ward)', 'People_per_household', ['Households', 'People_in_households'],
                    ['average household size'], topic='household-size', topicLabel='Average household size', theme='households', domain=[1.5, 5], breaks=[2.5, 2.75, 3, 3.25, 3.5, 4]),
         ward_entry('ni-1981-rooms-per-person-ward1972', 'Rooms per person (Census 1981, by 1972 Ward)', 'Rooms_per_person', ['People_in_households', 'Rooms'],
-                   ['rooms', 'housing', 'overcrowding'], topic='rooms-per-person', topicLabel='Rooms per person', theme='housing', domain=[0.9, 3], breaks=[1.25, 1.4, 1.5, 1.6, 1.75, 2]),
+                   ['rooms', 'housing', 'overcrowding'], **ROOMS),
     ]
+
+
+def without_notes(text):
+    """A file as it is but for the notes, which are written after this script (npm run build:owner-notes)."""
+    return re.sub(r',\n +"legendNote": "[^"\n]*"', '', text)
 
 
 def main():
@@ -294,7 +314,7 @@ def main():
              'data/database/data-entries/census-ni-housing.json': json.dumps({'dataEntries': entries()}, ensure_ascii=False, indent=1) + '\n'}
     for name, text in files.items():
         if '--check' in sys.argv:
-            assert (REPO / name).read_text(encoding='utf8') == text, f'{name} is not what the script writes'
+            assert without_notes((REPO / name).read_text(encoding='utf8')) == without_notes(text), f'{name} is not what the script writes'
         else:
             (REPO / name).write_text(text, encoding='utf8', newline='\n')
         print(name, 'checked' if '--check' in sys.argv else 'written')

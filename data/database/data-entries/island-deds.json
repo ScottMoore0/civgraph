@@ -11,6 +11,7 @@
    "valueLabel": "People per km²",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1926",
@@ -89,6 +90,12 @@
     1000,
     10000
    ],
+   "noteFields": [
+    [
+     "censusDate",
+     "18 April 1926"
+    ]
+   ],
    "legendNote": "The census gives no areas for Arklow and Ennis’s divisions, so those are measured from the map."
   },
   {
@@ -102,6 +109,7 @@
    "valueLabel": "People per km²",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1951",
@@ -131,7 +139,7 @@
     }
    },
    "geography": "eds-roi-1950",
-   "csv": "data/census/derived/roi-1951-ded.csv",
+   "csv": "data/census/derived/island/roi-1951-ded.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1951",
    "jurisdiction": "ireland",
@@ -182,7 +190,17 @@
     1000,
     10000
    ],
-   "legendNote": "Some towns’ figures include areas added after the boundary shown here. In Northern Ireland, 77 divisions, where 17% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "8 April 1951"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 77 of 703 divisions, 17% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
   },
   {
    "id": "ireland-1961-population-density-ded",
@@ -195,6 +213,7 @@
    "valueLabel": "People per km²",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1961",
@@ -224,7 +243,7 @@
     }
    },
    "geography": "eds-roi-1957",
-   "csv": "data/census/derived/roi-1961-ded.csv",
+   "csv": "data/census/derived/island/roi-1961-ded.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1961",
    "jurisdiction": "ireland",
@@ -275,7 +294,21 @@
     1000,
     10000
    ],
-   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only. In Northern Ireland, 94 divisions, where 28% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 9 April 1961; Northern Ireland: 23 April 1961"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 94 of 703 divisions, 28% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 1 of 609 divisions: Killyclooney (print not clear)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only."
   },
   {
    "id": "ireland-1966-population-density-ded",
@@ -288,6 +321,7 @@
    "valueLabel": "People per km²",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1966",
@@ -317,7 +351,7 @@
     }
    },
    "geography": "eds-roi-1966",
-   "csv": "data/census/derived/roi-1966-ded-2026-12-28.csv",
+   "csv": "data/census/derived/island/roi-1966-ded.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1966",
    "jurisdiction": "ireland",
@@ -368,7 +402,29 @@
     1000,
     10000
    ],
-   "legendNote": "Northern Ireland’s figures are from the 1971 census. Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only. In Northern Ireland, 123 divisions, where 38% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 17 April 1966; Northern Ireland: 9 October 1966"
+    ],
+    [
+     "figuresFrom",
+     "Republic: 1966 census; Northern Ireland: 1971 census"
+    ],
+    [
+     "boundaries",
+     "Republic: 1966; Northern Ireland: 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 123 of 708 divisions, 38% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 3 of 585 divisions: Ballyards, Glenmakeeran, Moyra Castle (print not clear)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
   },
   {
    "id": "ireland-1971-population-density-ded",
@@ -381,6 +437,7 @@
    "valueLabel": "People per km²",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1971",
@@ -411,7 +468,7 @@
     }
    },
    "geography": "eds-1971",
-   "csv": "data/census/derived/roi-1971-ded-2026-12-28.csv",
+   "csv": "data/census/derived/island/roi-1971-ded.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1971",
    "jurisdiction": "ireland",
@@ -462,7 +519,21 @@
     1000,
     10000
    ],
-   "legendNote": "The census gives no areas for Dublin City’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only. In Northern Ireland, 123 divisions, where 40% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 18 April 1971; Northern Ireland: 25 April 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 123 of 708 divisions, 40% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 3 of 585 divisions: Ballyards, Glenmakeeran, Moyra Castle (print not clear)"
+    ]
+   ],
+   "legendNote": "The census gives no areas for Dublin City’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
   },
   {
    "id": "ireland-1926-female-share-ded",
@@ -475,6 +546,7 @@
    "valueLabel": "Female (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Males_1926",
@@ -559,7 +631,13 @@
    "denominator": {
     "column": "Population_1926",
     "label": "people"
-   }
+   },
+   "noteFields": [
+    [
+     "censusDate",
+     "18 April 1926"
+    ]
+   ]
   },
   {
    "id": "ireland-1951-female-share-ded",
@@ -572,6 +650,7 @@
    "valueLabel": "Female (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Males_1951",
@@ -657,7 +736,17 @@
     "column": "Population_1951",
     "label": "people"
    },
-   "legendNote": "Some towns’ figures include areas added after the boundary shown here. In Northern Ireland, 77 divisions, where 17% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "8 April 1951"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 77 of 703 divisions, 17% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
   },
   {
    "id": "ireland-1961-female-share-ded",
@@ -670,6 +759,7 @@
    "valueLabel": "Female (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Males_1961",
@@ -755,7 +845,17 @@
     "column": "Population_1961",
     "label": "people"
    },
-   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only. In Northern Ireland, 94 divisions, where 28% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 9 April 1961; Northern Ireland: 23 April 1961"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 94 of 703 divisions, 28% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only."
   },
   {
    "id": "ireland-1971-female-share-ded",
@@ -768,6 +868,7 @@
    "valueLabel": "Female (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Males_1971",
@@ -853,7 +954,17 @@
     "column": "Population_1971",
     "label": "people"
    },
-   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only. In Northern Ireland, 123 divisions, where 40% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 18 April 1971; Northern Ireland: 25 April 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 123 of 708 divisions, 40% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
   },
   {
    "id": "ireland-1911-1926-population-change-ded",
@@ -866,6 +977,7 @@
    "valueLabel": "Change 1911 to 1926 (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1911",
@@ -943,7 +1055,25 @@
     10,
     30
    ],
-   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured. Northern Ireland’s are both from the 1926 census, for the same boundaries."
+   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured.",
+   "noteFields": [
+    [
+     "censusDate",
+     "2 April 1911 and 18 April 1926"
+    ],
+    [
+     "figuresFrom",
+     "1926 census"
+    ],
+    [
+     "boundaries",
+     "1926"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 73 of 701 divisions (67 have no 1911 population in the 1926 census, 6 an estimate)"
+    ]
+   ]
   },
   {
    "id": "ireland-1961-1966-population-change-ded",
@@ -956,6 +1086,7 @@
    "valueLabel": "Change 1961 to 1966 (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1961",
@@ -984,7 +1115,7 @@
     }
    },
    "geography": "eds-roi-1966",
-   "csv": "data/census/derived/roi-1966-ded-2026-12-28.csv",
+   "csv": "data/census/derived/island/roi-1966-ded.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1966",
    "jurisdiction": "ireland",
@@ -1034,7 +1165,29 @@
     10,
     30
    ],
-   "legendNote": "Both figures are from the 1966 census, for the same boundaries. Northern Ireland’s figures are from the 1971 census. Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only. In Northern Ireland, 123 divisions, where 38% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 9 April 1961 and 17 April 1966; Northern Ireland: 23 April 1961 and 9 October 1966"
+    ],
+    [
+     "figuresFrom",
+     "Republic: 1966 census; Northern Ireland: 1971 census"
+    ],
+    [
+     "boundaries",
+     "Republic: 1966; Northern Ireland: 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 123 of 708 divisions, 38% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 1 of 585 divisions: Ouley (print not clear)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
   },
   {
    "id": "ireland-1966-1971-population-change-ded",
@@ -1047,6 +1200,7 @@
    "valueLabel": "Change 1966 to 1971 (%)",
    "logarithmic": false,
    "tableColumns": [
+    "Shared_with",
     "District",
     "County",
     "Population_1966",
@@ -1075,7 +1229,7 @@
     }
    },
    "geography": "eds-1971",
-   "csv": "data/census/derived/roi-1971-ded-2026-12-28.csv",
+   "csv": "data/census/derived/island/roi-1971-ded.csv",
    "joinKey": "civ_fid",
    "areaType": "DED 1971",
    "jurisdiction": "ireland",
@@ -1125,7 +1279,29 @@
     10,
     30
    ],
-   "legendNote": "Both figures are from the 1971 census, for the same boundaries. Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only. In Northern Ireland, 123 divisions, where 40% of people lived, are not on the map; their figures are in the table only."
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 17 April 1966 and 18 April 1971; Northern Ireland: 9 October 1966 and 25 April 1971"
+    ],
+    [
+     "figuresFrom",
+     "1971 census"
+    ],
+    [
+     "boundaries",
+     "1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 123 of 708 divisions, 40% of people"
+    ],
+    [
+     "blank",
+     "Republic: 1 of 3,308 divisions: Galvone B (no people in 1966)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
   }
  ]
 }

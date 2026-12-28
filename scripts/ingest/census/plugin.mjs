@@ -86,7 +86,7 @@ export default definePlugin({
     // hand: the county drivers of the two reading passes, their reports and the hand-check sheets).
     'townland_census_county.py', 'townland_census_pass2_county.py', 'townland_census_report.py',
     'townland_census_pass2_report.py', 'townland_census_handcheck.py'],
-  helpers: ['explorer-ireland.mjs', 'ni-electors-1971.txt', 'census-seats.txt', 'census-electoral-areas.txt', 'census-borough-wards.txt', 'census-county-divisions.txt', 'census-ni-wards-1981.txt', 'census-ni-deds-1926.txt', 'census-ni-deds-1937.txt', 'census-ni-deds-1951.txt', 'census-ni-deds-1961.txt', 'census-ni-deds-1971.txt', 'census-1901-seats.txt', 'ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'history_lib.py', 'history_townland_readings.py', 'hist_census_lib.py', 'hist_census_paths.py',
+  helpers: ['explorer-ireland.mjs', 'ni-electors-1971.txt', 'census-seats.txt', 'census-electoral-areas.txt', 'census-borough-wards.txt', 'census-county-divisions.txt', 'census-roi-shared-divisions.txt', 'census-ni-wards-1981.txt', 'census-ni-deds-1926.txt', 'census-ni-deds-1937.txt', 'census-ni-deds-1951.txt', 'census-ni-deds-1961.txt', 'census-ni-deds-1971.txt', 'census-1901-seats.txt', 'ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'history_lib.py', 'history_townland_readings.py', 'hist_census_lib.py', 'hist_census_paths.py',
     'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
     'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
     'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],

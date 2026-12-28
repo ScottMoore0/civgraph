@@ -2,7 +2,7 @@
 """People of each Westminster constituency in 1901 by religion, and those who could not read or write.
 
 Source: Census of Ireland 1901, the book of each county and city, Table XXXIV, held as printed in census-1901-seats.txt.
-A constituency that lies in several counties is the sum of its parts. The three of Limerick are blank: the copy of its
+A constituency that lies in several counties is the sum of its parts. The three of Limerick have a blank row: the copy of its
 book that is held is compressed until digits change. In North Londonderry the book has lost the first digit of
 the Protestant Episcopalians.
 
@@ -28,6 +28,8 @@ RELIGIONS = ['Catholic', 'ChurchOfIreland', 'Presbyterian', 'Methodist', 'OtherR
 DUBLIN = {'College Green', 'Dublin Harbour', 'St Stephens Green', 'St Patricks'}
 PRINT_ERRORS = {('North Sligo', 'Sligo'): 15.6}
 IRELAND, LIMERICK = 4458775, 146098
+BLANK = 'East Limerick, Limerick City, West Limerick (the copy held is not legible)'
+ONE_LOST = 'North Londonderry (a digit is missing in print)'
 
 
 def add(rows):
@@ -73,6 +75,9 @@ def table():
         rows.append([row['Constituency'], row['Geography'], population, *('' if n is None else n for n in religions), aged, illiterate, *shares, round(100 * illiterate / aged, 1),
                      row['Members'], round(population / int(row['Members'])), row['Act'], 'Table XXXIV', '; '.join(page for page, _, _ in parts)])
     assert people + LIMERICK == IRELAND, people
+    unread = [row for key, row in keys.items() if key not in {name.lower() for name in seats}]
+    assert [row['Constituency'] for row in unread] and len(unread) == 3
+    rows += [[*(row.get(column, '') if column in ('Constituency', 'Geography', 'Members', 'Act') else '' for column in header)] for row in unread]
     out = io.StringIO()
     csv.writer(out, lineterminator='\n').writerows([header, *sorted(rows, key=lambda row: row[1])])
     return out.getvalue()
@@ -87,7 +92,7 @@ def entry(id, name, value, label, columns, keywords, **rest):
                    'licence': {'name': 'Public domain', 'short': 'Public domain', 'url': 'https://creativecommons.org/publicdomain/mark/1.0/'}},
         'tableColumns': ['Geography', *columns, 'Page', value], 'columnLabels': {'Members': 'Seats', 'People_per_seat_calculated': 'People per seat (calculated by Civgraph)', 'Page': 'Page in the county report'},
         'keywords': ['census', 'historic', 'data', 'constituency', 'westminster', *keywords, 'all-island', '1901'],
-        'legendNote': 'The boundaries are those of 1885.', 'noFigureNote': 'Blank constituencies have no confirmed figure.', **rest}
+        'noteFields': [['boundaries', '1885'], *([['ages', '5 and over']] if 'Aged_5_and_over' in columns else []), ['blank', BLANK if value != 'ChurchOfIreland_pct' else f'{BLANK}; {ONE_LOST}']], **rest}
 
 
 def share(column, denominator, label, breaks, domain=(0, 100)):
