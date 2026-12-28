@@ -298,10 +298,19 @@ test('three men with two entries each are one person: Ternan of Drogheda, and Co
   }
 });
 
-test('Limerick County from 1934, read by the indexes: a member or secretary with no end shown is marked Incomplete', () => {
-  const later = tenures.filter((/** @type {any} */ t) => /^(councillor|secretary)-limerick-county$/.test(t.officeId) && /Incomplete/.test(t.note || ''));
-  assert.equal(later.length, 90);
+test('Limerick County, read whole to 1973: the 27 members when the books end and five secretaries are marked Incomplete, and no one else', () => {
+  const later = tenures.filter((/** @type {any} */ t) => /-limerick-county$/.test(t.officeId) && /Incomplete/.test(t.note || ''));
+  assert.equal(later.filter((t) => t.officeId.startsWith('councillor-') && (t.stillInPostOn || '') >= '1972-07-10').length, 27);
+  assert.equal(later.filter((t) => t.officeId.startsWith('secretary-')).length, 5);
+  assert.equal(later.length, 32);
   for (const t of later) assert.ok(!t.end, t.id);
+});
+
+test('Limerick County: a seat falls vacant on the day the council was told, not on the day it was filled', () => {
+  const at = (/** @type {string} */ name, /** @type {string} */ note) => assert.ok(tenures.some((t) => t.officeId === 'councillor-limerick-county' && names.get(t.personId) === name && (t.note || '').includes(note)), `${name}: ${note}`);
+  for (const [name, day] of [['Michael Clancy', '15 March 1919'], ['Thomas Lynch', '8 November 1919'], ['John Wall', '25 May 1921'], ['John Dunne', '31 December 1921'], ['John Blackwell', '15 May 1937'], ['Thomas Hennessy', '29 August 1954']]) at(name, `Reported dead: ${day}`);
+  for (const [name, end] of [['Michael de Lacy', '1921-12-31'], ['John McDonough', '1922-04-22'], ['Sean Clifford', '1924-07-12']]) assert.equal(tenures.find((t) => t.officeId === 'councillor-limerick-county' && names.get(t.personId) === name)?.end, end, name);
+  for (const [id, day] of [['100457', '8 September 1967'], ['156639', '26 January 1968']]) assert.ok(tenures.some((t) => t.officeId === 'councillor-limerick-county' && t.personId === id && (t.note || '').includes(`Reported dead: ${day}`)), id);
 });
 
 test('Louth County Council: a member whose death the minutes report in 1923 is not in post after it, though the directory of 1925 still prints him', () => {
@@ -395,7 +404,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
   const sameWords = {
     // same words: begin
     'Disqualified under section 57, Local Government Act 1941': [
-      'councillor-limerick-county:100664:by-1934-07-10',
+      'councillor-limerick-county:100664:by-1925-07-06',
       'councillor-limerick-county:179254:by-1960-07-12',
       'councillor-limerick-county:940133:by-1934-07-10',
       'councillor-limerick-county:940137:1939-10-28',
