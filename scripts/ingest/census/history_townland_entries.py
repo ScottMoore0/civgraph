@@ -1,5 +1,5 @@
 """The statistics of the townland and civil parish tables (history_townlands.py, history_parish_religion.py):
-writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-6/index.json.
+writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-7/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
 import csv
@@ -12,7 +12,7 @@ from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
-FOLDER = 'data/census/derived/townland-tables-6'
+FOLDER = 'data/census/derived/townland-tables-7'
 NI = ('antrim', 'armagh', 'down', 'fermanagh', 'londonderry', 'tyrone')
 COUNTIES = sorted((*NI, 'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin', 'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
                    'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan', 'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford',
@@ -24,6 +24,8 @@ BOOKS = (1851, 1891, 1901, 1911)
 ELSEWHERE = {('dublin', 1851): 'op1247341-1001', ('limerick', 1901): 'op1254512-1001'}
 # The Munster volume of 1891 in the University's copy: read where the CSO's lacks a page (Cork) or has it damaged (Clare, Limerick).
 SECOND_COPY = {('clare', 1891): 'op1252986-1001', ('cork', 1891): 'op1252986-1001', ('limerick', 1891): 'op1252986-1001'}
+# Two counties' books of 1851 are two files, a riding each: the tables cite a page of the second as 1851b (history_townlands.py, TWO_FILES).
+RIDINGS = {('cork', 1851): ('East', 'West'), ('tipperary', 1851): ('North', 'South')}
 ARCHIVE = 'https://archive.org/details/civgraph-cso-historical-reports'
 # Draft wording: data/owner-wording.json.
 # The notes under these maps (legendNote, noFigureNote) are written from the owner's approved patterns:
@@ -149,8 +151,10 @@ def index():
             if (county, year) in ELSEWHERE:
                 item = ELSEWHERE[(county, year)]
                 url = f'https://archive.org/download/{item}/{item}.pdf'
-            # Cork and Tipperary are two books each in 1851, and King's and Queen's County were found elsewhere: no link.
+            # King's and Queen's County were found elsewhere: no link.
             mine[str(year)] = {'title': f'Census of Ireland {year}, {OLD_NAMES.get(county, "County " + name)}', **({'url': url} if url else {})}
+            for copy, riding in zip(('', 'b'), RIDINGS.get((county, year), ())):
+                mine[f'{year}{copy}'] = {'title': f'Census of Ireland {year}, County {name}, {riding} Riding', 'url': urls[(str(year), f'{county}{riding.lower()}riding')]}
             if (county, year) in SECOND_COPY:
                 item = SECOND_COPY[(county, year)]
                 mine[f'{year}b'] = {'title': mine[str(year)]['title'], 'url': f'https://archive.org/download/{item}/{item}.pdf'}

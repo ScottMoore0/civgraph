@@ -3,7 +3,7 @@
  *
  * A townland's key is tl-<county>-<id>: the id of the county's townland map (OBJECTID in the Republic,
  * TOWNLAND_ID in Northern Ireland), as the elections place lookup has it. Its figures are one row in each
- * of the county's tables, data/census/derived/townland-tables-6/<county>-people.csv, -houses.csv, -land.csv and -about.csv
+ * of the county's tables, data/census/derived/townland-tables-7/<county>-people.csv, -houses.csv, -land.csv and -about.csv
  * (scripts/ingest/census/history_townlands.py), fetched when the county is chosen.
  */
 
@@ -123,7 +123,7 @@ export const change = (people, from, to) => cell(people, `Change_${from}_${to}_p
 
 /**
  * The books and pages a townland's figures are on: "1891:12+13", or "1891@galway:12" where the county boundary has moved
- * and the townland is in the other county's book, or "1891b:266" where it was read in a second copy of the book.
+ * and the townland is in the other county's book, or "1891b:266" where it was read in a second copy of the book or is in the second of its two files.
  * @param {Row | undefined} row @param {County} county @param {Record<string, County>} [counties]
  * @returns {Array<{ book: string, title: string, pages: Array<{ page: string, url: string }> }>}
  */

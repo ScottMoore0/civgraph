@@ -22,6 +22,8 @@ has: they stand although the program put the line's people in doubt."""
 import json
 from pathlib import Path
 
+import history_townland_readings as readings
+
 FIGURES = ('area', 'val')
 BY_HAND = 'by hand'
 VOLUMES = ('1861', '1871')
@@ -111,6 +113,7 @@ def take(folder, slug, books, gaz, n, by_eye):
         for k, cells in enumerate(x['readings'], 1):
             r.reads.setdefault(f'gap{k}', {}).update({m: cell(m, v) for m, v in cells.items()})
             n['gaps: readings'] += len(cells)
+        readings.houses_that_add_up(r, x['readings'])
         for m in x.get('in_note', ()):
             if m == 'area' and any(o.id == r.id != '' and o is not r for o in rows):
                 continue        # its acres are in the townland's other line: the two together are the townland

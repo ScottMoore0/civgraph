@@ -444,5 +444,74 @@ class DrawnAgain(unittest.TestCase):
             self.assertEqual(len((out / 'dublin-land.csv').read_text(encoding='utf-8').splitlines()), 2)
 
 
+class PageOfALine(unittest.TestCase):
+    """A sheet the readers had was pasted from blocks of several pages: which page a line of it is on."""
+    KEYS = [{'page': p, 'y': y, 'part': 1, 'v': {'persons1841': a, 'persons1851': b}} for p, y, a, b in
+            ((30, 100, '11', '12'), (30, 150, '13', '14'), (30, 900, '15', '16'), (14, 200, '17', '18'), (14, 1200, '0', '0'))]
+
+    def pages(self, text, stem='Louth-1851-003'):
+        at = readings.pages_of_lines(text, self.KEYS, stem, '1851')
+        return [at.get(n, (0, None))[1] for n, x in enumerate(text.splitlines()) if '|' in x]
+
+    def test_the_blocks_are_cut_where_the_page_or_the_place_on_it_changes(self):
+        self.assertEqual(readings.blocks_of(self.KEYS, 'Louth-1851-003'), [(1, 30), (1, 30), (1, 14), (1, 14)])
+        self.assertEqual(readings.blocks_of([{'page': 9, 'y': 1, 'v': {}}], 'Dublin-1901-7070'), [(2, 9)])
+
+    def test_a_mark_for_every_block_gives_every_line_its_page(self):
+        text = 'A|1 0 0|11 12|1 0 0\nB|1 0 0|13 14|1 0 0\n---\nC|1 0 0|15 16|1 0 0\n---\nD|1 0 0|17 18|1 0 0\n---\nE|1 0 0|0 0|1 0 0'
+        self.assertEqual(self.pages(text), [30, 30, 30, 14, 14])
+
+    def test_a_last_block_with_no_line_still_counts(self):
+        text = 'A|1 0 0|11 12|1 0 0\n---\nC|1 0 0|15 16|1 0 0\n---\nD|1 0 0|0 0|1 0 0\n---'
+        self.assertEqual(self.pages(text), [30, 30, 14])
+
+    def test_a_mark_left_out_leaves_a_line_between_two_pages_untold(self):
+        text = 'A|1 0 0|11 12|1 0 0\nC|1 0 0|15 16|1 0 0\n---\nX|1 0 0|0 0|1 0 0\n---\nD|1 0 0|17 18|1 0 0'
+        self.assertEqual(self.pages(text), [30, 30, None, 14])
+
+    def test_the_first_readers_page_serves_the_second(self):
+        first = [('Blakestown', {'area': ((101, 3, 6), False)}, (1, 19))]
+        self.assertEqual(readings.page_in_first('Blakestown', {'area': ((101, 3, 6), False)}, first), (1, 19))
+        self.assertIsNone(readings.page_in_first('Clonsilla', {'area': ((101, 3, 6), False)}, first))
+
+    def test_a_page_of_the_second_riding_is_cited_as_the_second_file(self):
+        rows = [T.Row.by_eye('1851', 'readM', '1', 'Toor-more', 'X', 4, {'printed_on': (part, 29)}) for part in (1, 2)]
+        self.assertEqual(T.pages_of('Cork', '1851', rows), '1851:29 1851b:29')
+        self.assertEqual(T.pages_of('Galway', '1851', rows[1:]), '1851:29')
+
+
+class Pieces(unittest.TestCase):
+    """A townland drawn in pieces and printed in one line (find_townland_pieces.py)."""
+
+    def found(self, printed, drawn=(100, 60), name='Part of Abbey', land=()):
+        import find_townland_pieces as F
+        row = lambda name, people: {'Geography': name, 'Parish': 'X', 'Same_ground_as': '', 'Population_1841': people}
+        acres = lambda a, **more: {**{f'Acres_{b}': '' for b in F.BOOKS}, 'Acres_1891': a, 'Unclear': '', **more}
+        return [(i, whole, what) for i, whole, _, _, what in F.pieces_of({'1': row('Abbey', '20'), '2': row(name, '')}, {'1': acres(printed, **dict(land)), '2': acres('')}, {'1': drawn[0], '2': drawn[1]}, {})]
+
+    def test_a_piece_is_taken_where_the_printed_acres_are_those_of_all_the_pieces(self):
+        self.assertEqual(self.found('158'), [('2', '1', 'fits')])
+        self.assertEqual(self.found('100'), [('2', '1', 'acres do not fit')])
+        self.assertEqual(self.found(''), [('2', '1', 'no acres printed')])
+
+    def test_acres_in_doubt_count_only_where_two_books_print_them(self):
+        self.assertEqual(self.found('158', land={'Unclear': 'area 1891'})[0][2], 'no acres printed')
+        self.assertEqual(self.found('158', land={'Unclear': 'area 1891', 'Acres_1901': '158'})[0][2], 'fits')
+
+    def test_a_place_that_is_not_named_a_part_is_left(self):
+        self.assertEqual(self.found('158', name='Abbey'), [])
+
+
+class HousesThatAddUp(unittest.TestCase):
+    def test_houses_stand_where_both_readings_have_all_four_and_they_add_up(self):
+        r = T.Row.by_eye('1851', 'gap1', '1', 'Merrion T.', 'Donnybrook', 14, {})
+        good = {'h1841': 84, 'hi1841': 72, 'hu1841': 12, 'hb1841': 0}
+        T.readings.houses_that_add_up(r, [{**good, 'p1841': 523, 'h1851': 134}, {**good, 'h1851': 134}])
+        self.assertEqual((r.houses_by_eye, r.values['h1841'], 'h1851' in r.values), ({'1841'}, 84, False))
+        r = T.Row.by_eye('1851', 'gap1', '1', 'Merrion T.', 'Donnybrook', 14, {})
+        T.readings.houses_that_add_up(r, [{**good, 'hu1841': 11}] * 2)
+        self.assertEqual(r.houses_by_eye, set())
+
+
 if __name__ == '__main__':
     unittest.main()

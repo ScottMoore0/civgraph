@@ -1,4 +1,4 @@
-"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-6/<county>-<table>.csv,
+"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-7/<county>-<table>.csv,
 table = people, houses, land or about (males and females, barony, and the
 printed pages), one row a townland of the site's townland maps.
 
@@ -67,6 +67,8 @@ COUNTIES = {"King_s": 'Offaly', "Queen_s": 'Laois'}
 NI = {'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 # Limerick 1901 was read from page images 1 to 73 of a book whose copy online has them at 803 to 875.
 PAGE_SHIFT = {('Limerick', '1901'): 802}
+# Counties whose book is two files, a riding each: a page of the second is cited as 1851b (history_townland_entries.py, RIDINGS).
+TWO_FILES = {('Cork', '1851'), ('Tipperary', '1851')}
 # Books whose scans cut the pence off: a valuation there is given only where two readings made it out.
 PENCE_CUT_OFF = {('Queen_s', '1911'), ('Clare', '1901')}
 # Cells left out by hand: (county, book, page, y, column). Kilross's 1891 people in the 1901 book read 173, a broken 8: the books
@@ -80,6 +82,9 @@ JOINT = HERE / 'townland-joint-figures.json'
 # files, or the piece a map keeps of a townland beside the whole of it. {county: {id: key of the place's own shape}}, from
 # laying the 32 county files over one another (28 Dec 2026): at least nine tenths of the shape under the other, one name.
 SECOND = json.loads((HERE / 'townland-second-shapes.json').read_text(encoding='utf-8'))
+# The townlands drawn in pieces and printed in one line: {county: {id of a piece: key of the townland}} (find_townland_pieces.py).
+# A piece's row has no figures of its own, only whose piece it is (Part_of) and whom it shares its line with (Shared_with).
+PIECES = json.loads((HERE / 'townland-pieces.json').read_text(encoding='utf-8'))
 TABLES = ('people', 'houses', 'land', 'about')
 
 
@@ -125,6 +130,7 @@ class Row:
         self.houses_by_eye = set()        # the years whose houses two readers made out alike
         self.acres_with_another, self.book_of_1881, self.paired = False, {}, False
         self.printed_in, self.partial, self.sound = '', False, False
+        self.printed_on = None  # (file of the book, page) of a line read from a sheet of several pages: `page` is then the sheet's first
         self.copy_page = 0      # its page in the second copy of the book, where the line was read there
         self.nil = set()        # the years whose dot was read by eye as nobody
         self.misprint = set()   # the measures the book itself misprints (history_townland_gaps.py): shown, never sure
@@ -149,9 +155,10 @@ class Row:
 
     @classmethod
     def by_eye(cls, book, source, i, name, parish, page, cells, sheet=None):
-        """A line the program does not have, as read by eye."""
+        """A line the program does not have, as read by eye. cells may hold its true place, printed_on: (file of the book, page)."""
+        printed_on = cells.pop('printed_on', None)
         r = cls(book, {'page': page, 'label': name, 'parish': parish, 'values': {}, 'kind': 'townland', 'arith': 'read', 'y': 0}, None, None, False)
-        r.sheets = {source: sheet}
+        r.sheets, r.printed_on = {source: sheet}, printed_on
         r.id, r.match, r.named, r.eye_name, r.eye_parish, r.reads = i, 'eye' if i else '', bool(i), name, parish, {source: cells}
         return r
 
@@ -1546,12 +1553,13 @@ def county(slug, series, land_dir, sizes):
             joined = []
             on_page = collections.defaultdict(list)
             for source, i, name, parish, page, cells in lines:
-                sheet = cells.pop('sheet', None)
+                sheet, printed_on = cells.pop('sheet', None), cells.pop('printed_on', None)
                 same = [r for r in on_page[page] if source not in r.reads and one_line_read_twice(r, i, name, cells)]
                 if len(same) == 1:
                     same[0].reads[source], same[0].sheets[source] = cells, sheet
                 elif not any(source in r.reads and r.reads[source] == cells and r.id == i for r in on_page[page]):
                     joined.append(Row.by_eye(book, source, i, name, parish, page, cells, sheet))
+                    joined[-1].printed_on = printed_on
                     on_page[page].append(joined[-1])
             books[book].extend(joined)
             n['lines the program does not have'] += len(joined)
@@ -1619,11 +1627,17 @@ def county(slug, series, land_dir, sizes):
     n['lines moved from a piece to its townland'] = onto_the_whole(own, COUNTIES.get(slug, slug).lower())
     tables = ([], [], [], [])
     tally = collections.Counter()
+    piece_of = PIECES.get(COUNTIES.get(slug, slug).lower(), {})
+    pieces = collections.defaultdict(list)
+    for piece, key in piece_of.items():
+        pieces[key.rsplit('-', 1)[1]].append(piece)
     for i, g in gaz.items():
         if i in second:
             continue        # its row is the other shape's: second_shapes()
         mine, differ = own.get(i, {}), {}
         size = sizes.get(i)
+        if size and i in pieces:        # the ground its printed line is for
+            size += sum(sizes.get(piece) or 0 for piece in pieces[i])
         areas = {b: land(mine, b, 'area') for b in BOOKS}
         # an area stands when its total does, when another book prints the same one, or when the map agrees
         for b, (a, ok) in list(areas.items()):
@@ -1739,8 +1753,10 @@ def county(slug, series, land_dir, sizes):
             about['Volume_pages'] = ' '.join(pages_of(slug, b, lines) for b in TOWNLAND_VOLUMES
                                              if (lines := [*mine.get(b, ()), *(to_fill if b == IMAGES else ())])).replace(IMAGES, '1881')
         tally['books differ'] += bool(differ)
+        others = [gaz[o] for o in ([piece_of[i].rsplit('-', 1)[1]] if i in piece_of else pieces.get(i, ()))]
+        shared_with = ', '.join(sorted({written(o['name']) + (f" ({written(o['parish'])})" if o['name'] == g['name'] else '') for o in others}))
         for table, row in zip(tables, (p, h, ld, about)):
-            table.append({**row, 'Same_ground_as': ''})
+            table.append({**row, 'Same_ground_as': '', 'Part_of': piece_of.get(i, ''), 'Shared_with': shared_with})
         tally['townlands'] += 1
         tally['with any figure'] += bool(mine)
     return (*tables, unsettled(slug, own, tables)), n, tally
@@ -1833,11 +1849,12 @@ def one_line_read_twice(r, i, name, cells):
 
 def pages_of(slug, book, lines):
     """'1891:12+13', '1891@galway:12' where the lines are in another county's book, '1891b:266' where they were read in the
-    second copy of the book (history_townland_entries.py, SECOND_COPY)."""
+    second copy of the book or are in the second of its two files (history_townland_entries.py, SECOND_COPY and RIDINGS)."""
     out = collections.defaultdict(set)
     for r in lines:
         county = r.printed_in or slug
-        out[county, 'b' if r.copy_page else ''].add(r.copy_page or r.page + PAGE_SHIFT.get((county, book), 0))
+        part, page = r.printed_on or (r.part, r.page)
+        out[county, 'b' if r.copy_page or part == 2 and (county, book) in TWO_FILES else ''].add(r.copy_page or page + PAGE_SHIFT.get((county, book), 0))
     return ' '.join(f'{book}{copy}{"" if c == slug else "@" + COUNTIES.get(c, c).lower()}:{"+".join(map(str, sorted(pages)))}' for (c, copy), pages in out.items())
 
 

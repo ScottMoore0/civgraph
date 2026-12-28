@@ -15,6 +15,10 @@ import json
 import re
 
 PEOPLE = {'1851': (1841, 1851), '1891': (1851, 1861, 1871, 1881, 1891), '1901': (1881, 1891, 1901), '1911': (1891, 1901, 1911)}
+# A county's figures in the second of its two files (Dublin: the city is the first), where a key does not say so.
+PART = {('Dublin', '1901'): 2, ('Dublin', '1911'): 2}
+# Three lines only the second reader has whole, on sheets with a mark too many or too few: seen in the books.
+SEEN_ON = {('Dublin-1891-009', 'Stormanstown Townland'): (1, 25), ('Dublin-1891-001', 'Blakestown'): (1, 19), ('Galway-1891-045', '?reaghaun'): (1, 85)}
 BY_LINE = (('read', 'key'), ('read2', 'key'), ('readD', 'keyD'), ('readD2', 'keyD'))
 
 
@@ -82,6 +86,80 @@ def ran_together(value, usual, size):
     return common[0] if len(common) == 1 else near[0] if len(near) == 1 else None
 
 
+def blocks_of(keys, stem):
+    """[(part, page)] of the blocks a sheet of names was pasted from, top to bottom, as it was cut: a block goes on while the
+    lines asked for are of one page and near each other (sheets 900 and after were cut a little otherwise)."""
+    apart, most = (220, 28) if stem[-3] == '9' else (150, 30)
+    alone = PART.get(tuple(stem.split('-')[:2]), 1)
+    out, last, size = [], None, 0
+    for k in keys:
+        here = (k.get('part') or alone, int(k['page']))
+        if last and here == out[-1] and 0 <= k['y'] - last['y'] < apart and size < most:
+            size += 1
+        else:
+            out.append(here)
+            size = 1
+        last = k
+    return out
+
+
+def pages_of_lines(text, keys, stem, book):
+    """{line of a sheet's text: (part, page)}: the reader wrote `---` between two blocks. Where the marks are not as many as the
+    blocks, a line is on the page of the known lines above and below it, if both are on one; the others are left out."""
+    parts, at, block = {}, {}, 0
+    lines = [x.strip() for x in text.splitlines()]
+    for n, x in enumerate(lines):
+        if x.startswith('---'):
+            block += 1
+        elif x:
+            parts[n] = block
+    blocks = blocks_of(keys, stem)
+    if len({*blocks}) == 1:
+        return {n: blocks[0] for n in parts}
+    known = collections.defaultdict(set)
+    for k in keys:
+        people = tuple(str(k['v'].get(f'persons{y}')) for y in PEOPLE[book])
+        if sum(x not in ('None', '', '0') for x in people) > 1:
+            known[people].add((k.get('part') or PART.get(tuple(stem.split('-')[:2]), 1), int(k['page'])))
+    for n in parts:
+        p = lines[n].split('|')
+        if len(p) >= 4 and p[0] not in ('P', 'H', 'T', 'N'):
+            c = cells(book, *p[1:4])
+            found = known.get(tuple(str(c.get(f'p{y}', (None,))[0]) for y in PEOPLE[book]), ())
+            if len(found) == 1:
+                at[n] = next(iter(found))
+    # a last mark may stand for a block with no line of a townland, or only end the text
+    last = max(parts.values(), default=0)
+    if len(blocks) in (block + 1, last + 1):
+        wrong = sum(blocks[parts[n]] != b for n, b in at.items())
+        if wrong <= 1 and wrong * 5 <= len(at):
+            return {n: blocks[b] for n, b in parts.items()}
+    order = {b: i for i, b in reversed([*enumerate(blocks)])}
+    # a figure alike by chance is out of the order of the sheet
+    at = {n: b for n, b in at.items() if all(order[b] >= order[c] for m, c in at.items() if n - 6 <= m < n) or
+          all(order[b] <= order[c] for m, c in at.items() if n < m <= n + 6)}
+    out = {}
+    for n in parts:
+        above, below = max((m for m in at if m <= n), default=None), min((m for m in at if m >= n), default=None)
+        if above is not None and below is not None and at[above] == at[below]:
+            out[n] = at[above]
+        elif above is not None and parts[above] == parts[n]:
+            out[n] = at[above]
+        elif below is not None and parts[below] == parts[n]:
+            out[n] = at[below]
+        elif above is None and below is not None and at[below] == blocks[0]:
+            out[n] = blocks[0]
+        elif below is None and above is not None and at[above] == blocks[-1]:
+            out[n] = blocks[-1]
+    return out
+
+
+def page_in_first(line, c, first):
+    """The (part, page) the first reader of a sheet has the same line on, or None: `first` is [(name, cells, (part, page))]."""
+    found = {where for name, other, where in first if like(name, line) >= .6 and any(m in other and other[m] == v for m, v in c.items() if v[0])}
+    return found.pop() if len(found) == 1 else None
+
+
 def attach(books, folder, slug):
     """Puts each reading on its printed line (row.reads[name of the reading][measure] = (figure, joint)). A line read beside
     the one asked for is looked for among its neighbours. Returns the lines the program does not have, and the counts."""
@@ -142,16 +220,19 @@ def attach(books, folder, slug):
                 if k['id']:
                     found.id, found.match, found.named, found.label = k['id'], 'eye', True, k['name']
             elif k['id']:
-                new[book].append((source, k['id'], k['name'], '', int(k['page']), c))
+                new[book].append((source, k['id'], k['name'], '', int(k['page']), {**c, 'printed_on': (k.get('part') or PART.get((slug, book), 1), int(k['page']))}))
+        first = collections.defaultdict(list)
         for source in ('readM', 'readM2'):
             for f in sorted((folder / source).glob(f'{slug}-{book}-*.txt')):
                 key = folder / 'keyM' / f'{f.stem}.json'
                 if not key.exists():
                     continue
-                on = {int(k['page']) for k in json.loads(key.read_text(encoding='utf-8'))}
+                keys, text = json.loads(key.read_text(encoding='utf-8')), f.read_text(encoding='utf-8')
+                on = {int(k['page']) for k in keys}
+                where = pages_of_lines(text, keys, f.stem, book)
                 around = [r for p in on for r in page[p]]
                 parish = ''
-                for line in f.read_text(encoding='utf-8').splitlines():
+                for at_line, line in enumerate(text.splitlines()):
                     line = line.strip()
                     if line.startswith('P|'):
                         parish = line[2:]
@@ -160,6 +241,9 @@ def attach(books, folder, slug):
                         continue
                     c = cells(book, *p[1:4])
                     n[source] += 1
+                    where_it_is = where.get(at_line) or page_in_first(p[0], c, first[f.stem]) or SEEN_ON.get((f.stem, p[0]))
+                    if source == 'readM' and where_it_is:
+                        first[f.stem].append((p[0], dict(c), where_it_is))
                     own = c.pop(f'p{book}', None) if source == 'readM2' and f.stem in added else None
                     found = [r for r in around if same_people(book, r, c)]
                     if len(found) > 1:
@@ -171,7 +255,10 @@ def attach(books, folder, slug):
                             r.added_up[f'p{book}'] = own[0]
                         r.eye_name, r.eye_parish = r.eye_name or p[0], r.eye_parish or parish or r.parish
                     elif on:
-                        new[book].append((source, '', p[0], parish, min(on), {**c, 'sheet': f.stem}))
+                        if not where_it_is:
+                            raise ValueError(f'{source}/{f.stem}: the page of this line is not known: {line}')
+                        # the lowest page of the sheet is what the lines are compared by, as they always were; the true one is cited
+                        new[book].append((source, '', p[0], parish, min(on), {**c, 'sheet': f.stem, 'printed_on': where_it_is}))
     return new, n
 
 
@@ -193,12 +280,17 @@ def read_again(books, folder, slug):
             n['lines read again'] += 1
             for i, c in enumerate(x['readings']):
                 r.reads[f'again{i + 1}'] = {m: (v, m in x['joint']) for m, v in c.items() if m[0] == 'p' or m[0] == 'h' and m in x['joint']}
-            for year in {m[-4:] for m in houses[0]} if len(houses) == 2 else ():
-                a, b = ({k: h.get(f'{k}{year}') for k in ('hi', 'hu', 'hb', 'h')} for h in houses)
-                if a == b and None not in a.values() and a['hi'] + a['hu'] + a['hb'] == a['h']:
-                    r.houses_by_eye.add(year)
-                    r.values = {**r.values, **{f'{k}{year}': v for k, v in a.items()}}
+            houses_that_add_up(r, houses)
     return n
+
+
+def houses_that_add_up(r, houses):
+    """Puts on a line the houses two readings have alike for a year, where inhabited, empty and being built make them all."""
+    for year in {m[-4:] for m in houses[0] if m[0] == 'h'} if len(houses) == 2 else ():
+        a, b = ({k: h.get(f'{k}{year}') for k in ('hi', 'hu', 'hb', 'h')} for h in houses)
+        if a == b and None not in a.values() and a['hi'] + a['hu'] + a['hb'] == a['h']:
+            r.houses_by_eye.add(year)
+            r.values = {**r.values, **{f'{k}{year}': v for k, v in a.items()}}
 
 
 def same_people(book, r, c):
