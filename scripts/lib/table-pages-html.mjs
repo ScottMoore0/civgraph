@@ -134,7 +134,7 @@ export function bodyFactText(f, w) {
   const said = yearly && f.measure ? w(`measure_${f.measure.replace('-', '_')}`, { n: yearly }) : yearly;
   const covers = [f.who, f.period === 'average' || f.period === 'a year' ? undefined : f.period].filter(Boolean).join(', ');
   const whole = said && covers ? `${said} (${covers})` : said;
-  return [whole, f.quote && `“${f.quote.replace(/“/g, '‘').replace(/”/g, '’')}”`].filter(Boolean).join('. ');
+  return [whole, f.quote && `“${f.quote.replace(/“/g, '‘').replace(/”/g, '’')}”`].filter(Boolean).join('. ').replace('.. “', '. “');
 }
 
 /**

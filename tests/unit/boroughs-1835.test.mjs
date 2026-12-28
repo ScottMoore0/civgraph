@@ -102,3 +102,9 @@ test('the electors of January 1835 stand beside the report’s, each with its ow
   assert.match(html, /Electors<\/th><td>December 1834<\/td><td>91<\/td><td>Appendix, Part II, p\. 933<\/td><\/tr>\n<tr><th scope="row">Electors<\/th><td>January 1835<\/td><td>1,134<\/td><td>Return 227 of 1836, p\. 2<\/td><\/tr>\n<tr><th scope="row">Debt/);
   for (const b of boroughs) if (b.electors1835) assert.match(readFileSync('data/census/derived/ireland-1835-westminster-constituency.csv', 'utf8'), new RegExp(`^${b.electors1835},`, 'm'));
 });
+
+test('a sum that ends in d. takes no second full stop before its quotation', () => {
+  const page = readFileSync(new URL('../../site/pages/boroughs-1835.html', import.meta.url), 'utf8');
+  assert.ok(page.includes('£39 16s. “'));
+  assert.ok(!page.includes('.. “'));
+});
