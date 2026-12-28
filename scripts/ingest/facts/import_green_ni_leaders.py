@@ -44,15 +44,16 @@ def yearbook(year, page, when):
 
 
 WHO = archived('20071005110351', 'tiki-page.php?pageName=Who+is+Who+in+the+Green+Party', 'Who is Who in the Green Party, 5 October 2007', 'greens-in-who')
-# person id, first seen in post, last seen in post, note, how the person was matched, citations
+# The yearbook of 2003 names Malachy McAnespie as joint leader with the first of them; he is not a person held.
+# person id, first seen in post, last seen in post, how the person was matched, citations
 TERMS = [
-    ('63910', '2002', None, 'Joint leader, with Malachy McAnespie.', 'name and party: stood for the Green Party in the period',
+    ('63910', '2002', None, 'name and party: stood for the Green Party in the period',
      [yearbook('2003', '88', 'late 2002')]),
-    ('67956', '2003-04-03', '2007-10-05', 'Co-leader from October 2003.', 'name, party and place: the Green candidate in North Down in 2003',
+    ('67956', '2003-04-03', '2007-10-05', 'name, party and place: the Green candidate in North Down in 2003',
      [article(15, '20071218141511', '3 April 2003'), yearbook('2004', '67', '2003–04'), article(113, '20071216192245', '29 October 2003'), WHO]),
-    ('86356', '2004-05-21', '2005-03-07', 'Co-leader.', 'name and party: the Green candidate at the European election of June 2004',
+    ('86356', '2004-05-21', '2005-03-07', 'name and party: the Green candidate at the European election of June 2004',
      [article(211, '20071218142625', '21 May 2004'), article(213, '20040906085734', '24 May 2004'), article(465, '20071213152358', '7 March 2005')]),
-    ('106384', '2005-05-26', '2007-10-05', 'Co-leader.', 'name, party and place: the Green candidate in North Down in May 2005',
+    ('106384', '2005-05-26', '2007-10-05', 'name, party and place: the Green candidate in North Down in May 2005',
      [article(528, '20071215043929', '26 May 2005'), article(672, '20071213152813', '10 May 2006'), WHO]),
 ]
 
@@ -65,8 +66,8 @@ def dump(path, doc):
 
 def main():
     taken, tenures = set(), []
-    for pid, first, last, note, how, cites in TERMS:
-        t = new_tenure(OFFICE, pid, start_by=first, still=last, note=note, matched=how, citations=cites)
+    for pid, first, last, how, cites in TERMS:
+        t = new_tenure(OFFICE, pid, start_by=first, still=last, matched=how, citations=cites)
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     off = json.load(open(OFFICES_FILE, encoding='utf-8'))

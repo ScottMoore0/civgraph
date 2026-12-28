@@ -9,6 +9,7 @@
  *
  * An item names where its text is used (`at`), each place one of:
  *   i18n:<key>                       a keyed line of data/i18n/strings/*.txt (its English)
+ *   i18n-line:<words>                an unkeyed line of those files, by its English
  *   data-entry:<id>:<field>          a field of a statistic (data/database/data-entries/*.json),
  *                                    a dotted path for a nested one (cellText.Join.same)
  *   facts-text:<file>:<key>          a text of data/facts/<file>.json, which an import writes into the
@@ -33,9 +34,6 @@
  *   office-name:<id>                 an office's name (data/offices/offices.json)
  *   tenure-text:<file>:<field>       a field of a file of tenures and their citations (data/offices/tenures)
  *   person-fact:<file>:<batch>       what one import says of people (data/elections/persons/reference-<file>.json)
- *   contest-note:<contest>:<label>   a labelled note of a contest (its noteFields)
- *   contest-source-forms:<body>      what the sources of a body's contests are said to give, in the brackets
- *                                    that end their titles, numbers as {n}; fix-source-forms:<batch> those
  *                                    of a batch of source-checked fixes
  *   (from page-meta on: scripts/lib/wording-places.mjs)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
@@ -49,6 +47,14 @@
  * for a part `from: 'table'`, from the census table of the statistic at that place). A pattern
  * that is not approved, has changed since, or is unknown stops the publish, as does a hand-edited
  * note.
+ *
+ * Data under a pattern (owner, 28 Dec 2026: "are you sure the wordings can't be done as structured data,
+ * templates, patterns, tables etc?"): an item whose status is "fitted" covers texts made of names and
+ * values from a source ("Labour Party spokesperson on Agriculture"). It passes only when every line at
+ * every place fits one of the approved patterns it names (`fits`), and no blank holds a sentence. Such a
+ * pattern may hold its own words (`words`), where no keyed line has them, and may list what a blank can be
+ * (`blanks`); a blank called `passage` is a quotation, and may hold sentences. An item whose status is "reused" is a label already in use: it passes only while its text is
+ * the one at `from`, a place or an approved item (item:<id>), that no draft holds.
  */
 
 import { composeNote } from './owner-notes.mjs';
@@ -66,8 +72,8 @@ export function ordersText(map) {
 
 /**
  * @typedef {{ on: string, text: string, words?: string }} Approval
- * @typedef {{ id: string, status: 'draft' | 'approved' | 'generated', at: string[], approved?: Approval, parts?: import('./owner-notes.mjs').NotePart[] }} WordingItem
- * @typedef {{ id: string, status: 'draft' | 'approved', fills?: string, approved?: Approval }} WordingPattern
+ * @typedef {{ id: string, status: 'draft' | 'approved' | 'generated' | 'fitted' | 'reused', at: string[], fits?: string[], from?: string, approved?: Approval, parts?: import('./owner-notes.mjs').NotePart[] }} WordingItem
+ * @typedef {{ id: string, status: 'draft' | 'approved', fills?: string, words?: string, blanks?: Record<string, string[]>, approved?: Approval }} WordingPattern
  * @typedef {{ schemaVersion: number, about?: string, patterns?: WordingPattern[], items: WordingItem[] }} WordingRegister
  * @typedef {{ patternWords?: (id: string) => string | null, tableAt?: (place: string) => import('./owner-notes.mjs').TableFacts | null }} PatternSources
  *   patternWords: a pattern's words as the site uses them (its keyed line); tableAt: the census table of the statistic at a place
@@ -89,7 +95,7 @@ export function approvedPatterns(register, patternWords) {
   for (const pattern of register.patterns || []) {
     if (ids.has(pattern.id)) refusals.push(`pattern ${pattern.id}: listed twice`);
     ids.add(pattern.id);
-    const words = patternWords(pattern.id);
+    const words = patternWords(pattern.id) ?? pattern.words ?? null;
     if (words === null) refusals.push(`pattern ${pattern.id}: its words are not keyed`);
     else if (pattern.status !== 'approved' || !pattern.approved?.text || !pattern.approved.on) refusals.push(`pattern ${pattern.id}: a draft the owner has not approved: "${words}"`);
     else if (pattern.approved.text !== words) refusals.push(`pattern ${pattern.id}: changed since the owner approved it`);
@@ -114,6 +120,7 @@ export function wordingRefusals(register, textAt, sources = {}) {
     ids.add(item.id);
     if (!item.at?.length) { out.push(`${item.id}: used nowhere (at is empty)`); continue; }
     if (item.status === 'generated') { out.push(...generatedRefusals(item, textAt, approved, sources.tableAt || (() => null))); continue; }
+    if (item.status === 'fitted') { out.push(...fittedRefusals(item, textAt, register.patterns || [], approved)); continue; }
     const texts = item.at.map((place) => ({ place, text: textAt(place) }));
     const missing = texts.filter((t) => t.text === null);
     for (const t of missing) out.push(`${item.id}: no text at ${t.place}`);
@@ -121,10 +128,70 @@ export function wordingRefusals(register, textAt, sources = {}) {
     const distinct = [...new Set(texts.map((t) => t.text))];
     if (distinct.length > 1) { out.push(`${item.id}: its places hold ${distinct.length} different texts`); continue; }
     const text = /** @type {string} */ (distinct[0]);
-    if (item.status !== 'approved') out.push(`${item.id}: a draft the owner has not approved: "${text}"`);
+    if (item.status === 'reused') out.push(...reusedRefusals(item, text, register.items, textAt));
+    else if (item.status !== 'approved') out.push(`${item.id}: a draft the owner has not approved: "${text}"`);
     else if (!item.approved || item.approved.text !== text) out.push(`${item.id}: changed since the owner approved it`);
   }
   return out;
+}
+
+/** A blank that says more than a name or a value: a sentence of its own. */
+const SENTENCE = /(?<!\b(?:Co|No|St))[.!?](?:$| [A-Z][a-z]+ [a-z])/;
+
+/**
+ * Whether a text is a pattern's words with a name or value in each blank.
+ * @param {WordingPattern} pattern
+ * @param {string} words
+ * @param {string} text
+ */
+function fits(pattern, words, text) {
+  /** @type {string[]} */
+  const names = [];
+  const shape = words.split(/(\{\w+\})/).map((part) => {
+    const name = /^\{(\w+)\}$/.exec(part)?.[1];
+    if (!name) return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    names.push(name);
+    const only = pattern.blanks?.[name];
+    return only ? `(${only.join('|')})` : '(.+)';
+  }).join('');
+  const found = new RegExp(`^${shape}$`).exec(text);
+  return Boolean(found && names.every((name, i) => name === 'passage' || !SENTENCE.test(String(found[i + 1]))));
+}
+
+/**
+ * Why data under a pattern stops the publish: a line that fits none of the approved patterns the item names.
+ * @param {WordingItem} item
+ * @param {(place: string) => string | null} textAt
+ * @param {WordingPattern[]} patterns
+ * @param {Map<string, string>} approved
+ * @returns {string[]}
+ */
+function fittedRefusals(item, textAt, patterns, approved) {
+  const named = item.fits || [];
+  const waiting = named.filter((id) => !approved.has(id));
+  if (!named.length || waiting.length) return [`${item.id}: ${named.length ? `waits for pattern ${waiting.join(', ')}` : 'names no pattern'}`];
+  const usable = patterns.filter((p) => named.includes(p.id));
+  return item.at.flatMap((place) => {
+    const text = textAt(place);
+    if (text === null) return [`${item.id}: no text at ${place}`];
+    return text.split('\n').filter((line) => !usable.some((p) => fits(p, String(approved.get(p.id)), line))).map((line) => `${item.id}: fits no approved pattern: "${line}"`);
+  });
+}
+
+/**
+ * Why a label said to be in use already stops the publish.
+ * @param {WordingItem} item
+ * @param {string} text
+ * @param {WordingItem[]} items
+ * @param {(place: string) => string | null} textAt
+ * @returns {string[]}
+ */
+function reusedRefusals(item, text, items, textAt) {
+  const from = String(item.from || '');
+  const source = from.startsWith('item:') ? items.find((i) => i.id === from.slice(5)) : null;
+  if (from.startsWith('item:') ? source?.status !== 'approved' : items.some((i) => i.at?.includes(from) && i.status !== 'approved')) return [`${item.id}: ${from || 'nothing'} is not approved`];
+  const used = source ? source.approved?.text : textAt(from);
+  return used === text ? [] : [`${item.id}: "${text}" is not the label at ${from}`];
 }
 
 /**

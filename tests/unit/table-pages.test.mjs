@@ -20,22 +20,22 @@ test('table pages: every page is as built, and links nothing the site does not s
 test('town councils: the counts the book prints', () => {
   assert.equal(councils.towns.length, 201);
   assert.equal(new Set(councils.towns.map((t) => `${t.town}|${t.county}`)).size, 201);
-  const kinds = councils.towns.flatMap((t) => t.periods.map((p) => p.kind || ''));
-  const count = (/** @type {RegExp} */ re) => kinds.filter((k) => re.test(k)).length;
-  assert.equal(count(/once an urban district council/), 49);
-  assert.equal(count(/once town commissioners/), 26);
-  assert.equal(count(/city council/i), 5, 'five cities in 2010');
-  const boroughs = councils.towns.filter((t) => t.periods.some((p) => /^Borough(,|$)/.test(p.kind || '')));
+  const periods = councils.towns.flatMap((t) => t.periods);
+  const count = (/** @type {string} */ kind, /** @type {string} */ earlier) => periods.filter((p) => p.kind === kind && p.earlier === earlier).length;
+  assert.equal(count('Town council', 'Urban district council'), 49);
+  assert.equal(count('Town council', 'Town commissioners'), 26);
+  assert.equal(periods.filter((p) => p.kind === 'City council').length, 5, 'five cities in 2010');
+  const boroughs = councils.towns.filter((t) => t.periods.some((p) => p.kind === 'Borough' || p.earlier === 'Borough'));
   assert.equal(boroughs.length, 117, 'the borough corporations of 1800');
 });
 
-test('town councils: a town of several councils spans its rows, and a note is one of the page\'s words', () => {
+test('town councils: a town of several councils spans its rows, and what another table gives is a row of its own', () => {
   const words = pageWords('pages.town_councils.');
-  const html = townCouncilsHtml({ source: {}, towns: [{ town: 'Kells <x>', county: 'Meath', page: '405', note: 'note_duleek', periods: [{ years: 'Middle Ages to 1840', kind: 'Borough' }, { years: '1840 to 2010 or later' }] }] }, words);
-  assert.match(html, /<th scope="row" rowspan="2">Kells &lt;x&gt;<br>/);
-  assert.match(html, /1840 to 2010 or later<\/td><td>Not given</);
-  assert.match(html, /<dt>Or later<\/dt><dd>Still a council in 2010, when the book ends<\/dd>/);
-  for (const t of councils.towns) if (t.note) assert.ok(words(t.note));
+  const html = townCouncilsHtml({ source: { citation: 'A book' }, alsoGiven: [{ town: 'Kells', source: 'Table 7', to: '1800' }], towns: [{ town: 'Kells <x>', county: 'Meath', page: '405', periods: [{ from: 'Middle Ages', to: '1840', kind: 'Borough' }, { from: '1840', to: '2010', orLater: true }] }] }, words);
+  assert.match(html, /<th scope="row" rowspan="2">Kells &lt;x&gt;<\/th>/);
+  assert.match(html, /<td>1840<\/td><td>2010 or later<\/td><td>Not given</);
+  assert.match(html, /<th scope="row">Kells<\/th><td>Table 7<\/td><td><\/td><td>1800<\/td><td><\/td>/);
+  for (const o of councils.alsoGiven) assert.ok(councils.towns.some((t) => t.town === o.town), o.town);
 });
 
 test('boundary commission: the divisions add up to the totals printed on page 146', () => {
@@ -59,4 +59,10 @@ test('boundary commission: people are Catholics and others together, and each to
   assert.equal(new Set(names).size, names.length);
   assert.equal(boundary.divisions.filter((d) => d.whole).length, 16);
   assert.deepEqual(boundary.divisions.filter((d) => d.notSettled).map((d) => d.division), ['Gardenhill']);
+});
+
+test('table pages: names and values hold no sentence, and only a passage of the report does', () => {
+  const values = (/** @type {unknown} */ v) => /** @type {string[]} */ (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(values) : []);
+  for (const v of values([councils.towns, councils.alsoGiven, boundary.divisions, boundary.places, boundary.alsoGiven, boundary.areas, boundary.catholicShare, boundary.reasons.map((r) => r.area)])) assert.doesNotMatch(v, /[.!?]$|(?<!\bCo)[.!?] [A-Z][a-z]+ [a-z]/, v);
+  for (const [file, html] of builtPages()) assert.match(html, /<title>([^<]+) - Civgraph<\/title>[\s\S]*<h1>\1<\/h1>/, file);
 });

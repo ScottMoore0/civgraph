@@ -6,7 +6,8 @@
   "title": "The Municipal Revolution in Ireland: A Handbook of Urban Government in Ireland since 1800",
   "publisher": "Irish Academic Press",
   "year": 2011,
-  "tables": "2, 4, 10 and 11"
+  "tables": "2, 4, 10 and 11",
+  "citation": "Matthew Potter, The Municipal Revolution in Ireland (Irish Academic Press, 2011), Tables 2, 4, 10 and 11"
  },
  "towns": [
   {
@@ -14,20 +15,25 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1665 to 1800",
+     "from": "1665",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1840s",
-     "kind": "Did not last"
+     "from": "1840s",
+     "to": "1840s",
+     "lasted": false
     },
     {
-     "years": "1855 to 1962",
+     "from": "1855",
+     "to": "1962",
      "kind": "Town commissioners"
     },
     {
-     "years": "1977 to 2010 or later",
-     "kind": "District council"
+     "from": "1977",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -37,12 +43,16 @@
    "county": "Louth",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1843 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1843",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -52,7 +62,7 @@
    "county": "Kerry",
    "periods": [
     {
-     "years": "Not known to 1840",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -63,8 +73,10 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -74,8 +86,11 @@
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1876 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1876",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -85,16 +100,20 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1833 to 1973",
+     "from": "1833",
+     "to": "1973",
      "kind": "Urban district council"
     },
     {
-     "years": "1994 to 2010 or later",
-     "kind": "District council"
+     "from": "1994",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -104,7 +123,8 @@
    "county": "Limerick",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -115,7 +135,8 @@
    "county": "Meath",
    "periods": [
     {
-     "years": "Middle Ages to 1800",
+     "from": "Middle Ages",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -126,7 +147,8 @@
    "county": "Galway",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -137,12 +159,16 @@
    "county": "Westmeath/Roscommon",
    "periods": [
     {
-     "years": "1607 to 1840",
+     "from": "1607",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -152,12 +178,16 @@
    "county": "Kildare",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1842 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1842",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -167,7 +197,8 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -178,11 +209,13 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "Early 1850s",
-     "kind": "Did not last"
+     "from": "Early 1850s",
+     "to": "Early 1850s",
+     "lasted": false
     },
     {
-     "years": "1854 to 1959",
+     "from": "1854",
+     "to": "1959",
      "kind": "Town commissioners"
     }
    ],
@@ -193,12 +226,16 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1837 to 1838",
-     "kind": "Did not last"
+     "from": "1837",
+     "to": "1838",
+     "lasted": false
     },
     {
-     "years": "1860 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1860",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -208,8 +245,11 @@
    "county": "Mayo",
    "periods": [
     {
-     "years": "1855 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1855",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -219,7 +259,8 @@
    "county": "Laois (Queen's County)",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -230,8 +271,11 @@
    "county": "Galway",
    "periods": [
     {
-     "years": "1841 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1841",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -241,8 +285,11 @@
    "county": "Monaghan",
    "periods": [
     {
-     "years": "1870 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1870",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -252,19 +299,20 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1920 to 1973",
+     "from": "1920",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
-   "page": "403",
-   "note": "note_ballycastle"
+   "page": "403"
   },
   {
    "town": "Ballyclare",
    "county": "Antrim",
    "periods": [
     {
-     "years": "1904 to 1973",
+     "from": "1904",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -275,12 +323,15 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1837 to 1973",
+     "from": "1837",
+     "to": "1973",
      "kind": "Borough council"
     },
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -290,12 +341,15 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1845 to 1973",
+     "from": "1845",
+     "to": "1973",
      "kind": "Urban district council"
     },
     {
-     "years": "1977 to 2010 or later",
-     "kind": "District council"
+     "from": "1977",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -305,12 +359,16 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1841 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1841",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -320,7 +378,8 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -331,7 +390,8 @@
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1664 to 1840",
+     "from": "1664",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -342,7 +402,8 @@
    "county": "Offaly (King's County)",
    "periods": [
     {
-     "years": "1629 to 1800",
+     "from": "1629",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -353,7 +414,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1828 to 1973",
+     "from": "1828",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -364,12 +426,16 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1835 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1835",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -379,11 +445,13 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1864 to 1973",
+     "from": "1864",
+     "to": "1973",
      "kind": "Borough council"
     }
    ],
@@ -394,7 +462,7 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -405,8 +473,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1896 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1896",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -416,12 +487,16 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1613 to 1973",
-     "kind": "Borough, then county borough council"
+     "from": "1613",
+     "to": "1973",
+     "kind": "County borough council",
+     "earlier": "Borough"
     },
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -431,12 +506,16 @@
    "county": "Cavan",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1841 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1841",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -446,8 +525,11 @@
    "county": "Offaly (King's County)",
    "periods": [
     {
-     "years": "1852 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1852",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "403"
@@ -457,7 +539,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1860 to 1930"
+     "from": "1860",
+     "to": "1930"
     }
    ],
    "page": "403"
@@ -467,7 +550,8 @@
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1670 to 1800",
+     "from": "1670",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -478,12 +562,16 @@
    "county": "Roscommon",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1867 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1867",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -493,8 +581,11 @@
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1857 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1857",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -504,8 +595,11 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1914 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1914",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -515,8 +609,11 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1914 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1914",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -526,8 +623,9 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "1850s",
-     "kind": "Did not last"
+     "from": "1850s",
+     "to": "1850s",
+     "lasted": false
     }
    ],
    "page": "404"
@@ -537,11 +635,13 @@
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 1940"
+     "from": "1840",
+     "to": "1940"
     }
    ],
    "page": "404"
@@ -551,7 +651,8 @@
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1629 to 1800",
+     "from": "1629",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -562,7 +663,8 @@
    "county": "Louth",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -573,16 +675,21 @@
    "county": "Carlow",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1843 to 1845",
-     "kind": "Did not last"
+     "from": "1843",
+     "to": "1845",
+     "lasted": false
     },
     {
-     "years": "1853 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1853",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -592,7 +699,8 @@
    "county": "Leitrim",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -603,8 +711,11 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "1836 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1836",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -614,16 +725,20 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1843 to 1973",
+     "from": "1843",
+     "to": "1973",
      "kind": "Borough council"
     },
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -633,8 +748,11 @@
    "county": "Monaghan",
    "periods": [
     {
-     "years": "1859 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1859",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -644,12 +762,16 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -659,16 +781,21 @@
    "county": "Mayo",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1830 to 1832",
-     "kind": "Did not last"
+     "from": "1830",
+     "to": "1832",
+     "lasted": false
     },
     {
-     "years": "1863 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1863",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -678,8 +805,11 @@
    "county": "Monaghan",
    "periods": [
     {
-     "years": "1853 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1853",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -689,7 +819,8 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1676 to 1840",
+     "from": "1676",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -700,24 +831,29 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1977 to 2010 or later",
-     "kind": "District council"
+     "from": "1977",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
-   "page": "404",
-   "note": "note_castlereagh"
+   "page": "404"
   },
   {
    "town": "Cavan",
    "county": "Cavan",
    "periods": [
     {
-     "years": "1611 to 1840",
+     "from": "1611",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -727,7 +863,8 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -738,12 +875,14 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1673 to 1840",
+     "from": "1673",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840s",
-     "kind": "Did not last"
+     "from": "1840s",
+     "to": "1840s",
+     "lasted": false
     }
    ],
    "page": "404"
@@ -753,7 +892,7 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -764,12 +903,16 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -779,8 +922,11 @@
    "county": "Monaghan",
    "periods": [
     {
-     "years": "1856 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1856",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -790,8 +936,11 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then borough council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "Borough council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -801,7 +950,7 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -812,7 +961,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1869 to 1900"
+     "from": "1869",
+     "to": "1900"
     }
    ],
    "page": "404"
@@ -822,8 +972,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1859 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1859",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -833,16 +986,20 @@
    "county": "Derry/Londonderry",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1828 to 1973",
+     "from": "1828",
+     "to": "1973",
      "kind": "Borough council"
     },
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -852,7 +1009,8 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "1855 to 1973",
+     "from": "1855",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -863,8 +1021,11 @@
    "county": "Cavan",
    "periods": [
     {
-     "years": "1856 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1856",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -874,8 +1035,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then city council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "City council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -885,8 +1049,10 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -896,7 +1062,8 @@
    "county": "Offaly (King's County)",
    "periods": [
     {
-     "years": "1571 to 1800",
+     "from": "1571",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -907,7 +1074,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1863 to 1930"
+     "from": "1863",
+     "to": "1930"
     }
    ],
    "page": "404"
@@ -917,12 +1085,16 @@
    "county": "Derry/Londonderry",
    "periods": [
     {
-     "years": "1604 to 1973",
-     "kind": "Borough, then county borough council"
+     "from": "1604",
+     "to": "1973",
+     "kind": "County borough council",
+     "earlier": "Borough"
     },
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "404"
@@ -932,7 +1104,8 @@
    "county": "Kerry",
    "periods": [
     {
-     "years": "1607 to 1840",
+     "from": "1607",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -943,7 +1116,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1904 to 1973",
+     "from": "1904",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -954,7 +1128,8 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -965,7 +1140,8 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1640 to 1800",
+     "from": "1640",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -976,11 +1152,13 @@
    "county": "Down",
    "periods": [
     {
-     "years": "Middle Ages to 1800",
+     "from": "Middle Ages",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1829 to 1973",
+     "from": "1829",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -991,8 +1169,11 @@
    "county": "Louth",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then borough council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "Borough council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1002,7 +1183,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1837 to 1973",
+     "from": "1837",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -1013,7 +1195,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1878 to 1900"
+     "from": "1878",
+     "to": "1900"
     }
    ],
    "page": "405"
@@ -1023,8 +1206,11 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then city council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "City council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1034,22 +1220,24 @@
    "county": "Meath",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
-   "page": "405",
-   "note": "note_duleek"
+   "page": "405"
   },
   {
    "town": "Dun Laoghaire (Kingstown)",
    "county": "Dublin",
    "periods": [
     {
-     "years": "1834 to 1930"
+     "from": "1834",
+     "to": "1930"
     },
     {
-     "years": "1930 to 1993"
+     "from": "1930",
+     "to": "1993"
     }
    ],
    "page": "405"
@@ -1059,12 +1247,16 @@
    "county": "Louth",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1832 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1832",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1074,16 +1266,20 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1834 to 1973",
+     "from": "1834",
+     "to": "1973",
      "kind": "Urban district council"
     },
     {
-     "years": "1999 to 2010 or later",
-     "kind": "District council"
+     "from": "1999",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1093,12 +1289,16 @@
    "county": "Waterford",
    "periods": [
     {
-     "years": "Middle Ages to 1800",
+     "from": "Middle Ages",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1855 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1855",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1108,7 +1308,8 @@
    "county": "Louth",
    "periods": [
     {
-     "years": "1679 to 1800",
+     "from": "1679",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1119,8 +1320,11 @@
    "county": "Offaly (King's County)",
    "periods": [
     {
-     "years": "1903 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1903",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1130,12 +1334,16 @@
    "county": "Clare",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1842 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1842",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1145,12 +1353,16 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1851 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1851",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1160,11 +1372,13 @@
    "county": "Fermanagh",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1846 to 1973",
+     "from": "1846",
+     "to": "1973",
      "kind": "Borough council"
     }
    ],
@@ -1175,8 +1389,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1808 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1808",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1186,11 +1403,13 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 1936"
+     "from": "1840",
+     "to": "1936"
     }
    ],
    "page": "405"
@@ -1200,7 +1419,8 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1211,7 +1431,7 @@
    "county": "Westmeath",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1222,12 +1442,15 @@
    "county": "Galway",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1836 to 2010 or later",
-     "kind": "City council"
+     "from": "1836",
+     "to": "2010",
+     "kind": "City council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1237,7 +1460,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1859 to 1959",
+     "from": "1859",
+     "to": "1959",
      "kind": "Town commissioners"
     }
    ],
@@ -1248,12 +1472,16 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "1620 to 1840",
+     "from": "1620",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1859 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1859",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1263,7 +1491,8 @@
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "Middle Ages to 1800",
+     "from": "Middle Ages",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1274,12 +1503,16 @@
    "county": "Longford",
    "periods": [
     {
-     "years": "1679 to 1800",
+     "from": "1679",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1885 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1885",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1289,8 +1522,11 @@
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1984 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1984",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1300,7 +1536,8 @@
    "county": "Kildare",
    "periods": [
     {
-     "years": "1684 to 1800",
+     "from": "1684",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1311,7 +1548,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1662 to 1840",
+     "from": "1662",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1322,7 +1560,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1852 to 1973",
+     "from": "1852",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -1333,7 +1572,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1917 to 1940"
+     "from": "1917",
+     "to": "1940"
     }
    ],
    "page": "405"
@@ -1343,7 +1583,7 @@
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "Not known to 1840",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1354,7 +1594,8 @@
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1365,7 +1606,8 @@
    "county": "Leitrim",
    "periods": [
     {
-     "years": "1622 to 1800",
+     "from": "1622",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1376,7 +1618,8 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1862 to 1973",
+     "from": "1862",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -1387,12 +1630,16 @@
    "county": "Meath",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1402,7 +1649,8 @@
    "county": "Westmeath",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1413,7 +1661,7 @@
    "county": "Kildare",
    "periods": [
     {
-     "years": "Not known to 1840",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1424,8 +1672,11 @@
    "county": "Clare",
    "periods": [
     {
-     "years": "1901 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1901",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1435,20 +1686,23 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1936 to 1973",
+     "from": "1936",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
-   "page": "405",
-   "note": "note_kilkeel"
+   "page": "405"
   },
   {
    "town": "Kilkenny",
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then borough council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "Borough council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "405"
@@ -1458,8 +1712,11 @@
    "county": "Kerry",
    "periods": [
     {
-     "years": "1859 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1859",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1469,7 +1726,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1480,7 +1738,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1866 to 1930"
+     "from": "1866",
+     "to": "1930"
     }
    ],
    "page": "406"
@@ -1490,7 +1749,8 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1616 to 1800",
+     "from": "1616",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1501,7 +1761,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1867 to 1900"
+     "from": "1867",
+     "to": "1900"
     }
    ],
    "page": "406"
@@ -1511,12 +1772,14 @@
    "county": "Limerick",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1841",
-     "kind": "Did not last"
+     "from": "1841",
+     "to": "1841",
+     "lasted": false
     }
    ],
    "page": "406"
@@ -1526,8 +1789,11 @@
    "county": "Clare",
    "periods": [
     {
-     "years": "1885 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1885",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1537,12 +1803,16 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1552,7 +1822,7 @@
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1563,7 +1833,8 @@
    "county": "Longford",
    "periods": [
     {
-     "years": "1642 to 1800",
+     "from": "1642",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1574,12 +1845,15 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1845 to 1973",
+     "from": "1845",
+     "to": "1973",
      "kind": "Borough council"
     },
     {
-     "years": "1973 to 2010 or later",
-     "kind": "District council"
+     "from": "1973",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1589,8 +1863,11 @@
    "county": "Kildare",
    "periods": [
     {
-     "years": "1988 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1988",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1600,8 +1877,11 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1856 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1856",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1611,7 +1891,8 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -1622,20 +1903,25 @@
    "county": "Derry/Londonderry",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1828 to 1831",
-     "kind": "Did not last"
+     "from": "1828",
+     "to": "1831",
+     "lasted": false
     },
     {
-     "years": "1846 to 1973",
+     "from": "1846",
+     "to": "1973",
      "kind": "Urban district council"
     },
     {
-     "years": "1989 to 2010 or later",
-     "kind": "District council"
+     "from": "1989",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1645,8 +1931,11 @@
    "county": "Limerick",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then city council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "City council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1656,16 +1945,20 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1661 to 1800",
+     "from": "1661",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1837 to 1973",
+     "from": "1837",
+     "to": "1973",
      "kind": "Borough council"
     },
     {
-     "years": "1977 to 2010 or later",
-     "kind": "District council"
+     "from": "1977",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1675,12 +1968,16 @@
    "county": "Waterford",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1854 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1854",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1690,8 +1987,11 @@
    "county": "Kerry",
    "periods": [
     {
-     "years": "1882 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1882",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1701,16 +2001,21 @@
    "county": "Longford",
    "periods": [
     {
-     "years": "1669 to 1840",
+     "from": "1669",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1828 to 1830s",
-     "kind": "Did not last"
+     "from": "1828",
+     "to": "1830s",
+     "lasted": false
     },
     {
-     "years": "1855 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1855",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1720,8 +2025,11 @@
    "county": "Galway",
    "periods": [
     {
-     "years": "1841 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1841",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1731,7 +2039,8 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1839 to 1973",
+     "from": "1839",
+     "to": "1973",
      "kind": "Borough council"
     }
    ],
@@ -1742,8 +2051,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1902 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1902",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1753,12 +2065,16 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1841 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1841",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1768,12 +2084,16 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1671 to 1840",
+     "from": "1671",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1857 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1857",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1783,8 +2103,9 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1840s",
-     "kind": "Did not last"
+     "from": "1840s",
+     "to": "1840s",
+     "lasted": false
     }
    ],
    "page": "406"
@@ -1794,12 +2115,16 @@
    "county": "Monaghan",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1837 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1837",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1809,8 +2134,11 @@
    "county": "Laois (Queen's County)",
    "periods": [
     {
-     "years": "1858 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1858",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1820,8 +2148,9 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "1844 to 1850s",
-     "kind": "Did not last"
+     "from": "1844",
+     "to": "1850s",
+     "lasted": false
     }
    ],
    "page": "406"
@@ -1831,8 +2160,11 @@
    "county": "Carlow",
    "periods": [
     {
-     "years": "1858 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1858",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1842,12 +2174,16 @@
    "county": "Westmeath",
    "periods": [
     {
-     "years": "1674 to 1800",
+     "from": "1674",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1856 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1856",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1857,12 +2193,16 @@
    "county": "Kildare",
    "periods": [
     {
-     "years": "1570 to 1840",
+     "from": "1570",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1855 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1855",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1872,16 +2212,21 @@
    "county": "Meath",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 1843",
-     "kind": "Did not last"
+     "from": "1840",
+     "to": "1843",
+     "lasted": false
     },
     {
-     "years": "1855 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1855",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1891,8 +2236,11 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "1839 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1839",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1902,16 +2250,21 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 1841",
-     "kind": "Did not last"
+     "from": "1840",
+     "to": "1841",
+     "lasted": false
     },
     {
-     "years": "1843 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1843",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -1921,8 +2274,11 @@
    "county": "Kildare",
    "periods": [
     {
-     "years": "1865 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1865",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "406"
@@ -1932,7 +2288,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1904 to 1973",
+     "from": "1904",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -1943,7 +2300,8 @@
    "county": "Limerick",
    "periods": [
     {
-     "years": "1900 to 1941"
+     "from": "1900",
+     "to": "1941"
     }
    ],
    "page": "407"
@@ -1953,7 +2311,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -1964,16 +2323,20 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1828 to 1973",
+     "from": "1828",
+     "to": "1973",
      "kind": "Urban district council"
     },
     {
-     "years": "2002 to 2010 or later",
-     "kind": "District council"
+     "from": "2002",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -1983,12 +2346,15 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1958 to 1973",
+     "from": "1958",
+     "to": "1973",
      "kind": "Urban district council"
     },
     {
-     "years": "1977 to 2010 or later",
-     "kind": "District council"
+     "from": "1977",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -1998,11 +2364,13 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1842 to 1973",
+     "from": "1842",
+     "to": "1973",
      "kind": "Borough council"
     }
    ],
@@ -2013,8 +2381,10 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1981 to 2010 or later",
-     "kind": "District council"
+     "from": "1981",
+     "to": "2010",
+     "kind": "District council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2024,7 +2394,7 @@
    "county": "Carlow",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2035,7 +2405,8 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "1845 to 1973",
+     "from": "1845",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -2046,8 +2417,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1920 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1920",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2057,7 +2431,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1863 to 1930"
+     "from": "1863",
+     "to": "1930"
     }
    ],
    "page": "407"
@@ -2067,7 +2442,8 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1828 to 1973",
+     "from": "1828",
+     "to": "1973",
      "kind": "Borough council"
     }
    ],
@@ -2078,7 +2454,8 @@
    "county": "Offaly (King's County) and Laois (Queen's County)",
    "periods": [
     {
-     "years": "1668 to 1840",
+     "from": "1668",
+     "to": "1840",
      "kind": "Borough"
     }
    ],
@@ -2089,16 +2466,21 @@
    "county": "Laois (Queen's County)",
    "periods": [
     {
-     "years": "1571 to 1840",
+     "from": "1571",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840",
-     "kind": "Did not last"
+     "from": "1840",
+     "to": "1840",
+     "lasted": false
     },
     {
-     "years": "1854 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1854",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2108,7 +2490,8 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1892 to 1973",
+     "from": "1892",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -2119,19 +2502,20 @@
    "county": "Derry/Londonderry",
    "periods": [
     {
-     "years": "1914 to 1973",
+     "from": "1914",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
-   "page": "407",
-   "note": "note_portstewart"
+   "page": "407"
   },
   {
    "town": "Randalstown",
    "county": "Antrim",
    "periods": [
     {
-     "years": "1685 to 1800",
+     "from": "1685",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2142,7 +2526,8 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1682 to 1800",
+     "from": "1682",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2153,7 +2538,8 @@
    "county": "Limerick",
    "periods": [
     {
-     "years": "1856 to 1926"
+     "from": "1856",
+     "to": "1926"
     }
    ],
    "page": "407"
@@ -2163,7 +2549,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "1847 to 1930"
+     "from": "1847",
+     "to": "1930"
     }
    ],
    "page": "407"
@@ -2173,7 +2560,7 @@
    "county": "Meath",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2184,15 +2571,18 @@
    "county": "Roscommon",
    "periods": [
     {
-     "years": "Middle Ages",
+     "from": "Middle Ages",
+     "to": "Middle Ages",
      "kind": "Borough"
     },
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     },
     {
-     "years": "1837 to 1927"
+     "from": "1837",
+     "to": "1927"
     }
    ],
    "page": "407"
@@ -2202,8 +2592,11 @@
    "county": "Clare",
    "periods": [
     {
-     "years": "1982 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1982",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2213,8 +2606,11 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "1861 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1861",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2224,8 +2620,11 @@
    "county": "Sligo",
    "periods": [
     {
-     "years": "1613 to 2010 or later",
-     "kind": "Borough, then borough council"
+     "from": "1613",
+     "to": "2010",
+     "kind": "Borough council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2235,7 +2634,8 @@
    "county": "Donegal",
    "periods": [
     {
-     "years": "1618 to 1800",
+     "from": "1618",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2246,7 +2646,8 @@
    "county": "Longford",
    "periods": [
     {
-     "years": "1628 to 1800",
+     "from": "1628",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2257,11 +2658,13 @@
    "county": "Tyrone",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1829 to 1973",
+     "from": "1829",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -2272,7 +2675,8 @@
    "county": "Dublin",
    "periods": [
     {
-     "years": "Middle Ages to 1800",
+     "from": "Middle Ages",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2283,7 +2687,7 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "Not known to 1800",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2294,7 +2698,8 @@
    "county": "Waterford",
    "periods": [
     {
-     "years": "1613 to 1800",
+     "from": "1613",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2305,7 +2710,8 @@
    "county": "Armagh",
    "periods": [
     {
-     "years": "1834 to 1973",
+     "from": "1834",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -2316,8 +2722,11 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "1860 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1860",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2327,12 +2736,14 @@
    "county": "Kilkenny",
    "periods": [
     {
-     "years": "16th century to 1840",
+     "from": "16th century",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 1841",
-     "kind": "Did not last"
+     "from": "1840",
+     "to": "1841",
+     "lasted": false
     }
    ],
    "page": "407"
@@ -2342,8 +2753,11 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "1861 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1861",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2353,8 +2767,11 @@
    "county": "Tipperary",
    "periods": [
     {
-     "years": "1834 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1834",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2364,12 +2781,16 @@
    "county": "Kerry",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2379,8 +2800,11 @@
    "county": "Waterford",
    "periods": [
     {
-     "years": "1948 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1948",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2390,12 +2814,16 @@
    "county": "Meath",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1840 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1840",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2405,12 +2833,16 @@
    "county": "Galway",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1843 to 2010 or later",
-     "kind": "Town council, once town commissioners"
+     "from": "1843",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Town commissioners",
+     "orLater": true
     }
    ],
    "page": "407"
@@ -2420,8 +2852,11 @@
    "county": "Offaly (King's County)",
    "periods": [
     {
-     "years": "1860 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1860",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "408"
@@ -2431,8 +2866,9 @@
    "county": "Carlow",
    "periods": [
     {
-     "years": "1902",
-     "kind": "Did not last"
+     "from": "1902",
+     "to": "1902",
+     "lasted": false
     }
    ],
    "page": "408"
@@ -2442,7 +2878,8 @@
    "county": "Roscommon",
    "periods": [
     {
-     "years": "1663 to 1800",
+     "from": "1663",
+     "to": "1800",
      "kind": "Borough"
     }
    ],
@@ -2453,7 +2890,8 @@
    "county": "Down",
    "periods": [
     {
-     "years": "1882 to 1973",
+     "from": "1882",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
@@ -2464,8 +2902,11 @@
    "county": "Waterford",
    "periods": [
     {
-     "years": "Middle Ages to 2010 or later",
-     "kind": "Borough, then city council"
+     "from": "Middle Ages",
+     "to": "2010",
+     "kind": "City council",
+     "earlier": "Borough",
+     "orLater": true
     }
    ],
    "page": "408"
@@ -2475,8 +2916,11 @@
    "county": "Mayo",
    "periods": [
     {
-     "years": "1853 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1853",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "408"
@@ -2486,12 +2930,15 @@
    "county": "Wexford",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1846 to 2010 or later",
-     "kind": "Borough council"
+     "from": "1846",
+     "to": "2010",
+     "kind": "Borough council",
+     "orLater": true
     }
    ],
    "page": "408"
@@ -2501,28 +2948,33 @@
    "county": "Antrim",
    "periods": [
     {
-     "years": "1946 to 1973",
+     "from": "1946",
+     "to": "1973",
      "kind": "Urban district council"
     }
    ],
-   "page": "408",
-   "note": "note_whitehead"
+   "page": "408"
   },
   {
    "town": "Wicklow",
    "county": "Wicklow",
    "periods": [
     {
-     "years": "1613 to 1840",
+     "from": "1613",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1836",
-     "kind": "Did not last"
+     "from": "1836",
+     "to": "1836",
+     "lasted": false
     },
     {
-     "years": "1841 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1841",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "408"
@@ -2532,15 +2984,67 @@
    "county": "Cork",
    "periods": [
     {
-     "years": "Middle Ages to 1840",
+     "from": "Middle Ages",
+     "to": "1840",
      "kind": "Borough"
     },
     {
-     "years": "1830 to 2010 or later",
-     "kind": "Town council, once an urban district council"
+     "from": "1830",
+     "to": "2010",
+     "kind": "Town council",
+     "earlier": "Urban district council",
+     "orLater": true
     }
    ],
    "page": "408"
+  }
+ ],
+ "alsoGiven": [
+  {
+   "town": "Ballycastle",
+   "source": "1926 census",
+   "from": "1 April 1921",
+   "kind": "Urban district council"
+  },
+  {
+   "town": "Castlereagh",
+   "source": "Table 9",
+   "from": "1973"
+  },
+  {
+   "town": "Duleek",
+   "source": "Table 7",
+   "to": "1800"
+  },
+  {
+   "town": "Kilkeel",
+   "source": "Census reports",
+   "from": "1934",
+   "kind": "Town"
+  },
+  {
+   "town": "Kilkeel",
+   "source": "Census reports",
+   "from": "1937",
+   "kind": "Urban district council"
+  },
+  {
+   "town": "Portstewart",
+   "source": "1926 census",
+   "from": "1 April 1916",
+   "kind": "Urban district council"
+  },
+  {
+   "town": "Whitehead",
+   "source": "Census reports",
+   "from": "1925",
+   "kind": "Town"
+  },
+  {
+   "town": "Whitehead",
+   "source": "Census reports",
+   "from": "1927",
+   "kind": "Urban district council"
   }
  ]
 }

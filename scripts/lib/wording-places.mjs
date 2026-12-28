@@ -5,13 +5,9 @@
  * packages/core/src/owner-wording.mjs). A place that covers several texts gives them a line each, and
  * a "forms" place gives each wording once, its numbers as {n}. Unit test wording-places.test.mjs.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-/** @typedef {{ title?: string }} Source */
-
-/** The words in the brackets that end a source's title, its numbers as {n}: "(electorate {n})". */
-const TITLE_WORDS = /\(([^()]*[a-z]{3}[^()]*(?:\([^()]*\)[^()]*)*)\)$/;
 /** @param {string} text */
 const form = (text) => text.replace(/\d+(?:,\d{3})*/g, '{n}');
 /** @param {Iterable<string>} texts @returns {string | null} */
@@ -41,13 +37,6 @@ export function wordingPlaces(root) {
     if (!read.has(file)) read.set(file, existsSync(full) ? JSON.parse(readFileSync(full, 'utf8')) : null);
     return read.get(file);
   };
-  const contests = 'data/elections-source/data/elections';
-  /** @param {string} body @returns {any[]} every contest file of a body */
-  const contestsOf = (body) => readdirSync(path.join(root, contests, body)).flatMap((date) => readdirSync(path.join(root, contests, body, date))
-    .filter((f) => f.endsWith('.json') && f !== '_index.json').map((f) => json(`${contests}/${body}/${date}/${f}`)));
-  /** @param {(Source | undefined)[]} sources */
-  const titleForms = (sources) => lines(sources.flatMap((s) => { const m = TITLE_WORDS.exec(s?.title || ''); return m ? [form(String(m[1]))] : []; }));
-
   /** @type {Record<string, (rest: string[]) => string | null>} */
   const kinds = {
     'page-meta': ([page, field]) => {
@@ -67,10 +56,6 @@ export function wordingPlaces(root) {
     'tenure-text': ([file, field]) => lines((json(`data/offices/tenures/${file}.json`)?.tenures || []).flatMap((/** @type {any} */ t) => [t, ...(t.citations || [])].map((x) => x[String(field)]).filter(Boolean))),
     'person-fact': ([file, batch]) => lines(Object.values(json(`data/elections/persons/reference-${file}.json`)?.people || {}).flat()
       .filter((/** @type {any} */ f) => String(f.source?.fact || '').endsWith(`@${batch}`)).map((/** @type {any} */ f) => String(f.value))),
-    'contest-note': ([contest, label]) => json(`${contests}/${contest}.json`)?.noteFields?.find((/** @type {string[]} */ n) => n[0] === label)?.[1] ?? null,
-    'contest-source-forms': ([body]) => titleForms(contestsOf(String(body)).flatMap((c) => [c.source, ...(c.sources || [])])),
-    'fix-source-forms': ([batch]) => titleForms((json('data/elections/corrections/source-checked-fixes.json')?.records || [])
-      .filter((/** @type {any} */ r) => r.batch === batch || r.alsoBatches?.includes(batch)).flatMap((/** @type {any} */ r) => [r.source, ...(r.additionalSources || [])])),
   };
   return (place) => {
     const [kind, ...rest] = place.split(':');

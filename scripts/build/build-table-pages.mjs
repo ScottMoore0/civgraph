@@ -11,7 +11,7 @@
  *   <!-- /table-page:body -->
  *
  * which this fills from data/tables/<name>.json (scripts/lib/table-pages-html.mjs). The page's own
- * words are keyed lines of data/i18n/strings/pages.txt (pages.<page>.*), drafts in
+ * words, its description among them, are keyed lines of data/i18n/strings/pages.txt (pages.<page>.*), drafts in
  * data/owner-wording.json until the owner approves them.
  *
  *   node scripts/build/build-table-pages.mjs           rewrite the regions
@@ -55,8 +55,12 @@ export function builtPages() {
     const page = readFileSync(path.join(ROOT, file), 'utf8');
     if (!REGION.test(page)) throw new Error(`${file} has no <!-- table-page:body --> region`);
     const eol = page.includes('\r\n') ? '\r\n' : '\n';
-    const body = html(JSON.parse(readFileSync(path.join(ROOT, 'data/tables', `${name}.json`), 'utf8')), pageWords(words));
-    return [file, page, page.replace(REGION, (_, open, close) => `${open}\n${body}\n${close}`.replace(/\n/g, eol))];
+    const data = JSON.parse(readFileSync(path.join(ROOT, 'data/tables', `${name}.json`), 'utf8'));
+    const word = pageWords(words);
+    // The head's description, for search engines and shared links, is a keyed line too.
+    const about = word('description', { n: data.towns?.length ?? '' }).replace(/"/g, '&quot;');
+    const head = page.replace(/(<meta (?:name|property)=\S*description\S* content=.)[^"]*/g, (_, open) => `${open}${about}`);
+    return [file, page, head.replace(REGION, (_, open, close) => `${open}\n${html(data, word)}\n${close}`.replace(/\n/g, eol))];
   });
 }
 

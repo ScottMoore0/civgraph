@@ -29,6 +29,34 @@ test('a draft, a changed text, places that differ and a missing place each refus
   assert.deepEqual(wordingList({ schemaVersion: 1, items: [{ id: 'draft', status: 'draft', at: ['i18n:a'] }] }, textAt), [{ id: 'draft', status: 'draft', at: ['i18n:a'], text: 'One.' }]);
 });
 
+test('data under a pattern: every line must fit an approved pattern, no blank may hold a sentence, and a listed blank takes only its words', () => {
+  const lines = new Map([['p:ok', 'Labour Party spokesperson on Marine\nA & B junior spokesperson on Co. Mayo, islands'], ['p:other', 'Labour Party speaker on Marine'], ['p:sentence', 'X spokesperson on Marine. He was good'], ['p:quote', 'Killeter | He said so. Then he left.']]);
+  const at = (/** @type {string} */ place) => lines.get(place) ?? null;
+  const words = '{party} {post} on {subject}';
+  /** @param {string} status @param {string} place @param {string[]} [fits] */
+  const run = (status, place, fits = ['s']) => wordingRefusals({ schemaVersion: 1, patterns: [
+    /** @type {any} */ ({ id: 's', status, words, blanks: { post: ['spokesperson', 'junior spokesperson'] }, ...(status === 'approved' ? { approved: { on: '2026-12-28', text: words } } : {}) }),
+    { id: 'q', status: 'approved', words: '{area} | {passage}', approved: { on: '2026-12-28', text: '{area} | {passage}' } },
+  ], items: [{ id: 'x', status: 'fitted', at: [place], fits }] }, at);
+  assert.deepEqual(run('approved', 'p:ok'), []);
+  assert.deepEqual(run('draft', 'p:ok'), [`pattern s: a draft the owner has not approved: "${words}"`, 'x: waits for pattern s']);
+  assert.deepEqual(run('approved', 'p:other'), ['x: fits no approved pattern: "Labour Party speaker on Marine"']);
+  assert.equal(run('approved', 'p:sentence').length, 1);
+  assert.deepEqual(run('approved', 'p:quote', ['q']), []);
+  assert.deepEqual(run('approved', 'p:none'), ['x: no text at p:none']);
+  assert.deepEqual(run('approved', 'p:ok', []), ['x: names no pattern']);
+});
+
+test('a label in use already passes only while it is the label it says, and no draft holds that one', () => {
+  /** @param {string} from @param {any} [other] */
+  const run = (from, other = { id: 'two', status: 'approved', at: ['i18n:b'], approved: { on: '2026-12-23', text: 'Two.' } }) => wordingRefusals({ schemaVersion: 1, items: [other, { id: 'x', status: 'reused', at: ['data-entry:x:legendNote'], from }] }, textAt);
+  assert.deepEqual(run('item:two'), []);
+  assert.deepEqual(run('i18n:b'), []);
+  assert.deepEqual(run('i18n:a'), ['x: "Two." is not the label at i18n:a']);
+  assert.deepEqual(run('item:none'), ['x: item:none is not approved']);
+  assert.equal(run('i18n:b', { id: 'two', status: 'draft', at: ['i18n:b'] }).length, 2);
+});
+
 test('the register finds every place it names, and refuses the publish while the w62 drafts wait', () => {
   const register = JSON.parse(readFileSync(new URL('../../data/owner-wording.json', import.meta.url), 'utf8'));
   assert.ok(register.items.length >= 11);

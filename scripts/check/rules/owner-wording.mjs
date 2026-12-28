@@ -28,10 +28,12 @@ const register = /** @type {import('@civgraph/core/owner-wording.mjs').WordingRe
 
 /** @type {Map<string, string>} every keyed line's English, across the string files */
 const keyed = new Map();
+/** @type {Set<string>} the English of every other line */
+const unkeyed = new Set();
 const stringsDir = path.join(ROOT, 'data/i18n/strings');
 for (const file of readdirSync(stringsDir).filter((f) => f.endsWith('.txt'))) {
   const { rows } = parseStringFile(readFileSync(path.join(stringsDir, file), 'utf8'), { where: file, languages: ['en', 'ga', 'sco'], source: 'en' });
-  for (const row of rows) if (row.key) keyed.set(row.key, row.text['en'] || '');
+  for (const row of rows) if (row.key) keyed.set(row.key, row.text['en'] || ''); else if (row.text['en']) unkeyed.add(row.text['en']);
 }
 /** @type {Map<string, Record<string, unknown>>} every statistic by id */
 const entries = new Map();
@@ -58,6 +60,7 @@ const morePlaces = wordingPlaces(ROOT);
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
   if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
+  if (kind === 'i18n-line') return unkeyed.has(rest.join(':')) ? rest.join(':') : null;
   if (kind === 'row-facts') return rowFactsText(rowFacts[rest.join(':')]);
   if (kind === 'electorate-note') {
     const value = electorateNotes.get(String(rest[0]))?.[String(rest[1])];
