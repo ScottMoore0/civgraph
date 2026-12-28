@@ -12,7 +12,7 @@ import { mapSourcesHtml } from '@civgraph/map/catalogue/view-maps.js';
 /** @param {string} rel */
 const read = (rel) => JSON.parse(readFileSync(rel, 'utf8'));
 /** @type {Record<string, string[]>} */
-const BEFORE = read('tests/unit/fixtures/map-credits-2026-12-28.json');
+const BEFORE = JSON.parse(readFileSync(new URL('fixtures/map-credits-2026-12-28.json', import.meta.url), 'utf8'));
 const maps = new Map(read('data/database/maps.json').maps.map((/** @type {{ id: string }} */ m) => [m.id, m]));
 const catalogue = read('data/catalogue/catalogue.json').maps;
 const about = read('data/catalogue/map-about.json').maps;
