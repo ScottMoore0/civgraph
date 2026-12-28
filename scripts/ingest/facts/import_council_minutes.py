@@ -84,7 +84,7 @@ COUNCILS = {
     'drogheda-rural-district-council': ('Drogheda Rural District Council', 'drogheda-rural-district-council', 'Louth County Archives', 944960),
 }
 BOOKS = {'ardee-rural-district-council': 'Ardee No. 1 Rural District Council'}   # the name on the books, where the site's is shorter
-COMMITTEE_BOOKS = {'GC/3/': 'the Finance Committee of Galway County Council'}   # the volumes of a committee's own minutes, by the start of their numbers
+COMMITTEE_BOOKS = {'GC/3/': 'the Finance Committee of Galway County Council', 'LCC_MB_6_': 'the Executive Committee of Louth County Council'}   # the volumes of a committee's own minutes, by the start of their numbers
 SECOND_RUN = {'drogheda-corporation': 944601, 'ardee-corporation': 942901}   # a council whose people outgrow the run above goes on from here
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
