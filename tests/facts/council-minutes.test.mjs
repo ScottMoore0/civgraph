@@ -479,3 +479,30 @@ test('Bray Urban District Council, 1965: twelve members, the chairman and the vi
   assert.deepEqual(bray.filter((t) => !t.officeId.startsWith('councillor-')).map((t) => [t.officeId, names.get(t.personId), members.includes(t.personId)]), [['chair-bray-udc', 'D. Sayers', true], ['vice-chair-bray-udc', 'H. L. McAuliffe', true]]);
   assert.ok(bray.every((t) => +t.personId >= 944660 && +t.personId <= 944671));
 });
+
+test('Galway County Council 1899 to 1916: the deaths and the resignation are dated by the page that reports them, and Andrew Kenny has two terms', () => {
+  const terms = (/** @type {string} */ id, /** @type {string} */ office) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.officeId === `${office}-galway-county`)
+    .map((/** @type {any} */ t) => [t.start || t.startBy, t.end || t.stillInPostOn, t.ended || t.note || '', t.citations.at(-1).page]);
+  assert.deepEqual(terms('942175', 'chair'), [['1912-02-14', '1914-02-04', 'Reported dead: 6 May 1914', '515']]);
+  assert.deepEqual(terms('942175', 'councillor'), [['1902-06-16', '1914-02-04', 'Reported dead: 6 May 1914', '515']]);
+  assert.deepEqual(terms('942085', 'councillor'), [['1899-04-22', '1913-08-20', 'resigned', '463']]);
+  assert.deepEqual(terms('942164', 'councillor'), [['1899-04-22', '1900-08-31', 'Reported dead: 12 October 1900', '212']]);
+  assert.deepEqual([names.get('942124'), terms('942124', 'councillor')], ['Patrick Nevin', [['1899-04-22', '1900-02-06', '', '138']]]);
+  // Owen Egan had the Mountbellew seat from June 1910 to May 1911
+  assert.deepEqual(terms('942003', 'councillor'), [['1899-04-22', '1910-04-27', '', '195'], ['1911-06-19', '1916-08-01', 'Reported dead: 1 November 1916', '765']]);
+});
+
+test('Galway County Council 1899 to 1925, read twice: additional members are chosen again at each yearly meeting after an election, and the chairman and vice-chairman end by the page', () => {
+  const terms = (/** @type {string} */ id, /** @type {string} */ office) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.officeId === `${office}-galway-county`)
+    .map((/** @type {any} */ t) => [t.start || t.startBy, t.end || t.stillInPostOn, t.ended || t.note || '', t.citations.at(-1).page]);
+  const by = (/** @type {string} */ name) => [...names].filter(([id, n]) => n === name && +id >= 942001 && +id < 942401).map(([id]) => id);
+  const [mcdonagh] = by('S. J. McDonagh');
+  assert.deepEqual(terms(mcdonagh, 'councillor').map((t) => t[0]), ['1899-04-22', '1902-06-16', '1905-06-19', '1908-06-15', '1911-06-19']);
+  // George Nicolls resigned the chair and his seat at the last meeting of the old council
+  assert.deepEqual([terms('101885', 'chair'), terms('101885', 'councillor')], [[['1920-06-18', '1925-06-20', 'resigned', '749']], [['1920-06-18', '1925-06-20', 'resigned', '749']]]);
+  assert.deepEqual(terms('942083', 'councillor'), [['1920-06-18', '1921-11-19', 'resigned', '324']]);
+  assert.deepEqual(terms('942065', 'councillor'), [['1920-06-18', '1921-02-16', 'Reported dead: 28 January 1922', '331']]);
+  // one Thomas Collins and one Michael Connolly, who sat through the elections of 1908 and 1911
+  assert.deepEqual([terms('942185', 'councillor').map((t) => t.slice(0, 2)), terms('942115', 'councillor').map((t) => t.slice(0, 2))], [[['1905-06-19', '1920-02-18']], [['1899-04-22', '1920-02-18']]]);
+  assert.deepEqual([names.has('942216'), names.has('942116')], [false, false]);
+});
