@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the councils' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1661 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the person, stillInPostOn the last of an unbroken run of the councils read. Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).",
+ "description": "Members, mayors, chairmen, vice-chairmen, secretaries or clerks, county managers and Finance Committee chairmen of county, town and rural district councils named in the councils' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1661 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the person, stillInPostOn the last of an unbroken run of the councils read. Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).",
  "tenures": [
   {
    "id": "alderman-drogheda-corporation:944102:1842-10-25",
@@ -19393,6 +19393,137 @@
      "page": "426",
      "citation": "Minutes of Wicklow Urban District Council, 23 April 1968, WUDC/M/19 (1964 to 1969), part Q, p. 426, image 25",
      "fact": "WUDC-M-19-1964-to-1969-part-Q-25@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chief-executive-council-limerick-county:940226:1942-08",
+   "personId": "940226",
+   "officeId": "chief-executive-council-limerick-county",
+   "start": "1942-08",
+   "startPrecision": "month",
+   "end": "1961-10-01",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 2 September 1942 (Limerick Archives, LK/MIN/20, p. 38, image 47R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-20Watermarked.pdf",
+     "page": "38",
+     "citation": "Minutes of Limerick County Council, 2 September 1942, LK/MIN/20, p. 38, image 47R",
+     "fact": "LK-MIN-20-47R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 23 September 1961 (Limerick Archives, LK/MIN/29, p. 74, image 91L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-29Watermarked.pdf",
+     "page": "74",
+     "citation": "Minutes of Limerick County Council, 23 September 1961, LK/MIN/29, p. 74, image 91L",
+     "fact": "LK-MIN-29-91L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chief-executive-council-limerick-county:940187:by-1961-10-28",
+   "personId": "940187",
+   "officeId": "chief-executive-council-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "acting",
+   "ended": null,
+   "startBy": "1961-10-28",
+   "stillInPostOn": "1962-12-15",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 28 October 1961 (Limerick Archives, LK/MIN/29, image 110L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-29Watermarked.pdf",
+     "citation": "Minutes of Limerick County Council, 28 October 1961, LK/MIN/29, image 110L",
+     "fact": "LK-MIN-29-110L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 15 December 1962 (Limerick Archives, LK/MIN/30, p. 280, image 168R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-30Watermarked.pdf",
+     "page": "280",
+     "citation": "Minutes of Limerick County Council, 15 December 1962, LK/MIN/30, p. 280, image 168R",
+     "fact": "LK-MIN-30-168R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chief-executive-council-limerick-county:940227:1963-01-01",
+   "personId": "940227",
+   "officeId": "chief-executive-council-limerick-county",
+   "start": "1963-01-01",
+   "startPrecision": "day",
+   "end": "1970-01-01",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 27 October 1962 (Limerick Archives, LK/MIN/30, p. 221, image 138L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-30Watermarked.pdf",
+     "page": "221",
+     "citation": "Minutes of Limerick County Council, 27 October 1962, LK/MIN/30, p. 221, image 138L",
+     "fact": "LK-MIN-30-138L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 12 December 1969 (Limerick Archives, LK/MIN/36, p. 132, image 91L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-36Watermarked.pdf",
+     "page": "132",
+     "citation": "Minutes of Limerick County Council, 12 December 1969, LK/MIN/36, p. 132, image 91L",
+     "fact": "LK-MIN-36-91L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "chief-executive-council-limerick-county:940188:by-1970-01-23",
+   "personId": "940188",
+   "officeId": "chief-executive-council-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "acting",
+   "ended": null,
+   "startBy": "1970-01-23",
+   "stillInPostOn": "1970-07-24",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 23 January 1970 (Limerick Archives, LK/MIN/36, p. 156, image 103L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-36Watermarked.pdf",
+     "page": "156",
+     "citation": "Minutes of Limerick County Council, 23 January 1970, LK/MIN/36, p. 156, image 103L",
+     "fact": "LK-MIN-36-103L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 24 July 1970 (Limerick Archives, LK/MIN/36, p. 452, image 256L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-36Watermarked.pdf",
+     "page": "452",
+     "citation": "Minutes of Limerick County Council, 24 July 1970, LK/MIN/36, p. 452, image 256L",
+     "fact": "LK-MIN-36-256L@w68-minute-books"
     }
    ]
   },
@@ -128577,6 +128708,339 @@
    ]
   },
   {
+   "id": "finance-committee-chair-limerick-county:900149:by-1902-05-24",
+   "personId": "900149",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1902-05-24",
+   "matchedBy": "the person Civgraph holds: his title at the date, and the county of his seat",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 24 May 1902 (Limerick Archives, LK/MIN/1, p. 542, image 285R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-1Watermarked.pdf",
+     "page": "542",
+     "citation": "Minutes of Limerick County Council, 24 May 1902, LK/MIN/1, p. 542, image 285R",
+     "fact": "LK-MIN-1-285R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940065:by-1903-03-28",
+   "personId": "940065",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1903-03-28",
+   "stillInPostOn": "1903-06-13",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 28 March 1903 (Limerick Archives, LK/MIN/2, p. 4, image 48R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-2Watermarked.pdf",
+     "page": "4",
+     "citation": "Minutes of Limerick County Council, 28 March 1903, LK/MIN/2, p. 4, image 48R",
+     "fact": "LK-MIN-2-48R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 13 June 1903 (Limerick Archives, LK/MIN/2, p. 60, image 76R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-2Watermarked.pdf",
+     "page": "60",
+     "citation": "Minutes of Limerick County Council, 13 June 1903, LK/MIN/2, p. 60, image 76R",
+     "fact": "LK-MIN-2-76R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940027:1903-06-26",
+   "personId": "940027",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": "1903-06-26",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1914-05-16",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 26 June 1903 (Limerick Archives, LK/MIN/2, p. 75, image 84L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-2Watermarked.pdf",
+     "page": "75",
+     "citation": "Minutes of Limerick County Council, 26 June 1903, LK/MIN/2, p. 75, image 84L",
+     "fact": "LK-MIN-2-84L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 20 June 1908 (Limerick Archives, LK/MIN/4, p. 205, image 135L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-4Watermarked.pdf",
+     "page": "205",
+     "citation": "Minutes of Limerick County Council, 20 June 1908, LK/MIN/4, p. 205, image 135L",
+     "fact": "LK-MIN-4-135L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 16 May 1914 (Limerick Archives, LK/MIN/7, p. 82, image 69R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-7Watermarked.pdf",
+     "page": "82",
+     "citation": "Minutes of Limerick County Council, 16 May 1914, LK/MIN/7, p. 82, image 69R",
+     "fact": "LK-MIN-7-69R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940042:1914-06-27",
+   "personId": "940042",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": "1914-06-27",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1920-04-24",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 27 June 1914 (Limerick Archives, LK/MIN/7, p. 104, image 81R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-7Watermarked.pdf",
+     "page": "104",
+     "citation": "Minutes of Limerick County Council, 27 June 1914, LK/MIN/7, p. 104, image 81R",
+     "fact": "LK-MIN-7-81R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 21 June 1919 (Limerick Archives, LK/MIN/10, p. 62, image 59R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-10Watermarked.pdf",
+     "page": "62",
+     "citation": "Minutes of Limerick County Council, 21 June 1919, LK/MIN/10, p. 62, image 59R",
+     "fact": "LK-MIN-10-59R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 24 April 1920 (Limerick Archives, LK/MIN/10, p. 218, image 137R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-10Watermarked.pdf",
+     "page": "218",
+     "citation": "Minutes of Limerick County Council, 24 April 1920, LK/MIN/10, p. 218, image 137R",
+     "fact": "LK-MIN-10-137R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940086:1920-06-25",
+   "personId": "940086",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": "1920-06-25",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "stillInPostOn": "1920-10-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 25 June 1920 (Limerick Archives, LK/MIN/10, p. 253, image 155L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-10Watermarked.pdf",
+     "page": "253",
+     "citation": "Minutes of Limerick County Council, 25 June 1920, LK/MIN/10, p. 253, image 155L",
+     "fact": "LK-MIN-10-155L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 23 October 1920 (Limerick Archives, LK/MIN/10, p. 313, image 185L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-10Watermarked.pdf",
+     "page": "313",
+     "citation": "Minutes of Limerick County Council, 23 October 1920, LK/MIN/10, p. 313, image 185L",
+     "fact": "LK-MIN-10-185L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940101:1922-03-11",
+   "personId": "940101",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": "1922-03-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1925-05-23",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 11 March 1922 (Limerick Archives, LK/MIN/11, p. 171, image 87R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-11Watermarked.pdf",
+     "page": "171",
+     "citation": "Minutes of Limerick County Council, 11 March 1922, LK/MIN/11, p. 171, image 87R",
+     "fact": "LK-MIN-11-87R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 23 May 1925 (Limerick Archives, LK/MIN/13, p. 203, image 105L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-13Watermarked.pdf",
+     "page": "203",
+     "citation": "Minutes of Limerick County Council, 23 May 1925, LK/MIN/13, p. 203, image 105L",
+     "fact": "LK-MIN-13-105L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940020:by-1925-09-05",
+   "personId": "940020",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": "1928-07-14",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "term-ended",
+   "startBy": "1925-09-05",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 5 September 1925 (Limerick Archives, LK/MIN/13, p. 274, image 140R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-13Watermarked.pdf",
+     "page": "274",
+     "citation": "Minutes of Limerick County Council, 5 September 1925, LK/MIN/13, p. 274, image 140R",
+     "fact": "LK-MIN-13-140R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 23 July 1927 (Limerick Archives, LK/MIN/14, p. 265, image 162L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-14Watermarked.pdf",
+     "page": "265",
+     "citation": "Minutes of Limerick County Council, 23 July 1927, LK/MIN/14, p. 265, image 162L",
+     "fact": "LK-MIN-14-162L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 14 July 1928 (Limerick Archives, LK/MIN/14, p. 486, image 275R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-14Watermarked.pdf",
+     "page": "486",
+     "citation": "Minutes of Limerick County Council, 14 July 1928, LK/MIN/14, p. 486, image 275R",
+     "fact": "LK-MIN-14-275R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940176:1928-07-14",
+   "personId": "940176",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": "1928-07-14",
+   "startPrecision": "day",
+   "end": "1942-07-04",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "term-ended",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 14 July 1928 (Limerick Archives, LK/MIN/14, p. 486, image 275R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-14Watermarked.pdf",
+     "page": "486",
+     "citation": "Minutes of Limerick County Council, 14 July 1928, LK/MIN/14, p. 486, image 275R",
+     "fact": "LK-MIN-14-275R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 14 July 1934 (Limerick Archives, LK/MIN/17, p. 343, image 202L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-17Watermarked.pdf",
+     "page": "343",
+     "citation": "Minutes of Limerick County Council, 14 July 1934, LK/MIN/17, p. 343, image 202L",
+     "fact": "LK-MIN-17-202L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 6 July 1940 (Limerick Archives, LK/MIN/19, p. 311, image 184L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-19Watermarked.pdf",
+     "page": "311",
+     "citation": "Minutes of Limerick County Council, 6 July 1940, LK/MIN/19, p. 311, image 184L",
+     "fact": "LK-MIN-19-184L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 4 July 1942 (Limerick Archives, LK/MIN/20, p. 23, image 40L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-20Watermarked.pdf",
+     "page": "23",
+     "citation": "Minutes of Limerick County Council, 4 July 1942, LK/MIN/20, p. 23, image 40L",
+     "fact": "LK-MIN-20-40L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "finance-committee-chair-limerick-county:940149:1942-07-04",
+   "personId": "940149",
+   "officeId": "finance-committee-chair-limerick-county",
+   "start": "1942-07-04",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "stillInPostOn": "1942-08-15",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 4 July 1942 (Limerick Archives, LK/MIN/20, p. 23, image 40L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-20Watermarked.pdf",
+     "page": "23",
+     "citation": "Minutes of Limerick County Council, 4 July 1942, LK/MIN/20, p. 23, image 40L",
+     "fact": "LK-MIN-20-40L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 15 August 1942 (Limerick Archives, LK/MIN/20, p. 35, image 46L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-20Watermarked.pdf",
+     "page": "35",
+     "citation": "Minutes of Limerick County Council, 15 August 1942, LK/MIN/20, p. 35, image 46L",
+     "fact": "LK-MIN-20-46L@w68-minute-books"
+    }
+   ]
+  },
+  {
    "id": "finance-committee-chair-wicklow:109025:by-1900-08-20",
    "personId": "109025",
    "officeId": "finance-committee-chair-wicklow",
@@ -135491,27 +135955,53 @@
    ]
   },
   {
-   "id": "secretary-limerick-county:940186:1946-06-01",
-   "personId": "940186",
+   "id": "secretary-limerick-county:940222:by-1946-01-12",
+   "personId": "940222",
    "officeId": "secretary-limerick-county",
-   "start": "1946-06-01",
-   "startPrecision": "day",
+   "start": null,
+   "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "began": "appointed",
+   "began": "acting",
    "ended": null,
-   "note": "Incomplete",
+   "startBy": "1946-01-12",
+   "stillInPostOn": "1946-05-25",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
      "kind": "official",
-     "title": "Minutes of Limerick County Council, 1 June 1946 (Limerick Archives, LK/MIN/20, p. 290, image 174R)",
+     "title": "Minutes of Limerick County Council, 12 January 1946 (Limerick Archives, LK/MIN/20, p. 248, image 153R)",
      "publisher": "Limerick Archives",
      "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-20Watermarked.pdf",
-     "page": "290",
-     "citation": "Minutes of Limerick County Council, 1 June 1946, LK/MIN/20, p. 290, image 174R",
-     "fact": "LK-MIN-20-174R@w68-minute-books"
+     "page": "248",
+     "citation": "Minutes of Limerick County Council, 12 January 1946, LK/MIN/20, p. 248, image 153R",
+     "fact": "LK-MIN-20-153R@w68-minute-books"
     },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 25 May 1946 (Limerick Archives, LK/MIN/20, p. 289, image 174L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-20Watermarked.pdf",
+     "page": "289",
+     "citation": "Minutes of Limerick County Council, 25 May 1946, LK/MIN/20, p. 289, image 174L",
+     "fact": "LK-MIN-20-174L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:940186:by-1946-06-28",
+   "personId": "940186",
+   "officeId": "secretary-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1946-06-28",
+   "stillInPostOn": "1952-04-21",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
     {
      "kind": "official",
      "title": "Minutes of Limerick County Council, 28 June 1946 (Limerick Archives, LK/MIN/20, p. 291, image 175L)",
@@ -135520,22 +136010,72 @@
      "page": "291",
      "citation": "Minutes of Limerick County Council, 28 June 1946, LK/MIN/20, p. 291, image 175L",
      "fact": "LK-MIN-20-175L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 21 April 1952 (Limerick Archives, LK/MIN/23, p. 384, image 221R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-23Watermarked.pdf",
+     "page": "384",
+     "citation": "Minutes of Limerick County Council, 21 April 1952, LK/MIN/23, p. 384, image 221R",
+     "fact": "LK-MIN-23-221R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 10 May 1952 (Limerick Archives, LK/MIN/23, p. 392, image 225R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-23Watermarked.pdf",
+     "page": "392",
+     "citation": "Minutes of Limerick County Council, 10 May 1952, LK/MIN/23, p. 392, image 225R",
+     "fact": "LK-MIN-23-225R@w68-minute-books"
     }
    ]
   },
   {
-   "id": "secretary-limerick-county:940187:by-1953-01-10",
-   "personId": "940187",
+   "id": "secretary-limerick-county:940223:by-1952-05-10",
+   "personId": "940223",
    "officeId": "secretary-limerick-county",
    "start": null,
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
+   "began": "acting",
+   "ended": null,
+   "startBy": "1952-05-10",
+   "stillInPostOn": "1952-11-03",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 10 May 1952 (Limerick Archives, LK/MIN/23, p. 392, image 225R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-23Watermarked.pdf",
+     "page": "392",
+     "citation": "Minutes of Limerick County Council, 10 May 1952, LK/MIN/23, p. 392, image 225R",
+     "fact": "LK-MIN-23-225R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 3 November 1952 (Limerick Archives, LK/MIN/24, p. 42, image 52L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-24Watermarked.pdf",
+     "page": "42",
+     "citation": "Minutes of Limerick County Council, 3 November 1952, LK/MIN/24, p. 42, image 52L",
+     "fact": "LK-MIN-24-52L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:940187:1953-01-10",
+   "personId": "940187",
+   "officeId": "secretary-limerick-county",
+   "start": "1953-01-10",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
    "began": "appointed",
    "ended": null,
-   "startBy": "1953-01-10",
    "stillInPostOn": "1961-06-24",
-   "note": "Incomplete",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
@@ -135559,7 +136099,107 @@
    ]
   },
   {
-   "id": "secretary-limerick-county:916050:by-1964-05-23",
+   "id": "secretary-limerick-county:940224:by-1961-10-28",
+   "personId": "940224",
+   "officeId": "secretary-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "acting",
+   "ended": null,
+   "startBy": "1961-10-28",
+   "stillInPostOn": "1962-12-15",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 28 October 1961 (Limerick Archives, LK/MIN/29, image 110L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-29Watermarked.pdf",
+     "citation": "Minutes of Limerick County Council, 28 October 1961, LK/MIN/29, image 110L",
+     "fact": "LK-MIN-29-110L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 15 December 1962 (Limerick Archives, LK/MIN/30, p. 280, image 168R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-30Watermarked.pdf",
+     "page": "280",
+     "citation": "Minutes of Limerick County Council, 15 December 1962, LK/MIN/30, p. 280, image 168R",
+     "fact": "LK-MIN-30-168R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:940187:by-1963-03-04",
+   "personId": "940187",
+   "officeId": "secretary-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": "1963-03-31",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "resigned",
+   "startBy": "1963-03-04",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 4 March 1963 (Limerick Archives, LK/MIN/30, p. 398, image 228R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-30Watermarked.pdf",
+     "page": "398",
+     "citation": "Minutes of Limerick County Council, 4 March 1963, LK/MIN/30, p. 398, image 228R",
+     "fact": "LK-MIN-30-228R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 16 March 1963 (Limerick Archives, LK/MIN/30, p. 409, image 234L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-30Watermarked.pdf",
+     "page": "409",
+     "citation": "Minutes of Limerick County Council, 16 March 1963, LK/MIN/30, p. 409, image 234L",
+     "fact": "LK-MIN-30-234L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:940225:by-1963-04-27",
+   "personId": "940225",
+   "officeId": "secretary-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "acting",
+   "ended": null,
+   "startBy": "1963-04-27",
+   "stillInPostOn": "1963-10-26",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 27 April 1963 (Limerick Archives, LK/MIN/31, p. 1, image 25L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-31Watermarked.pdf",
+     "page": "1",
+     "citation": "Minutes of Limerick County Council, 27 April 1963, LK/MIN/31, p. 1, image 25L",
+     "fact": "LK-MIN-31-25L@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 26 October 1963 (Limerick Archives, LK/MIN/31, p. 232, image 140R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-31Watermarked.pdf",
+     "page": "232",
+     "citation": "Minutes of Limerick County Council, 26 October 1963, LK/MIN/31, p. 232, image 140R",
+     "fact": "LK-MIN-31-140R@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:916050:by-1963-11-23",
    "personId": "916050",
    "officeId": "secretary-limerick-county",
    "start": null,
@@ -135568,33 +136208,66 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "startBy": "1964-05-23",
-   "stillInPostOn": "1966-01-28",
-   "note": "Incomplete",
+   "startBy": "1963-11-23",
+   "stillInPostOn": "1966-03-18",
    "matchedBy": "the person Civgraph holds: the same council, whose secretary he was and whose manager he is in the minutes of 1971 and 1972 and on the site from 1973",
    "citations": [
     {
      "kind": "official",
-     "title": "Minutes of Limerick County Council, 23 May 1964 (Limerick Archives, LK/MIN/31, p. 465, image 257L)",
+     "title": "Minutes of Limerick County Council, 23 November 1963 (Limerick Archives, LK/MIN/31, p. 269, image 159L)",
      "publisher": "Limerick Archives",
      "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-31Watermarked.pdf",
-     "page": "465",
-     "citation": "Minutes of Limerick County Council, 23 May 1964, LK/MIN/31, p. 465, image 257L",
-     "fact": "LK-MIN-31-257L@w68-minute-books"
+     "page": "269",
+     "citation": "Minutes of Limerick County Council, 23 November 1963, LK/MIN/31, p. 269, image 159L",
+     "fact": "LK-MIN-31-159L@w68-minute-books"
     },
     {
      "kind": "official",
-     "title": "Minutes of Limerick County Council, 28 January 1966 (Limerick Archives, LK/MIN/33, p. 98, image 76L)",
+     "title": "Minutes of Limerick County Council, 18 March 1966 (Limerick Archives, LK/MIN/33, p. 144, image 100L)",
      "publisher": "Limerick Archives",
      "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-33Watermarked.pdf",
-     "page": "98",
-     "citation": "Minutes of Limerick County Council, 28 January 1966, LK/MIN/33, p. 98, image 76L",
-     "fact": "LK-MIN-33-76L@w68-minute-books"
+     "page": "144",
+     "citation": "Minutes of Limerick County Council, 18 March 1966, LK/MIN/33, p. 144, image 100L",
+     "fact": "LK-MIN-33-100L@w68-minute-books"
     }
    ]
   },
   {
-   "id": "secretary-limerick-county:940188:by-1967-07-12",
+   "id": "secretary-limerick-county:940225:by-1966-04-22",
+   "personId": "940225",
+   "officeId": "secretary-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "acting",
+   "ended": null,
+   "startBy": "1966-04-22",
+   "stillInPostOn": "1966-09-30",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 22 April 1966 (Limerick Archives, LK/MIN/33, p. 203, image 130R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-33Watermarked.pdf",
+     "page": "203",
+     "citation": "Minutes of Limerick County Council, 22 April 1966, LK/MIN/33, p. 203, image 130R",
+     "fact": "LK-MIN-33-130R@w68-minute-books"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 30 September 1966 (Limerick Archives, LK/MIN/33, p. 370, image 218L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-33Watermarked.pdf",
+     "page": "370",
+     "citation": "Minutes of Limerick County Council, 30 September 1966, LK/MIN/33, p. 370, image 218L",
+     "fact": "LK-MIN-33-218L@w68-minute-books"
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:940188:by-1966-10-10",
    "personId": "940188",
    "officeId": "secretary-limerick-county",
    "start": null,
@@ -135603,46 +136276,53 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "startBy": "1967-07-12",
-   "stillInPostOn": "1968-02-05",
-   "note": "Incomplete",
+   "startBy": "1966-10-10",
+   "stillInPostOn": "1968-03-22",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
     {
      "kind": "official",
-     "title": "Minutes of Limerick County Council, 12 July 1967 (Limerick Archives, LK/MIN/34, p. 108, image 82L)",
+     "title": "Minutes of Limerick County Council, 10 October 1966 (Limerick Archives, LK/MIN/33, p. 374, image 220L)",
      "publisher": "Limerick Archives",
-     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-34Watermarked.pdf",
-     "page": "108",
-     "citation": "Minutes of Limerick County Council, 12 July 1967, LK/MIN/34, p. 108, image 82L",
-     "fact": "LK-MIN-34-82L@w68-minute-books"
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-33Watermarked.pdf",
+     "page": "374",
+     "citation": "Minutes of Limerick County Council, 10 October 1966, LK/MIN/33, p. 374, image 220L",
+     "fact": "LK-MIN-33-220L@w68-minute-books"
     },
     {
      "kind": "official",
-     "title": "Minutes of Limerick County Council, 5 February 1968 (Limerick Archives, LK/MIN/34, p. 287, image 175R)",
+     "title": "Minutes of Limerick County Council, 22 March 1968 (Limerick Archives, LK/MIN/34, p. 373, image 221R)",
      "publisher": "Limerick Archives",
      "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-34Watermarked.pdf",
-     "page": "287",
-     "citation": "Minutes of Limerick County Council, 5 February 1968, LK/MIN/34, p. 287, image 175R",
-     "fact": "LK-MIN-34-175R@w68-minute-books"
+     "page": "373",
+     "citation": "Minutes of Limerick County Council, 22 March 1968, LK/MIN/34, p. 373, image 221R",
+     "fact": "LK-MIN-34-221R@w68-minute-books"
     }
    ]
   },
   {
-   "id": "secretary-limerick-county:940189:by-1971-03-26",
+   "id": "secretary-limerick-county:940189:by-1968-04-19",
    "personId": "940189",
    "officeId": "secretary-limerick-county",
    "start": null,
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "began": "appointed",
+   "began": "acting",
    "ended": null,
-   "startBy": "1971-03-26",
-   "stillInPostOn": "1972-01-10",
-   "note": "Incomplete",
+   "startBy": "1968-04-19",
+   "stillInPostOn": "1971-03-26",
    "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick County Council, 19 April 1968 (Limerick Archives, LK/MIN/34, p. 384, image 227L)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-34Watermarked.pdf",
+     "page": "384",
+     "citation": "Minutes of Limerick County Council, 19 April 1968, LK/MIN/34, p. 384, image 227L",
+     "fact": "LK-MIN-34-227L@w68-minute-books"
+    },
     {
      "kind": "official",
      "title": "Minutes of Limerick County Council, 26 March 1971 (Limerick Archives, LK/MIN/37, p. 244, image 151L)",
@@ -135651,7 +136331,24 @@
      "page": "244",
      "citation": "Minutes of Limerick County Council, 26 March 1971, LK/MIN/37, p. 244, image 151L",
      "fact": "LK-MIN-37-151L@w68-minute-books"
-    },
+    }
+   ]
+  },
+  {
+   "id": "secretary-limerick-county:940189:by-1971-07-23",
+   "personId": "940189",
+   "officeId": "secretary-limerick-county",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "startBy": "1971-07-23",
+   "stillInPostOn": "1973-02-13",
+   "note": "Incomplete",
+   "matchedBy": "registered by this step: no person Civgraph holds agrees by name and two further facts",
+   "citations": [
     {
      "kind": "official",
      "title": "Minutes of Limerick County Council, 23 July 1971 (Limerick Archives, LK/MIN/37, p. 407, image 238R)",
@@ -135663,12 +136360,12 @@
     },
     {
      "kind": "official",
-     "title": "Minutes of Limerick County Council, 10 January 1972 (Limerick Archives, LK/MIN/38, p. 65, image 58R)",
+     "title": "Minutes of Limerick County Council, 13 February 1973 (Limerick Archives, LK/MIN/38, p. 490, image 274L)",
      "publisher": "Limerick Archives",
      "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/LK.Min+Limerick+County+Council+Minutebooks/LK-MIN-38Watermarked.pdf",
-     "page": "65",
-     "citation": "Minutes of Limerick County Council, 10 January 1972, LK/MIN/38, p. 65, image 58R",
-     "fact": "LK-MIN-38-58R@w68-minute-books"
+     "page": "490",
+     "citation": "Minutes of Limerick County Council, 13 February 1973, LK/MIN/38, p. 490, image 274L",
+     "fact": "LK-MIN-38-274L@w68-minute-books"
     }
    ]
   },

@@ -54,7 +54,7 @@ MANAGER = 'chief-executive-council-'   # the start of the ids of the county and 
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
-    'Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the '
+    'Members, mayors, chairmen, vice-chairmen, secretaries or clerks, county managers and Finance Committee chairmen of county, town and rural district councils named in the '
     'councils\' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1661 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')

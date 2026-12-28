@@ -306,11 +306,11 @@ test('three men with two entries each are one person: Ternan of Drogheda, and Co
   }
 });
 
-test('Limerick County, read whole to 1973: the 27 members when the books end and five secretaries are marked Incomplete, and no one else', () => {
+test('Limerick County, read whole to 1973: the 27 members and the secretary when the books end are marked Incomplete, and no one else', () => {
   const later = tenures.filter((/** @type {any} */ t) => /-limerick-county$/.test(t.officeId) && /Incomplete/.test(t.note || ''));
   assert.equal(later.filter((t) => t.officeId.startsWith('councillor-') && (t.stillInPostOn || '') >= '1972-07-10').length, 27);
-  assert.equal(later.filter((t) => t.officeId.startsWith('secretary-')).length, 5);
-  assert.equal(later.length, 32);
+  assert.deepEqual(later.filter((t) => t.officeId.startsWith('secretary-')).map((t) => [names.get(t.personId), t.stillInPostOn]), [['M. C. Dillon', '1973-02-13']]);
+  assert.equal(later.length, 28);
   for (const t of later) assert.ok(!t.end, t.id);
 });
 
@@ -618,7 +618,7 @@ test('the Finance Committee of Galway County Council: one chairman at a time fro
   });
 });
 
-test('Wicklow County Council: its secretaries to 1980, its county managers from 1942 and the chairmen of its Finance Committee, one at a time', () => {
+test('Wicklow and Limerick County Councils: their secretaries, their county managers from 1942 and the chairmen of their Finance Committees, one at a time', () => {
   const all = json('data/elections/persons/non-candidate-persons.json').persons;
   const nameOf = new Map(all.map((/** @type {any} */ p) => [p.personId, p.displayName]));
   const day = (/** @type {string | null | undefined} */ d) => (d || '').padEnd(10, '-01');
@@ -631,4 +631,7 @@ test('Wicklow County Council: its secretaries to 1980, its county managers from 
   run('secretary-wicklow', ['E. N. Wynne', 'S. J. Doyle', 'P. T. Healy', 'Kevin J. Brangan', 'P. Hand (acting)', 'John J. Higgins', 'B. A. Fidgeon (acting)', 'John J. Higgins', 'B. A. Fidgeon (acting)', 'Brian Johnston']);
   run('chief-executive-council-wicklow', ['P. T. Healy', 'John Garvin', 'M. Flannery', "F. J. O'Brien", 'John J. Higgins (acting)', 'S. Hayes']);
   run('finance-committee-chair-wicklow', ['109025', '100021', 'David H. Haskins']);   // Denis J. Cogan and James Everett, the members
+  run('secretary-limerick-county', ['Robert Roche', 'John J. Quaid', "Laurence O'Donnell", 'J. J. King (acting)', 'T. F. Broe', 'A. McMahon (acting)', 'Denis F. Donovan', 'J. Ryan (acting)', 'Denis F. Donovan', 'G. Ward (acting)', 'R. B. Haslam', 'G. Ward (acting)', 'D. Q. Dudley', 'M. C. Dillon (acting)', 'M. C. Dillon']);
+  run('chief-executive-council-limerick-county', ['Patrick J. Meghen', 'Denis F. Donovan (acting)', "Thomas M. O'Connor", 'D. Q. Dudley (acting)', 'R. B. Haslam']);
+  run('finance-committee-chair-limerick-county', ['Earl of Dunraven and Mount-Earl', 'John H. Ryan', 'John B. Barrington', 'John Bourke', 'Michael de Lacy', 'Peter J. Clery', 'Edmond L. Lloyd', 'Sean Hartney', "Patrick M. O'Connor"]);
 });
