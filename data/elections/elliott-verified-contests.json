@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
- "description": "Parliament of Northern Ireland contests whose results have been read from Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and agreed with Civgraph. Used by scripts/build/build-election-provenance.mjs to mark the Elliott citation checked, with the printed page. A contest appears only if every compared figure matched. Not listed: contests corrected from the volume in data/elections/corrections/source-checked-fixes.json (the Queen's University contests of 1949, 1953 and 1958, and batch elliott-1921-72-2026-12-28), and three where the volume and Civgraph differ (Queen's University 1945, Central Armagh 1962, and the date of the South Londonderry by-election of 1933).",
+ "description": "Parliament of Northern Ireland contests whose results have been read from Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and agreed with Civgraph. Used by scripts/build/build-election-provenance.mjs to mark the Elliott citation checked, with the printed page. A contest appears only if every compared figure matched. Not listed: contests corrected from the volume in data/elections/corrections/source-checked-fixes.json (the Queen's University contests of 1949, 1953 and 1958, and batch elliott-1921-72-2026-12-28), and four where the volume and Civgraph differ (Queen's University 1945, Central Armagh 1962, the electorate of Mid Tyrone 1953, and the date of the South Londonderry by-election of 1933).",
  "provenance": {
   "method": "Every candidate, first preference, electorate, member returned, unopposed return and by-election date in Civgraph compared with the volume's results pages (pp. 2-86), read from page images; for the multi-member seats every count too. Each printed majority, and each count's total, was worked out again from the figures read.",
   "checked": "2026-12-28",
   "note": "The volume is in copyright and is not in this repository. Only the fact of agreement and the page are recorded here, never a figure from it. figuresAgreed counts first preferences; an unopposed return has none. Party labels are not compared here."
  },
  "counts": {
-  "contests": 570,
-  "figuresAgreed": 811,
+  "contests": 569,
+  "figuresAgreed": 809,
   "unopposed": 252
  },
  "records": [
@@ -2821,14 +2821,6 @@
    "date": "1953-10-22",
    "constituency": "Mid Londonderry",
    "page": 79,
-   "figuresAgreed": 2
-  },
-  {
-   "file": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-tyrone.json",
-   "body": "parliament-of-northern-ireland",
-   "date": "1953-10-22",
-   "constituency": "Mid Tyrone",
-   "page": 83,
    "figuresAgreed": 2
   },
   {

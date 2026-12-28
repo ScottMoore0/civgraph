@@ -496,7 +496,7 @@ function bibliographyLayer() {
       // a missing count compares as none
       if (r.file && (r.unopposed || /** @type {number} */ (r.figuresAgreed) > 0)) {
         elliottChecked.set(String(r.file).replace('data/elections-source/data/elections/', ''),
-          `${r.unopposed ? 'unopposed return' : `${r.figuresAgreed} figure(s)`} read from the volume (p. ${r.page}) and agreed with ours`);
+          `${r.unopposed ? 'unopposed' : `${r.figuresAgreed} figures`}, p. ${r.page}`);
       }
     }
   }

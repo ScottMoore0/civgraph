@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates for Northern Ireland House of Commons contests 1921-69, which the imported files recorded none of. Each figure is printed in Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and is given identically on David Boothroyd's Northern Ireland House of Commons Election Results site (the full-results source ARK Northern Ireland Elections links to, read from the Internet Archive copies of January-August 2020). Boothroyd's tables follow Elliott's layout and are probably compiled from him, so the two are not fully independent; the check catches transcription slips, not an error in Elliott himself. Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where the contest has none and names both sources in the result panel's Electorate note. All 328 agree with Elliott's printed page, read in full from page images on 2026-12-28; the last 31 were added then. Not filled, and listed under notFilled: Mid Tyrone 1953, where the sources differ. Enniskillen 1969 is in source-checked-fixes.json (Elliott and Walker print 11,695; Boothroyd's 11,965 is a slip). Walker prints 18,136 for Belfast Shankill 1969, where Elliott and Boothroyd print 18,186. Compiled 2026-10-31.",
+ "about": "Electorates for Northern Ireland House of Commons contests 1921-69, which the imported files recorded none of. Each figure is printed in Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and is given identically on David Boothroyd's Northern Ireland House of Commons Election Results site (the full-results source ARK Northern Ireland Elections links to, read from the Internet Archive copies of January-August 2020). Boothroyd's tables follow Elliott's layout and are probably compiled from him, so the two are not fully independent; the check catches transcription slips, not an error in Elliott himself. Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where the contest has none and names both sources in the result panel's Electorate note. All 328 agree with Elliott's printed page, read in full from page images on 2026-12-28; the last 31 were added then. Enniskillen 1969 and Mid Tyrone 1953, where the two sources differ, are in source-checked-fixes.json with another source beside them. Walker prints 18,136 for Belfast Shankill 1969, where Elliott and Boothroyd print 18,186. Compiled 2026-10-31.",
  "sources": {
   "elliott": {
    "volume": "elliott-1921-72",
@@ -29,10 +29,14 @@
   "shownWithoutVotes": [],
   "elliottNotYetRead": [],
   "contestNotHeld": [],
-  "sourcesDiffer": [
+  "inSourceCheckedFixes": [
+   {
+    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/enniskillen.json",
+    "note": "Elliott (p. 74) and Walker (p. 80) print 11,695; Boothroyd's 11,965 is a slip."
+   },
    {
     "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-tyrone.json",
-    "note": "Elliott (p. 83) prints 12,811, the figure of 1958 repeated by mistake (his turnout belongs to 1958 too). Walker (p. 68) and Boothroyd give 13,698."
+    "note": "Elliott (p. 83) prints 12,811, the figure of 1958 repeated by mistake (his turnout belongs to 1958 too). Walker (p. 68) and Boothroyd give 13,698, which is shown."
    }
   ]
  },

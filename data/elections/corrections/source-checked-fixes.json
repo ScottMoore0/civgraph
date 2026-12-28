@@ -126,7 +126,7 @@
     "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
     "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026).",
     "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own.",
-    "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and one electorate (Enniskillen, 1969), put right where Elliott's volume and Walker's print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026."
+    "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and two electorates (Enniskillen, 1969; Mid Tyrone, 1953), put right where two sources print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026."
   },
   "records": [
     {
@@ -486932,7 +486932,7 @@
       "figureSources": {
         "votes@Philip James Woods": 1
       },
-      "reason": "Philip James Woods's votes were shown as 25,761. Elliott (p. 31) and Walker (p. 47) both print 27,219.",
+      "reason": "Philip James Woods: 25,761 to 27,219 (Elliott, p. 31; Walker, p. 47)",
       "category": "votes",
       "operations": [
         {
@@ -486965,7 +486965,7 @@
       "figureSources": {
         "votes@Harry Midgley": 1
       },
-      "reason": "Harry Midgley's votes were shown as 1,943. Elliott (p. 40) and Walker (p. 56) both print 1,923.",
+      "reason": "Harry Midgley: 1,943 to 1,923 (Elliott, p. 40; Walker, p. 56)",
       "category": "votes",
       "operations": [
         {
@@ -486998,7 +486998,7 @@
       "figureSources": {
         "votes@Arthur Black": 1
       },
-      "reason": "Arthur Black's votes were shown as 7,615. Elliott (p. 48) and Walker (p. 56) both print 7,616.",
+      "reason": "Arthur Black: 7,615 to 7,616 (Elliott, p. 48; Walker, p. 56)",
       "category": "votes",
       "operations": [
         {
@@ -487031,7 +487031,7 @@
       "figureSources": {
         "votes@John William Nixon": 1
       },
-      "reason": "John William Nixon's votes were shown as 9,904. Elliott (p. 50) and Walker (p. 50) both print 9,094.",
+      "reason": "John William Nixon: 9,904 to 9,094 (Elliott, p. 50; Walker, p. 50)",
       "category": "votes",
       "operations": [
         {
@@ -487064,7 +487064,7 @@
       "figureSources": {
         "votes@C. G. Millar": 1
       },
-      "reason": "C. G. Millar's votes were shown as 2,214. Elliott (p. 77) and Walker (p. 53) both print 2,124.",
+      "reason": "C. G. Millar: 2,214 to 2,124 (Elliott, p. 77; Walker, p. 53)",
       "category": "votes",
       "operations": [
         {
@@ -487097,7 +487097,7 @@
       "figureSources": {
         "votes@Thomas Lyons": 1
       },
-      "reason": "Thomas Lyons's votes were shown as 8,107. Elliott (p. 84) and Walker (p. 65) both print 8,017.",
+      "reason": "Thomas Lyons: 8,107 to 8,017 (Elliott, p. 84; Walker, p. 65)",
       "category": "votes",
       "operations": [
         {
@@ -487130,7 +487130,7 @@
       "figureSources": {
         "candidates@Robert Alexander Campbell": 2
       },
-      "reason": "The Unionist candidate was Robert Alexander Campbell, not F. G. Patterson, who stood in South Fermanagh at the same election. Elliott (p. 83) prints R. A. Campbell and Walker (p. 65) Robert Alexander Campbell. The row gets an id of its own.",
+      "reason": "F. G. Patterson to Robert Alexander Campbell (Elliott, p. 83; Walker, p. 65)",
       "category": "names",
       "operations": [
         {
@@ -487165,7 +487165,7 @@
       "figureSources": {
         "candidates@T. Elliott": 1
       },
-      "reason": "The Independent Unionist candidate's surname was spelled Elliot. Elliott (p. 84) and Walker (p. 57) both print Elliott.",
+      "reason": "T. Elliot to T. Elliott (Elliott, p. 84; Walker, p. 57)",
       "category": "names",
       "operations": [
         {
@@ -487199,7 +487199,7 @@
       "figureSources": {
         "electorate": 1
       },
-      "reason": "The electorate was not shown. Elliott (p. 74) and Walker (p. 80) both print 11,695.",
+      "reason": "Electorate: 11,695 (Elliott, p. 74; Walker, p. 80)",
       "category": "electorate",
       "operations": [
         {
@@ -487211,6 +487211,43 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), p. 74; the same figure in B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (1992), p. 80"
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-tyrone.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 68",
+        "publisher": "Royal Irish Academy, Dublin",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "David Boothroyd, Northern Ireland House of Commons Election Results, Tyrone, Mid Tyrone [49]",
+          "publisher": "David Boothroyd",
+          "url": "http://www.election.demon.co.uk/stormont/tyrone.html",
+          "archiveUrl": "https://web.archive.org/web/20200116135107/http://www.election.demon.co.uk/stormont/tyrone.html",
+          "kind": "web",
+          "accessed": "2026-11-01"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "Electorate: 13,698 (Walker, p. 68; Boothroyd)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13698"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (1992), p. 68; the same figure in David Boothroyd, Northern Ireland House of Commons Election Results"
         }
       ]
     }
