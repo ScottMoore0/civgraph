@@ -16,7 +16,13 @@ const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeI
 test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls, and Tuam and Ballinasloe No 1 those of the days named here', () => {
   /** @type {Record<string, string[]>} */
   const polls = {
-    'councillor-tuam-town-commissioners': ['1870-10-15', '1879-10-15', '1907-01-15'],
+    'councillor-tuam-town-commissioners': [
+      '1846-08-01', '1849-08-01', '1852-08-01', '1855-11-15', '1858-12-20', '1862-10-22', '1864-10-25', '1867-10-15',
+      '1868-10-15', '1869-10-15', '1870-10-15', '1873-10-15', '1875-10-15', '1876-10-13', '1880-10-15', '1882-10-16',
+      '1884-10-15', '1885-10-22', '1886-10-15', '1887-10-22', '1889-10-15', '1892-10-15', '1893-01-31', '1893-10-16',
+      '1894-10-15', '1896-10-15', '1897-10-15', '1899-01-16', '1901-01-07', '1907-01-15', '1908-01-15', '1912-01-15',
+      '1913-01-15', '1914-01-15', '1915-01-15', '1925-06-20', '2004-06-11', '2009-06-05',
+    ],
     'councillor-ballinasloe-no-1-rural-district-council': ['1908-06-02', '1911-06-06'],
   };
   for (const t of tenures) {
@@ -130,7 +136,7 @@ test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one v
       assert.ok(on(seat, from).has(t.personId), `${t.id}: on the council at the election`);
       if (i) assert.ok(until(terms[i - 1]) <= from, `${terms[i - 1].id} is over when ${t.id} begins`);
     });
-    assert.equal(terms.length, office === 'chair-' ? 40 : 44, office);
+    assert.equal(terms.length, office === 'chair-' ? 40 : 45, office);
   }
   assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
 });
@@ -359,11 +365,34 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-loughrea-town-commissioners:942426:1923-01-18',
       'councillor-loughrea-town-commissioners:942428:by-1922-10-02',
       'councillor-loughrea-town-commissioners:942429:by-1922-11-20',
+      'councillor-tuam-town-commissioners:925103:1880-12-06',
+      'councillor-tuam-town-commissioners:942513:1858-12-20',
+      'councillor-tuam-town-commissioners:942522:1870-10-15',
+      'councillor-tuam-town-commissioners:942527:1885-05-04',
+      'councillor-tuam-town-commissioners:942549:1853-11-22',
+      'councillor-tuam-town-commissioners:942563:1863-12-07',
+      'councillor-tuam-town-commissioners:942565:1857-01-30',
+      'councillor-tuam-town-commissioners:942572:1865-12-08',
+      'councillor-tuam-town-commissioners:942579:1884-10-15',
+      'councillor-tuam-town-commissioners:942589:1887-04-04',
+      'councillor-tuam-town-commissioners:942589:1891-06-15',
+      'councillor-tuam-town-commissioners:942609:1902-09-08',
+      'councillor-tuam-town-commissioners:942610:1902-10-06',
+      'councillor-tuam-town-commissioners:942617:1912-05-07',
+      'councillor-tuam-town-commissioners:942627:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942628:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942629:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942630:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942632:by-1920-01-23',
       'councillor-tuam-town-commissioners:942633:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942634:1920-02-02',
+      'councillor-tuam-town-commissioners:942643:1925-07-15',
     ],
     'Disqualified: reason not given': [
       'councillor-limerick-corporation:944535:1895-11-25',
       'councillor-limerick-corporation:944541:1897-08-18',
+      'councillor-tuam-town-commissioners:942521:1869-10-15',
+      'councillor-tuam-town-commissioners:942532:1843-12-29',
       'councillor-wicklow:940504:1906-02-26',
     ],
     // same words: end
