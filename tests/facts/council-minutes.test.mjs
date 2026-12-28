@@ -13,12 +13,23 @@ const names = new Map(persons.map((/** @type {any} */ p) => [p.personId, p.displ
 /** The people of one office a date falls in. @param {string} officeId @param {string} date */
 const sitting = (officeId, date) => tenures.filter((t) => t.officeId === officeId && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || '') >= date);
 
-test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls', () => {
+test('a list of members gives no start; a co-option, a chairman and a resignation have the date of the meeting; Limerick and Drogheda before 1899 report their polls, and Tuam and Ballinasloe No 1 those of the days named here', () => {
+  /** @type {Record<string, string[]>} */
+  const polls = {
+    'councillor-tuam-town-commissioners': [
+      '1846-08-01', '1849-08-01', '1852-08-01', '1855-11-15', '1858-12-20', '1862-10-22', '1864-10-25', '1867-10-15',
+      '1868-10-15', '1869-10-15', '1870-10-15', '1873-10-15', '1875-10-15', '1876-10-13', '1880-10-15', '1882-10-16',
+      '1884-10-15', '1885-10-22', '1886-10-15', '1887-10-22', '1889-10-15', '1892-10-15', '1893-01-31', '1893-10-16',
+      '1894-10-15', '1896-10-15', '1897-10-15', '1899-01-16', '1901-01-07', '1907-01-15', '1908-01-15', '1912-01-15',
+      '1913-01-15', '1914-01-15', '1915-01-15', '1925-06-20', '2004-06-11', '2009-06-05',
+    ],
+    'councillor-ballinasloe-no-1-rural-district-council': ['1908-06-02', '1911-06-06'],
+  };
   for (const t of tenures) {
     assert.ok(!t.start !== !t.startBy, t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
     assert.equal(t.start ? /^(co-opted|elected|appointed)$/.test(t.began || '') : t.began !== 'co-opted', true, t.id);
-    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' ? 'elected' : 'co-opted', t.id);
+    if (t.officeId.startsWith('councillor-') && t.start) assert.equal(t.began, /-(limerick|drogheda)-corporation$/.test(t.officeId) && t.start < '1899' || polls[t.officeId]?.includes(t.start) ? 'elected' : 'co-opted', t.id);
     for (const c of t.citations) {
       assert.match(c.title, /^Minutes of .+ (County Council|(Urban|Rural) District Council|Corporation|Town Commissioners), (the first meeting after the election of |notice of )?\d{1,2} [A-Z][a-z]+ \d{4} \(.+, .+, image \d+[LR]?\)$/, t.id);
       assert.match(c.url, /^(https:\/\/|http:\/\/apps\.louthcoco\.ie\/DUDCMinuteBooks\/)/, t.id);   // the archive gives the Dundalk commissioners' books without https
@@ -125,7 +136,7 @@ test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one v
       assert.ok(on(seat, from).has(t.personId), `${t.id}: on the council at the election`);
       if (i) assert.ok(until(terms[i - 1]) <= from, `${terms[i - 1].id} is over when ${t.id} begins`);
     });
-    assert.equal(terms.length, office === 'chair-' ? 40 : 44, office);
+    assert.equal(terms.length, office === 'chair-' ? 40 : 45, office);
   }
   assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
 });
@@ -134,13 +145,13 @@ test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, 
   const both = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures];
   const on = (/** @type {string} */ office, /** @type {string} */ date) => both.filter((t) => t.officeId === office && (t.start || t.startBy || '9') <= date && (t.end || t.stillInPostOn || t.startBy || t.start || '') >= date);
   const no1 = on('councillor-ballinasloe-no-1-rural-district-council', '1908-06-09');
-  assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => t.note === 'Additional member').length], [36, 3], 'Patrick Larkin was elected for two divisions, and Michael Hogan was co-opted before he was elected');
-  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1911-06-12').length, 41);
+  assert.deepEqual([no1.filter((t) => t.began === 'elected').length, no1.filter((t) => /^Additional member/.test(t.note || '')).length], [36, 3], 'Patrick Larkin was elected for two divisions, and Michael Hogan was co-opted before he was elected');
+  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1911-06-12').filter((t) => t.end !== '1911-06-12').length, 41, 'without those who lost their seats on 6 June 1911');
   // the council before it, by the last meetings read: 24 sat on 2 May 1908, all on it that day
-  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1908-05-02').filter((t) => (t.startBy || t.start) < '1908-06-01').length, 35);
+  assert.equal(on('councillor-ballinasloe-no-1-rural-district-council', '1908-05-02').filter((t) => (t.startBy || t.start) < '1908-06-01').length, 36);
   const ended = (/** @type {RegExp} */ note) => both.filter((t) => t.officeId === 'councillor-ballinasloe-no-1-rural-district-council' && note.test(t.note || '')).map((t) => (t.note || '').split('; ').at(-1));
-  assert.deepEqual(ended(/Reported dead/).sort(), ['Reported dead: 18 December 1909', 'Reported dead: 22 February 1913', 'Reported dead: 7 March 1908', 'Reported dead: 9 November 1907']);
-  assert.deepEqual(ended(/Seat vacant/).sort(), ['Seat vacant: 25 January 1913', 'Seat vacant: 26 February 1916', 'Seat vacant: 9 November 1907']);
+  assert.deepEqual(ended(/Reported dead/).sort(), ['Reported dead: 18 December 1909', 'Reported dead: 22 February 1913', 'Reported dead: 24 February 1917', 'Reported dead: 7 March 1908', 'Reported dead: 9 November 1907']);
+  assert.deepEqual(ended(/Seat vacant/).sort(), ['Seat vacant: 14 June 1915', 'Seat vacant: 25 January 1913', 'Seat vacant: 26 February 1916', 'Seat vacant: 8 June 1917']);
   assert.equal(on('councillor-ballinasloe-town-commissioners', '1841-02-22').length, 21);
   assert.deepEqual(on('chair-ballinasloe-town-commissioners', '1882-10-23').map((t) => t.personId), ['124952'], 'the 4th Earl of Clancarty is the person held');
   assert.deepEqual(both.filter((t) => t.personId === '924199').map((t) => [t.officeId, t.start, t.stillInPostOn]), [['town-clerk-ballinasloe-town-commissioners', '1865-08-11', '1886-10-18']], 'Edward Steacie, one term');
@@ -294,8 +305,8 @@ test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at o
   for (const t of read) assert.ok(!t.end || t.end >= (t.start || t.startBy || ''), t.id);
 });
 
-test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 and 1946 have the notes the owner approved, and no other term says so', () => {
-  // the wording was approved on 28 December 2026 (data/owner-wording.json), for these seats only
+test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 and 1946 have the notes the owner approved, the others named here the same words, and no other term says so', () => {
+  // the owner approved the wording on 28 December 2026 for these 23; the others have the same words by his rule J of 26 December 2026 (data/owner-wording.json)
   /** @type {Record<string, string[]>} */
   const approved = {
     'Disqualified: rates not paid by 31 March 1942': [
@@ -332,11 +343,66 @@ test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 a
       'councillor-wicklow:940655:by-1945-06-28',
     ],
   };
+  /** @type {Record<string, string[]>} */
+  const sameWords = {
+    // same words: begin
+    'Disqualified under section 57, Local Government Act 1941': [
+      'councillor-limerick-county:100664:by-1934-07-10',
+      'councillor-limerick-county:179254:by-1960-07-12',
+      'councillor-limerick-county:940133:by-1934-07-10',
+      'councillor-limerick-county:940137:1939-10-28',
+      'councillor-limerick-county:940146:1941-06-21',
+      'councillor-limerick-county:940147:1941-06-21',
+      'councillor-limerick-county:940157:by-1942-09-02',
+      'councillor-limerick-county:940177:by-1934-07-10',
+      'councillor-limerick-county:940180:by-1934-07-10',
+    ],
+    'Disqualified: non-attendance at meetings': [
+      'councillor-ardee-town-commissioners:943840:by-1863-10-15',
+      'councillor-ballinasloe-no-1-rural-district-council:944762:by-1907-11-09',
+      'councillor-inishowen-rural-district-council:943943:by-1915-03-08',
+      'councillor-loughrea-town-commissioners:942413:by-1910-01-24',
+      'councillor-loughrea-town-commissioners:942426:1923-01-18',
+      'councillor-loughrea-town-commissioners:942428:by-1922-10-02',
+      'councillor-loughrea-town-commissioners:942429:by-1922-11-20',
+      'councillor-tuam-town-commissioners:925103:1880-12-06',
+      'councillor-tuam-town-commissioners:942513:1858-12-20',
+      'councillor-tuam-town-commissioners:942522:1870-10-15',
+      'councillor-tuam-town-commissioners:942527:1885-05-04',
+      'councillor-tuam-town-commissioners:942549:1853-11-22',
+      'councillor-tuam-town-commissioners:942563:1863-12-07',
+      'councillor-tuam-town-commissioners:942565:1857-01-30',
+      'councillor-tuam-town-commissioners:942572:1865-12-08',
+      'councillor-tuam-town-commissioners:942579:1884-10-15',
+      'councillor-tuam-town-commissioners:942589:1887-04-04',
+      'councillor-tuam-town-commissioners:942589:1891-06-15',
+      'councillor-tuam-town-commissioners:942609:1902-09-08',
+      'councillor-tuam-town-commissioners:942610:1902-10-06',
+      'councillor-tuam-town-commissioners:942617:1912-05-07',
+      'councillor-tuam-town-commissioners:942627:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942628:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942629:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942630:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942632:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942633:by-1920-01-23',
+      'councillor-tuam-town-commissioners:942634:1920-02-02',
+      'councillor-tuam-town-commissioners:942643:1925-07-15',
+    ],
+    'Disqualified: reason not given': [
+      'councillor-limerick-corporation:944535:1895-11-25',
+      'councillor-limerick-corporation:944541:1897-08-18',
+      'councillor-tuam-town-commissioners:942521:1869-10-15',
+      'councillor-tuam-town-commissioners:942532:1843-12-29',
+      'councillor-wicklow:940504:1906-02-26',
+    ],
+    // same words: end
+  };
   const parts = (/** @type {any} */ t) => (t.note || '').split('; ').filter((/** @type {string} */ n) => /disqualif/i.test(n));
   const said = tenures.filter((t) => parts(t).length || t.ended === 'disqualified');
-  assert.equal(said.length, 23);
+  assert.equal(Object.values(approved).flat().length, 23);
+  assert.equal(said.length, 23 + Object.values(sameWords).flat().length);
   for (const [note, ids] of Object.entries(approved)) {
-    assert.deepEqual(said.filter((t) => parts(t).length === 1 && parts(t)[0] === note).map((t) => t.id).sort(), [...ids].sort(), note);
+    assert.deepEqual(said.filter((t) => parts(t).length === 1 && parts(t)[0] === note).map((t) => t.id).sort(), [...ids, ...(sameWords[note] || [])].sort(), note);
   }
   const ended = (/** @type {string} */ office, /** @type {string[]} */ days) => said.filter((t) => t.officeId === office && days.includes(t.end || '')).length;
   assert.deepEqual([ended('councillor-galway-county', ['1938-04-16', '1942-05-09', '1942-05-30']), ended('councillor-wicklow', ['1942-05-18', '1946-04-08'])], [7, 16]);
@@ -356,4 +422,16 @@ test('councillors joined by name on 28 December 2026 have their terms, and the f
   assert.deepEqual(['118136', '138373', '180508', '71618'].filter((id) => of(id).length), []);
   // the Patrick Kennedy of 1908 is another man than the alderman of 1967
   assert.deepEqual([of('102051').length, of('944330').length > 0], [1, true]);
+});
+
+test('Galway County Council 1899 to 1916: the deaths and the resignation are dated by the page that reports them, and Andrew Kenny has two terms', () => {
+  const terms = (/** @type {string} */ id, /** @type {string} */ office) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.officeId === `${office}-galway-county`)
+    .map((/** @type {any} */ t) => [t.start || t.startBy, t.end || t.stillInPostOn, t.ended || t.note || '', t.citations.at(-1).page]);
+  assert.deepEqual(terms('942175', 'chair'), [['1912-02-14', '1914-02-04', 'Reported dead: 6 May 1914', '515']]);
+  assert.deepEqual(terms('942175', 'councillor'), [['1902-06-16', '1914-02-04', 'Reported dead: 6 May 1914', '515']]);
+  assert.deepEqual(terms('942085', 'councillor'), [['1899-04-22', '1913-08-20', 'resigned', '463']]);
+  assert.deepEqual(terms('942164', 'councillor'), [['1899-04-22', '1900-08-31', 'Reported dead: 12 October 1900', '212']]);
+  assert.deepEqual([names.get('942124'), terms('942124', 'councillor')], ['Patrick Nevin', [['1899-04-22', '1900-02-06', '', '138']]]);
+  // Owen Egan had the Mountbellew seat from June 1910 to May 1911
+  assert.deepEqual(terms('942003', 'councillor'), [['1899-04-22', '1910-04-27', '', '195'], ['1911-06-19', '1916-08-01', 'Reported dead: 1 November 1916', '765']]);
 });
