@@ -29,7 +29,7 @@ def main():
     with open(OFFICES_FILE, encoding='utf-8') as fh:
         doc = json.load(fh)
     cite = lambda key: {**rows['sources'][key.split(':')[0]], 'page': key.split(':')[1],
-                        'title': f"{rows['sources'][key.split(':')[0]]['title']}, p. {key.split(':')[1]}"}
+                        'title': f"{rows['sources'][key.split(':')[0]]['title']}, {'p. ' if key.split(':')[1].isdigit() else ''}{key.split(':')[1]}"}
     known, offices = {i['id']: i for i in doc['institutions']}, {o['id'] for o in doc['offices']}
     for a in rows['added']:
         if a['institution']['id'] not in known:
