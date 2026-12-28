@@ -66,7 +66,8 @@ export function tenureHowHtml(row) {
  * @param {BrowseItem} row
  */
 export function heldHtml(row) {
-  return `${escapeHtml(row['held'] || '')}${row['note'] ? `<br><small class="browse-muted">${escapeHtml(row['note'])}</small>` : ''}`;
+  const shared = normalizeArray(row['sharedWith']).map((p) => personRecordLink(p.personSlug, p.name)).join(', ');
+  return `${escapeHtml(row['held'] || '')}${shared ? `<br><small class="browse-muted">Shared with: ${shared}</small>` : ''}${row['note'] ? `<br><small class="browse-muted">${escapeHtml(row['note'])}</small>` : ''}`;
 }
 
 /**

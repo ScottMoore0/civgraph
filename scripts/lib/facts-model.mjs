@@ -313,11 +313,20 @@ export function checkFactsModel(model, refs = {}) {
     if (!(r.citations || []).length) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): no citation`);
   }
   const officeKinds = new Map(model.offices.map((o) => [o.id, o.kind]));
+  /** the last day a tenure is seen @param {{ end?: string | null, stillInPostOn?: string, start?: string | null, startBy?: string }} t */
+  const lastSeen = (t) => t.end || t.stillInPostOn || t.start || t.startBy;
   for (const t of model.tenures) {
     const what = `tenure ${t.id}`;
     if (!officeIds.has(t.officeId)) err(`${what}: unknown office ${t.officeId}`);
     if (!knownPerson(t.personId)) err(`${what}: unknown person ${t.personId}`);
     for (const f of /** @type {const} */ (['predecessor', 'successor'])) if (t[f] && !knownPerson(t[f])) err(`${what}: unknown ${f} ${t[f]}`);
+    // A post is shared both ways, and only between people seen in it over the same time.
+    for (const other of t.sharedWith || []) {
+      if (other === t.personId) err(`${what}: shared with its own holder`);
+      const back = model.tenures.filter((u) => u.officeId === t.officeId && u.personId === other && u.sharedWith?.includes(t.personId));
+      if (!back.length) err(`${what}: shared with ${other}, who has no tenure of ${t.officeId} shared with ${t.personId}`);
+      else if (!back.some((u) => notAfter(t.start || t.startBy, lastSeen(u)) && notAfter(u.start || u.startBy, lastSeen(t)))) err(`${what}: shared with ${other}, who is not seen in post at the same time`);
+    }
     if (t.role ? officeKinds.get(t.officeId) !== 'council-committee' : officeKinds.get(t.officeId) === 'council-committee') err(`${what}: a committee's tenure, and only a committee's, has a role`);
     if (!t.start && !t.end && !t.startBy && !t.stillInPostOn) err(`${what}: neither a start nor an end`);
     dates(t, what, [['start', 'startPrecision'], ['end', 'endPrecision']]);

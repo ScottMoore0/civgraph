@@ -66,6 +66,13 @@ test('a person page shows offices, linked, with how the tenure began and the con
   assert.equal(fn('renderPersonOfficesPanel')({}), '');
 });
 
+test('a post held jointly names the others, each linked to a page where there is one', () => {
+  const row = { held: 'in post by 2002', sharedWith: [{ personSlug: 'ann-bell-900001', name: 'Ann Bell' }, { name: 'Tom Roe <x>' }] };
+  for (const html of [fn('renderPersonOfficesPanel')({ offices: [{ office: 'Leader', ...row }] }), fn('renderRelatedPanel')('offices', { holders: [{ name: 'Joe Day', ...row }] })]) {
+    assert.match(html, /in post by 2002<br><small class="browse-muted">Shared with: <a href="#\/persons\/ann-bell-900001"[^>]*>Ann Bell<\/a>, Tom Roe &lt;x&gt;<\/small>/);
+  }
+});
+
 test('the affiliation timeline shows both the affiliation and a differing candidacy label', () => {
   const html = fn('renderAffiliationTimelinePanel')({
     affiliationTimeline: [

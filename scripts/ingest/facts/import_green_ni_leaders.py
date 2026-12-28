@@ -4,7 +4,8 @@ w68-gaps), on the island's one Green Party page (institution party-green-ie; own
 
 The sources are the party's own dated articles (greens-in.org, in the Internet Archive) and the Northern Ireland
 Yearbooks of 2003 and 2004. They say who held the post on a day, not when a term began or ended, so a term has the
-first and the last day it is seen, never a start or an end. The leaders from 2011 are not part of this step.
+first and the last day it is seen, never a start or an end. Most name two leaders at once: `sharedWith` has the other one's
+id, from a source that names both or calls each co-leader of the other. The leaders from 2011 are not part of this step.
 
 Writes data/offices/tenures/green-ni-leaders.json and the office in data/offices/offices.json. The institution's
 Northern Ireland period from 1990 is in ef_offices.py (PARTY_JURISDICTION_PERIODS), which the elliott-flackes step
@@ -44,17 +45,22 @@ def yearbook(year, page, when):
 
 
 WHO = archived('20071005110351', 'tiki-page.php?pageName=Who+is+Who+in+the+Green+Party', 'Who is Who in the Green Party, 5 October 2007', 'greens-in-who')
-# The yearbook of 2003 names Malachy McAnespie as joint leader with the first of them; he is not a person held.
-# person id, first seen in post, last seen in post, how the person was matched, citations
+BOTH_2004 = article(310, '20041027070655', '20 July 2004')
+BOTH_2005 = article(528, '20071215043929', '26 May 2005')
+# Left out: article 833 (8 March 2007), by Peter Doran, calls him co-leader with Kelly Andrews; the party's own list of
+# October 2007 has Andrews and Barry as leaders and Doran for the media.
+# person id, first seen in post, last seen in post, who shared the post, how the person was matched, citations
 TERMS = [
-    ('63910', '2002', None, 'name and party: stood for the Green Party in the period',
+    ('63910', '2002', None, ['75643'], 'name and party: stood for the Green Party in the period',
      [yearbook('2003', '88', 'late 2002')]),
-    ('67956', '2003-04-03', '2007-10-05', 'name, party and place: the Green candidate in North Down in 2003',
-     [article(15, '20071218141511', '3 April 2003'), yearbook('2004', '67', '2003–04'), article(113, '20071216192245', '29 October 2003'), WHO]),
-    ('86356', '2004-05-21', '2005-03-07', 'name and party: the Green candidate at the European election of June 2004',
-     [article(211, '20071218142625', '21 May 2004'), article(213, '20040906085734', '24 May 2004'), article(465, '20071213152358', '7 March 2005')]),
-    ('106384', '2005-05-26', '2007-10-05', 'name, party and place: the Green candidate in North Down in May 2005',
-     [article(528, '20071215043929', '26 May 2005'), article(672, '20071213152813', '10 May 2006'), WHO]),
+    ('75643', '2002', None, ['63910'], 'name and party: on the Green list for Lagan Valley at the Forum election of 1996',
+     [yearbook('2003', '88', 'late 2002')]),
+    ('67956', '2003-04-03', '2007-10-05', ['86356', '106384'], 'name, party and place: the Green candidate in North Down in 2003',
+     [article(15, '20071218141511', '3 April 2003'), yearbook('2004', '67', '2003–04'), article(113, '20071216192245', '29 October 2003'), BOTH_2004, BOTH_2005, WHO]),
+    ('86356', '2004-05-21', '2005-03-07', ['67956'], 'name and party: the Green candidate at the European election of June 2004',
+     [article(211, '20071218142625', '21 May 2004'), article(213, '20040906085734', '24 May 2004'), BOTH_2004, article(465, '20071213152358', '7 March 2005')]),
+    ('106384', '2005-05-26', '2007-10-05', ['67956'], 'name, party and place: the Green candidate in North Down in May 2005',
+     [BOTH_2005, article(672, '20071213152813', '10 May 2006'), WHO]),
 ]
 
 
@@ -66,8 +72,9 @@ def dump(path, doc):
 
 def main():
     taken, tenures = set(), []
-    for pid, first, last, how, cites in TERMS:
+    for pid, first, last, shared, how, cites in TERMS:
         t = new_tenure(OFFICE, pid, start_by=first, still=last, matched=how, citations=cites)
+        t['sharedWith'] = shared
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     off = json.load(open(OFFICES_FILE, encoding='utf-8'))

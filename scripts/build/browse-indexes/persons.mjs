@@ -567,6 +567,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       began: t.began || undefined, ended: t.ended || undefined,
       contestKey: t.contest || undefined,
       note: t.note || undefined,
+      sharedWith: t.sharedWith?.map((id) => ({ personSlug: byId.get(id)?.slug, name: byId.get(id)?.title || byId.get(id)?.name || `person ${id}` })),
       citations: (t.citations || []).map(shortCitation)
     });
   });

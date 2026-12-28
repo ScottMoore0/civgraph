@@ -29,6 +29,7 @@
           "endPrecision": { "$ref": "#/$defs/precisionOrNull" },
           "startBy": { "$ref": "#/$defs/date", "description": "Where the start is not known: the date a source shows the person already in post (start is then null). Its precision is the precision it carries." },
           "stillInPostOn": { "$ref": "#/$defs/date", "description": "Where the end is not known: the last date a source shows the person still in post (end is then null). It is not an end: the tenure may have run on. Its precision is the precision it carries." },
+          "sharedWith": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/personId" }, "description": "The people a source names as holding the post jointly with this one (co-leaders). Each has a tenure of the same office that names this person back." },
           "role": { "enum": ["chair", "vice-chair", "deputy-chair", "co-chair"], "description": "For an office that is a committee (kind council-committee): the post the person held on it. The pages show it with the committee's name." },
           "began": { "enum": ["elected", "appointed", "co-opted", "acting", "by-succession", null] },
           "ended": { "enum": ["resigned", "dismissed", "died", "term-ended", "defeated", "office-abolished", null] },
