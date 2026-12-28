@@ -159,7 +159,7 @@ test('people: joined on two facts besides the name; the rest registered, none by
 });
 
 test('notes are of the fixed forms: no cause, no private matter, no address', () => {
-  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|Incomplete|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman|Disqualified): \d+ \w+ \d{4})$/;
+  const form = /^(Elected for: (?:No\. |[^.])+|Additional member|Incomplete|In place of: .+|Named by: grand jury|Representative of .+ Rural District Council|(Reported dead|Seat vacant|Became chairman|Made alderman): \d+ \w+ \d{4})$/;
   for (const t of tenures) for (const n of (t.note || '').split('; ').filter(Boolean)) assert.match(n, form, t.id);
 });
 
@@ -294,10 +294,11 @@ test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at o
   for (const t of read) assert.ok(!t.end || t.end >= (t.start || t.startBy || ''), t.id);
 });
 
-test('Wicklow: sixteen seats were lost by disqualification in 1942 and 1946, and after 1950 no reason is given', () => {
-  const out = tenures.filter((t) => /Disqualified/.test(t.note || ''));
-  assert.equal(out.filter((t) => t.officeId === 'councillor-wicklow').length, 16);
-  assert.ok(out.every((t) => (t.end || '9') < '1950' && t.endedBy == null));
+test('the 23 seats of Galway and Wicklow lost by disqualification between 1938 and 1946 end on the day, and no note says so', () => {
+  // the note waits for the owner (28 December 2026): the minutes' reasons are before him
+  assert.deepEqual(tenures.filter((t) => /disqualif/i.test(t.note || '') || t.ended === 'disqualified').map((t) => t.id), []);
+  const ended = (/** @type {string} */ office, /** @type {string[]} */ days) => tenures.filter((t) => t.officeId === office && days.includes(t.end || '')).length;
+  assert.deepEqual([ended('councillor-galway-county', ['1938-04-16', '1942-05-09', '1942-05-30']), ended('councillor-wicklow', ['1942-05-18', '1946-04-08'])], [7, 16]);
 });
 
 test('councillors joined by name on 28 December 2026 have their terms, and the four left out have none', () => {
