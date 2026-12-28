@@ -128,3 +128,22 @@ test("the raw view of a map leaves out the owner's internal notes (owner, 29 Nov
   assert.deepEqual(withoutInternalNotes(map), { id: 'opw', name: 'Flood extents' });
   assert.equal(map.licenceReview, 'The dataset record says CC BY-NC-ND 4.0.', 'the record itself is unchanged');
 });
+
+test('the flood maps show the licence their publishers give, CC BY-NC-ND 4.0 (owner, 28 Dec 2026)', () => {
+  /** @type {(import('../../scripts/lib/map-licence.mjs').MapRightsFields & { id: string, references: { url: string, note?: string }[] })[]} */
+  const maps = JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps;
+  const opw = ['community-scale-coastal-flood-extents-high-end-future-scenario', 'community-scale-coastal-flood-extents-mid-range-future-scenario',
+    'community-scale-flood-model-nodes-current-scenario', 'opw-nifm-river-flood-extents-current', 'opw-coastal-flood-extents-2021-current'];
+  const gsi = ['gsi-groundwater-flooding-low', 'gsi-groundwater-flooding-medium'];
+  for (const id of [...opw, ...gsi]) {
+    const map = maps.find((m) => m.id === id);
+    assert.ok(map, id);
+    const { licence, attribution } = mapRights(map);
+    // It is not one of the licences Civgraph's own work is under, so it links the list of sources, not those terms.
+    assert.deepEqual(licence, { name: 'CC BY-NC-ND 4.0', url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/', page: '/pages/about#sources' }, id);
+    assert.ok(map.references.every((r) => !r.note || r.note === 'CC BY-NC-ND 4.0'), id);
+    // The statement GSI's licence file asks for; the Office of Public Works gives none of its own.
+    assert.equal(attribution, gsi.includes(id)
+      ? 'Contains Irish Public Sector Data (Geological Survey Ireland) licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0) International Licence' : null, id);
+  }
+});

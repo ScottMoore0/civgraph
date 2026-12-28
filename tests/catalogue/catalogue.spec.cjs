@@ -113,6 +113,12 @@ test('C01 every series is listed, with thumbnail, years and jurisdiction', async
 });
 
 test('C02 one click adds a map from the list, and a second removes it', async ({ page }) => {
+  // A second click while the map is loading is acted on when the load is done (toggleMap), so on a
+  // slow line the 5-second wait below timed the real file's download: 4 to 6 s on 28 December 2026.
+  // The map's own files are stood in for, as in N42; the clicks and the app's work are the same.
+  const fgb = emptyFlatGeobuf({ LGDNAME: 'Stand-in' });
+  const archive = emptyPmtiles();
+  await page.route((url) => url.hostname === 'data.civgraph.net' && url.pathname.includes(LGD_NEWEST), (r) => fulfillBytes(r, r.request().url().includes('.pmtiles') ? archive : fgb));
   await open(page);
   const chip = row(page, LGD).locator(`.cn-chips [data-cn-toggle="${LGD_NEWEST}"]`);
   await chip.scrollIntoViewIfNeeded();
@@ -403,6 +409,12 @@ test('C13 the contents panel jumps to any shelf or subject', async ({ page }) =>
 });
 
 test('C14 elections on a shelf per body, with thumbnails, open in one click and link to their results', async ({ page }) => {
+  // The previews come from the repository's own copy of what R2 serves, not over the network (one took
+  // over 5 s on 28 December 2026); one missing there still fails the test.
+  await page.route('https://data.civgraph.net/assets/thumbnails/**', (r) => {
+    const file = path.join(ROOT, 'site', decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(file) ? r.fulfill({ path: file }) : r.fulfill({ status: 404, body: '' });
+  });
   await open(page, 'cat=elections');
   const first = pane(page).locator('.cn-erow').first();
   await expect(first.locator('.catalogue-flat__toc-thumbwrap')).toHaveCount(1);

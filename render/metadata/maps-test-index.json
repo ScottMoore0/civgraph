@@ -20538,14 +20538,12 @@
       ],
       "categoricalProperties": [
         "LCA_NAME",
-        "DESCRIPTIO",
         "Hyperlink"
       ],
       "popupProperties": [
         "LCA_NAME",
         "OBJECTID",
         "CODE",
-        "DESCRIPTIO",
         "Shape_STAr",
         "Shape_STLe",
         "Hyperlink",
@@ -88912,7 +88910,6 @@
         "WATERBODY",
         "LOCATION",
         "layer",
-        "path",
         "NODE_ID"
       ],
       "popupProperties": [
@@ -88924,8 +88921,7 @@
         "AREA_KM",
         "AREA_KM_",
         "NODE_ID",
-        "DTM_AREA",
-        "path"
+        "DTM_AREA"
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
