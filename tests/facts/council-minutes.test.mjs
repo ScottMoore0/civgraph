@@ -94,9 +94,10 @@ test('Ardee: thirteen commissioners of 1843, nine in every third year from 1860 
 test('Loughrea: twelve town commissioners in each of the years 1910 to 1934 that the books hold, and Michael Hagarty of Dundalk is the commissioner of 1884', () => {
   const ours = tenures.filter((t) => t.officeId.endsWith('-loughrea-town-commissioners'));
   const on = (/** @type {string} */ date) => new Set(ours.filter((t) => t.officeId.startsWith('councillor-') && (t.start || t.startBy || '9') <= date && until(t) >= date).map((t) => t.personId)).size;
-  for (const d of ['1910-02-01', '1912-02-01', '1913-02-01', '1914-02-01', '1916-02-01', '1917-02-01', '1918-02-01', '1919-04-01', '1920-02-05', '1923-02-06', '1924-02-01', '1926-07-01', '1928-10-20', '1931-02-01', '1932-07-05', '1933-08-01', '1934-07-07']) assert.equal(on(d), d === '1934-07-07' ? 0 : 12, d);
-  assert.deepEqual(ours.filter((t) => t.officeId.startsWith('chair-') && t.start).map((t) => t.start).sort(), ['1919-01-23', '1920-01-30', '1923-02-05', '1923-04-16']);
-  assert.equal(new Set(ours.filter((t) => t.officeId.startsWith('chair-') && (t.start || '') > '1923').map((t) => t.personId)).size, 1, 'Patrick Cahill');
+  for (const d of ['1910-02-01', '1912-02-01', '1913-02-01', '1914-02-01', '1916-02-01', '1917-02-01', '1918-02-01', '1919-04-01', '1920-02-05', '1923-02-06', '1924-02-01', '1926-07-01', '1928-10-20', '1931-02-01', '1932-07-05', '1933-08-01', '1934-07-07']) assert.equal(on(d), 12, d);
+  const early = ours.filter((t) => t.officeId.startsWith('chair-') && t.start && t.start < '1936');
+  assert.deepEqual(early.map((t) => t.start).sort(), ['1919-01-23', '1920-01-30', '1923-02-05', '1923-04-16']);
+  assert.equal(new Set(early.filter((t) => (t.start || '') > '1923').map((t) => t.personId)).size, 1, 'Patrick Cahill');
   const hagarty = [...tenures, ...json('data/offices/tenures/council-directories.json').tenures].filter((t) => t.personId === '925296');
   assert.deepEqual(hagarty.map((t) => t.officeId).sort(), ['chair-dundalk-town-commissioners', 'councillor-dundalk-town-commissioners']);
 });
@@ -128,6 +129,26 @@ test('Tuam, 1935 to 2014: nine members at most from 1945, one chairman and one v
     assert.equal(terms.length, office === 'chair-' ? 40 : 44, office);
   }
   assert.deepEqual([...on(all.filter((t) => t.officeId.startsWith('chair-')), '2014-05-12')], [...on(all.filter((t) => t.officeId.startsWith('chair-')), '2013-06-25')]);
+});
+
+test('Loughrea, 1935 to 2014: twelve members to 1942 and nine after, one chairman and one vice-chairman at a time, each on the council', () => {
+  const all = tenures.filter((t) => t.officeId.endsWith('-loughrea-town-commissioners'));
+  const seat = all.filter((t) => t.officeId.startsWith('councillor-'));
+  // a former member's death, reported years after he left, does not lengthen his seat
+  const last = (/** @type {typeof all[number]} */ t) => t.end || t.stillInPostOn || t.startBy || t.start || '';
+  const on = (/** @type {string} */ date) => new Set(seat.filter((t) => (t.start || t.startBy || '9') <= date && last(t) >= date).map((t) => t.personId));
+  for (let y = 1935; y < 2014; y++) for (const d of ['02-01', '08-04', '12-31']) assert.ok(on(`${y}-${d}`).size <= (`${y}-${d}` <= '1942-08-04' ? 12 : 9), `${y}-${d}`);
+  // the councils whose nine members are all in the records: later ones lack those held back as possibly living
+  for (const d of ['1943-02-01', '1949-02-01', '1953-02-01', '1957-02-01', '1965-02-01']) assert.equal(on(d).size, 9, d);
+  for (const [office, n] of [['chair-', 31], ['vice-chair-', 38]]) {
+    const terms = all.filter((t) => t.officeId.startsWith(String(office)) && (t.start || '') >= '1935').sort((x, y) => ((x.start || '') < (y.start || '') ? -1 : 1));
+    terms.forEach((t, i) => {
+      assert.ok(on(t.start || '').has(t.personId), `${t.id}: on the council at the election`);
+      if (i) assert.ok(last(terms[i - 1]) <= (t.start || ''), `${terms[i - 1].id} is over when ${t.id} begins`);
+    });
+    assert.equal(terms.length, n, String(office));
+  }
+  assert.equal(seat.filter((t) => /Disqualified/.test(t.note || '')).length, 0, 'the three seats lost on 1 June 1942 have an end and no note: no wording is approved for them');
 });
 
 test('Ballinasloe: two members for each of nineteen divisions in 1908 and 1911, and three added; the town commissioners from 1841', () => {
