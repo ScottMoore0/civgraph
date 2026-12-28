@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, the universities of 1993, every contest of 1997 and the by-elections of 1988, 1996 and 1997, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
+ "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996, 1997, 1998, 2000, 2001 and 2015: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, the universities of 1993, every contest of 1997 and the by-elections of 1988 and from 1996, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
  "contests": {
   "data/elections-source/data/elections/seanad-eireann/1997-09-17/university-of-dublin.json": {
    "election": "1997-09-17",
@@ -4805,6 +4805,208 @@
     }
    ],
    "note": "Candidates whose name is the one on file: Michael Howard, the Fine Gael candidate from Clare, with 68 votes (Irish Independent, 20 December 1988, p. 11); Olga Bennett, a Dublin Corporation councillor since June 1985, nominated by the Society of the Irish Motor Industry (Irish Independent, 7 December 1988, p. 23); Mary Hanafin, a councillor, of Dublin South-East, seeking the Fianna Fáil nomination (Sunday Independent, 13 November 1988, p. 9); she stood there for the Dáil in 1989; Jack Bourke, a councillor and former mayor of Limerick, seeking the Fianna Fáil nomination (Sunday Independent, 13 November 1988, p. 9)."
+  },
+  "data/elections-source/data/elections/seanad-eireann/1998-06-23/labour-panel.json": {
+   "election": "1998-06-23",
+   "contest": "Labour Panel",
+   "seats": 1,
+   "quota": 108501,
+   "validPoll": 217000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 72",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+    "accessed": "2026-12-28"
+   },
+   "nonTransferable": [0],
+   "candidates": [
+    {
+     "printed": "John Cregan",
+     "name": "John Cregan",
+     "candidateId": "1",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [120000]
+    },
+    {
+     "printed": "Sam McAughtry",
+     "name": "Sam McAughtry",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "2",
+     "totals": [97000]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/2000-06-02/agricultural-panel.json": {
+   "election": "2000-06-02",
+   "contest": "Agricultural Panel",
+   "seats": 1,
+   "quota": 108501,
+   "validPoll": 217000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 72",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+    "accessed": "2026-12-28"
+   },
+   "nonTransferable": [0],
+   "candidates": [
+    {
+     "printed": "Bernard McGuinness",
+     "name": "Bernard McGuinness",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "2",
+     "totals": [75000]
+    },
+    {
+     "printed": "Seán Ó Fearghaíl",
+     "name": "Seán Ó Fearghaíl",
+     "candidateId": "1",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [109000]
+    },
+    {
+     "printed": "James Townsend",
+     "name": "James Townsend",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "3",
+     "totals": [33000]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/2000-06-02/industrial-and-commercial-panel.json": {
+   "election": "2000-06-02",
+   "contest": "Industrial and Commercial Panel",
+   "seats": 1,
+   "quota": 108001,
+   "validPoll": 216000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 73",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+    "accessed": "2026-12-28"
+   },
+   "nonTransferable": [0],
+   "candidates": [
+    {
+     "printed": "Declan Bree",
+     "name": "Declan Bree",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "2",
+     "totals": [31000]
+    },
+    {
+     "printed": "Jim Glennon",
+     "name": "Jim Glennon",
+     "candidateId": "1",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [118000]
+    },
+    {
+     "printed": "J. J. Mannion",
+     "name": "J. J. Mannion",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "3",
+     "totals": [67000]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/2001-12-20/agricultural-panel.json": {
+   "election": "2001-12-20",
+   "contest": "Agricultural Panel",
+   "seats": 1,
+   "quota": 104001,
+   "validPoll": 208000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 73",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+    "accessed": "2026-12-28"
+   },
+   "nonTransferable": [0],
+   "candidates": [
+    {
+     "printed": "Michael Fitzgerald",
+     "name": "Michael Fitzgerald",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "2",
+     "totals": [92000]
+    },
+    {
+     "printed": "M. J. Nolan",
+     "name": "M. J. Nolan",
+     "candidateId": "1",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [116000]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/2015-11-13/industrial-and-commercial-panel.json": {
+   "election": "2015-11-13",
+   "contest": "Industrial and Commercial Panel",
+   "seats": 1,
+   "quota": 94001,
+   "validPoll": 188000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas: Seanad General Election, April 2016, and Bye-Elections to 2011-16 Seanad (Dublin: Stationery Office), p. 86",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
+    "accessed": "2026-12-28"
+   },
+   "nonTransferable": [0],
+   "candidates": [
+    {
+     "printed": "Jerry Beades",
+     "name": "Jerry Beades",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "2",
+     "totals": [10000]
+    },
+    {
+     "printed": "Sinéad Burke",
+     "name": "Sinéad Burke",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "3",
+     "totals": [18000]
+    },
+    {
+     "printed": "Máiría Cahill",
+     "name": "Máiría Cahill",
+     "candidateId": "1",
+     "party": "Irish Labour",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [122000]
+    },
+    {
+     "printed": "Keith Swanick",
+     "name": "Keith Swanick",
+     "party": "",
+     "sourcePersonId": "",
+     "candidateId": "4",
+     "totals": [38000]
+    }
+   ]
   }
  }
 }

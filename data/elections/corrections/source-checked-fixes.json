@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
+    "seanad-1922-official-report-2026-12-28": "The Seanad election of 7 December 1922 by the Dáil: the electorate and the poll from the official report on its conduct.",
     "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
     "roi-local-2026-10-18": "Irish local elections checked against IrelandElection.com (the independent check) and ElectionsIreland.org (the site Civgraph's figures were first taken from): winners not marked as elected, seat counts, quotas, and contests imported with no candidates or no votes, filled only where every candidate has a first preference that adds up to the page's valid poll and the winners equal the seats. Fills for 1974, 1979 and 1985 apply when those years are published.",
@@ -78,7 +79,7 @@
     "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll.",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
-    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
+    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996, 1997, 1998, 2000, 2001 and 2015: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as published by the Houses of the Oireachtas (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
     "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the journal-articles extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
@@ -124,6 +125,423 @@
     "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own."
   },
   "records": [
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1998-06-23/labour-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 72",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 1 other candidate are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidate has none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "217000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108501"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 217 valid papers make a valid poll of 217,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "John",
+              "Surname": "Cregan",
+              "candidateName": "John Cregan",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "120000",
+              "Transfers": "",
+              "Total_Votes": "120000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Sam",
+              "Surname": "McAughtry",
+              "candidateName": "Sam McAughtry",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "97000",
+              "Transfers": "",
+              "Total_Votes": "97000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2000-06-02/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 72",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 2 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "217000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108501"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 217 valid papers make a valid poll of 217,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Seán",
+              "Surname": "Ó Fearghaíl",
+              "candidateName": "Seán Ó Fearghaíl",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "109000",
+              "Transfers": "",
+              "Total_Votes": "109000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Bernard",
+              "Surname": "McGuinness",
+              "candidateName": "Bernard McGuinness",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "75000",
+              "Transfers": "",
+              "Total_Votes": "75000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "James",
+              "Surname": "Townsend",
+              "candidateName": "James Townsend",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "33000",
+              "Transfers": "",
+              "Total_Votes": "33000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2000-06-02/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 73",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 2 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "216000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 216 valid papers make a valid poll of 216,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Jim",
+              "Surname": "Glennon",
+              "candidateName": "Jim Glennon",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "118000",
+              "Transfers": "",
+              "Total_Votes": "118000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "J. J.",
+              "Surname": "Mannion",
+              "candidateName": "J. J. Mannion",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "67000",
+              "Transfers": "",
+              "Total_Votes": "67000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Declan",
+              "Surname": "Bree",
+              "candidateName": "Declan Bree",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "31000",
+              "Transfers": "",
+              "Total_Votes": "31000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2001-12-20/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 73",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 1 other candidate are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidate has none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "208000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "104001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 208 valid papers make a valid poll of 208,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "M.",
+              "Surname": "J. Nolan",
+              "candidateName": "M. J. Nolan",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "116000",
+              "Transfers": "",
+              "Total_Votes": "116000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Michael",
+              "Surname": "Fitzgerald",
+              "candidateName": "Michael Fitzgerald",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "92000",
+              "Transfers": "",
+              "Total_Votes": "92000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2015-11-13/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, April 2016, and Bye-Elections to 2011-16 Seanad (Dublin: Stationery Office), p. 86",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 3 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "188000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "94001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 188 valid papers make a valid poll of 188,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Máiría",
+              "Surname": "Cahill",
+              "candidateName": "Máiría Cahill",
+              "Party_Name": "Irish Labour",
+              "Candidate_First_Pref_Votes": "122000",
+              "Transfers": "",
+              "Total_Votes": "122000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "Keith",
+              "Surname": "Swanick",
+              "candidateName": "Keith Swanick",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "38000",
+              "Transfers": "",
+              "Total_Votes": "38000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "Sinéad",
+              "Surname": "Burke",
+              "candidateName": "Sinéad Burke",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "18000",
+              "Transfers": "",
+              "Total_Votes": "18000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Jerry",
+              "Surname": "Beades",
+              "candidateName": "Jerry Beades",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "10000",
+              "Transfers": "",
+              "Total_Votes": "10000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-1922-official-report-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1922-12-06/irish-free-state.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL063618: Report on the Conduct of the First Election to Seanad Eireann, pp. 3-4 of the scan",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20160303230952id_/http://opac.oireachtas.ie/AWData/Library3/Library2/DL063618.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "The contest had no electorate and no poll. The report prints an electorate of 81 and 81 valid ballot papers.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "81"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "81"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "81"
+        },
+        {
+          "op": "set",
+          "path": "sourceNote",
+          "value": "Filed under 1922-12-06, the day the Houses of the Oireachtas give as the start of the 1922 Seanad's term. The poll was held on 1922-12-07. 112 candidates stood; Wikipedia gives the first-preference values of the 30 winners (kept in data/elections/seanad-free-state.json), but not the others', so no candidate's votes are shown."
+        }
+      ]
+    },
     {
       "batch": "ni-and-dail-2026-10-18",
       "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/derry-area-a.json",
