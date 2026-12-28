@@ -405,3 +405,12 @@ test('councillors joined by name on 28 December 2026 have their terms, and the f
   // the Patrick Kennedy of 1908 is another man than the alderman of 1967
   assert.deepEqual([of('102051').length, of('944330').length > 0], [1, true]);
 });
+
+test('Bray Urban District Council, 1965: twelve members, the chairman and the vice-chairman among them, none joined to a person held elsewhere', () => {
+  const bray = tenures.filter((t) => t.officeId.endsWith('-bray-udc'));
+  const members = sitting('councillor-bray-udc', '1965-11-09').map((t) => t.personId);
+  assert.equal(new Set(members).size, 12);
+  assert.equal(sitting('councillor-bray-udc', '1966-05-17').length, 11);
+  assert.deepEqual(bray.filter((t) => !t.officeId.startsWith('councillor-')).map((t) => [t.officeId, names.get(t.personId), members.includes(t.personId)]), [['chair-bray-udc', 'D. Sayers', true], ['vice-chair-bray-udc', 'H. L. McAuliffe', true]]);
+  assert.ok(bray.every((t) => +t.personId >= 944660 && +t.personId <= 944671));
+});
