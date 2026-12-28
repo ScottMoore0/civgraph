@@ -385,16 +385,26 @@ export function joinRows(entry, rows, crosswalk = null) {
   return { tileKey, byTileValue, unmatched };
 }
 
+/** Whether a row is of a second shape of a place: it answers a click with the place's figures, and is neither counted nor coloured. @param {CsvRow} row */
+const drawnAgain = (row) => Boolean(row['Same_ground_as']);
+
 /**
- * Every area's figure, once: parts that share a CSV share its rows.
+ * Every area's row, once: parts that share a CSV share its rows.
+ * @param {JoinedRows[]} joins  one a part
+ * @returns {CsvRow[]}
+ */
+export function overlayRows(joins) {
+  return [...new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]))].filter((row) => !drawnAgain(row));
+}
+
+/**
+ * Every area's figure, once.
  * @param {CensusEntry} entry
  * @param {JoinedRows[]} joins  one a part
  * @returns {number[]}
  */
 export function overlayFigures(entry, joins) {
-  /** @type {Set<CsvRow>} */
-  const rows = new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]));
-  return [...rows].map((row) => toNumber(row[entry.valueColumn])).filter(Number.isFinite);
+  return overlayRows(joins).map((row) => toNumber(row[entry.valueColumn])).filter(Number.isFinite);
 }
 
 /**
@@ -406,7 +416,7 @@ export function overlayFigures(entry, joins) {
 export function fillColorExpression(entry, joined, classes) {
   const groups = classes.map(() => /** @type {string[]} */ ([]));
   for (const [tileValue, row] of joined.byTileValue) {
-    const i = classIndexFor(classes, row[entry.valueColumn]);
+    const i = drawnAgain(row) ? -1 : classIndexFor(classes, row[entry.valueColumn]);
     if (i >= 0) /** @type {string[]} */ (groups[i]).push(tileValue);
   }
   const expr = ['match', ['to-string', ['get', joined.tileKey]]];

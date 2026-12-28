@@ -16,6 +16,7 @@ import {
   OVERLAY_FILL_OPACITY,
   overlayClasses,
   overlayFigures,
+  overlayRows,
   overlayPartId,
   overlayParts,
   overlayRuntimeLayer,
@@ -1949,7 +1950,7 @@ export class Test2MapLibreMainAdapter {
     const classes = overlayClasses(entry, figures);
     const counts = classCounts(figures, classes);
     const licence = licenceFor(entry);
-    const areas = new Set(joins.flatMap(({ joined }) => [...joined.byTileValue.values()])).size;
+    const areas = overlayRows(joins.map(({ joined }) => joined)).length;
     const noFigure = Boolean(entry.noFigureNote) || areas > figures.length;
     return joins.map(({ rows, joined }) => ({ entry, rows, joined, classes, counts, areaCount: figures.length, noFigure, licence, fillColor: fillColorExpression(entry, joined, classes) }));
   }

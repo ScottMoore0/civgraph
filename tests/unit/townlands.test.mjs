@@ -33,6 +33,8 @@ test('a name is found from its first letters, then from any of them', () => {
   assert.deepEqual(findTownlands(people, 'dree').map((row) => row.Geography), ['Ardree']);
   assert.equal(findTownlands(people, '').length, 3);
   assert.deepEqual(findTownlands(people, 'zz'), []);
+  const again = [...people, { ...people[0], Id: '99999', Same_ground_as: `tl-kildare-${people[0]?.Id}` }];
+  assert.equal(findTownlands(again, '').length, 3, 'a place the map draws twice is listed once');
 });
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {

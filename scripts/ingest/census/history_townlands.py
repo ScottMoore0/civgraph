@@ -1,4 +1,4 @@
-"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-3/<county>-<table>.csv,
+"""Every townland in the printed census tables, 1841 to 1911: data/census/derived/townland-tables-5/<county>-<table>.csv,
 table = people, houses, land or about (males and females, barony, and the
 printed pages), one row a townland of the site's townland maps.
 
@@ -76,6 +76,11 @@ STRICT = os.environ.get('TOWNLAND_STRICT') == '1'
 # Townlands whose people and houses the books print once, under a bracket, for all of them together: county, the townlands (id and
 # name), the years, and where it was seen. The tables have no form for a shared figure, so those cells are left blank.
 JOINT = HERE / 'townland-joint-figures.json'
+# The shapes that draw a place the maps have already drawn: the same record twice in a county's file or in two counties'
+# files, or the piece a map keeps of a townland beside the whole of it. {county: {id: key of the place's own shape}}, from
+# laying the 32 county files over one another (28 Dec 2026): at least nine tenths of the shape under the other, one name.
+SECOND = json.loads((HERE / 'townland-second-shapes.json').read_text(encoding='utf-8'))
+TABLES = ('people', 'houses', 'land', 'about')
 
 
 def written(name):
@@ -1292,21 +1297,42 @@ def no_count(p, mine):
     return out
 
 
-def same_ground(gaz, sizes):
-    """{townland: the first record of the same ground} where the map draws one townland twice: one name, parish and extent,
-    and one middle."""
-    first, out = collections.defaultdict(list), {}
-    for i, g in sorted(gaz.items(), key=lambda x: int(x[0])):
-        k = (letters(g['name']), g['parish'])
-        for j in first[k]:
-            o = gaz[j]
-            if i in sizes and j in sizes and abs(sizes[i] - sizes[j]) <= .01 * sizes[j] + .05 and \
-                    abs(float(g['lon']) - float(o['lon'])) < .002 and abs(float(g['lat']) - float(o['lat'])) < .0012:
-                out[i] = j
-                break
-        else:
-            first[k].append(i)
-    return out
+def onto_the_whole(own, name):
+    """A line put on the piece a map keeps of a townland (townland-second-shapes.json) is the whole townland's: moved there,
+    unless the whole has that book's line already. Where both hold one printed line, the fuller reading of it is kept.
+    Returns how many."""
+    n = 0
+    for i, key in SECOND.get(name, {}).items():
+        other, whole = key[3:].rsplit('-', 1)
+        if other == name:
+            fuller = lambda b: own[i][b][0].page == own[whole][b][0].page and len(shared_people(own[i][b])) > len(shared_people(own[whole][b]))
+            for book in [b for b in own.get(i, ()) if own[i][b] and (not own[whole].get(b) or fuller(b))]:
+                own[whole][book] = own[i][book]
+                n += 1
+    return n
+
+
+def second_shapes(out, names):
+    """The rows of the shapes that draw a place again: the place's own row, marked with its key, so that the shape answers a
+    click with the place's figures while the map's key counts the place once (packages/map/src/census-overlay.mjs). A build of
+    some counties only needs the tables of the others whose places they draw in the same folder."""
+    def rows(name, table):
+        with open(out / f'{name}-{table}.csv', encoding='utf-8') as f:
+            return list(csv.DictReader(f))
+    # read first: a county may hold second shapes of another county's places, and that county of its
+    held = {(name, table): rows(name, table) for name in {*names, *(k[3:].rsplit('-', 1)[0] for n in names for k in SECOND.get(n, {}).values())} for table in TABLES}
+    for name in names:
+        for table in TABLES:
+            mine = held[name, table]
+            for i, key in SECOND.get(name, {}).items():
+                other, whole = key[3:].rsplit('-', 1)
+                row = next(r for r in held[other, table] if r['Id'] == whole)
+                row = {**row, 'Id': i, 'Same_ground_as': key}
+                if table == 'about' and other != name:
+                    row['Pages'] = ' '.join(p if '@' in p else p.replace(':', f'@{other}:', 1) for p in row['Pages'].split())
+                mine.append(row)
+            by_name = {r['Id']: r['Geography'] for r in held[name, 'people']}       # the first of the tables: the last has no names
+            write(out / f'{name}-{table}.csv', sorted(mine, key=lambda r: (by_name[r['Id']], int(r['Id']))))
 
 
 def pounds(v):
@@ -1588,15 +1614,13 @@ def county(slug, series, land_dir, sizes):
             own[r.id][book].append(r)
         n[f'lines of the {book} volume'] = len(rows)
     n['townlands of a bracket with no line'] = len(printed_for_several(own, slug, json.loads(JOINT.read_text(encoding='utf-8'))))
-    twice = same_ground(gaz, sizes)
-    for i, j in twice.items():
-        # drawn twice: whichever record has a book's lines, both have the figures
-        for book in {*own[i], *own[j]}:
-            own[i][book] = own[j][book] = own[j].get(book) or own[i].get(book)
-        n['ground drawn twice on the map'] += 1
+    second = SECOND.get(COUNTIES.get(slug, slug).lower(), {})
+    n['lines moved from a piece to its townland'] = onto_the_whole(own, COUNTIES.get(slug, slug).lower())
     tables = ([], [], [], [])
     tally = collections.Counter()
     for i, g in gaz.items():
+        if i in second:
+            continue        # its row is the other shape's: second_shapes()
         mine, differ = own.get(i, {}), {}
         size = sizes.get(i)
         areas = {b: land(mine, b, 'area') for b in BOOKS}
@@ -1707,7 +1731,6 @@ def county(slug, series, land_dir, sizes):
         ld['Unclear'] = ', '.join(un)
         about['Pages'] = ' '.join(pages_of(slug, b, mine[b]) for b in (*BOOKS, '1881')
                                   if mine.get(b) and (b in BOOKS or mine[b][0].match != gaps.BY_HAND))
-        about['Same_ground_as'] = twice.get(i, '')
         about['Books_differ'] = '; '.join(f'{y}: {v}' for y, v in sorted(differ.items()))
         # by themselves: the townland page cites every book in Pages, and has no wording yet for the volumes
         if volumes:
@@ -1716,7 +1739,7 @@ def county(slug, series, land_dir, sizes):
                                              if (lines := [*mine.get(b, ()), *(to_fill if b == IMAGES else ())])).replace(IMAGES, '1881')
         tally['books differ'] += bool(differ)
         for table, row in zip(tables, (p, h, ld, about)):
-            table.append(row)
+            table.append({**row, 'Same_ground_as': ''})
         tally['townlands'] += 1
         tally['with any figure'] += bool(mine)
     return (*tables, unsettled(slug, own, tables)), n, tally
@@ -1858,12 +1881,13 @@ def main(out, slugs):
         tables = tables[:4]
         name = COUNTIES.get(slug, slug).lower()
         order = {r['Id']: (r['Geography'], int(r['Id'])) for r in tables[0]}
-        for table, rows in zip(('people', 'houses', 'land', 'about'), tables):
+        for table, rows in zip(TABLES, tables):
             rows.sort(key=lambda r: order[r['Id']])
             write(out / f'{name}-{table}.csv', rows)
         every.update(tally)
         print(name, dict(n), {k: v for k, v in tally.items() if k in ('townlands', 'with any figure')},
               ' '.join(f'{y}:{tally[f"p{y} stands"]}/{tally[f"p{y}"]}' for y in YEARS))
+    second_shapes(out, [COUNTIES.get(slug, slug).lower() for slug in slugs or sorted(sizes)])
     if path := os.environ.get('TOWNLAND_UNSETTLED'):
         Path(path).write_text(json.dumps(again, ensure_ascii=False), encoding='utf-8')
     return every

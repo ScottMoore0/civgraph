@@ -1,5 +1,5 @@
 """The statistics of the townland and civil parish tables (history_townlands.py, history_parish_religion.py):
-writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-3/index.json.
+writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-5/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
 import csv
@@ -12,7 +12,7 @@ from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
-FOLDER = 'data/census/derived/townland-tables-3'
+FOLDER = 'data/census/derived/townland-tables-5'
 NI = ('antrim', 'armagh', 'down', 'fermanagh', 'londonderry', 'tyrone')
 COUNTIES = sorted((*NI, 'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin', 'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
                    'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan', 'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford',
@@ -63,7 +63,8 @@ COUNTED_BLANK = ('ireland-1861-population-density-townland', 'ireland-1871-popul
 def with_blanks(made):
     for item in made:
         if item['id'] in COUNTED_BLANK:
-            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline=''))]
+            # a place the map draws twice is counted once, as the map's key does
+            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline='')) if not row['Same_ground_as']]
             item['noteFields'] = [['blank', f"{sum(not f for f in figures):,} of {len(figures):,} townlands"]]
     return made
 

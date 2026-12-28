@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Which printed lines are a townland's, and when a figure stands: cases from the books.
 Usage: python scripts/ingest/census/history_townlands_test.py"""
+import csv
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import history_townland_readings as readings
 import history_townlands as T
@@ -407,6 +409,39 @@ class Figures(unittest.TestCase):
         self.assertEqual(T.no_count(p, {}), [1871, 1881, 1891, 1901])
         p = {f'Population_{y}': v for y, v in zip(T.YEARS, (5, 0, 0, 0, 0, 0, 0, 0))}
         self.assertEqual(T.no_count(p, {}), [])
+
+
+class DrawnAgain(unittest.TestCase):
+    """The shapes that draw a place the maps have already drawn (townland-second-shapes.json)."""
+
+    def test_the_list_names_a_place_once_and_never_another_second_shape(self):
+        for county, shapes in T.SECOND.items():
+            for i, key in shapes.items():
+                other, whole = key[3:].rsplit('-', 1)
+                self.assertNotEqual((other, whole), (county, i))
+                self.assertNotIn(whole, T.SECOND.get(other, {}), key)
+
+    def test_a_line_on_the_piece_goes_to_the_whole_townland(self):
+        with patch.object(T, 'SECOND', {'dublin': {'9': 'tl-dublin-1', '8': 'tl-meath-1'}}):
+            a, d = (line('1851', i, 'Merrion', 'Donnybrook', (197, 1, 39), {'p1851': 725}) for i in '98')
+            full = line('1891', '9', 'Merrion', 'Donnybrook', (197, 1, 39), {'p1891': 7, 'p1881': 5}, page=2)
+            thin, elsewhere = (line('1891', '1', 'Merrion', 'Donnybrook', (197, 1, 39), {}, page=n) for n in (2, 3))
+            for held, kept in ((thin, full), (elsewhere, elsewhere)):
+                own = {'9': {'1851': [a], '1891': [full]}, '1': {'1891': [held]}, '8': {'1851': [d]}}
+                self.assertEqual(T.onto_the_whole(own, 'dublin'), 2 if kept is full else 1)
+                self.assertEqual(own['1'], {'1891': [kept], '1851': [a]})
+
+    def test_a_second_shape_has_the_places_row_marked_with_its_key(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(T, 'SECOND', {'meath': {'9': 'tl-dublin-1'}}):
+            out = Path(folder)
+            for county, i, name in (('dublin', '1', 'Quay'), ('meath', '2', 'Trim')):
+                for table in T.TABLES:
+                    T.write(out / f'{county}-{table}.csv', [{'Id': i, **({'Pages': '1851:4 1891@louth:7'} if table == 'about' else {'Geography': name}), 'Same_ground_as': ''}])
+            T.second_shapes(out, ['meath'])
+            rows = lambda table: list(csv.DictReader((out / f'meath-{table}.csv').read_text(encoding='utf-8').splitlines()))
+            self.assertEqual([(r['Id'], r['Geography'], r['Same_ground_as']) for r in rows('land')], [('9', 'Quay', 'tl-dublin-1'), ('2', 'Trim', '')])
+            self.assertEqual(rows('about')[0]['Pages'], '1851@dublin:4 1891@louth:7')
+            self.assertEqual(len((out / 'dublin-land.csv').read_text(encoding='utf-8').splitlines()), 2)
 
 
 if __name__ == '__main__':
