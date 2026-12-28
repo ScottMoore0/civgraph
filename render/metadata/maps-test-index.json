@@ -147580,8 +147580,8 @@
       "metadataUrl": "/render/tiles/generated/env-noise-belfast-international-airport-lden/metadata.json",
       "style": {
         "color": "#9E0142",
-        "fillColor": "#FB6A00",
-        "fillOpacity": 0.6,
+        "fillColor": "#CD285E",
+        "fillOpacity": 0.75,
         "weight": 0.5,
         "fillColorExpression": [
           "match",
@@ -147594,18 +147594,45 @@
             0
           ],
           54,
-          "#FFF176",
+          "#FCC8D0",
           59,
-          "#FFB300",
+          "#F698AA",
           64,
-          "#FB6A00",
+          "#E86082",
           69,
-          "#E31A1C",
+          "#CD285E",
           74,
           "#9E0142",
           1000,
-          "#5E3C99",
+          "#630026",
           "#cccccc"
+        ],
+        "outlineAsFill": true,
+        "key": [
+          {
+            "label": "50–54 dB",
+            "colour": "#FCC8D0"
+          },
+          {
+            "label": "55–59 dB",
+            "colour": "#F698AA"
+          },
+          {
+            "label": "60–64 dB",
+            "colour": "#E86082"
+          },
+          {
+            "label": "65–69 dB",
+            "colour": "#CD285E"
+          },
+          {
+            "label": "70–74 dB",
+            "colour": "#9E0142"
+          },
+          {
+            "label": "75 dB and above",
+            "colour": "#630026"
+          }
         ]
       },
       "labelProperty": null,

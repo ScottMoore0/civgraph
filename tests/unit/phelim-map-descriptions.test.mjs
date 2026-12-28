@@ -311,7 +311,7 @@ test('every "(Transcript)" of a Local Government Board Order links to the order,
   const items = Object.values(maps).flatMap((m) => /** @type {{ sources?: { items: [] }[] }} */ (m).sources || []).flatMap((g) => g.items);
   const orders = items.filter((i) => /Local Government Board Order/.test(typeof i.text === 'string' ? i.text : i.text.map((s) => s.text).join('')));
   assert.equal(orders.length, 9);
-  for (const o of orders) assert.ok(Array.isArray(o.text) && o.text.some((s) => s.text === '(Transcript)' && /local-government-board-order-[\d-]+\.pdf$/.test(s.url || '')), JSON.stringify(o));
+  for (const o of orders) assert.ok(Array.isArray(o.text) && o.text.some((s) => s.text === '(Transcript)' && /\/(local-government-board-order-[\d-]+|enniskillen-electoral-divisions-order)\.pdf$/.test(s.url || '')), JSON.stringify(o));
   for (const i of items) if (i.text === 'Townlands') assert.equal(i.map, 'all-ireland-townlands');
 });
 

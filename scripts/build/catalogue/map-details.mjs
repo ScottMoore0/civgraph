@@ -119,7 +119,7 @@ export function settleDetails(list, own, { providerKey, months }) {
   if (name && plainDays(name) !== plainDays(own.name)) differ('Layer list/details page/tab name', name, own.name, 'ours', 'the site\'s name');
   const date = f('date');
   const day = dayText(own.date, months);
-  if (date && date !== NONE && plainDays(date) !== plainDays(day)) differ('Date/month/year', date, day || 'none', 'ours', 'our record');
+  if (date && date !== NONE && plainDays(date) !== plainDays(day || '')) differ('Date/month/year', date, day || 'none', 'ours', 'our record');
   const section = f('section').replace(/\s*->\s*/g, ' › ');
   if (section && own.section && !own.section.startsWith(section) && !section.startsWith(own.section)) differ('Section', section, own.section, 'ours', 'where the map is on the site');
   const id = f('id');
