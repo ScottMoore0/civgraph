@@ -138,8 +138,8 @@ def divisions_1926():
 
 
 LATER = {  # census: its map, the areas on it, the columns of population, how the book calls households
-    1937: ('ded-1935-06-26', 687, [1926, 1937], 'families'), 1951: ('ded-1950-04-01', 626, [1937, 1951], 'households'),
-    1961: ('ded-1958-04-01', 609, [1951, 1961], 'households'), 1971: ('ded-1969-04-02', 585, [1961, 1966, 1971], 'households'),
+    1937: ('ded-1935-06-26', 688, [1926, 1937], 'families'), 1951: ('ded-1950-04-01', 637, [1937, 1951], 'households'),
+    1961: ('ded-1958-04-01', 622, [1951, 1961], 'households'), 1971: ('ded-1969-04-02', 609, [1961, 1966, 1971], 'households'),
 }
 # Printed total less the sum of the printed lines, where the book itself does not add (area in 1971: hundredths of a hectare).
 # Coleraine Rural's 19,298 of 1961 is its population before its boundary changed; its divisions' are of after.

@@ -449,6 +449,8 @@ def rename_verdict(na, nb, alts_a=(), alts_b=(), names_a=frozenset(), names_b=fr
                         "GLASNEVIN A" beside "GLASNEVIN B": a unit divided into numbered or
                         lettered parts (the other part is listed as formed from it); and
                         "CENTRAL" / "Central_Ards": a name qualified after underscores
+      town in front     "CLIFTON" / "BANGOR CLIFTON" beside "BANGOR DUFFERIN": one edition writes
+                        the town before the names of its wards, the other never does
       other name field  the editions label from different fields, and the new unit carries the
                         old name in another name field, or the old the new (an Irish name in one
                         edition, the English in the next). Not when both label from one field:
@@ -497,6 +499,11 @@ def rename_verdict(na, nb, alts_a=(), alts_b=(), names_a=frozenset(), names_b=fr
         if m and m.group(1) == short_name and not re.search(r'\d', short_name):
             if any(n != long_name and re.fullmatch(re.escape(m.group(1)) + r' (\d+|[a-d])', n) for n in long_names):
                 return 'numbered part'
+    for long_name, short_name, long_names, short_names in ((a, b, names_a, names_b), (b, a, names_b, names_a)):
+        town, _, ward = long_name.partition(' ')
+        if ward and ward == short_name and town not in DISTINGUISHING_WORDS \
+                and sum(n.startswith(town + ' ') for n in long_names) >= 3 and not any(n.startswith(town + ' ') for n in short_names):
+            return 'town in front'
     # "Central_Ards", "Bloomfield_1_NorthDown": a name with a qualifier joined by underscores,
     # which keeps apart the wards of one name in different districts (the 2011 SOAs).
     for joined, other in ((ca, cb), (cb, ca)):

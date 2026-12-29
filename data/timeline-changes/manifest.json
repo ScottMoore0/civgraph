@@ -3,17 +3,17 @@
  "builder": "scripts/build/timeline-changes.py",
  "builderVersion": 11,
  "thresholds": {
-  "openRadiusM": 60,
-  "minAreaHa": 4,
-  "minMeanWidthM": 120,
-  "lineToleranceM": 80,
-  "minLineM": 150,
-  "redrawnShiftM": 15
+  "openRadiusM": 60.0,
+  "minAreaHa": 4.0,
+  "minMeanWidthM": 120.0,
+  "lineToleranceM": 80.0,
+  "minLineM": 150.0,
+  "redrawnShiftM": 15.0
  },
  "pairCount": 306,
  "kinds": {
-  "none": 136,
-  "changes": 168,
+  "none": 135,
+  "changes": 169,
   "unavailable": 2
  },
  "pairs": [
@@ -181,7 +181,7 @@
    "meanShiftM": null,
    "path": null,
    "bytes": 0,
-   "signature": "e0f37e72bdcfd81e",
+   "signature": "a412d011bf9918ed",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1924-04-01.fgb"
    ],
@@ -199,20 +199,20 @@
    "fromDate": "1924-06-01",
    "toDate": "1924-06-20",
    "kind": "changes",
-   "count": 2,
-   "text": "2 changes, 4,934 ha in all. Drawn in one edition only, so not compared: PRINCETOWN, CLIFTON, BALLYHOLME, CASTLE (BANGOR), DUFFERIN.",
+   "count": 3,
+   "text": "3 changes, 7,760 ha in all. 7 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
-   "meanShiftM": 0,
+   "meanShiftM": 0.0,
    "path": "data/timeline-changes/ded-1924-06-01__ded-1924-06-20.json",
-   "bytes": 9682,
-   "signature": "624d55ce5a2467eb",
+   "bytes": 13277,
+   "signature": "50719e22da4a2b7a",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1924-04-01.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1924-06-20.fgb"
+    "render/source-cache/vector-intake/ded-1924-06-20-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with the district names of this date (Bangor and Coleraine urban districts; Downpatrick Urban DED in Downpatrick RD). That map draws Whitehead Urban DED, created on 24 Jun 1925, and Island Magee South and Templecorran as re-formed that day. At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch C"
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with the district names of this date (Bangor and Coleraine urban districts; Downpatrick Urban DED in Downpatrick RD). At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same."
   },
   {
    "id": "ded-1924-06-20__ded-1925-04-01",
@@ -229,14 +229,14 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/ded-1924-06-20__ded-1925-04-01.json",
    "bytes": 304,
-   "signature": "7d53d43e453348ee",
+   "signature": "3015bbdab492a187",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1924-06-20.fgb"
+    "render/source-cache/vector-intake/ded-1924-06-20-2026-12-29.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1925-04-01.fgb"
+    "render/source-cache/vector-intake/ded-1925-04-01-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), which draws Whitehead Urban DED, created on 24 Jun 1925, and Island Magee South and Templecorran as re-formed that day. At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. Not "
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews). At Larne harbour the shore and the urban district boundary are traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same."
   },
   {
    "id": "ded-1925-04-01__ded-1925-06-24",
@@ -247,15 +247,15 @@
    "fromDate": "1925-04-01",
    "toDate": "1925-06-24",
    "kind": "changes",
-   "count": 1,
-   "text": "1 change, 2,877 ha in all. Drawn in one edition only, so not compared: ISLAND MAGEE SOUTH, WHITEHEAD URBAN.",
+   "count": 3,
+   "text": "3 changes, 201 ha in all.",
    "redrawn": false,
-   "meanShiftM": 0,
+   "meanShiftM": 0.1,
    "path": "data/timeline-changes/ded-1925-04-01__ded-1925-06-24.json",
-   "bytes": 3832,
-   "signature": "b184bdc06485c86e",
+   "bytes": 4402,
+   "signature": "9ba5b496170455b4",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1925-04-01.fgb"
+    "render/source-cache/vector-intake/ded-1925-04-01-2026-12-29.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/ded-1925-06-24.fgb"
@@ -511,20 +511,20 @@
    "fromDate": "1935-06-25",
    "toDate": "1935-06-26",
    "kind": "changes",
-   "count": 3,
-   "text": "3 changes, 413 ha in all.",
+   "count": 2,
+   "text": "2 changes, 289 ha in all.",
    "redrawn": false,
-   "meanShiftM": 0,
+   "meanShiftM": 0.0,
    "path": "data/timeline-changes/ded-1935-06-25__ded-1935-06-26.json",
-   "bytes": 3989,
-   "signature": "0052936bbfcabe25",
+   "bytes": 2850,
+   "signature": "dfc46b32e82b98b0",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1933-04-24.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1935-06-26.fgb"
+    "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Portadown's three urban DEDs joined as Portadown Urban DED (24 Apr 1933). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urba"
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with Portadown's three urban DEDs joined as Portadown Urban DED (24 Apr 1933). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urban and Omagh West Urban."
   },
   {
    "id": "ded-1935-06-26__ded-1936-04-01",
@@ -541,14 +541,14 @@
    "meanShiftM": null,
    "path": null,
    "bytes": 0,
-   "signature": "a036d351b12a0f92",
+   "signature": "eff4cc4fdb7feec9",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1935-06-26.fgb"
+    "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1935-06-26.fgb"
+    "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Portadown's three urban DEDs joined as Portadown Urban DED (24 Apr 1933). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urba"
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with Portadown's three urban DEDs joined as Portadown Urban DED (24 Apr 1933). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urban and Omagh West Urban."
   },
   {
    "id": "ded-1936-04-01__ded-1937-04-01",
@@ -559,15 +559,15 @@
    "fromDate": "1936-04-01",
    "toDate": "1937-04-01",
    "kind": "changes",
-   "count": 2,
-   "text": "2 changes, 920 ha in all. Drawn in one edition only, so not compared: KILKEEL SOUTH.",
+   "count": 3,
+   "text": "3 changes, 1,044 ha in all. Drawn in one edition only, so not compared: KILKEEL SOUTH.",
    "redrawn": false,
-   "meanShiftM": 0,
+   "meanShiftM": 0.0,
    "path": "data/timeline-changes/ded-1936-04-01__ded-1937-04-01.json",
-   "bytes": 3918,
-   "signature": "3e35a422c2637622",
+   "bytes": 5059,
+   "signature": "86af8209579cacb2",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1935-06-26.fgb"
+    "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/ded-1937-04-01.fgb"
@@ -943,20 +943,23 @@
    "fromDate": "1949-07-07",
    "toDate": "1950-04-01",
    "kind": "changes",
-   "count": 3,
-   "text": "3 changes, 9,818 ha in all. 6 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "count": 13,
+   "text": "13 changes, 19,742 ha in all. Drawn in one edition only, so not compared: GLYNN.",
    "redrawn": false,
-   "meanShiftM": 0,
+   "meanShiftM": 0.0,
    "path": "data/timeline-changes/ded-1949-07-07__ded-1950-04-01.json",
-   "bytes": 12968,
-   "signature": "9f8d318e249bd196",
+   "bytes": 40835,
+   "signature": "e34e852219533304",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1949-07-07.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1950-04-01.fgb"
+    "render/source-cache/vector-intake/ded-1950-04-01-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Ballymena UD made a municipal borough (23 May 1939). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urban, Omagh West Urban a"
+   "labelVariants": {
+    "town in front": 3
+   },
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with Ballymena UD made a municipal borough (23 May 1939). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urban and Omagh West Urban; Donaghadee (from 1 Apr 1938)"
   },
   {
    "id": "ded-1950-04-01__ded-1954-08-01",
@@ -968,14 +971,14 @@
    "toDate": "1954-08-01",
    "kind": "none",
    "count": 0,
-   "text": "No boundary changes.",
+   "text": "No boundary changes. 11 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/ded-1950-04-01__ded-1954-08-01.json",
-   "bytes": 304,
-   "signature": "ff3624f937f83825",
+   "bytes": 388,
+   "signature": "f7439d61b884d209",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1950-04-01.fgb"
+    "render/source-cache/vector-intake/ded-1950-04-01-2026-12-29.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/ded-1954-08-01.fgb"
@@ -1062,21 +1065,21 @@
    "toMapId": "ded-1958-04-01",
    "fromDate": "1957-04-01",
    "toDate": "1958-04-01",
-   "kind": "none",
-   "count": 0,
-   "text": "No boundary changes. 11 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "kind": "changes",
+   "count": 4,
+   "text": "4 changes, 4,781 ha in all. 16 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
-   "meanShiftM": 0.1,
+   "meanShiftM": 0.0,
    "path": "data/timeline-changes/ded-1957-04-01__ded-1958-04-01.json",
-   "bytes": 388,
-   "signature": "5b9d79690a97a912",
+   "bytes": 12993,
+   "signature": "3c84977397ee8308",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1957-04-01.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1958-04-01.fgb"
+    "render/source-cache/vector-intake/ded-1958-04-01-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Ballymena UD made a municipal borough (23 May 1939) and Newtownards RD renamed North Down RD (1 Aug 1954). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (fr"
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with Ballymena UD made a municipal borough (23 May 1939) and Newtownards RD renamed North Down RD (1 Aug 1954). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Ur"
   },
   {
    "id": "ded-1958-04-01__ded-1962-01-01",
@@ -1088,14 +1091,14 @@
    "toDate": "1962-01-01",
    "kind": "none",
    "count": 0,
-   "text": "No boundary changes.",
+   "text": "No boundary changes. 13 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/ded-1958-04-01__ded-1962-01-01.json",
-   "bytes": 304,
-   "signature": "af7f6c8bb866f177",
+   "bytes": 388,
+   "signature": "38e4e0f0e576e3c6",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1958-04-01.fgb"
+    "render/source-cache/vector-intake/ded-1958-04-01-2026-12-29.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/ded-1962-01-01.fgb"
@@ -1352,19 +1355,19 @@
    "toDate": "1969-04-02",
    "kind": "none",
    "count": 0,
-   "text": "No boundary changes.",
+   "text": "No boundary changes. 24 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/ded-1969-04-01__ded-1969-04-02.json",
-   "bytes": 304,
-   "signature": "13426a0f477898ce",
+   "bytes": 388,
+   "signature": "ed0543918c1a642f",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1969-04-01.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/ded-1969-04-02.fgb"
+    "render/source-cache/vector-intake/ded-1969-04-02-2026-12-29.fgb"
    ],
-   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Ballymena UD made a municipal borough (23 May 1939), Newtownards RD renamed North Down RD (1 Aug 1954), Downpatrick RD renamed East Down RD (1 Jan 1962), Kilkeel RD renamed South Down RD (4 Jul 1966), Lurgan RD re-designated Craigavon UD (1 Apr 1967) and Londonderry RD re-designated Londonderry UD (2 Apr 1969). "
+   "changeNote": "Drawn on the 22 Aug 1929 DED map (Paddy Matthews), with Ballymena UD made a municipal borough (23 May 1939), Newtownards RD renamed North Down RD (1 Aug 1954), Downpatrick RD renamed East Down RD (1 Jan 1962), Kilkeel RD renamed South Down RD (4 Jul 1966), Lurgan RD re-designated Craigavon UD (1 Apr 1967) and Londonderry RD re-designated Londonderry UD (2 Apr 1969). Not in this edition's file: New"
   },
   {
    "id": "ded-1969-04-02__wards-1972",
@@ -1375,20 +1378,23 @@
    "fromDate": "1969-04-02",
    "toDate": "1972-07-17",
    "kind": "changes",
-   "count": 603,
-   "text": "603 changes (22 renames), 570,647 ha in all. 177 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "count": 667,
+   "text": "667 changes (25 renames), 591,084 ha in all. 143 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
-   "meanShiftM": 0.4,
+   "meanShiftM": 0.5,
    "path": "data/timeline-changes/ded-1969-04-02__wards-1972.json",
-   "bytes": 2365030,
-   "signature": "52fc1f9999d8ce88",
+   "bytes": 2367170,
+   "signature": "c1c9d573014f4b0f",
    "fromSources": [
-    "render/source-cache/vector-intake/ded-1969-04-02.fgb"
+    "render/source-cache/vector-intake/ded-1969-04-02-2026-12-29.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/wards-1972-2026-12-24.fgb"
    ],
-   "renamed": 22
+   "renamed": 25,
+   "labelVariants": {
+    "qualifier": 1
+   }
   },
   {
    "id": "wards-1972__wards-1984",

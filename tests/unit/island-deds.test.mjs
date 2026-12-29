@@ -17,7 +17,7 @@ const entries = entriesOf('island-deds');
 const rowsOf = (csv) => parseCsv(read(csv)).rows;
 const yearOf = (entry) => entry.year || Number(entry.period.slice(-4));
 /** The people printed for Northern Ireland, the divisions printed, and the areas of its map. */
-const NORTH = { 1926: [1256561, 701, 701], 1951: [1370921, 703, 626], 1961: [1425042, 703, 609], 1966: [1484775, 708, 585], 1971: [1536065, 708, 585] };
+const NORTH = { 1926: [1256561, 701, 701], 1951: [1370921, 703, 637], 1961: [1425042, 703, 622], 1966: [1484775, 708, 609], 1971: [1536065, 708, 609] };
 
 test('density, women and change, each named for the whole island and for the books of both sides', () => {
   assert.deepEqual(entries.map((e) => e.id).sort(), [

@@ -62,7 +62,7 @@ test('no change from 1911 where the census of 1926 gives no population of 1911, 
 });
 
 /** Persons, males, females printed for Northern Ireland; the areas on the map; the divisions printed. */
-const LATER = { 1937: [[1279745, 623154, 656591], 687, 699], 1951: [[1370921, 667819, 703102], 626, 703], 1961: [[1425042, 694224, 730818], 609, 703], 1971: [[1536065, 754676, 781389], 585, 708] };
+const LATER = { 1937: [[1279745, 623154, 656591], 688, 699], 1951: [[1370921, 667819, 703102], 637, 703], 1961: [[1425042, 694224, 730818], 622, 703], 1971: [[1536065, 754676, 781389], 609, 708] };
 
 test('the divisions of 1937 to 1971 add to the people printed for Northern Ireland, and each area of the map has one line', () => {
   for (const [year, [people, areas, divisions]] of Object.entries(LATER)) {

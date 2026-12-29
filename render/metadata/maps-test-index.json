@@ -104213,6 +104213,7 @@
       "idProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb",
       "sourceDatasetLayer": "tailte-gaeltacht-boundaries-ungeneralised",
+      "featureIndexUrl": "/render/metadata/feature-indexes/tailte-gaeltacht-boundaries-ungeneralised-vector.json",
       "numericProperties": [
         "OBJECTID"
       ],
@@ -104261,7 +104262,10 @@
         "maplibre",
         "vector tiles"
       ],
-      "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-boundaries-ungeneralised-vector.json"
+      "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-boundaries-ungeneralised-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/tailte-gaeltacht-boundaries-ungeneralised-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
     },
     {
       "id": "tailte-gaeltacht-boundaries-generalised-20m-vector",
@@ -133081,7 +133085,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1969-04-02.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1969-04-02-2026-12-29.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -133099,12 +133103,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1969_04_02",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1969-04-02-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1969-04-02-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1969-04-02/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1969-04-02/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1969-04-02-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1969-04-02-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1969-04-02/metadata.json",
       "style": {
@@ -133133,10 +133137,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1969-04-02.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1969-04-02_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1969-04-02-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1969-04-02_v3_partial",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1969-04-02-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1969-04-02-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1969-04-02-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",
@@ -133165,7 +133169,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1969-04-02.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1969-04-02-2026-12-29.fgb",
         "bytes": 9171562,
         "files": 759,
         "pbfFiles": 758,
@@ -134275,7 +134279,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1958-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1958-04-01-2026-12-29.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -134293,12 +134297,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1958_04_01",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1958-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1958-04-01-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1958-04-01/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1958-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1958-04-01-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1958-04-01-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1958-04-01/metadata.json",
       "style": {
@@ -134327,10 +134331,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1958-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1958-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1958-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1958-04-01_v3_partial",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1958-04-01-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1958-04-01-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1958-04-01-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",
@@ -134359,7 +134363,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1958-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1958-04-01-2026-12-29.fgb",
         "bytes": 9153585,
         "files": 759,
         "pbfFiles": 758,
@@ -134751,7 +134755,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1950-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1950-04-01-2026-12-29.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -134769,12 +134773,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1950_04_01",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1950-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1950-04-01-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1950-04-01/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1950-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1950-04-01-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1950-04-01-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1950-04-01/metadata.json",
       "style": {
@@ -134803,10 +134807,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1950-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1950-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1950-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1950-04-01_v3_partial",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1950-04-01-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1950-04-01-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1950-04-01-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",
@@ -134835,7 +134839,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1950-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1950-04-01-2026-12-29.fgb",
         "bytes": 9160198,
         "files": 759,
         "pbfFiles": 758,
@@ -136298,7 +136302,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1925-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1925-04-01-2026-12-29.fgb.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -136316,12 +136320,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1925_04_01",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1925-04-01/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1925-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1925-04-01-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1925-04-01/metadata.json",
       "style": {
@@ -136350,10 +136354,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1925-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1925-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1925-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1925-04-01_v4",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1925-04-01-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-04-01-vector-2026-12-07.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-04-01-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",
@@ -136382,7 +136386,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1925-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1925-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
@@ -136392,7 +136396,6 @@
         "ded",
         "electoral",
         "divisions",
-        "incomplete",
         "District Electoral Divisions 1 Apr 1925",
         "Electoral Areas",
         "Elections and Government",
@@ -136417,7 +136420,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1924-06-20.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1924-06-20-2026-12-29.fgb.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -136435,12 +136438,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1924_06_20",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1924-06-20/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1924-06-20-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1924-06-20/metadata.json",
       "style": {
@@ -136469,10 +136472,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1924-06-20.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1924-06-20_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1924-06-20-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1924-06-20_v3",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1924-06-20-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-06-20-vector-2026-12-07.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-06-20-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",
@@ -136501,7 +136504,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1924-06-20.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1924-06-20-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
@@ -136511,7 +136514,6 @@
         "ded",
         "electoral",
         "divisions",
-        "incomplete",
         "District Electoral Divisions 20 Jun 1924",
         "Electoral Areas",
         "Elections and Government",
@@ -136897,7 +136899,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1935-06-26.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
@@ -136915,12 +136917,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1935_06_26",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1935-06-26-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1935-06-26-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1935-06-26/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1935-06-26/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1935-06-26-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1935-06-26-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1935-06-26/metadata.json",
       "style": {
@@ -136949,10 +136951,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1935-06-26.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1935-06-26_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1935-06-26_v3_partial",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1935-06-26-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1935-06-26-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1935-06-26-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",
@@ -136981,7 +136983,7 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1935-06-26.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
@@ -140993,12 +140995,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "ded_1935_06_26",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1935-06-26-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1935-06-26-vector-2026-12-29.pmtiles",
       "tiles": "/render/tiles/generated/ded-1935-06-26/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/ded-1935-06-26/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/ded-1935-06-26-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/ded-1935-06-26-vector-2026-12-29.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/ded-1935-06-26/metadata.json",
       "style": {
@@ -141027,10 +141029,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/ded-1935-06-26.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1935-06-26_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1935-06-26-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1935-06-26_v3_partial",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1935-06-26-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1935-06-26-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1935-06-26-vector-2026-12-29.labels.geojson",
       "numericProperties": [
         "civ_fid",
         "AREA_HA",

@@ -9,6 +9,9 @@
 // edition from that date, 1 Apr 1930 included (22 Nov 2026); the 1925-29 editions keep the full 1930 map.
 // That map (ded-1930-04-01, its id and address kept) is dated 22 Aug 1929, its last change, since 21 Dec 2026
 // (Phelim Birch's C-O102): the Warrenpoint order of 1 Apr 1930 moved no DED line.
+// Since 29 Dec 2026 (the owner's yes) six editions draw divisions they lacked, from other files that hold
+// their line: 20 Jun 1924 and 1 Apr 1925 are whole with Whitehead's three, and the four editions the
+// censuses are drawn on have thirty divisions more between them (scripts/ingest/tailte-osi/ni_deds_added.py).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,6 +23,16 @@ const layerBySource = new Map();
 for (const l of layers) if (!layerBySource.has(l.sourceMapId)) layerBySource.set(l.sourceMapId, l);
 const editions = maps.filter((m) => /^(ded|county-ed)-19[2-6]\d-\d\d-\d\d$/.test(m.id));
 const drawn = editions.filter((m) => !m.placeholder);
+/** The divisions added on 29 Dec 2026, in the order of their rows, which follow the edition's own (`from`): the census tables name those row numbers. */
+const KILKEEL = ['KILKEEL URBAN', 'BALLYKEEL'];
+const ADDED = {
+  'ded-1924-06-20': { from: 698, names: ['WHITEHEAD', 'TEMPLECORRAN', 'ISLAND MAGEE SOUTH'] },
+  'ded-1925-04-01': { from: 698, names: ['WHITEHEAD', 'TEMPLECORRAN', 'ISLAND MAGEE SOUTH'] },
+  'ded-1935-06-26': { from: 687, names: ['OMAGH NORTH URBAN'] },
+  'ded-1950-04-01': { from: 626, names: ['GLYNN', 'CROSSMORE', 'BANGOR CASTLE', 'BANGOR CLIFTON', 'BANGOR DUFFERIN', ...KILKEEL, 'OMAGH NORTH', 'BUSH', 'GRANVILLE', 'WATERSIDE'] },
+  'ded-1958-04-01': { from: 609, names: ['LISBURN SOUTH', 'GLYNN', 'BALLYGOMARTIN', 'CROSSMORE', 'BANGOR CLIFTON', 'BANGOR DUFFERIN', ...KILKEEL, 'OMAGH NORTH', 'BUSH', 'GRANVILLE', 'WATERSIDE', 'DUNCAIRN'] },
+  'ded-1969-04-02': { from: 585, names: ['BALLYCLARE URBAN', 'LISBURN SOUTH', 'BALLYCLARE RURAL', 'GLYNN', 'DERRYAGHY', 'CROSSMORE', ...KILKEEL, 'STRABANE EAST', 'STRABANE NORTH', 'STRABANE SOUTH', 'STRABANE WEST', 'BUSH', 'GRANVILLE', 'EDENDERRY', 'MOUNTJOY FOREST WEST', 'OMAGH RURAL', 'EDYMORE', 'WATERSIDE', 'PORTSTEWART', 'SOMERSET', 'DUNCAIRN', 'FALLS', "ST. ANNE'S"] },
+};
 const fileOf = (m) => String(m.files?.fgb || '').split('?')[0].split('/').pop();
 
 test('every drawn edition has a file, a label property and a /test layer', () => {
@@ -30,7 +43,7 @@ test('every drawn edition has a file, a label property and a /test layer', () =>
     const layer = layerBySource.get(m.id);
     assert.ok(layer, `${m.id} has a /test layer`);
     // This batch's files (dated NI_DEDs_ / NI_County_Electoral_Divisions_ files) carry civ_fid.
-    if (/^NI_(DEDs|County_Electoral_Divisions)_\d{4}-\d\d-\d\d(_v[23])?(_partial)?\.fgb$/.test(fileOf(m)) && !fileOf(m).includes('1924-06-20')) {
+    if (/^NI_(DEDs|County_Electoral_Divisions)_\d{4}-\d\d-\d\d(_v[234])?(_partial)?\.fgb$/.test(fileOf(m)) && !fileOf(m).includes('1924-06-20')) {
       assert.equal(layer.promoteId, 'civ_fid', `${m.id} promoteId`);
     }
   }
@@ -74,7 +87,7 @@ test('Newry North and South Urban are left out of every DED edition from 22 Aug 
   assert.ok(from1930.length >= 41, `DED editions from 22 Aug 1929: ${from1930.length}`);
   for (const m of from1930) {
     assert.ok(m.changeNote.includes(`Not in this edition's file: ${NEWRY}`), m.id);
-    assert.match(fileOf(m), /_v2_partial\.fgb$/, m.id);
+    assert.match(fileOf(m), ADDED[m.cloneOf || m.id] ? /_v3_partial\.fgb$/ : /_v2_partial\.fgb$/, m.id);
   }
   const d1930 = byId.get('ded-1930-04-01');
   assert.equal(d1930.incomplete, true);
@@ -82,7 +95,7 @@ test('Newry North and South Urban are left out of every DED edition from 22 Aug 
   assert.doesNotMatch(d1930.changeNote, /Civgraph geometry/);
   // ded-1925-04-01: district names as at 1 Apr 1925, Newry kept
   const d1925 = byId.get('ded-1925-04-01');
-  assert.equal(fileOf(d1925), 'NI_DEDs_1925-04-01_v3_partial.fgb');
+  assert.equal(fileOf(d1925), 'NI_DEDs_1925-04-01_v4.fgb');
   assert.doesNotMatch(d1925.changeNote, /Newry \(from/);
   const layer1925 = layerBySource.get('ded-1925-04-01');
   for (const name of ['Bangor Municipal Borough', 'Coleraine Municipal Borough']) {
@@ -95,10 +108,10 @@ test('Newry North and South Urban are left out of every DED edition from 22 Aug 
   }
 });
 
-test('the editions after 1 Apr 1930 and the 1924 editions before the Bangor and Whitehead changes are partial, under new names, credited to Paddy Matthews', () => {
-  const early = ['ded-1924-04-01', 'ded-1924-06-01', 'ded-1924-06-20', 'ded-1925-04-01', 'county-ed-1924-04-01', 'county-ed-1924-06-01'];
+test('the editions after 1 Apr 1930 and the 1924 editions before the Bangor change are partial, under new names, credited to Paddy Matthews', () => {
+  const early = ['ded-1924-04-01', 'ded-1924-06-01', 'county-ed-1924-04-01', 'county-ed-1924-06-01'];
   const partial = drawn.filter((m) => m.date > '1930-04-01' || early.includes(m.id));
-  assert.ok(partial.length >= 85, `partial editions: ${partial.length}`);
+  assert.ok(partial.length >= 84, `partial editions: ${partial.length}`);
   for (const id of early) assert.ok(partial.some((m) => m.id === id), `${id} drawn`);
   for (const m of partial) {
     assert.match(fileOf(m), /_partial\.fgb$/, m.id);
@@ -130,5 +143,23 @@ test('the county electoral divisions from 1 Apr 1924 are drawn and have a /test 
   for (const m of ced) {
     assert.notEqual(m.placeholder, true, `${m.id} placeholder`);
     assert.ok(layerBySource.has(m.id), `${m.id} has a /test layer`);
+  }
+});
+
+test('the divisions added on 29 Dec 2026 follow each edition\'s own rows, and its note no longer lists them as missing', () => {
+  assert.equal(new Set(Object.entries(ADDED).filter(([id]) => id > 'ded-1926').flatMap(([, a]) => a.names)).size, 30);
+  for (const [id, { from, names }] of Object.entries(ADDED)) {
+    const { items } = JSON.parse(readFileSync(`render/metadata/feature-indexes/${id}-vector.json`, 'utf8'));
+    const named = new Map(items.map((f) => [Number(f.id), f.name]));
+    assert.deepEqual(names.map((_, i) => named.get(from + i)), names, id);
+    assert.equal(named.size, from + names.length, `${id} rows`);
+    const missing = byId.get(id).changeNote.split("Not in this edition's file: ")[1] || '';
+    for (const gone of ['Kilkeel', 'Whitehead', 'Waterside', 'Glynn', 'Crossmore', 'Duncairn', 'Ballygomartin', 'Omagh North']) {
+      if (names.some((n) => n.startsWith(gone.toUpperCase()))) assert.ok(!missing.includes(gone), `${id} still lists ${gone}`);
+    }
+  }
+  for (const id of ['ded-1924-06-20', 'ded-1925-04-01']) {
+    assert.equal(byId.get(id).incomplete, undefined, `${id} incomplete`);
+    assert.doesNotMatch(byId.get(id).changeNote, /Not in this edition's file/, id);
   }
 });

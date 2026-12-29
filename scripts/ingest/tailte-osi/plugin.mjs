@@ -43,6 +43,17 @@ const LARNE_DISTRICTS = [
   ...['1921-04-01', '1924-04-01', '1929-01-01'].map((date) => `health/Dispensary_Districts_NI_${date}`),
 ];
 
+// The files ni_deds_added.py writes, with the map each is drawn on.
+/** @type {Array<[file: string, mapId: string]>} */
+const ADDED = [
+  ['NI_DEDs_1924-06-20_v3', 'ded-1924-06-20'],
+  ['NI_DEDs_1925-04-01_v4', 'ded-1925-04-01'],
+  ['NI_DEDs_1935-06-26_v3_partial', 'ded-1935-06-26'],
+  ['NI_DEDs_1950-04-01_v3_partial', 'ded-1950-04-01'],
+  ['NI_DEDs_1958-04-01_v3_partial', 'ded-1958-04-01'],
+  ['NI_DEDs_1969-04-02_v3_partial', 'ded-1969-04-02'],
+];
+
 export default definePlugin({
   id: 'tailte-osi',
   title: 'NI DED and county electoral division derivations, and the outline of the Republic',
@@ -52,6 +63,11 @@ export default definePlugin({
     { id: 'civgraph-deds-1920s', title: "Civgraph's 1920s Northern Ireland DED layers (ded-1925-06-24, ded-1930-04-01)", rights: 'CC-BY', licence: 'CC BY 4.0 (from Tailte Eireann / OSi electoral divisions)' },
     { id: 'belfast-gazette-128', title: 'Belfast Gazette issue 128, 7 Dec 1923, pp. 536-540 (county electoral division orders)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/128', rights: 'OGL', licence: 'Open Government Licence' },
     { id: 'tailte-counties-2019', title: 'Counties - National Statutory Boundaries - 2019', publisher: 'Tailte Éireann', url: 'https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019', rights: 'CC-BY', licence: 'CC BY 4.0' },
+    { id: 'belfast-gazette-105', title: 'Belfast Gazette issue 105, 29 Jun 1923, p. 288 (Whitehead, Templecorran and Island Magee South)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/105', rights: 'OGL', licence: 'Open Government Licence' },
+    { id: 'belfast-gazette-809', title: 'Belfast Gazette issue 809, 25 Dec 1936, p. 486 (the divisions of Kilkeel Rural District)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/809', rights: 'OGL', licence: 'Open Government Licence' },
+    { id: 'belfast-gazette-1424', title: 'Belfast Gazette issue 1424, 8 Oct 1948, p. 245 (the divisions of Dungannon Rural District)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/1424', rights: 'OGL', licence: 'Open Government Licence' },
+    { id: 'belfast-gazette-1848', title: 'Belfast Gazette issue 1848, 23 Nov 1956, p. 311 (Newtownabbey Urban District bill)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/1848', rights: 'OGL', licence: 'Open Government Licence' },
+    { id: 'osni-townlands', title: 'OSNI Open Data - Largescale Boundaries - Townlands', publisher: 'Ordnance Survey of Northern Ireland', url: 'https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands', rights: 'OGL', licence: 'Open Government Licence v3.0' },
     { id: 'census-ni-1926', title: 'Census of Northern Ireland 1926, Topographical Index and General Report', publisher: 'HMSO Belfast', rights: 'facts-with-citation' },
   ],
   inputs: {
@@ -82,6 +98,12 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/tailte-osi/county_eds_1911_ids.py', '--src-dir', '{input:srcDir}'],
       outputs: [`${ED}/County_Electoral_Divisions_1911_v3.fgb`, `${CACHE}/county-ed-1911.fgb`],
       needs: [`${ED}/County_Electoral_Divisions_1911_v2.fgb`],
+    },
+    'deds-added': {
+      title: 'Add to six DED maps the divisions they lacked and whose line is held, and move Aughnahoory to Ballykeel; needs geopandas',
+      argv: ['python', 'scripts/ingest/tailte-osi/ni_deds_added.py'],
+      outputs: ADDED.flatMap(([file, mapId]) => [`${ED}/${file}.fgb`, `${CACHE}/${mapId}-2026-12-29.fgb`]),
+      needs: [`${ED}/NI_DEDs_1924-06-20_v2_partial.fgb`, 'data/maps/townlands/AntrimTownlands.fgb'],
     },
     'roi-outline': {
       title: 'Join Tailte Éireann\'s 26 counties into the outline of the Republic (roi-1938); needs geopandas',
