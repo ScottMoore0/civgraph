@@ -96,6 +96,8 @@ export function referenceRelatives(doc, personId, lookup, missing = new Set()) {
 
 /**
  * A date of birth or death from reference-dates.json (a doc of { sources, people }) with its citation, or null.
+ * `sourceLink` is the part of the citation that opens an online work's page, with its address; the address is
+ * in the text itself only where no title names the page.
  * @param {{ sources?: Record<string, any>, people?: Record<string, any> } | null | undefined} doc
  * @param {string} personId
  * @param {string} field born or died
@@ -109,7 +111,8 @@ export function referenceDate(doc, personId, field) {
   const page = String(r.pages?.[field] || r.page || '');
   // a journal article's work names its DOI (the journal-person-facts import); an online work
   // without pages (History of Parliament's biographies) names the entry and its address instead
-  const at = page ? `${r.volume ? `vol. ${r.volume}, ` : ''}${/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`}` : [r.entry, r.url].filter(Boolean).join(', ');
+  const linked = !page && work.title && r.entry && r.url ? String(r.url) : null;
+  const at = page ? `${r.volume ? `vol. ${r.volume}, ` : ''}${/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`}` : [r.entry, linked ? null : r.url].filter(Boolean).join(', ');
   const edition = [work.edition, work.year].filter(Boolean).join(', ');
   const book = `${work.title}${edition ? ` (${edition})` : ''}${at ? `, ${at}` : ''}${work.doi ? `, doi:${work.doi}` : ''}`;
   // Elliott & Flackes dates are added only where a second source gives the same date
@@ -126,5 +129,5 @@ export function referenceDate(doc, personId, field) {
   // A date the sources give only roughly (approx: Jackie Cahill's "c. 1963") is shown with "c.";
   // an approx that names a year is the last year of a span (Anne Rabbitte's "c. 1970–73").
   const approxTo = /^\d{4}$/.test(String(r.approx?.[field] ?? '')) ? String(r.approx[field]) : undefined;
-  return { value: r[field], preferred: Boolean(r.preferOver?.[field]), overHop, approx: Boolean(r.approx?.[field]), approxTo, source };
+  return { value: r[field], preferred: Boolean(r.preferOver?.[field]), overHop, approx: Boolean(r.approx?.[field]), approxTo, source, ...(linked ? { sourceLink: { text: book, url: linked } } : {}) };
 }

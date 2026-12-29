@@ -5,6 +5,7 @@
  * packages/served.json; the imports resolve to site/pkg/ in Node and tsc): the app keeps no copy.
  */
 import { escapeHtml } from '../../../pkg/core/src/html.js';
+import { byeElectionWord } from '../../../pkg/core/src/bye-election.mjs';
 import { formatDisplayDate } from '../../../pkg/core/src/date-format.mjs';
 import { personRecordPath, siteNumber, slugify } from '../../../pkg/core/src/format.js';
 import { POLL_STATUS_TEXT, contestPollStatus, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
@@ -18,6 +19,14 @@ export const esc = escapeHtml;
 export const fmtDate = (/** @type {unknown} */ iso) => formatDisplayDate(/** @type {string | null | undefined} */ (iso ?? ''));
 /** URL slug of a name, the same rule as Browse's (packages/core/src/format.js). */
 export { slugify };
+
+/**
+ * An election's kind in words, a by-election by its body's own spelling (packages/core/src/bye-election.mjs):
+ * "bye-election" for the Dáil, the Seanad and the Irish House of Commons. Of several bodies with different
+ * spellings, the site's word, "bye-election". @param {unknown} kind @param {...unknown} bodies  names, slugs or keys
+ */
+export const kindName = (kind, ...bodies) => (kind !== 'by-election' ? String(kind || '')
+  : bodies.length && bodies.every((b) => byeElectionWord(b) === 'by-election') ? 'by-election' : 'bye-election');
 
 /** A finite number or null. @param {unknown} value @returns {number | null} */
 export function num(value) {

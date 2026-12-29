@@ -5,7 +5,7 @@
  */
 import { EXTRACTS, extractsIndex, engineState, openDuckDb, queryBodies, DUCKDB_VERSION } from '../lib/duck.js';
 import { readerTitle } from '../lib/api.js';
-import { esc, fmtInt } from '../lib/format.js';
+import { esc, fmtInt, kindName } from '../lib/format.js';
 import { latestRun } from '../lib/lifecycle.js';
 import { genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql } from '../lib/limits.js';
 import { GENDER_BREAKDOWN } from '../config.js';
@@ -155,8 +155,9 @@ export async function render(root, route, ctx) {
         setRun('shown');
         return;
       }
-      // An election's title names its contest as the app writes it (the areas are named in the SQL).
-      const titled = (/** @type {string} */ dim, /** @type {string} */ v) => (dim === 'election' ? readerTitle(v) : v);
+      // An election's title names its contest as the app writes it (the areas are named in the SQL), and a
+      // by-election is spelt as the chosen bodies spell it.
+      const titled = (/** @type {string} */ dim, /** @type {string} */ v) => (dim === 'election' ? readerTitle(v) : dim === 'kind' ? kindName(v, ...settings.bodies) : v);
       const table = pivotTable(data.map((d) => ({ ...d, r: titled(settings.rows, d.r), c: titled(settings.cols, d.c) })), settings);
       shown = { table, settings };
       const m = MEASURES[settings.measure];

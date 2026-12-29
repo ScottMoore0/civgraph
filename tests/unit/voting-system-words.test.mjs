@@ -20,7 +20,7 @@ import { votingSystemNames, votingSystemWords } from '@civgraph/registries/brows
 import { bodyBody } from '@civgraph/ui/templates/records/body.js';
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
 import * as served from '../../site/pkg/registries/src/browser/election-type-names.mjs';
-import { systemName } from '../../site/apps/elections/lib/format.js';
+import { kindName, systemName } from '../../site/apps/elections/lib/format.js';
 import { pivotSql, stateFromQuery } from '../../site/apps/elections/lib/pivot.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -92,4 +92,15 @@ test('a system no table names is left out, never shown by its id', () => {
 test('no page keeps a table of voting systems of its own', () => {
   assert.deepEqual(grep('-lE', 'votingSystemNames\\[', '--', 'site', 'packages'), ['packages/registries/src/browser/election-type-names.mjs']);
   assert.deepEqual(grep('-lE', "['\"]?stv-(hare|gregory)['\"]? *: *['\"]", '--', 'site/*.js', 'site/*.mjs', 'packages/*/src/*.js', 'packages/*/app/*.js'), []);
+});
+
+test('the kind of an election is spelt as its body spells it, by its key, its slug or its name', () => {
+  for (const body of ['seanad-eireann__1923-02-21', 'Seanad Éireann', 'dail-eireann', 'irish-house-of-commons__1749-10-01']) assert.equal(kindName('by-election', body), 'bye-election', body);
+  for (const body of ['house-of-commons-of-the-united-kingdom__2011-06-09', 'Northern Ireland Assembly', 'parliament-of-northern-ireland']) assert.equal(kindName('by-election', body), 'by-election', body);
+  // a table of several bodies: the word they share, else the site's own
+  assert.equal(kindName('by-election', 'northern-ireland-assembly', 'house-of-commons-of-the-united-kingdom'), 'by-election');
+  assert.equal(kindName('by-election', 'northern-ireland-assembly', 'seanad-eireann'), 'bye-election');
+  assert.deepEqual([kindName('general', 'seanad-eireann'), kindName(null, 'seanad-eireann')], ['general', '']);
+  // no page of the app writes the record's own word (ids and comparisons are not writing)
+  assert.deepEqual(grep('-nE', "(detail|el|e)\\.kind \\|\\| ''", '--', 'site/apps/elections/views'), []);
 });

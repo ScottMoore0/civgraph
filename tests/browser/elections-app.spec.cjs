@@ -713,6 +713,35 @@ test.describe('Civgraph Elections: places, people and parties', () => {
     await expect(page.locator('#el-results-places + ul a').first()).toHaveAttribute('href', '/elections/area/strangford/');
   });
 
+  test('at 320 px no page with charts or tables scrolls sideways', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    // the charts' grid asked 320 px of a 280 px page, and a party's full name kept to one line in the
+    // transfers between parties and in a party's link (29 Dec 2026)
+    for (const [url, ready] of [
+      ['/elections/northern-ireland-assembly-1985-10-17/', '.el-grid svg'],
+      ['/elections/northern-ireland-assembly-2022-05-05/', '.el-grid svg'],
+      ['/elections/seanad-eireann-1923-02-21/', '.el-lead'],
+      ['/elections/compare/?a=northern-ireland-assembly-2017-03-02&b=northern-ireland-assembly-2022-05-05', '.el-grid svg'],
+    ]) {
+      await page.goto(url);
+      await expect(page.locator(ready).first(), url).toBeVisible();
+      // the transfers are read when their fold opens
+      if (url.endsWith('-2022-05-05/')) {
+        await page.locator('.el-stv-load summary').click();
+        await expect(page.locator('.el-stv-body .el-narrow-only table').first()).toBeVisible();
+      }
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(320);
+    }
+  });
+
+  test('a by-election is spelt as its body spells it', async ({ page }) => {
+    await page.goto('/elections/seanad-eireann-1923-02-21/');
+    await expect(page.locator('.el-lead')).toHaveText('21 Feb 1923 · bye-election · repeated ballots');
+    await page.goto('/elections/northern-ireland-assembly-1985-10-17/');
+    await expect(page.locator('.el-lead')).toContainText('· by-election ·');
+  });
+
   test('area page: a section per body, a trend chart, members, verdicts and boundary maps; fits a phone', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto('/elections/area/strangford/');

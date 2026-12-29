@@ -9,7 +9,7 @@ import { ROI_LOCAL_BODY_SLUG, isRoiStaggeredRound } from '../../../pkg/core/src/
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import { BALLOT_TEXT } from '../../../pkg/core/src/repeated-ballots.mjs';
 import {
-  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, positive, summaryPollStatus, systemName,
+  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, kindName, num, positive, summaryPollStatus, systemName,
 } from '../lib/format.js';
 import { NOTE, counted, electionCoverageLimits, limitHtml, summaryLosersMissing, underReviewLimit, unionRoll } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
@@ -194,7 +194,7 @@ export async function render(root, route, ctx) {
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › ${esc(fmtDate(detail.date))}</nav>
     <header class="el-head">
       <h1>${esc(detail.title)}</h1>
-      <p class="el-lead">${[fmtDate(detail.date), referendum ? '' : detail.kind || '', systemName(detail.votingSystem)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
+      <p class="el-lead">${[fmtDate(detail.date), referendum ? '' : kindName(detail.kind, key), systemName(detail.votingSystem)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
       <p class="el-nav">${before ? `<a href="${appUrl.election(before.key)}">← ${esc(before.displayTitle)}</a>` : ''}${after ? `<a href="${appUrl.election(after.key)}">${esc(after.displayTitle)} →</a>` : ''}</p>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
@@ -296,7 +296,7 @@ function renderStatisticsOnly(root, detail) {
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › ${esc(fmtDate(detail.date))}</nav>
     <header class="el-head">
       <h1>${esc(detail.title)}</h1>
-      <p class="el-lead">${[fmtDate(detail.date), detail.kind || ''].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
+      <p class="el-lead">${[fmtDate(detail.date), kindName(detail.kind, key)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
     </header>
     <p class="cg-notice" data-statistics-only>${esc(COUNCIL_STATS_TEXT.statisticsOnly)}</p>
     <dl class="cg-facts el-stats">

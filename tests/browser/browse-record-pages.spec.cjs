@@ -401,10 +401,10 @@ test("a register entry never shows a payer's postal address; a party's history i
   expect(await page.locator('#history thead th').allTextContents()).toEqual(['Date', 'Event', 'Election or party', 'Source']);
 });
 
-// A date's source is cited with its address in full, which can be longer than a phone is wide
-// (29 Dec 2026: Tom French's page ran 137 px over). The longest address of reference-dates.json, and
+// A date's source opens from its own title (its address was printed in full until 29 Dec 2026, and Tom
+// French's page ran 137 px over on a phone). The longest address of reference-dates.json, and
 // the one with the longest piece between hyphens, where a browser would break it by itself.
-test('a long source address breaks inside its reference on a phone, and ordinary words stay whole', async ({ page }) => {
+test('a long source address is the link under its title, fits a phone, and ordinary words stay whole', async ({ page }) => {
   /** @type {{ people: Record<string, { url?: string }> }} */
   const { people } = JSON.parse(readFileSync(path.join(__dirname, '../../data/elections/persons/reference-dates.json'), 'utf8'));
   const cited = Object.entries(people).map(([id, { url = '' }]) => ({ id, url, piece: Math.max(...url.split('-').map((s) => s.length)) }));
@@ -415,7 +415,13 @@ test('a long source address breaks inside its reference on a phone, and ordinary
       const at = `person ${id} at ${width}px`;
       await page.setViewportSize({ width, height: 812 });
       await page.goto(`${BASE}/browse/persons/${id}`, { waitUntil: 'load', timeout: 120_000 });
-      await expect(page.locator('.cg-citations li', { hasText: url }).first(), at).toBeVisible();
+      const opens = page.locator(`.cg-citations li a[href="${url}"]`).first();
+      await expect(opens, at).toBeVisible();
+      await expect(page.locator('.cg-citations li', { hasText: url }), `${at}: the address is not text`).toHaveCount(0);
+      // its accessible name is the source's title
+      expect((await opens.textContent())?.trim().length, at).toBeGreaterThan(5);
+      // an address a citation prints as text breaks too
+      await opens.evaluate((a, text) => { a.closest('li')?.append(` ${text}`); }, url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), at).toBeLessThanOrEqual(1);
       const split = await page.locator('.cg-citations li').evaluateAll((items) => items.flatMap((li) => {
         const out = [];

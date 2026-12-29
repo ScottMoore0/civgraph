@@ -69,7 +69,7 @@ test('the officials: every date with its address and the evidence for the person
   assert.equal(one.length, 24);
   for (const [id, e] of one) assert.ok(!e.checkedAgainst && (e.source === 'wikipedia-en' ? e.revision : e.source === 'wikidata' && e.url), id);
   assert.deepEqual([doc.people['158781'].born, referenceDate(doc, '158781', 'born')?.preferred], ['1932-11-15', true], 'Tony Bromell: the day in Potter, for the year in Wikidata');
-  assert.match(referenceDate(doc, '905049', 'born')?.source || '', /^Wikipedia \(English\), Mike Penning, https:/);
+  assert.equal(referenceDate(doc, '905049', 'born')?.source, 'Wikipedia (English), Mike Penning');
   assert.equal(referenceDate(doc, '905068', 'born')?.value, '1949-02-04', 'Thomas Frawley');
 });
 
@@ -101,4 +101,30 @@ test('a more exact date of the Dictionary extends the date shown, keeps what the
   assert.deepEqual(['900533', '900570'].map((id) => doc.people[id].died), ['1808-02', '1781-04']);
   assert.equal(doc.people['901140'].born, '1689-07');
   assert.equal(doc.people['125582'], undefined);
+});
+
+test('an online work opens from its own title: the address is the link, not text, and only where a title names the page', () => {
+  let opened = 0;
+  for (const [id, e] of people) {
+    for (const f of ['born', 'died']) {
+      const d = referenceDate(doc, id, f);
+      if (!d) continue;
+      assert.doesNotMatch(d.source, /https?:/, `${id} ${f}`);
+      if (!d.sourceLink) continue;
+      opened += 1;
+      assert.ok(d.source.includes(d.sourceLink.text) && /^https:\/\//.test(d.sourceLink.url), `${id} ${f}`);
+    }
+    // an entry with an address and no page is one a reader can open
+    const own = ['born', 'died'].filter((f) => e[f] && !e.also?.[f] && !(e.pages?.[f] || e.page));
+    for (const f of own) if (e.url) assert.equal(referenceDate(doc, id, f)?.sourceLink?.url, e.url, `${id} ${f}`);
+  }
+  assert.ok(opened >= 512, String(opened));
+  assert.deepEqual(referenceDate(doc, '99076', 'died'), {
+    value: '2023-03-12', preferred: false, overHop: false, approx: false, approxTo: undefined,
+    source: "Wikipedia (English), Tom French (Northern Ireland politician); Workers' Party, statement, 20 March 2023",
+    sourceLink: { text: 'Wikipedia (English), Tom French (Northern Ireland politician)', url: 'https://en.wikipedia.org/wiki/Tom_French_(Northern_Ireland_politician)' },
+  });
+  // a source with no title for the page keeps its address as text
+  const bare = { sources: { x: { title: 'A site' } }, people: { 1: { source: 'x', url: 'https://example.org/a', born: '1900' } } };
+  assert.deepEqual([referenceDate(bare, '1', 'born')?.source, referenceDate(bare, '1', 'born')?.sourceLink], ['A site, https://example.org/a', undefined]);
 });

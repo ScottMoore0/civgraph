@@ -13,6 +13,7 @@
  * Pure, and imports only the escaping: the Browse build (build-browse-indexes.mjs), the map app's
  * person page, Browse and the server-rendered person page all read it.
  */
+import { aroundLink } from './format.js';
 import { escapeHtml } from './html.js';
 
 /** A work a date is cited to, linked where Wikidata gives a URL or an identifier. @typedef {{ title: string, url?: string }} LifeDateWork */
@@ -29,11 +30,16 @@ import { escapeHtml } from './html.js';
  */
 /** @typedef {{ references?: WikidataReference[] }} WikidataStatement */
 /**
+ * The part of a source's text that opens its page, and the page's address.
+ * @typedef {{ text: string, url: string }} LifeSourceLink
+ */
+/**
  * The fields of a person record the notes read.
  * @typedef {{ born?: string | null, died?: string | null, bornSource?: string | null, diedSource?: string | null,
+ *   bornSourceLink?: LifeSourceLink | null, diedSourceLink?: LifeSourceLink | null,
  *   bornCitation?: LifeDateCitation | null, diedCitation?: LifeDateCitation | null }} LifeDateRecord
  */
-/** One line of the notes. @typedef {{ label: string, text: string, citation: LifeDateCitation | null }} LifeDateNote */
+/** One line of the notes. @typedef {{ label: string, text: string, citation: LifeDateCitation | null, sourceLink?: LifeSourceLink | null }} LifeDateNote */
 
 /** The labels, by which dates the line covers. */
 export const LIFE_DATE_LABELS = Object.freeze({
@@ -120,12 +126,13 @@ export function lifeCitationText(citation) {
  */
 export function lifeDateNotes(record) {
   if (!record) return [];
-  /** @param {'born' | 'died'} field @returns {{ text: string, citation: LifeDateCitation | null } | null} */
+  /** @param {'born' | 'died'} field @returns {{ text: string, citation: LifeDateCitation | null, sourceLink?: LifeSourceLink } | null} */
   const source = (field) => {
     if (!record[field]) return null;
     const citation = record[field === 'born' ? 'bornCitation' : 'diedCitation'] || null;
     const text = citation ? lifeCitationText(citation) : String(record[field === 'born' ? 'bornSource' : 'diedSource'] || '').trim();
-    return text ? { text, citation } : null;
+    const sourceLink = citation ? null : record[field === 'born' ? 'bornSourceLink' : 'diedSourceLink'];
+    return text ? { text, citation, ...(sourceLink ? { sourceLink } : {}) } : null;
   };
   const born = source('born');
   const died = source('died');
@@ -146,7 +153,10 @@ const link = (url, text) => `<a href="${escapeHtml(url)}" target="_blank" rel="n
  */
 export function lifeNoteSourceHtml(note) {
   const citation = note.citation;
-  if (!citation) return escapeHtml(note.text);
+  if (!citation) {
+    const [before, linked, after] = aroundLink(note.text, note.sourceLink?.text);
+    return linked && note.sourceLink ? `${escapeHtml(before)}${link(note.sourceLink.url, linked)}${escapeHtml(after)}` : escapeHtml(note.text);
+  }
   const wikidata = citation.wikidata ? link(citation.wikidata, 'Wikidata') : 'Wikidata';
   if (citation.works?.length) {
     return `${citation.works.map((work) => (work.url ? link(work.url, work.title) : escapeHtml(work.title))).join('; ')} (via ${wikidata})`;

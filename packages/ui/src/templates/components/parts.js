@@ -4,11 +4,11 @@
  * index.js re-exports link().
  */
 import { SafeHtml, attrs, html } from '../../../../core/src/html.js';
-import { safeUrl } from '../../../../core/src/format.js';
+import { aroundLink, safeUrl } from '../../../../core/src/format.js';
 
 /**
  * @typedef {import('../../../../core/src/html.js').Interpolation} Interpolation
- * @typedef {{ label?: string | null | undefined, url?: string | null | undefined, licence?: string | null | undefined, note?: string | null | undefined }} Citation
+ * @typedef {{ label?: string | null | undefined, linked?: string | null | undefined, url?: string | null | undefined, licence?: string | null | undefined, note?: string | null | undefined }} Citation
  */
 
 /**
@@ -34,9 +34,10 @@ export function link(url, text, extra = {}) {
 }
 
 /**
- * One citation's markup, the content of its list item: the label (linked), the note, the licence.
+ * One citation's markup, the content of its list item: the label (linked, or only its `linked` part), the note, the licence.
  * @param {Citation} item
  */
 export function citationLine(item) {
-  return html`${link(item.url, item.label || item.url)}${item.note ? html` – ${item.note}` : ''}${item.licence ? html` <span class="cg-citations__licence">(${item.licence})</span>` : ''}`;
+  const [before, linked, after] = aroundLink(item.label || '', item.linked);
+  return html`${linked ? html`${before}${link(item.url, linked)}${after}` : link(item.url, item.label || item.url)}${item.note ? html` – ${item.note}` : ''}${item.licence ? html` <span class="cg-citations__licence">(${item.licence})</span>` : ''}`;
 }

@@ -336,3 +336,14 @@ export function genderLabel(gender) {
   if (g === 'M') return 'Male';
   return g ? g.charAt(0).toUpperCase() + g.slice(1) : '';
 }
+
+/**
+ * A text cut around the part of it that is a link: before, the part, after. The whole text comes first, and the rest
+ * is empty, where it does not hold the part.
+ * @param {string} text @param {string | null | undefined} part
+ * @returns {[string, string, string]}
+ */
+export function aroundLink(text, part) {
+  const at = part ? text.indexOf(part) : -1;
+  return at < 0 || !part ? [text, '', ''] : [text.slice(0, at), part, text.slice(at + part.length)];
+}
