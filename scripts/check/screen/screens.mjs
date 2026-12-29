@@ -74,9 +74,9 @@ export async function managerModules() {
   });
   try {
     const [{ Test2ElectionManager }, { selectedResultKey }, { fetchElectionManifest }] = await Promise.all([
-      import('../../../packages/map/app/election-manager.js'),
-      import('../../../packages/map/src/election/panel-model.mjs'),
-      import('../../../packages/map/src/election/transport.mjs'),
+      import('@civgraph/map/app/election-manager.js'),
+      import('@civgraph/map/election/panel-model.mjs'),
+      import('@civgraph/map/election/transport.mjs'),
     ]);
     return { Test2ElectionManager, selectedResultKey, fetchElectionManifest };
   } finally { hooks.deregister(); }

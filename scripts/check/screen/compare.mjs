@@ -24,7 +24,8 @@ export function sameFigure(shown, stored, places = 0) {
 
 /**
  * The candidates a screen lists against the contest's: everyone, once, with their votes and whether
- * they were elected; and each count's total where the screen shows the counts.
+ * they were elected; and each count's total where the screen shows the counts. Of repeated ballots,
+ * every ballot: each one's votes both ways round, and the votes in all as the sum of them.
  * @param {Shown} shown @param {StoredContest} stored
  * @returns {Difference[]}
  */
@@ -43,6 +44,11 @@ export function compareCandidates(shown, stored) {
     // A return without a poll, or votes not recorded, is written in words or left out, or printed 0.
     if (!sameFigure(c.votes, s.votes, stored.places) && !((c.votes ?? 0) === 0 && (s.votes ?? 0) === 0)) out.push({ check: 'votes', shown: `${c.name} ${text(c.votes)}`, stored: text(s.votes) });
     if (!stored.referendum && c.elected !== null && c.elected !== s.elected) out.push({ check: 'elected', shown: `${c.name} ${c.elected ? 'elected' : 'not elected'}`, stored: s.elected ? 'elected' : 'not elected' });
+    if (shown.ballots) {
+      const wrong = [...new Set([...c.counts.keys(), ...s.counts.keys()])].find((n) => !sameFigure(c.counts.get(n), s.counts.get(n)));
+      if (wrong !== undefined) out.push({ check: 'counts', shown: `${c.name} ballot ${wrong}: ${text(c.counts.get(wrong))}`, stored: text(s.counts.get(wrong)) });
+      continue;
+    }
     for (const [n, v] of c.counts) {
       const held = s.counts.get(n);
       // The count after an exclusion or an election, where the source stops giving the candidate's
@@ -51,6 +57,10 @@ export function compareCandidates(shown, stored) {
       const gone = v === 0 && !s.elected && held !== undefined && s.excludedAt !== null && n > s.excludedAt;
       if (n > 1 && !left && !gone && !sameFigure(v, held, stored.places)) { out.push({ check: 'counts', shown: `${c.name} count ${n}: ${v}`, stored: text(held) }); break; }
     }
+  }
+  for (const [n, v] of shown.ballots || []) {
+    const sum = stored.candidates.reduce((total, s) => total + (s.counts.get(n) ?? 0), 0);
+    if (!sameFigure(v, sum)) out.push({ check: 'counts', shown: `ballot ${n}: ${v} votes in all`, stored: text(sum) });
   }
   if (left.length) out.push({ check: 'candidate', shown: `${list.length} candidates`, stored: `${stored.candidates.length}: also ${left.slice(0, 4).map((s) => s.names[0]).join(', ')}` });
   return out;

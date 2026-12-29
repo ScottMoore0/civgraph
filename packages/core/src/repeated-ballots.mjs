@@ -69,16 +69,17 @@ export function lastBallot(counts) {
  * The candidates of such a contest: the final votes are those of the last ballot their name was
  * on (not their best), the winner is elected at the last ballot, and nobody has an order of
  * election or an exclusion.
- * @template {{ elected?: unknown, counts?: ReadonlyArray<{ count?: unknown, total?: unknown }> }} C
+ * @template {{ elected?: unknown, counts?: ReadonlyArray<{ count?: unknown, total?: unknown }> | undefined }} C
  * @param {readonly C[]} candidates
  * @param {readonly Ballot[]} ballots
+ * @returns {C[]}  the same rows with their results as the ballots give them
  */
 export function ballotCandidates(candidates, ballots) {
   const last = ballots.length ? /** @type {Ballot} */ (ballots[ballots.length - 1]).number : null;
   return candidates.map((c) => {
     const { electedOrder: _order, electedOrderBasis: _basis, ...rest } = /** @type {C & { electedOrder?: unknown, electedOrderBasis?: unknown }} */ (c);
     // arch-ok R6: elected and excluded are a candidate row's own fields, not status values
-    return { ...rest, finalVotes: lastBallot(c.counts).votes, electedAt: c.elected ? last : null, excluded: false, excludedAt: null };
+    return /** @type {C} */ (/** @type {unknown} */ ({ ...rest, finalVotes: lastBallot(c.counts).votes, electedAt: c.elected ? last : null, excluded: false, excludedAt: null }));
   });
 }
 

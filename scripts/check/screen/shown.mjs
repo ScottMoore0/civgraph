@@ -9,7 +9,8 @@ import { factsOf, figure, tablesOf, textOf } from './read-html.mjs';
 /**
  * @typedef {{ name: string, votes: number | null, elected: boolean | null, counts: Map<number, number> }} ShownCandidate
  * @typedef {{ party: string, stood: number | null, elected: number | null, votes: number | null, votesChange: number | null }} ShownParty
- * @typedef {{ candidates?: ShownCandidate[], parties?: ShownParty[], facts: Record<string, number | null>, notes: string[] }} Shown
+ * @typedef {{ candidates?: ShownCandidate[], parties?: ShownParty[], facts: Record<string, number | null>, notes: string[], ballots?: Map<number, number> }} Shown
+ *   ballots: a contest decided by repeated ballots, with the votes in all the screen gives of each
  */
 
 /** A person's name as its cell gives it: the link's text, without the name as printed beside it. @param {Cell | undefined} cell */
@@ -103,10 +104,32 @@ function namedFacts(list) {
   return Object.fromEntries(Object.entries(list).flatMap(([k, v]) => (names[k] ? [[names[k], figure(v)]] : [])));
 }
 
+/**
+ * A contest decided by repeated ballots, whose table is the same on every page (core
+ * repeated-ballots.mjs ballotTable): each candidate's votes at each ballot, then rows of what the
+ * source gives of each ballot, which are not candidates. Null for any other table.
+ * @param {Table} table @returns {Shown | null}
+ */
+function ballotsShown(table) {
+  if (!/--ballots\b/.test(table.attrs['class'] || '')) return null;
+  const ballots = table.heads.map((h) => figure(/^Ballot (\d+)$/.exec(h)?.[1]));
+  const votesAt = (/** @type {import('./read-html.mjs').TableRow} */ r) => new Map(r.cells.flatMap((c, i) => { const n = ballots[i]; const v = figure(c.text); return n && v !== null ? [/** @type {[number, number]} */ ([n, v])] : []; }));
+  const facts = table.rows.filter((r) => /-table__fact\b/.test(r.attrs['class'] || ''));
+  const inAll = facts.find((r) => r.cells[0]?.text === 'Votes in all');
+  return {
+    candidates: table.rows.filter((r) => !facts.includes(r)).map((r) => ({ name: nameIn(r.cells[0]), votes: null, elected: /cg-elected|__elected/.test(r.attrs['class'] || ''), counts: votesAt(r) })),
+    facts: {},
+    notes: [],
+    ballots: inAll ? votesAt(inAll) : new Map(),
+  };
+}
+
 /** The Elections app's contest page. @param {string} html @returns {Shown | null} */
 export function appContestPage(html) {
   const table = tablesOf(html).find((t) => /\bel-sheet\b/.test(t.attrs['class'] || ''));
   if (!table) return null;
+  const voted = ballotsShown(table);
+  if (voted) return { ...voted, facts: namedFacts(factsOf(html, 'el-stats')) };
   const stages = table.heads.map((h) => figure(/^(?:Count|Stage|Round) (\d+)/.exec(h)?.[1]));
   const votes = column(table, /^(First preferences|Votes)$/);
   const total = (/** @type {Cell | undefined} */ c) => figure(textOf((c?.html || '').replace(/<span class="el-transfer[^"]*">[^<]*<\/span>/g, '')));
@@ -125,6 +148,8 @@ export function appContestPage(html) {
 export function browsePanel(html) {
   const table = tablesOf(html)[0];
   if (!table) return null;
+  const voted = ballotsShown(table);
+  if (voted) return { ...voted, facts: namedFacts(factsOf(html, 'browse-reader-facts')) };
   const votes = column(table, /^(1st pref|Votes)$/);
   return {
     candidates: table.rows.map((r) => ({ name: nameIn(r.cells[0]), votes: figure(r.cells[votes]?.html.replace(/<span class="browse-as-values">[\s\S]*$/, '').replace(/<[^>]+>/g, '')), elected: /__elected/.test(r.attrs['class'] || ''), counts: new Map() })),

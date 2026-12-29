@@ -1894,7 +1894,10 @@ export function summarizeResult(raw, fallbackConstituency) {
  * record with votes stays contested; no figure (null) compares as no votes); else 'contested'.
  * A contest whose sources name only the winners (countInfo Candidates_Recorded "winners") was
  * polled: it is contested, with no figures, never unopposed. A seat filed at the Union (countInfo
- * Candidates_Recorded "union", owner decision #5) had no poll: it is uncontested.
+ * Candidates_Recorded "union", owner decision #5) had no poll: it is uncontested. A contest whose
+ * countInfo lists its ballots (repeated-ballots.mjs) was voted on, even where one name was put to
+ * the ballot and the source gives no figures (the Seanad's seats of 21 February and 28 November
+ * 1923 and 4 February 1925): it is contested.
  * With `shortNominationsUnopposed` (the pre-1973 NI councils), a ward with fewer nominations than
  * seats (Keady 1920: four for nine; Lurgan 1939: four for five) returned everyone nominated
  * without a poll; the empty seats were filled by old members or co-option, not by a contest.
@@ -1907,6 +1910,7 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
   if (!candidates.length) return 'contested';
   if (isWinnersOnlyRecord(result)) return 'contested';
   if (isUnionRollRecord(result)) return 'uncontested';
+  if (ballotsOf(result) || ballotsOf(result?.countInfo)) return 'contested';
   const elected = seatsWonByAll(candidates);
   const seatsTotal = parseNumber(result?.seatsTotal) || parseNumber(result?.seatsWon);
   const hasAnyVotes = candidates.some((candidate) => /** @type {number} */ (parseNumber(candidate?.firstPrefs)) > 1);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { currentElectionKey } from '../../packages/core/src/election-date-renames.mjs';
+import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
 
 const REPO = new URL('../..', import.meta.url);
 

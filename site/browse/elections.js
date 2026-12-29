@@ -254,7 +254,7 @@ export async function renderContestResultPanel(item) {
   const votesLabel = stv ? '1st pref' : 'Votes';
   const firstPrefs = (/** @type {BrowseItem} */ candidate) => Number(candidate['firstPrefs'] ?? candidate['votes'] ?? 0) || 0;
   const ballots = ballotsOf(constituency);
-  if (ballots) return ballotsPanel(item, constituency, candidates, ballots);
+  if (ballots) return ballotsPanel(constituency, candidates, ballots);
   const sorted = [...candidates].sort((a, b) => firstPrefs(b) - firstPrefs(a));
   // No poll: the candidates were returned unopposed, and 0 votes, 0.0% and a valid poll of 0
   // would read as nobody voting for them (QA H4, Falls 1946).
@@ -344,10 +344,10 @@ export async function renderContestResultPanel(item) {
 /**
  * The result of a contest decided by repeated ballots: one column a ballot, a name not on a ballot
  * a dash, and what the source gives of each ballot under the candidates.
- * @param {BrowseItem} item @param {Json} constituency @param {BrowseItem[]} candidates
+ * @param {Json} constituency @param {BrowseItem[]} candidates
  * @param {import('../pkg/core/src/repeated-ballots.mjs').Ballot[]} ballots
  */
-function ballotsPanel(item, constituency, candidates, ballots) {
+function ballotsPanel(constituency, candidates, ballots) {
   const table = ballotTable(candidates, ballots, (c) => ({ elected: Boolean(c['elected']), counts: normalizeArray(c['counts']) }));
   const cell = (/** @type {number | string | null} */ v) => `<td class="browse-num">${v === null ? `<span role="img" aria-label="${escapeAttr(BALLOT_TEXT.absent)}">&ndash;</span>` : typeof v === 'number' ? formatNumber(v) : escapeHtml(v)}</td>`;
   const fact = (/** @type {string | number | null} */ v) => `<td class="browse-num browse-muted">${v === null ? escapeHtml(BALLOT_TEXT.notRecorded) : typeof v === 'number' ? formatNumber(v) : escapeHtml(v)}</td>`;
@@ -360,10 +360,10 @@ function ballotsPanel(item, constituency, candidates, ballots) {
     [BALLOT_TEXT.heading, ballots.length],
   ], 'browse-reader-facts')}
       <div class="browse-table-wrap" tabindex="0" role="region" aria-label="${escapeAttr(BALLOT_TEXT.heading)}">
-        <table class="browse-table">
+        <table class="browse-table browse-table--ballots">
           <thead><tr><th scope="col">Candidate</th>${table.columns.map((h) => `<th scope="col" class="browse-num">${escapeHtml(h)}</th>`).join('')}<th scope="col">Result</th></tr></thead>
           <tbody>${table.rows.map(({ row, votes }) => `<tr${row['elected'] ? ' class="browse-contest__elected"' : ''}><td>${contestPersonLink(row)}</td>${votes.map(cell).join('')}<td>${row['elected'] ? 'Elected' : 'Not elected'}</td></tr>`).join('')}
-          ${table.facts.map((f) => `<tr><td class="browse-muted">${escapeHtml(f.label)}</td>${f.cells.map(fact).join('')}<td></td></tr>`).join('')}</tbody>
+          ${table.facts.map((f) => `<tr class="browse-table__fact"><td class="browse-muted">${escapeHtml(f.label)}</td>${f.cells.map(fact).join('')}<td></td></tr>`).join('')}</tbody>
         </table>
       </div>
       <p class="browse-note">&ndash; ${escapeHtml(BALLOT_TEXT.absent)}</p>

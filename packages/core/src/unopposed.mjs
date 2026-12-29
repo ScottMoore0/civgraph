@@ -136,14 +136,16 @@ export const UNOPPOSED_SEATS_NOTE = 'Seats returned unopposed count as seats but
  *   'unopposed'     no poll was held: isUncontestedResult() (every candidate returned unopposed,
  *                   or the contest marked uncontested with no vote recorded, or a seat filed at
  *                   the Union, which a page words as UNION_NO_POLL_TEXT);
- *   'polled'        a vote is recorded;
+ *   'polled'        a vote is recorded, or the contest lists the ballots that decided it
+ *                   (`ballots`, repeated-ballots.mjs), whether or not the source gives figures;
  *   'not-recorded'  no vote is recorded and the contest is not known to be unopposed: the votes
  *                   are missing from the sources, not zero, and a page says "votes not recorded".
  * @typedef {'unopposed' | 'polled' | 'not-recorded'} PollStatus
- * @param {{ contestStatus?: unknown, validPoll?: unknown, candidatesRecorded?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
+ * @param {{ contestStatus?: unknown, validPoll?: unknown, ballots?: unknown, candidatesRecorded?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
  * @returns {PollStatus}
  */
 export function contestPollStatus(result) {
+  if (Array.isArray(result?.ballots) && result.ballots.length) return 'polled';
   if (isUncontestedResult(result)) return 'unopposed';
   const candidates = Array.isArray(result?.candidates) ? result.candidates : [];
   const polled = votesOf(result?.validPoll) > 0

@@ -11,6 +11,7 @@ import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { compareCandidates, compareElection, compareFacts, compareParties, comparePartyChanges, sameAreaName, sameFigure } from '../../scripts/check/screen/compare.mjs';
 import { knownDifferences } from '../../scripts/check/screen/known.mjs';
 import { figure, tablesOf, textOf } from '../../scripts/check/screen/read-html.mjs';
+import { appContestPage, browsePanel } from '../../scripts/check/screen/shown.mjs';
 
 const person = (name, votes, elected, counts = [], more = {}) => ({ names: [name], party: 'A', votes, elected, excludedAt: null, counts: new Map(counts), ...more });
 const contest = (candidates, more = {}) => ({
@@ -27,6 +28,23 @@ test('candidates: another area\'s votes, a missing person, a wrong winner and a 
   assert.deepEqual(checks([['Aine Kelly', 150, false], ['John Lee', 90, false]]), ['elected']);
   assert.deepEqual(checks([['Aine Kelly', 150, true, [[2, 100]]], ['John Lee', 90, false]]), ['counts'], 'a surplus shown before it was given out');
   assert.deepEqual(checks([['Mary Roe', 150, true], ['John Lee', 90, false]]), ['candidate', 'candidate']);
+});
+
+test('repeated ballots: the rows under the candidates are not candidates, and every ballot is compared', () => {
+  const page = (cell = '25', all = '51') => `<table class="cg-table cg-table--ballots el-sheet"><thead><tr><th>Candidate</th><th>Ballot 1</th><th>Ballot 2</th><th>Outcome</th></tr></thead><tbody>
+    <tr class="cg-elected"><th scope="row">John O’Neill</th><td>30</td><td>26</td><td>Elected</td></tr>
+    <tr><th scope="row">Patrick McCartan</th><td>29</td><td>${cell}</td><td>Not elected</td></tr>
+    <tr><th scope="row">Robert Woods</th><td>–</td><td>not recorded</td><td>Not elected</td></tr>
+    <tr class="cg-table__fact"><th scope="row">Names each voter could mark</th><td>2</td><td>1</td><td></td></tr>
+    <tr class="cg-table__fact"><th scope="row">Votes in all</th><td>59</td><td>${all}</td><td></td></tr></tbody></table>`;
+  const stored = contest([person("John O'Neill", null, true, [[1, 30], [2, 26]]), person('Patrick McCartan', null, false, [[1, 29], [2, 25]]), person('Robert Woods', null, false)]);
+  for (const read of [appContestPage, browsePanel]) {
+    const checks = (html) => compareCandidates(read(html), stored).map((d) => d.check);
+    assert.deepEqual(checks(page()), []);
+    assert.deepEqual(checks(page('24')), ['counts'], 'a ballot\'s votes misprinted');
+    assert.deepEqual(checks(page('–')), ['counts'], 'a ballot\'s votes left out');
+    assert.deepEqual(checks(page('25', '52')), ['counts'], 'the votes in all');
+  }
 });
 
 test('facts, party totals and their changes', () => {
