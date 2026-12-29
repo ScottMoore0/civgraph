@@ -45,6 +45,10 @@ also names the bishop; the other sees from Thom's directories of 1857 and 1884, 
 directory gives the day a bishop was consecrated, and often he was then the coadjutor of another: the day is startBy only where the page says for which see,
 otherwise it is the note, and startBy is the year of the book. Its "dated" rows give terms of dib-bishops a last year in post, or an end. Run it after dib-bishops.
 
+--set diocesan-histories (w82-bishops): bishops of the Catholic Church at Kilmore, Ossory, Meath, Clonmacnoise, Raphoe and Ardagh in five histories of
+dioceses, 1867 to 1937. Its rows are in the repository, data/facts/diocesan-histories-offices.json; its "dated" rows give seven terms of catholic-bishops the
+start or end the books print. One person holds two sees only where a book says he moved from one to the other. Run it after catholic-bishops.
+
 --set church-of-ireland-bishops-1923 (w81-bishops): bishops of the Church of Ireland in Thom's Irish Who's Who (1923), by the rules of catholic-bishops; an
 election to the see is a start. Its "dated" rows give two terms of dib-bishops an end. Run it after dib-bishops.
 
@@ -58,7 +62,7 @@ and listed there. A book shows a person in post on a date Civgraph reads from it
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001, 956001, 957001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001, 956001, 957001, 957501). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
@@ -225,7 +229,7 @@ SETS = {
     'church-of-ireland-bishops-1923': {
         'out': os.path.join(TENURES_DIR, 'church-of-ireland-bishops-1923.json'),
         'register': os.path.join(FACTS_DIR, 'church-of-ireland-bishops-1923-register.json'),
-        'ids': (957001, 957999),
+        'ids': (957001, 957499),
         'tag': '@w81-church-of-ireland-bishops',
         'description': (
             'Bishops of the Church of Ireland from Thom\'s Irish Who\'s Who (1923), whose preface is of December 1922. A start is the election, or the '
@@ -233,6 +237,19 @@ SETS = {
             'never the start of the next bishop; otherwise stillInPostOn is 1922. The entry of John Baptist Crozier, who died in 1920, is out of date: '
             'only his earlier sees are taken from it. Written by scripts/ingest/facts/import_books_offices.py --set church-of-ireland-bishops-1923 from '
             'data/facts/church-of-ireland-bishops-1923-offices.json (w81-bishops).'),
+    },
+    'diocesan-histories': {
+        'out': os.path.join(TENURES_DIR, 'diocesan-histories.json'),
+        'register': os.path.join(FACTS_DIR, 'diocesan-histories-register.json'),
+        'ids': (957501, 957999),
+        'tag': '@w82-diocesan-histories',
+        'description': (
+            'Bishops of the Catholic Church at Kilmore (O\'Connell, 1937), Ossory (Carrigan, vol. 1, 1905), Meath and Clonmacnoise (Cogan, vol. 2, 1867), '
+            'Raphoe (Maguire, 1920) and Ardagh (Monahan, 1886), 1622 to 1910, where no other held source names the bishop. A start is the brief, the '
+            'Pope\'s approval or the translation; startBy is the consecration to the see, or the first year the page shows him in it. An end is one the '
+            'book prints for that bishop at that see, never the start of the next bishop; otherwise stillInPostOn is the last year the page shows him '
+            'living. Where two pages differ on a day, only the month or the year both give is held. Written by scripts/ingest/facts/import_books_offices.py '
+            '--set diocesan-histories from data/facts/diocesan-histories-offices.json (w82-bishops).'),
     },
     # Only "dated" rows: no office, no person and no file of its own.
     'dib-bishops-ends': {'out': None, 'register': None, 'ids': (0, -1), 'tag': '@w82-dib-bishops-ends'},

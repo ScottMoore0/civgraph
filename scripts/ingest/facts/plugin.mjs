@@ -297,6 +297,12 @@ export default definePlugin({
       title: 'Load the bishops of the Church of Ireland in Thom\'s Irish Who\'s Who, 1923 (data/offices/tenures/church-of-ireland-bishops-1923.json, persons from 957001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'church-of-ireland-bishops-1923', '--rows', 'data/facts/church-of-ireland-bishops-1923-offices.json', '--write'],
     },
+    // Bishops of the Catholic Church in five histories of dioceses (w82-bishops). After catholic-bishops, to seven of whose terms it gives a start or an end.
+    // Its rows are in the repository.
+    'diocesan-histories': {
+      title: 'Load the bishops of the Catholic Church in five histories of dioceses, 1867 to 1937 (data/offices/tenures/diocesan-histories.json, persons from 957501)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'diocesan-histories', '--rows', 'data/facts/diocesan-histories-offices.json', '--write'],
+    },
     // The ends that the Dictionary of Irish Biography prints for bishops' terms (w82-bishops). After dib-bishops and catholic-bishops, whose terms
     // they are, and after the other sets that date a term of dib-bishops. Its rows are in the repository.
     'dib-bishops-ends': {

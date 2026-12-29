@@ -67,7 +67,8 @@ test('a consecration the page does not join to the see is a note, never the star
   for (const t of noted) assert.match(t.note, /^Consecrated \d{1,2} [A-Z][a-z]+ \d{4}$/, t.id);
   const butler = tenures.find((t) => nameOf.get(t.personId) === 'George Butler');
   assert.deepEqual([butler.start, butler.note], ['1864', 'Consecrated 25 July 1861']);
-  for (const t of noted.filter((x) => x.startBy)) assert.ok(['1856', '1875', '1883', '1922'].includes(t.startBy), t.id);
+  // A history of the diocese gives John Kilduff's consecration as Bishop of Ardagh, so there the day is startBy as well.
+  for (const t of noted.filter((x) => x.startBy && !x.citations.some((c) => c.fact.endsWith('@w82-diocesan-histories')))) assert.ok(['1856', '1875', '1883', '1922'].includes(t.startBy), t.id);
 });
 
 test('two bishops the site had keep their numbers; one man at two sees is one person', () => {
