@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { applySourceCheckedFixes } from '../../scripts/build/election-manifest/corrections.mjs';
+import { referenceDate } from '../../scripts/lib/reference-person-facts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILES = 'data/elections-source/data/elections/';
@@ -57,4 +58,22 @@ test('Athlone (Roscommon), 1979: the electorate of the Department\'s book, betwe
   const electorate = (/** @type {string} */ day) => Number(contestOf(`ireland-local/${day}/athlone-roscommon`).meta.electorate);
   assert.equal(electorate('1979-06-07'), 5638);
   assert.ok(electorate('1974-06-18') < 5638 && 5638 < electorate('1985-06-20'));
+});
+
+const dates = json('data/elections/persons/reference-dates.json');
+/** The date a page shows from the reference works, and whether it comes before Wikidata's. @param {string} id @param {string} field */
+const shown = (id, field) => { const d = referenceDate(dates, id, field); return d && [d.value, d.preferred, d.source]; };
+
+test('dates two works give, or the minutes of the man\'s own council', () => {
+  assert.deepEqual(shown('109578', 'born')?.slice(0, 2), ['1936-09-14', true], 'Kemmy: the Dictionary of Irish Biography and Potter');
+  assert.match(String(shown('109578', 'born')?.[2]), /vol\. 5, p\. 102; Matthew Potter/);
+  assert.deepEqual(shown('100461', 'born')?.slice(0, 2), ['1874-01-28', true], 'Larkin: the Dictionary and Nevin; Boylan gives 21 January 1876');
+  assert.equal(dates.people['100461'].also.born.first.born, '1876-01-21');
+  assert.deepEqual(shown('101174', 'died')?.slice(0, 2), ['1966-03', true], 'Joseph McGrath: 25 March in the Dictionary, 26 March in Wikipedia, March in Boylan');
+  assert.equal(shown('900076', 'born')?.[0], '1927-09-25', 'Gordon Wilson: Wikipedia, and September 1927 in Boylan');
+  const quinlivan = json('data/elections/persons/non-candidate-persons.json').persons.find((/** @type {any} */ p) => p.personId === '915008');
+  assert.equal(quinlivan.died, '1876-04-02');
+  const term = json('data/offices/tenures/council-directories.json').tenures.find((/** @type {any} */ t) => t.personId === '915008' && t.ended === 'died');
+  assert.equal(term.end, quinlivan.died, 'his seat as alderman ends the same day');
+  assert.match(quinlivan.citations.at(-1).title, /^Minutes of Limerick Corporation, 13 April 1876/);
 });

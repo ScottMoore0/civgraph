@@ -3930,10 +3930,35 @@
   },
   "100461": {
    "source": "boylan-1998",
-   "born": "1876-01-21",
+   "born": "1874-01-28",
    "died": "1947-01-30",
    "page": "215-216",
-   "entry": "James Larkin"
+   "entry": "James Larkin",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "James Larkin",
+     "volume": 5,
+     "page": "318",
+     "facts": [
+      "dib-dates@w81-disagreements"
+     ],
+     "first": {
+      "born": "1876-01-21"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1876-01-21; Henry Boylan, A Dictionary of Irish Biography gives 1876-01-21"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Donal Nevin, James Larkin: Lion of the Fold (2006), as Wikipedia cites it",
+      "url": "https://en.wikipedia.org/wiki/James_Larkin"
+     }
+    ]
+   }
   },
   "100478": {
    "source": "hiv-2016",
@@ -4271,7 +4296,10 @@
    "born": "1887",
    "died": "1966-03",
    "page": "247-248",
-   "entry": "Joseph McGrath"
+   "entry": "Joseph McGrath",
+   "preferOver": {
+    "died": "Wikidata gives 1966-03-01"
+   }
   },
   "101188": {
    "source": "boylan-1998",
@@ -7260,10 +7288,34 @@
   },
   "109578": {
    "source": "boylan-1998",
-   "born": "1936-09",
+   "born": "1936-09-14",
    "died": "1997-09-25",
    "page": "204-205",
-   "entry": "Jim Kemmy"
+   "entry": "Jim Kemmy",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "James Joseph Oliver Mary Kemmy",
+     "volume": 5,
+     "page": "102",
+     "facts": [
+      "dib-dates@w81-disagreements"
+     ],
+     "first": {
+      "born": "1936-09"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1936-09-01; Henry Boylan, A Dictionary of Irish Biography gives 1936-09"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (2007)"
+     }
+    ]
+   }
   },
   "109611": {
    "source": "potter-2007",
@@ -13239,12 +13291,18 @@
    "entry": "Gordon Wilson (peace campaigner)",
    "url": "https://en.wikipedia.org/wiki/Gordon_Wilson_(peace_campaigner)",
    "revision": 1379596706,
+   "born": "1927-09-25",
    "died": "1995-06-27",
    "checkedAgainst": {
     "died": [
      {
       "title": "Wikidata, Q11972379",
       "url": "https://www.wikidata.org/wiki/Q11972379"
+     }
+    ],
+    "born": [
+     {
+      "title": "Henry Boylan, A Dictionary of Irish Biography (3rd edition, 1998), p. 449, gives September 1927"
      }
     ]
    },

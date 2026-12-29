@@ -128,6 +128,8 @@ ELECTED = {
     ('118827', '1972-06'): ('1972-07-03', '38', '85', '13'),
 }
 VACATED = {('915039', '1896-05-28'): ('1896-05-28', '7', '124', '65R')}
+# person id -> the day of death the corporation's minutes give, not the book's, and the page: the day of the meeting, volume, page, image.
+DIED = {'915008': ('1876-04-02', '1876-04-13', '4', '619', '313L')}   # the book gives 12 April
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 
@@ -280,6 +282,9 @@ def main():
             entry['lifeSource'] = 'the cited sources'
         entry['basis'] = sorted({t['officeId'] for t in tenures if t['personId'] == pid})
         entry['citations'] = [citation(p['page'])]
+        if pid in DIED:
+            entry['died'], *page = DIED[pid]
+            entry['citations'].append(minutes_citation(*page))
         persons.append(entry)
 
     # ---- dates of held persons, where the page shows none (one work per person)
