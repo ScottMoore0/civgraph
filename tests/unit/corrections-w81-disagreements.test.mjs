@@ -70,7 +70,7 @@ test('dates two works give, or the minutes of the man\'s own council', () => {
   assert.deepEqual(shown('100461', 'born')?.slice(0, 2), ['1874-01-28', true], 'Larkin: the Dictionary and Nevin; Boylan gives 21 January 1876');
   assert.equal(dates.people['100461'].also.born.first.born, '1876-01-21');
   assert.deepEqual(shown('101174', 'died')?.slice(0, 2), ['1966-03', true], 'Joseph McGrath: 25 March in the Dictionary, 26 March in Wikipedia, March in Boylan');
-  assert.equal(shown('900076', 'born')?.[0], '1927-09-25', 'Gordon Wilson: Wikipedia, and September 1927 in Boylan');
+  assert.deepEqual(shown('900076', 'born')?.slice(0, 2), ['1927-09-25', true], 'Gordon Wilson: Wikipedia, and September 1927 in Boylan');
   const quinlivan = json('data/elections/persons/non-candidate-persons.json').persons.find((/** @type {any} */ p) => p.personId === '915008');
   assert.equal(quinlivan.died, '1876-04-02');
   const term = json('data/offices/tenures/council-directories.json').tenures.find((/** @type {any} */ t) => t.personId === '915008' && t.ended === 'died');
@@ -97,4 +97,14 @@ test('thirty-seven people: the Dictionary of Irish Biography before a date Wikid
   assert.equal(mine.length, 37);
   assert.deepEqual(['100039', '134642', '100217', '100050'].map((id) => shown(id, id === '100039' || id === '134642' ? 'died' : 'born')?.[0]), ['1969-05-29', '1932-02-14', '1876', '1889-11-19'], 'Briscoe, Reynolds, Thomas Burke, Moylan');
   assert.equal(referenceDate(dates, '101133', 'born')?.approx, true, 'Colohan: about 1870');
+});
+
+test('four senators: the date the Wikipedia article gives now, where Wikidata has another; John Carroll, the month his sources share', () => {
+  /** @type {[string, string, string][]} */
+  const now = [['900098', 'died', '2000-04-02'], ['900133', 'born', '1855-02-09'], ['900133', 'died', '1934-08-25'], ['900118', 'born', '1942-12-23'], ['900141', 'born', '1865-11-09'], ['900104', 'died', '2018-04']];
+  for (const [id, field, value] of now) {
+    const [date, first, source] = shown(id, field) || [];
+    assert.deepEqual([date, first], [value, true], `${id} ${field}`);
+    assert.match(String(source), /^Wikipedia \(English\), /);
+  }
 });
