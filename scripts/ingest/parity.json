@@ -170,6 +170,8 @@
     "electionsireland/candidate-ids": { "proved": "refactor-ingest-api, offline from a copy of the page cache (3,225 of 3,228 result pages cached; the 3 missing failed alike in both runs); 35 files identical" },
     "dhlgh/european-count-sheets": { "proved": "w47-euro-president, from the transcription in the repository, the 22 sidecars set aside first; 22 files identical" },
     "logainm/names": { "proved": "offline, on a made-up cache (tests/intake/offline-replay.test.mjs); no real cache exists until the owner has an API key" },
-    "parliamentary-papers/electors-1833-84": { "proved": "w67-electors-1803-87, 25 Dec 2026, from electors-returns.csv and the records build of 23 Dec 2026; 2 files identical, and a second run writes the same" }
+    "parliamentary-papers/electors-1833-84": { "proved": "w67-electors-1803-87, 25 Dec 2026, from electors-returns.csv and the records build of 23 Dec 2026; 2 files identical, and a second run writes the same" },
+    "parliamentary-papers/seats-1885": { "proved": "w78-papers-fixes, 29 Dec 2026, from the committed ulster-seats-1881.csv and illiterate-voters-1885.csv, run with --check: every file it writes as committed" },
+    "parliamentary-papers/electors-tables": { "proved": "w78-papers-fixes, 29 Dec 2026, from the committed tables beside it, run with --check: 186 tables and the two JSON files as committed" }
   }
 }

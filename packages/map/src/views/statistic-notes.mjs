@@ -21,6 +21,9 @@ export const STATISTIC_NOTE_TEXT = Object.freeze({
   noReturn: 'No return',
   ageNotKnown: 'Age not known',
   againstPrinted: 'Against the printed county figures',
+  qualification: 'Qualification',
+  notCounted: 'Not counted',
+  changed: 'Boundaries since changed',
 });
 
 /** @typedef {keyof typeof STATISTIC_NOTE_TEXT} NoteWord */

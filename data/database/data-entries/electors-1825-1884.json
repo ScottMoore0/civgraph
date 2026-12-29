@@ -1,0 +1,1987 @@
+{
+  "dataEntries": [
+    {
+      "id": "ireland-1825-registered-freeholders-county",
+      "type": "data-entry",
+      "name": "Registered freeholders 1825 (by county)",
+      "slug": "ireland-1825-registered-freeholders-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Freeholders",
+      "valueLabel": "Freeholders on the registers of April 1825",
+      "logarithmic": false,
+      "tableColumns": [
+        "Freeholders",
+        "Freeholders_40s",
+        "Freeholders_20",
+        "Freeholders_50",
+        "Other_classes",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "freeholders",
+        "freehold",
+        "forty shilling freeholders",
+        "1825"
+      ],
+      "table": "H.C. 1825 (312)",
+      "source": {
+        "title": "Returns of the number of freeholders registered in each county in Ireland (H.C. 1825 (312), xxii, 91, and (434), xxii, 105)",
+        "url": "https://archive.org/details/op1244191-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1825); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1825-freeholders-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_40s": "Freeholders, 40s.",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_50": "Freeholders, £50",
+        "Page": "Page in the paper"
+      },
+      "year": 1825,
+      "topic": "registered-freeholders",
+      "topicLabel": "Registered freeholders",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        25000
+      ],
+      "breaks": [
+        1000,
+        2000,
+        4000,
+        6000,
+        8000,
+        10000,
+        15000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "40s. freeholders"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ],
+        [
+          "noReturn",
+          "Donegal"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1831-registered-freeholders-county",
+      "type": "data-entry",
+      "name": "Registered freeholders 1831 (by county)",
+      "slug": "ireland-1831-registered-freeholders-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Freeholders",
+      "valueLabel": "Freeholders registered up to 1 May 1831",
+      "logarithmic": false,
+      "tableColumns": [
+        "Freeholders",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "freeholders",
+        "freehold",
+        "forty shilling freeholders",
+        "1831"
+      ],
+      "table": "H.C. 1831 (183)",
+      "source": {
+        "title": "Return of the number of freeholders registered in each county in Ireland (H.C. 1831 (183), xvi, 197)",
+        "url": "https://archive.org/details/op1244880-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1831); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1831-freeholders-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1831,
+      "topic": "registered-freeholders",
+      "topicLabel": "Registered freeholders",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        25000
+      ],
+      "breaks": [
+        1000,
+        2000,
+        4000,
+        6000,
+        8000,
+        10000,
+        15000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders (10 Geo. IV, c. 8)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1832-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1832 (by county)",
+      "slug": "ireland-1832-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered at the general election of December 1832",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Electors_who_voted",
+        "Freeholders_100",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_50",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Leaseholders",
+        "Rent_charges_100",
+        "Rent_charges_50",
+        "Rent_charges_20",
+        "Rent_charges_10",
+        "Clergy_50",
+        "Clergy_20",
+        "Clergy_10",
+        "Clergy",
+        "Of_50",
+        "Of_20",
+        "Of_10",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1832"
+      ],
+      "table": "H.C. 1833 (177)",
+      "source": {
+        "title": "Return of the electors registered in each county, city, town and borough in Ireland at the last general election (H.C. 1833 (177), xxvii, 289)",
+        "url": "https://archive.org/details/op1244941-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1833); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1832-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_100": "Freeholders, £100",
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_50": "Leaseholders, £50",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Rent_charges_100": "Rent charges, £100",
+        "Rent_charges_50": "Rent charges, £50",
+        "Rent_charges_20": "Rent charges, £20",
+        "Rent_charges_10": "Rent charges, £10",
+        "Clergy_50": "Clergy, £50",
+        "Clergy_20": "Clergy, £20",
+        "Clergy_10": "Clergy, £10",
+        "Of_50": "All classes, £50",
+        "Of_20": "All classes, £20",
+        "Of_10": "All classes, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1832,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1841-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1841 (by county)",
+      "slug": "ireland-1841-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, who could vote before 1 May 1841",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Electors_1835",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Freeholders",
+        "Leaseholders_50",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Leaseholders",
+        "Rent_charges_50",
+        "Rent_charges_20",
+        "Rent_charges",
+        "Clergy_50",
+        "Clergy_20",
+        "Of_50",
+        "Of_20",
+        "Of_10",
+        "Other",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1841"
+      ],
+      "table": "H.C. 1841 (108",
+      "source": {
+        "title": "Returns of the number of electors on the register for each county, city, town and borough in Ireland (H.C. 1841 (108, 108*), xx, 559, 577)",
+        "url": "https://archive.org/details/op1245778-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1841); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1841-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Electors_1835": "Electors in 1835",
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_50": "Leaseholders, £50",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Rent_charges_50": "Rent charges, £50",
+        "Rent_charges_20": "Rent charges, £20",
+        "Clergy_50": "Clergy, £50",
+        "Clergy_20": "Clergy, £20",
+        "Of_50": "All classes, £50",
+        "Of_20": "All classes, £20",
+        "Of_10": "All classes, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1841,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1835-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1835 (by county)",
+      "slug": "ireland-1835-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered up to 1 February 1835",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1835"
+      ],
+      "table": "H.C. 1844 (435)",
+      "source": {
+        "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+        "url": "https://archive.org/details/op1246131-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1835-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1835,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1837-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1837 (by county)",
+      "slug": "ireland-1837-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered up to 1 February 1837",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1837"
+      ],
+      "table": "H.C. 1844 (435)",
+      "source": {
+        "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+        "url": "https://archive.org/details/op1246131-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1837-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1837,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1844-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1844 (by county)",
+      "slug": "ireland-1844-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered from 1 February 1836 to 1 February 1844",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1844"
+      ],
+      "table": "H.C. 1844 (435)",
+      "source": {
+        "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503)",
+        "url": "https://archive.org/details/op1246131-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1844-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1844,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1843-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1843 (by county)",
+      "slug": "ireland-1843-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered from 1 February 1835 to 1 February 1843",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1843"
+      ],
+      "table": "H.C. 1843 (203)",
+      "source": {
+        "title": "Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843 (H.C. 1843 (203), l, 259)",
+        "url": "https://archive.org/details/op1246004-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1843); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1843-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1843,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1845-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1845 (by county)",
+      "slug": "ireland-1845-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered from 1 February 1837 to 1 February 1845",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1845"
+      ],
+      "table": "H.C. 1846 (469)",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+        "url": "https://archive.org/details/op1246370-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1845-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1845,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1846-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1846 (by county)",
+      "slug": "ireland-1846-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered from 1 February 1838 to 1 February 1846",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1846"
+      ],
+      "table": "H.C. 1846 (469)",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215)",
+        "url": "https://archive.org/details/op1246370-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1846); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1846-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1846,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1847-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1847 (by county)",
+      "slug": "ireland-1847-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered from 1 February 1839 to 1 February 1847",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1847"
+      ],
+      "table": "H.C. 1847 (470)",
+      "source": {
+        "title": "Returns of the number of electors registered in Ireland in 1837 and 1847 (H.C. 1847 (470), lvi, 189)",
+        "url": "https://archive.org/details/op1246664-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1847); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1847-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1847,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1848-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1848 (by county)",
+      "slug": "ireland-1848-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered from 1 February 1840 to 1 February 1848",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1848"
+      ],
+      "table": "H.C. 1847-8 (691)",
+      "source": {
+        "title": "Returns of the number of electors registered in Ireland in 1837 and 1848 (H.C. 1847-8 (691), lvii, 203)",
+        "url": "https://archive.org/details/op1246518-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1848); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1848-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Page": "Page in the paper"
+      },
+      "year": 1848,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1849-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1849 (by county)",
+      "slug": "ireland-1849-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, on the registers in January 1849",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Entitled_within_six_months",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1849"
+      ],
+      "table": "H.C. 1849 (210)",
+      "source": {
+        "title": "Return of the number of electors on the registries of each county, city and borough in Ireland (H.C. 1849 (210), xlix, 465)",
+        "url": "https://archive.org/details/op1246862-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1849); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1849-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Page": "Page in the paper"
+      },
+      "year": 1849,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1851-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1851 (by county)",
+      "slug": "ireland-1851-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered under the Act of 1850",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1851"
+      ],
+      "table": "H.C. 1851 (383)",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879)",
+        "url": "https://archive.org/details/op1247203-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1851); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1851-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Page": "Page in the paper"
+      },
+      "year": 1851,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1853-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1853 (by county)",
+      "slug": "ireland-1853-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, on the registers of 1852-53",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Rated_occupiers",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10_and_5",
+        "Freeholders_under_5",
+        "Freeholders_no_value",
+        "Leaseholders_50",
+        "Leaseholders_20",
+        "Leaseholders_10_or_under",
+        "Leaseholders_no_value",
+        "Rent_charges_50",
+        "Rent_charges_20",
+        "Rent_charges_10",
+        "Rent_charges_no_value",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1853"
+      ],
+      "table": "H.C. 1852-3 (957)",
+      "source": {
+        "title": "Abstract of return of the number of electors on the register of 1852-53 in each county, city and borough in Ireland (H.C. 1852-3 (957), lxxxiii, 413)",
+        "url": "https://archive.org/details/op1247322-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1853); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1853-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10_and_5": "Freeholders, £10 and £5",
+        "Freeholders_under_5": "Freeholders, under £5",
+        "Freeholders_no_value": "Freeholders, value not stated",
+        "Leaseholders_50": "Leaseholders, £50",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10_or_under": "Leaseholders, £10 or under",
+        "Leaseholders_no_value": "Leaseholders, value not stated",
+        "Rent_charges_50": "Rent charges, £50",
+        "Rent_charges_20": "Rent charges, £20",
+        "Rent_charges_10": "Rent charges, £10",
+        "Rent_charges_no_value": "Rent charges, value not stated",
+        "Page": "Page in the paper"
+      },
+      "year": 1853,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1859-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1859 (by county)",
+      "slug": "ireland-1859-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, on the register in force in March 1859",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Page",
+        "Note"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1859"
+      ],
+      "table": "H.C. 1859 (140-I)",
+      "source": {
+        "title": "Return of the number of electors in every county, city and borough in Ireland (H.C. 1859 (140-I), xxiii, 145)",
+        "url": "https://archive.org/details/op1248227-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1859); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1859-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Page": "Page in the paper"
+      },
+      "year": 1859,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1860-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1860 (by county)",
+      "slug": "ireland-1860-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, on the register in force in 1860",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Area_acres",
+        "Population_1851",
+        "Income_tax_schedule_A",
+        "Income_tax_schedule_B",
+        "Income_tax_schedule_D",
+        "Income_tax_schedule_E",
+        "Income_tax",
+        "Rated_occupiers_all",
+        "Members",
+        "Freeholders",
+        "Leaseholders",
+        "Rent_charges",
+        "Rated_occupiers",
+        "Electors_not_resident",
+        "Voted_earlier_contest",
+        "Earlier_contest_year",
+        "Voted_last_contest",
+        "Last_contest_year",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1860"
+      ],
+      "table": "H.C. 1860 (128)",
+      "source": {
+        "title": "Returns relating to the electors of the counties, cities and boroughs of Ireland (H.C. 1860 (128), lv, 261)",
+        "url": "https://archive.org/details/op1248367-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1860); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1860-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Area_acres": "Area (acres)",
+        "Income_tax_schedule_A": "Income tax, schedule A (£)",
+        "Income_tax_schedule_B": "Income tax, schedule B (£)",
+        "Income_tax_schedule_D": "Income tax, schedule D (£)",
+        "Income_tax_schedule_E": "Income tax, schedule E (£)",
+        "Income_tax": "Income tax (£)",
+        "Rated_occupiers_all": "Occupiers rated to the poor rate",
+        "Members": "Seats",
+        "Page": "Page in the paper"
+      },
+      "year": 1860,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1873-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1873 (by county)",
+      "slug": "ireland-1873-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, on the register in force in December 1873",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Area_acres",
+        "Valuation_pounds",
+        "Population_1851",
+        "Population_1861",
+        "Population_1871",
+        "Holdings_4_and_under",
+        "Holdings_4_to_12",
+        "Holdings_12_and_over",
+        "Houses_4_and_under",
+        "Houses_4_to_12",
+        "Houses_12_and_over",
+        "Rated_occupiers",
+        "Other_qualification",
+        "Members",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1873"
+      ],
+      "table": "H.C. 1874 (45)",
+      "source": {
+        "title": "Returns of the area, valuation, population, holdings and electors of the counties, boroughs and towns of Ireland (H.C. 1874 (45), liii, 557)",
+        "url": "https://archive.org/details/op1250128-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1874); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1873-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Area_acres": "Area (acres)",
+        "Valuation_pounds": "Valuation (£)",
+        "Holdings_4_and_under": "Holdings, £4 and under",
+        "Holdings_4_to_12": "Holdings, £4 to £12",
+        "Holdings_12_and_over": "Holdings, £12 and over",
+        "Houses_4_and_under": "Houses, £4 and under",
+        "Houses_4_to_12": "Houses, £4 to £12",
+        "Houses_12_and_over": "Houses, £12 and over",
+        "Other_qualification": "Electors with other qualifications",
+        "Members": "Seats",
+        "Page": "Page in the paper"
+      },
+      "year": 1873,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1884-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1884 (by county)",
+      "slug": "ireland-1884-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, on the latest registers returned",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Population_1881",
+        "Area_acres",
+        "Valuation_pounds",
+        "Holdings_12_and_over",
+        "Holdings_4_to_12",
+        "Holdings_4_and_under",
+        "Houses_12_and_over",
+        "Houses_4_to_12",
+        "Houses_1_to_4",
+        "Houses_1_and_under",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1884"
+      ],
+      "table": "H.C. 1884 (164)",
+      "source": {
+        "title": "Return of the population, area, valuation, voters and holdings of the counties and boroughs of Ireland (H.C. 1884 (164), lxii, 221)",
+        "url": "https://archive.org/details/op1251800-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1884); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1884-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Area_acres": "Area (acres)",
+        "Valuation_pounds": "Valuation (£)",
+        "Holdings_12_and_over": "Holdings, £12 and over",
+        "Holdings_4_to_12": "Holdings, £4 to £12",
+        "Holdings_4_and_under": "Holdings, £4 and under",
+        "Houses_12_and_over": "Houses, £12 and over",
+        "Houses_4_to_12": "Houses, £4 to £12",
+        "Houses_1_to_4": "Houses, £1 to £4",
+        "Houses_1_and_under": "Houses, £1 and under",
+        "Page": "Page in the paper"
+      },
+      "year": 1884,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£12 rated occupiers; freeholders and leaseholders (13 & 14 Vict., c. 69)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1842-tenements-valued-barony",
+      "type": "data-entry",
+      "name": "Tenements valued under £5 1842 (by barony)",
+      "slug": "ireland-1842-tenements-valued-barony",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Under_5_pct",
+      "valueLabel": "Tenements valued under £5 for the poor rate, outside the boroughs (%)",
+      "logarithmic": false,
+      "tableColumns": [
+        "County",
+        "Baronies_in_the_return",
+        "Tenements",
+        "Tenements_under_5",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "barony",
+        "tenements",
+        "holdings",
+        "poor rate",
+        "valuation",
+        "1842"
+      ],
+      "table": "Command paper 1844",
+      "source": {
+        "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323). Percentages calculated by Civgraph",
+        "url": "https://archive.org/details/op1246130-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "baronies-all-ireland-ungeneralised",
+      "csv": "data/census/derived/ireland-1842-tenements-barony-map-2026-12-27.csv",
+      "joinKey": "civ_fid",
+      "csvKeyColumn": "civ_fid",
+      "areaType": "Barony",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Baronies_in_the_return": "As returned",
+        "Page": "Page in the paper",
+        "Tenements_under_5": "Tenements under £5"
+      },
+      "year": 1842,
+      "topic": "tenements-valued",
+      "topicLabel": "Tenements valued under £5",
+      "theme": "population",
+      "unit": "percent",
+      "ramp": "viridis",
+      "domain": [
+        0,
+        100
+      ],
+      "breaks": [
+        30,
+        40,
+        45,
+        50,
+        55,
+        60,
+        70
+      ],
+      "numeratorColumn": "Tenements_under_5",
+      "denominator": {
+        "column": "Tenements",
+        "label": "tenements"
+      },
+      "noteFields": [
+        [
+          "boundaries",
+          "2019 (Tailte Éireann); Northern Ireland, OpenStreetMap"
+        ],
+        [
+          "combined",
+          "96 of 317 baronies"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ],
+        [
+          "blank",
+          "22 of 339 baronies"
+        ],
+        [
+          "changed",
+          "Carlow: St. Mullin's Lower, St. Mullin's Upper; Dublin: Castleknock, Coolock, Nethercross, Newcastle, Rathdown, Uppercross; Galway: Athenry; Kildare: Naas South, Offaly East, Offaly West; King's: Philipstown Upper"
+        ],
+        [
+          "noReturn",
+          "Donegal: Banagh, Boylagh, Kilmacrenan"
+        ],
+        [
+          "notOnMap",
+          "Dublin: Donore, St. Sepulchre"
+        ]
+      ]
+    },
+    {
+      "id": "ireland-1842-parliamentary-electors-county",
+      "type": "data-entry",
+      "name": "Parliamentary electors 1842 (by county)",
+      "slug": "ireland-1842-parliamentary-electors-county",
+      "category": "data-population",
+      "description": "",
+      "valueColumn": "Electors",
+      "valueLabel": "Electors of the county, outside its boroughs, registered and entitled to vote, 1842-43",
+      "logarithmic": false,
+      "tableColumns": [
+        "Electors",
+        "Freeholders_50",
+        "Freeholders_20",
+        "Freeholders_10",
+        "Leaseholders_20",
+        "Leaseholders_10",
+        "Rent_charges",
+        "Men_20_and_over_1831",
+        "Tenements",
+        "Tenements_under_5",
+        "Page"
+      ],
+      "keywords": [
+        "historic",
+        "data",
+        "county",
+        "westminster",
+        "electors",
+        "electorate",
+        "voters",
+        "register",
+        "1842"
+      ],
+      "table": "Command paper 1844",
+      "source": {
+        "title": "Returns of parliamentary electors; also of tenements valued under the Act 1 & 2 Vic., cap. 56, for relief of the poor in Ireland, 1842-3 (Command paper 1844, xliii, 323)",
+        "url": "https://archive.org/details/op1246130-1001",
+        "licence": {
+          "name": "Public domain (a parliamentary paper of 1844); facts only from the scan, which is CC BY-NC-ND 3.0",
+          "short": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "geography": "counties-ireland",
+      "csv": "data/census/derived/ireland-1842-electors-county-2026-12-27.csv",
+      "joinKey": "COUNTY",
+      "csvKeyColumn": "COUNTY",
+      "areaType": "County",
+      "jurisdiction": "ireland",
+      "provider": "House of Commons",
+      "columnLabels": {
+        "Freeholders_50": "Freeholders, £50",
+        "Freeholders_20": "Freeholders, £20",
+        "Freeholders_10": "Freeholders, £10",
+        "Leaseholders_20": "Leaseholders, £20",
+        "Leaseholders_10": "Leaseholders, £10",
+        "Men_20_and_over_1831": "Men aged 20 and over, 1831",
+        "Tenements_under_5": "Tenements under £5",
+        "Page": "Page in the paper"
+      },
+      "year": 1842,
+      "topic": "parliamentary-electors",
+      "topicLabel": "Parliamentary electors",
+      "theme": "population",
+      "unit": "count",
+      "ramp": "viridis",
+      "domain": [
+        400,
+        16000
+      ],
+      "breaks": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        9000
+      ],
+      "noteFields": [
+        [
+          "boundaries",
+          "1977"
+        ],
+        [
+          "qualification",
+          "£10 freeholders and leaseholders (2 & 3 Will. IV, c. 88)"
+        ],
+        [
+          "notCounted",
+          "Boroughs and cities"
+        ]
+      ]
+    }
+  ]
+}

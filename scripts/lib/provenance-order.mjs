@@ -16,6 +16,36 @@ const CITED = new Set(['wikipedia-citation', 'bibliography', 'web-check', 'corre
 /** Whether everything a source was compared for, or supplied, is the electorate. @param {string[] | undefined} what */
 export const onlyElectorate = (what) => Boolean(what?.length) && /** @type {string[]} */ (what).every((w) => w === 'electorate');
 
+/** Whether everything a source supplied is the electorate or the number who voted: neither says anything of the votes. @param {string[] | undefined} what */
+export const onlyVoters = (what) => Boolean(what?.length) && /** @type {string[]} */ (what).every((w) => w === 'electorate' || w === 'total poll');
+
+/**
+ * The note of a source that gave a figure the contest did not have, in the words the referendums' sources
+ * use ("All agree; total poll and spoilt votes added from it."): after what the source is already cited for, or alone.
+ * @param {string} what @param {string | null} [note]
+ */
+export function addedNote(what, note) {
+  return note ? `${note.replace(/\.$/, '')}; ${what} added from it.` : `${what.charAt(0).toUpperCase()}${what.slice(1)} added from it.`;
+}
+
+/** @typedef {{ url: string | null, title?: string | null | undefined, check: string | null, added?: string | undefined }} Cited */
+
+/**
+ * A contest's sources with those of its corrections: one already cited is not cited twice, but says what was added from it.
+ * @template {Cited} S
+ * @param {S[]} sources @param {S[]} corrections @returns {S[]}
+ */
+export function withCorrections(sources, corrections) {
+  const out = [...sources];
+  for (const s of corrections) {
+    const at = out.findIndex((p) => (p.url && p.url === s.url) || (!p.url && !s.url && p.title === s.title));
+    const cited = out[at];
+    if (!cited) out.push(s);
+    else if (s.added) out[at] = { ...cited, check: addedNote(s.added, cited.check) };
+  }
+  return out;
+}
+
 /** Checked before unchecked. @param {Ranked} a @param {Ranked} b */
 const byChecked = (a, b) => Number(b.checked) - Number(a.checked);
 
