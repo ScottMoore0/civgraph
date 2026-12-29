@@ -1241,12 +1241,16 @@ function candidateLastCount(candidate = {}) {
 
 /**
  * The candidates, with the winners the files do not mark (the top polls, up to the seats)
- * marked elected.
+ * marked elected, each at the stage the shared rules give (contestStages): the stage they reached
+ * the quota, else their last. The NI feed marks nobody whose surplus never moved, and until 29 Dec
+ * 2026 all of these were put at the last stage (John Hume 1979: 6, where the official sheet credits
+ * him with nothing after reaching the quota at stage 3).
  * @param {ResultCandidate[]} [candidates]
  * @param {number | null} [seatsTotal]
+ * @param {unknown} [quota]  the contest's quota
  * @returns {ResultCandidate[]}
  */
-function completeElectedCandidateSet(candidates = [], seatsTotal = null) {
+function completeElectedCandidateSet(candidates = [], seatsTotal = null, quota = null) {
   const seats = parseNumber(seatsTotal);
   if (!seats || seats <= 0 || !Array.isArray(candidates) || !candidates.length) return candidates;
   const explicit = candidates.filter((candidate) => candidate.elected);
@@ -1270,15 +1274,18 @@ function completeElectedCandidateSet(candidates = [], seatsTotal = null) {
 
   if (!inferred.length) return candidates;
   const inferredIds = new Set(inferred.map((candidate) => candidate.id || `${candidate.name}|${candidate.party}`));
-  return candidates.map((candidate) => {
-    const id = candidate.id || `${candidate.name}|${candidate.party}`;
-    if (!inferredIds.has(id)) return candidate;
-    const lastCount = candidateLastCount(candidate);
+  const isInferred = (/** @type {ResultCandidate} */ candidate) => inferredIds.has(candidate.id || `${candidate.name}|${candidate.party}`);
+  const stages = contestStages(candidates.map((candidate) => (isInferred(candidate)
+    ? { elected: true, electedAt: candidate.electedAt || candidateLastCount(candidate), counts: candidate.counts || null }
+    : { counts: candidate.counts || null })), { quota });
+  return candidates.map((candidate, i) => {
+    if (!isInferred(candidate)) return candidate;
+    const electedAt = stages[i]?.electedAt || candidateLastCount(candidate);
     // These candidates polled (finalVotes > 0 above): a contested win reads "Elected", as the
     // sources' own winners do. "Deemed elected" was shown on every inferred winner, including
     // first-past-the-post seats and the last STV seats filled without a quota.
     const counts = Array.isArray(candidate.counts)
-      ? candidate.counts.map((count) => Number(count?.count) === lastCount
+      ? candidate.counts.map((count) => Number(count?.count) >= electedAt
         ? { ...count, status: count.status || 'Elected' }
         : count)
       : candidate.counts;
@@ -1286,7 +1293,7 @@ function completeElectedCandidateSet(candidates = [], seatsTotal = null) {
     return {
       ...candidate,
       elected: true,
-      electedAt: candidate.electedAt || lastCount,
+      electedAt,
       excluded: false,
       excludedAt: null,
       status: 'Elected',
@@ -1787,7 +1794,7 @@ export function summarizeResult(raw, fallbackConstituency) {
   }
   const ranked = [...candidates].sort((a, b) => numberOrZero(b.firstPrefs) - numberOrZero(a.firstPrefs));
   const seatsTotal = parseNumber(info['Number_Of_Seats'] ?? raw?.meta?.['seats'] ?? raw?.['seats']);
-  if (!forumRows) candidates = completeElectedCandidateSet(candidates, seatsTotal);
+  if (!forumRows) candidates = completeElectedCandidateSet(candidates, seatsTotal, info['Quota'] ?? raw?.meta?.['quota'] ?? raw?.['quota']);
   // The order of election (owner, 28 Nov 2026): the source's where it prints one, else derived
   // from the count where that is unambiguous (packages/core/src/stv-stages.mjs electionOrder).
   {

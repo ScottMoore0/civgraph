@@ -110,8 +110,9 @@
 
 <section id="database">
 <h2>The records database</h2>
-<p>The database is the one the site itself answers from: one SQLite file holding every election, contest, candidacy and count, the people and parties linked to them, offices, parliamentary divisions and votes, registers of members' interests, the map catalogue, the source catalogue with its citations, and the linked-data graph. The 9 November 2026 snapshot holds 21,010 contests, 76,994 candidacies, 44,690 citations, 1,339 map layers and 307,826 graph entities.</p>
+<p id="database-copy">The database is a copy of the one the site answers from, with one column added: one SQLite file holding every election, contest, candidacy and count, the people and parties linked to them, offices, parliamentary divisions and votes, registers of members' interests, the map catalogue, the source catalogue with its citations, and the linked-data graph. The 9 November 2026 snapshot holds 21,010 contests, 76,994 candidacies, 44,690 citations, 1,339 map layers and 307,826 graph entities.</p>
 <p>Unzip it and open it with any SQLite tool, for example <code>sqlite3 civgraph-records-latest.sqlite</code> or DB Browser for SQLite. The <code>dataset</code> table holds its version. Each record cites its source in the <code>citations</code> and provenance tables.</p>
+<p id="database-excluded-shown-at">The added column, <code>excluded_shown_at</code> in <code>candidacies</code>, is the stage or count the site shows for an excluded candidate. <code>excluded_at</code> is the one at whose end they were lowest.</p>
 <p>The <a href="/pages/api">API page</a> and its machine-readable description, <a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a>, describe the records the API answers with, the same records the database holds. The database's tables are defined in <a href="https://github.com/ScottMoore0/civgraph/tree/main/packages/schema/migrations" rel="noopener noreferrer" target="_blank"><code>packages/schema/migrations/</code></a> in the code repository.</p>
 </section>
 

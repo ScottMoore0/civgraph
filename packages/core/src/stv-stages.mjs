@@ -220,6 +220,19 @@ export function exclusionShownAt(excludedAt, stages) {
   return next ?? excludedAt;
 }
 
+/**
+ * The number of a contest's last count, for "Excluded Count 15 of 19": the highest number its counts
+ * carry, never how many of them are held (17 Dáil contests of 1923 to 1944 skip some: Galway 1923
+ * holds 1, 2, 3, 4, 15 and 19). Where the counts themselves are not held, the last one the source
+ * elects or excludes anyone at. 1 at least.
+ * @param {Iterable<unknown>} numbers  the counts' own numbers
+ * @param {Iterable<unknown>} [recorded]  the counts candidates were elected or excluded at
+ * @returns {number}
+ */
+export function lastCountNumber(numbers, recorded = []) {
+  return Math.max(1, ...[...numbers, ...recorded].map(Number).filter(Number.isFinite));
+}
+
 /** @typedef {{ order: number | null, basis: 'source' | 'derived' | null }} ElectionOrder */
 
 /**
