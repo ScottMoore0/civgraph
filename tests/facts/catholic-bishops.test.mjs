@@ -52,3 +52,27 @@ test('a doubtful end, a rival bishop and a bishop who never had the see stay out
   const names = new Set(tenures.map((t) => nameOf.get(t.personId)));
   for (const n of ["Donald O'Beachan", 'Thady Reynolds', 'Thomas Leverous', 'Stephen Dowdall', 'Edward Wesley', 'John Dempsy']) assert.ok(!names.has(n), n);
 });
+
+test('the bishops of the other sees, each with the pages that name him', () => {
+  assert.deepEqual(of('elphin'), ['George Joseph Plunkett Browne 1844-03-26 to still 1856', 'Lawrence Gillooly by 1883 to still 1883', 'Bernard Coyne by 1922 to still 1922']);
+  assert.deepEqual(of('clonfert'), ['John Derry by 1856 to still 1856', 'Patrick Duggan by 1883 to still 1883', "Thomas O'Dea by 1903-08-30 to 1909-04", 'Thomas Gilmartin by 1910-02-13 to 1918', "Thomas O'Doherty by 1919-09-14 to still 1922"]);
+  assert.deepEqual(of('limerick'), ['John Ryan by 1856 to 1864', 'George Butler 1864 to still 1883', 'Denis Hallinan 1918 to still 1922']);
+  const delany = tenures.find((t) => nameOf.get(t.personId) === 'William Delany');
+  assert.deepEqual(delany.citations.map((c) => c.title.match(/\d{4}/)[0]), ['1857', '1884'], 'both editions name him');
+});
+
+test('a consecration the page does not join to the see is a note, never the start: George Butler was coadjutor first', () => {
+  const noted = tenures.filter((t) => t.note);
+  for (const t of noted) assert.match(t.note, /^Consecrated \d{1,2} [A-Z][a-z]+ \d{4}$/, t.id);
+  const butler = tenures.find((t) => nameOf.get(t.personId) === 'George Butler');
+  assert.deepEqual([butler.start, butler.note], ['1864', 'Consecrated 25 July 1861']);
+  for (const t of noted.filter((x) => x.startBy)) assert.ok(['1856', '1875', '1883', '1922'].includes(t.startBy), t.id);
+});
+
+test('two bishops the site had keep their numbers; one man at two sees is one person', () => {
+  assert.deepEqual(tenures.filter((t) => Number(t.personId) < 956001).map((t) => `${t.personId} ${t.officeId}`), ['920094 catholic-archbishop-tuam', '920116 catholic-bishop-kerry']);
+  for (const [name, n] of [['George Joseph Plunkett Browne', 2], ['Lawrence Gillooly', 2], ["Thomas O'Dea", 2], ['Thomas Gilmartin', 2], ["Patrick O'Donnell", 2]]) {
+    const ids = new Set(tenures.filter((t) => nameOf.get(t.personId) === name).map((t) => t.personId));
+    assert.deepEqual([ids.size, tenures.filter((t) => ids.has(t.personId)).length], [1, n], name);
+  }
+});
