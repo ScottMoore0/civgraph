@@ -198,3 +198,12 @@ test('the 2018 North Antrim recall petition moved to 19 September: old map links
   assert.equal(params.get('layers'), 'election-house-of-commons-of-the-united-kingdom-2018-09-19');
   assert.equal(params.get('electionDate'), '2018-09-19');
 });
+
+test('Coleraine and Limavady moved to 16 October 1946: old map links and share links open them', () => {
+  for (const [body, name, contest] of /** @type {[string, string, string][]} */ ([['coleraine-borough-council', 'Coleraine Borough Council', 'aldermen'], ['limavady-urban-district-council', 'Limavady Urban District Council', 'limavady']])) {
+    const params = renameElectionDatesInParams(new URLSearchParams({
+      election: `${body}:1946-09-18:${contest}`, entity: `${body}__1946-09-18`, layers: `election-${body}-1946-09-18`, electionBody: name, electionDate: '1946-09-18'
+    }));
+    assert.deepEqual(['election', 'entity', 'layers', 'electionDate'].map((k) => params.get(k)), [`${body}:1946-10-16:${contest}`, `${body}__1946-10-16`, `election-${body}-1946-10-16`, '1946-10-16']);
+  }
+});

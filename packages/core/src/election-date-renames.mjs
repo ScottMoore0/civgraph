@@ -40,6 +40,11 @@ export const RENAMED_ELECTION_DATES = [
   // Oireachtas member list; the poll was on 18 December (the official result volume, p. 73; The
   // Irish Times, 19 December 2001).
   ['seanad-eireann', '2001-12-20', '2001-12-18'],
+  // Coleraine's and Limavady's elections of 1946 were filed under 18 September, the ordinary day; the
+  // register of electors was late and the poll put back to 16 October (S.R.&O. 1946 No. 123; Belfast
+  // Gazette, 16 August 1946, pp. 203-204; Belfast News-Letter, 18 October 1946, p. 6; 29 Dec 2026).
+  ['coleraine-borough-council', '1946-09-18', '1946-10-16'],
+  ['limavady-urban-district-council', '1946-09-18', '1946-10-16'],
 ];
 
 // Elections filed under another body, which changed their keys: old links keep working.

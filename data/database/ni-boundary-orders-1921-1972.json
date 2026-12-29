@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
  "title": "Northern Ireland local-government boundary orders, 1921-1972",
- "description": "Orders, Acts and notices that altered local-government areas in Northern Ireland between 1921 and 1972 (urban and rural districts, boroughs, county boroughs, towns, wards, district and county electoral divisions, county boundaries), each with its dates, reference, areas, a one-line summary, where it is printed and the map editions that cite it. Facts only; the Belfast Gazette and legislation.gov.uk texts are Crown copyright under the Open Government Licence v3.0.",
- "asOf": "2026-11-11",
+ "description": "Orders, Acts and notices that altered local-government areas in Northern Ireland between 1921 and 1972 (urban and rural districts, boroughs, county boroughs, towns, wards, district and county electoral divisions, county and townland boundaries), with the charters that made urban districts boroughs, the town commissioners ended or restored and the new town areas, each with its dates, reference, areas, a one-line summary, where it is printed and the map editions that cite it. Facts only; the Belfast Gazette and legislation.gov.uk texts are Crown copyright under the Open Government Licence v3.0.",
+ "asOf": "2026-12-29",
  "sources": [
   {
    "title": "The Belfast Gazette, issues 1921-1972",
    "url": "https://www.thegazette.co.uk/Belfast",
    "licence": "OGL-3.0",
-   "note": "Every issue was read through its text layer; 131 notices were also read on the printed page."
+   "note": "Every issue was read through its text layer, and searched again on 28 December 2026; the entries marked printed-page-read were also read on the printed page. 816 issue numbers of 1921-2026 were not available to read."
   },
   {
    "title": "legislation.gov.uk: Northern Ireland Statutory Rules and Orders and Acts, 1921-1972",
@@ -24,38 +24,44 @@
   "datesFrom": "Where the dates come from.",
   "layers": "Map editions (data/database/maps.json ids) that cite the order.",
   "editionsAtDate": "Northern Ireland editions dated on the order's in-force date that do not cite it yet.",
-  "lineDescription": "Whether the printed text (the order's page and the two after it) describes the line: line-in-words, townland-schedule, map-reference-only or no. Read from the text layer; neighbouring notices on the same pages can add signals."
+  "lineDescription": "Whether the printed text (the order's page and the two after it) describes the line: line-in-words, townland-schedule, map-reference-only or no. Read from the text layer; neighbouring notices on the same pages can add signals.",
+  "plans": "not-held: the line is only on a report and plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace, which Civgraph does not hold.",
+  "kind": "What the notice is. borough-charter, town-commissioners and new-town-designation change the standing of a place and not its boundary."
  },
  "counts": {
-  "orders": 190,
-  "citedOnMaps": 152,
+  "orders": 239,
+  "citedOnMaps": 162,
   "byVerification": {
-   "cited-on-map": 43,
-   "printed-page-read": 106,
+   "cited-on-map": 30,
+   "printed-page-read": 170,
    "text-layer-extracted": 32,
-   "listed-on-legislation-gov-uk": 9
+   "listed-on-legislation-gov-uk": 7
   },
   "byKind": {
-   "ward-order": 37,
-   "electoral-division-order": 48,
-   "district-boundary-alteration": 60,
-   "district-constitution": 2,
-   "town-constitution": 2,
-   "royal-assent": 8,
+   "ward-order": 29,
+   "electoral-division-order": 57,
+   "district-boundary-alteration": 58,
+   "district-constitution": 5,
+   "town-constitution": 3,
+   "royal-assent": 13,
    "private-bill-notice": 8,
-   "provisional-order": 5,
-   "other-boundary-notice": 6,
+   "provisional-order": 3,
+   "other-boundary-notice": 25,
    "parliamentary-boundaries": 9,
-   "county-boundary": 2,
+   "county-boundary": 8,
    "act": 2,
-   "procedure": 1
+   "procedure": 1,
+   "town-commissioners": 4,
+   "new-town-designation": 4,
+   "borough-charter": 10
   },
   "notYetDrawn": {
    "not-from-text": 7,
-   "drawable-from-text": 17,
-   "partial": 3,
+   "drawable-from-text": 18,
+   "partial": 2,
    "townlands": 1
-  }
+  },
+  "plansNotHeld": 27
  },
  "orders": [
   {
@@ -130,28 +136,25 @@
   },
   {
    "id": "bg-72-656-5feaf8",
-   "title": "Newcastle Urban District (wards)",
-   "kind": "ward-order",
+   "title": "Urban District of Newcastle (retirement of councillors)",
+   "kind": "other-boundary-notice",
    "made": "1922-11-09",
-   "inForce": null,
+   "inForce": "1923-01-15",
    "areas": [
-    "Newtownards Urban District"
+    "Newcastle Urban District"
    ],
-   "summary": "17 Nov 1922, page 656. Made 9 Nov 1922. Ward order: The Ministry of Home Affairs for '. .; Urban District of Newcastle; places named: Newcastle Urban District; by Ministry of Home Affairs; made 9 November 1922.",
+   "summary": "Councillors of Newcastle to retire in rotation instead of all together. It changes no boundary: the two wards it names were made by the order of 6 November 1922 in issue 71, pp. 637-638.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 72, 17 November 1922, pp. 656-657",
+    "citation": "Belfast Gazette, issue 72, 17 November 1922, p. 656",
     "url": "https://www.thegazette.co.uk/Belfast/issue/72/page/656"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "map reference note",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
-    "ded-1922-11-06",
     "ded-1922-11-09"
    ],
-   "lineDescription": "map-reference-only",
-   "lineSignals": [
-    "refers to a map or plan"
-   ]
+   "lineDescription": "no",
+   "lineSignals": []
   },
   {
    "id": "bg-128-541-da3561",
@@ -994,26 +997,28 @@
   },
   {
    "id": "bg-105-318-47a524",
-   "title": "Newtownards Union: urban district electoral divisions",
-   "kind": "ward-order",
+   "title": "Newtownards Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
-   "inForce": "1923-12-15",
+   "inForce": "1924-04-01",
    "areas": [
-    "Newtownards Union",
-    "Bangor UD"
+    "Newtownards Urban District",
+    "County Down"
    ],
-   "summary": "Constitutes urban DEDs in the Newtownards Union (recited in 1924 as the Bangor urban DEDs).",
+   "summary": "Newtownards: the urban electoral division is divided into five to match the town's wards (Castle, Central, Glen, Scrabo, Victoria). Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
     "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 318",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/318"
    },
    "verification": "printed-page-read",
-   "datesFrom": "map reference note",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
    "lineDescription": "no",
-   "lineSignals": []
+   "lineSignals": [
+    "follows the ward boundaries"
+   ]
   },
   {
    "id": "bg-102-213-9facd3",
@@ -1048,21 +1053,23 @@
   },
   {
    "id": "bg-105-317-43acb3",
-   "title": "NORTHERN IRELAND. DOWNPATRICK UNION",
+   "title": "Downpatrick Union",
    "kind": "electoral-division-order",
    "made": "1923-06-16",
    "inForce": "1924-04-01",
    "areas": [
-    "Downpatrick Rural District",
-    "Portaferry"
+    "Downpatrick Union",
+    "Ardkeen",
+    "Portaferry",
+    "Quintin"
    ],
-   "summary": "Ardkeen, Portaferry and Quintin DEDs separated from Downpatrick Union (made 16 Jun 1923; in force 1 Apr 1924).",
+   "summary": "The electoral divisions of Ardkeen, Portaferry and Quintin are separated from Downpatrick Union, with their townlands listed. Made 16 June 1923; in force 1 April 1924.",
    "gazette": {
     "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 317",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/317"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1072,56 +1079,28 @@
     "plu-ni-1924-04-01",
     "dispensary-districts-ni-1924-04-01"
    ],
-   "lineDescription": "no",
-   "lineSignals": []
-  },
-  {
-   "id": "bg-105-317-b20679",
-   "title": "NEWTOWNARDS UNION",
-   "kind": "ward-order",
-   "made": "1923-06-27",
-   "inForce": "1924-04-01",
-   "areas": [
-    "Newtownards",
-    "County Down"
-   ],
-   "summary": "Ardkeen, Portaferry and Quintin DEDs separated from Downpatrick Union (made 16 Jun 1923; in force 1 Apr 1924).",
-   "gazette": {
-    "citation": "Belfast Gazette, issue 105, 29 June 1923, pp. 317-318",
-    "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/317"
-   },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
-   "layers": [
-    "ded-1924-04-01"
-   ],
-   "editionsAtDate": [
-    "admin-areas-1924-04-01",
-    "county-ed-1924-04-01",
-    "plu-ni-1924-04-01",
-    "dispensary-districts-ni-1924-04-01"
-   ],
-   "lineDescription": "no",
-   "lineSignals": []
+   "lineDescription": "townland-schedule",
+   "lineSignals": [
+    "lists the townlands"
+   ]
   },
   {
    "id": "bg-105-319-01cb3b",
-   "title": "THE BELFAST'GAZETTE, d uNEv 29, 1923. LURGAN UNION",
-   "kind": "ward-order",
+   "title": "Lurgan Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
    "inForce": "1924-04-01",
    "areas": [
     "Portadown Urban District",
-    "Lurgan",
     "County Armagh"
    ],
-   "summary": "Portadown: urban DED divided to coincide with its three wards (made 27 Jun 1923; in force 1 Apr 1924).",
+   "summary": "Portadown: the urban electoral division is divided into three to match the town's wards (North, South East, South West). Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
     "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 319",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/319"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1132,25 +1111,27 @@
     "dispensary-districts-ni-1924-04-01"
    ],
    "lineDescription": "no",
-   "lineSignals": []
+   "lineSignals": [
+    "follows the ward boundaries"
+   ]
   },
   {
    "id": "bg-105-319-21ac13",
-   "title": "S. WATT. KS DUNGANNON UNION",
-   "kind": "ward-order",
+   "title": "Dungannon Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
    "inForce": "1924-04-01",
    "areas": [
     "Dungannon Urban District",
     "County Tyrone"
    ],
-   "summary": "Portadown: urban DED divided to coincide with its three wards (made 27 Jun 1923; in force 1 Apr 1924).",
+   "summary": "Dungannon: the urban electoral division is divided into three to match the town's wards (Central, East, West). Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 105, 29 June 1923, pp. 319-320",
+    "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 319",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/319"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1161,28 +1142,27 @@
     "dispensary-districts-ni-1924-04-01"
    ],
    "lineDescription": "no",
-   "lineSignals": []
+   "lineSignals": [
+    "follows the ward boundaries"
+   ]
   },
   {
    "id": "bg-105-320-23af0a",
-   "title": "NEWRY UNION",
-   "kind": "ward-order",
+   "title": "Newry Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
    "inForce": "1924-04-01",
    "areas": [
     "Newry Urban District",
-    "Newry North Urban District",
-    "Newry South Urban District",
-    "Newry West Urban District",
     "County Down"
    ],
-   "summary": "Newry: Newry North/South/West urban DEDs aligned with the wards fixed 13 Nov 1922 (made 27 Jun 1923; in force 1 Apr 1924).",
+   "summary": "Newry: the North, South and West urban electoral divisions are to follow the wards fixed on 13 November 1922. Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
     "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 320",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/320"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1193,26 +1173,27 @@
     "dispensary-districts-ni-1924-04-01"
    ],
    "lineDescription": "no",
-   "lineSignals": []
+   "lineSignals": [
+    "follows the ward boundaries"
+   ]
   },
   {
    "id": "bg-105-320-d01e98",
-   "title": "WATT. NEWTOWNAEDS UNION",
-   "kind": "ward-order",
+   "title": "Newtownards Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
    "inForce": "1924-04-01",
    "areas": [
-    "Newtownards",
-    "Bangor",
+    "Bangor Urban District",
     "County Down"
    ],
-   "summary": "Newry: Newry North/South/West urban DEDs aligned with the wards fixed 13 Nov 1922 (made 27 Jun 1923; in force 1 Apr 1924).",
+   "summary": "Bangor: the urban electoral division is divided into five to match the town's wards (Ballymagee, Castle, Clifton, Dufferin, Princetown). Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 105, 29 June 1923, pp. 320-321",
+    "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 320",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/320"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1223,25 +1204,27 @@
     "dispensary-districts-ni-1924-04-01"
    ],
    "lineDescription": "no",
-   "lineSignals": []
+   "lineSignals": [
+    "follows the ward boundaries"
+   ]
   },
   {
    "id": "bg-105-321-3822ea",
-   "title": "OMAGH UNION",
-   "kind": "ward-order",
+   "title": "Omagh Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
    "inForce": "1924-04-01",
    "areas": [
     "Omagh Urban District",
     "County Tyrone"
    ],
-   "summary": "Omagh: urban DED divided to coincide with its three wards (made 27 Jun 1923; in force 1 Apr 1924).",
+   "summary": "Omagh: the urban electoral division is divided into three to match the town's wards (North, South, West). Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
     "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 321",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/321"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1251,28 +1234,28 @@
     "plu-ni-1924-04-01",
     "dispensary-districts-ni-1924-04-01"
    ],
-   "lineDescription": "map-reference-only",
+   "lineDescription": "no",
    "lineSignals": [
-    "refers to a map or plan"
+    "follows the ward boundaries"
    ]
   },
   {
    "id": "bg-105-321-87c3d4",
-   "title": "LARNE UNION",
-   "kind": "ward-order",
+   "title": "Larne Union",
+   "kind": "electoral-division-order",
    "made": "1923-06-27",
    "inForce": "1924-04-01",
    "areas": [
     "Larne Urban District",
     "County Antrim"
    ],
-   "summary": "Omagh: urban DED divided to coincide with its three wards (made 27 Jun 1923; in force 1 Apr 1924).",
+   "summary": "Larne: the urban electoral division is divided into five to match the town's wards (Central, Curran, Gardenmore, Inver, Townparks). Made 27 June 1923; in force 1 April 1924.",
    "gazette": {
     "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 321",
     "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/321"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "ded-1924-04-01"
    ],
@@ -1282,9 +1265,9 @@
     "plu-ni-1924-04-01",
     "dispensary-districts-ni-1924-04-01"
    ],
-   "lineDescription": "map-reference-only",
+   "lineDescription": "no",
    "lineSignals": [
-    "refers to a map or plan"
+    "follows the ward boundaries"
    ]
   },
   {
@@ -1543,7 +1526,7 @@
    ],
    "summary": "Declares the 1854 Act adopted for Whitehead within the boundaries approved on 3 Feb 1925 (electors met 23 Feb 1925); in force after 1 Apr 1925.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 196, 25 March 1925, p. 112",
+    "citation": "Belfast Gazette, issue 196, 27 March 1925, p. 112",
     "url": "https://www.thegazette.co.uk/Belfast/issue/196/page/112"
    },
    "verification": "printed-page-read",
@@ -1700,7 +1683,7 @@
    "areas": [],
    "summary": "Royal Assent to the Industrial and Provident Societies (Amendment), House of Commons (Method of Voting and Redistribution of Seats).\" Act (Northern Ireland), 1929 on 16 April 1929; by Governor of Northern Ireland.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 408, 16 April 1929, p. 453",
+    "citation": "Belfast Gazette, issue 408, 19 April 1929, p. 453",
     "url": "https://www.thegazette.co.uk/Belfast/issue/408/page/453"
    },
    "verification": "cited-on-map",
@@ -1798,7 +1781,7 @@
    ],
    "summary": "Notice of a private bill: Parliamentary Notice. in the Parliament of Northern Ireland Session 1931. Urban District Council of Donaghadee. Donaghadee (county Down) Water and Improvement; places named: Donaghadee Urban District, Newtownards Rural District, Bangor Rural District, Ards, Belfast, Downpatrick; by Ministry of Home Affairs / Down County Council; made 12 November 1930.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 491, 19 November 1930, pp. 1404-1407",
+    "citation": "Belfast Gazette, issue 491, 21 November 1930, pp. 1404-1407",
     "url": "https://www.thegazette.co.uk/Belfast/issue/491/page/1404"
    },
    "verification": "text-layer-extracted",
@@ -2146,7 +2129,7 @@
    ],
    "summary": "Three wards re-bounded after the 1945 extension (again altered 1947, seq 57).",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1270, 25 October 1945, p. 249",
+    "citation": "Belfast Gazette, issue 1270, 26 October 1945, p. 249",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1270/page/249"
    },
    "verification": "printed-page-read",
@@ -2171,7 +2154,7 @@
    ],
    "summary": "Enniskillen Rural DED re-constituted after the Enniskillen UD extension.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1270, 25 October 1945, p. 250",
+    "citation": "Belfast Gazette, issue 1270, 26 October 1945, p. 250",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1270/page/250"
    },
    "verification": "printed-page-read",
@@ -2197,7 +2180,7 @@
    ],
    "summary": "Confirms Down County Council's order extending Holywood UD south-east to an area bounded via the Knocknagoney townland boundary (schedule).",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1269, 16 October 1945, pp. 241-242",
+    "citation": "Belfast Gazette, issue 1269, 19 October 1945, pp. 241-242",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1269/page/241"
    },
    "verification": "printed-page-read",
@@ -2225,7 +2208,7 @@
    ],
    "summary": "Confirms Antrim County Council's order extending Carrickfergus UD.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1270, 25 October 1945, p. 248",
+    "citation": "Belfast Gazette, issue 1270, 26 October 1945, p. 248",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1270/page/248"
    },
    "verification": "printed-page-read",
@@ -2281,7 +2264,7 @@
    ],
    "summary": "Carrickfergus Rural, Eden, Middle Division and Templecorran DEDs re-constituted after the Carrickfergus UD extension.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1287, 19 February 1946, p. 51",
+    "citation": "Belfast Gazette, issue 1287, 22 February 1946, p. 51",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1287/page/51"
    },
    "verification": "printed-page-read",
@@ -2365,7 +2348,7 @@
    ],
    "summary": "Corporation East, Corporation West and Grange DEDs re-constituted after the 1946 Armagh UD alteration.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1310, 1 August 1946, p. 192",
+    "citation": "Belfast Gazette, issue 1310, 2 August 1946, p. 192",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1310/page/192"
    },
    "verification": "printed-page-read",
@@ -2389,7 +2372,7 @@
    ],
    "summary": "Revokes the LGB order of 19 Feb 1897 and the Ministry order of 27 Jun 1945; resets the number and boundaries of Armagh's wards and its councillors.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1310, 1 August 1946, p. 190",
+    "citation": "Belfast Gazette, issue 1310, 2 August 1946, p. 190",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1310/page/190"
    },
    "verification": "printed-page-read",
@@ -2521,7 +2504,7 @@
    ],
    "summary": "Confirms with modifications Fermanagh County Council's order of 19 Jul 1946 altering Enniskillen UD.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1335, 21 January 1947, p. 17",
+    "citation": "Belfast Gazette, issue 1335, 24 January 1947, p. 17",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1335/page/17"
    },
    "verification": "printed-page-read",
@@ -2547,9 +2530,9 @@
     "Enniskillen Urban District",
     "County Fermanagh"
    ],
-   "summary": "21 Jan 1947, page 18. Made 19 Jul 1946. In force: 1 Apr 1947. District boundary altered: Enniskillen Urban District (Alteration) Order, 1946; places named: Enniskillen Urban District, County Fermanagh; by Ministry of Health and Local Government; made 19 July 1946; in force 1 April 1947; under Local Government Act (Northern Ireland), 1934.",
+   "summary": "24 Jan 1947, page 18. Made 19 Jul 1946. In force: 1 Apr 1947. District boundary altered: Enniskillen Urban District (Alteration) Order, 1946; places named: Enniskillen Urban District, County Fermanagh; by Ministry of Health and Local Government; made 19 July 1946; in force 1 April 1947; under Local Government Act (Northern Ireland), 1934.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1335, 21 January 1947, p. 18",
+    "citation": "Belfast Gazette, issue 1335, 24 January 1947, p. 18",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1335/page/18"
    },
    "verification": "cited-on-map",
@@ -2577,7 +2560,7 @@
    ],
    "summary": "Same confirmation as seq 45, printed again a week later.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1336, 28 January 1947, p. 28",
+    "citation": "Belfast Gazette, issue 1336, 31 January 1947, p. 28",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1336/page/28"
    },
    "verification": "printed-page-read",
@@ -2735,19 +2718,19 @@
     "Dunlarg",
     "Crossmore"
    ],
-   "summary": "Confirms Armagh County Council's order of 2 Dec 1947 adding a small area (valuation lot in Dunlarg townland, Crossmore DED) to Keady UD.",
+   "summary": "Confirms Armagh County Council's order of 2 Dec 1947 adding a small area (valuation lot 41 in Dunlarg townland, Crossmore DED) to Keady UD. The Schedule walks the new line from point A along the fences on the north-west, north and north-east of the lot for about 677 feet to the Keady-Armagh Road, then along the west side of the road for about 410 feet to point B on the former boundary. The order's map prevails over the words.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1386, 13 January 1948, p. 15",
+    "citation": "Belfast Gazette, issue 1386, 16 January 1948, pp. 15-16",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1386/page/15"
    },
    "verification": "printed-page-read",
-   "datesFrom": "map reference note",
+   "datesFrom": "printed page",
    "layers": [
     "admin-areas-1948-04-01",
     "county-ed-1948-04-01",
     "ded-1948-04-01"
    ],
-   "lineDescription": "map-reference-only",
+   "lineDescription": "line-in-words",
    "lineSignals": [
     "4 route phrases",
     "refers to a map or plan"
@@ -2765,7 +2748,7 @@
    ],
    "summary": "Crossmore DED reduced after the 1948 Keady UD alteration.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 1389, 4 February 1948, p. 33",
+    "citation": "Belfast Gazette, issue 1389, 6 February 1948, p. 33",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1389/page/33"
    },
    "verification": "printed-page-read",
@@ -3012,29 +2995,27 @@
   },
   {
    "id": "bg-1763-114-42d1de",
-   "title": "Lisburn Urban District (boundary alteration)",
-   "kind": "district-boundary-alteration",
+   "title": "Registrars' Districts of Dunmurry, Knocknadona and Lisburn",
+   "kind": "other-boundary-notice",
    "made": null,
    "inForce": "1955-04-01",
    "areas": [
-    "Lisburn Urban District",
-    "Belfast",
-    "Clogher"
+    "Registrar's district of Lisburn",
+    "Registrar's district of Dunmurry",
+    "Registrar's district of Knocknadona"
    ],
-   "summary": "8 Apr 1955, page 114. In force: 1 Apr 1955. District boundary altered: REGISTRATION OF BIRTHS, DEATHS AND MARRIAGES REGISTRARS' DISTRICTS OF DUNMURRY, KNOCKNADONA AND LlSBURN; places named: Lisburn Urban District, Belfast, Clogher; in force 1 April 1955.",
+   "summary": "Registration of births, deaths and marriages, not a council boundary: the registrar's district of Lisburn takes in the land already added to Lisburn Urban District, from Dunmurry (parts of Magheralave and Lisnagarvy) and Knocknadona (Clogher and parts of Aghalislone, Magheralave and Ballymacoss).",
    "gazette": {
     "citation": "Belfast Gazette, issue 1763, 8 April 1955, p. 114",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1763/page/114"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "map reference note",
-   "layers": [
-    "admin-areas-1955-04-01",
-    "county-ed-1955-04-01",
-    "ded-1955-04-01"
-   ],
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
    "lineDescription": "no",
-   "lineSignals": []
+   "lineSignals": [
+    "names the townlands"
+   ]
   },
   {
    "id": "bg-1876-149-e32f93",
@@ -3127,42 +3108,8 @@
    "lineDescription": "map-reference-only",
    "lineSignals": [
     "refers to a map or plan"
-   ]
-  },
-  {
-   "id": "bg-2147-306-b8c87f",
-   "title": "Donaghadee Urban District (provisional order)",
-   "kind": "provisional-order",
-   "made": "1962-08-09",
-   "inForce": null,
-   "areas": [
-    "Donaghadee Urban District",
-    "Bangor Borough",
-    "Belfast",
-    "County Down"
    ],
-   "summary": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962.",
-   "gazette": {
-    "citation": "Belfast Gazette, issue 2147, 17 August 1962, p. 306",
-    "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306"
-   },
-   "verification": "cited-on-map",
-   "datesFrom": "map reference note",
-   "layers": [
-    "admin-areas-1963-04-01",
-    "admin-areas-1963-09-13",
-    "admin-areas-1964-04-01",
-    "county-ed-1963-04-01",
-    "county-ed-1963-09-13",
-    "county-ed-1964-04-01",
-    "ded-1963-04-01",
-    "ded-1963-09-13",
-    "ded-1964-04-01"
-   ],
-   "lineDescription": "map-reference-only",
-   "lineSignals": [
-    "refers to a map or plan"
-   ]
+   "plans": "not-held"
   },
   {
    "id": "bg-2179-94-f10316",
@@ -3460,7 +3407,8 @@
    "lineSignals": [
     "1 route phrases",
     "refers to a map or plan"
-   ]
+   ],
+   "plans": "not-held"
   },
   {
    "id": "bg-2305-175-6c4de0",
@@ -3474,7 +3422,7 @@
    ],
    "summary": "Ballyclare Rural DED re-constituted after the Ballyclare UD extension.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2305, 12 July 1965, pp. 175-176",
+    "citation": "Belfast Gazette, issue 2305, 21 May 1965, pp. 175-176",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2305/page/175"
    },
    "verification": "printed-page-read",
@@ -3505,7 +3453,7 @@
    ],
    "summary": "21 May 1965, pages 176-177. Ballyclare UD extended (Six Mile Water sewage works, from Antrim RD) from 1 Apr 1965; the source layer omitted it and Ballyclare UD / Antrim RD were corrected to the OSNI 1965 line.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2305, 12 July 1965, p. 177",
+    "citation": "Belfast Gazette, issue 2305, 21 May 1965, p. 177",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2305/page/177"
    },
    "verification": "cited-on-map",
@@ -3545,7 +3493,8 @@
    "lineDescription": "map-reference-only",
    "lineSignals": [
     "refers to a map or plan"
-   ]
+   ],
+   "plans": "not-held"
   },
   {
    "id": "bg-2334-435-68af43",
@@ -3583,7 +3532,7 @@
    ],
    "summary": "Confirms without modification the county council order extending Ballyclare UD.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2305, 12 July 1965, pp. 176-177",
+    "citation": "Belfast Gazette, issue 2305, 21 May 1965, pp. 176-177",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2305/page/176"
    },
    "verification": "printed-page-read",
@@ -3721,7 +3670,7 @@
    ],
    "summary": "Amends the 1957 Electoral Areas Order by redescribing the Glengormley Ward boundary after the UD extension.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2469, 26 February 1968, p. 72",
+    "citation": "Belfast Gazette, issue 2469, 1 March 1968, p. 72",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2469/page/72"
    },
    "verification": "printed-page-read",
@@ -3772,7 +3721,7 @@
    ],
    "summary": "Confirms the county council order altering Newtownabbey UD (areas transferred both to and from Antrim RD).",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2469, 26 February 1968, pp. 70-71",
+    "citation": "Belfast Gazette, issue 2469, 1 March 1968, pp. 70-71",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2469/page/70"
    },
    "verification": "printed-page-read",
@@ -3802,7 +3751,7 @@
    ],
    "summary": "Lisburn Rural District (Electoral Areas) Order (NI) 1968; the schedule describes the two DEDs.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2470, 6 March 1968, pp. 81-82",
+    "citation": "Belfast Gazette, issue 2470, 8 March 1968, pp. 81-82",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2470/page/81"
    },
    "verification": "cited-on-map",
@@ -3851,9 +3800,9 @@
     "Belfast",
     "County Antrim"
    ],
-   "summary": "26 Feb 1968, page 71. Made 12 Dec 1967. In force: 1 Apr 1968. District boundary altered: -1962, and the Urban Districts Boundaries (procedure) Order, 1936; places named: Newtownabbey Urban District, Antrim Rural District, Belfast, County Antrim; by Ministry of Development / Antrim County Council; made 12 December 1967; in force 1 April 1968; inquiry 25 April 1967.",
+   "summary": "1 Mar 1968, page 71. Made 12 Dec 1967. In force: 1 Apr 1968. District boundary altered: -1962, and the Urban Districts Boundaries (procedure) Order, 1936; places named: Newtownabbey Urban District, Antrim Rural District, Belfast, County Antrim; by Ministry of Development / Antrim County Council; made 12 December 1967; in force 1 April 1968; inquiry 25 April 1967.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2469, 26 February 1968, p. 71",
+    "citation": "Belfast Gazette, issue 2469, 1 March 1968, p. 71",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2469/page/71"
    },
    "verification": "cited-on-map",
@@ -3908,7 +3857,7 @@
    ],
    "summary": "Confirms without modification the county council order extending Strabane UD.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2544, 3 April 1969, p. 135",
+    "citation": "Belfast Gazette, issue 2544, 11 April 1969, p. 135",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2544/page/135"
    },
    "verification": "printed-page-read",
@@ -3936,7 +3885,7 @@
    ],
    "summary": "East Ward boundary altered after the 1969 extension; four wards kept.",
    "gazette": {
-    "citation": "Belfast Gazette, issue 2544, 3 April 1969, pp. 136-137",
+    "citation": "Belfast Gazette, issue 2544, 11 April 1969, pp. 136-137",
     "url": "https://www.thegazette.co.uk/Belfast/issue/2544/page/136"
    },
    "verification": "printed-page-read",
@@ -4057,33 +4006,27 @@
   },
   {
    "id": "bg-1379-295-c78b36",
-   "title": "Belfast (provisional order)",
-   "kind": "provisional-order",
-   "made": null,
+   "title": "Ministry of Health and Local Government Provisional Order Confirmation (Larne Borough Extension)",
+   "kind": "royal-assent",
+   "made": "1947-11-25",
    "inForce": null,
    "areas": [
-    "Belfast",
-    "County Down"
+    "Larne Borough"
    ],
-   "summary": "28 Nov 1947, page 295. Provisional order (confirmation act): Appointment of Clerk of the Crown and Peace for County Down; places named: Belfast, County Down; by Governor of Northern Ireland / Ministry of Home Affairs.",
+   "summary": "Royal Assent to the Act confirming the extension of the Borough of Larne, given 25 November 1947. The Gazette gives only the title, not the date it took effect; it is announced again in issue 1381, 12 December 1947, p. 320.",
    "gazette": {
     "citation": "Belfast Gazette, issue 1379, 28 November 1947, p. 295",
     "url": "https://www.thegazette.co.uk/Belfast/issue/1379/page/295"
    },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
    "layers": [
     "admin-areas-1948-04-01",
-    "admin-areas-1949-04-01",
     "county-ed-1948-04-01",
-    "county-ed-1949-04-01",
-    "ded-1948-04-01",
-    "ded-1949-04-01"
+    "ded-1948-04-01"
    ],
-   "lineDescription": "line-in-words",
-   "lineSignals": [
-    "32 route phrases"
-   ]
+   "lineDescription": "no",
+   "lineSignals": []
   },
   {
    "id": "bg-1490-9-e497d2",
@@ -4111,30 +4054,6 @@
    "lineDescription": "map-reference-only",
    "lineSignals": [
     "refers to a map or plan"
-   ]
-  },
-  {
-   "id": "bg-1747-329-b3d09d",
-   "title": "THAMES RADIO SERVICE",
-   "kind": "district-boundary-alteration",
-   "made": null,
-   "inForce": null,
-   "areas": [
-    "Lisburn Urban District"
-   ],
-   "summary": "District boundary altered: Thames Radio Service; places named: Lisburn Urban District.",
-   "gazette": {
-    "citation": "Belfast Gazette, issue 1747, 17 December 1954, pp. 329-330",
-    "url": "https://www.thegazette.co.uk/Belfast/issue/1747/page/329"
-   },
-   "verification": "cited-on-map",
-   "datesFrom": "text-layer extraction (check against the page)",
-   "layers": [
-    "ded-1955-04-01"
-   ],
-   "lineDescription": "line-in-words",
-   "lineSignals": [
-    "13 route phrases"
    ]
   },
   {
@@ -4639,17 +4558,29 @@
    "id": "nisro-1954-77",
    "title": "The Boundary Survey - County of Londonderry - Order in Council confirming alterations in the County Boundaries (Northern Ireland) 1954",
    "kind": "county-boundary",
-   "made": null,
-   "inForce": null,
+   "made": "1954-05-24",
+   "inForce": "1954-06-01",
    "srNumber": "S.R.&O. 1954 No. 77",
-   "areas": [],
-   "summary": "",
+   "areas": [
+    "County Londonderry"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. For valuation lists and rates it took effect on 1 March 1955. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
    "legislation": {
     "url": "https://www.legislation.gov.uk/nisro/1954/77/contents/made",
     "pdf": "https://www.legislation.gov.uk/nisro/1954/77/pdfs/nisro_19540077_en.pdf"
    },
-   "verification": "listed-on-legislation-gov-uk",
-   "layers": []
+   "verification": "printed-page-read",
+   "layers": [],
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1719, 4 June 1954, pp. 141-142",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1719/page/141"
+   },
+   "datesFrom": "printed page",
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
   },
   {
    "id": "nisro-1957-222",
@@ -4676,18 +4607,31 @@
    "title": "The New Towns (Municipal Functions - Craigavon) Order (Northern Ireland) 1967",
    "kind": "district-boundary-alteration",
    "made": null,
-   "inForce": null,
+   "inForce": "1967-04-01",
    "srNumber": "S.R.&O. 1967 No. 57",
-   "areas": [],
-   "summary": "",
+   "areas": [
+    "Lurgan RD",
+    "Craigavon UD",
+    "Lurgan Borough"
+   ],
+   "summary": "From 1 April 1967 the Craigavon Development Commission acts as an urban district council for Lurgan Rural District, to be known as the Urban District of Craigavon, except the townlands of Ballyblagh, Knocknashane and Tirsogue and part of Toberhewny, which are added to the Borough of Lurgan.",
    "legislation": {
     "url": "https://www.legislation.gov.uk/nisro/1967/57/contents/made",
     "pdf": "https://www.legislation.gov.uk/nisro/1967/57/pdfs/nisro_19670057_en.pdf"
    },
-   "verification": "listed-on-legislation-gov-uk",
+   "verification": "printed-page-read",
    "layers": [
     "admin-areas-1967-04-01",
     "ded-1967-04-01"
+   ],
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2411, 31 March 1967, p. 111",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2411/page/111"
+   },
+   "datesFrom": "printed page",
+   "lineDescription": "townland-schedule",
+   "lineSignals": [
+    "names the townlands"
    ]
   },
   {
@@ -4759,27 +4703,26 @@
    "title": "Urban District of Lisburn (wards)",
    "kind": "ward-order",
    "made": "1922-11-09",
-   "inForce": "ordinary day of election, 1923",
+   "inForce": "1923-01-15",
    "areas": [
-    "Newcastle UD",
-    "Newcastle North",
-    "Newcastle South"
+    "Lisburn UD",
+    "Central Lisburn",
+    "North Lisburn",
+    "South Lisburn"
    ],
-   "summary": "District divided into Newcastle North and South wards (revoked 1938, seq 33).",
+   "summary": "District divided into three wards, described in words. The order names the third ward South-East Lisburn and its schedule South Lisburn; it was printed again in issue 72, 17 November 1922, p. 648, with South Lisburn in both places.",
    "gazette": {
     "citation": "Belfast Gazette, issue 71, 10 November 1922, p. 637",
     "url": "https://www.thegazette.co.uk/Belfast/issue/71/page/637"
    },
    "verification": "printed-page-read",
-   "datesFrom": "map reference note",
+   "datesFrom": "printed page",
    "layers": [
-    "ded-1922-10-31",
-    "ded-1922-11-06",
     "ded-1922-11-09"
    ],
    "lineDescription": "line-in-words",
    "lineSignals": [
-    "37 route phrases"
+    "route in words"
    ]
   },
   {
@@ -5001,6 +4944,1391 @@
     "49 route phrases",
     "refers to a map or plan"
    ]
+  },
+  {
+   "id": "bg-922-49-00c97b",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Antrim",
+   "kind": "other-boundary-notice",
+   "made": "1939-02-20",
+   "inForce": "1939-03-01",
+   "areas": [
+    "County Antrim"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 922, 24 February 1939, pp. 49-50",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/922/page/49"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-922-50-ebb064",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County Borough of Belfast",
+   "kind": "other-boundary-notice",
+   "made": "1939-02-20",
+   "inForce": "1939-03-01",
+   "areas": [
+    "County Borough of Belfast"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of divisions inside the city, not named. It says no change needed the consent of a county council, so the outer boundary did not move. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 922, 24 February 1939, pp. 50-51",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/922/page/50"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-922-51-30bb6d",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Down",
+   "kind": "other-boundary-notice",
+   "made": "1939-02-20",
+   "inForce": "1939-03-01",
+   "areas": [
+    "County Down"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 922, 24 February 1939, pp. 51-52",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/922/page/51"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-922-52-312279",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Londonderry",
+   "kind": "other-boundary-notice",
+   "made": "1939-02-20",
+   "inForce": "1939-03-01",
+   "areas": [
+    "County Londonderry"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 922, 24 February 1939, pp. 52-53",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/922/page/52"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-922-53-c59722",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County Borough of Londonderry",
+   "kind": "other-boundary-notice",
+   "made": "1939-02-20",
+   "inForce": "1939-03-01",
+   "areas": [
+    "County Borough of Londonderry"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of divisions inside the city, not named. It says no change needed the consent of a county council, so the outer boundary did not move. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 922, 24 February 1939, pp. 53-54",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/922/page/53"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-957-331-950cbc",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Antrim",
+   "kind": "other-boundary-notice",
+   "made": "1939-10-27",
+   "inForce": "1939-11-01",
+   "areas": [
+    "County Antrim"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. For valuation lists and rates it took effect on 1 March 1940. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 957, 27 October 1939, pp. 331-332",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/957/page/331"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-957-332-6ef44a",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County Borough of Belfast",
+   "kind": "county-boundary",
+   "made": "1939-10-27",
+   "inForce": "1939-11-01",
+   "areas": [
+    "County Borough of Belfast"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. One alteration of the outer boundary of the city, approved by its Council. The place is not named. For valuation lists and rates it took effect on 1 March 1940. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 957, 27 October 1939, pp. 332-333",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/957/page/332"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-957-333-6b4a0d",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Down",
+   "kind": "other-boundary-notice",
+   "made": "1939-10-27",
+   "inForce": "1939-11-01",
+   "areas": [
+    "County Down"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. For valuation lists and rates it took effect on 1 March 1940. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 957, 27 October 1939, pp. 333-334",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/957/page/333"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1077-39-df3c77",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Londonderry",
+   "kind": "county-boundary",
+   "made": "1942-01-30",
+   "inForce": "1942-03-01",
+   "srNumber": "S.R.&O. 1942 No. 22",
+   "areas": [
+    "County Londonderry"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Alterations in the boundary of the county, approved by its Council, and in townlands and other divisions. No places are named, nor the county on the other side. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1077, 13 February 1942, pp. 39-40",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1077/page/39"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1077-40-1ed72b",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Antrim",
+   "kind": "county-boundary",
+   "made": "1942-01-30",
+   "inForce": "1942-03-01",
+   "srNumber": "S.R.&O. 1942 No. 21",
+   "areas": [
+    "County Antrim"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. An alteration in the boundary between County Antrim and County Down, approved by both Councils, and in townlands and other divisions. No places are named. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1077, 13 February 1942, p. 40",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1077/page/40"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1077-40-445b55",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Down",
+   "kind": "county-boundary",
+   "made": "1942-01-30",
+   "inForce": "1942-03-01",
+   "srNumber": "S.R.&O. 1942 No. 20",
+   "areas": [
+    "County Down"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Alterations in the boundary of the county, approved by its Council, and in its boundary with County Antrim, approved by both Councils, and in townlands and other divisions. No places are named. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1077, 13 February 1942, pp. 40-41",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1077/page/40"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1809-55-e6ccdb",
+   "title": "Confirmation of Proposed Alteration in Boundaries in the County of Antrim",
+   "kind": "other-boundary-notice",
+   "made": "1956-02-13",
+   "inForce": "1956-03-01",
+   "srNumber": "S.R.&O. 1956 No. 20",
+   "areas": [
+    "County Antrim"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says no change needed the consent of a county council, so the outer boundary did not move. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1809, 24 February 1956, pp. 55-56",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1809/page/55"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1845-289-abbc3a",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Tyrone",
+   "kind": "other-boundary-notice",
+   "made": "1956-10-23",
+   "inForce": "1957-03-01",
+   "srNumber": "S.R.&O. 1956 No. 163",
+   "areas": [
+    "County Tyrone"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says that any change needing the consent of a county council had it, but not whether there was one. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1845, 2 November 1956, pp. 289-290",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1845/page/289"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1856-13-bed7e4",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Armagh",
+   "kind": "other-boundary-notice",
+   "made": "1957-01-09",
+   "inForce": "1957-03-01",
+   "srNumber": "S.R.&O. 1957 No. 6",
+   "areas": [
+    "County Armagh"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says that any change needing the consent of a county council had it, but not whether there was one. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1856, 18 January 1957, pp. 13-14",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1856/page/13"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1889-243-4c225f",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Down",
+   "kind": "other-boundary-notice",
+   "made": "1957-08-29",
+   "inForce": "1958-03-01",
+   "srNumber": "S.R.&O. 1957 No. 188",
+   "areas": [
+    "County Down"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. It says that any change needing the consent of a county council had it, but not whether there was one. It goes with No. 189, for Belfast. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1930-04-01",
+    "admin-areas-1958-04-01",
+    "admin-areas-1962-01-01",
+    "administrative-counties-1899",
+    "counties-county-boroughs-1915",
+    "ded-1921-05-03",
+    "ded-1925-06-24",
+    "ded-1930-04-01",
+    "ded-1958-04-01",
+    "deds-ni-1926",
+    "eds-1912",
+    "eds-1914",
+    "eds-1915",
+    "eds-1915-04-01",
+    "eds-1916-01-26",
+    "eds-1919-01-01",
+    "eds-1919-04-01",
+    "eds-1921-03-21",
+    "eds-ulster-1911",
+    "eds-ulster-1912",
+    "eds-ulster-1913",
+    "eds-ulster-1914",
+    "eds-ulster-1915",
+    "eds-ulster-1916",
+    "eds-ulster-1921-nine-county",
+    "pc-1918",
+    "pc-1918-ireland",
+    "pc-1920",
+    "pc-1948",
+    "rural-urban-districts-1901",
+    "rural-urban-districts-1911",
+    "stormont-1920",
+    "stormont-1929"
+   ],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1889-244-cc16c4",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County Borough of Belfast",
+   "kind": "county-boundary",
+   "made": "1957-08-29",
+   "inForce": "1958-03-01",
+   "srNumber": "S.R.&O. 1957 No. 189",
+   "areas": [
+    "County Borough of Belfast"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. The boundaries of the city altered. The Gazette names no place; the map editions that cite it put the change at Sydenham, into Belfast Lough. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1889, 6 September 1957, p. 244",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/244"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1930-04-01",
+    "admin-areas-1958-04-01",
+    "admin-areas-1962-01-01",
+    "administrative-counties-1899",
+    "counties-county-boroughs-1915",
+    "ded-1921-05-03",
+    "ded-1925-06-24",
+    "ded-1930-04-01",
+    "ded-1958-04-01",
+    "deds-ni-1926",
+    "eds-1912",
+    "eds-1914",
+    "eds-1915",
+    "eds-1915-04-01",
+    "eds-1916-01-26",
+    "eds-1919-01-01",
+    "eds-1919-04-01",
+    "eds-1921-03-21",
+    "eds-ulster-1911",
+    "eds-ulster-1912",
+    "eds-ulster-1913",
+    "eds-ulster-1914",
+    "eds-ulster-1915",
+    "eds-ulster-1916",
+    "eds-ulster-1921-nine-county",
+    "pc-1918",
+    "pc-1918-ireland",
+    "pc-1920",
+    "pc-1948",
+    "rural-urban-districts-1901",
+    "rural-urban-districts-1911",
+    "stormont-1920",
+    "stormont-1929"
+   ],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1965-66-4eb001",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Armagh",
+   "kind": "other-boundary-notice",
+   "made": null,
+   "inForce": "1959-04-01",
+   "areas": [
+    "County Armagh"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. One short notice covers this order and two others (County Armagh, County Down and the County Borough of Belfast). The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1930-04-01",
+    "admin-areas-1958-04-01",
+    "admin-areas-1962-01-01",
+    "administrative-counties-1899",
+    "counties-county-boroughs-1915",
+    "ded-1921-05-03",
+    "ded-1925-06-24",
+    "ded-1930-04-01",
+    "ded-1958-04-01",
+    "deds-ni-1926",
+    "eds-1912",
+    "eds-1914",
+    "eds-1915",
+    "eds-1915-04-01",
+    "eds-1916-01-26",
+    "eds-1919-01-01",
+    "eds-1919-04-01",
+    "eds-1921-03-21",
+    "eds-ulster-1911",
+    "eds-ulster-1912",
+    "eds-ulster-1913",
+    "eds-ulster-1914",
+    "eds-ulster-1915",
+    "eds-ulster-1916",
+    "eds-ulster-1921-nine-county",
+    "pc-1918",
+    "pc-1918-ireland",
+    "pc-1920",
+    "pc-1948",
+    "rural-urban-districts-1901",
+    "rural-urban-districts-1911",
+    "stormont-1920",
+    "stormont-1929"
+   ],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1965-66-a12ab1",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Down",
+   "kind": "other-boundary-notice",
+   "made": null,
+   "inForce": "1959-04-01",
+   "areas": [
+    "County Down"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. One short notice covers this order and two others (County Armagh, County Down and the County Borough of Belfast). The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1930-04-01",
+    "admin-areas-1958-04-01",
+    "admin-areas-1962-01-01",
+    "administrative-counties-1899",
+    "counties-county-boroughs-1915",
+    "ded-1921-05-03",
+    "ded-1925-06-24",
+    "ded-1930-04-01",
+    "ded-1958-04-01",
+    "deds-ni-1926",
+    "eds-1912",
+    "eds-1914",
+    "eds-1915",
+    "eds-1915-04-01",
+    "eds-1916-01-26",
+    "eds-1919-01-01",
+    "eds-1919-04-01",
+    "eds-1921-03-21",
+    "eds-ulster-1911",
+    "eds-ulster-1912",
+    "eds-ulster-1913",
+    "eds-ulster-1914",
+    "eds-ulster-1915",
+    "eds-ulster-1916",
+    "eds-ulster-1921-nine-county",
+    "pc-1918",
+    "pc-1918-ireland",
+    "pc-1920",
+    "pc-1948",
+    "rural-urban-districts-1901",
+    "rural-urban-districts-1911",
+    "stormont-1920",
+    "stormont-1929"
+   ],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1965-66-52ae81",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County Borough of Belfast",
+   "kind": "county-boundary",
+   "made": "1959-02-09",
+   "inForce": "1959-04-01",
+   "areas": [
+    "County Borough of Belfast"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Reclaimed land at Sydenham added to the city. The date made is in issue 1979, 29 May 1959, p. 185, and the place in issue 2070, 24 February 1961, p. 58. One short notice covers this order and two others (County Armagh, County Down and the County Borough of Belfast). The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1930-04-01",
+    "admin-areas-1958-04-01",
+    "admin-areas-1962-01-01",
+    "administrative-counties-1899",
+    "counties-county-boroughs-1915",
+    "ded-1921-05-03",
+    "ded-1925-06-24",
+    "ded-1930-04-01",
+    "ded-1958-04-01",
+    "deds-ni-1926",
+    "eds-1912",
+    "eds-1914",
+    "eds-1915",
+    "eds-1915-04-01",
+    "eds-1916-01-26",
+    "eds-1919-01-01",
+    "eds-1919-04-01",
+    "eds-1921-03-21",
+    "eds-ulster-1911",
+    "eds-ulster-1912",
+    "eds-ulster-1913",
+    "eds-ulster-1914",
+    "eds-ulster-1915",
+    "eds-ulster-1916",
+    "eds-ulster-1921-nine-county",
+    "pc-1918",
+    "pc-1918-ireland",
+    "pc-1920",
+    "pc-1948",
+    "rural-urban-districts-1901",
+    "rural-urban-districts-1911",
+    "stormont-1920",
+    "stormont-1929"
+   ],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-2049-351-938265",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Antrim",
+   "kind": "other-boundary-notice",
+   "made": null,
+   "inForce": "1961-04-01",
+   "areas": [
+    "County Antrim"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. The notice does not say whether the outer boundary moved. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2049, 30 September 1960, p. 351",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2049/page/351"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-2523-479-1394f4",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Fermanagh",
+   "kind": "other-boundary-notice",
+   "made": null,
+   "inForce": "1969-04-01",
+   "areas": [
+    "County Fermanagh"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. The notice does not say whether the outer boundary moved. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2523, 27 December 1968, p. 479",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2523/page/479"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "editionsAtDate": [
+    "admin-areas-1969-04-01",
+    "ded-1969-04-01",
+    "county-ed-1969-04-01"
+   ],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-2753-646-bfb6fa",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Fermanagh",
+   "kind": "other-boundary-notice",
+   "made": null,
+   "inForce": "1972-04-01",
+   "areas": [
+    "County Fermanagh"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. The notice does not say whether the outer boundary moved. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2753, 24 December 1971, p. 646",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2753/page/646"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-2825-518-9254b7",
+   "title": "Confirmation of Proposed Alterations in Boundaries in the County of Down",
+   "kind": "other-boundary-notice",
+   "made": null,
+   "inForce": "1972-12-01",
+   "areas": [
+    "County Down"
+   ],
+   "summary": "Order in Council under section 11 of the Boundary Survey (Ireland) Act 1854. Changes to the boundaries of townlands and other divisions, not named. The notice does not say whether the outer boundary moved. The line is on a report and Ordnance plans deposited with the Privy Council of Northern Ireland and the Clerk of the Crown and Peace; the Gazette does not describe it.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2825, 24 November 1972, p. 518",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2825/page/518"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ],
+   "plans": "not-held"
+  },
+  {
+   "id": "bg-1819-121-458392",
+   "title": "Ministry of Health and Local Government Provisional Order Confirmation (Bangor Borough Extension)",
+   "kind": "royal-assent",
+   "made": "1956-05-01",
+   "inForce": "1956-04-01",
+   "areas": [
+    "Bangor Borough"
+   ],
+   "summary": "Royal Assent to the Act confirming the extension of the Borough of Bangor. The Gazette gives only the title. The Gazette prints \"Provision Order\".",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1819, 4 May 1956, p. 121",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1819/page/121"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page (assent); map reference note (in force)",
+   "layers": [
+    "admin-areas-1956-04-01",
+    "county-ed-1956-04-01",
+    "ded-1956-04-01"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1819-121-1df223",
+   "title": "Ministry of Health and Local Government Provisional Order Confirmation (Larne Borough Extension)",
+   "kind": "royal-assent",
+   "made": "1956-05-01",
+   "inForce": "1956-04-01",
+   "areas": [
+    "Larne Borough"
+   ],
+   "summary": "Royal Assent to the Act confirming the extension of the Borough of Larne. The Gazette gives only the title.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1819, 4 May 1956, p. 121",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1819/page/121"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page (assent); map reference note (in force)",
+   "layers": [
+    "admin-areas-1956-04-01",
+    "ded-1956-04-01"
+   ],
+   "editionsAtDate": [
+    "county-ed-1956-04-01"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-2121-59-41d656",
+   "title": "Ministry of Health and Local Government Provisional Order Confirmation (Bangor Borough Extension)",
+   "kind": "royal-assent",
+   "made": "1962-02-13",
+   "inForce": "1962-04-01",
+   "areas": [
+    "Bangor Borough"
+   ],
+   "summary": "Royal Assent to the Act confirming the extension of the Borough of Bangor. The Gazette gives only the title.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2121, 16 February 1962, p. 59",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2121/page/59"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page (assent); map reference note (in force)",
+   "layers": [
+    "admin-areas-1962-04-01",
+    "county-ed-1962-04-01",
+    "ded-1962-04-01"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-2166-493-11438c",
+   "title": "Ministry of Health and Local Government Provisional Order Confirmation (Coleraine Borough Extension)",
+   "kind": "royal-assent",
+   "made": "1962-12-20",
+   "inForce": "1962-04-01",
+   "areas": [
+    "Coleraine Borough"
+   ],
+   "summary": "Royal Assent to the Act confirming the extension of the Borough of Coleraine. The Gazette gives only the title. The Order it confirms gives a date earlier than the assent.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2166, 28 December 1962, p. 493",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2166/page/493"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page (assent); map reference note (in force)",
+   "layers": [
+    "admin-areas-1962-04-01",
+    "ded-1962-04-01"
+   ],
+   "editionsAtDate": [
+    "county-ed-1962-04-01"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1979-182-022eb3",
+   "title": "Local Government (Dissolution of Commissioners) (Aughnacloy) Order (Northern Ireland), 1959",
+   "kind": "town-commissioners",
+   "made": null,
+   "inForce": null,
+   "srNumber": "S.R.&O. 1959 No. 50",
+   "areas": [
+    "Aughnacloy town"
+   ],
+   "summary": "Dissolves the Town Commissioners of Aughnacloy and transfers their functions; the notice does not say to whom. The notice does not give the date made or the date in force.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1979, 29 May 1959, p. 182",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/182"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1979-183-ec49c3",
+   "title": "Local Government (Dissolution of Commissioners) (Gilford) Order (Northern Ireland), 1959",
+   "kind": "town-commissioners",
+   "made": null,
+   "inForce": null,
+   "srNumber": "S.R.&O. 1959 No. 51",
+   "areas": [
+    "Gilford town"
+   ],
+   "summary": "Dissolves the Town Commissioners of Gilford and transfers their functions; the notice does not say to whom. The notice does not give the date made or the date in force.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1979, 29 May 1959, p. 183",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/183"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-2128-124-069d43",
+   "title": "Local Government (Dissolution of Commissioners) (Antrim) Order (Northern Ireland), 1962",
+   "kind": "town-commissioners",
+   "made": null,
+   "inForce": null,
+   "srNumber": "S.R.&O. 1962 No. 50",
+   "areas": [
+    "Antrim town"
+   ],
+   "summary": "Dissolves the Town Commissioners of Antrim and transfers their functions to Antrim Rural District Council. The notice does not give the date made or the date in force.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2128, 6 April 1962, p. 124",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2128/page/124"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-80-10-821f61",
+   "title": "Town of Downpatrick",
+   "kind": "town-commissioners",
+   "made": "1922-12-29",
+   "inForce": "1923-01-16",
+   "areas": [
+    "Downpatrick town"
+   ],
+   "summary": "The Town Commissioners of Downpatrick, dissolved by an order of 18 April 1922, are set up again from 16 January 1923. No boundary is changed.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 80, 12 January 1923, p. 10",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/80/page/10"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-670-138-4a0ef7",
+   "title": "Town of Kilkeel: approval of proposed boundaries",
+   "kind": "town-constitution",
+   "made": "1934-04-16",
+   "inForce": null,
+   "areas": [
+    "Kilkeel town",
+    "Kilkeel RD"
+   ],
+   "summary": "Approves the boundaries proposed for the town of Kilkeel under the Towns Improvement (Ireland) Act 1854: the townlands of Kilkeel and Magheramurphy. The line is described in words from point A to point J; the sealed Ordnance map prevails if they differ. The Act was adopted by the order in issue 677.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 670, 27 April 1934, pp. 138-139",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/670/page/138"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "line-in-words",
+   "lineSignals": [
+    "lettered points A to J",
+    "refers to a map or plan"
+   ]
+  },
+  {
+   "id": "bg-787-274-508504",
+   "title": "Kilkeel Urban District Order, 1936",
+   "kind": "district-constitution",
+   "made": "1936-07-21",
+   "inForce": "1937-04-01",
+   "areas": [
+    "Kilkeel UD",
+    "Kilkeel RD"
+   ],
+   "summary": "The town of Kilkeel is separated from Kilkeel Rural District and constituted an urban district, from 1 April 1937 unless a petition was received. Issue 803 certifies that it took effect.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 787, 24 July 1936, pp. 274-275",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/787/page/274"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1937-04-01",
+    "ded-1937-04-01"
+   ],
+   "editionsAtDate": [
+    "county-ed-1937-04-01"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-809-485-k36",
+   "title": "Rural District of Kilkeel (district electoral divisions)",
+   "kind": "electoral-division-order",
+   "made": "1936-12-21",
+   "inForce": "1937-04-01",
+   "areas": [
+    "Kilkeel RD",
+    "Newcastle UD"
+   ],
+   "summary": "Revokes the order of 8 June 1923 and divides the rural district into 17 DEDs from 1 April 1937, when the town of Kilkeel leaves it: Annalong, Attical, Ballinran, Ballykeel, Ballymartin, Brackenagh, Bryansford, Cross, Drumreagh, Dunnaman, Fofanny, Glasdrumman, Greencastle, Killowen, Lisnacree, Maghera and Rosstrevor. Whole townlands, except the parts of Ballaghbeg, Murlough Upper and Tollymore outside Newcastle Urban District, in Maghera.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 809, 25 December 1936, pp. 485-486",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/485"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "tia-towns-ni-1921-05-03",
+    "tia-towns-ni-1925-04-01",
+    "tia-towns-ni-1927-04-01",
+    "tia-towns-ni-1934-08-01",
+    "tia-towns-ni-1937-04-01",
+    "tia-towns-ni-1959-05-29"
+   ],
+   "editionsAtDate": [
+    "admin-areas-1937-04-01",
+    "county-ed-1937-04-01",
+    "ded-1937-04-01"
+   ],
+   "lineDescription": "townland-schedule",
+   "lineSignals": [
+    "lists the townlands"
+   ]
+  },
+  {
+   "id": "bg-2317-274-5c5964",
+   "title": "New Town Designation Order (Northern Ireland) 1965",
+   "kind": "new-town-designation",
+   "made": "1965-07-09",
+   "inForce": null,
+   "areas": [
+    "Lurgan Borough",
+    "Portadown Borough",
+    "Lurgan RD",
+    "Moira RD"
+   ],
+   "summary": "Designates the Boroughs of Lurgan and Portadown and the Rural Districts of Lurgan and Moira as the site of a new town (Craigavon). A planning area: no council boundary is changed.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2317, 6 August 1965, p. 274",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2317/page/274"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ]
+  },
+  {
+   "id": "bg-2374-273-383386",
+   "title": "New Town (Antrim) Designation Order (Northern Ireland) 1966",
+   "kind": "new-town-designation",
+   "made": "1966-07-07",
+   "inForce": null,
+   "areas": [
+    "Antrim RD"
+   ],
+   "summary": "Designates the Rural District of Antrim as the site of a new town, and names the townlands to be acquired. A planning area: no council boundary is changed.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2374, 22 July 1966, p. 273",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2374/page/273"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ]
+  },
+  {
+   "id": "bg-2437-307-58ab10",
+   "title": "New Town (Antrim and Ballymena) Designation Order (Northern Ireland) 1967",
+   "kind": "new-town-designation",
+   "made": "1967-08-22",
+   "inForce": null,
+   "areas": [
+    "Ballymena Borough",
+    "Ballymena RD"
+   ],
+   "summary": "Designates the Borough and the Rural District of Ballymena as the site of a new town, joined with the Antrim area of 1966, and names the townlands to be acquired. A planning area: no council boundary is changed.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2437, 1 September 1967, p. 307",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2437/page/307"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ]
+  },
+  {
+   "id": "bg-343-63-5d1665",
+   "title": "Charter of Incorporation: Borough of Bangor",
+   "kind": "borough-charter",
+   "made": "1927-12-30",
+   "inForce": null,
+   "areas": [
+    "Bangor Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Bangor, until then an urban district; enrolled 13 January 1928. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 343, 20 January 1928, p. 63",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/343/page/63"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-395-43-8d3fbc",
+   "title": "Charter of Incorporation: Borough of Coleraine",
+   "kind": "borough-charter",
+   "made": "1928-12-29",
+   "inForce": null,
+   "areas": [
+    "Coleraine Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Coleraine, until then an urban district; enrolled 10 January 1929. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 395, 18 January 1929, p. 43",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/395/page/43"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-855-370-ef3a4a",
+   "title": "Charter of Incorporation: Borough of Newtownards",
+   "kind": "borough-charter",
+   "made": "1937-11-08",
+   "inForce": null,
+   "areas": [
+    "Newtownards Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Newtownards, until then an urban district; enrolled 10 November 1937. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 855, 12 November 1937, p. 370",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/855/page/370"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-861-441-bf424e",
+   "title": "Charter of Incorporation: Borough of Ballymena",
+   "kind": "borough-charter",
+   "made": "1937-12-21",
+   "inForce": null,
+   "areas": [
+    "Ballymena Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Ballymena, until then an urban district; enrolled 21 December 1937. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 861, 24 December 1937, p. 441",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/861/page/441"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-908-394-521938",
+   "title": "Charter of Incorporation: Borough of Larne",
+   "kind": "borough-charter",
+   "made": "1938-11-15",
+   "inForce": null,
+   "areas": [
+    "Larne Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Larne, until then an urban district; enrolled 15 November 1938. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 908, 18 November 1938, p. 394",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/908/page/394"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1361-179-4cc9ec",
+   "title": "Charter of Incorporation: Borough of Portadown",
+   "kind": "borough-charter",
+   "made": "1947-07-24",
+   "inForce": null,
+   "areas": [
+    "Portadown Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Portadown, until then an urban district; enrolled 24 July 1947. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1361, 25 July 1947, p. 179",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1361/page/179"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1454-99-fb35c4",
+   "title": "Charter of Incorporation: Borough of Enniskillen",
+   "kind": "borough-charter",
+   "made": "1949-04-29",
+   "inForce": null,
+   "areas": [
+    "Enniskillen Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Enniskillen, until then an urban district; enrolled 29 April 1949. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1454, 6 May 1949, p. 99",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1454/page/99"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1458-126-0ff18b",
+   "title": "Charter of Incorporation: Borough of Lurgan",
+   "kind": "borough-charter",
+   "made": "1949-05-27",
+   "inForce": null,
+   "areas": [
+    "Lurgan Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Lurgan, until then an urban district; enrolled 27 May 1949. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1458, 3 June 1949, p. 126",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1458/page/126"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-1458-126-eec5e3",
+   "title": "Charter of Incorporation: Borough of Carrickfergus",
+   "kind": "borough-charter",
+   "made": "1949-05-27",
+   "inForce": null,
+   "areas": [
+    "Carrickfergus Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Carrickfergus, until then an urban district; enrolled 27 May 1949. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 1458, 3 June 1949, p. 126",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/1458/page/126"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-2237-111-a1d545",
+   "title": "Charter of Incorporation: Borough of Lisburn",
+   "kind": "borough-charter",
+   "made": "1964-03-24",
+   "inForce": null,
+   "areas": [
+    "Lisburn Borough"
+   ],
+   "summary": "Letters Patent granting a Charter of Incorporation to the Mayor, Aldermen and Burgesses of the Borough of Lisburn, until then an urban district; enrolled 24 March 1964. No boundary is changed by the notice.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2237, 27 March 1964, p. 111",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2237/page/111"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "bg-105-318-b8aa46",
+   "title": "Lisburn Union",
+   "kind": "electoral-division-order",
+   "made": "1923-06-27",
+   "inForce": "1924-04-01",
+   "areas": [
+    "Lisburn Urban District",
+    "County Antrim"
+   ],
+   "summary": "Lisburn: the urban electoral division is divided into three to match the town's wards (Central, North, South). Made 27 June 1923; in force 1 April 1924.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 105, 29 June 1923, p. 318",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/318"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "ded-1924-04-01"
+   ],
+   "editionsAtDate": [
+    "admin-areas-1924-04-01",
+    "county-ed-1924-04-01",
+    "plu-ni-1924-04-01",
+    "dispensary-districts-ni-1924-04-01"
+   ],
+   "lineDescription": "no",
+   "lineSignals": [
+    "follows the ward boundaries"
+   ]
+  },
+  {
+   "id": "bg-71-637-b5f698",
+   "title": "Urban District of Newcastle (wards)",
+   "kind": "ward-order",
+   "made": "1922-11-06",
+   "inForce": "1923-01-15",
+   "areas": [
+    "Newcastle UD",
+    "Newcastle North",
+    "Newcastle South"
+   ],
+   "summary": "District divided into Newcastle North and Newcastle South wards, described in words (revoked 1938).",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 71, 10 November 1922, pp. 637-638",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/71/page/637"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "ded-1922-11-06"
+   ],
+   "lineDescription": "line-in-words",
+   "lineSignals": [
+    "route in words"
+   ]
+  },
+  {
+   "id": "bg-2533-50-cc1ec2",
+   "title": "Londonderry Area Designation Order (Northern Ireland) 1969",
+   "kind": "new-town-designation",
+   "made": "1969-02-05",
+   "inForce": null,
+   "srNumber": "S.R.&O. 1969 No. 23",
+   "areas": [
+    "Londonderry County Borough",
+    "Londonderry RD"
+   ],
+   "summary": "Designates the County Borough and the Rural District of Londonderry as an area to be developed under the New Towns Act (Northern Ireland) 1965. A planning area: no council boundary is changed.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2533, 7 February 1969, p. 50",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2533/page/50"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ]
+  },
+  {
+   "id": "nisro-1969-61",
+   "title": "The Londonderry Area (Municipal Functions - Londonderry County Borough) Order (Northern Ireland) 1969",
+   "kind": "district-constitution",
+   "made": "1969-03-27",
+   "inForce": "1969-04-02",
+   "srNumber": "S.R.&O. 1969 No. 61",
+   "areas": [
+    "Londonderry County Borough"
+   ],
+   "summary": "From 2 April 1969 the Londonderry Development Commission acts as the county borough council for the whole of the County Borough of Londonderry. No boundary is changed.",
+   "legislation": {
+    "url": "https://www.legislation.gov.uk/nisro/1969/61/contents/made"
+   },
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2543, 4 April 1969, p. 124",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2543/page/124"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "nisro-1969-62",
+   "title": "The Londonderry Area (Municipal Functions - Londonderry Rural District) Order (Northern Ireland) 1969",
+   "kind": "district-constitution",
+   "made": "1969-03-27",
+   "inForce": "1969-04-02",
+   "srNumber": "S.R.&O. 1969 No. 62",
+   "areas": [
+    "Londonderry RD",
+    "Londonderry UD"
+   ],
+   "summary": "From 2 April 1969 the Londonderry Development Commission acts as an urban district council for the whole of Londonderry Rural District, to be known as the Urban District of Londonderry. No boundary is changed.",
+   "legislation": {
+    "url": "https://www.legislation.gov.uk/nisro/1969/62/contents/made"
+   },
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2543, 4 April 1969, p. 124",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2543/page/124"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1969-04-02",
+    "county-ed-1969-04-02",
+    "ded-1969-04-02"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
   }
  ],
  "notYetDrawn": [
@@ -5128,7 +6456,9 @@
   {
    "date": "1948-04-01",
    "item": "Larne borough extended",
-   "orders": [],
+   "orders": [
+    "bg-1379-295-c78b36"
+   ],
    "verdict": "not-from-text",
    "why": "A Provisional Order Confirmation Act (assent 25 Nov 1947); the Gazette prints only the assent. Needs the Act schedule or plan."
   },
@@ -5139,8 +6469,8 @@
     "bg-1386-15-0efed1",
     "bg-1389-33-0b296b"
    ],
-   "verdict": "partial",
-   "why": "The order adds one valuation lot shown on an annexed map; the text names it but does not walk the line. The Valuation map or the deposited plan settles it."
+   "verdict": "drawable-from-text",
+   "why": "The Schedule walks the added area in words and feet: the fences on three sides of valuation lot 41 in Dunlarg, then the west side of the Keady-Armagh Road to the former boundary. The points A and B are marked only on the order's map, which prevails; the valuation map would check which field is lot 41."
   },
   {
    "date": "1949-04-01",
@@ -5175,7 +6505,9 @@
   {
    "date": "1956-04-01",
    "item": "Larne borough extended",
-   "orders": [],
+   "orders": [
+    "bg-1819-121-1df223"
+   ],
    "verdict": "not-from-text",
    "why": "A Provisional Order Confirmation Act (assent 1 May 1956); text not printed."
   },
@@ -5192,7 +6524,8 @@
    "date": "1962-04-01",
    "item": "Coleraine borough extended",
    "orders": [
-    "bg-2058-455-5402b9"
+    "bg-2058-455-5402b9",
+    "bg-2166-493-11438c"
    ],
    "verdict": "not-from-text",
    "why": "A confirmation Act (assent 20 Dec 1962; the appointed day needs checking against 1 Apr 1962); the Gazette has only the 1960 application notice with a deposited map."

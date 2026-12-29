@@ -188,7 +188,7 @@ test('the Belfast Socialists of 1925-31 are the NILP, and the Socialist page kee
 });
 
 test('ex-servicemen have a label of their own; only a printed Legion is British Legion', () => {
-  assert.equal(readAs('limavady-urban-district-council', '1946-09-18', { printed: 'Ex-Servicemen' }), 'Ex-servicemen');
+  assert.equal(readAs('limavady-urban-district-council', '1946-10-16', { printed: 'Ex-Servicemen' }), 'Ex-servicemen');
   assert.equal(readAs('portadown-borough-council', '1952-05-21', { printed: 'Ex-Ser.' }), 'Ex-servicemen');
   assert.equal(readAs('kilkeel-urban-district-council', '1946-09-18', { printed: 'Brit. Lgn.' }), 'British Legion');
   assert.equal(readAs('coleraine-borough-council', '1929-01-15', { printed: 'British Legion' }), 'British Legion');
