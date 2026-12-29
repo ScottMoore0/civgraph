@@ -4,9 +4,8 @@
  * results, built from the local records build (tmp/records/civgraph-records.sqlite,
  * `npm run records:build`). It never reads live D1. Two sets of files, each under one licence
  * (owner decision of 1 Dec 2026, option 2): the main files, CC BY 4.0, and the share-alike files,
- * CC BY-SA 4.0, for the contests whose only supporting sources are share-alike, or whose
- * figures are taken from the Department of Housing's open data portal (its results books), or
- * whose counts are taken from Wikipedia (owner approval of 7 Dec 2026).
+ * CC BY-SA 4.0, for the contests whose result comes from a share-alike source, or may do (29 Dec
+ * 2026): Wikipedia, the Department of Housing's open data portal (its results books), ElectionsNI.
  *
  *   node scripts/build/elections-app/open-data.mjs [--out-dir DIR] [--db FILE] [--data-root DIR] [--body SLUG]
  *       (npm run build:elections-open-data) Writes DIR (default tmp/open-data/elections, gitignored):
@@ -27,12 +26,13 @@
  *       private-looking value. Skips (exit 0) when DIR has no index.json.
  *
  * The rule (data/elections/open-data-terms.json, open-data-model.mjs contestReuse): a contest goes
- * into the main files when one of its supporting sources may be reused under CC BY 4.0 (unless its figures
- * were taken from the Department's portal, or its counts from Wikipedia: those go into the share-alike files); else into
- * the share-alike files when one is share-alike; one resting only on compilations with no reuse
- * licence, or on no source, is listed in withheld.csv with the reason and no figures. A figure
- * taken from a share-alike source (an electorate read from Wikipedia) is left empty in the main
- * files and kept in the share-alike files. Referendums are not in this release (their rows are
+ * into the main files when the source of its result (who stood, the votes, who won) may be reused
+ * under CC BY 4.0; into the share-alike files, whole, when that source is share-alike, or when it
+ * can't be told and a share-alike source may have given it; one resting only on compilations with no
+ * reuse licence, or on no source, is listed in withheld.csv with the reason and no figures. A source
+ * that gives only the electors, the seats, the turnout or a date counts for that figure alone. Such a
+ * figure taken from a share-alike source (an electorate read from Wikipedia) is left empty in the main
+ * files and kept in the share-alike files, unless a source of the main files prints it too. Referendums are not in this release (their rows are
  * options, not candidates).
  *
  * --data-root: the checkout whose gitignored boundary files give the GSS codes (render/source-cache);
@@ -48,7 +48,7 @@ import { SITE, recordPaths } from '@civgraph/config/node';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { OPEN_DATA_PREFIX } from '../../../site/apps/elections/config.js';
 import { labelMap, walk } from './data.mjs';
-import { contestFacts, parseMeta, toCsv } from './model.mjs';
+import { contestFacts, parseMeta, toCsv, votesOf } from './model.mjs';
 import {
   CANDIDACY_COLUMNS, CONTEST_COLUMNS, COUNT_COLUMNS, WITHHELD_COLUMNS, attribution, classifySource, contestReuse, contestRows, countRows,
   democracyClubBallotId, hasStages, privateValues, withheldFields,
@@ -117,7 +117,7 @@ function contestCitations(db) {
       title: r.title, publisher: r.publisher, url: r.url, archiveUrl: r.archive_url, host: r.host, kind: r.kind,
       origin: r.origin, scope: r.scope, checked: r.checked === 1 || r.checked === true,
       counts: r.origin === 'import' && (extra.supplies || []).includes('every count'),
-      locator: extra.locator || null, edition: extra.edition || null,
+      supplies: extra.supplies || [], check: extra.check || null, locator: extra.locator || null, edition: extra.edition || null,
     });
     out.set(r.subject_key, list);
   }
@@ -148,6 +148,18 @@ function figureSources(db) {
     "SELECT election_key, contest_seq, json_extract(payload, '$.electorateSource') AS electorateSource FROM contest_animation WHERE json_extract(payload, '$.electorateSource') IS NOT NULL",
   ).all());
   for (const r of rows) out.set(`${r.election_key}|${r.contest_seq}`, { electorateSource: r.electorateSource });
+  return out;
+}
+
+/**
+ * Contest file -> which of its citations gave which figure, where the provenance build recorded it.
+ * @param {import('@civgraph/storage/node').SqliteHandle} db
+ */
+function recordedFigures(db) {
+  /** @type {Map<string, Record<string, number>>} */
+  const out = new Map();
+  const rows = /** @type {any[]} */ (db.prepare("SELECT source_file, json_extract(record, '$.figures') AS figures FROM contest_provenance WHERE json_extract(record, '$.figures') IS NOT NULL").all());
+  for (const r of rows) out.set(r.source_file, JSON.parse(r.figures));
   return out;
 }
 
@@ -234,6 +246,7 @@ export async function buildRelease(db, { terms, dataRoot, bodies = [] }) {
   const cites = contestCitations(db);
   const features = contestFeatures(db);
   const figures = figureSources(db);
+  const recorded = recordedFigures(db);
   const codes = await areaCodes(terms, dataRoot);
   const wikidata = wikidataLinks();
   const harvested = tableArticles();
@@ -250,7 +263,12 @@ export async function buildRelease(db, { terms, dataRoot, bodies = [] }) {
     for (const c of contests) {
       const subject = String(c.row.source_file || '').startsWith(CONTEST_PREFIX) ? String(c.row.source_file).slice(CONTEST_PREFIX.length) : String(c.row.source_file || '');
       const sources = cites.get(subject) || [];
-      const reuse = contestReuse(terms, sources, { tableArticle: harvested.get(subject) || null });
+      const facts = contestFacts(c.row, c.meta, c.cands, { contestStatus: el.contest_status });
+      const reuse = contestReuse(terms, sources, {
+        tableArticle: harvested.get(subject) || null,
+        figures: recorded.get(subject) || null,
+        result: { candidates: c.cands.map((k) => ({ name: k.name, votes: votesOf(k), elected: !!k.elected })), counts: facts.hasStages, electorate: !!c.row.electorate },
+      });
       if (!reuse.set) {
         out.withheld.push({ election_key: el.key, contest_seq: c.row.seq, contest: c.row.name, date: el.date, reason: reuse.reason });
         continue;
@@ -260,9 +278,8 @@ export async function buildRelease(db, { terms, dataRoot, bodies = [] }) {
       const at = `${el.key}|${c.row.seq}`;
       const feature = features.get(at);
       const gss = feature ? codes.get(feature.layer)?.get(feature.feature) || null : null;
-      const facts = contestFacts(c.row, c.meta, c.cands, { contestStatus: el.contest_status });
       const rows = contestRows({
-        terms, el, contest: c.row, cands: c.cands, reuse, status: c.provenance, withheld: withheldFields(terms, figures.get(at) || null, reuse.set),
+        terms, el, contest: c.row, cands: c.cands, reuse, status: c.provenance, withheld: withheldFields(terms, figures.get(at) || null, reuse.set, { sources, figures: recorded.get(subject) || null, electorate: c.row.electorate }),
         gss, ballotId: democracyClubBallotId(sources), origin: SITE.origin, labelMap: lm, wikidata, facts: { unopposed: facts.unopposed, stages: facts.stages },
       });
       const counts = facts.hasStages ? countRows(el, c.row, c.cands) : [];
@@ -533,8 +550,8 @@ function readme(a, s, rows, terms) {
     'Civgraph election results',
     '',
     'Two sets of files, each under one licence. No file holds rows under both, and each contest is in one set only:',
-    'in the main files when any source it rests on may be reused under CC BY 4.0, else in the share-alike files when',
-    'one is share-alike, else left out (bulk/civgraph-elections-withheld.csv).',
+    'in the main files when the source of its result (candidates, votes, who won) may be reused under CC BY 4.0, in the',
+    'share-alike files when that source is share-alike or may be, else left out (bulk/civgraph-elections-withheld.csv).',
     '',
     `1. The main files: ${a.licence.name} (${a.licence.url}).`,
     `Credit: ${a.licence.credit}.`,
@@ -556,9 +573,8 @@ function readme(a, s, rows, terms) {
     '',
     `2. The share-alike files: ${s.licence.name} (${s.licence.url}).`,
     `Credit: ${s.licence.credit}.`,
-    'The contests whose only supporting sources are share-alike, those whose figures are taken from the Irish Department',
-    'of Housing open data portal (CC BY-SA 4.0), and those whose counts are taken from Wikipedia (CC BY-SA 4.0): most Dail',
-    'general election contests of 1922-69 and 2002-24. Each row cites its source in the source column (a',
+    'The contests whose results come from share-alike sources, or may do: the Irish Department of Housing open data',
+    'portal (CC BY-SA 4.0), Wikipedia (CC BY-SA 4.0) and ElectionsNI. Each row cites its source in the source column (a',
     "Wikipedia row as Wikipedia, '<article>', with the work the article cites for its table where it names one) and",
     'credits it in the credit column (Wikipedia: Wikipedia contributors and the article). Anything made from these',
     'files must be shared alike.',

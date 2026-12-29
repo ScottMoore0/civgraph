@@ -5,16 +5,19 @@
  * build and the files are scripts/build/elections-app/open-data.mjs. No I/O here;
  * election-open-data.test.mjs.
  *
- * The rule, from the terms file: a contest is in the CC BY 4.0 files when at least one of its
- * supporting sources is in a class whose set is "cc-by"; otherwise, when one is share-alike, in
- * the separate CC BY-SA 4.0 files (owner decision of 1 Dec 2026, option 2); otherwise it is
- * withheld, with the reason. A supporting source is one checked against the figures, or the one
- * the figures were imported or corrected from; a bibliography entry that only says a volume
+ * The rule, from the terms file: a contest is in the CC BY 4.0 files only when a source that gives
+ * its result (who stood, the votes, who won) is in a class whose set is "cc-by" and the result was
+ * not taken from a share-alike one; one with a share-alike source for its result, or where it can't
+ * be told, is in the separate CC BY-SA 4.0 files (owner decision of 1 Dec 2026, option 2; the
+ * result's own source, 29 Dec 2026: open-data-givers.mjs); otherwise it is withheld, with the
+ * reason. A supporting source is one checked against the figures, or the one the figures were
+ * imported or corrected from; a bibliography entry that only says a volume
  * covers the contest, or a footnote of a Wikipedia article, supports nothing. Every row carries
  * the citation of the source it rests on.
  */
 import { POSTAL_COLUMNS, REJECTED_REASONS } from '@civgraph/core/ballot-paper-statistics.mjs';
 import { extractRow, num } from './model.mjs';
+import { columnsFrom, printsElectorate, reachOf, recordedGivers } from './open-data-givers.mjs';
 
 /**
  * @typedef {object} TermsRule
@@ -56,6 +59,8 @@ import { extractRow, num } from './model.mjs';
  * @property {string | null} [scope]
  * @property {boolean | number | null} [checked]
  * @property {boolean} [counts]  every count shown is taken from it (its provenance supplies 'every count')
+ * @property {string[]} [supplies]  what was taken from it, where that is recorded
+ * @property {string | null} [check]  what it was compared for, in words
  * @property {string | null} [locator]
  * @property {string | null} [edition]
  */
@@ -183,43 +188,66 @@ export function isSupporting(source) {
  */
 
 /**
- * Whether a contest may go into the downloads, into which set of files, and on what. A source of
- * the CC BY set wins over a share-alike one, except where the figures themselves were taken from a
- * share-alike source whose rule binds them (bindsTaken: the Department's results books; bindsCounts:
- * Wikipedia, where every count is its table's; owner approval of 7 Dec 2026): that
- * contest goes into the share-alike files and credits its other sources too. A contest resting only on share-alike sources goes
- * into the share-alike files, a Wikipedia one cited "Wikipedia, '<article>'" (", citing <work>"
- * where the article names the source of its table) and credited to "Wikipedia contributors".
- * The works are the contest's wikipedia-citation sources, which were harvested from one article
- * (tableArticle): they are named only when that is the article the row cites.
+ * Whether a contest may go into the downloads, into which set of files, and on what. The licence is
+ * that of the source of its result. In order:
+ *   1. the record names a share-alike source for the result, or the figures were taken from one whose
+ *      rule binds them (bindsTaken: the Department's results books; bindsCounts: Wikipedia, where
+ *      every count is its table's; owner approval of 7 Dec 2026): the share-alike files, whole;
+ *   2. the record names CC BY sources for the whole result, or one CC BY source gives all of it: the
+ *      CC BY files;
+ *   3. the contest was imported from a CC BY source's own page of it, and Wikipedia is only cited beside
+ *      it (the same approval of 7 Dec 2026): the CC BY files;
+ *   4. it can't be told, or the result is mixed: the share-alike files when a share-alike source may
+ *      have given any of it; else the CC BY files on a CC BY source that may have.
+ * A source that gives only another figure (electors, seats, turnout, a date, a party label) decides
+ * nothing. A share-alike contest credits its other sources too; a Wikipedia one is cited
+ * "Wikipedia, '<article>'" (", citing <work>" where the article names the source of its table) and
+ * credited to "Wikipedia contributors". The works are the contest's wikipedia-citation sources, which
+ * were harvested from one article (tableArticle): they are named only when that is the article the
+ * row cites.
  * @param {Terms} terms
  * @param {Source[]} sources  the contest's citations, in their order
- * @param {{ tableArticle?: string | null }} [opts]  the article the contest's Wikipedia citations come from
+ * @param {{ tableArticle?: string | null, figures?: Record<string, number> | null, result?: import('./open-data-givers.mjs').Result }} [opts]
+ *   the article the contest's Wikipedia citations come from; its record of which source gave which figure; its result
  * @returns {Reuse}
  */
-export function contestReuse(terms, sources, { tableArticle = null } = {}) {
-  const supporting = (sources || []).filter(isSupporting);
-  /** @type {Record<FileSet, Array<{ source: Source, rule: TermsRule | null }>>} */
+export function contestReuse(terms, sources, { tableArticle = null, figures = null, result = { candidates: [] } } = {}) {
+  const { named, whole } = recordedGivers(sources || [], figures, result);
+  const uses = (/** @type {Source} */ s) => named.includes(s) || (isSupporting(s) && reachOf(s, result, sources) !== 'none');
+  // An article's reference is a source of the result only where nothing else is, and its page was read and has it.
+  const last = (sources || []).some(uses) ? [] : (sources || []).filter((s) => s.scope === 'article' && isSupporting({ ...s, scope: null }) && reachOf(s, result, sources) !== 'none');
+  const supporting = (sources || []).filter((s) => isSupporting(s) || named.includes(s) || last.includes(s));
+  /** @typedef {{ source: Source, rule: TermsRule | null, reach: import('./open-data-givers.mjs').Reach }} Use */
+  /** @type {Record<FileSet, Use[]>} */
   const usable = { 'cc-by': [], 'share-alike': [] };
   /** @type {Set<string>} */
   const blocked = new Set();
+  let othersOnly = supporting.length > 0;
   for (const source of supporting) {
     const { rule, cls, set } = classifySource(terms, source);
-    if (set) usable[set].push({ source, rule });
-    else blocked.add(rule ? rule.name : cls);
+    const reach = named.includes(source) ? (whole && named.length === 1 ? 'all' : 'part') : reachOf(source, result, sources);
+    if (reach !== 'none') othersOnly = false;
+    if (set) usable[set].push({ source, rule, reach });
+    else if (reach !== 'none') blocked.add(rule ? rule.name : cls);
   }
-  const bound = usable['share-alike'].find((u) => (u.rule?.bindsTaken && (u.source.origin === 'import' || u.source.origin === 'correction'))
-    || (u.rule?.bindsCounts && u.source.counts === true));
+  const taken = (/** @type {Use} */ u) => u.source.origin === 'import' || u.source.origin === 'correction';
+  const mayGive = (/** @type {FileSet} */ set) => usable[set].filter((u) => u.reach !== 'none');
+  const bound = usable['share-alike'].find((u) => named.includes(u.source) || (u.rule?.bindsTaken && taken(u)) || (u.rule?.bindsCounts && u.source.counts === true));
+  const recorded = whole && named.every((s) => classifySource(terms, s).set === 'cc-by') ? usable['cc-by'].find((u) => named.includes(u.source)) : undefined;
+  const isChecked = (/** @type {Use} */ u) => u.source.checked === true || u.source.checked === 1;
+  const gives = recorded || usable['cc-by'].find((u) => u.reach === 'all' && isChecked(u)) || usable['cc-by'].find((u) => u.reach === 'all');
+  const imported = mayGive('share-alike').every((u) => u.reach === 'unsaid') ? mayGive('cc-by').find((u) => u.source.origin === 'import') : undefined;
   /** @type {FileSet | null} */
-  const set = bound ? 'share-alike' : usable['cc-by'].length ? 'cc-by' : usable['share-alike'].length ? 'share-alike' : null;
+  const set = bound ? 'share-alike' : gives || imported ? 'cc-by' : mayGive('share-alike').length ? 'share-alike' : mayGive('cc-by').length ? 'cc-by' : null;
   if (!set) {
-    const reason = supporting.length
+    const reason = blocked.size
       ? `rests only on ${[...blocked].sort().join(', ')} (cross-check only)`
-      : 'no source supports its figures';
+      : othersOnly ? 'its sources give other figures, not its result' : 'no source supports its figures';
     return { set: null, cite: null, rules: [], citation: '', credit: '', reason };
   }
-  const list = bound ? [...usable['share-alike'], ...usable['cc-by']] : usable[set];
-  const picked = bound || list.find((u) => u.source.checked === true || u.source.checked === 1) || /** @type {{ source: Source, rule: TermsRule | null }} */ (list[0]);
+  const list = set === 'share-alike' ? [...usable['share-alike'], ...usable['cc-by']] : usable[set];
+  const candidates = mayGive(set);
+  const picked = bound || (set === 'cc-by' && gives) || candidates.find((u) => named.includes(u.source)) || candidates.find(isChecked) || /** @type {Use} */ (candidates[0]);
   const cite = picked.source;
   /** @type {Map<string, TermsRule>} */
   const rules = new Map();
@@ -293,9 +321,12 @@ export function personIdColumns(terms, meta, wikidataLink = null) {
  * @param {Terms} terms
  * @param {Record<string, unknown> | null} payload  the contest's stored record that names the figure's source
  * @param {FileSet} [set]  the files the row goes into (default the CC BY 4.0 files)
+ * @param {{ sources?: Source[], figures?: Record<string, number> | null, electorate?: number | null }} [contest]
+ *   its citations and its record of which gave which figure; an electorate that a source of this set
+ *   prints too is kept
  * @returns {string[]}
  */
-export function withheldFields(terms, payload, set = 'cc-by') {
+export function withheldFields(terms, payload, set = 'cc-by', { sources = [], figures = null, electorate = null } = {}) {
   /** @type {string[]} */
   const out = [];
   for (const r of terms.valueRules || []) {
@@ -303,7 +334,10 @@ export function withheldFields(terms, payload, set = 'cc-by') {
     const said = payload ? payload[r.sourceField] : null;
     if (typeof said === 'string' && said.toLowerCase().includes(r.exclude.toLowerCase())) out.push(r.field, ...(r.also || []));
   }
-  return out;
+  const setOf = (/** @type {Source} */ s) => classifySource(terms, s).set;
+  out.push(...columnsFrom(sources, figures, (s) => set === 'cc-by' && setOf(s) === 'share-alike'));
+  const kept = sources.some((s) => setOf(s) === set && printsElectorate(s, electorate)) ? new Set(['electorate', 'turnout_pct']) : new Set();
+  return [...new Set(out)].filter((f) => !kept.has(f));
 }
 
 /** The columns of the candidacies files, in order (one row per candidacy). */
