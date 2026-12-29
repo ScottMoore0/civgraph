@@ -107,9 +107,10 @@ function candidateName(c) {
 
 /**
  * A field of a contest's stored meta: its `contestStatus` ('uncontested' for a ward with no poll)
- * or its `candidatesRecorded` ('union' for a seat filed at the Union, owner decision #5).
+ * or its `candidatesRecorded` ('union' for a seat filed at the Union, owner decision #5)
+ * or its `ballots` (a contest decided by repeated ballots).
  * @param {ElectionPageContest} contest
- * @param {'contestStatus' | 'candidatesRecorded'} field
+ * @param {'contestStatus' | 'candidatesRecorded' | 'ballots'} field
  */
 function contestMetaOf(contest, field) {
   const meta = /** @type {unknown} */ (contest?.meta);
@@ -119,7 +120,7 @@ function contestMetaOf(contest, field) {
 }
 
 /** The ballots of a contest decided by repeated ballots, from its stored meta; null for any other. @param {ElectionPageContest} contest */
-const contestBallots = (contest) => ballotsOf({ ballots: contestMetaOf(contest, /** @type {any} */ ('ballots')) });
+const contestBallots = (contest) => ballotsOf({ ballots: contestMetaOf(contest, 'ballots') });
 
 /**
  * The candidates of a contest decided by repeated ballots: their votes at each ballot, and under

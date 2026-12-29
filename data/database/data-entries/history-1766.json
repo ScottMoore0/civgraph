@@ -1,0 +1,101 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1766-catholic-families-parish",
+   "type": "data-entry",
+   "name": "Roman Catholic families 1766 (by civil parish)",
+   "slug": "ireland-1766-catholic-families-parish",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Returned_as_1766",
+    "Families",
+    "Protestant",
+    "Catholic",
+    "Pages"
+   ],
+   "keywords": [
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "protestants",
+    "families",
+    "civil parish",
+    "1766"
+   ],
+   "source": {
+    "title": "Returns of 1766 to the Irish House of Lords, as printed by L. P. Murray, 'The History of the Parish of Creggan in the 17th and 18th Centuries' and 'A List of Families around Ardee, 1766', Journal of the County Louth Archaeological Society 8 (1934) and 10 (1941); and by Tomás Ó Fiaich, 'The 1766 Religious Census for Some County Louth Parishes', Journal of the County Louth Archaeological Society 14 (1958), and 'The 1766 Religious Census for Some County Tyrone Parishes', Seanchas Ardmhacha 4 (1960)",
+    "url": "https://doi.org/10.2307/27728950",
+    "licence": {
+     "name": "Public domain (returns of 1766); facts only from the articles",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/ireland-1766-parish-2026-12-29.csv",
+   "joinKey": "area_id",
+   "csvKeyColumn": "area_id",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Irish House of Lords",
+   "columnLabels": {
+    "Returned_as_1766": "As returned"
+   },
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1766,
+   "topic": "families-by-religion-1766",
+   "topicLabel": "Families by religion 1766",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Families",
+    "label": "families"
+   },
+   "noFigureNote": "Blank parishes have no confirmed figure.",
+   "noteFields": [
+    [
+     "calculated",
+     "Kildress, Termonfeckin"
+    ],
+    [
+     "blank",
+     "2,394 of 2,422 parishes"
+    ]
+   ]
+  }
+ ]
+}
