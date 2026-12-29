@@ -15,6 +15,8 @@ import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createGzip } from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
+import { openSqliteHandle } from '@civgraph/storage/node';
+import { addShownExclusions, shownExclusionFaults } from './download-columns.mjs';
 import { licenceText } from './download-licence.mjs';
 
 /**
@@ -41,6 +43,31 @@ import { licenceText } from './download-licence.mjs';
  */
 export async function gzipTo(src, dest) {
   await pipeline(createReadStream(src), createGzip({ level: 6 }), createWriteStream(dest));
+}
+
+/**
+ * The records database gzipped with the download's own column (download-columns.mjs): a copy beside
+ * the downloads (as large as the database, removed at the end) is given it and checked, row by row,
+ * against the contest page's words; the database itself is only read.
+ * @param {string} db
+ * @param {string} dest
+ */
+async function gzipDatabase(db, dest) {
+  const copy = `${dest}.copy.sqlite`;
+  try {
+    copyFileSync(db, copy);
+    const handle = openSqliteHandle(copy);
+    try {
+      addShownExclusions(handle);
+      const faults = shownExclusionFaults(handle);
+      if (faults.length) throw new ExportFailed(`the exclusion stage of the download disagrees with the contest page for ${faults.length} row(s); no database download written:\n- ${faults.slice(0, 10).join('\n- ')}`);
+    } finally {
+      handle.close();
+    }
+    await gzipTo(copy, dest);
+  } finally {
+    rmSync(copy, { force: true });
+  }
 }
 
 /**
@@ -78,7 +105,7 @@ export const EXPORT_FORMATS = Object.freeze([
     files: (version) => [`civgraph-records-${version}.sqlite.gz`, LATEST_DB],
     async write({ out, db, version }) {
       const versioned = path.join(out, `civgraph-records-${version}.sqlite.gz`);
-      await gzipTo(db, versioned);
+      await gzipDatabase(db, versioned);
       copyFileSync(versioned, path.join(out, LATEST_DB));
       return [path.basename(versioned), LATEST_DB];
     }

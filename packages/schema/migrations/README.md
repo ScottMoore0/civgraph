@@ -17,3 +17,6 @@ collide with live tables of another shape, so they are created as `r_elections` 
 `r_counts`; stage H's migration drops the legacy tables and renames these two in the same
 publish as the Function change that flips `T.elections` and `T.counts` in
 `packages/api/src/handlers/_records.js`.
+
+The download of the database has one column no migration makes: `candidacies.excluded_shown_at`,
+written into the copy as it is made (`packages/loader/src/download-columns.mjs`).

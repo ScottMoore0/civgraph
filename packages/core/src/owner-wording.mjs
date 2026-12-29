@@ -38,6 +38,7 @@
  *                                    them for words in brackets at its end (data/offices/tenures; notePart below)
  *   office-name:<office>             an office's name (data/offices/offices.json)
  *   code-label:<file>:<words>        a label written in a page's own code (codeLabel below)
+ *   page-text:<page>:<id>            the paragraph with that id on a page of site/pages (pageText below)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  *
@@ -62,6 +63,17 @@ export function ordersText(map) {
   if (!map?.boundaryOrders?.length) return null;
   const lines = map.boundaryOrders.map((o) => `${o.divisions}, made ${o.made}: ${(o.purposes || []).map((p) => p.join(' ')).join('; ')}`);
   return [...lines, map.boundaryOrdersSource].filter(Boolean).join('\n');
+}
+
+/**
+ * The words of the paragraph with this id, its tags and line breaks left out; null when the page has none.
+ * @param {string} html
+ * @param {string} id
+ * @returns {string | null}
+ */
+export function pageText(html, id) {
+  const found = [...html.matchAll(/<p id="([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/p>/g)].filter((m) => m[1] === id);
+  return found.length === 1 ? String(found[0]?.[2]).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : null;
 }
 
 /**
