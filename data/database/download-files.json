@@ -3,38 +3,38 @@
  "about": "What is published behind each address the Downloads page links, as read from the public addresses on asOf (scripts/build/downloads/files.mjs; npm run build:download-files). files: a bucket key -> [bytes, the day it was last written, ETag]. missing: files the catalogue names that did not answer; the page does not offer them.",
  "asOf": "2026-12-29",
  "records": {
-  "version": "444b69eba6f6ca41",
-  "modified": "2026-12-28",
+  "version": "4acb61f06d058967",
+  "modified": "2026-12-29",
   "files": [
    {
-    "name": "civgraph-records-444b69eba6f6ca41.sqlite.gz",
-    "bytes": 794523180,
-    "sha256": "8375d0284d2e4a3aa435f281dd8d45ecc9a8ea52344f4036ec60f0c8e4d3f22c"
+    "name": "civgraph-records-4acb61f06d058967.sqlite.gz",
+    "bytes": 783112535,
+    "sha256": "3e4c1116142ccb5569f95578c90c1f5b362b3dd3f4a73249d895c5d7dfda8a59"
    },
    {
     "name": "civgraph-records-latest.sqlite.gz",
-    "bytes": 794523180,
-    "sha256": "8375d0284d2e4a3aa435f281dd8d45ecc9a8ea52344f4036ec60f0c8e4d3f22c"
+    "bytes": 783112535,
+    "sha256": "3e4c1116142ccb5569f95578c90c1f5b362b3dd3f4a73249d895c5d7dfda8a59"
    },
    {
     "name": "civgraph.jsonld.gz",
-    "bytes": 17004,
-    "sha256": "dcd50447d7f92730110e8ffdd415c8d87c1264f6dec44661d11205e2c06089f9"
+    "bytes": 17011,
+    "sha256": "463377ba893a33bf94d2902c91f843520c24ac49d7235342dc42a28ec8ac22b8"
    },
    {
     "name": "civgraph-rdf.ndjson.gz",
-    "bytes": 8135,
-    "sha256": "dcd3dcebd1c065db3db6ee109555d27c994585be7501d837238b4e84d104b271"
+    "bytes": 8126,
+    "sha256": "7b169a09a448aaf53e844bb8103b30773db916fd9b7f7cd26f7dc7c607385774"
    },
    {
     "name": "civgraph-provenance.json.gz",
-    "bytes": 5460,
-    "sha256": "84b0d7aa5bed6268642e0619a13a9b0357dc1ac2ab1086883af6dea74335ee69"
+    "bytes": 5494,
+    "sha256": "ac49af501a1d44d2efa562e7f11a453047669e27b5d6ebfc587f22905b0f6fa9"
    },
    {
     "name": "civgraph-graph-shards.tar.gz",
-    "bytes": 400955513,
-    "sha256": "e5576b06fd048c8410fd0fba42c4b8330ccedfcf7a4db4d101594a5eda54cd37"
+    "bytes": 401266251,
+    "sha256": "86881a116f66bafbad22732d8c4bbb5c4648617fe438f815e300a76cfcba39b3"
    }
   ]
  },
@@ -127,8 +127,8 @@
    "rows": 27491
   },
   "maps": {
-   "bytes": 699173,
-   "rows": 3637
+   "bytes": 707962,
+   "rows": 3681
   }
  },
  "archive": {
