@@ -478,7 +478,9 @@
     "historic-and-printed-maps-osni-historical-six-inch-maps",
     "historic-and-printed-maps-osni-base-map",
     "historic-and-printed-maps-osni-street-maps",
-    "historic-and-printed-maps-osni-bilingual-map"
+    "historic-and-printed-maps-osni-bilingual-map",
+    "historic-and-printed-maps-osni-wards-1992",
+    "historic-and-printed-maps-osni-deas-1992"
    ],
    "toBeAdded": []
   },
@@ -5367,11 +5369,12 @@
    "arrangement": "editions",
    "members": [
     "elb-1993",
-    "elb-1984"
+    "elb-1984",
+    "elb-1973"
    ],
    "kind": "Boundary",
    "range": [
-    1985,
+    1973,
     2015
    ]
   },
@@ -7546,6 +7549,116 @@
    ],
    "labels": {
     "osni-eire-thuaidh": "Bilingual Map"
+   }
+  },
+  {
+   "id": "historic-and-printed-maps-osni-wards-1992",
+   "name": "Wards 1992",
+   "subject": "historic-and-printed-maps",
+   "scope": "Northern Ireland",
+   "arrangement": "set",
+   "kind": "Historic",
+   "members": [
+    "wards-1993-wards92-antrim-raster",
+    "wards-1993-wards92-ards-raster",
+    "wards-1993-wards92-armagh-raster",
+    "wards-1993-wards92-ballymena-raster",
+    "wards-1993-wards92-ballymoney-raster",
+    "wards-1993-wards92-banbridge-raster",
+    "wards-1993-wards92-belfast-1-raster",
+    "wards-1993-wards92-belfast-2-raster",
+    "wards-1993-wards92-belfast-3-raster",
+    "wards-1993-wards92-belfast-4-raster",
+    "wards-1993-wards92-belfast-5-raster",
+    "wards-1993-wards92-belfast-6-raster",
+    "wards-1993-wards92-carrickfergus-raster",
+    "wards-1993-wards92-castlereagh-1-raster",
+    "wards-1993-wards92-castlereagh-2-raster",
+    "wards-1993-wards92-castlereagh-3-raster",
+    "wards-1993-wards92-coleraine-raster",
+    "wards-1993-wards92-cookstown-raster",
+    "wards-1993-wards92-craigavon-raster",
+    "wards-1993-wards92-derry-raster",
+    "wards-1993-wards92-down-raster",
+    "wards-1993-wards92-dungannon-raster",
+    "wards-1993-wards92-fermanagh-1-raster",
+    "wards-1993-wards92-fermanagh-2-raster",
+    "wards-1993-wards92-fermanagh-3-enniskillen-raster",
+    "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
+    "wards-1993-wards92-larne-raster",
+    "wards-1993-wards92-limavady-raster",
+    "wards-1993-wards92-lisburn-raster",
+    "wards-1993-wards92-magherafelt-raster",
+    "wards-1993-wards92-moyle-raster",
+    "wards-1993-wards92-newry-mourne-1-raster",
+    "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
+    "wards-1993-wards92-newry-mourne-2-newry-raster",
+    "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
+    "wards-1993-wards92-newtownabbey-raster",
+    "wards-1993-wards92-north-down-raster",
+    "wards-1993-wards92-omagh-raster",
+    "wards-1993-wards92-strabane-raster"
+   ],
+   "labels": {
+    "wards-1993-wards92-antrim-raster": "Antrim",
+    "wards-1993-wards92-ards-raster": "Ards",
+    "wards-1993-wards92-armagh-raster": "Armagh",
+    "wards-1993-wards92-ballymena-raster": "Ballymena",
+    "wards-1993-wards92-ballymoney-raster": "Ballymoney",
+    "wards-1993-wards92-banbridge-raster": "Banbridge",
+    "wards-1993-wards92-belfast-1-raster": "Belfast (Sheet 1)",
+    "wards-1993-wards92-belfast-2-raster": "Belfast (Sheet 2)",
+    "wards-1993-wards92-belfast-3-raster": "Belfast (Sheet 3)",
+    "wards-1993-wards92-belfast-4-raster": "Belfast (Sheet 4)",
+    "wards-1993-wards92-belfast-5-raster": "Belfast (Sheet 5)",
+    "wards-1993-wards92-belfast-6-raster": "Belfast (Sheet 6)",
+    "wards-1993-wards92-carrickfergus-raster": "Carrickfergus",
+    "wards-1993-wards92-castlereagh-1-raster": "Castlereagh (Sheet 1)",
+    "wards-1993-wards92-castlereagh-2-raster": "Castlereagh (Sheet 2)",
+    "wards-1993-wards92-castlereagh-3-raster": "Castlereagh (Sheet 3)",
+    "wards-1993-wards92-coleraine-raster": "Coleraine",
+    "wards-1993-wards92-cookstown-raster": "Cookstown",
+    "wards-1993-wards92-craigavon-raster": "Craigavon",
+    "wards-1993-wards92-derry-raster": "Derry",
+    "wards-1993-wards92-down-raster": "Down",
+    "wards-1993-wards92-dungannon-raster": "Dungannon",
+    "wards-1993-wards92-fermanagh-1-raster": "Fermanagh (Sheet 1)",
+    "wards-1993-wards92-fermanagh-2-raster": "Fermanagh (Sheet 2)",
+    "wards-1993-wards92-fermanagh-3-enniskillen-raster": "Fermanagh (Sheet 3, Enniskillen)",
+    "wards-1993-wards92-fermanagh-3-lisnaskea-raster": "Fermanagh (Sheet 3, Lisnaskea)",
+    "wards-1993-wards92-larne-raster": "Larne",
+    "wards-1993-wards92-limavady-raster": "Limavady",
+    "wards-1993-wards92-lisburn-raster": "Lisburn",
+    "wards-1993-wards92-magherafelt-raster": "Magherafelt",
+    "wards-1993-wards92-moyle-raster": "Moyle",
+    "wards-1993-wards92-newry-mourne-1-raster": "Newry & Mourne (Sheet 1)",
+    "wards-1993-wards92-newry-mourne-2-kilkeel-raster": "Newry & Mourne (Sheet 2, Kilkeel)",
+    "wards-1993-wards92-newry-mourne-2-newry-raster": "Newry & Mourne (Sheet 2, Newry)",
+    "wards-1993-wards92-newry-mourne-2-warrenpoint-raster": "Newry & Mourne (Sheet 2, Warrenpoint)",
+    "wards-1993-wards92-newtownabbey-raster": "Newtownabbey",
+    "wards-1993-wards92-north-down-raster": "North Down",
+    "wards-1993-wards92-omagh-raster": "Omagh",
+    "wards-1993-wards92-strabane-raster": "Strabane"
+   }
+  },
+  {
+   "id": "historic-and-printed-maps-osni-deas-1992",
+   "name": "District Electoral Areas 1992",
+   "subject": "historic-and-printed-maps",
+   "scope": "Northern Ireland",
+   "arrangement": "set",
+   "kind": "Historic",
+   "members": [
+    "deas-1993-deas92-map1-northern-raster",
+    "deas-1993-deas92-map2-western-raster",
+    "deas-1993-deas92-map3-greater-belfast-raster",
+    "deas-1993-deas92-map4-south-eastern-raster"
+   ],
+   "labels": {
+    "deas-1993-deas92-map1-northern-raster": "Map 1: Northern Area",
+    "deas-1993-deas92-map2-western-raster": "Map 2: Western Area",
+    "deas-1993-deas92-map3-greater-belfast-raster": "Map 3: Greater Belfast Area",
+    "deas-1993-deas92-map4-south-eastern-raster": "Map 4: South Eastern Area"
    }
   },
   {
@@ -9919,6 +10032,226 @@
    "maps": 772,
    "sha256": "65482c9955e5cd067cd798d8534cc9a871d578fc676b4c96f694a0e5b4dea863",
    "by": "Scott Moore (approved in the app, 28 Dec 2026: \"I approve\", to: \"17. \"Most common\" and \"Average\" maps. 772 maps, 801 files (206 MB) and three short notes. I recommend: approving them as their own update.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-antrim-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-ards-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-armagh-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-ballymena-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-ballymoney-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-banbridge-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-belfast-1-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-belfast-2-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-belfast-3-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-belfast-4-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-belfast-5-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-belfast-6-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-carrickfergus-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-castlereagh-1-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-castlereagh-2-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-castlereagh-3-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-coleraine-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-cookstown-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-craigavon-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-derry-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-down-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-dungannon-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-fermanagh-1-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-fermanagh-2-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-larne-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-limavady-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-lisburn-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-magherafelt-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-moyle-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-newry-mourne-1-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-newry-mourne-2-newry-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-newtownabbey-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-north-down-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-omagh-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "wards-1993-wards92-strabane-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "deas-1993-deas92-map1-northern-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "deas-1993-deas92-map2-western-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "deas-1993-deas92-map3-greater-belfast-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "deas-1993-deas92-map4-south-eastern-raster",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "elb-1973",
+   "by": "Scott Moore (approved 28 Dec 2026, item 27 of the list of questions: \"I approve in full, don't wait til after the launch or anything, just do it.\")",
    "date": "2026-12-28"
   }
  ],
