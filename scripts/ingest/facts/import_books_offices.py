@@ -48,6 +48,10 @@ otherwise it is the note, and startBy is the year of the book. Its "dated" rows 
 --set church-of-ireland-bishops-1923 (w81-bishops): bishops of the Church of Ireland in Thom's Irish Who's Who (1923), by the rules of catholic-bishops; an
 election to the see is a start. Its "dated" rows give two terms of dib-bishops an end. Run it after dib-bishops.
 
+--set dib-bishops-ends (w82-bishops): the ends that the Dictionary of Irish Biography (2009) prints for terms of bishops the site has from dib-bishops and
+catholic-bishops: a death while the entry shows the man still in the see, a resignation, a deprivation, a move to another see. Never the start of the
+next man. Its rows (data/facts/dib-bishops-ends.json) are "dated" rows only. Run it after both.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
@@ -63,7 +67,8 @@ Inputs (outside the repository):
              for belfast-gazette data/facts/belfast-gazette-offices.json, with its notices and the terms it dates;
              for drogheda-articles data/facts/drogheda-articles-offices.json, for haydn-bishops data/facts/haydn-bishops-offices.json,
              for catholic-bishops data/facts/catholic-bishops-offices.json,
-             for church-of-ireland-bishops-1923 data/facts/church-of-ireland-bishops-1923-offices.json
+             for church-of-ireland-bishops-1923 data/facts/church-of-ireland-bishops-1923-offices.json,
+             for dib-bishops-ends data/facts/dib-bishops-ends.json
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -229,6 +234,8 @@ SETS = {
             'only his earlier sees are taken from it. Written by scripts/ingest/facts/import_books_offices.py --set church-of-ireland-bishops-1923 from '
             'data/facts/church-of-ireland-bishops-1923-offices.json (w81-bishops).'),
     },
+    # Only "dated" rows: no office, no person and no file of its own.
+    'dib-bishops-ends': {'out': None, 'register': None, 'ids': (0, -1), 'tag': '@w82-dib-bishops-ends'},
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
 SETTLED_PERSONS = {
@@ -257,13 +264,13 @@ def fail(message):
 
 def held_ids(books):
     """key -> id of everyone the other sets have registered."""
-    return {k: v for other in SETS.values() if other is not books and os.path.exists(other['register']) for k, v in load(other['register'])['persons'].items()}
+    return {k: v for other in SETS.values() if other is not books and other['register'] and os.path.exists(other['register']) for k, v in load(other['register'])['persons'].items()}
 
 
 def register(persons, add, books):
     """The id of each person of the rows, from the committed register of the set."""
     path, (first, last) = books['register'], books['ids']
-    ids = load(path)['persons'] if os.path.exists(path) else {}
+    ids = load(path)['persons'] if path and os.path.exists(path) else {}
     new = [p['key'] for p in persons if p['key'] not in ids]
     if new and not add:
         fail(f'{len(new)} people are not in the register, the first {new[0]!r}: run with --register')
@@ -349,11 +356,13 @@ def date_held_terms(rows, tag, write):
         if r.get('end'):
             if t.get('end') not in (None, r['end']):
                 fail(f"{r['id']}: the term has another end ({t['end']})")
-            t = {**t, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
-        if r.get('stillInPostOn'):
-            if t.get('end'):
-                fail(f"{r['id']}: the term has an end ({t['end']})")
+            if t.get('stillInPostOn') and t['stillInPostOn'] > r['end']:
+                fail(f"{r['id']}: still in post on {t['stillInPostOn']}, after the end {r['end']}")
+            t = {**{k: v for k, v in t.items() if k != 'stillInPostOn'}, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
+        if r.get('stillInPostOn') and not t.get('end'):   # a later set may have given the term its end
             t = {**t, 'stillInPostOn': r['stillInPostOn']}
+        elif r.get('stillInPostOn') and t['end'] < r['stillInPostOn']:
+            fail(f"{r['id']}: the term has an end ({t['end']})")
         mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
         t = {**t, 'citations': [c for c in t['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine}
         doc['tenures'][found[0]] = t
@@ -410,7 +419,7 @@ def main():
 
     taken = set()
     for f in sorted(os.listdir(TENURES_DIR)):
-        if f.endswith('.json') and f != os.path.basename(books['out']):
+        if f.endswith('.json') and f != os.path.basename(books['out'] or ''):
             taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
     tenures = []
     joined = joined_since()
@@ -451,7 +460,7 @@ def main():
     cite_honours(rows.get('honours'), notice, tag, a.write)
     print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered"
           + (f", {len(rows['dated'])} terms of other steps dated or cited" if rows.get('dated') else ''))
-    if not a.write:
+    if not a.write or not books['out']:
         return
     dump(books['out'], {'schemaVersion': 1, 'description': books['description'], 'tenures': tenures})
     dump(OFFICES_FILE, off)

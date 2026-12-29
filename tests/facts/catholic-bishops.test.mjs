@@ -32,7 +32,7 @@ test('every term has its page, and an end a source prints or the last year a boo
   for (const t of tenures) {
     assert.ok(Boolean(t.end) !== Boolean(t.stillInPostOn), t.id);
     assert.ok((t.end || t.stillInPostOn).slice(0, 4) >= (t.start || t.startBy).slice(0, 4), t.id);
-    assert.ok(t.citations.every((c) => c.page && /^https:\/\/(archive\.org\/details|askaboutireland\.ie)\//.test(c.url)), t.id);
+    assert.ok(t.citations.filter((c) => !c.fact.endsWith('@w82-dib-bishops-ends')).every((c) => c.page && /^https:\/\/(archive\.org\/details|askaboutireland\.ie)\//.test(c.url)), t.id);
   }
 });
 
@@ -86,7 +86,7 @@ test('fifteen terms of the Dictionary of Irish Biography have a last year in pos
     assert.equal(t.id.split(':')[2].replace('by-', ''), t.start || t.startBy, t.id);
     assert.ok(Boolean(t.end) !== Boolean(t.stillInPostOn), t.id);
   }
-  assert.deepEqual(given.filter((t) => t.end).map((t) => `${nameOf.get(t.personId)} ${span(t)} ${t.ended}`), ['John Cantwell by 1830-09-21 to 1866 died']);
+  assert.deepEqual(given.filter((t) => t.end && !t.citations.some((c) => String(c.fact).endsWith('@w82-dib-bishops-ends'))).map((t) => `${nameOf.get(t.personId)} ${span(t)} ${t.ended}`), ['John Cantwell by 1830-09-21 to 1866 died']);
 });
 
 test('every see both churches had a bishop of joins the offices of both, whichever way the title unites it', () => {

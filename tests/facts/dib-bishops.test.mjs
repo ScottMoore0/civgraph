@@ -57,7 +57,7 @@ test('a move from see to see, a change of church, and three sees held at once', 
   assert.deepEqual(of('John George de la Poer Beresford'), [
     ['church-of-ireland-bishop-cork-and-ross', '1805-02-20', '1807-08-10'], ['church-of-ireland-bishop-raphoe', '1807-08-10', '1819-09-25'],
     ['church-of-ireland-bishop-clogher', '1819-09-25', '1820-04-21'], ['church-of-ireland-archbishop-dublin-and-glendalough', '1820-04-21', '1822-06-17'],
-    ['church-of-ireland-archbishop-armagh', '1822-06-17', null]]);
+    ['church-of-ireland-archbishop-armagh', '1822-06-17', '1862-07-18']]);
   assert.deepEqual(of('Miler Magrath').map((r) => r[0]), ['catholic-bishop-down-and-connor', 'church-of-ireland-bishop-clogher', 'church-of-ireland-archbishop-cashel']);
   assert.equal(of('George Montgomery').filter((r) => r[1] === '1605-02-15').length, 3);
 });
