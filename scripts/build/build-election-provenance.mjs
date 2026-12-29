@@ -51,6 +51,7 @@ import { creditsFromLedger, withCredit } from '../lib/credited-sources.mjs';
 import { figureStatements } from '../lib/figure-statements.mjs';
 import { best, onlyElectorate, ordered, statusOf } from '../lib/provenance-order.mjs';
 import { ownSources } from '../lib/provenance-own-sources.mjs';
+import { withOwnLink } from '../lib/provenance-own-links.mjs';
 
 const ELECTIONS = path.join('data', 'elections-source', 'data', 'elections');
 const REVIEW = path.join('data', 'review-inputs', 'wikipedia-cited-sources', 'contest-sources.json');
@@ -83,6 +84,8 @@ const LEGISLATION = path.join('data', 'elections', 'legislation-citations.json')
 // Links the link review found dead, each with the copy to show instead (scripts/build/build-dead-links.mjs):
 // a citation of one is marked urlDead and carries that copy as its archiveUrl.
 const DEAD_LINKS = path.join('data', 'database', 'dead-links.json');
+// The newspaper archives' codes for their papers: which archive address is the page a source names.
+const ARCHIVE_PAPERS = path.join('data', 'elections', 'newspaper-archive-papers.json');
 // The corrections found by checking contests against a named source (applySourceCheckedFixes in the
 // election manifest lays them over the imported files): each record's source, and its additional
 // sources, become citations of the contest it corrects (Elections review of 28 Nov 2026, C1). A
@@ -943,6 +946,7 @@ function build() {
   const ballotPapers = ballotPaperLayer();
   const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
   const statements = figureStatements();
+  const papers = /** @type {import('../lib/provenance-own-links.mjs').ArchivePapers} */ (readJson(ARCHIVE_PAPERS));
   /** The source shown with each contest, by its file. @type {Map<string, Source>} */
   const shown = new Map();
   const contests = disk.map((c) => {
@@ -1000,7 +1004,8 @@ function build() {
     }
     const status = statusOf(sources);
     // Anything checked outranks anything not, but a source of the electorate alone follows the source of the votes.
-    sources.splice(0, sources.length, ...ordered(sources));
+    // Its own source takes its link last, so that a row which already has the link stays as it is.
+    sources.splice(0, sources.length, ...ordered(withOwnLink(sources, c.printed, papers)));
     // Which of them each figure came from, where the record proves it. For the record only: the shards
     // the pages read do not carry it.
     const figures = statements.statement(c.file, c.doc, sources);
