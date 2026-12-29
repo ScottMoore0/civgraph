@@ -1552,6 +1552,12 @@ export class CatalogueNext {
     // A link to a map since taken out of its row opens the map that replaced it there.
     const gone = view === 'series' && rest[0] ? this.data?.mapLinks?.[rest[0]] : null;
     if (gone?.map && gone.series === id) return `series/${id}/${gone.map}`;
+    // A link to a map since moved to another row (a scanned sheet, once a part of its ward map)
+    // opens it there.
+    const now = view === 'series' && rest[0] && this.data?.maps?.[rest[0]]?.kind !== 'statistic' ? this.seriesOfMap?.get(rest[0]) : '';
+    /** @param {string} row */
+    const has = (row) => Boolean(this.seriesById?.get(row)?.members.some((m) => m.id === rest[0]));
+    if (now && now !== id && has(now) && !has(id)) return `series/${now}/${rest[0]}`;
     if (view === 'subject' && !this.subjectById?.has(id)) return 'maps';
     return route;
   }

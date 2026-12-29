@@ -29,7 +29,7 @@ const CHECK = process.argv.includes('--check');
 /**
  * @typedef {{ label?: unknown, url?: unknown, note?: unknown }} Reference
  * @typedef {{ fgb?: unknown }} MapFiles
- * @typedef {import('../lib/map-licence.mjs').MapRightsFields & { id: string, name?: unknown, slug?: unknown, hidden?: unknown, provider?: unknown, references?: Reference[], files?: MapFiles, variants?: Array<{ id?: unknown, label?: unknown, files?: MapFiles }> }} CatalogueMap
+ * @typedef {import('../lib/map-licence.mjs').MapRightsFields & { id: string, name?: unknown, slug?: unknown, hidden?: unknown, provider?: unknown, references?: Reference[], downloads?: Array<{ url?: unknown, whole?: unknown }>, files?: MapFiles, variants?: Array<{ id?: unknown, label?: unknown, files?: MapFiles }> }} CatalogueMap
  */
 
 /** @param {unknown} value @returns {string} */
@@ -87,6 +87,8 @@ export function licenceNotes(maps) {
     if (map.hidden === true) continue;
     const name = text(map.name) || map.id;
     add(map.files?.fgb, map, name);
+    // The file of the whole map, where the map is drawn from a file per province.
+    for (const d of Array.isArray(map.downloads) ? map.downloads : []) if (d?.whole) add(d.url, map, name);
     for (const v of map.variants || []) add(v.files?.fgb, map, `${name}: ${text(v.label) || text(v.id)}`);
   }
   return notes;

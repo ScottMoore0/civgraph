@@ -130,3 +130,25 @@ test('Buncrana, Bundoran and Howth were divided in anticipation of their urban d
     for (const map of [id, before]) assert.equal(/** @type {{ description: string }} */ (records.get(map)).description, about[map].text.join(' '), map);
   }
 });
+
+test('the scanned OSNI sheets are maps of their own under Scanned, not parts of the maps of wards and district electoral areas, and keep their addresses (Phelim Birch; approved by the owner, 28 Dec 2026)', () => {
+  /** @type {Array<{ id: string, hidden?: boolean, provider?: string[], references?: { url?: string }[], variants?: { id: string }[] }>} */
+  const records = readJson('data/database/maps.json').maps;
+  const byId = new Map(records.map((m) => [m.id, m]));
+  /** @type {Array<{ id: string, subject: string, kind: string, members: { id: string }[] }>} */
+  const series = catalogue.series;
+  for (const [row, parent, count] of /** @type {const} */ ([['historic-and-printed-maps-osni-wards-1992', 'wards-1993', 39], ['historic-and-printed-maps-osni-deas-1992', 'deas-1993', 4]])) {
+    const sheets = series.find((s) => s.id === row);
+    assert.equal(sheets?.kind, 'Historic', row);
+    assert.equal(sheets.members.length, count, row);
+    assert.deepEqual((byId.get(parent)?.variants || []).filter((v) => v.id.endsWith('-raster')), [], parent);
+    for (const { id } of sheets.members) {
+      const record = byId.get(id);
+      // The old ids: a link to the sheet (#detail=<id>) or its picture (#layers=<id>-image) still opens it.
+      assert.ok(id.startsWith(`${parent}-`) && record && !record.hidden, id);
+      assert.ok(layers.some((l) => l.id === `${id}-image`), id);
+      assert.deepEqual(record.provider, ['Land & Property Services (OSNI)'], id);
+      assert.match(String(record.references?.[0]?.url), /^https:\/\/archive\.org\/details\/admin/, id);
+    }
+  }
+});

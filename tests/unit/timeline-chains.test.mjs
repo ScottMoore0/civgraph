@@ -54,7 +54,7 @@ test('the 1915 counties are not joined to the Administrative Areas, nor the CSO 
   assert.ok(!chains.get('local-govt')?.includes('counties-county-boroughs-1915'));
   assert.ok(!chains.get('roi-electoral-divisions')?.some((id) => ['eds-2006', 'eds-2022'].includes(id)));
   assert.deepEqual(chains.get('cso-electoral-divisions'), ['eds-2022', 'eds-2006']);
-  assert.deepEqual(chains.get('ni-elbs'), ['elb-1993', 'elb-1984']);
+  assert.deepEqual(chains.get('ni-elbs'), ['elb-1993', 'elb-1984', 'elb-1973']);
 });
 
 test('the coastline from the OSNI orthophotos is a timeline of 13 years, on the slider and in the render copy', () => {

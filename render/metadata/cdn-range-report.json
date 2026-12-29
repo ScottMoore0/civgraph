@@ -1,31 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T16:15:35.601Z",
+  "generatedAt": "2026-12-28T19:07:23.172Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 999,
-    "ok": 999,
+    "assets": 1000,
+    "ok": 1000,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "eds-leinster-1910-vector",
-      "eds-leinster-1919-vector",
-      "eds-leinster-1931-vector",
-      "eds-leinster-1936-vector",
-      "eds-leinster-1941-vector",
-      "eds-leinster-1942-vector",
-      "eds-leinster-1943-vector",
-      "eds-leinster-1946-vector",
-      "eds-leinster-1949-vector",
-      "eds-leinster-1953-vector",
-      "eds-leinster-1954-vector",
-      "eds-leinster-1957-vector",
-      "eds-leinster-1963-vector",
-      "eds-munster-1957-vector"
+      "elb-1973-vector"
     ],
-    "checked": 14
+    "checked": 1
   },
   "results": [
     {
@@ -13264,6 +13251,20 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-27T19:15:56.109Z"
+    },
+    {
+      "layerId": "elb-1973-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/625215",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-28T19:07:22.537Z"
     }
   ]
 }

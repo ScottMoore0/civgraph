@@ -28,7 +28,7 @@
  * are drawn along it, dark where they cross the features. Their outlines are
  * assets/map/context-loughs.json, built by scripts/build/svg-context-loughs.py.
  */
-import dataService, { resolveMapDownloadUrl } from '../src/data-service.js';
+import dataService, { resolveMapDownloadUrl, wholeMapFile } from '../src/data-service.js';
 import { compositeChildIds } from '../src/map-relations.mjs';
 import { SITE } from '../../config/src/config.js';
 import { siteNumber } from '../../core/src/format.js';
@@ -366,7 +366,8 @@ export function resolveVectorSourceUrl(mapConfig, getMapById) {
     typeof mapConfig.files === 'object' && mapConfig.files ? /** @type {{ fgb?: unknown }} */ (mapConfig.files).fgb : null,
     /** @type {{ fgb?: unknown } | undefined} */ (mapConfig.downloads)?.fgb,
     mapConfig.sourceFile,
-    resolveMapDownloadUrl(mapConfig, getMapById)
+    // A map of a file per province is drawn from those files, each with its own name field.
+    wholeMapFile(mapConfig) ? null : resolveMapDownloadUrl(mapConfig, getMapById)
   ].filter((value) => typeof value === 'string' && /\.fgb(\?|$)/i.test(value)));
   /** @param {string} value */
   const ownHost = (value) => /^https:\/\/data\.civgraph\.net\//i.test(value) || value.startsWith('/') || !/^[a-z]+:/i.test(value);
