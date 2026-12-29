@@ -32,6 +32,7 @@ test('every term is cited to a page of the report, with the date it prints or th
 
 test('people the report alone names are registered in their block; the others are joined with the evidence', () => {
   assert.deepEqual(Object.values(register), Array.from({ length: 421 }, (_, i) => String(955001 + i)));
+  assert.equal(rows.persons.length, 386, 'the numbers of the 35 people the owner joined to others on 29 Dec 2026 stay in the register, unused');
   for (const t of tenures) {
     if (+t.personId >= 955001 && +t.personId <= 955999) assert.ok(nameOf(t.personId), t.personId);
     else assert.ok(t.matchedBy.length > 40, `${t.id}: ${t.matchedBy}`);
@@ -39,13 +40,13 @@ test('people the report alone names are registered in their block; the others ar
 });
 
 test('the doubtful pairs stay apart: two of the name each', () => {
-  for (const [a, b] of [['931858', '932299'], ['931852', '932300'], ['932983', '932301'], ['931572', '932287']]) {
+  for (const [a, b] of [['932983', '932301'], ['931572', '932287']]) {
     assert.ok(nameOf(a) && nameOf(b), `${a} ${b}`);
   }
 });
 
 test('nobody is entered by a title of rank or a surname alone', () => {
-  for (const id of Object.values(register)) assert.match(nameOf(id), /^\S+ .*\S/, id);
+  for (const p of rows.persons) assert.match(nameOf(register[p.key]), /^\S+ .*\S/, p.key);
   for (const p of rows.persons) assert.doesNotMatch(p.name, /^(the |Lord |Mr\.? \S+$|General \S+$|Colonel \S+$)/i, p.name);
 });
 
@@ -61,19 +62,41 @@ test('a new office is named as the site names its others, and every body of the 
 test('three terms the directory of 1820 only showed now have the years the report prints', () => {
   const by = new Map(readJson('data/offices/tenures/council-directories.json').tenures.map((t) => [`${t.officeId} ${t.personId}`, t]));
   assert.equal(by.get('alderman-dublin-corporation 919649').start, '1818');
-  assert.equal(by.get('alderman-dublin-corporation 919650').start, '1800');
+  assert.equal(by.get('alderman-dublin-corporation 931847').start, '1800');
   const { start, end } = by.get('sovereign-athlone 919654');
   assert.deepEqual([start, end], ['1816', '1826']);
 });
 
-test('no join crosses from Parliament or another corporation: eleven likely ones are people of their own until the owner decides', () => {
-  const candidates = new Set(readJson('data/elections/persons/person_registry.json').entities.filter((/** @type {any} */ e) => e.keyedBy !== 'registered').map((/** @type {any} */ e) => String(e.personId)));
-  const across = [...new Set(tenures.map((t) => t.personId))].filter((id) => candidates.has(id));
-  // John Claudius Beresford was Lord Mayor of Dublin on the site before the report was read
-  assert.deepEqual(across, ['125480']);
-  for (const [id, office] of Object.entries({ 955411: 'recorder-of-dublin', 955412: 'alderman-dublin-corporation', 955413: 'recorder-of-londonderry', 955414: 'alderman-londonderry-corporation', 955415: 'councillor-londonderry-corporation',
-    955416: 'councillor-coleraine-corporation', 955417: 'councillor-coleraine-corporation', 955418: 'councillor-coleraine-corporation', 955419: 'councillor-enniskillen-corporation', 955420: 'councillor-sligo-corporation', 955421: 'councillor-sligo-corporation' })) {
-    assert.ok(tenures.some((t) => t.personId === id && t.officeId === office), `${id} ${office}`);
+test('the owner\'s 41 joins of 29 Dec 2026: each man has one number, and his old one is nobody', () => {
+  // site number: the report's own number, retired
+  const site = { 123833: [955411], 125407: [955412], 125393: [955413, 955417], 123776: [955414], 125209: [955415], 125383: [955416], 124364: [955357], 125854: [955401], 125548: [955089], 126451: [955080],
+    123895: [955419], 125666: [955420], 124119: [955421], 125582: [955336], 125388: [955337], 126304: [955403], 126019: [955165], 125596: [955388], 125743: [955341], 125715: [955340],
+    125573: [955354], 125664: [955016], 125703: [955150], 124766: [955070], 125471: [955074], 124232: [955182], 124714: [955183], 123958: [955358], 159273: [955355], 125885: [955374], 930075: [955372],
+    955350: [955381], 955201: [955418], 955161: [955155] };
+  const merged = { 124364: 930070, 931858: 932299, 931852: 932300, 931847: 919650, 919649: 932295 };
+  assert.equal(Object.values(site).flat().length + Object.keys(merged).length + 1, 41, 'Hill in Londonderry and in Coleraine is one join more, and follows from his two');
+  const entities = new Set(readJson('data/elections/persons/person_registry.json').entities.map((/** @type {any} */ e) => String(e.personId)));
+  const all = fs.readdirSync(path.join(ROOT, 'data/offices/tenures')).filter((f) => f.endsWith('.json')).flatMap((f) => readJson(`data/offices/tenures/${f}`).tenures);
+  const holders = new Set(all.map((t) => t.personId));
+  for (const [keep, gone] of [...Object.entries(site).flatMap(([k, v]) => v.map((x) => [k, x])), ...Object.entries(merged)]) {
+    assert.ok(holders.has(String(keep)) && (nameOf(String(keep)) || entities.has(String(keep))), `${keep}`);
+    assert.ok(!holders.has(String(gone)) && !nameOf(String(gone)), `${gone} is still someone`);
+  }
+  const listed = fs.readFileSync(path.join(ROOT, 'data/elections/persons/person_id_confirmed_merges.csv'), 'utf8');
+  for (const [keep, gone] of Object.entries(merged)) assert.match(listed, new RegExp(`^${keep},${gone},`, 'm'));
+  assert.equal(nameOf('955161'), 'Hon. and Rev. George Theobald Bourke');
+  assert.deepEqual(tenures.filter((t) => t.personId === '125393').map((t) => t.officeId).sort(), ['councillor-coleraine-corporation', 'councillor-londonderry-corporation', 'recorder-of-londonderry']);
+});
+
+test('the 17 pairs the owner keeps apart are on record, and nobody joins them', () => {
+  const pairs = [...fs.readFileSync(path.join(ROOT, 'data/elections/persons/person_id_kept_apart.csv'), 'utf8').matchAll(/^p(\d+),p(\d+),[^\n]*w69-municipal-1835; the owner, 29 Dec 2026, item 20/gm)].map((m) => [m[1], m[2]]);
+  assert.equal(pairs.length, 17);
+  const joined = new Set([...fs.readFileSync(path.join(ROOT, 'data/elections/persons/person_id_confirmed_merges.csv'), 'utf8').matchAll(/^(\d+),(\d+),/gm)].flatMap((m) => [`${m[1]} ${m[2]}`, `${m[2]} ${m[1]}`]));
+  const entities = new Set(readJson('data/elections/persons/person_registry.json').entities.map((/** @type {any} */ e) => String(e.personId)));
+  const someone = (/** @type {string} */ id) => Boolean(nameOf(id)) || entities.has(id);
+  for (const [a, b] of pairs) {
+    assert.ok(a !== b && someone(a) && someone(b), `${a} ${b}`);
+    assert.ok(!joined.has(`${a} ${b}`), `${a} ${b} are joined`);
   }
 });
 
@@ -83,13 +106,13 @@ test('the mayors of Londonderry follow one another, 1811 to 1833, as the account
     'Sir John Maginniss 1821-02-02', 'John Dysart 1822', 'John Rea 1824-02-14', 'Richard Young 1826', 'Conolly Skipton 1828', 'John Dysart 1830', 'Richard Young 1831', 'George Hill 1832-11-02']);
 });
 
-test('Part I, pp. 445-800: three sovereigns of Belfast are joined to the burgesses of their names; two fathers and sons, and two William Pennefathers, stay apart', () => {
+test('Part I, pp. 445-800: sovereigns of Belfast are joined to the burgesses of their names; two fathers and sons, and two William Pennefathers, stay apart', () => {
   const pages = tenures.filter((t) => t.citations.some((c) => / Part I \(1835\)/.test(c.title) && +c.page >= 445 && +c.page <= 800));
   assert.equal(pages.length, 115);
   const by = (/** @type {string} */ id) => pages.filter((t) => t.personId === id).length;
-  const joined = { 930070: 1, 930075: 2, 930078: 1 };
+  const joined = { 930075: 3, 930078: 1 };
   for (const [id, n] of Object.entries(joined)) assert.equal(by(id), n, id);
-  assert.deepEqual([...new Set(pages.map((t) => t.personId))].filter((id) => +id < 955001 || +id > 955999).sort(), Object.keys(joined).sort());
+  assert.deepEqual([...new Set(pages.map((t) => t.personId))].filter((id) => +id >= 900000 && (+id < 955001 || +id > 955999)).sort(), Object.keys(joined).sort());
   const held = (/** @type {string} */ office, /** @type {string} */ name) => new Set(pages.filter((t) => t.officeId === office && nameOf(t.personId) === name).map((t) => t.personId)).size;
   assert.equal(pages.some((t) => /ardee/.test(t.officeId)), false, 'the officers of Ardee come from the corporation’s own minutes');
   assert.equal(held('alderman-cashel-corporation', 'William Pennefather'), 2);

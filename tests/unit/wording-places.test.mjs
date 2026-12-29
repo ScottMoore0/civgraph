@@ -17,11 +17,14 @@ test('each kind reads its words, several a line each; a missing place is null, a
   assert.match(String(textAt('table-forms:town-councils:towns.*.periods.*.years')), /^\{n\} to \{n\} or later$/m);
   assert.equal(textAt('election-body:ireland-local-towns:title'), '{year} Irish town council elections');
   assert.equal(textAt('office-name:green-ni-leader'), 'Leader in Northern Ireland, Green Party');
+  assert.equal(textAt('institution-name:ballyshannon-corporation'), 'Ballyshannon Corporation (before 1841)');
+  assert.equal(textAt('tenure-title:municipal-corporations-1835:Deputy Sovereign'), 'Deputy Sovereign');
+  assert.equal(textAt('page-heading:boroughs-1835:fethard-wexford'), 'Fethard (Wexford)');
   assert.equal(textAt('contest-note:ireland-local-towns/1994-06-09/sligo-no-1-sligo-corporation:Spoilt votes'), '78 for the whole council, p. 110');
   assert.match(String(textAt('contest-source-forms:ireland-local-towns')), /^the members elected$/m);
   assert.match(String(textAt('fix-source-forms:w65-council-gaps-2026-12-24')), /^electorate \{n\}$/m);
   assert.match(String(textAt('person-fact:relations:w65-nealon')), /^brother$/m);
-  for (const place of ['page-meta:none:title', 'table-text:none:a', 'office-name:none', 'tenure-text:none:note', 'contest-note:none:Counts', 'fix-source-forms:none']) assert.equal(textAt(place), null, place);
+  for (const place of ['page-meta:none:title', 'table-text:none:a', 'office-name:none', 'institution-name:none', 'tenure-title:municipal-corporations-1835:none', 'page-heading:boroughs-1835:none', 'tenure-text:none:note', 'contest-note:none:Counts', 'fix-source-forms:none']) assert.equal(textAt(place), null, place);
   assert.equal(textAt('i18n:a'), undefined);
 });
 

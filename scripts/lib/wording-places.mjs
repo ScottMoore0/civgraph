@@ -57,6 +57,10 @@ export function wordingPlaces(root) {
       const m = field === 'title' ? /<title>([^<]*)<\/title>/.exec(html) : new RegExp(`<meta name="${field}" content="([^"]*)">`).exec(html);
       return m?.[1] ?? null;
     },
+    'page-heading': ([page, id]) => {
+      const file = path.join(root, 'site/pages', `${page}.html`);
+      return existsSync(file) ? new RegExp(`<h2 id="${id}">([^<]*)</h2>`).exec(readFileSync(file, 'utf8'))?.[1] ?? null : null;
+    },
     'table-text': ([file, at]) => lines(valuesAt(json(`data/tables/${file}.json`), String(at).split('.'))),
     'table-forms': ([file, at]) => lines(valuesAt(json(`data/tables/${file}.json`), String(at).split('.')).map(form)),
     'body-facts': ([at]) => lines(valuesAt(json('data/offices/body-facts.json')?.facts, ['*', ...String(at).split('.')]).map(form)),
@@ -65,6 +69,8 @@ export function wordingPlaces(root) {
       return typeof body?.[String(field)] === 'string' ? body[String(field)] : null;
     },
     'office-name': ([id]) => json('data/offices/offices.json')?.offices?.find((/** @type {{ id: string }} */ o) => o.id === id)?.name ?? null,
+    'institution-name': ([id]) => json('data/offices/offices.json')?.institutions?.find((/** @type {{ id: string }} */ i) => i.id === id)?.name ?? null,
+    'tenure-title': ([file, ...words]) => json(`data/offices/tenures/${file}.json`)?.tenures?.find((/** @type {{ note?: string }} */ t) => t.note === words.join(':'))?.note ?? null,
     'tenure-text': ([file, field]) => lines((json(`data/offices/tenures/${file}.json`)?.tenures || []).flatMap((/** @type {any} */ t) => [t, ...(t.citations || [])].map((x) => x[String(field)]).filter(Boolean))),
     'person-fact': ([file, batch]) => lines(Object.values(json(`data/elections/persons/reference-${file}.json`)?.people || {}).flat()
       .filter((/** @type {any} */ f) => String(f.source?.fact || '').endsWith(`@${batch}`)).map((/** @type {any} */ f) => String(f.value))),
