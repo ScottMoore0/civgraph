@@ -19,11 +19,12 @@ const own = (t) => +t.personId >= 967001 && +t.personId <= 967999;
 const at = (office, year) => tenures.filter((t) => t.officeId === office && +t.startBy <= year && +(t.stillInPostOn ?? t.startBy) >= year).map((t) => t.personId);
 
 test('every term is a man in post in the year of a list: no start or end is claimed, and each list is cited', () => {
-  assert.equal(tenures.length, 638);
+  assert.equal(tenures.length, 658);
   for (const t of tenures) {
     assert.ok(!t.start && !t.end && /^\d{4}$/.test(t.startBy), t.id);
     // the sheriffs of Londonderry are printed for the 2 February after the list
-    const year = (y) => LISTS.includes(+y) || (t.officeId === 'sheriff-londonderry-city' && LISTS.includes(+y - 1));
+    // the Cork almanack of 1778 heads its list with that year
+    const year = (y) => LISTS.includes(+y) || (/-cork-corporation$/.test(t.officeId) && +y === 1778) || (t.officeId === 'sheriff-londonderry-city' && LISTS.includes(+y - 1));
     assert.ok(year(t.startBy) && (!t.stillInPostOn || (year(t.stillInPostOn) && t.stillInPostOn > t.startBy)), t.id);
     assert.ok(t.citations.some((c) => /Almanac|Merlin/.test(c.title) && c.page), t.id);
     if (YEARLY.test(t.officeId) && t.stillInPostOn) assert.ok(+t.stillInPostOn - +t.startBy <= t.citations.filter((c) => /Almanac|Merlin/.test(c.title)).length - 1, `${t.id}: a yearly office over years no list covers`);
@@ -63,4 +64,12 @@ test('no two offices of the towns share a name', () => {
   const used = new Set(tenures.map((t) => t.officeId));
   const names = offices.filter((o) => [...used].some((u) => o.name === offices.find((x) => x.id === u).name)).map((o) => o.name);
   assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+});
+
+test('the aldermen of Cork in 1778 are the men who had been its mayors, in the order of their years', () => {
+  const aldermen = tenures.filter((t) => t.officeId === 'alderman-cork-corporation').map((t) => t.personId).sort();
+  assert.equal(aldermen.length, 19);
+  const mayors = new Set(others.filter((o) => o.officeId === 'mayor-cork-corporation').map((o) => o.personId));
+  for (const id of aldermen) assert.ok(mayors.has(id), id);
+  assert.notEqual(at('deputy-recorder-cork-corporation', 1778)[0], at('town-clerk-youghal-corporation', 1780)[0]); // two men named William Jenkins, as far as the lists say
 });

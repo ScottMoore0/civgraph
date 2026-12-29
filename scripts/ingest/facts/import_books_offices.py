@@ -258,7 +258,7 @@ SETS = {
         'description': (
             'Sovereigns, mayors, provosts, portreeves, burgomasters, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of '
             'Ireland, from the lists of "Magistrates of Towns" in the Dublin almanacks: only offices and years no other step holds. A list shows a man '
-            'in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. '
+            'in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. The aldermen of Cork in 1778 are from a Cork almanack. '
             'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-magistrates from data/facts/almanacks-magistrates.json (w85-gaps-1).'),
     },
     'thom-lieutenants-judges': {

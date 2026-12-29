@@ -1,7 +1,463 @@
 {
  "schemaVersion": 1,
- "description": "Sovereigns, mayors, provosts, portreeves, burgomasters, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of Ireland, from the lists of \"Magistrates of Towns\" in the Dublin almanacks: only offices and years no other step holds. A list shows a man in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. Written by scripts/ingest/facts/import_books_offices.py --set almanacks-magistrates from data/facts/almanacks-magistrates.json (w85-gaps-1).",
+ "description": "Sovereigns, mayors, provosts, portreeves, burgomasters, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of Ireland, from the lists of \"Magistrates of Towns\" in the Dublin almanacks: only offices and years no other step holds. A list shows a man in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. The aldermen of Cork in 1778 are from a Cork almanack. Written by scripts/ingest/facts/import_books_offices.py --set almanacks-magistrates from data/facts/almanacks-magistrates.json (w85-gaps-1).",
  "tenures": [
+  {
+   "id": "alderman-cork-corporation:931016:by-1778",
+   "personId": "931016",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1738–39: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931017:by-1778",
+   "personId": "931017",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1739–40: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931021:by-1778",
+   "personId": "931021",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1743–44: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931025:by-1778",
+   "personId": "931025",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1747–48: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931035:by-1778",
+   "personId": "931035",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1757–58: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931036:by-1778",
+   "personId": "931036",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1758–59: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931037:by-1778",
+   "personId": "931037",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1759–60: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931038:by-1778",
+   "personId": "931038",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1760–61: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931039:by-1778",
+   "personId": "931039",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1761–62: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931040:by-1778",
+   "personId": "931040",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1762–63: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931044:by-1778",
+   "personId": "931044",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1766–67: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931047:by-1778",
+   "personId": "931047",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1769–70: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931048:by-1778",
+   "personId": "931048",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1770–71: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931049:by-1778",
+   "personId": "931049",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1771–72: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931050:by-1778",
+   "personId": "931050",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1772–73: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931051:by-1778",
+   "personId": "931051",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1773–74: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931052:by-1778",
+   "personId": "931052",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1774–75: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931053:by-1778",
+   "personId": "931053",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1775–76: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "alderman-cork-corporation:931054:by-1778",
+   "personId": "931054",
+   "officeId": "alderman-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the mayor of 1776–77: the same name in the same corporation, in a list of nineteen aldermen that runs, without a break, in the order in which the men had been mayor from 1738 to 1776",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    }
+   ]
+  },
   {
    "id": "bailiff-athlone-corporation:967003:by-1768",
    "personId": "967003",
@@ -3822,6 +4278,40 @@
      "page": "87–89",
      "citation": "The Treble Almanack, 1807 (Dublin), John Watson Stewart's almanack, pp. 87–89",
      "fact": "t1807-ennis@w85-almanacks"
+    }
+   ]
+  },
+  {
+   "id": "deputy-recorder-cork-corporation:967416:by-1778",
+   "personId": "967416",
+   "officeId": "deputy-recorder-cork-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1778",
+   "stillInPostOn": "1780",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Dealer's Cork Almanack, 1778 (Cork: Dennis Donnoghue, for Patrick Aher), p. 30, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-deal_aher-patrick_1778",
+     "page": "30",
+     "citation": "The Gentleman's and Dealer's Cork Almanack, 1778, p. 30",
+     "fact": "aher1778-cork@w85-almanacks"
+    },
+    {
+     "kind": "book",
+     "title": "The Gentleman's and Citizen's Cork Almanack, 1781 (Cork: Jeremiah Sullivan, for Timothy Delany), p. 4, “Magistrates of Cork”",
+     "publisher": null,
+     "url": "https://archive.org/details/bim_eighteenth-century_the-gentlemans-and-citi_delany-timothy_1781",
+     "page": "4",
+     "citation": "The Gentleman's and Citizen's Cork Almanack, 1781, p. 4",
+     "fact": "delany1781-cork@w85-almanacks"
     }
    ]
   },
