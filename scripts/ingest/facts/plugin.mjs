@@ -291,6 +291,12 @@ export default definePlugin({
       title: 'Load the bishops of the Catholic Church in Comerford, 1883, and the directories of 1857 to 1923 (data/offices/tenures/catholic-bishops.json, persons from 956001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'catholic-bishops', '--rows', 'data/facts/catholic-bishops-offices.json', '--write'],
     },
+    // Bishops of the Church of Ireland in Thom's Irish Who's Who, 1923 (w81-bishops). After dib-bishops, to two of whose terms it gives an end.
+    // Its rows are in the repository.
+    'church-of-ireland-bishops-1923': {
+      title: 'Load the bishops of the Church of Ireland in Thom\'s Irish Who\'s Who, 1923 (data/offices/tenures/church-of-ireland-bishops-1923.json, persons from 957001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'church-of-ireland-bishops-1923', '--rows', 'data/facts/church-of-ireland-bishops-1923-offices.json', '--write'],
+    },
     // The appointments printed in the Belfast Gazette (w68-gazette). After every step above that writes the ministers, judges and high sheriffs of
     // Northern Ireland: it gives their terms the day the notice prints, in the file each term is in. Its rows are in the repository.
     'belfast-gazette': {

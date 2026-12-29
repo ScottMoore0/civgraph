@@ -45,13 +45,16 @@ also names the bishop; the other sees from Thom's directories of 1857 and 1884, 
 directory gives the day a bishop was consecrated, and often he was then the coadjutor of another: the day is startBy only where the page says for which see,
 otherwise it is the note, and startBy is the year of the book. Its "dated" rows give terms of dib-bishops a last year in post, or an end. Run it after dib-bishops.
 
+--set church-of-ireland-bishops-1923 (w81-bishops): bishops of the Church of Ireland in Thom's Irish Who's Who (1923), by the rules of catholic-bishops; an
+election to the see is a start. Its "dated" rows give two terms of dib-bishops an end. Run it after dib-bishops.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001, 956001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001, 956001, 957001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
@@ -59,7 +62,8 @@ Inputs (outside the repository):
   --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures;
              for belfast-gazette data/facts/belfast-gazette-offices.json, with its notices and the terms it dates;
              for drogheda-articles data/facts/drogheda-articles-offices.json, for haydn-bishops data/facts/haydn-bishops-offices.json,
-             for catholic-bishops data/facts/catholic-bishops-offices.json
+             for catholic-bishops data/facts/catholic-bishops-offices.json,
+             for church-of-ireland-bishops-1923 data/facts/church-of-ireland-bishops-1923-offices.json
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -212,6 +216,18 @@ SETS = {
             'see, never the start of the next bishop; otherwise stillInPostOn is the year before a Thom\'s, or the first year of Guy\'s. A consecration is '
             'startBy only where the page says for which see; otherwise it is the note, because the man may first have been a coadjutor. Written by '
             'scripts/ingest/facts/import_books_offices.py --set catholic-bishops from data/facts/catholic-bishops-offices.json (w80-bishops).'),
+    },
+    'church-of-ireland-bishops-1923': {
+        'out': os.path.join(TENURES_DIR, 'church-of-ireland-bishops-1923.json'),
+        'register': os.path.join(FACTS_DIR, 'church-of-ireland-bishops-1923-register.json'),
+        'ids': (957001, 957999),
+        'tag': '@w81-church-of-ireland-bishops',
+        'description': (
+            'Bishops of the Church of Ireland from Thom\'s Irish Who\'s Who (1923), whose preface is of December 1922. A start is the election, or the '
+            'consecration where the entry says for which see; otherwise startBy is 1922 and the consecration is the note. An end is one the entry prints, '
+            'never the start of the next bishop; otherwise stillInPostOn is 1922. The entry of John Baptist Crozier, who died in 1920, is out of date: '
+            'only his earlier sees are taken from it. Written by scripts/ingest/facts/import_books_offices.py --set church-of-ireland-bishops-1923 from '
+            'data/facts/church-of-ireland-bishops-1923-offices.json (w81-bishops).'),
     },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
