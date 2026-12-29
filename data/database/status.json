@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T10:34:40.627Z",
+  "generatedAt": "2026-12-28T21:18:28.801Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -382,11 +382,11 @@
           }
         ],
         "facts": [
-          "75,908 interest entries read from them, 8,231 once repeated entries across editions are merged."
+          "80,538 interest entries read from them, 7,871 once repeated entries across editions are merged."
         ],
         "note": null,
         "detail": null,
-        "snapshotTakenAt": "2026-12-26"
+        "snapshotTakenAt": "2026-12-28"
       }
     ],
     "elections": [
@@ -2793,28 +2793,13 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 2018,
-          "complete": 2018,
+          "known": 2790,
+          "complete": 2790,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
         },
         "series": [
-          {
-            "id": "statistics-census-birthplace-identity",
-            "name": "Birthplace & Identity",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1891,
-              2022
-            ],
-            "known": 511,
-            "complete": 511,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
           {
             "id": "statistics-census-housing",
             "name": "Housing",
@@ -2824,8 +2809,23 @@
               1841,
               2022
             ],
-            "known": 497,
-            "complete": 497,
+            "known": 744,
+            "complete": 744,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "statistics-census-birthplace-identity",
+            "name": "Birthplace & Identity",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1891,
+              2022
+            ],
+            "known": 670,
+            "complete": 670,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2839,8 +2839,8 @@
               1659,
               2022
             ],
-            "known": 349,
-            "complete": 349,
+            "known": 429,
+            "complete": 429,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2854,8 +2854,8 @@
               1901,
               2022
             ],
-            "known": 182,
-            "complete": 182,
+            "known": 311,
+            "complete": 311,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2869,8 +2869,8 @@
               1851,
               2022
             ],
-            "known": 121,
-            "complete": 121,
+            "known": 186,
+            "complete": 186,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2884,8 +2884,8 @@
               2001,
               2022
             ],
-            "known": 103,
-            "complete": 103,
+            "known": 165,
+            "complete": 165,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2899,8 +2899,8 @@
               1901,
               2022
             ],
-            "known": 68,
-            "complete": 68,
+            "known": 98,
+            "complete": 98,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0

@@ -43,6 +43,11 @@
 .test2-statistic-strip__limit::before { position: absolute; top: -3px; left: 50%; width: 1px; height: 5px; background: currentColor; content: ""; }
 .test2-statistic-strip__limit--zero { font-weight: 800; }
 .test2-statistic-strip__limit--zero::before { top: -10px; width: 2px; height: 12px; margin-left: -1px; }
+/* A "Most common" map: its categories by name, and the shades of a share, in grey, beside them. */
+.test2-statistic-strip__categories { display: flex; flex: none; gap: 3px 12px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.test2-statistic-strip__categories li { display: inline-flex; align-items: center; gap: 5px; min-height: 25px; white-space: nowrap; }
+.test2-statistic-strip__categories i { flex: none; width: 14px; height: 14px; border-radius: 2px; }
+.test2-statistic-strip__bar--shades { flex: 0 0 84px; }
 .test2-statistic-strip__none { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 25px; font-size: 12px; }
 .test2-statistic-strip__none i { width: 14px; height: 10px; border: 1px solid; }
 .test2-statistic-strip__unit,
@@ -52,6 +57,7 @@
 .test2-statistic-strip__item[data-lines="3"] .test2-statistic-strip__scale { flex-basis: 100%; }
 /* Gives way to the colours first. */
 .test2-statistic-strip__credit { flex: 0 1000 auto; min-width: 0; max-width: 25%; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.test2-statistic-strip__item[data-lines="3"] .test2-statistic-strip__categories { flex: 1 1 0; flex-wrap: wrap; }
 .test2-statistic-strip__unfold { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; }
 @media (max-width: 768px), (pointer: coarse) {
   .test2-statistic-strip__name,
@@ -105,6 +111,8 @@
   & > .stat-choices { grid-column: 1 / -1; grid-row: 2; margin-right: 4px; }
   & > .test2-statistic-strip__more { grid-column: 3; }
 }
+/* Measured without the Show menu, whose options are then in the "More" menu (fitLine). */
+.test2-statistic-strip__item[data-show="more"] .stat-choices__choice:has([data-statistic-choice="show"]) { display: none; }
 @container statistic-strip (min-width: 780px) {
   .test2-statistic-strip__item:not([data-lines]) {
     grid-template-columns: minmax(90px, max-content) auto minmax(0, 1fr) auto;

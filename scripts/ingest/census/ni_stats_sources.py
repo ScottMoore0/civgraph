@@ -59,14 +59,17 @@ def cached(func):
     return wrapper
 
 
-def sheet_frame(rows, ni=False):
-    """The counts of one worksheet: the first table, without its percentage columns."""
+def sheet_frame(rows, ni=False, percentages=False):
+    """The counts of one worksheet: the first table, without its percentage columns; or those columns, by the heading of their count."""
     head = next(i for i, row in enumerate(rows) if sum(c is not None for c in row) >= 2 and not CODE.match(str(row[0]))
                 and any(isinstance(v, (int, float)) for v in rows[i + 1]))
     header = [words(c) if c is not None else '' for c in rows[head]]
     coded = re.search(r'code', header[1], re.I) is not None
     first = 2 if coded else 1
     keep = [i for i in range(first, len(header)) if header[i] and '(%)' not in header[i] and not header[i].startswith(('%', 'Percentage', 'Access census'))]
+    if percentages:
+        keep = [i for i in range(first, len(header)) if '(%)' in header[i]]
+        header = [h.replace('(%)', '').strip() for h in header]
     out = {}
     for row in rows[head + 1:]:
         if ni and row[0] == 'Northern Ireland':
@@ -99,6 +102,12 @@ def key_statistics(year, table, area):
     if rows is None and table == 'uv056' and area == 'lgd1993':
         rows = workbook_sheet(f'{SOURCES}/ks{year}/census-{year}-{table}.xlsx', 'DC')
     return None if rows is None else sheet_frame(rows, area == 'ni')
+
+
+@cached
+def key_percentages(year, table, area):
+    """The percentages a Key Statistics table prints beside its counts, under the headings of the counts."""
+    return sheet_frame(workbook_sheet(f'{SOURCES}/ks{year}/census-{year}-{table}.xlsx', SHEETS[year][area]), percentages=True)
 
 
 @functools.lru_cache(maxsize=None)

@@ -77,7 +77,8 @@ import { stripeImage } from '../../core/src/seat-ties.mjs';
 
 /** A feature's key in a partly loaded layer (normalizeFeatureId): a number when it reads as one. @typedef {string | number} FeatureKey */
 
-/** A statistic's figures, joined and classed (prepareCensusOverlay). @typedef {{ entry: CensusEntry, rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows, classes: import('../src/census-overlay.mjs').OverlayClass[], counts: number[], areaCount: number, noFigure: boolean, licence: Licence | null, fillColor: ReturnType<typeof fillColorExpression> }} CensusOverlayState */
+/** A statistic's figures, joined and classed (prepareCensusOverlay). @typedef {{ entry: CensusEntry, rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows, classes: import('../src/census-overlay.mjs').OverlayClass[], counts: number[], areaCount: number, noFigure: boolean, licence: Licence | null, fillColor: ReturnType<typeof fillColorExpression>, mostCommon?: MostCommonState }} CensusOverlayState */
+/** What a "Most common" map adds to it (packages/map/src/most-common.mjs). @typedef {{ key: import('../src/views/statistic-strip.mjs').MostCommonKey, stripes: { filter: unknown, pattern: unknown, images: Map<string, string[]> } | null, facts(row: import('../src/census-overlay.mjs').CsvRow): ReturnType<typeof import('../src/most-common.mjs').mostCommonFacts> }} MostCommonState */
 
 /** The stroke and fill opacities set from the layer panel (the Leaflet-era setStyle). @typedef {{ setStyle(style?: { opacity?: unknown, fillOpacity?: unknown }): void }} OpacityStyleTarget */
 /** The raster opacity set from the layer panel (the Leaflet-era group.eachLayer). @typedef {{ eachLayer(callback: (layer: { setOpacity(opacity: unknown): void }) => void): void }} OpacityGroupTarget */
@@ -1045,9 +1046,18 @@ export class Test2MapLibreMainAdapter {
     const state = this.layerStates.get(mainId)
       || [...this.layerStates.values()].find((candidate) => candidate.testLayerId === mainId);
     const testId = state?.testLayerId || this.mainToTest.get(mainId) || mainId;
+    return this.drawStripes(testId, `${testId}-election-ties`, options);
+  }
+
+  /**
+   * A layer of stripes over a layer's fill (setElectionTieStripes; a "Most common" map's ties).
+   * @param {string} testId the runtime layer @param {string} stripesId the stripes' own layer
+   * @param {{ filter: unknown, pattern: unknown, images: Map<string, string[]>, opacity?: number } | null} options
+   * @returns {boolean}
+   */
+  drawStripes(testId, stripesId, options) {
     const record = this.renderer?.layers.get(testId);
     if (!record || !this.map) return false;
-    const stripesId = `${testId}-election-ties`;
     if (this.map.getLayer(stripesId)) this.map.removeLayer(stripesId);
     record.layerIds = (record.layerIds || []).filter((id) => id !== stripesId);
     if (!options?.images?.size) return false;
@@ -1945,11 +1955,20 @@ export class Test2MapLibreMainAdapter {
       this.options.onError?.(failure, { mainId: entry.id, config: entry });
       throw failure;
     }
+    const licence = licenceFor(entry);
+    const areas = new Set(joins.flatMap(({ joined }) => [...joined.byTileValue.values()])).size;
+    if (entry.mode === 'most-common') {
+      const { mostCommonFacts, mostCommonOverlay, stripesFilter } = await import('../src/most-common.mjs');
+      const { parts: drawn, key, areaCount } = mostCommonOverlay(entry, joins.map(({ joined }) => joined));
+      return joins.map(({ rows, joined }, i) => {
+        const { fillColor, stripes } = /** @type {(typeof drawn)[number]} one a join */ (drawn[i]);
+        const mostCommon = { key, stripes: stripes && { ...stripes, filter: stripesFilter(joined, stripes) }, facts: (/** @type {import('../src/census-overlay.mjs').CsvRow} */ row) => mostCommonFacts(entry, row) };
+        return { entry, rows, joined, classes: [], counts: [], areaCount, noFigure: areas > areaCount || Boolean(entry.noFigureNote), licence, fillColor, mostCommon };
+      });
+    }
     const figures = overlayFigures(entry, joins.map(({ joined }) => joined));
     const classes = overlayClasses(entry, figures);
     const counts = classCounts(figures, classes);
-    const licence = licenceFor(entry);
-    const areas = new Set(joins.flatMap(({ joined }) => [...joined.byTileValue.values()])).size;
     const noFigure = Boolean(entry.noFigureNote) || areas > figures.length;
     return joins.map(({ rows, joined }) => ({ entry, rows, joined, classes, counts, areaCount: figures.length, noFigure, licence, fillColor: fillColorExpression(entry, joined, classes) }));
   }
@@ -1963,6 +1982,7 @@ export class Test2MapLibreMainAdapter {
     if (!this.map?.getLayer(fillId)) return;
     this.map.setPaintProperty(fillId, 'fill-color', overlay.fillColor);
     this.map.setPaintProperty(fillId, 'fill-opacity', OVERLAY_FILL_OPACITY);
+    if (overlay.mostCommon?.stripes) this.drawStripes(testId, `${testId}-most-common-ties`, { ...overlay.mostCommon.stripes, opacity: OVERLAY_FILL_OPACITY });
   }
 
   /**
@@ -1985,7 +2005,8 @@ export class Test2MapLibreMainAdapter {
       estimate: Boolean(entry.estimate),
       classes: overlay.classes.map((cls, i) => ({ ...cls, count: overlay.counts[i] || 0 })),
       areaCount: overlay.areaCount,
-      noFigure: overlay.noFigure
+      noFigure: overlay.noFigure,
+      ...(overlay.mostCommon ? { mostCommon: overlay.mostCommon.key } : {})
     };
   }
 
@@ -2001,7 +2022,7 @@ export class Test2MapLibreMainAdapter {
     const row = overlay.joined.byTileValue.get(String(properties?.[overlay.joined.tileKey] ?? ''));
     const source = overlay.entry.source || {};
     return {
-      ...(row ? statisticFor(overlay.entry, row) : { entryId: overlay.entry.id, valueLabel: overlay.entry.name, valueText: '', missing: true }),
+      ...(row ? { ...statisticFor(overlay.entry, row), ...overlay.mostCommon?.facts(row) } : { entryId: overlay.entry.id, valueLabel: overlay.entry.name, valueText: '', missing: true }),
       entryName: overlay.entry.name,
       noFigureNote: overlay.entry.noFigureNote || '',
       sourceTitle: source.title || '',
