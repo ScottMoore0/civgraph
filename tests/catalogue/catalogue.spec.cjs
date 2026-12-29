@@ -250,38 +250,28 @@ test('C05 C06 FlatGeobuf, the provider\'s files and the original GeoJSON are off
   await expect(menuItem(page, 'FlatGeobuf')).toBeVisible();
 });
 
-test('C06b a map made of one layer per province offers each province\'s FlatGeobuf (Phelim Birch, 17 Dec 2026)', async ({ page }) => {
+test('C06b a map made of one layer per province offers the whole map as one FlatGeobuf, and each province its own (Phelim Birch, Dec 2026)', async ({ page }) => {
   await open(page);
-  // Every electoral-division map drawn from province layers, with no file of its own.
-  const found = await page.evaluate(() => {
-    const n = window.uiController._catalogueNext;
-    const out = [];
-    for (const id of ['eds-roi-1954', 'eds-roi-1946', 'eds-1983', 'eds-roi-1985']) {
-      const labels = n.downloadsFor(id, { images: false }).map((d) => d.label);
-      out.push({ id, labels });
-    }
-    return out;
-  });
-  for (const { id, labels } of found) {
-    const files = labels.filter((l) => l.endsWith(': FlatGeobuf (.fgb)'));
-    expect(files.length, `${id}: ${labels.join(' | ')}`).toBeGreaterThanOrEqual(2);
-  }
-  expect(found[0].labels).toEqual([
-    'Connacht (= 1919 boundaries): FlatGeobuf (.fgb)',
-    'Leinster 1954: FlatGeobuf (.fgb)',
-    'Munster (= 1950 boundaries): FlatGeobuf (.fgb)',
-    'Ulster (= 1921 boundaries): FlatGeobuf (.fgb)',
-  ]);
-  // Each starts the download of that province's own file.
-  const urls = await page.evaluate(async () => {
+  // The labels of each map's downloads, and the files they start.
+  const labelsOf = (ids) => page.evaluate((list) => list.map((id) => window.uiController._catalogueNext.downloadsFor(id, { images: false }).map((d) => d.label)), ids);
+  const filesOf = (ids) => page.evaluate(async (list) => {
     const n = window.uiController._catalogueNext;
     const got = [];
     const orig = HTMLAnchorElement.prototype.click;
     HTMLAnchorElement.prototype.click = function () { got.push(this.href); };
-    try { for (const d of n.downloadsFor('eds-roi-1954', { images: false })) await d.onSelect?.(); } finally { HTMLAnchorElement.prototype.click = orig; }
-    return got;
-  });
-  expect(urls.map((u) => u.split('/').pop())).toEqual(['DEDs_Connacht_1919.fgb', 'Wards_DEDs_Leinster_1954_2026-12-28.fgb', 'Wards_DEDs_Munster_1950.fgb', 'DEDs_Ulster_1921.fgb']);
+    try { for (const id of list) for (const d of n.downloadsFor(id, { images: false })) await d.onSelect?.(); } finally { HTMLAnchorElement.prototype.click = orig; }
+    return got.map((u) => u.split('/').pop());
+  }, ids);
+  // Electoral-division maps drawn from province layers: one entry, for the file of the whole map.
+  const maps = ['eds-roi-1954', 'eds-roi-1946', 'eds-1983', 'eds-roi-1985'];
+  expect(await labelsOf(maps)).toEqual(maps.map(() => ['FlatGeobuf (.fgb)']));
+  expect(await filesOf(maps)).toEqual(['1954', '1946', '1983', '1985'].map((y) => `whole-wards-deds-${y}_2026-12-28.fgb?name=wards-deds-${y}`));
+  // Each province still starts the download of its own file.
+  const provinces = ['connacht', 'leinster', 'munster', 'ulster'].map((p) => `eds-roi-1954-${p}`);
+  expect(await labelsOf(provinces)).toEqual(provinces.map(() => ['FlatGeobuf (.fgb)']));
+  expect(await filesOf(provinces)).toEqual(['DEDs_Connacht_1919.fgb', 'Wards_DEDs_Leinster_1954_2026-12-28.fgb', 'Wards_DEDs_Munster_1950.fgb', 'DEDs_Ulster_1921.fgb']);
+  // A map with no file of the whole offers its provinces one by one.
+  expect((await labelsOf(['eds-roi-1921-06-28']))[0]).toEqual(['Connacht', 'Leinster', 'Munster', 'Ulster (outside Northern Ireland)'].map((p) => `${p}: FlatGeobuf (.fgb)`));
 });
 
 test('C07 other versions of an edition and a map\'s parts are reachable', async ({ page }) => {
