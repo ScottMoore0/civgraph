@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T04:56:31.379Z",
+  "generatedAt": "2026-12-28T20:32:08.353Z",
   "title": "Northern Ireland register of interests structured data",
   "detailLayout": "sharded",
   "shardSize": 750,
@@ -13,20 +13,352 @@
   "browseShardMaxBytes": 25165824,
   "browseShardDir": "/data/database/ni-register-browse-records",
   "summary": {
-    "totalInterests": 75908,
-    "totalSourceRows": 75908,
-    "totalCanonicalInterests": 8231,
-    "totalBrowseRegisterRecords": 5064,
-    "duplicateSourceRowsMerged": 67677,
+    "totalInterests": 80538,
+    "totalSourceRows": 80538,
+    "totalCanonicalInterests": 7871,
+    "totalBrowseRegisterRecords": 5101,
+    "duplicateSourceRowsMerged": 72667,
     "assemblyCurrentApiInterests": 424,
-    "assemblyHistoricalHtmlInterests": 34565,
-    "assemblyHistoricalPdfInterests": 39297,
+    "assemblyHistoricalHtmlInterests": 36063,
+    "assemblyHistoricalPdfInterests": 42429,
     "mpInterests": 1622,
     "assemblySourceRecords": 75,
     "mpExtracts": 3,
     "pdfSourceRecords": 38,
     "note": "Structured MLA rows are extracted from the current provider JSON API, historical HTML register pages, and PDF register editions. NI MP rows are extracted from the supplied CSV files after NI-only filtering."
   },
+  "editions": [
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_251107.pdf",
+      "date": "2009-11-25",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_090310.pdf",
+      "date": "2010-03-09",
+      "members": 107
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_130910.pdf",
+      "date": "2010-09-13",
+      "members": 107
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_240311.pdf",
+      "date": "2011-03-24",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_250211.pdf",
+      "date": "2011-02-25",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_291110.pdf",
+      "date": "2010-11-29",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register130910.htm",
+      "date": "2010-09-13",
+      "members": 107
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register180610.htm",
+      "date": "2010-06-18",
+      "members": 107
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register240311.htm",
+      "date": "2011-03-24",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register250211.htm",
+      "date": "2011-02-25",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register280410.htm",
+      "date": "2010-04-28",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register291110.htm",
+      "date": "2010-11-29",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register_07.pdf",
+      "date": "2007-07",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register090310.htm",
+      "date": "2010-03-09",
+      "members": 107
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register120110.htm",
+      "date": "2010-01-12",
+      "members": 107
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register251109.htm",
+      "date": "2009-11-25",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/registerofinterests-03dec2019.pdf",
+      "date": "2019-12-03",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/04-july-2014/",
+      "date": "2014-07-04",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/10-april-2013/",
+      "date": "2013-04-10",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/10-october-2012/",
+      "date": "2012-10-10",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/14-november-2014/",
+      "date": "2014-11-14",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/15-january-2014/",
+      "date": "2014-01-15",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/registerofinterests-16april2021.pdf",
+      "date": "2021-04-16",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/16-december-2011/",
+      "date": "2011-12-16",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/16-october-2013/",
+      "date": "2013-10-16",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interests-17-dec-2018.pdf",
+      "date": "2018-12-17",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interest-as-of-2-july-2025.pdf",
+      "date": "2025-07-02",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/20-december-2012/",
+      "date": "2012-12-20",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/24-february-2015/",
+      "date": "2015-02-24",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/registerofinterests-24.07.2020.pdf",
+      "date": "2020-07-24",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interests-25-march-2022.pdf",
+      "date": "2022-03-25",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/29-april-2014/",
+      "date": "2014-04-29",
+      "members": 107
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-jul-2013/",
+      "date": "2013-07-03",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interests-03-july-2024.pdf",
+      "date": "2024-07-03",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/30-march-2012/",
+      "date": "2012-03-30",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/roi-30-november-2017.pdf",
+      "date": "2017-11-30",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interests-04-july-2023.pdf",
+      "date": "2023-07-04",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interests-05-july-2022.pdf",
+      "date": "2022-07-05",
+      "members": 90
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/6-february-2012/",
+      "date": "2012-02-06",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/06-july-2012/",
+      "date": "2012-07-06",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/07-october-2011/",
+      "date": "2011-10-07",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/21-october-2015/",
+      "date": "2015-10-21",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/03-july-2015/",
+      "date": "2015-07-03",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/25-march-2016/",
+      "date": "2016-03-25",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
+      "date": "2015-07-03",
+      "members": 105
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/050116.pdf",
+      "date": "2016-01-05",
+      "members": 106
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/211015.pdf",
+      "date": "2015-10-21",
+      "members": 107
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/240215.pdf",
+      "date": "2015-02-24",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/25-january-2017.pdf",
+      "date": "2017-01-25",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/interests-25-03-2016.pdf",
+      "date": "2016-03-25",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_030713.pdf",
+      "date": "2013-07-03",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_060212.pdf",
+      "date": "2012-02-06",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_071011.pdf",
+      "date": "2011-10-07",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_100413.pdf",
+      "date": "2013-04-10",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_101012.pdf",
+      "date": "2012-10-10",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_14-nov-14.pdf",
+      "date": "2014-11-14",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_15-jan-14.pdf",
+      "date": "2014-01-15",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_161013.pdf",
+      "date": "2013-10-16",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_161211.pdf",
+      "date": "2011-12-16",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_201212.pdf",
+      "date": "2012-12-20",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_290611.pdf",
+      "date": "2011-06-29",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_300312.pdf",
+      "date": "2012-03-30",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-04-jul-14.pdf",
+      "date": "2014-07-04",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-29-apr-14.pdf",
+      "date": "2014-04-29",
+      "members": 107
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register-of-interests-4-july-2016.pdf",
+      "date": "2016-07-04",
+      "members": 108
+    },
+    {
+      "url": "https://www.niassembly.gov.uk/your-mlas/register-of-interests/29-june-2011/",
+      "date": "2011-06-29",
+      "members": 108
+    }
+  ],
   "shards": [
     {
       "name": "ni-register-interests-000.json",
@@ -536,7 +868,37 @@
     {
       "name": "ni-register-interests-101.json",
       "url": "/data/database/ni-register-interests/ni-register-interests-101.json",
-      "count": 158
+      "count": 750
+    },
+    {
+      "name": "ni-register-interests-102.json",
+      "url": "/data/database/ni-register-interests/ni-register-interests-102.json",
+      "count": 750
+    },
+    {
+      "name": "ni-register-interests-103.json",
+      "url": "/data/database/ni-register-interests/ni-register-interests-103.json",
+      "count": 750
+    },
+    {
+      "name": "ni-register-interests-104.json",
+      "url": "/data/database/ni-register-interests/ni-register-interests-104.json",
+      "count": 750
+    },
+    {
+      "name": "ni-register-interests-105.json",
+      "url": "/data/database/ni-register-interests/ni-register-interests-105.json",
+      "count": 750
+    },
+    {
+      "name": "ni-register-interests-106.json",
+      "url": "/data/database/ni-register-interests/ni-register-interests-106.json",
+      "count": 750
+    },
+    {
+      "name": "ni-register-interests-107.json",
+      "url": "/data/database/ni-register-interests/ni-register-interests-107.json",
+      "count": 288
     }
   ],
   "canonicalShards": [
@@ -593,7 +955,7 @@
     {
       "name": "ni-register-canonical-interests-010.json",
       "url": "/data/database/ni-register-canonical-interests/ni-register-canonical-interests-010.json",
-      "count": 731
+      "count": 371
     }
   ],
   "browseShards": [
@@ -601,73 +963,79 @@
       "name": "ni-register-browse-records-000.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-000.json",
       "count": 750,
-      "bytes": 15221315
+      "bytes": 15102213
     },
     {
       "name": "ni-register-browse-records-001.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-001.json",
-      "count": 679,
-      "bytes": 16770363
+      "count": 673,
+      "bytes": 16752412
     },
     {
       "name": "ni-register-browse-records-002.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-002.json",
-      "count": 413,
-      "bytes": 16654453
+      "count": 433,
+      "bytes": 16746517
     },
     {
       "name": "ni-register-browse-records-003.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-003.json",
       "count": 327,
-      "bytes": 16756563
+      "bytes": 16741447
     },
     {
       "name": "ni-register-browse-records-004.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-004.json",
-      "count": 322,
-      "bytes": 16758720
+      "count": 320,
+      "bytes": 16736359
     },
     {
       "name": "ni-register-browse-records-005.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-005.json",
-      "count": 315,
-      "bytes": 16707462
+      "count": 310,
+      "bytes": 16742848
     },
     {
       "name": "ni-register-browse-records-006.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-006.json",
-      "count": 340,
-      "bytes": 16751877
+      "count": 313,
+      "bytes": 16727475
     },
     {
       "name": "ni-register-browse-records-007.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-007.json",
-      "count": 345,
-      "bytes": 16758121
+      "count": 364,
+      "bytes": 16728387
     },
     {
       "name": "ni-register-browse-records-008.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-008.json",
-      "count": 326,
-      "bytes": 16731226
+      "count": 319,
+      "bytes": 16749399
     },
     {
       "name": "ni-register-browse-records-009.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-009.json",
-      "count": 321,
-      "bytes": 16758119
+      "count": 328,
+      "bytes": 16765599
     },
     {
       "name": "ni-register-browse-records-010.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-010.json",
-      "count": 418,
-      "bytes": 16764736
+      "count": 406,
+      "bytes": 16772228
     },
     {
       "name": "ni-register-browse-records-011.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-011.json",
-      "count": 508,
-      "bytes": 10869622
+      "count": 499,
+      "bytes": 16770066
+    },
+    {
+      "name": "ni-register-browse-records-012.json",
+      "url": "/data/database/ni-register-browse-records/ni-register-browse-records-012.json",
+      "count": 59,
+      "bytes": 522319
     }
   ]
 }
