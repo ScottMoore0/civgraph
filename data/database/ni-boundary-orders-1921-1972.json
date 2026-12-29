@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "title": "Northern Ireland local-government boundary orders, 1921-1972",
  "description": "Orders, Acts and notices that altered local-government areas in Northern Ireland between 1921 and 1972 (urban and rural districts, boroughs, county boroughs, towns, wards, district and county electoral divisions, county and townland boundaries), with the charters that made urban districts boroughs, the town commissioners ended or restored and the new town areas, each with its dates, reference, areas, a one-line summary, where it is printed and the map editions that cite it. Facts only; the Belfast Gazette and legislation.gov.uk texts are Crown copyright under the Open Government Licence v3.0.",
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "sources": [
   {
    "title": "The Belfast Gazette, issues 1921-1972",
@@ -29,11 +29,11 @@
   "kind": "What the notice is. borough-charter, town-commissioners and new-town-designation change the standing of a place and not its boundary."
  },
  "counts": {
-  "orders": 236,
-  "citedOnMaps": 161,
+  "orders": 239,
+  "citedOnMaps": 162,
   "byVerification": {
    "cited-on-map": 30,
-   "printed-page-read": 167,
+   "printed-page-read": 170,
    "text-layer-extracted": 32,
    "listed-on-legislation-gov-uk": 7
   },
@@ -41,7 +41,7 @@
    "ward-order": 29,
    "electoral-division-order": 57,
    "district-boundary-alteration": 58,
-   "district-constitution": 3,
+   "district-constitution": 5,
    "town-constitution": 3,
    "royal-assent": 13,
    "private-bill-notice": 8,
@@ -52,7 +52,7 @@
    "act": 2,
    "procedure": 1,
    "town-commissioners": 4,
-   "new-town-designation": 3,
+   "new-town-designation": 4,
    "borough-charter": 10
   },
   "notYetDrawn": {
@@ -6252,6 +6252,83 @@
    "lineSignals": [
     "route in words"
    ]
+  },
+  {
+   "id": "bg-2533-50-cc1ec2",
+   "title": "Londonderry Area Designation Order (Northern Ireland) 1969",
+   "kind": "new-town-designation",
+   "made": "1969-02-05",
+   "inForce": null,
+   "srNumber": "S.R.&O. 1969 No. 23",
+   "areas": [
+    "Londonderry County Borough",
+    "Londonderry RD"
+   ],
+   "summary": "Designates the County Borough and the Rural District of Londonderry as an area to be developed under the New Towns Act (Northern Ireland) 1965. A planning area: no council boundary is changed.",
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2533, 7 February 1969, p. 50",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2533/page/50"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "map-reference-only",
+   "lineSignals": [
+    "refers to a map or plan"
+   ]
+  },
+  {
+   "id": "nisro-1969-61",
+   "title": "The Londonderry Area (Municipal Functions - Londonderry County Borough) Order (Northern Ireland) 1969",
+   "kind": "district-constitution",
+   "made": "1969-03-27",
+   "inForce": "1969-04-02",
+   "srNumber": "S.R.&O. 1969 No. 61",
+   "areas": [
+    "Londonderry County Borough"
+   ],
+   "summary": "From 2 April 1969 the Londonderry Development Commission acts as the county borough council for the whole of the County Borough of Londonderry. No boundary is changed.",
+   "legislation": {
+    "url": "https://www.legislation.gov.uk/nisro/1969/61/contents/made"
+   },
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2543, 4 April 1969, p. 124",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2543/page/124"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [],
+   "lineDescription": "no",
+   "lineSignals": []
+  },
+  {
+   "id": "nisro-1969-62",
+   "title": "The Londonderry Area (Municipal Functions - Londonderry Rural District) Order (Northern Ireland) 1969",
+   "kind": "district-constitution",
+   "made": "1969-03-27",
+   "inForce": "1969-04-02",
+   "srNumber": "S.R.&O. 1969 No. 62",
+   "areas": [
+    "Londonderry RD",
+    "Londonderry UD"
+   ],
+   "summary": "From 2 April 1969 the Londonderry Development Commission acts as an urban district council for the whole of Londonderry Rural District, to be known as the Urban District of Londonderry. No boundary is changed.",
+   "legislation": {
+    "url": "https://www.legislation.gov.uk/nisro/1969/62/contents/made"
+   },
+   "gazette": {
+    "citation": "Belfast Gazette, issue 2543, 4 April 1969, p. 124",
+    "url": "https://www.thegazette.co.uk/Belfast/issue/2543/page/124"
+   },
+   "verification": "printed-page-read",
+   "datesFrom": "printed page",
+   "layers": [
+    "admin-areas-1969-04-02",
+    "county-ed-1969-04-02",
+    "ded-1969-04-02"
+   ],
+   "lineDescription": "no",
+   "lineSignals": []
   }
  ],
  "notYetDrawn": [
