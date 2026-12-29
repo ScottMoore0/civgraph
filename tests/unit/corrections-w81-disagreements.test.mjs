@@ -107,3 +107,11 @@ test('every date this work put first names a second source', () => {
   assert.equal(mine.length, 11);
   for (const [id, e] of mine) for (const field of Object.keys(e.preferOver)) assert.ok(e.checkedAgainst?.[field]?.length, `${id} ${field}`);
 });
+
+test('an accent does not break an author\'s name into capitals: Donnacha Ó Beacháin', () => {
+  for (const file of ['data/elections/article-agreements.json', 'data/elections/parties/party-events.json', 'data/offices/tenures/academic-w59-leaders.json', 'data/offices/tenures/journal-parties.json']) {
+    const text = readFileSync(path.join(ROOT, file), 'utf8');
+    assert.match(text, /Ó Beacháin, Donnacha, '‘Slightly Constitutional’ Politics/, file);
+    assert.doesNotMatch(text, /\p{Ll}[ÁÉÍÓÚ]\p{Lu}/u, file);
+  }
+});

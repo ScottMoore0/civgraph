@@ -142,3 +142,15 @@ test('RLC-07 Galway Borough 1979: the three areas add up to the borough totals o
   }
   assert.deepEqual(sum, { seats: 12, 'meta.valid_poll': 13408, 'meta.total_poll': 13521, 'meta.spoiled': 113 });
 });
+
+test('RLC-08 no heading of a count breaks into capitals inside a word ("FÉIn", "DÁSon"): the books print Fein\'s and Dáson\'s', () => {
+  // the Department's own spreadsheet of 2024 heads the count so
+  const printed = new Set(['TSionnaigh']);
+  const broken = [];
+  for (const { date, file, data } of sidecars) {
+    for (const word of data.countDescriptions.join(' ').match(/[\p{L}]+/gu) || []) {
+      if (/\p{Lu}{2,}\p{Ll}|\p{Ll}[ÁÉÍÓÚ]/u.test(word.replace(/^Ma?c(?=\p{Lu})/u, '')) && !printed.has(word)) broken.push(`${date}/${file}: ${word}`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});
