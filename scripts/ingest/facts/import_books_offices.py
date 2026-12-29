@@ -266,9 +266,10 @@ def date_held_terms(rows, tag, write):
         if len(found) != 1:
             fail(f"{r['file']}: {len(found)} terms {r['id']}")
         t = doc['tenures'][found[0]]
-        new = {k: r[k] for k in ('start', 'startBy') if r.get(k)} or r['was']
+        was = {k: v for k, v in r['was'].items() if v and k != 'end'}
+        new = {k: r[k] for k in ('start', 'startBy') if r.get(k)} or was
         now = {k: t[k] for k in ('start', 'startBy') if t.get(k)}
-        if (t['personId'], t['officeId']) != (r['personId'], r['officeId']) or now not in (new, {k: v for k, v in r['was'].items() if v}):
+        if (t['personId'], t['officeId']) != (r['personId'], r['officeId']) or now not in (new, was):
             fail(f"{r['id']}: the term has changed since the notice was matched to it ({now})")
         if r.get('start'):
             t = {**{k: v for k, v in t.items() if k != 'startBy'}, 'start': r['start'], 'startPrecision': r['startPrecision']}
@@ -277,9 +278,11 @@ def date_held_terms(rows, tag, write):
         if r.get('began') and not t.get('began'):
             t = {**t, 'began': r['began']}
         if r.get('end'):
-            if t.get('end') not in (None, r['end']):
+            if t.get('end') not in (None, r['end'], r['was'].get('end')):
                 fail(f"{r['id']}: the term has another end ({t['end']})")
             t = {**t, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
+        if r.get('note'):
+            t = {**t, 'note': r['note']}
         mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
         t = {**t, 'citations': [c for c in t['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine}
         doc['tenures'][found[0]] = t
