@@ -494,6 +494,18 @@ def held_tenure_of(reason, held_by_key):
     return hits[0] if len(hits) == 1 else None
 
 
+def on_day(t, day, held_by_key):
+    """The person's term in the same office that a fact dated ``day`` belongs to: ``t`` unless the day is outside it
+    and exactly one other term covers it. A yearbook's list for 2008 is no source for a term that ended in 2007."""
+    def covers(x):
+        s, e = x['start'] or '', x['end'] or ''
+        return (not s or s[:len(day)] <= day[:len(s)]) and (not e or day[:len(e)] <= e[:len(day)])
+    if not day or covers(t):
+        return t
+    others = [x for x in held_by_key.get((t['officeId'], t['personId']), []) if x is not t and x['start'] and covers(x)]
+    return others[0] if len(others) == 1 else t
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--stage5', required=True)
@@ -565,6 +577,7 @@ def main():
         if f['status'] == 'agrees':
             t = held_tenure_of(f['reason'], held_by_key)
             if t is not None:
+                t = on_day(t, clean_date(f['as_at']), held_by_key)
                 add_cites(t, [f['fact_id']])
                 note(f, 'agrees: cited on the held tenure', t['id'])
             elif re.match(r'^elected (MEP )?in ', f['reason']):

@@ -172,3 +172,24 @@ test('GOV-09 one Government Chief Whip on every day from 26 June 1997; Ministers
   }
 });
 
+test('GOV-10 a yearbook names a minister on the term of its own year: "Republic of Ireland 2008" is no source for a term that ended in 2007', () => {
+  // Michael D'Arcy was appointed on 20 June 2017 (the yearbook, pp. 473-474); the member record Civgraph read starts at
+  // his reassignment on 15 May 2018. His term keeps the yearbook until the Official Report of 20 June 2017 is read.
+  const waits = 'ie-minister-of-state:101220:2018-05-15';
+  let read = 0;
+  for (const t of tenures) {
+    if (t.id === waits) continue;
+    for (const c of t.citations) {
+      const year = /^'Republic of Ireland (\d{4})'|, 'Republic of Ireland (\d{4})'/.exec(c.title);
+      if (!year) continue;
+      read += 1;
+      const y = year[1] || year[2];
+      assert.ok((!t.start || t.start.slice(0, 4) <= y) && (!t.end || y <= t.end.slice(0, 4)), `${t.id} cites ${c.title}`);
+    }
+  }
+  assert.ok(read > 200, `${read} citations read`);
+  /** @param {string} id */
+  const cited = (id) => (tenures.find((t) => t.id === id) || { citations: [] }).citations.some((c) => /'Republic of Ireland 2008'/.test(c.title));
+  assert.equal(cited('ie-minister-of-state:103545:2008-05-13'), true);
+  assert.equal(cited('ie-minister-of-state:103545:2002-06-19'), false);
+});
