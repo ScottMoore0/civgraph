@@ -111,7 +111,9 @@ whose inputs fell outside a filter never ran (the `docs/**` gap, closed 2026-09-
   for the local origin, so the app loads the election documents by their bundle URLs;
   `records:check` tests the API. The
   config never reuses a server already on its port (one from another worktree would serve
-  that tree); set `PW_REUSE_SERVER=1` to reuse your own.
+  that tree); set `PW_REUSE_SERVER=1` to reuse your own. Outside CI every suite refuses to start when
+  the map app's bundle (`site/app/build`) does not match its sources: run
+  `node scripts/build/app-bundle.mjs` (`scripts/check/browser/fresh-bundle.mjs`).
 - Job `pages-build`: the Pages build exactly as Cloudflare runs it (`npm run build:site`:
   `npm run build`, then `scripts/build/site.mjs`, which writes `dist/` from its allow-list
   and fails above 18,500 files or on a file over 25 MiB), and the 20,000-file hard limit

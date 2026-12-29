@@ -32,6 +32,8 @@ test('a draft, a changed text, places that differ and a missing place each refus
 test('a part of a term\'s note is found by its first words, and a label only as a whole label of the page\'s code', () => {
   assert.equal(notePart('In place of: A B; Disqualified: reason not given', 'Disqualified'), 'Disqualified: reason not given');
   assert.deepEqual([notePart('In place of: A B', 'Disqualified'), notePart(undefined, 'Disqualified')], [null, null]);
+  assert.equal(notePart('Mayor, elected 21 April 1658 · Put out of office: February 1659', 'Put out'), 'Put out of office: February 1659');
+  assert.deepEqual([notePart('Sheriff, elected 1649 (refused)', '(refused'), notePart('Sheriff, elected 1649 (refused)', '(excused'), notePart('Sheriff, elected 1649', '(')], ['(refused)', null, null]);
   const code = "return x ? 'Commissioner, not named in the source' : html`<small>(abolished)</small>`;";
   assert.deepEqual([codeLabel(code, 'Commissioner, not named in the source'), codeLabel(code, '(abolished)')], ['Commissioner, not named in the source', '(abolished)']);
   assert.deepEqual([codeLabel(code, 'Commissioner'), codeLabel(code, 'Until')], [null, null]);

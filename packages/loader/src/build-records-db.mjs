@@ -21,6 +21,8 @@
  *      (.claude/publish/work/last-loaded.sqlite: what D1 holds); else the previous build; with
  *      --no-ord-seed, or none of them, the positions the ingests wrote are kept. A carried table
  *      already holds its keys (incremental.mjs seedFollows says when that is so).
+ *      Before this step and the next the new file is read through once, when memory allows
+ *      (read-through.mjs).
  *   4. validate (packages/loader/src/validate.mjs); errors stop the build
  *   5. dataset rows: version (hash of every table's count and checksum), git_commit, inputs_hash,
  *      table checksums; then the file is renamed into place.
@@ -70,6 +72,7 @@ import { buildVar, SITE } from '@civgraph/config/node';
 import { downloadLicence } from './download-licence.mjs';
 import { RECORDS_DB, recordPaths, REPO_ROOT, rel } from './paths.mjs';
 import { HASHED_TABLES } from '@civgraph/schema';
+import { readThrough } from './read-through.mjs';
 import { stabiliseOrder, STABLE_ORDER_TABLES } from './stable-order.mjs';
 import { buildContext as publishContext, clearBuiltManifest, fileStamp, inputsManifest, workingTreeFiles, writeBuiltManifest } from './publish-inputs.mjs';
 import { SOURCE_VALIDATORS, validateDatabase } from './validate.mjs';
@@ -538,7 +541,15 @@ function stabilise(db, seed, tables, label) {
   if (!seed) return;
   const list = STABLE_ORDER_TABLES.filter((t) => tables.has(t.name));
   if (!list.length) return;
+  holdInMemory();
   step(label, () => stabiliseOrder(db, seed, { tables: list, log: (line) => console.log(line) }));
+}
+
+/** Read the new database through once, when it fits in free memory, before a step that goes over it all. */
+function holdInMemory() {
+  const start = Date.now();
+  const { read, why } = readThrough(NEXT);
+  console.log(why ? `  not read through first: ${why}` : `  read through: ${Math.round(read / 1024 ** 2)} MB in ${((Date.now() - start) / 1000).toFixed(1)}s`);
 }
 
 async function main() {
@@ -652,6 +663,7 @@ async function main() {
   }));
   console.log(seed ? `  stable order: seeded from ${rel(seed)}${seedId.version ? ` (${seedId.version})` : ''}` : '  stable order: no seed, positions kept');
 
+  holdInMemory();
   const result = step('validate', () => validateDatabase(db));
   result.errors.push(...sourceErrors);
   for (const w of result.warnings) console.warn(`  warning: ${w}`);

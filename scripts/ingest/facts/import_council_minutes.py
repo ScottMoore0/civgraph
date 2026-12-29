@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load the members, chairmen and secretaries of councils named in the councils' own minute books, from 1769 (most from 1899).
+"""Load the members, chairmen and secretaries of councils named in the councils' own minute books, from 1661 (most from 1899).
 
 The owner's instruction of 26 Dec 2026 ("Read the council minute books for members, chairs and resignations"; stream w68-minute-books): the
 members listed at the first meeting after each election, the chairmen and vice-chairmen, co-options and whose seat they filled, resignations,
@@ -21,7 +21,9 @@ stream's report, not joined here.
 
 A person of the yearly directories (import_council_directories.py, data/offices/tenures/council-directories.json) may be shown here in the same
 post at the same time. That is one term, not two: the minutes' dates, note and citations are added to the directories' term, in that step's
-file. The directories step writes its file anew, so this step is run again after it.
+file. The directories step writes its file anew, so this step is run again after it. The chairmen and the county and city managers of the
+directory of 1981 and the Who's Who of 1973 (data/offices/tenures/directory-1981-whos-who-1973.json) are treated in the same way; the managers'
+offices, chief-executive-council-*, are the ones the site has, and none is made here.
 
 Input (outside the repository):
   --rows   the people and tenures the w68-minute-books stream prepared (import.json)
@@ -47,11 +49,13 @@ from council_facts import DIRECTORIES_FILE, candidacies, current_ids, held_elsew
 from import_irish_parliament import precision   # noqa: E402
 
 OUT_FILE = os.path.join(TENURES_DIR, 'council-minute-books.json')
+DIRECTORY_1981_FILE = os.path.join(TENURES_DIR, 'directory-1981-whos-who-1973.json')
+MANAGER = 'chief-executive-council-'   # the start of the ids of the county and city managers' offices
 REGISTER_FROM, REGISTER_TO = 940001, 944999
 TAG = '@w68-minute-books'
 DESCRIPTION = (
-    'Members, mayors, chairmen, vice-chairmen and secretaries or clerks of county, town and rural district councils named in the '
-    'councils\' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1769 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
+    'Members, mayors, chairmen, vice-chairmen, secretaries or clerks, county managers and Finance Committee chairmen of county, town and rural district councils named in the '
+    'councils\' own minute books, from 1899, and of Limerick Corporation, Drogheda Corporation and Ballinasloe Town Commissioners from the 1840s, with the portreeves, recorders and town clerks of Ardee Corporation from 1661 and the commissioner who replaced Leitrim County Council in 1923. A list of members at a meeting shows who sat, not the votes or the date of election: startBy is the first meeting that names the '
     'person, stillInPostOn the last of an unbroken run of the councils read. '
     'Written by scripts/ingest/facts/import_council_minutes.py (w68-minute-books, owner instruction of 26 Dec 2026).')
 # a council of the rows (a town's is the site's id of it) -> its name, its institution on the site, who holds the books, the first number of its people
@@ -71,6 +75,8 @@ COUNCILS = {
     'ardee-corporation': ('Ardee Corporation', 'ardee-corporation', 'Louth County Archives', 943970),
     'drogheda-corporation': ('Drogheda Corporation', 'drogheda-corporation', 'Louth County Archives', 944001),
     'limerick-corporation': ('Limerick Corporation', 'limerick-corporation', 'Limerick Archives', 944201),
+    'wicklow-udc': ('Wicklow Urban District Council', 'council-wicklow-udc', 'Wicklow County Archives', 941401),
+    'bray-udc': ('Bray Urban District Council', 'council-bray-udc', 'Wicklow County Archives', 944660),
     'ballinasloe-no-1-rural-district-council': ('Ballinasloe No. 1 Rural District Council', 'ballinasloe-no-1-rural-district-council', 'Galway County Council Archives', 944701),
     'ballinasloe-no-2-rural-district-council': ('Ballinasloe No. 2 Rural District Council', 'ballinasloe-no-2-rural-district-council', 'Galway County Council Archives', 944791),
     'ballinasloe-town-commissioners': ('Ballinasloe Town Commissioners', 'ballinasloe-town-commissioners', 'Galway County Council Archives', 944821),
@@ -78,11 +84,14 @@ COUNCILS = {
     'drogheda-rural-district-council': ('Drogheda Rural District Council', 'drogheda-rural-district-council', 'Louth County Archives', 944960),
 }
 BOOKS = {'ardee-rural-district-council': 'Ardee No. 1 Rural District Council'}   # the name on the books, where the site's is shorter
-SECOND_RUN = {'drogheda-corporation': 944601}   # a council whose people outgrow the run above goes on from here
+COMMITTEE_BOOKS = {'GC/3/': 'the Finance Committee of Galway County Council', 'LCC_MB_6_': 'the Executive Committee of Louth County Council'}   # the volumes of a committee's own minutes, by the start of their numbers
+SECOND_RUN = {'drogheda-corporation': 944601, 'ardee-corporation': 942901}   # a council whose people outgrow the run above goes on from here
 SEATS = {'councillor': ('Member of', 'councillor'), 'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
          'secretary': ('Secretary of', 'official'), 'town-clerk': ('Town Clerk,', 'official'), 'clerk': ('Clerk,', 'official'),
          'mayor': ('Mayor of', 'mayor'), 'alderman': ('Alderman of', 'councillor'),
          'portreeve': ('Portreeve of', 'mayor'), 'recorder': ('Recorder of', 'judge'), 'commissioner': ('Commissioner in place of', 'commissioner')}
+# the offices of a council's committee, by the start of their ids: the names Scott approved on 28 Dec 2026
+COMMITTEES = {'finance-committee-chair': ('Chairman of the Finance Committee', 'chair'), 'finance-committee-member': ('Member of the Finance Committee', 'member')}
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 
 
@@ -92,7 +101,8 @@ def citation(council, c):
     year, month, day = c['date'].split('-')
     where = f'{c["vol"]}, {"p. " + c["page"] + ", " if c["page"] else ""}image {c["image"]}'
     when = c.get('when') or f'{int(day)} {MONTHS[int(month) - 1]} {year}'   # `when`: a meeting whose own date is not in the book
-    title = f'Minutes of {BOOKS.get(council, name)}, {when}'
+    book = next((v for k, v in COMMITTEE_BOOKS.items() if c['vol'].startswith(k)), BOOKS.get(council, name))
+    title = f'Minutes of {book}, {when}'
     slug = re.sub(r'[^A-Za-z0-9]+', '-', f'{c["vol"]}-{c["image"]}')
     return {'kind': 'official', 'title': f'{title} ({holder}, {where})', 'publisher': holder, 'url': c['url'], **({'page': c['page']} if c['page'] else {}),
             'citation': f'{title}, {where}', 'fact': f'{slug}{TAG}'}
@@ -100,6 +110,10 @@ def citation(council, c):
 
 def office_of(oid, districts):
     """(name, institution, kind) of an office id"""
+    for stem, (label, kind) in COMMITTEES.items():
+        cid = oid[len(stem) + 1:]
+        if oid.startswith(stem + '-') and cid in COUNCILS:
+            return f'{label} ({COUNCILS[cid][0]})', COUNCILS[cid][1], kind
     for stem, (label, kind) in SEATS.items():
         cid = oid[len(stem) + 1:]
         if oid.startswith(stem + '-') and cid in COUNCILS:
@@ -129,8 +143,9 @@ def numbers(people):
             following[p['key'].split(':')[0]] += bool(p.get('reserved'))   # registered once, since joined to a person held: the number stays his, unused
             continue
         council = p['key'].split(':')[0]
-        if following[council] == end[council] < SECOND_RUN.get(council, 0):
-            following[council], end[council] = SECOND_RUN[council], end_of[SECOND_RUN[council]]
+        second = SECOND_RUN.get(council)
+        if second and following[council] == end[council] != end_of[second]:
+            following[council], end[council] = second, end_of[second]
         if following[council] >= end[council]:
             sys.exit(f'FAIL: more people than {council} has numbers for')
         ids[p['key']] = str(following[council])
@@ -166,9 +181,9 @@ def nearer(h, t, tenures):
     return not runs(t) and any(runs(x) for x in tenures if (x['personId'], x['officeId']) == (t['personId'], t['officeId']))
 
 
-def add_to_directories(tenures):
-    """The terms the directories do not have. The others are added to the directories' own, whose document is returned with them."""
-    doc = json.load(open(DIRECTORIES_FILE, encoding='utf-8'))
+def add_to_directories(tenures, file):
+    """The terms the directories of a file do not have. The others are added to the directories' own, whose document is returned with them."""
+    doc = json.load(open(file, encoding='utf-8'))
     pairs = []
     for t in tenures:
         same = [h for h in doc['tenures'] if one_term(h, years(h), t) and not nearer(h, t, tenures)]
@@ -184,6 +199,9 @@ def add_to_directories(tenures):
         if t['start'] and h.get('startBy') and t['start'].startswith(h['startBy']):   # by 1884, and from 1 January 1884
             h['startBy'] = t['start']
         merge_into(h, t)
+        for k, how_k in (('start', 'began'), ('end', 'ended')):   # the directories print the year, the minutes the day
+            if h[k] and t[k] and h[f'{k}Precision'] == 'year' and t[k].startswith(h[k]):
+                h[k], h[f'{k}Precision'], h[how_k] = t[k], t[f'{k}Precision'], t[how_k]
         if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4] <= (dead[1] if dead else last)[:4]:   # the directories show him later than the minutes read, and not after his death was reported: the book was in print by then
             h['stillInPostOn'] = last
         elif dead and (h.get('stillInPostOn') or '')[:4] > dead[1]:   # the directories went on printing him: the last of them that is not after his death was reported
@@ -217,11 +235,15 @@ def main():
         for field, value in (('startBy', r['startBy']), ('stillInPostOn', r['still']), ('note', r['note'])):
             if value:
                 t[field] = value
-        t['matchedBy'] = matched_by({**p, 'how': r.get('how') or p['how']})
+        if p.get('same'):   # this step registered him under an earlier key: one man in lists apart, as the directories' importer says it
+            t['matchedBy'] = matched_by({**p, 'id': None}) + f'; one man in lists apart: {p["same"]}'
+        else:
+            t['matchedBy'] = matched_by({**p, 'how': r.get('how') or p['how']})
         t['citations'] = [citation(c.get('council') or r.get('council') or r['person'].split(':')[0], c) for c in r['cites']]
         tenures.append(t)
     shown = len(tenures)
-    tenures, directories = add_to_directories(tenures)
+    tenures, directories = add_to_directories(tenures, DIRECTORIES_FILE)
+    tenures, directory_1981 = add_to_directories(tenures, DIRECTORY_1981_FILE)
     for t in tenures:
         t['id'] = tenure_id(t, taken)
     since = lambda t: t.get('startBy') or t['start']
@@ -233,6 +255,8 @@ def main():
     have = {o['id']: o for o in off['offices']}
     offices, keep = {}, {t['officeId'] for t in tenures}
     for oid in sorted(keep):
+        if oid.startswith(MANAGER) and oid in have:   # another step's office
+            continue
         name, inst, kind = office_of(oid, districts)
         if oid in have:   # an office the site has: used as it is, never written over
             if (have[oid]['institution'], have[oid]['kind']) != (inst, kind):
@@ -256,6 +280,7 @@ def main():
     if not a.write:
         return
     dump(DIRECTORIES_FILE, directories)
+    dump(DIRECTORY_1981_FILE, directory_1981)
     write_step(OUT_FILE, DESCRIPTION, tenures, off, persons, lambda i: REGISTER_FROM <= int(i) <= REGISTER_TO)
 
 

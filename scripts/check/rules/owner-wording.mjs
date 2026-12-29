@@ -53,8 +53,11 @@ const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [ki
 /** Every voting system's name by id. */
 const votingSystems = /** @type {Record<string, { name: string }>} */ (loadRegistry('election-types').votingSystems);
 
-/** @type {Map<string, string>} the note of every term from the council minute books and of every chair of the Dáil and Seanad, by the term's id */
-const tenureNotes = new Map(['council-minute-books', 'oireachtas-chairs'].flatMap((file) => /** @type {{ tenures: { id: string, note?: string | null }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, `data/offices/tenures/${file}.json`), 'utf8'))).tenures.map((t) => /** @type {[string, string]} */ ([t.id, t.note || '']))));
+/** @type {Map<string, string>} the note of every term from the council minute books and the books on Drogheda and of every chair of the Dáil and Seanad, by the term's id */
+const tenureNotes = new Map(['council-minute-books', 'books-county-histories', 'drogheda-corporation-1649-1842', 'oireachtas-chairs'].flatMap((file) =>
+  /** @type {{ tenures: { id: string, note?: string | null }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, `data/offices/tenures/${file}.json`), 'utf8'))).tenures.map((t) => /** @type {[string, string]} */ ([t.id, t.note || '']))));
+/** @type {Map<string, string>} every office's name by id */
+const officeNames = new Map(/** @type {{ offices: { id: string, name: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/offices.json'), 'utf8'))).offices.map((o) => [o.id, o.name]));
 /** @type {Map<string, { reason?: string, operations?: { path?: string, value?: unknown }[] }[]>} the correction records of a contest, by its place under data/elections */
 const corrections = new Map();
 for (const record of /** @type {{ records: { sourceFile: string, reason?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/corrections/source-checked-fixes.json'), 'utf8'))).records) {
@@ -118,6 +121,7 @@ function textAt(place) {
     return typeof check === 'string' ? check : null;
   }
   if (kind === 'tenure-note') return notePart(tenureNotes.get(rest.slice(0, -1).join(':')), String(rest.at(-1))); // a term's id has colons of its own
+  if (kind === 'office-name') return officeNames.get(rest.join(':')) ?? null;
   if (kind === 'code-label') {
     // code-label:<a page's code, under site or packages>:<the words>.
     const at = path.join(ROOT, String(rest[0]));
