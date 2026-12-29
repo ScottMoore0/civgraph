@@ -328,6 +328,8 @@ export function applyWalkerCorrections(resultPath, rawResult) {
 //   addCandidate     { row } -- a row in the file's own format; skipped if the name is present
 //   addCandidateRows { rows } -- every count row of one missing candidate, in the file's own
 //                    format (one row per count stage); skipped if the name is present
+//   candidateStages  { name, stages: [{ count, transfer, total }] } -- later count stages of a candidate the file
+//                    has only to an earlier one; the rows follow the candidate's last
 //   replaceCandidates{ candidates } -- the whole list (scraper format), for contests imported empty
 //   replaceCountRows { rows } -- every count row of the contest, in the file's own format, for a
 //                    contest whose counts were rebuilt from a complete source
@@ -345,6 +347,31 @@ const sourceCheckedFixIndex = new Map(
 /** @param {SourceRow | null | undefined} row */
 function fixCandidateName(row) {
   return normalizeName(row?.['candidateName'] || row?.['name'] || `${row?.['Firstname'] || ''} ${row?.['Surname'] || ''}`);
+}
+
+/**
+ * Later count stages of a candidate the file has only to an earlier one, copied from the candidate's
+ * last row and put after it. The stages must follow on, one by one, and add up.
+ * @param {string} sourceFile
+ * @param {SourceRow[] | undefined} list
+ * @param {string} name
+ * @param {Array<{ count: string, transfer: string, total: string }>} stages
+ */
+export function addCandidateStages(sourceFile, list, name, stages) {
+  const want = normalizeName(name);
+  const at = (list || []).findLastIndex((row) => fixCandidateName(row) === want);
+  if (!list || at < 0) throw new Error(`source-checked-fixes: ${sourceFile} has no count rows for "${name}"`);
+  const last = /** @type {SourceRow} */ (list[at]);
+  if (!stages.length) throw new Error(`source-checked-fixes: ${sourceFile} candidateStages has no stages for "${name}"`);
+  let id = Math.max(...list.map((row) => Number(row['id']) || 0));
+  let held = last;
+  const added = stages.map(({ count, transfer, total }) => {
+    if (Number(count) !== Number(held['Count_Number']) + 1) throw new Error(`source-checked-fixes: ${sourceFile}: stage ${count} of "${name}" does not follow stage ${held['Count_Number']}`);
+    if (Math.abs(Number(held['Total_Votes']) + Number(transfer) - Number(total)) > 0.005) throw new Error(`source-checked-fixes: ${sourceFile}: stage ${count} of "${name}" does not add up`);
+    held = { ...last, Count_Number: count, Transfers: transfer, Total_Votes: total, id: id += 1 };
+    return held;
+  });
+  list.splice(at + 1, 0, ...added);
 }
 
 // `lenient` is for the copy the national totals are built from when a Wikipedia count sidecar
@@ -575,6 +602,8 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
       if (!op.rows?.length) throw new Error(`source-checked-fixes: ${record.sourceFile} addCandidateRows has no rows`);
       // op.rows was found non-empty on the line above.
       if (!list.some((row) => fixCandidateName(row) === fixCandidateName(/** @type {SourceRow[]} */ (op.rows)[0]))) list.push(...op.rows.map((row) => ({ ...row })));
+    } else if (op.op === 'candidateStages') {
+      addCandidateStages(record.sourceFile, rawResult.Constituency?.countGroup, String(op.name), op.stages || []);
     } else if (op.op === 'replaceCandidates') {
       // A replaceCandidates operation carries its list.
       rawResult.candidates = /** @type {ScraperCandidate[]} */ (op.candidates).map((candidate) => ({ ...candidate }));

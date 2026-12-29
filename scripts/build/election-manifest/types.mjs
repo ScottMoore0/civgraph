@@ -256,6 +256,7 @@
  *   candidateId?: unknown,
  *   row?: SourceRow,
  *   rows?: SourceRow[],
+ *   stages?: Array<{ count: string, transfer: string, total: string }>,
  *   candidates?: ScraperCandidate[]
  * }} SourceCheckedFixOp
  * @typedef {{
