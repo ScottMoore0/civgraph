@@ -44,7 +44,7 @@ def statistic(table):
         'geography': 'civil-parishes-by-province', 'csv': OUT, 'joinKey': 'area_id', 'csvKeyColumn': 'area_id', 'areaType': 'Civil parish', 'jurisdiction': 'ireland',
         'provider': 'Irish House of Lords', 'columnLabels': {'Returned_as_1766': 'As returned'},
         'parts': [{'geography': 'civil-parishes-connacht'}, {'geography': 'civil-parishes-leinster', 'joinKey': 'id'}, {'geography': 'civil-parishes-munster', 'joinKey': 'id'}, {'geography': 'civil-parishes-ulster'}],
-        'year': 1766, 'topic': 'families-by-religion-1766', 'topicLabel': 'Families by religion 1766', 'theme': 'religion', 'unit': 'percent', 'ramp': 'viridis', 'domain': [0, 100], 'breaks': [10, 25, 50, 75, 90],
+        'year': 1766, 'topic': 'families-by-religion-1766', 'topicLabel': 'Families by religion', 'theme': 'religion', 'unit': 'percent', 'ramp': 'viridis', 'domain': [0, 100], 'breaks': [10, 25, 50, 75, 90],
         'numeratorColumn': 'Catholic', 'denominator': {'column': 'Families', 'label': 'families'}, 'noFigureNote': 'Blank parishes have no confirmed figure.',
         'noteFields': [['calculated', ', '.join(sorted(counted))], ['blank', f'{PARISHES_DRAWN - len(table):,} of {PARISHES_DRAWN:,} parishes']]}
 
