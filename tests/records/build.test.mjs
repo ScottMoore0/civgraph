@@ -38,6 +38,17 @@ test('row counts are at least the 2026-11-06 figures', { skip: !built && 'no rec
   }
 });
 
+test('every old address of a register entry leads to the entry it became', { skip: !built && 'no records build' }, () => {
+  const dir = path.join(REPO_ROOT, 'data/database/ni-register-browse-records');
+  const expected = readdirSync(dir).filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8')).interests || [])
+    .flatMap((/** @type {{ id: string, previousSlugs?: string[] }} */ r) => (r.previousSlugs || []).map((alias) => `${alias} ${r.id.replace(':', '-')}`));
+  assert.ok(expected.length > 200, `${expected.length} old addresses in the source records`);
+  const db = open();
+  const held = db.prepare('SELECT a.alias, a.slug FROM register_entries_aliases a JOIN register_entries r ON r.slug = a.slug').all().map((r) => `${r.alias} ${r.slug}`);
+  assert.deepEqual(held.sort(), expected.sort());
+});
+
 test('no register entry holds a payer\'s or donor\'s address field (owner, 29 Nov 2026)', { skip: !built && 'no records build' }, () => {
   const db = open();
   const n = db.prepare("SELECT COUNT(*) AS n FROM register_entries WHERE card LIKE '%Public Address:%' OR detail LIKE '%Public Address:%' OR card LIKE '%Address of donor:%' OR detail LIKE '%Address of donor:%'").get().n;
