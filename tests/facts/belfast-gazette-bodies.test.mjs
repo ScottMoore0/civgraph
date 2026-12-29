@@ -33,7 +33,8 @@ test('a term has a first day or an "in post by" date, never both, and nobody is 
   for (const t of tenures) {
     assert.notEqual(!!t.start, !!t.startBy, t.id);
     const years = t.citations.map((c) => +c.title.match(/ (\d{4}), p\./)[1]);
-    assert.ok(+(t.start || t.startBy).slice(0, 4) <= Math.max(...years), t.id);
+    // a board's notice may be printed in December for an appointment from January
+    assert.ok(+(t.start || t.startBy).slice(0, 4) <= Math.max(...years) + (/^(chair|member)-|-vice-chair$/.test(t.officeId) && /-0[1-7]-01$/.test(t.start) ? 1 : 0), t.id);
     if (t.stillInPostOn) {
       assert.ok(t.stillInPostOn > (t.start || t.startBy), t.id);
       assert.equal(+t.stillInPostOn.slice(0, 4), Math.max(...years), t.id);
@@ -49,8 +50,10 @@ test('nobody is joined on the name alone, and everybody registered holds an offi
 });
 
 test('no address, honours letters or rank is taken with a name', () => {
-  assert.doesNotMatch(JSON.stringify(rows), /\b(Road|Street|Avenue|Terrace|Drive|Lane|BT\d{1,2})\b/);
-  for (const p of persons) assert.doesNotMatch(p.displayName, /\b(Esq|D\.L|J\.P|O\.B\.E|M\.B\.E|Colonel|Major|Captain|Dr|Mr|Mrs|Miss|Ms)\b/, p.displayName);
+  assert.doesNotMatch(JSON.stringify(rows).replaceAll('Road Transport Board', ''), /\b(Road|Street|Avenue|Terrace|Drive|Lane|BT\d{1,2})\b/);
+  // "Mrs" stays only where the notice prints nothing but the husband's name
+  assert.deepEqual(persons.filter((p) => /\bMrs\b/.test(p.displayName)).map((p) => p.displayName).sort(), ['Mrs James A. Mackie', 'Mrs Martin Wallace', 'Mrs W. S. Kingan']);
+  for (const p of persons) assert.doesNotMatch(p.displayName, /\b(Esq|D\.L|J\.P|O\.B\.E|M\.B\.E|Colonel|Major|Captain|Dr|Mr|Miss|Ms)\b/, p.displayName);
 });
 
 test('the notes and the names of the offices are the registered texts', () => {
@@ -69,4 +72,23 @@ test('resident magistrates read on the page', () => {
   assert.deepEqual(of('ni-resident-magistrate', '103895').map((t) => [t.start, t.note]), [['1934-05-01', 'County Antrim']]);
   // William Weatherup: temporary from 1943, on every yearly notice held to 1968
   assert.deepEqual(of('ni-deputy-resident-magistrate').filter((t) => t.citations.length === 26).map((t) => [t.start, t.stillInPostOn]), [['1943-04-30', '1968-04-05']]);
+});
+
+test('the public boards, 1931 to 2001', () => {
+  const boards = tenures.filter((t) => /^(chair|member)-|-vice-chair$|^police-authority-ni-chair$/.test(t.officeId));
+  assert.equal(boards.length, 524);
+  assert.equal(new Set(boards.map((t) => t.officeId)).size, 32);
+  assert.equal(boards.filter((t) => !mine(t.personId)).length, 77);
+  // a term runs on while each appointment follows the last: the Housing Trust's first chair, appointed in 1945, 1950 and 1955
+  const [obrien] = of('chair-ni-housing-trust').filter((t) => t.start === '1945-02-14');
+  assert.deepEqual([obrien.stillInPostOn, obrien.citations.length], ['1955-02-25', 3]);
+  // Archibald Shiells, "a member of the Board since 1948" (issue 2352): one term, chair from 1966
+  const [shiells] = of('chair-ni-electricity-board').filter((t) => t.startBy === '1966-03-25');
+  assert.deepEqual(of('member-ni-electricity-board', shiells.personId).map((t) => t.start), ['1948-11-10']);
+  // Frank Aubrey Pope gave up the chair of the Ulster Transport Authority and stayed on it as a member (issue 1557)
+  const [pope] = tenures.filter((t) => t.officeId === 'chair-ni-ulster-transport-authority' && t.end);
+  assert.deepEqual([pope.startBy, pope.end, pope.ended], ['1951-04-27', '1951-04-30', 'resigned']);
+  assert.deepEqual(of('member-ni-ulster-transport-authority', pope.personId).map((t) => t.start), ['1951-05-01']);
+  // the day an appointment was to run out is never an end
+  assert.equal(boards.filter((t) => t.end).length, 1);
 });
