@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T21:18:28.801Z",
+  "generatedAt": "2026-12-29T01:48:09.437Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2263,8 +2263,8 @@
         "id": "government-and-administration",
         "name": "Government & Administration",
         "totals": {
-          "known": 128,
-          "complete": 49,
+          "known": 129,
+          "complete": 50,
           "partial": 56,
           "notDrawn": 23,
           "versions": 6
@@ -2391,6 +2391,21 @@
             "versions": 0
           },
           {
+            "id": "public-service-areas-education-and-library-boards",
+            "name": "Education and Library Boards",
+            "scope": "Northern Ireland",
+            "shelf": "government-and-administration",
+            "years": [
+              1973,
+              2015
+            ],
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "polities-polities",
             "name": "Polities",
             "scope": "Ireland",
@@ -2404,21 +2419,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
-          },
-          {
-            "id": "public-service-areas-education-and-library-boards",
-            "name": "Education and Library Boards",
-            "scope": "Northern Ireland",
-            "shelf": "government-and-administration",
-            "years": [
-              1985,
-              2015
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "language-and-gaeltacht-gaeltacht-areas",
@@ -3987,13 +3987,28 @@
         "id": "heritage-and-culture",
         "name": "Heritage & Culture",
         "totals": {
-          "known": 49,
-          "complete": 49,
+          "known": 92,
+          "complete": 92,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
         },
         "series": [
+          {
+            "id": "historic-and-printed-maps-osni-wards-1992",
+            "name": "Wards 1992",
+            "scope": "Northern Ireland",
+            "shelf": "heritage-and-culture",
+            "years": [
+              1992,
+              1992
+            ],
+            "known": 39,
+            "complete": 39,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
           {
             "id": "built-heritage-and-protected-structures-heritage-surveys-and-sites",
             "name": "Heritage Sites & Landmarks",
@@ -4053,6 +4068,21 @@
             ],
             "known": 5,
             "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "historic-and-printed-maps-osni-deas-1992",
+            "name": "District Electoral Areas 1992",
+            "scope": "Northern Ireland",
+            "shelf": "heritage-and-culture",
+            "years": [
+              1992,
+              1992
+            ],
+            "known": 4,
+            "complete": 4,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
