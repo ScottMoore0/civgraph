@@ -119,7 +119,7 @@ test('the public boards, 1931 to 2001', () => {
   const boards = tenures.filter((t) => /^(chair|member)-|-vice-chair$|^police-authority-ni-chair$/.test(t.officeId));
   assert.equal(boards.length, 524);
   assert.equal(new Set(boards.map((t) => t.officeId)).size, 32);
-  assert.equal(boards.filter((t) => !mine(t.personId)).length, 74);
+  assert.equal(boards.filter((t) => !mine(t.personId)).length, 73);
   // a term runs on while each appointment follows the last: the Housing Trust's first chair, appointed in 1945, 1950 and 1955
   const [obrien] = of('chair-ni-housing-trust').filter((t) => t.start === '1945-02-14');
   assert.deepEqual([obrien.stillInPostOn, obrien.citations.length], ['1955-02-25', 3]);
