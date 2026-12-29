@@ -303,6 +303,11 @@ export default definePlugin({
       title: 'Load the Lords Lieutenant, commanders of the forces, Lord Chancellors, judges and law officers of Ireland that no other step holds from the lists in Thom\'s Official Directory for 1884 (data/offices/tenures/thom-1884-state-offices.json, two new offices, persons from 966001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'thom-1884-state', '--rows', 'data/facts/thom-1884-state-offices.json', '--write'],
     },
+    // The magistrates of the corporate towns in the Dublin almanacks (w85-gaps-1). After every step whose people and offices it uses.
+    'almanacks-magistrates': {
+      title: 'Load the sovereigns, mayors, portreeves, recorders, town clerks, sheriffs and bailiffs of the corporate towns of Ireland from the lists in the Dublin almanacks (data/offices/tenures/almanacks-magistrates.json, persons from 967001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'almanacks-magistrates', '--rows', 'data/facts/almanacks-magistrates.json', '--write'],
+    },
     'belfast-gazette-bodies': {
       title: "Load the resident magistrates and District Judges (Magistrates' Courts) of Northern Ireland 1922-2025 and the members of thirteen public boards 1931-2001 from the Belfast Gazette (data/offices/tenures/belfast-gazette-bodies.json, persons from 958001)",
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette-bodies', '--rows', 'data/facts/belfast-gazette-bodies.json', '--write'],

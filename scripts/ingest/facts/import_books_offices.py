@@ -49,6 +49,10 @@ council-directories, whose people it uses.
 officers of Ireland that pp. 750, 751 and 753 of the same directory list and no other step holds. Its rows are in the repository,
 data/facts/thom-1884-state-offices.json. Run it after the sets above and the Irish Parliament and journal steps, whose people it uses.
 
+--set almanacks-magistrates (w85-gaps-1): the heads, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of Ireland from
+the lists of "Magistrates of Towns" in the Dublin almanacks. Its rows are in the repository, data/facts/almanacks-magistrates.json. Run it after
+the sets above and the Irish Parliament step, whose people it uses.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
@@ -240,6 +244,17 @@ SETS = {
             'holds. The judges and law officers have the year on whose line the name stands; an end is given only where the list, the History of '
             'Parliament or the Dictionary of Irish Biography gives one. '
             'Written by scripts/ingest/facts/import_books_offices.py --set thom-1884-state from data/facts/thom-1884-state-offices.json (w85-gaps-1).'),
+    },
+    'almanacks-magistrates': {
+        'out': os.path.join(TENURES_DIR, 'almanacks-magistrates.json'),
+        'register': os.path.join(FACTS_DIR, 'almanacks-magistrates-register.json'),
+        'ids': (967001, 967999),
+        'tag': '@w85-almanacks',
+        'description': (
+            'Sovereigns, mayors, provosts, portreeves, burgomasters, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of '
+            'Ireland, from the lists of "Magistrates of Towns" in the Dublin almanacks: only offices and years no other step holds. A list shows a man '
+            'in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-magistrates from data/facts/almanacks-magistrates.json (w85-gaps-1).'),
     },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
