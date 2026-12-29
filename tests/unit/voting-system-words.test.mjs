@@ -6,8 +6,6 @@
  * registry, the election files, the manifest builder's own answers and, where one is built, the
  * records database) is put through what each page writes: the server's election and body pages,
  * the Elections app's election and contest pages, and its pivot tables.
- *
- *   node --test tests/unit/voting-system-words.test.mjs
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';

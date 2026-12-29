@@ -1,5 +1,5 @@
 // Opening an election that has no map: the reader is told so, with no Retry, since nothing failed (29 Dec 2026).
-// In the browser: tests/browser/map-ux-review.spec.cjs.
+// In the browser: map-ux-review.spec.cjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 

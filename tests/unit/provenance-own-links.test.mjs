@@ -32,8 +32,13 @@ test('POWN-02: a title of several works has the link of the first, and of no oth
   assert.ok(!contest('armagh-county-council/1908-05-27/camlough.json'));
   assert.ok(!contest('ballymena-borough-council/1920-01-15/market-ward.json'));
   assert.ok(!contest('strabane-urban-district-council/1926/east-ward.json'));
-  // named the News-Letter, at the Belfast Telegraph's address
-  assert.ok(!contest('antrim-town-commissioners/1929-01-15/antrim.json'));
+  // named the Banbridge Chronicle, at the Dromore Weekly Times's address: not settled
+  assert.ok(!contest('dromore-urban-district-council/1949-05-18/dromore.json'));
+  // named the News-Letter and the Irish News until 29 Dec 2026; the addresses, and the contests beside
+  // them, say the Belfast Telegraph and the Derry Journal
+  for (const settled of ['antrim-town-commissioners/1929-01-15/antrim.json', 'antrim-town-commissioners/1932-01-15/antrim.json',
+    'aughnacloy-town-commissioners/1932-01-15/aughnacloy.json', 'ballycastle-urban-district-council/1967-05-17/north.json',
+    'magherafelt-rural-district-council/1946-10-31/bellaghy.json', 'newtownards-borough-council/1923-01-15/glen-ward.json']) assert.ok(contest(settled), settled);
 });
 
 test('POWN-03: no link to an archive cited in words alone, to a front page, or to what is no web address', () => {
