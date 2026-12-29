@@ -122,9 +122,12 @@ export class MessageMethods {
    * options.retry: called by the Retry button, after the notice closes.
    * options.kind: 'error' (default, role=alert) or 'info' (role=status, for what a link asked
    *   for that does not exist: nothing failed, but the reader should know).
-   * @this {MessageApp} @param {unknown} error @param {NoticeOptions} [options]
+   * An error marked nothingToRetry (an election that has no map) is shown as 'info', without a Retry,
+   *   whichever step met it.
+   * @this {MessageApp} @param {unknown} error @param {NoticeOptions} [asked]
    */
-  showMapError(error, options = {}) {
+  showMapError(error, asked = {}) {
+    const options = /** @type {{ nothingToRetry?: boolean } | null | undefined} */ (error)?.nothingToRetry ? { kind: 'info' } : asked;
     if (options.kind !== 'info') console.warn('[Test2]', error);
     const message = /** @type {{ message?: string } | null | undefined} */ (error)?.message || String(error || '') || 'Map layer is not available in MapLibre yet.';
     let status = document.getElementById('test2Status');

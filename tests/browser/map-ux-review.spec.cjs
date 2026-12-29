@@ -113,6 +113,20 @@ test.describe('failures are visible, revert the button and offer Retry', () => {
     await expect(page.locator('#electionResultsPane.election-results-pane--open')).toHaveCount(0);
     await expect(page.locator('[data-cn-election-toggle][aria-pressed="true"]')).toHaveCount(0);
   });
+
+  test('an election that has no map says so, with nothing to retry', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(async () => {
+      const elections = await window.__civgraphTest2.app.ensureElections();
+      const entry = elections.catalogue.elections.find((item) => item.loadable && !item.niLocalGroup && !item.electionGroup);
+      Object.assign(entry, { loadable: false, resultsOnly: false });
+      await window.uiController.onLoadElection(entry.body, entry.date);
+    });
+    const notice = page.locator('#test2Status');
+    await expect(notice.locator('.map-error__text')).toHaveText('There is no map of this election.');
+    await expect(notice.locator('.map-error__retry')).toHaveCount(0);
+    await expect(page.locator('#electionResultsPane.election-results-pane--open')).toHaveCount(0);
+  });
 });
 
 test.describe('phones', () => {
