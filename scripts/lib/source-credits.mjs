@@ -32,10 +32,19 @@ const NAMES_SOURCE = ['title', 'pageTitle', 'url', 'pageUrl', 'cite', 'citation'
 const contestOf = (file) => file.replace(/^data\/elections-source\/data\/elections\//, '');
 
 /**
+ * A term of office that names its sources in its own list: its title is what the office was called,
+ * or a note, and no source. An address of its own is still a credit, and so is the title of a term
+ * with no source.
+ * @param {Record<string, unknown>} v
+ */
+const titledTerm = (v) => typeof v['officeId'] === 'string' && Array.isArray(v['citations']) && v['citations'].some((c) => (isObject(c) ? textOf(c) : c))
+  && NAMES_SOURCE.every((k) => k === 'title' || !v[k]);
+
+/**
  * Every credit in a data file: an object that names a source by title, address or citation, and a
  * `source` or `volume` given as a key of the file's own list of works. A credit is on the nearest
  * thing above it that has a name: a contest file, a tenure, a person.
- * @param {unknown} value @param {{ kind: CreditKind, id: string, works?: Record<string, string> }} at
+ * @param {unknown} value @param {{ kind: CreditKind, id: string, works?: Record<string, string>, notices?: Set<string> }} at
  * @param {Credit[]} into
  */
 export function creditsIn(value, at, into) {
@@ -44,10 +53,14 @@ export function creditsIn(value, at, into) {
   const file = value['sourceFile'];
   const here = typeof file === 'string' ? { ...at, id: contestOf(file) } : typeof value['personId'] === 'string' && typeof value['id'] === 'string' ? { ...at, id: value['id'] } : at;
   const holds = ['holders', 'tenures', 'institutions', 'offices', 'records', 'people'].some((k) => value[k] !== undefined);
-  if (!holds && NAMES_SOURCE.some((k) => typeof value[k] === 'string' && value[k])) into.push({ kind: here.kind, id: here.id, text: textOf(value) });
+  if (!holds && !titledTerm(value) && NAMES_SOURCE.some((k) => typeof value[k] === 'string' && value[k])) into.push({ kind: here.kind, id: here.id, text: textOf(value) });
   for (const key of ['source', 'volume']) {
     const work = value[key];
     if (typeof work === 'string' && /\D/.test(work)) into.push({ kind: here.kind, id: here.id, text: here.works?.[work] ?? work });
+  }
+  // a term may give a source as a key of the file's own notices, which are credits themselves; a key that is not there leads nowhere
+  if (typeof value['officeId'] === 'string' && Array.isArray(value['citations'])) {
+    for (const key of value['citations']) if (typeof key === 'string' && !here.works?.[key] && !here.notices?.has(key)) into.push({ kind: here.kind, id: here.id, text: key });
   }
   for (const [k, v] of Object.entries(value)) {
     if (k === 'sources' && here.works && at.id === here.id) continue; // the file's list of works: credited where each is used
@@ -55,7 +68,7 @@ export function creditsIn(value, at, into) {
   }
 }
 
-/** Under a list keyed by id (people by person, tenures by tenure) each member is on its key. @param {{ kind: CreditKind, id: string, works?: Record<string, string> }} at @param {string} key @param {Record<string, unknown>} parent */
+/** Under a list keyed by id (people by person, tenures by tenure) each member is on its key. @param {{ kind: CreditKind, id: string, works?: Record<string, string>, notices?: Set<string> }} at @param {string} key @param {Record<string, unknown>} parent */
 const named = (at, key, parent) => (/^(Q?\d+|[a-z-]+:.+:\d{4}.*)$/.test(key) && isObject(parent) ? { ...at, id: key } : at);
 
 /** A file's own list of works by key. @param {unknown} file @returns {Record<string, string>} */
@@ -63,6 +76,9 @@ export function worksOf(file) {
   const list = isObject(file) && isObject(file['sources']) ? file['sources'] : {};
   return Object.fromEntries(Object.entries(list).map(([k, v]) => [k, isObject(v) ? textOf(v) : k]));
 }
+
+/** The keys of a file's own list of notices. @param {unknown} file @returns {Set<string>} */
+export const noticesOf = (file) => new Set(isObject(file) && isObject(file['notices']) ? Object.keys(file['notices']) : []);
 
 /** The parts of a map's credits that may name no source by themselves: who provides it, a file by its format, an order by its maker. */
 const LEANS = new Set(['provider', 'sourceDownloads', 'osniDownloads', 'boundaryOrders']);
@@ -131,7 +147,7 @@ export async function readCredits(root, store) {
     out.push({ kind: r['origin'] === 'correction' ? 'corrections' : 'citations', id: String(r['subject_key']), text: words(r['url'], r['archive_url'], r['title'], r['publisher']) });
   }
   const fromFiles = (/** @type {CreditKind} */ kind, /** @type {string[]} */ rels) => {
-    for (const rel of rels.flatMap(files)) { const f = read(rel); creditsIn(f, { kind, id: path.posix.basename(rel, '.json'), works: worksOf(f) }, out); }
+    for (const rel of rels.flatMap(files)) { const f = read(rel); creditsIn(f, { kind, id: path.posix.basename(rel, '.json'), works: worksOf(f), notices: noticesOf(f) }, out); }
   };
   fromFiles('corrections', ['data/elections/corrections']);
   fromFiles('offices', ['data/offices/offices.json', 'data/offices/tenures', 'data/elections/party-totals', 'data/database/division-citations.json']);
