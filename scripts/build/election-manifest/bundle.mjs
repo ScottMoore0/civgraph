@@ -17,7 +17,7 @@ import { normalizeName, slugify, parseNumber, unique, readJson, slash } from './
 import { nameKeys } from './name-keys.mjs';
 import { matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
 import { loadOrBuildAnchorIndex, findAnchorForMatch, isSyntheticNonGeographicResult, syntheticNonGeographicMatch } from './anchors.mjs';
-import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, ELECTORATE_NOTES, applyBallotDescriptions, applyBallotNames, applyDeclarationSheetWording, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
+import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, ELECTORATE_NOTES, applyBallotDescriptions, applyBallotNames, applyDeclarationSheetWording, applyOrderOfElection, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
 import { enrichDailResultWithOfficialData, enrichDailResultWithWikipediaCounts } from './dail.mjs';
 import { attachOfficialPersonIds, applyLifespanEvidence } from './persons.mjs';
 import { classifyElection, classifyElectionResult, markUnopposedReturns, contestNotes, formatElectionSubtitle, modeAvailable, electionKey } from './classify.mjs';
@@ -63,7 +63,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
     const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotNames(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
       repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))))));
-    const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
+    const result = ElectionDomain.summarizeResult(applyOrderOfElection(resultPath, enrichedRawResult), constituency);
     if (officialRawResult) rawEntries.push({ constituency, name: result.constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
     // A cause supplied by an overlay (Wikipedia's by-election lists) counts as the file's own.
     const notes = contestNotes(rawResult ? {
@@ -152,7 +152,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
       const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
       const enrichedRawResult = applyPrintedNames(entry, resultPath, applyDeclarationSheetWording(resultPath, applyPartyLabelInterpretations(resultPath, applyBallotNames(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
         repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))))));
-      const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
+      const result = ElectionDomain.summarizeResult(applyOrderOfElection(resultPath, enrichedRawResult), constituency);
       rawEntries.push({ constituency, name: result.constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
       applyLifespanEvidence(entry, result);
       attachOfficialPersonIds(key, result, constituency);

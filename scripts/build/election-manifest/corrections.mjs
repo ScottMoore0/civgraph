@@ -759,6 +759,34 @@ export function applyBallotNames(resultPath, rawResult) {
   return rawResult;
 }
 
+// The order in which members were declared elected, where the official sheet prints it
+// (data/elections/order-of-election.json, 29 Dec 2026): Order_Of_Election on each count row, which the
+// summary shows in place of the order worked out from the count (core electionOrder). A name with no
+// row in its contest stops the build: it would be lost unseen.
+const ORDER_OF_ELECTION = path.join(ROOT, 'data', 'elections', 'order-of-election.json');
+/** @type {Map<string, string[]>} */
+const orderOfElectionIndex = new Map(
+  Object.entries(existsSync(ORDER_OF_ELECTION) ? readJson(ORDER_OF_ELECTION).contests || {} : {})
+    .map(([sourceFile, contest]) => [sourceFile, contest.order || []])
+);
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyOrderOfElection(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const file = slash(path.relative(ROOT, resultPath));
+  (orderOfElectionIndex.get(file) || []).forEach((name, i) => {
+    const rows = (rawResult.Constituency?.countGroup || []).filter((row) => fixCandidateName(row) === normalizeName(name));
+    if (!rows.length) throw new Error(`order-of-election: ${file} has no candidate "${name}"`);
+    for (const row of rows) row['Order_Of_Election'] = i + 1;
+  });
+  return rawResult;
+}
+
 // The results sheets' own wording, council elections of 1973 to 1997 (owner approval of 23 Dec 2026;
 // data/elections/ni-local/declaration-sheet-wording.json): what the Electoral Office's declaration
 // sheet prints beside each candidate. It is the sheet's wording, not the ballot paper's, so it is
