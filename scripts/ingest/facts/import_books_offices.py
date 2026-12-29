@@ -245,7 +245,8 @@ SETS = {
         'tag': '@w82-diocesan-histories',
         'description': (
             'Bishops of the Catholic Church at Kilmore (O\'Connell, 1937), Ossory (Carrigan, vol. 1, 1905), Meath and Clonmacnoise (Cogan, vol. 2, 1867), '
-            'Raphoe (Maguire, 1920) and Ardagh (Monahan, 1886), 1622 to 1910, where no other held source names the bishop. A start is the brief, the '
+            'Raphoe (Maguire, 1920) and Ardagh (Monahan, 1886), and the bishops of Armagh, Dublin, Dromore, Clogher and Ferns and the coadjutors those '
+            'books name, 1587 to 1917, with the Dictionary of Irish Biography (2009) where it gives what they leave open. A start is the brief, the '
             'Pope\'s approval or the translation; startBy is the consecration to the see, or the first year the page shows him in it. An end is one the '
             'book prints for that bishop at that see, never the start of the next bishop; otherwise stillInPostOn is the last year the page shows him '
             'living. Where two pages differ on a day, only the month or the year both give is held. Written by scripts/ingest/facts/import_books_offices.py '

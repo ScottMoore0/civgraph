@@ -300,7 +300,7 @@ export default definePlugin({
     // Bishops of the Catholic Church in five histories of dioceses (w82-bishops). After catholic-bishops, to seven of whose terms it gives a start or an end.
     // Its rows are in the repository.
     'diocesan-histories': {
-      title: 'Load the bishops of the Catholic Church in five histories of dioceses, 1867 to 1937 (data/offices/tenures/diocesan-histories.json, persons from 957501)',
+      title: 'Load the bishops of the Catholic Church in five histories of dioceses, 1867 to 1937, and the coadjutors and the bishops of other sees they name (data/offices/tenures/diocesan-histories.json, persons from 957501)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'diocesan-histories', '--rows', 'data/facts/diocesan-histories-offices.json', '--write'],
     },
     // The ends that the Dictionary of Irish Biography prints for bishops' terms (w82-bishops). After dib-bishops and catholic-bishops, whose terms
